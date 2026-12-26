@@ -1,0 +1,85 @@
+# Choix de la technique mobile
+
+**Décidé** (D16), après l’[essai sur téléphone](#resultats-sur-telephone). Comparaison faite le 25 décembre 2026 par un agent indépendant, puis vérifiée en partie.
+
+## Conclusion
+
+Capacitor, car l’aperçu de l’éditeur et l’application affichent les mêmes composants. Confiance d’environ 75 %. **Solution de repli : Flutter.**
+
+Changer d’avis si l’essai échoue, ou si l’aperçu fidèle n’est plus une exigence.
+
+## Comparaison
+
+| | Capacitor 9 | Expo | Flutter |
+|---|---|---|---|
+| Aperçu dans l’éditeur | Mêmes composants | Traduit par `react-native-web`, écarts à vérifier | Même rendu, à intégrer dans la page |
+| `chess.js`, `ts-fsrs`, `zod` | Directs | Directs | À remplacer par des équivalents Dart |
+| Glisser et tracés sur Android | **Risque principal** | Rendu natif | Le plus sûr |
+| Reconnaissance vocale | Extension fragile | Module actif | Paquet actif |
+| Accessibilité | Sémantique HTML | Native | Native sur mobile, à activer sur le web |
+| Mises à jour en 2026 | Une version majeure | Quatre SDK | Quatre versions stables |
+
+Écartés : Wails (voir [Architecture](./architecture#pourquoi-pas-wails)), Tauri 2 (parole et trousseau absents des extensions officielles), application web seule (stockage que le navigateur peut effacer), Compose Multiplatform (web encore en bêta).
+
+## Contre ce choix
+
+- **Lichess a quitté Capacitor.** L’[ancienne application](https://github.com/lichess-org/lichobile) l’utilisait et est archivée. La [nouvelle](https://github.com/lichess-org/mobile) est en Flutter. Aucune déclaration trouvée n’accuse la WebView.
+- **Ralentissements sur Android** quand un service d’accessibilité est actif, y compris certains gestionnaires de mots de passe. Rapportés de 2020 à 2024 ([discussion 3899](https://github.com/ionic-team/capacitor/discussions/3899)). Pas de correction confirmée.
+- **Reconnaissance vocale.** Des tickets ouverts signalent que `stop()` ne répond pas sur Android. Prévoir une petite extension maison.
+- **SQLite.** En 2026, une seule personne signe presque toutes les modifications de l’extension.
+
+En faveur : [Voyager](https://github.com/aeharding/voyager), application libre en AGPL-3.0, utilise Capacitor 9 et est présente sur l’App Store.
+
+## Essai avant engagement
+
+Sur un vrai téléphone Android, avec une version de production. Les seuils sont des propositions.
+
+| N° | Essai | Réussi si |
+|---|---|---|
+| 1 | Animer le tracé, puis déplacer des pièces pendant 30 s | 95 % des images à temps, aucun retard visible sur le doigt |
+| 2 | Même essai avec TalkBack, puis avec un gestionnaire de mots de passe actif | Aucun blocage de plus de 100 ms. Un exercice peut être terminé avec TalkBack seul |
+| 3 | Enregistrer la progression, forcer l’arrêt, redémarrer, mettre à jour | Rien n’est perdu |
+| 4 | Afficher les exercices dans un navigateur et sur le téléphone, texte à 100 % et 200 % | Mêmes retours à la ligne, rien de coupé |
+
+**Les essais 1 et 2 décident.** S’ils échouent, ne pas empiler les contournements : revenir au mainteneur avec Flutter.
+
+### Application d’essai
+
+`apps/trial` couvre les essais 1, 2 et 4. L’essai 3 (SQLite) viendra si les essais 1 et 2 réussissent. Installation et déroulé : [Technique](/humain/technique#faire-l-essai).
+
+- **« À temps » se compte en images sautées à 60 Hz**, pas en comparant chaque intervalle à 16,7 ms. Un écran parfait varie autour de cette valeur : la moitié des images échouerait. Le critère vaut aussi à 120 Hz. Voir `src/measure.ts`.
+- **L’heure vient de `performance.now()`**, pas de l’argument de `requestAnimationFrame`. Cet argument est l’heure prévue : avec des ralentissements provoqués, il annonçait 100 % d’images à temps au lieu de 70 %.
+- Sur l’échiquier, seuls les moments de glissement comptent (les touchers avec TalkBack). Sinon, l’attente et les simples touchers donnent une réussite sans rien prouver : c’est arrivé au premier essai réel.
+- Les barres du système ont besoin de `SystemBars.style: LIGHT` : l’application n’a pas de mode sombre, et leurs icônes blanches disparaissaient sur le fond blanc.
+- L’outil ne voit pas le travail de la puce graphique. **L’œil compte autant que le chiffre.**
+- Ne pas mesurer dans le panneau navigateur de Claude : il tourne au ralenti (17 % d’images à temps, contre 100 % dans Chrome).
+- `applicationId` est `dev.opentrame.trial`, distinct de la future application. L’APK est signé avec une clé de test : ne jamais le publier.
+
+Mesuré le 26 décembre 2026 dans Chrome sur Mac, avec un processeur ralenti six fois : 100 % d’images à temps sur les deux essais, plus long blocage de 22 ms. **Cela ne prédit pas le résultat sur Android.**
+
+#### Résultats sur téléphone
+
+Galaxy S23 Ultra, 26 décembre 2026. Mesures en situation normale, avec Samsung Pass actif pour le remplissage automatique :
+
+| Essai | Images à temps | Plus long blocage | Conclusion |
+|---|---|---|---|
+| Ligne animée | 100 % | 17 ms | Réussi. Avis du mainteneur : « ça me semble bien » |
+| Échiquier, au toucher | 100 % | 22 ms | Ne compte pas : aucun glissement enregistré |
+| Échiquier, en glissant | 100 % | 12 ms | Mesure réussie sur 7,2 s de mouvement, retard de 14,3 ms avant notre code. Avis du mainteneur : « tout semble bon » |
+
+Avis du mainteneur, sans chiffres transmis : TalkBack et texte agrandi, « tout semble bon ».
+
+**Pas couvert :** un gestionnaire de mots de passe qui passe par le service d’accessibilité, un téléphone modeste, et l’essai 3 (SQLite), **à faire maintenant** avec `apps/mobile`.
+
+La reconnaissance vocale s’essaiera au moment de la développer : 20 démarrages et arrêts, un refus d’autorisation et un essai hors connexion.
+
+## Boutiques et licences
+
+- **Apple 4.2 :** une application doit apporter plus qu’un site emballé. Le contenu inclus et le fonctionnement hors ligne aident, sans garantie.
+- **Apple 2.5.2 :** pas de téléchargement de code qui change les fonctions. Un cours est une **donnée**. Un nouveau type d’exercice passe par une mise à jour de l’application.
+- **AGPL et App Store :** compatibilité discutée. Une autorisation supplémentaire pour les boutiques se décide avant d’accepter des contributions extérieures (O1).
+- **Chessground est en GPL-3.0 :** on ne pourrait pas ajouter cette autorisation pour son code. Écrire notre propre échiquier.
+
+## Non vérifié
+
+L’application d’essai s’ouvre depuis le 26 décembre 2026 sur le Galaxy S23 Ultra du mainteneur (Android 17, écran 120 Hz, WebView 159). Voir les résultats ci-dessus. **C’est un téléphone haut de gamme :** une réussite ne garantit rien sur un modèle modeste. Les blogs de Lichess ont refusé l’accès, et l’état actuel du problème d’accessibilité dans Chromium n’est pas connu.

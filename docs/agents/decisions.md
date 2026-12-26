@@ -1,0 +1,68 @@
+# Décisions
+
+Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix remplacé garde sa ligne avec la mention « Remplacé par ».
+
+## Décidé
+
+| N° | Date | Choix | Raison |
+|---|---|---|---|
+| D1 | 2026-12-25 | Projet libre, gratuit et communautaire | Demande de départ |
+| D2 | 2026-12-25 | L’IA passe par la clé de l’utilisateur ou un abonnement | Seule partie qui coûte à l’usage |
+| D3 | 2026-12-25 | Anglais et échecs, à égalité | Les deux besoins du mainteneur |
+| D4 | 2026-12-25 | Apprenant sur mobile, éditeur sur le web | Choix du mainteneur |
+| D5 | 2026-12-25 | Contribution par le code ou par une interface | Ouvrir aux non-développeurs |
+| D6 | 2026-12-25 | Relecture des cours par des pairs | Éviter les erreurs reprochées à Duolingo |
+| D7 | 2026-12-25 | Contributeurs et professeurs mis en avant selon leurs contributions | Donner envie de contribuer |
+| D8 | 2026-12-25 | Gamification facultative | Le but est de progresser |
+| D9 | 2026-12-25 | Accueil valable pour un ou plusieurs cours | Tout le monde ne suit pas les deux matières |
+| D10 | 2026-12-25 | Design : maquette D, « Tracé » | Préférée à A, B et C |
+| D11 | 2026-12-25 | Nom : OpenTrame | Évoque la trame d’un cours |
+| D12 | 2026-12-25 | Documentation VitePress dans `docs/`, sections humaine et agents | Éviter les écarts entre sessions |
+| D13 | 2026-12-25 | Nouveau projet plutôt que contribution à Adaptive Learner ou LibreLingo | Interfaces jugées rédhibitoires |
+| D14 | 2026-12-25 | Essais sur un Android réel, simulateurs pour Android et iPhone | Matériel du mainteneur. Répond à O3 |
+| D15 | 2026-12-26 | Essayer Capacitor avec une petite application avant de construire le reste | P12 reste proposé : l’essai sur téléphone décide |
+| D16 | 2026-12-26 | Application mobile avec React, Vite et Capacitor | [Essai](./choix-mobile#resultats-sur-telephone) concluant sur le téléphone du mainteneur. Remplace P12 |
+| D17 | 2026-12-26 | Format des cours : fichiers YAML dans le dépôt, valeurs lues comme du texte, explications propres à chaque coup aux échecs, champ `ai: true` | Validé après l’écriture de sept leçons. Remplace P5, P15, P16 et P17 |
+| D18 | 2026-12-26 | Cours d’échecs de départ limité à 500–800 Elo | Trois notions ne mènent pas à 1800. L’objectif du projet reste 1800. Remplace P18 |
+
+## Proposé
+
+| N° | Choix | Alternative écartée |
+|---|---|---|
+| P1 | [Première version](/humain/premiere-version) sans serveur, compte, éditeur ni IA | Tout construire d’un coup |
+| P2 | Un seul dépôt TypeScript, espaces de travail pnpm | Un dépôt par application |
+| P3 | Mobile avec Expo. **Remplacé par P12** | Application web installable. Écartée après D4 |
+| P4 | Éditeur avec React et Vite | Autre cadre que l’application : pas de composants partagés |
+| P5 | Cours en YAML dans le dépôt. **Décidé, voir D17** | Base de données : pas de relecture par pull request |
+| P6 | Deux accords, dont un d’un relecteur reconnu | Un seul accord |
+| P7 | Pas de classement au nombre de contributions | Classement : favorise la quantité |
+| P8 | Réservation et paiement des cours particuliers hors d’OpenTrame | Paiement intégré |
+| P9 | Notion acquise après une série d’au moins 3 réussites, sur au moins 2 jours | Pourcentage de réussite |
+| P10 | Révisions espacées avec `ts-fsrs` | Algorithme maison |
+| P11 | Moteur d’échecs dans les contrôles seulement, pas dans l’application | L’embarquer dès la première version |
+| P12 | Mobile avec React, Vite et Capacitor, si l’essai sur téléphone réussit. Repli : Flutter. **Décidé, voir D16** | Expo, Flutter, Tauri, Wails : voir [Choix mobile](./choix-mobile) |
+| P13 | Trois points de départ par cours : débuter, évaluer, choisir | Évaluation imposée, ou niveau déclaré seul |
+| P14 | Une notion réussie à l’évaluation reste `fragile` et compte pour 2 réussites sur 3 | La déclarer acquise : trop de place à la chance |
+| P15 | Valeurs YAML lues comme du texte. **Décidé, voir D17** | Lecture habituelle : `no` et `2019` changent de sens sans guillemets |
+| P16 | Aux échecs, des explications propres à chaque coup de l’élève. **Décidé, voir D17** | Une liste de coups et une seule explication de secours, fausse au deuxième coup |
+| P17 | Champ `ai: true` sur une leçon écrite avec l’IA, sans auteur obligatoire. **Décidé, voir D17** | Inscrire le mainteneur comme auteur |
+| P18 | Cours d’échecs de départ limité à 500–800 Elo. **Décidé, voir D18** | Annoncer 1800 avec trois notions |
+| P19 | Une notion fragile revient le lendemain, une notion acquise à la date de `ts-fsrs` | Laisser `ts-fsrs` seul : une notion fragile attendrait plusieurs jours pour rien |
+| P20 | Après trois réussites de suite le même jour, passer à la notion suivante | Refaire la même notion sans pouvoir l’acquérir avant le lendemain |
+
+## Ouvert
+
+| N° | Question | Recommandation | Bloque |
+|---|---|---|---|
+| O1 | Licence du code | AGPL-3.0, avec une autorisation pour les boutiques d’applications à étudier | Premier code publié, et toute contribution extérieure |
+| O2 | Licence des cours | CC BY-SA 4.0 | Premier cours publié |
+| O3 | Plateforme de test. **Répondu par D14** | | |
+| O4 | Source de l’Elo affiché | Saisie manuelle avec le site d’origine | Accueil des échecs |
+| O5 | Critères du relecteur reconnu | Aucune | Éditeur |
+| O6 | Aide visuelle pour la prononciation et les situations | Aucune | Leçons concernées |
+| O7 | Marque « OpenTrame » à l’INPI | À vérifier par le mainteneur | Nom de domaine, publication |
+| O8 | Identifiant de l’application (`dev.opentrame.app` pour l’instant) | Nom de domaine du projet, inversé. **Impossible à changer après publication** | Publication sur les boutiques |
+
+<style scoped>
+table:first-of-type td:nth-child(2) { white-space: nowrap; }
+</style>

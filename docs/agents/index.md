@@ -1,0 +1,68 @@
+# Mode d’emploi
+
+Cette section s’adresse aux agents qui écrivent le code. Elle contient ce qui ne se devine pas en lisant le dépôt. Ce que fait le produit est décrit dans la [section humaine](/humain/).
+
+## État du projet
+
+**Au 26 décembre 2026 : première application mobile (`apps/mobile`) testée dans Chrome et compilée pour Android, pas encore ouverte sur un téléphone.** Manquent : évaluation de départ, « Je connais déjà », saisie de l’Elo, export de la progression, réglages. Mettre cette ligne à jour à chaque étape franchie.
+
+## Avant de coder
+
+1. Lire [Décisions](./decisions).
+2. Lire la page de la brique concernée, humaine puis technique.
+3. Vérifier que le choix dont dépend la tâche est « Décidé ». S’il est « Ouvert », demander.
+
+## Statuts
+
+| Statut | Sens | Ce que l’agent peut faire |
+|---|---|---|
+| **Décidé** | Validé par le mainteneur | Construire dessus. Le changer demande son accord |
+| **Proposé** | Recommandé par un agent, sans accord explicite | Le suivre si la tâche l’exige, et le signaler |
+| **Ouvert** | Sans réponse | Demander avant de s’engager |
+
+Seul le mainteneur fait passer un choix à « Décidé ». L’absence d’objection ne suffit pas.
+
+## Où écrire quoi
+
+Une information a une seule place. Les autres pages font un lien.
+
+| Information | Page |
+|---|---|
+| Ce que voit l’utilisateur, et pourquoi | `docs/humain/` |
+| Un choix, sa date et sa raison | [Décisions](./decisions) |
+| Dossiers, dépendances, stockage | [Architecture](./architecture) |
+| Technique mobile : comparaison, risques, essai | [Choix mobile](./choix-mobile) |
+| Structure des fichiers de cours, commandes de contrôle | [Format des cours](./format-cours) |
+| Calcul des états et des révisions | [Modèle de progression](./progression) |
+| Calcul du point de départ | [Modèle de progression](./progression#evaluation-de-depart) |
+| Notation, puzzles, moteur | [Échecs](./echecs) |
+| Traits, couleurs, géométrie | [Design et tracé](./design-trace) |
+
+En cas de contradiction, `decisions.md` l’emporte. Corriger l’autre page dans la même modification.
+
+Quand du code existe pour un format ou un calcul, **le code devient la référence**. Remplacer alors le détail par un lien vers le fichier.
+
+## Règles du produit à ne pas casser
+
+- Toute fonction d’apprentissage marche sans IA et sans réseau.
+- Aucun nom de matière dans la navigation ni dans le code partagé.
+- Arrêter un cours ne supprime aucune donnée.
+- Une réponse fausse affiche une explication, jamais seulement « faux ».
+- Pas de coffre, de gemme, de classement ni de série quotidienne.
+- Un contenu non relu ou généré par IA est signalé comme tel.
+- Ne jamais afficher un niveau (Elo, B1) que rien ne justifie.
+
+## Langue
+
+- Interface et documentation : français.
+- Code, identifiants, clés de fichiers : anglais.
+
+| Français (interface) | Code |
+|---|---|
+| Cours | `course` |
+| Notion | `skill` |
+| Leçon | `lesson` |
+| Étape | `step` |
+| Acquis, fragile, à voir | `mastered`, `fragile`, `unseen` |
+| Relecteur reconnu | `trustedReviewer` |
+| Tracé | `trace` |

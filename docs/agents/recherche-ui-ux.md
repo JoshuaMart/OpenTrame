@@ -1,0 +1,98 @@
+# Recherche UI/UX
+
+::: info Document de référence
+Recherche menée avant le choix de la maquette. « Vous » désigne le mainteneur. Seule la maquette D a été retenue.
+:::
+
+Recherche faite le 25 décembre 2026. Les numéros (règle 1, règle 2…) sont repris dans les notes affichées à côté des maquettes.
+
+## L'essentiel
+
+- **Ce qui fait consensus est peu spectaculaire** : une action évidente par écran, des libellés écrits, des contrastes suffisants, de grandes zones à toucher.
+- **Pour apprendre, l'explication après une erreur compte plus que le score.** C'est le point le mieux étayé de cette recherche.
+- **La gamification a des effets partagés.** Elle doit rester facultative et ne jamais punir une absence.
+- **Les effets de mode de 2025-2026 (verre translucide, IA partout) sont à prendre avec prudence.** Leur coût en lisibilité ou en confiance est signalé par plusieurs sources.
+
+## Règles établies
+
+« Solide » : norme officielle ou méta-analyse. « Moyen » : étude d'éditeur ou recommandation d'experts. « Fragile » : petite étude ou source unique.
+
+| N° | Règle | Pourquoi | Dans cette app | Appui |
+|---|---|---|---|---|
+| 1 | Une seule action principale par écran, le reste à la demande | Google mesure que les éléments clés sont repérés jusqu'à 4 fois plus vite quand la mise en page les met en avant [1]. Au-delà de deux niveaux de détails cachés, on se perd [2] | L'accueil propose une étape à faire. Le détail des notions s'ouvre ensuite | Moyen |
+| 2 | Des mots avec les icônes | Dans l'étude de Google, retirer les libellés a fait baisser l'utilisabilité [1] | Navigation et boutons toujours écrits | Moyen |
+| 3 | Des zones à toucher d'au moins 44 à 48 px | La norme impose 24 px minimum [3], Android recommande 48 dp [4] | Réponses et boutons à 48 px ou plus. Cases de l'échiquier autour de 44 px | Solide |
+| 4 | Glisser n'est jamais obligatoire | WCAG 2.5.7 : il faut une solution en touchant simplement [5] | Échecs : toucher la pièce, puis la case. Éditeur : boutons monter et descendre | Solide |
+| 5 | Contraste de 4,5:1 pour le texte, 3:1 pour les pièces et contrôles | WCAG 1.4.3 et 1.4.11 [6][7] | Pas de texte sur image ni sur fond translucide | Solide |
+| 6 | Jamais la couleur seule | WCAG 1.4.1 : rouge contre vert ne suffit pas [8] | Juste ou faux : un mot et un signe. Échiquier : points, cadres et anneaux | Solide |
+| 7 | Après une erreur, expliquer pourquoi, tout de suite | Une méta-analyse (104 comparaisons, 6 124 personnes) trouve un effet positif du feedback (g = 0,35). Juste après l'exercice, donner la réponse ou l'expliquer fait mieux que « juste / faux » [9] | L'explication part de l'erreur précise, compare avec le français, puis fait réessayer | Solide |
+| 8 | Montrer la maîtrise notion par notion, et laisser choisir | Des élèves utilisent ces estimations pour cibler leurs faiblesses. Ils préfèrent choisir la notion et laisser le système choisir l'exercice [10] | « Acquis », « fragile », « à voir » pour chaque notion, plutôt que des points | Fragile (6 élèves) |
+| 9 | Le jeu est facultatif, sans série quotidienne | 15 entretiens et plus de 30 000 messages d'utilisateurs de Duolingo décrivent stress et abandon, surtout avec les classements [11]. Une enquête auprès de 307 utilisateurs trouve des effets mitigés et une possible fatigue [12] | Pas de coffre, de gemme ni de classement. Repères hebdomadaires désactivables | Moyen |
+| 10 | Espacer les révisions | Une méta-analyse (48 expériences, 3 411 personnes) trouve un effet moyen à fort en langue seconde [a] | Une notion ratée revient quelques jours plus tard, et la date est affichée | Solide, lu en extrait |
+| 11 | L'IA dit ce qu'elle sait et se laisse corriger | NN/g lie la confiance à la transparence, au contrôle et à la constance [13] | « Pourquoi cet exercice ? » et une mémoire que l'on peut lire et effacer. Tout le parcours marche sans IA | Moyen |
+| 12 | Les panneaux du bas restent courts | Bouton Fermer visible, jamais empilés, jamais pour enchaîner des pages [14]. L'article cite une app de musique où un geste accidentel fait quitter la leçon | Réservés au signalement d'erreur et au détail d'une notion | Moyen |
+| 13 | L'échiquier d'abord | Pleine largeur et carré [15]. Placé bas pour jouer d'une main [16]. Coordonnées, dernier coup et coups légaux réglables chez Chess.com [17] | Plateau sur toute la largeur, consigne au-dessus, commandes en dessous | Moyen |
+| 14 | L'éditeur montre ce que verra l'apprenant | Easygenerator vise des auteurs sans bagage technique : blocs fréquents à portée, rendu fidèle [18]. LibreLingo demandait des fichiers YAML et des outils de développeur [19] | Édition visuelle par défaut, vue code en option, aperçu toujours visible | Moyen |
+| 15 | Une relecture à états simples | GitHub : commenter, approuver, demander une modification [20]. Weblate : nombre d'accords requis [21]. Google Docs : suggestions acceptées une à une [22] | Deux accords, dont un d'un relecteur reconnu. Le bouton Publier dit ce qui manque | Moyen |
+| 16 | Un français simple | Le service public britannique conseille de couper les phrases de plus de 25 mots et d'expliquer les termes techniques [23] | Consignes courtes, « present perfect » expliqué à la première apparition | Moyen |
+
+## Tendances : que garder ?
+
+| Tendance | Décision | Raison |
+|---|---|---|
+| Design « expressif » (grandes formes, couleurs fortes, gros titres) | **Oui, avec mesure** | Bons résultats chez Google, mais l'étude vient de l'éditeur. Une forte minorité préfère le calme [1]. La maquette A l'explore, la C prend le contre-pied |
+| Verre translucide (« Liquid Glass ») | **Non** | NN/g montre du texte illisible sur du texte et des commandes qui se déplacent [24] |
+| Tout passer par un chat IA | **Non** | L'app doit marcher sans IA. L'IA apparaît là où elle aide : explication, choix du prochain exercice |
+| Séries quotidiennes et rappels culpabilisants | **Non** | Voir règle 9. C'est aussi votre principal reproche à Duolingo |
+| Tableaux de bord remplis de cartes | **Non** | Voir règle 1. L'accueil répond à deux questions : où j'en suis, que faire maintenant |
+
+## Ce que montrent les deux projets écartés
+
+J'ai regardé des captures d'Adaptive Learner et de LibreLingo (le projet d'origine, pas le fork).
+
+- **Adaptive Learner** : gris foncé sur noir, cadres dans des cadres, options et niveaux visibles en permanence. Sa présentation décrit six méthodes et sept modes de leçon [25].
+- **LibreLingo** : boutons radio bruts du navigateur, peu de hiérarchie. Le projet est archivé depuis juin 2026 [19].
+
+À éviter donc : l'apparence par défaut, l'accumulation de modes et l'absence d'identité.
+
+## Liste des écrans
+
+La liste proposée est conservée : rien dans la recherche ne justifie de la changer. J'ai seulement ajouté, dans l'accueil, un panneau « ce que l'app a retenu de vous » (règle 11).
+
+## Limites
+
+- Aucune étude indépendante trouvée sur l'ergonomie des échiquiers sur téléphone, ni sur les éditeurs de cours pour non-techniciens. Les règles 13 et 14 s'appuient sur des produits existants.
+- Les études sur la gamification portent sur des témoignages et des enquêtes. Elles ne mesurent pas ce qui est réellement appris.
+- Seul un test avec de vrais apprenants dira si ces choix fonctionnent ici.
+
+## Sources lues
+
+1. Google Design, [recherche sur Material 3 Expressive](https://design.google/library/expressive-material-design-google-research) (46 études, plus de 18 000 participants, étude de l'éditeur)
+2. NN/g, [Progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/), 2006
+3. W3C, [WCAG 2.2, taille des cibles](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), mis à jour en novembre 2026
+4. Android, [accessibilité par défaut de Compose](https://developer.android.com/develop/ui/compose/accessibility/api-defaults)
+5. W3C, [WCAG 2.2, mouvements de glissement](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html), mis à jour en août 2026
+6. W3C, [contraste du texte](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+7. W3C, [contraste des éléments non textuels](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) (lu en partie)
+8. W3C, [usage de la couleur](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+9. Swart, Nielen et Sikkema-de Jong, [méta-analyse sur le feedback](https://scholarlypublications.universiteitleiden.nl/access/item%3A2983255/view), 2019 (résumé seul, porte sur l'apprentissage à partir de textes)
+10. Borchers, Ooge, Peng et Aleven, [contrôle de l'apprenant et maîtrise](https://arxiv.org/html/2412.10568v1), LAK 2025 (6 collégiens, entretiens)
+11. Hadi Mogavi et al., [When Gamification Spoils Your Learning](https://ar5iv.labs.arxiv.org/html/2203.16175), 2022
+12. Li, Luo, Lowry et Zhang, [effets de la couche de jeu](https://vtechworks.lib.vt.edu/items/b755d7af-84d5-4450-9604-fa6fb8fff82f), 2025 (résumé seul)
+13. NN/g, [State of UX 2026](https://www.nngroup.com/articles/state-of-ux-2026/), janvier 2026 (analyse d'experts, sans mesure)
+14. NN/g, [Bottom sheets](https://www.nngroup.com/articles/bottom-sheet/), 2023
+15. Webdesignhot, [description de l'interface de Chess.com](https://www.webdesignhot.com/api/design-md/chess-com/claude.md), 2026 (site tiers, non officiel)
+16. World Chess, [nouvelle app mobile](https://worldchess.com/news/new-on-ios-and-android-a-redesigned-interface-and-a-new-analysis-system), décembre 2025
+17. Chess.com, [réglages de l'échiquier](https://support.chess.com/article/2004-live-chess-settings), décembre 2025
+18. Easygenerator, [nouvel éditeur](https://www.easygenerator.com/en/blog/product-update/meet-the-new-editor-of-easygenerator/), 2025 (page commerciale)
+19. [LibreLingo](https://github.com/LibreLingo/LibreLingo)
+20. GitHub, [relecture des pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)
+21. Weblate, [circuits de relecture](https://docs.weblate.org/en/latest/workflows.html)
+22. Google Docs, [mode suggestion](https://support.google.com/docs/answer/6033474?hl=en)
+23. GOV.UK, [langage clair](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/)
+24. NN/g, [Liquid Glass](https://nngroup.com/articles/liquid-glass), octobre 2025 (critique d'experts, sans mesure)
+25. [Adaptive Learner](https://github.com/astrapi69/adaptive-learner)
+
+**Vue seulement en extrait dans les résultats de recherche** (page non lue) :
+
+- [a] Kim et Webb, [effets de la pratique espacée en langue seconde](https://eld.bl.uk/catalog/100152978253_0x000001), 2022

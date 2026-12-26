@@ -1,0 +1,68 @@
+# Cours
+
+Un cours est un ensemble de notions à maîtriser, avec les leçons qui les enseignent.
+
+## Comment c’est organisé
+
+| Élément | Exemple |
+|---|---|
+| **Cours** | Anglais pour francophones |
+| **Notion** | *Since, for, ago* |
+| **Leçon** | *Since ou for ?* |
+| **Étape** | Une explication ou un exercice |
+
+La **notion** est l’unité importante : c’est elle qui devient acquise ou fragile, et c’est elle que l’on révise.
+
+## Ce qu’une bonne leçon contient
+
+- Une seule idée principale.
+- Une explication courte.
+- Des exercices qui demandent de chercher la réponse.
+- **Une explication pour chaque erreur prévisible**, qui part de l’erreur précise.
+- Les noms de l’auteur et des relecteurs.
+
+## À quoi ressemble un exercice
+
+**Décidé.** Un cours est un dossier de fichiers texte. Voici un exercice réel :
+
+```yaml
+- id: since-monday
+  type: gap-choice
+  before: He has been ill
+  after: Monday.
+  translation: Il est malade depuis lundi.
+  options:
+    - text: since
+      correct: true
+      feedback: Lundi est le point de départ. On utilise since.
+    - text: for
+      feedback: « For » est suivi d’une durée, comme « for three days ». Lundi est un point de départ.
+```
+
+## Les premières leçons
+
+Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres agents IA les ont relues et corrigées, mais **aucune personne ne les a encore relues**.
+
+| Cours | Notions | Leçons | Exercices |
+|---|---|---|---|
+| **Anglais**, parler du passé | Prétérit, present perfect, *since / for / ago* | 5 | 12 |
+| **Échecs**, de 500 à 800 Elo | Pièces en prise, fourchettes, mat du couloir | 3 | 6 |
+
+## Vérifier un cours
+
+```bash
+pnpm run courses:check
+```
+
+La commande indique le fichier et la ligne de chaque problème : explication oubliée, deux bonnes réponses, coup d’échecs impossible, autre coup aussi bon que la solution. **Elle ne sait pas si une explication est vraie :** c’est le rôle de la relecture.
+
+## Ajouter une matière
+
+**Décidé :** le projet doit être modulaire.
+
+- Si elle utilise des exercices déjà connus, il suffit d’écrire le cours.
+- Si elle demande un nouveau type d’exercice, comme l’échiquier, il faut aussi du code.
+
+## Proposer un cours
+
+**Décidé :** on peut passer par le code ou par une [interface web](./editeur). Les deux donnent le même fichier et suivent la même relecture.

@@ -1,0 +1,66 @@
+# Format des cours
+
+**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons, écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
+
+## Où sont les choses
+
+| Élément | Emplacement |
+|---|---|
+| Cours | `content/courses/<course-id>/course.yaml` et `lessons/<lesson-id>.yaml` |
+| Forme des fichiers, lecture du YAML | `packages/schema` |
+| Contrôles d’échecs | `packages/chess` |
+| Moteur et commande | `tools/check-courses` |
+
+Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons/back-rank.yaml`.
+
+## Commandes
+
+| Commande | Rôle |
+|---|---|
+| `pnpm run courses:check` | Contrôle tous les cours, avec le fichier et la ligne de chaque erreur |
+| `pnpm run courses:facts back-rank` | Liste la meilleure réponse à chaque mauvais coup d’une leçon d’échecs |
+| `pnpm run check` | Types, tests et cours. **À lancer avant tout commit** |
+
+## Types d’étapes
+
+| `type` | Usage | Exercice |
+|---|---|---|
+| `explanation` | Texte, avec exemples traduits | Non |
+| `gap-choice` | Mot manquant à choisir | Oui |
+| `chess-explanation` | Texte, position et flèches | Non |
+| `chess-line` | Suite de coups à trouver, voir [Échecs](./echecs#etape-d-echecs) | Oui |
+
+`timeline` et `tense` sont facultatifs et vont ensemble. Ils dessinent la frise. Elle ne convient qu’à une **période** : ne pas l’utiliser pour un moment ponctuel comme *yesterday*.
+
+## Règles non évidentes
+
+- **Un identifiant publié ne change jamais** : la progression y est attachée. Rien ne le contrôle encore. À ajouter avant la première publication.
+- **L’ordre des leçons** est la liste `lessons` de chaque notion, dans `course.yaml`. Une leçon appartient à une seule notion.
+- `ai: true` signale une leçon écrite avec l’IA. `authors` peut alors être vide. Ne jamais inventer un auteur.
+- `reviewers: []` signifie « non relue ». N’y mettre que des personnes qui ont réellement donné leur accord. Une relecture par IA ne compte pas.
+- Une notion a besoin de deux exercices pour l’[évaluation de départ](./progression#evaluation-de-depart). C’est un avertissement, pas une erreur.
+- `targetLanguage` est la langue étudiée. Elle sert à la prononciation et aux lecteurs d’écran.
+- **Un contrôle réussi ne dit pas que les explications sont vraies.** Seule la relecture le dit.
+
+## Lecture du YAML
+
+Toutes les valeurs sont lues comme du texte (schéma `failsafe`), puis converties par le schéma. `no` reste un mot et `2019` reste une année, sans guillemets. Lire ces fichiers avec un autre réglage casserait des réponses d’anglais.
+
+Il reste deux pièges, tous deux signalés par le contrôle :
+
+- un texte avec deux-points se met entre guillemets, ou à la ligne après `>-` ;
+- un texte avec ` #` serait coupé en silence par YAML.
+
+## Ajouter un contrôle
+
+Le tester en cassant un vrai cours, dans `tools/check-courses/src/check.test.ts`. Le test vérifie aussi la ligne signalée.
+
+## Relire avec une IA
+
+Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichiers et la question, sans donner son propre avis. Le 26 décembre 2026, deux relectures ont trouvé 6 règles ou phrases fausses que les contrôles ne pouvaient pas voir, dont « garder la 8e rangée » quand une seule case était gardée.
+
+## Non couvert
+
+- Prononciation, dialogues à compléter et réponse écrite libre (O6). La notion « finales en *-ed* » attend un type d’exercice.
+- Profils des auteurs et des relecteurs : `authors` et `reviewers` contiennent des identifiants qui ne pointent encore vers rien.
+- Mats en plus de deux coups.
