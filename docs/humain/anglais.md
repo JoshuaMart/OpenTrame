@@ -36,7 +36,7 @@ La [liste complète](./notions-anglais) va de A1 à B2. Les leçons commencent p
 | 3 | Demander son chemin, prendre le train | questions, *in / on / at*, impératif | **Prêt** |
 | 4 | À l’hôtel, à l’aéroport | *there is*, *can*, *have to* | **Prêt** |
 | 5 | Faire des achats | *much / many*, *this / that*, comparatif | **Prêt** |
-| 6 | Raconter son week-end, ses projets | questions au passé, *going to*, *will* | À écrire |
+| 6 | Raconter son week-end, ses projets | questions au passé, *going to*, *will* | **Prêt** |
 
 Dans un **dialogue à compléter**, le serveur parle en anglais et on choisit sa réponse. Chaque mauvaise réponse a son explication : « addition » se dit *bill*, *plate* est une assiette. Les traductions s’affichent si on les demande.
 

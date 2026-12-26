@@ -1,0 +1,72 @@
+schema: 1
+id: talk-about-the-weekend
+title: Raconter son week-end
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: past-forms
+    type: explanation
+    text: Quelques verbes très courants ont un passé à retenir. Go devient went, have devient had, see devient saw, et eat devient ate. À une question avec did, on répond yes, I did ou no, I didn’t.
+    examples:
+      - text: We had lunch in the garden.
+        translation: Nous avons déjeuné dans le jardin.
+      - text: Did you see Paul? Yes, I did.
+        translation: Vous avez vu Paul ? Oui.
+
+  - id: monday-morning
+    type: dialogue
+    context: Lundi matin, au bureau, à Londres. Votre collègue Ben arrive.
+    lines:
+      - speaker: Ben
+        text: Good morning! Did you have a good weekend?
+        translation: Bonjour ! Vous avez passé un bon week-end ?
+      - prompt: Dites oui, et racontez votre sortie à la mer, samedi.
+        options:
+          - text: Yes, I did. I go to the beach on Saturday.
+            feedback: "Samedi est passé : go devient went."
+          - text: Yes, I did. I was go to the beach on Saturday.
+            feedback: Was et go ne vont pas ensemble. Le passé de go est went.
+          - text: Yes, I did. I went to the beach on Saturday.
+            correct: true
+            feedback: Went est le passé de go.
+      - speaker: Ben
+        text: Nice! How was the weather?
+        translation: Super ! Quel temps faisait-il ?
+      - prompt: Dites qu’il faisait froid, mais qu’il y avait du soleil.
+        options:
+          - text: It was cold but sunny.
+            correct: true
+            feedback: Pour décrire le temps avec un adjectif, comme cold ou sunny, on utilise it et be, ici au passé.
+          - text: It did cold but sunny.
+            feedback: "C’est une traduction mot à mot de « faire froid ». On utilise be : it was cold."
+          - text: It had cold but sunny.
+            feedback: "Cold est un adjectif : on utilise be, pas have. It was cold."
+      - speaker: Ben
+        text: Did you swim?
+        translation: Vous avez nagé ?
+      - prompt: Répondez que non, et que vous avez mangé un fish and chips.
+        options:
+          - text: No, I don’t. I ate fish and chips.
+            feedback: "La question commence par did : on répond no, I didn’t."
+          - text: No, I didn’t. I ate fish and chips.
+            correct: true
+            feedback: La réponse reprend did, et ate est le passé de eat.
+          - text: No, I didn’t. I eated fish and chips.
+            feedback: Eat ne prend pas -ed. Son passé est ate.
+      - speaker: Ben
+        text: Lucky you! I stayed at home.
+        translation: Quelle chance ! Je suis resté à la maison.
+      - prompt: Demandez-lui ce qu’il a fait.
+        options:
+          - text: Oh, what you did?
+            feedback: "Dans une question, did passe devant you, et on ajoute le verbe do : what did you do?"
+          - text: Oh, what did you?
+            feedback: "Did marque seulement le passé. Il manque le verbe do : what did you do?"
+          - text: Oh, what did you do?
+            correct: true
+            feedback: Did marque le passé, et do veut dire « faire ».
+      - speaker: Ben
+        text: I cooked, and I slept a lot!
+        translation: J’ai cuisiné, et j’ai beaucoup dormi !

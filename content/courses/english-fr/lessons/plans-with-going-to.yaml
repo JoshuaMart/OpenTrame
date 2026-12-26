@@ -1,0 +1,67 @@
+schema: 1
+id: plans-with-going-to
+title: Parler d’un projet
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: decided-plan
+    type: explanation
+    text: Pour un projet déjà décidé, on peut dire be going to, suivi du verbe. C’est proche de « je vais faire ». Be s’accorde avec la personne.
+    examples:
+      - text: I’m going to call my sister tonight.
+        translation: Je vais appeler ma sœur ce soir.
+      - text: They’re going to sell their car.
+        translation: Ils vont vendre leur voiture.
+
+  - id: buy-a-house
+    type: gap-choice
+    before: We
+    after: a house next year.
+    translation: Nous allons acheter une maison l’année prochaine.
+    options:
+      - text: are going buy
+        feedback: "Il manque to : are going to buy."
+      - text: go to buy
+        feedback: « Nous allons » ne se traduit pas ici par we go. Pour un projet, on dit we are going to.
+      - text: are going to buy
+        correct: true
+        feedback: "Be, going to, puis le verbe : c’est un projet déjà décidé."
+
+  - id: learn-spanish
+    type: gap-choice
+    before: She
+    after: to learn Spanish.
+    translation: Elle va apprendre l’espagnol.
+    options:
+      - text: is going
+        correct: true
+        feedback: "Avec she, be devient is : she is going to learn."
+      - text: goes
+        feedback: « Elle va » ne se traduit pas ici par she goes. Pour un projet, on dit she is going to.
+      - text: going
+        feedback: "Il manque be : she is going to learn."
+
+  - id: ask-a-plan
+    type: explanation
+    text: Pour poser une question, be passe devant la personne. Pour une négation, on ajoute not après be.
+    examples:
+      - text: Is he going to cook?
+        translation: Il va faire la cuisine ?
+      - text: I’m not going to drive.
+        translation: Je ne vais pas conduire.
+
+  - id: stay-hotel
+    type: gap-choice
+    before: ""
+    after: to stay at a hotel?
+    translation: Vous allez dormir à l’hôtel ?
+    options:
+      - text: Do you go
+        feedback: Do you go parle d’une habitude. Pour un projet, on dit are you going to.
+      - text: Are you going
+        correct: true
+        feedback: Are passe devant you, puis going to et le verbe.
+      - text: Are you go
+        feedback: "Après are you, on dit going : are you going to stay."

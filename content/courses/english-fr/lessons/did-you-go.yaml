@@ -1,0 +1,81 @@
+schema: 1
+id: did-you-go
+title: Questions et négations au passé
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: did-question
+    type: explanation
+    text: Avec la plupart des verbes, une question au passé se forme avec did, placé devant la personne. Did porte déjà le passé, donc le verbe reste à sa forme de base.
+    examples:
+      - text: Did you see the film?
+        translation: Vous avez vu le film ?
+      - text: Where did she go?
+        translation: Où est-elle allée ?
+
+  - id: good-weekend
+    type: gap-choice
+    before: Did you
+    after: a good weekend?
+    translation: Vous avez passé un bon week-end ?
+    options:
+      - text: had
+        feedback: "Did porte déjà le passé. Le verbe reste à sa forme de base : have."
+      - text: have
+        correct: true
+        feedback: Après did, le verbe reste à sa forme de base.
+      - text: having
+        feedback: "Après did, on utilise la forme de base, sans -ing : have."
+
+  - id: what-saturday
+    type: gap-choice
+    before: What
+    after: on Saturday?
+    translation: Qu’avez-vous fait samedi ?
+    options:
+      - text: did you do
+        correct: true
+        feedback: Did marque le passé, et do veut dire « faire ».
+      - text: did you
+        feedback: "Did marque seulement le passé. Il manque le verbe « faire » : did you do."
+      - text: you did
+        feedback: "Dans une question, did passe devant you, et on ajoute le verbe « faire » : did you do."
+
+  - id: was-and-not
+    type: explanation
+    text: "Avec be, on n’utilise pas did : was ou were passe devant. Was va avec I, he, she et it, et were avec you, we et they. Pour une négation, on dit wasn’t ou weren’t avec be, et didn’t avec les autres verbes."
+    examples:
+      - text: Were you at home?
+        translation: Vous étiez à la maison ?
+      - text: I didn’t call her.
+        translation: Je ne l’ai pas appelée.
+
+  - id: food-good
+    type: gap-choice
+    before: ""
+    after: the food good?
+    translation: La nourriture était bonne ?
+    options:
+      - text: Did
+        feedback: "Good est un adjectif : le verbe est be. La question commence par was."
+      - text: Were
+        feedback: "Be est le bon verbe, mais the food correspond à it : was."
+      - text: Was
+        correct: true
+        feedback: "The food correspond à it : was, placé au début."
+
+  - id: no-museum
+    type: gap-choice
+    before: We
+    after: the museum.
+    translation: Nous n’avons pas visité le musée.
+    options:
+      - text: didn’t visited
+        feedback: "Didn’t porte déjà le passé. Le verbe reste à sa forme de base : visit."
+      - text: didn’t visit
+        correct: true
+        feedback: Après didn’t, le verbe reste à sa forme de base.
+      - text: weren’t visit
+        feedback: Weren’t est une forme de be. Avec visit, la négation se fait avec didn’t.

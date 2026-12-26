@@ -1,0 +1,69 @@
+schema: 1
+id: ask-about-a-trip
+title: Poser des questions sur un voyage
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: trip-words
+    type: explanation
+    text: Trip veut dire « voyage », et stay « loger » ou « rester ». Pour demander si c’était bien, on utilise how, puis be au passé.
+    examples:
+      - text: How were the beaches?
+        translation: C’était comment, les plages ?
+      - text: They stayed with friends.
+        translation: Ils ont logé chez des amis.
+
+  - id: back-from-italy
+    type: dialogue
+    context: Votre voisine Grace rentre d’Italie avec sa famille. Vous la croisez dans la rue, à Édimbourg.
+    lines:
+      - prompt: Demandez-lui comment était son voyage.
+        options:
+          - text: Hi, Grace! How did your trip?
+            feedback: "Il manque un verbe après did : how did your trip go? Le plus simple est d’utiliser be : how was your trip?"
+          - text: Hi, Grace! How was your trip?
+            correct: true
+            feedback: "Your trip correspond à it : was."
+          - text: Hi, Grace! How were your trip?
+            feedback: "Your trip est au singulier : was."
+      - speaker: Grace
+        text: It was wonderful! We went to Rome.
+        translation: C’était merveilleux ! Nous sommes allés à Rome.
+      - prompt: Demandez où ils ont logé.
+        options:
+          - text: Where did you stay?
+            correct: true
+            feedback: Did passe devant you, et stay reste à sa forme de base.
+          - text: Where did you stayed?
+            feedback: "Did porte déjà le passé : le verbe reste à sa forme de base, stay."
+          - text: Where stayed you?
+            feedback: "On ne met pas stayed devant you. On utilise did : where did you stay?"
+      - speaker: Grace
+        text: In a small hotel near the station.
+        translation: Dans un petit hôtel près de la gare.
+      - prompt: Demandez s’ils ont visité le Colisée.
+        options:
+          - text: Were you visit the Colosseum?
+            feedback: "Were et visit ne vont pas ensemble. On utilise did : did you visit."
+          - text: Have you visit the Colosseum?
+            feedback: "Après have, il faudrait un participe passé. Et le voyage est terminé : on dit did you visit."
+          - text: Did you visit the Colosseum?
+            correct: true
+            feedback: Did passe devant you, et visit reste à sa forme de base.
+      - speaker: Grace
+        text: No, we didn’t. The queue was too long!
+        translation: Non. La file d’attente était trop longue !
+      - prompt: Dites que vous voudriez voir ses photos.
+        options:
+          - text: I’d like see your photos.
+            feedback: "Entre I’d like et un verbe, il faut to : I’d like to see."
+          - text: I’d like to see your photos.
+            correct: true
+            feedback: Après I’d like, on met to et le verbe.
+          - text: I’d like to see your photographers.
+            feedback: Photographer veut dire « photographe ». Une photo se dit photo.
+      - speaker: Grace
+        text: Of course! I’ll send you some tonight.
+        translation: Bien sûr ! Je vous en enverrai ce soir.

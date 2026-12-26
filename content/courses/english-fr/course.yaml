@@ -3,7 +3,7 @@ id: english-fr
 title: Anglais
 locale: fr
 targetLanguage: en
-description: Se présenter, voyager, commander au restaurant, faire des achats, parler du passé et utiliser les adverbes
+description: Se présenter, voyager, commander au restaurant, faire des achats, raconter son week-end et utiliser les adverbes
 goal: Se débrouiller au quotidien
 metric: skills
 colors:
@@ -251,7 +251,7 @@ skills:
     theme: past
     level: A2
     requires: [past-simple, questions-do, negation-do]
-    lessons: []
+    lessons: [did-you-go]
   - id: past-continuous
     title: Was et were + -ing
     theme: past
@@ -272,14 +272,14 @@ skills:
     level: A2
     requires: [present-continuous]
     cefrj: [122]
-    lessons: []
+    lessons: [plans-with-going-to]
   - id: will
     title: Will
     theme: future
     level: A2
     requires: [present-simple]
     cefrj: [141]
-    lessons: []
+    lessons: [decide-and-predict]
   - id: present-for-future
     title: Présent en be + -ing pour un projet
     theme: future
@@ -390,6 +390,12 @@ skills:
     level: A2
     requires: [this-that, much-many, comparatives]
     lessons: [at-the-clothes-shop, at-the-market, compare-and-choose, take-it-back]
+  - id: weekend-and-plans
+    title: Raconter son week-end, ses projets
+    theme: situations
+    level: A2
+    requires: [past-simple, past-questions, going-to, will]
+    lessons: [talk-about-the-weekend, ask-about-a-trip, talk-about-plans, make-plans-together]
   - id: superlatives
     title: Superlatif
     theme: comparison
