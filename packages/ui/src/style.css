@@ -1,0 +1,111 @@
+:root {
+  --ink: #23182b;
+  --muted: #62566a;
+  --rule: #d9d2dd;
+  --accent: #0b4f5e;
+  --title: 'Familjen Grotesk Variable', sans-serif;
+  --text: 'Wix Madefor Text Variable', sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; overflow-wrap: break-word; background: #fff; color: var(--ink); font: 1.0625rem/1.45 var(--text); -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--title); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+h1 { font-size: 2.05rem; }
+h2 { font-size: 1.5rem; margin-top: 0.75rem; }
+h3 { font-size: 1.15rem; }
+h1:focus, h2:focus { outline: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #b81f69; outline-offset: 2px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.muted { color: var(--muted); }
+
+.link { align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.primary, .secondary {
+  min-height: 54px; padding: 8px 20px; border-radius: 14px; border: 2px solid var(--accent);
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  font: 600 1.15rem/1.2 var(--title); text-decoration: none; text-align: start;
+}
+.primary { background: var(--accent); color: #fff; }
+.secondary { color: var(--accent); }
+.primary small { font: 500 1rem var(--text); white-space: nowrap; }
+.choices { display: grid; gap: 10px; }
+.secondary:disabled { opacity: 0.45; text-decoration: line-through; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.row > * { flex: 1 1 auto; justify-content: center; }
+.lead { font-size: 1.2rem; }
+.examples { list-style: none; display: grid; gap: 14px; }
+.examples li { border-left: 4px solid var(--accent); padding-left: 14px; display: grid; }
+.examples b { font-size: 1.2rem; }
+.examples span { color: var(--muted); }
+.verdict-box h2 { margin: 0 0 6px; }
+.notation { font-weight: 600; color: var(--accent); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.94rem; color: var(--muted); }
+.key i { display: inline-block; width: 26px; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-right: 7px; }
+.key i.hollow { background: #fff; border: 2px solid var(--ink); }
+
+/* Lines */
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.94rem; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.trace { display: block; overflow: visible; color: var(--line, var(--accent)); }
+.trace path { fill: none; stroke: currentColor; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.trace .thin { stroke-width: 2.5; }
+.trace .base { stroke-width: 4; }
+.trace .late { stroke-width: 7; }
+.trace .dash { stroke-dasharray: 0.28 2; stroke-dashoffset: -0.42; }
+.trace circle { fill: var(--ground, #fff); stroke: currentColor; }
+.trace .dot { stroke: none; }
+.trace .ring { stroke-width: 2; }
+.trace.mark path, .trace.mini path { stroke-width: 7; }
+.trace.mark .thin, .trace.mini .thin { stroke-width: 2.5; }
+.trace.mini .dots { stroke-width: 5; stroke-dasharray: 0.1 7.5; }
+.trace.mark, .trace.mini { flex: none; }
+.trace .node { stroke-width: 5; }
+.trace .goal { fill: currentColor; stroke: none; }
+.trace text { font: 500 0.94rem var(--text); fill: var(--on-ground, var(--ink)); }
+.trace .strong { font-weight: 700; font-size: 1.06rem; }
+.over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.zone { position: relative; margin: 0 -20px; padding: 0 28px; }
+.sentence { font-size: 2.1rem; line-height: 1.62; font-weight: 600; letter-spacing: -0.01em; }
+.gap { display: inline-block; min-width: min(4.6em, 100%); text-align: center; position: relative; }
+.time-space { height: 8.5rem; }
+.choices button { font: 600 1.3rem var(--text); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawn { stroke-dasharray: 1 2; animation: draw 0.9s cubic-bezier(0.5, 0.1, 0.2, 1) both; }
+  .late { animation: appear 0.25s 0.75s both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes appear { from { opacity: 0; } }
+}
+
+/* Chessboard */
+.board-frame { position: relative; margin: 0 -20px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.square { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: #f4f8f9; }
+.square.dark { background: #a9cbd1; }
+.square.movable { touch-action: none; }
+.square:focus-visible { outline-offset: -3px; z-index: 3; }
+.square.selected, .square.last { box-shadow: inset 0 0 0 4px var(--accent); }
+.square.last { box-shadow: inset 0 0 0 2px var(--accent); }
+.square.target::after { content: ''; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: var(--accent); }
+.square.capture::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; border: 4px solid var(--accent); }
+.square.checked::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 4px double #b81f69; }
+.square:has(.dragged) { z-index: 5; }
+.rank, .file { position: absolute; font: 600 0.6875rem/1 var(--text); pointer-events: none; }
+.rank { top: 3px; left: 3px; }
+.file { bottom: 3px; right: 3px; }
+.piece { position: relative; width: 88%; height: 88%; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.piece.white { fill: #fff; }
+.piece.black { fill: var(--ink); }
+.piece .detail { fill: none; }
+.piece .cross { fill: none; stroke-width: 3; }
+.piece .eye { fill: var(--ink); stroke: none; }
+.black .detail { stroke: #f4f8f9; }
+.black .eye { fill: #f4f8f9; }
+.piece.dragged { will-change: transform; pointer-events: none; }
+.board-traces { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.board-traces path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.board-traces .solid path { stroke: var(--accent); stroke-width: 0.13; }
+.board-traces .solid circle { fill: var(--accent); }
+.board-traces .hollow path { stroke: var(--ink); stroke-width: 0.17; }
+.board-traces .hollow .core { stroke: #fff; stroke-width: 0.08; }

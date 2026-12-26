@@ -1,0 +1,37 @@
+import { dayNumber, type Reason } from '@opentrame/progress'
+
+export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`
+
+const dateOf = (day: string) => new Date(`${day}T12:00:00`)
+export const shortDate = (day: string) => dateOf(day).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+
+export function whenIs(day: string, today: string): string {
+  const days = dayNumber(day) - dayNumber(today)
+  if (days <= 0) return 'aujourd’hui'
+  if (days === 1) return 'demain'
+  return days < 7 ? `dans ${days} jours` : `le ${dateOf(day).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`
+}
+
+function whenWas(day: string, today: string): string {
+  const days = dayNumber(today) - dayNumber(day)
+  if (days <= 0) return 'aujourd’hui'
+  return days === 1 ? 'hier' : `il y a ${days} jours`
+}
+
+/** Why this exercise. The sentence only says what the calculation really used. */
+export function explain(reason: Reason, today: string): string {
+  switch (reason.kind) {
+    case 'due':
+      return `Vous l’avez travaillée ${whenWas(reason.lastDay, today)}. La revoir aide à la retenir.`
+    case 'unfinished':
+      return 'Vous avez commencé cette leçon sans la finir.'
+    case 'fragile':
+      return 'Vous avez fait une erreur sur cette notion, ou elle manque encore d’exercices.'
+    case 'start':
+      return 'C’est votre point de départ.'
+    case 'next':
+      return 'C’est la notion suivante de votre parcours.'
+    case 'practice':
+      return `Rien à revoir avant ${whenIs(reason.due, today)}. Vous pouvez vous entraîner si vous le souhaitez.`
+  }
+}

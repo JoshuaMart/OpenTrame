@@ -1,0 +1,36 @@
+{
+  "name": "@opentrame/mobile",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5190",
+    "typecheck": "tsc",
+    "build": "vite build",
+    "android:sync": "pnpm run typecheck && pnpm run build && cap sync android",
+    "android:apk": "pnpm run android:sync && cd android && ./gradlew assembleRelease",
+    "android:install": "adb install -r android/app/build/outputs/apk/release/app-release.apk"
+  },
+  "dependencies": {
+    "@capacitor-community/sqlite": "^9.0.0",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource-variable/wix-madefor-text": "^5.3.1",
+    "@opentrame/chess": "workspace:*",
+    "@opentrame/progress": "workspace:*",
+    "@opentrame/schema": "workspace:*",
+    "@opentrame/ui": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
