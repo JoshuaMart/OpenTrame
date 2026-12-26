@@ -68,6 +68,16 @@ Choisir un chapitre soi-même ne crée aucune réponse. On enregistre seulement 
 
 L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leçon reste `unseen` tant que tous ses exercices n’ont pas été faits, puis prend l’état de sa notion. Une notion réussie à l’évaluation compte comme faite.
 
+## Niveau estimé
+
+**Proposé** (P32). Code : `packages/progress/src/level.ts`. Pour un cours dont les notions ont un `level`.
+
+- Un niveau est **tenu** avec 70 % de réponses justes et deux questions au moins. Avec moins de deux questions, il est inconnu.
+- L’estimation est le plus haut niveau tenu, sans niveau raté en dessous.
+- `lastTest` retrouve le dernier test parmi les réponses enregistrées. Rien de plus n’est stocké : le résultat reste consultable, y compris pour un test fait avant cette version.
+
+**Limite :** le test choisit ses questions pour trouver un point de départ, pas pour mesurer un niveau. Il pose souvent presque toutes ses questions sur un seul niveau.
+
 ## Prochaine séance
 
 **Proposé** (P27). `nextSession` renvoie une liste d’activités :
@@ -105,7 +115,7 @@ L’interface affiche le contenu de la séance et la raison du choix, issus de c
 - Sans Elo saisi, le cours compte ses notions.
 - L’Elo ne change ni les notions ni le prochain exercice.
 
-La même mesure sert au tracé de « Parcours » **et** à la petite ligne d’un cours. Le tracé de l’accueil et de la fin de séance suit le chapitre en cours, en leçons (P28). La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
+Cette mesure sert au tracé de « Épisodes ». La petite ligne de l’accueil suit le chapitre en cours, en leçons (P28). La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
 
 ## Sauvegarde
 

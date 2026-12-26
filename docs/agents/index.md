@@ -4,7 +4,7 @@ Cette section s’adresse aux agents qui écrivent le code. Elle contient ce qui
 
 ## État du projet
 
-**Au 26 décembre 2026 : première application mobile (`apps/mobile`) installée sur le téléphone du mainteneur. Son parcours a été refait ensuite (P26 à P30), testé dans Chrome seulement.** Manquent : tests de niveau et erreurs répétées (P21, P22), leçons pour la plupart des notions d’anglais, réglages, mémoire. Mettre cette ligne à jour à chaque étape franchie.
+**Au 26 décembre 2026 : première application mobile (`apps/mobile`) installée sur le téléphone du mainteneur. Son parcours et son design ont été refaits (P26 à P32, D26). La version « L’histoire » est testée dans Chrome seulement.** Manquent : tests de niveau et erreurs répétées (P21, P22), leçons pour la plupart des notions d’anglais, réglages, mémoire. Mettre cette ligne à jour à chaque étape franchie.
 
 ## Avant de coder
 
@@ -37,7 +37,7 @@ Une information a une seule place. Les autres pages font un lien.
 | Calcul du point de départ | [Modèle de progression](./progression#evaluation-de-depart) |
 | Test de niveau et lacunes en anglais (proposé) | [Niveau et lacunes](./niveau-et-lacunes) |
 | Notation, puzzles, moteur | [Échecs](./echecs) |
-| Traits, couleurs, géométrie | [Design et tracé](./design-trace) |
+| Scènes, traits, couleurs, géométrie | [Design et tracé](./design-trace) |
 
 En cas de contradiction, `decisions.md` l’emporte. Corriger l’autre page dans la même modification.
 
@@ -62,7 +62,7 @@ Quand du code existe pour un format ou un calcul, **le code devient la référen
 |---|---|
 | Cours | `course` |
 | Notion | `skill` |
-| Chapitre | `chapter` |
+| Chapitre, « épisode » à l’écran | `chapter` |
 | Séance | `session` |
 | Leçon | `lesson` |
 | Étape | `step` |

@@ -8,8 +8,9 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 |---|---|
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
 | Test rapide, « Je connais déjà », choix des priorités | Prononciation et écoute |
-| Accueil, parcours par chapitres, liste des cours | Réglages |
+| Accueil, épisodes, liste des cours | Réglages |
 | Leçons d’anglais et d’échecs, dialogues à compléter | Ce que l’application a retenu |
+| Niveau estimé et correction à la fin du test rapide | |
 | Notions acquises ou fragiles, révisions | |
 | Elo saisi à la main, avec sa ligne | |
 | Progression sur le téléphone, avec une copie dans un fichier | |
@@ -24,23 +25,35 @@ pnpm run app:dev
 
 | Écran | Ce qu’on y fait |
 |---|---|
-| **Accueil** | Voir le chapitre en cours et lancer la séance |
-| **Parcours** | Voir tous les chapitres, et en choisir un autre |
-| **Chapitre** | Voir ses leçons, en faire une, ou dire « Je connais déjà » |
+| **Accueil** | Retrouver la scène en cours et lancer la séance |
+| **Épisodes** | Voir tous les épisodes, sa progression, et en choisir un autre |
+| **Épisode** | Voir ses leçons, en faire une, ou dire « Je connais déjà » |
 | **Cours** | Ajouter un cours, en arrêter un, sauvegarder sa progression |
 | **Profs** | Découvrir les professeurs qui écrivent les cours. Absent de la première version |
 | **Exercice** | Répondre, comprendre son erreur, recommencer |
-| **Fin de séance** | Voir ce qui a avancé, puis continuer ou s’arrêter |
+| **Résultat du test** | Voir son niveau estimé et la correction de chaque réponse. On peut y revenir depuis l’accueil |
+| **Fin de séance** | Découvrir la suite de l’histoire, puis continuer ou s’arrêter |
+
+## L’histoire
+
+**Décidé.** On apprend en vivant une histoire. C’est ce qui donne envie de revenir : on veut connaître la suite.
+
+- **En anglais,** vous êtes Camille Martin. Emma, Ben, Grace et d’autres vous parlent, dans vingt situations.
+- **Aux échecs,** vous entrez dans un club. Chaque habitué a son point fort ou son point faible.
+- **Une erreur a une conséquence.** Si vous dites *I’m a dog* au lieu de *I have a dog*, le voisin s’étonne. L’explication en français suit toujours.
+- **À la fin d’un dialogue,** une phrase annonce la suite. Rien n’est perdu si l’on revient dans un mois.
+
+L’histoire a été écrite avec l’IA et n’a pas encore été relue. Un cours sans histoire fonctionne aussi, avec des personnages choisis automatiquement.
 
 ## Les chapitres
 
-**Proposé.** Un cours est découpé en chapitres courts, chacun avec un but.
+**Proposé.** Un cours est découpé en chapitres courts, chacun avec un but. À l’écran, un chapitre est un **épisode**.
 
 - **En anglais,** un but est une situation : se présenter, prendre le train, commander au restaurant. Le chapitre contient les règles utiles, puis les dialogues qui s’en servent.
 - **Aux échecs,** chaque notion est un chapitre.
 - Les notions qui ne servent à aucune situation sont dans « Pour aller plus loin », par thème.
 
-La ligne de l’accueil suit le chapitre en cours. Chaque leçon la fait donc avancer. Le chemin complet se trouve dans « Parcours ».
+La petite ligne de l’accueil suit l’épisode en cours. Chaque leçon la fait donc avancer. Le chemin complet se trouve dans « Épisodes ».
 
 On peut changer de chapitre à tout moment. Le chapitre choisi devient celui de l’accueil.
 
@@ -52,7 +65,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui de 
 
 **Décidé :** il doit rester clair avec un seul cours comme avec six.
 
-- Le cours du moment est affiché en grand, avec son chapitre et **une seule action**.
+- Le cours du moment est affiché en grand, avec sa scène et **une seule action**.
 - Les autres cours tiennent sur une ligne chacun. Toucher une ligne met ce cours en grand.
 - Avec un seul cours, rien ne laisse penser qu’il en manque un.
 - Une phrase dit ce que contient la séance, et pourquoi.
@@ -69,4 +82,5 @@ Le parcours du premier usage est décrit dans [Premier lancement](./premier-lanc
 
 - Avec six cours, l’accueil est long et l’ordre n’est pas modifiable.
 - Une règle a souvent trois exercices. Les mêmes questions reviennent donc en révision, tant que d’autres ne sont pas écrites.
-- Le nouveau parcours n’a pas encore été essayé sur un téléphone, ni par un vrai débutant.
+- L’histoire n’a pas encore été essayée sur un téléphone, ni par un vrai débutant.
+- Les leçons de règles sont peu mises en scène : un visage, mais pas de situation.

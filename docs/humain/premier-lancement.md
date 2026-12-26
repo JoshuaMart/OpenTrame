@@ -4,7 +4,7 @@
 
 ## Le déroulé
 
-1. **Choisir un cours**, un seul pour commencer. Chaque cours a sa carte, à ses couleurs.
+1. **Choisir un cours**, un seul pour commencer. Dans chaque carte, quelqu’un vous parle déjà.
 2. **Choisir son point de départ** (voir ci-dessous).
 3. **Faire une première leçon.** Elle s’ouvre tout de suite.
 
@@ -20,19 +20,19 @@ La même question revient à chaque cours ajouté : on peut débuter en échecs 
 | **J’ai déjà des bases** | Quelques bases, sans savoir où l’on en est | Un test de dix questions au plus, puis un chapitre conseillé |
 | **Selon votre besoin** | Un voyage, un repas, une difficulté précise | On choisit un [chapitre](./application#les-chapitres), qui commence tout de suite |
 
-En anglais, on peut aussi choisir des thèmes prioritaires, comme les adverbes, depuis « Parcours ». Le dernier choix fait, chapitre ou thèmes, passe en premier.
+En anglais, on peut aussi choisir des thèmes prioritaires, comme les adverbes, depuis « Épisodes ». Le dernier choix fait, chapitre ou thèmes, passe en premier.
 
 Aucun choix n’est définitif : on peut refaire le test ou changer de chapitre plus tard.
 
 ## Le test rapide
 
-- **Courte :** cinq minutes au plus, et on peut l’arrêter à tout moment.
-- **Adaptée :** plus difficile après une bonne réponse, plus facile après une erreur.
+- **Court :** cinq minutes au plus, et on peut l’arrêter à tout moment.
+- **Adapté :** plus difficile après une bonne réponse, plus facile après une erreur.
 - **Honnête :** un bouton « Je ne sais pas » évite de deviner.
 - **Sans correction en cours de route :** l’explication d’une question donnerait la réponse de la suivante.
-- **Utile :** le résultat donne d’abord un chapitre où commencer, puis les notions réussies et celles à travailler. Pas de note.
+- **Clair à la fin :** le nombre de réponses justes, un niveau estimé, l’épisode où commencer, puis chaque réponse avec sa correction. Les erreurs sont en premier.
 
-Il ne dit pas « vous êtes B1 » : dix questions ne suffisent pas. Voir [Niveau et lacunes](./niveau).
+**Le niveau est une estimation, et l’écran le dit.** Un niveau trop peu testé est marqué « non testé ». Dix questions ne suffisent pas pour être sûr, voir [Niveau et lacunes](./niveau). Aux échecs, le test ne donne ni niveau ni Elo.
 
 ### Anglais
 

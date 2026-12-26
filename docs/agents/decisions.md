@@ -15,7 +15,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D7 | 2026-12-25 | Contributeurs et professeurs mis en avant selon leurs contributions | Donner envie de contribuer |
 | D8 | 2026-12-25 | Gamification facultative | Le but est de progresser |
 | D9 | 2026-12-25 | Accueil valable pour un ou plusieurs cours | Tout le monde ne suit pas les deux matières |
-| D10 | 2026-12-25 | Design : maquette D, « Tracé » | Préférée à A, B et C |
+| D10 | 2026-12-25 | Design : maquette D, « Tracé ». **Ambiance remplacée par D26** | Préférée à A, B et C |
 | D11 | 2026-12-25 | Nom : OpenTrame | Évoque la trame d’un cours |
 | D12 | 2026-12-25 | Documentation VitePress dans `docs/`, sections humaine et agents | Éviter les écarts entre sessions |
 | D13 | 2026-12-25 | Nouveau projet plutôt que contribution à Adaptive Learner ou LibreLingo | Interfaces jugées rédhibitoires |
@@ -31,6 +31,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D23 | 2026-12-26 | L’apprenant choisit ses difficultés par thème. Elles passent après les révisions du jour, avant le reste | Première des trois sources de P22. Les deux autres restent proposées |
 | D24 | 2026-12-26 | Leçons d’anglais par situations (vie courante, voyage), avec les notions dont elles ont besoin. A1 et A2 d’abord | Choix du mainteneur. Une règle s’apprend mieux quand elle sert tout de suite |
 | D25 | 2026-12-26 | Étape `dialogue` : répliques à choisir, sans IA | Première brique des situations. L’écoute pourra s’y ajouter |
+| D26 | 2026-12-26 | Design et parcours : maquette « L’histoire ». Personnages, scènes, suite à découvrir. Niveau estimé et correction à la fin du test rapide | Choisie parmi trois. L’essai sur téléphone était jugé « confus et froid », sans « envie de revenir », et le test ne montrait ni le niveau ni les erreurs |
 
 ## Proposé
 
@@ -63,11 +64,13 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P25 | Un contenu créé par l’IA pour un utilisateur ne rend jamais une notion acquise, et n’explique aucune règle de grammaire | Lui faire confiance : une réponse attendue peut être fausse |
 | P26 | Parcours découpé en [chapitres](./progression#chapitres), calculés depuis `requires` et les dialogues | Une liste de 35 notions. Un champ `chapters` dans le format : à écrire et à tenir à jour |
 | P27 | Une [séance](./progression#prochaine-seance) mêle au plus quatre révisions et une leçon. Remplace P20 | Les révisions d’abord, seules : à une séance par jour, la simulation donnait 7 notions vues en 30 jours, contre 22 |
-| P28 | L’accueil montre le chapitre en cours, « Parcours » montre l’objectif complet | Une ligne vers les 35 notions : une leçon ne la faisait pas bouger |
+| P28 | L’accueil montre le chapitre en cours, « Épisodes » montre l’objectif complet | Une ligne vers les 35 notions : une leçon ne la faisait pas bouger |
 | P29 | Première ouverture sans visite guidée ni questionnaire : un cours, un départ, une leçon. Voir [sources](./recherche-ui-ux#parcours-utilisateur) | Trois écrans de présentation |
 | P30 | Le dernier choix de l’apprenant, chapitre ou thèmes prioritaires, passe en premier. Précise D23 | Un ordre fixe : le chapitre que l’on vient de choisir attendrait |
+| P31 | L’histoire est dans l’application (`apps/mobile/src/stories.ts`), pas dans les cours | L’ajouter au format : à décider avant l’éditeur, pour que la communauté puisse en écrire |
+| P32 | Le test rapide estime le plus haut niveau tenu : 70 % de réussite, deux questions au moins. Voir [Niveau estimé](./progression#niveau-estime) | Attendre la relecture d’un professeur, comme prévu avant D26 |
 
-P26 à P30 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions »). Ils restent « Proposé » jusqu’à son essai sur téléphone.
+P26 à P32 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 
 ## Ouvert
 

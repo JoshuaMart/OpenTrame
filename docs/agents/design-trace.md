@@ -1,8 +1,25 @@
 # Design et tracé
 
-**Décidé** (D10) : direction de la maquette D. Le détail ci-dessous est à reprendre, sauf mention contraire.
+**Décidé** (D26) : direction « L’histoire », <a href="/maquette/histoire.html" target="_blank" rel="noreferrer">maquette</a>. Les traits de la maquette D (D10) restent pour la progression, les temps et les coups.
 
-Référence visuelle : <a href="/maquette/d-trace.html" target="_blank" rel="noreferrer">maquette D</a>. Règles et sources : [recherche UI/UX](./recherche-ui-ux).
+## Scènes
+
+Code : `packages/ui/src/story.tsx` (dessins) et `apps/mobile/src/stories.ts` (textes). `staging.ts` relie les deux aux cours.
+
+| Élément | Règle |
+|---|---|
+| Lieu (`Place`) | Un fond, un décor derrière, un décor devant. Aucun fichier d’image |
+| Personnage (`Look`) | Assemblé : peau, cheveux, haut, lunettes, barbe. `lookOf(nom)` en donne un, toujours le même, à un cours sans histoire |
+| Humeur (`Mood`) | `talk` : il parle. `grin` : juste. `huh` : faux. `smile` : il attend |
+| Bulle | Du vrai texte, jamais dans le dessin. Elle pousse le personnage vers le bas |
+
+**Réactions aux erreurs** (`reactions`) : une phrase par mauvaise réponse, quand l’erreur peut vraiment être mal comprise ou reprise avec douceur. Jamais de moquerie envers l’apprenant. Sinon, une phrase neutre (`puzzled`). L’explication de la leçon s’affiche toujours en dessous.
+
+`stories.test.ts` échoue si une leçon change et que l’histoire ne correspond plus : épisode, scène ou réponse introuvable. Corriger alors `stories.ts`.
+
+## Référence des traits
+
+Maquette D : <a href="/maquette/d-trace.html" target="_blank" rel="noreferrer">maquette D</a>. Règles et sources : [recherche UI/UX](./recherche-ui-ux).
 
 ## Sens des traits
 
@@ -13,7 +30,7 @@ Référence visuelle : <a href="/maquette/d-trace.html" target="_blank" rel="nor
 | Fin, avec anneaux | À voir, un anneau par notion ou par leçon. Sans anneau au-delà de 15 : ils se touchent |
 | Creux | Réponse adverse aux échecs |
 
-Ne pas réutiliser un trait pour un autre sens. Le tireté veut déjà dire « fragile », donc pas « prévu » ou « facultatif ». La légende reste visible à l’accueil.
+Ne pas réutiliser un trait pour un autre sens. Le tireté veut déjà dire « fragile », donc pas « prévu » ou « facultatif ». La légende est dans « Épisodes ».
 
 ## Fonctions de la maquette
 
@@ -34,12 +51,18 @@ Le script intégré à la maquette contient un objet `Trace`. S’en servir comm
 
 | Rôle | Valeur |
 |---|---|
-| Texte | `#23182b` |
-| Texte secondaire | `#62566a` |
-| Filet | `#d9d2dd` |
-| Fond d’exercice | `#ffffff` |
+| Fond | `#1b2350` |
+| Panneau, bouton secondaire | `#323c78` |
+| Texte | `#ffffff` |
+| Texte secondaire | `#cbd1f2` |
+| Action principale, traits | `#ffc93c`, texte `#1b1030` |
+| Réplique à choisir, erreur | `#ff8066`, texte `#1b1030` |
+| Juste | `#5fd6a0`, texte `#1b1030` |
+| Coups sur l’échiquier | `#4a3fd0`, l’échiquier reste clair |
 
-Chaque cours fournit quatre couleurs, définies dans le [format des cours](./format-cours#le-cours) :
+Les couleurs des lieux sont dans `story.tsx`.
+
+**L’application n’utilise plus les couleurs des cours** depuis D26 : le lieu et les personnages distinguent les cours. Elles restent dans le format. Chaque cours fournit quatre couleurs, définies dans le [format des cours](./format-cours#le-cours) :
 
 | Cours | `background` | `line` | `text` | `lineOnWhite` |
 |---|---|---|---|---|
@@ -67,12 +90,12 @@ La maquette les charge depuis Google Fonts. L’application doit les inclure pou
 
 | Cours suivis | Affichage |
 |---|---|
-| 0 | « Que voulez-vous apprendre ? » et une carte par cours, à ses couleurs |
-| 1 | Le chapitre en cours, une ligne vers tout le parcours, et un lien discret « Ajouter un cours » |
-| 2 ou plus | Le chapitre du cours actif en grand, les autres cours en une ligne |
+| 0 | « Que voulez-vous apprendre ? » et une carte par cours, avec son personnage |
+| 1 | La scène du chapitre en cours, le niveau ou l’Elo, et un lien discret « Ajouter un cours » |
+| 2 ou plus | La scène du cours actif en grand, les autres cours en une ligne |
 
 Un cours jamais commencé n’affiche ni date ni progression passée.
 
 ## Non vérifié
 
-La maquette a été testée dans Chrome uniquement, de 360 à 1 280 px. Le mode sombre n’a pas été conçu.
+L’application a été testée dans Chrome, à 360 et 384 px, et avec un texte à 200 %. Pas encore sur téléphone avec ce design. Il n’y a qu’un thème, foncé.

@@ -1,12 +1,12 @@
 # Niveau et lacunes (anglais)
 
-**Les deux tests et les erreurs répétées sont proposés, pas codés** (P21, P22). La liste des notions et le choix des priorités sont faits (D22, D23). Le test actuel (`placement.ts`) cherche seulement un point de départ dans un cours, voir [Progression](./progression#evaluation-de-depart).
+**Les deux tests et les erreurs répétées sont proposés, pas codés** (P21, P22). La liste des notions et le choix des priorités sont faits (D22, D23). Le test actuel (`placement.ts`) cherche un point de départ dans un cours, voir [Progression](./progression#evaluation-de-depart). Il affiche aussi un [niveau estimé](./progression#niveau-estime) (D26, P32).
 
 ## Trois tests, trois questions
 
 | Test | Répond à | Questions | Résultat |
 |---|---|---|---|
-| **Rapide** (existe) | Par où commencer ce cours ? | 10 au plus | Une notion |
+| **Rapide** (existe) | Par où commencer ce cours ? | 10 au plus | Un épisode, un niveau estimé et la correction |
 | **Court** | Quel est mon niveau, à peu près ? | 20, environ 8 min | Une fourchette : « entre A2 et B1 » |
 | **Complet** | Quel est mon niveau, et où sont mes lacunes ? | 60, environ 30 min, en plusieurs fois | Un niveau estimé, puis un résultat par thème |
 
@@ -58,7 +58,7 @@ Repère : EF SET présente son [test de 20 questions](https://www.efset.org/quic
 4. Test court, puis test complet.
 5. Difficulté corrigée avec de vraies réponses, si des utilisateurs acceptent de les partager. À décider à ce moment.
 
-Une relecture par un professeur est nécessaire avant d’afficher un niveau.
+Une relecture par un professeur est nécessaire avant de donner un niveau sans réserve. Le test rapide en affiche un depuis D26 : l’écran dit que c’est une estimation, sur combien de questions, et que les niveaux du cours ne sont pas relus.
 
 ## Sources pour les niveaux
 

@@ -10,7 +10,7 @@
 | **Durée** | Environ 8 minutes | Environ 30 minutes, en plusieurs fois |
 | **Résultat** | Une fourchette : « entre A2 et B1 » | Un niveau estimé, et un résultat par thème |
 
-Le **test rapide** déjà présent est différent : il cherche seulement par où commencer un cours.
+Le **test rapide** déjà présent est différent : il cherche surtout par où commencer un cours. Il donne aussi un niveau estimé, moins fiable que ces deux tests.
 
 ## Pourquoi plus de dix questions ?
 

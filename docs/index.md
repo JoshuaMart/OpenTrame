@@ -19,7 +19,7 @@ features:
     details: Les règles, formats et pièges à connaître avant d’écrire du code.
     link: /agents/
   - title: Maquette
-    details: L’aspect visé pour l’application, l’éditeur et les profils.
-    link: /maquette/d-trace.html
+    details: L’aspect de l’application : trois directions, « L’histoire » est retenue.
+    link: /maquette/histoire.html
     target: _blank
 ---
