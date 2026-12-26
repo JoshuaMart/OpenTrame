@@ -1,0 +1,78 @@
+schema: 1
+id: queen-and-support
+title: La dame et son soutien
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: protected-queen
+    type: chess-explanation
+    fen: 3k4/8/2P5/8/6Q1/8/6PP/6K1 w - - 0 1
+    arrows: [g4d7, c6d7]
+    text: "Placée juste à côté du roi, la dame lui prend presque toutes ses cases. Mais elle doit être protégée, sinon le roi la prend. Ici, le pion c6 protège la case d7 : la dame peut y mater."
+
+  - id: bishop-from-afar
+    # Position : Lichess, puzzle 1x3J2, licence CC0
+    type: chess-line
+    prompt: Les Blancs jouent et matent en un coup.
+    fen: 2r2rk1/1p2bppp/p2np3/8/3Q4/1P3P2/5PKP/B7 w - - 0 22
+    goal: mate
+    hints:
+      - Quelle pièce blanche peut soutenir la dame de loin ?
+      - Votre fou a1 et votre dame visent la même case, à côté du roi.
+    moves:
+      - play: d4g7
+        mistakes:
+          - moves: [d4d6]
+            feedback: Le fou e7 reprend. Vous donnez la dame contre un cavalier.
+          - moves: [d4f6]
+            feedback: Le pion g7 ou le fou e7 peut prendre votre dame.
+          - moves: [d4e4, d4c4]
+            feedback: Le cavalier d6 peut prendre votre dame. Un pion reprend, mais vous perdez la dame contre un cavalier.
+          - moves: [d4d5, d4h4, d4c5]
+            feedback: Les Noirs peuvent prendre votre dame, sans rien donner en échange.
+        fallback: Votre dame et votre fou a1 étaient sur la même diagonale, et visaient la case g7.
+    success: Le fou a1 protège la dame en g7. Le roi ne peut ni la prendre ni s’échapper.
+
+  - id: long-diagonal
+    # Position : Lichess, puzzle 19aHD, licence CC0
+    type: chess-line
+    prompt: Les Blancs jouent et matent en un coup.
+    fen: r2r3k/1p4p1/p3p2p/8/P3Q3/2q5/5PPP/1B2nR1K w - - 0 29
+    goal: mate
+    hints:
+      - Votre fou b1 est derrière votre dame, sur la même diagonale.
+      - Suivez cette diagonale jusqu’au bout. Où est le roi noir ?
+    moves:
+      - play: e4h7
+        mistakes:
+          - moves: [e4g6]
+            feedback: Votre dame est sur la bonne diagonale, mais elle s’arrête une case trop tôt. Vous pouviez mater.
+          - moves: [f1e1]
+            feedback: Vous prenez un cavalier, mais vous pouviez mater tout de suite.
+          - moves: [e4e1]
+            feedback: Les Noirs peuvent échanger les dames en e1. Vous pouviez mater tout de suite.
+          - moves: [e4d5, e4f5]
+            feedback: Le pion e6 peut prendre votre dame.
+        fallback: Votre fou b1 soutenait votre dame sur la diagonale qui mène à la case h7.
+    success: Le fou b1 protège la dame en h7. Le roi ne peut pas la prendre, et elle garde la case g8.
+
+  - id: knight-support
+    # Position : Lichess, puzzle 0yRN4, licence CC0
+    type: chess-line
+    prompt: Les Noirs menacent de mater. Les Blancs jouent et matent en un coup.
+    fen: 7k/2p4p/3p1N1b/p1pPp2P/2P5/3Q3R/4KP2/2q3r1 w - - 8 32
+    goal: mate
+    hints:
+      - Quelles cases votre cavalier f6 garde-t-il près du roi ?
+      - Votre dame peut-elle arriver sur l’une de ces cases ?
+    moves:
+      - play: d3h7
+        mistakes:
+          - moves: [f6h7]
+            feedback: Le cavalier prend le pion, mais il ne donne pas échec. Les Noirs jouent Df1+, prennent votre dame, et c’est vous qui êtes mat.
+          - moves: [d3g6]
+            feedback: Vous n’avez pas donné échec. Les Noirs jouent Dd1, et c’est vous qui êtes mat.
+        fallback: Votre cavalier f6 gardait la case h7, juste à côté du roi. Votre dame pouvait y prendre le pion.
+    success: Le cavalier f6 protège la dame en h7 et garde aussi la case g8.

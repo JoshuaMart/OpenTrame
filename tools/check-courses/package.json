@@ -6,7 +6,8 @@
   "type": "module",
   "dependencies": {
     "@opentrame/chess": "workspace:*",
-    "@opentrame/schema": "workspace:*"
+    "@opentrame/schema": "workspace:*",
+    "chess.js": "^1.4.0"
   },
   "devDependencies": {
     "stockfish": "^19.0.2"

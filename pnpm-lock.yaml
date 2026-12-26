@@ -190,6 +190,9 @@ importers:
       '@opentrame/schema':
         specifier: workspace:*
         version: link:../../packages/schema
+      chess.js:
+        specifier: ^1.4.0
+        version: 1.4.0
     devDependencies:
       stockfish:
         specifier: ^19.0.2

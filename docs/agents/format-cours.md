@@ -1,6 +1,6 @@
 # Format des cours
 
-**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (quarante-trois depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
+**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (cinquante depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
 
 ## Où sont les choses
 
@@ -19,6 +19,7 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 |---|---|
 | `pnpm run courses:check` | Contrôle tous les cours, avec le fichier et la ligne de chaque erreur |
 | `pnpm run courses:facts back-rank` | Liste la meilleure réponse à chaque mauvais coup d’une leçon d’échecs |
+| `pnpm run courses:puzzles fork 12 900 14` | Propose des positions de Lichess, voir [Échecs](./echecs#puzzles-lichess) |
 | `pnpm run check` | Types, tests et cours. **À lancer avant tout commit** |
 
 ## Types d’étapes

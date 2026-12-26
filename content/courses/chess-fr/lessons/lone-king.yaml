@@ -1,0 +1,77 @@
+schema: 1
+id: lone-king
+title: Mater un roi seul
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: beware-stalemate
+    type: chess-explanation
+    fen: 7k/5Q2/8/8/8/8/8/K7 b - - 0 1
+    text: "C’est aux Noirs de jouer. Le roi n’est pas en échec, mais il n’a plus aucune case : c’est pat, et la partie est nulle. Quand vous gagnez largement, vérifiez avant chaque coup que l’adversaire pourra encore jouer, sauf si vous le matez."
+
+  - id: king-and-rook
+    type: chess-line
+    prompt: Les Blancs jouent et matent en un coup.
+    fen: 4k3/8/4K3/8/8/8/8/R7 w - - 0 1
+    goal: mate
+    hints:
+      - Quelles cases votre roi interdit-il au roi noir ?
+      - Il ne reste que la 8e rangée.
+    moves:
+      - play: a1a8
+        mistakes:
+          - moves: [e6d5, e6e5, e6f5, e6d6, e6f6]
+            feedback: Votre roi gardait les cases d7, e7 et f7. Il ne les garde plus toutes, et le roi noir peut sortir.
+        fallback: Votre roi gardait les cases d7, e7 et f7. Votre tour pouvait donner échec sur la 8e rangée.
+    success: Votre roi garde d7, e7 et f7, et votre tour attaque toute la 8e rangée.
+
+  - id: king-and-queen
+    type: chess-line
+    prompt: Les Blancs jouent et matent en un coup. Attention au pat.
+    fen: 4k3/8/4K3/8/3Q4/8/8/8 w - - 0 1
+    goal: mate
+    hints:
+      - Le roi noir doit être en échec, sinon ce n’est pas un mat.
+      - Votre roi garde déjà d7, e7 et f7. Attaquez la 8e rangée de loin.
+    moves:
+      - play: d4h8
+        mistakes:
+          - moves: [d4d6, d4f6]
+            feedback: "Le roi noir n’est pas en échec et n’a plus aucun coup : c’est pat, et la partie est nulle."
+          - moves: [d4d8]
+            feedback: Le roi prend votre dame. Il ne reste que les deux rois, et la partie est nulle.
+          - moves: [d4d7, d4a4]
+            feedback: C’est un échec, mais le roi peut aller en f8.
+        fallback: Votre roi gardait les cases d7, e7 et f7. Votre dame pouvait donner échec sur la 8e rangée, de loin.
+    success: "Votre roi garde d7, e7 et f7, et votre dame attaque toute la 8e rangée. Le roi est en échec : c’est un mat, pas un pat."
+
+  - id: two-rooks
+    type: chess-line
+    prompt: Les Blancs jouent et matent en deux coups.
+    fen: 8/4k3/R7/1R6/8/8/8/6K1 w - - 0 1
+    goal: mate
+    hints:
+      - La tour a6 interdit toute la 6e rangée au roi.
+      - Avec l’autre tour, repoussez le roi vers la 8e rangée.
+    moves:
+      - play: b5b7
+        mistakes:
+          - moves: [a6a7]
+            feedback: C’est un échec, mais cette tour gardait la 6e rangée. Le roi peut maintenant y aller.
+          - moves: [b5e5]
+            feedback: C’est un échec, mais le roi peut rester sur la 7e rangée, en d7 ou en f7.
+          - moves: [a6d6, a6e6, a6f6]
+            feedback: Le roi peut prendre votre tour.
+        fallback: La tour a6 gardait la 6e rangée. L’autre tour pouvait donner échec sur la 7e.
+        reply: e7d8
+        after: Le roi est sur la dernière rangée, et la tour b7 lui interdit la 7e.
+      - play: a6a8
+        mistakes:
+          - moves: [b7b8]
+            feedback: C’est un échec, mais cette tour gardait la 7e rangée. Le roi peut y revenir.
+          - moves: [b7c7, b7d7, b7e7]
+            feedback: Le roi peut prendre votre tour.
+        fallback: La tour b7 gardait la 7e rangée. L’autre tour pouvait donner échec sur la 8e.
+    success: Une tour garde une rangée pendant que l’autre donne échec sur la suivante. Le roi recule, jusqu’au mat.

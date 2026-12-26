@@ -4,12 +4,12 @@
 
 ## Ce qu’il faut travailler
 
-| Volet | Exemple |
-|---|---|
-| **Tactique** | Pièces en prise, fourchettes, clouages, mats simples |
-| **Finales** | Roi et pion contre roi |
-| **Ouvertures** | Occuper le centre, protéger son roi |
-| **Stratégie** | Faire un plan. Utile plus tard |
+| Volet | Exemple | État |
+|---|---|---|
+| **Tactique** | Pièces en prise, mats simples, fourchettes, mat du couloir, clouages | **Prêt** pour 500 à 800 Elo |
+| **Finales** | Roi et pion contre roi | À écrire |
+| **Ouvertures** | Occuper le centre, protéger son roi | À écrire |
+| **Stratégie** | Faire un plan. Utile plus tard | À écrire |
 
 Les leçons ne suffisent pas. Il faut aussi jouer de vraies parties et comprendre ses erreurs. **Proposé :** continuer à jouer sur Lichess ou Chess.com, et ajouter l’analyse de ses parties après la première version.
 
@@ -22,6 +22,8 @@ Les leçons ne suffisent pas. Il faut aussi jouer de vraies parties et comprendr
 ## D’où viennent les puzzles
 
 [Lichess](https://database.lichess.org/#puzzles) partage plus de six millions de puzzles, classés par difficulté et par thème. Ils sont libres de droits. Les explications restent à écrire : c’est là qu’OpenTrame apporte quelque chose.
+
+Une commande choisit des positions faciles et bien notées, et ne garde que celles qui ont une seule bonne réponse. Le cours en utilise 18. Les plus élémentaires, comme le mat avec deux tours, sont composées pour le cours.
 
 ## Mesurer son niveau
 

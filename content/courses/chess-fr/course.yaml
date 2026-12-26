@@ -23,12 +23,20 @@ skills:
   - id: hanging-pieces
     title: Pièces en prise
     theme: tactics
-    lessons: [free-piece]
+    lessons: [free-piece, count-the-guards]
+  - id: basic-mates
+    title: Mats simples
+    theme: tactics
+    lessons: [queen-and-support, lone-king]
   - id: forks
     title: Fourchettes
     theme: tactics
-    lessons: [two-targets]
+    lessons: [two-targets, fork-with-any-piece]
   - id: back-rank-mate
     title: Mat du couloir
     theme: tactics
-    lessons: [back-rank]
+    lessons: [back-rank, break-the-guard]
+  - id: pins
+    title: Clouages
+    theme: tactics
+    lessons: [pin-a-piece, use-a-pin]
