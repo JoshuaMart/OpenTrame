@@ -1,0 +1,101 @@
+schema: 1
+id: bored-or-boring
+title: "Bored ou boring ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: feel-or-cause
+    type: explanation
+    text: "Bored et boring viennent du même mot. En -ing, c’est ce qui ennuie, une chose ou quelqu’un. En -ed, c’est la personne qui s’ennuie."
+    examples:
+      - text: "This film is boring."
+        translation: "Ce film est ennuyeux."
+      - text: "I’m bored."
+        translation: "Je m’ennuie."
+
+  - id: dull-job
+    type: gap-choice
+    before: "My job is"
+    after: "."
+    translation: "Mon travail est ennuyeux."
+    options:
+      - text: "bored"
+        feedback: "Un travail ne ressent rien, il ennuie : my job is boring."
+      - text: "boring"
+        correct: true
+        feedback: "C’est le travail qui vous ennuie, donc -ing."
+      - text: "bore"
+        feedback: "Bore est un verbe, « ennuyer ». Après is, il faut un adjectif : my job is boring."
+
+  - id: nothing-to-do
+    type: gap-choice
+    before: ""
+    after: ". Can we go out?"
+    translation: "Je m’ennuie. On peut sortir ?"
+    options:
+      - text: "I’m boring"
+        feedback: "Là, vous dites que vous êtes quelqu’un d’ennuyeux ! Pour l’ennui que vous ressentez : I’m bored."
+      - text: "I bore me"
+        feedback: "« Je m’ennuie » ne se traduit pas mot à mot. C’est be, puis bored : I’m bored."
+      - text: "I’m bored"
+        correct: true
+        feedback: "C’est ce que vous ressentez, donc -ed."
+
+  - id: pairs
+    type: words
+    text: "D’autres mots marchent de la même façon : -ing pour ce qui provoque, -ed pour la personne qui ressent."
+    words:
+      - text: "exciting"
+        translation: "passionnant, palpitant"
+      - text: "excited"
+        translation: "impatient, ravi"
+        note: "En général plus positif que « excité » : on est excited avant un voyage ou un concert."
+      - text: "tiring"
+        translation: "fatigant"
+      - text: "interested"
+        translation: "intéressé"
+        note: "Suivi de in : interested in music."
+
+  - id: music-fan
+    type: gap-choice
+    before: "She’s"
+    after: "music."
+    translation: "Elle s’intéresse à la musique."
+    options:
+      - text: "interesting in"
+        feedback: "Interesting, c’est « intéressante ». Pour ce qu’elle ressent : she’s interested in music."
+      - text: "interested in"
+        correct: true
+        feedback: "Interested, puis in."
+      - text: "interested to"
+        feedback: "Devant un nom, interested prend in : she’s interested in music."
+
+  - id: long-day
+    type: gap-choice
+    before: "It was a"
+    after: "day."
+    translation: "C’était une journée fatigante."
+    options:
+      - text: "tiring"
+        correct: true
+        feedback: "C’est la journée qui fatigue, donc -ing."
+      - text: "tired"
+        feedback: "La journée n’est pas fatiguée, vous oui : it was a tiring day."
+      - text: "tire"
+        feedback: "Tire est un verbe, « fatiguer ». Devant day, il faut un adjectif : a tiring day."
+
+  - id: cant-wait
+    type: gap-choice
+    before: "I’m really"
+    after: "about the concert!"
+    translation: "J’ai vraiment hâte d’être au concert !"
+    options:
+      - text: "exciting"
+        feedback: "C’est le concert qui est exciting. Vous, vous êtes excited : I’m really excited."
+      - text: "excite"
+        feedback: "Excite est un verbe. Après I’m, il faut un adjectif : I’m excited."
+      - text: "excited"
+        correct: true
+        feedback: "C’est ce que vous ressentez, donc -ed."

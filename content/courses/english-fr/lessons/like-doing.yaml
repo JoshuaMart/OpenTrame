@@ -1,0 +1,81 @@
+schema: 1
+id: like-doing
+title: "Dire ce qu’on aime faire"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: like-and-ing
+    type: explanation
+    text: "Après like, love et enjoy, le verbe qui suit prend -ing. Like to et love to se disent aussi, surtout aux États-Unis. Avec enjoy, c’est toujours -ing."
+    examples:
+      - text: "I like cooking."
+        translation: "J’aime cuisiner."
+      - text: "Do you enjoy working here?"
+        translation: "Ça vous plaît de travailler ici ?"
+
+  - id: music-at-night
+    type: gap-choice
+    before: "I enjoy"
+    after: "to music in the evening."
+    translation: "J’aime bien écouter de la musique le soir."
+    options:
+      - text: "to listen"
+        feedback: "To irait après like, pas après enjoy : I enjoy listening."
+      - text: "listen"
+        feedback: "Il manque -ing : I enjoy listening."
+      - text: "listening"
+        correct: true
+        feedback: "Enjoy, puis -ing, toujours."
+
+  - id: work-at-home
+    type: gap-choice
+    before: "She"
+    after: "at home."
+    translation: "Elle aime travailler chez elle."
+    options:
+      - text: "likes working"
+        correct: true
+        feedback: "Le -s de she va sur like, et work prend -ing."
+      - text: "like working"
+        feedback: "Avec she, like prend un -s : she likes working."
+      - text: "likes work"
+        feedback: "Deux verbes ne se suivent pas ainsi. Le second prend -ing : she likes working."
+
+  - id: live-in-manchester
+    type: gap-choice
+    before: "Do you like"
+    after: "in Manchester?"
+    translation: "Ça vous plaît de vivre à Manchester ?"
+    options:
+      - text: "live"
+        feedback: "Live ne peut pas suivre like tel quel : do you like living."
+      - text: "living"
+        correct: true
+        feedback: "Live perd son e devant -ing : living."
+      - text: "to living"
+        feedback: "To ou -ing, mais pas les deux : do you like living."
+
+  - id: like-or-would-like
+    type: explanation
+    text: "I like parle de vos goûts, en général. I’d like parle d’une envie, là, maintenant ou bientôt. Il est suivi de to, sans -ing."
+    examples:
+      - text: "I like watching films."
+        translation: "J’aime regarder des films."
+      - text: "I’d like to watch a film tonight."
+        translation: "J’aimerais regarder un film ce soir."
+
+  - id: go-home-now
+    type: gap-choice
+    before: "I’d like"
+    after: "home now."
+    translation: "J’aimerais rentrer chez moi maintenant."
+    options:
+      - text: "going"
+        feedback: "-ing va avec I like, pour vos goûts. Avec I’d like, c’est to : I’d like to go."
+      - text: "to go"
+        correct: true
+        feedback: "I’d like, puis to."
+      - text: "go"
+        feedback: "Il manque to : I’d like to go."

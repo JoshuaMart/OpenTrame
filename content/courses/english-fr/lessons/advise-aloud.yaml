@@ -1,0 +1,35 @@
+schema: 1
+id: advise-aloud
+title: "Conseiller à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: whats-wrong-aloud
+    type: speaking
+    context: "Un ami n’a pas l’air bien."
+    text: "You look sad. What’s wrong?"
+    translation: "Vous avez l’air triste. Qu’est-ce qui ne va pas ?"
+    tip: "Le w de wrong ne s’entend pas : le mot commence par le son r."
+
+  - id: talk-to-your-boss
+    type: speaking
+    context: "Il pense au travail toute la nuit."
+    text: "You should talk to your boss."
+    translation: "Vous devriez parler à votre chef."
+    tip: "Le l de should ne s’entend pas, et celui de talk non plus."
+
+  - id: no-phone-in-bed
+    type: speaking
+    context: "Il garde son téléphone à côté de lui."
+    text: "You shouldn’t look at your phone in bed."
+    translation: "Vous ne devriez pas regarder votre téléphone au lit."
+    tip: "Appuyez sur shouldn’t, sur phone et sur bed. Le reste passe plus vite."
+
+  - id: read-a-book
+    type: speaking
+    context: "Il vous demande quoi faire s’il ne dort pas."
+    text: "If you can’t sleep, read a book."
+    translation: "Si vous n’arrivez pas à dormir, lisez un livre."
+    tip: "Le son i de sleep et de read est net, lèvres étirées. Celui de if est court et relâché."

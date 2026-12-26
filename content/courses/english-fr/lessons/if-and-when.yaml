@@ -1,0 +1,95 @@
+schema: 1
+id: if-and-when
+title: "Si, quand"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: always-true
+    type: explanation
+    text: "Pour une habitude, ou une chose toujours vraie, le présent suffit des deux côtés. If, c’est « si », et when, « quand »."
+    examples:
+      - text: "If I drink coffee in the evening, I can’t sleep."
+        translation: "Si je bois du café le soir, je n’arrive pas à dormir."
+      - text: "When it’s hot, we eat in the garden."
+        translation: "Quand il fait chaud, on mange dans le jardin."
+
+  - id: if-it-rains
+    type: gap-choice
+    before: "If it"
+    after: ", I take the bus."
+    translation: "S’il pleut, je prends le bus."
+    options:
+      - text: "will rain"
+        feedback: "En général, pas de will juste après if : if it rains."
+      - text: "rains"
+        correct: true
+        feedback: "Le présent, avec le -s de it."
+      - text: "rain"
+        feedback: "Avec it, le verbe prend un -s : if it rains."
+
+  - id: late-work
+    type: gap-choice
+    before: "When I"
+    after: "late, I sleep badly."
+    translation: "Quand je travaille tard, je dors mal."
+    options:
+      - text: "work"
+        correct: true
+        feedback: "Une habitude, donc le présent simple."
+      - text: "will work"
+        feedback: "C’est une habitude, pas un projet : when I work late."
+      - text: "am work"
+        feedback: "Am et work ne vont pas ensemble : when I work late."
+
+  - id: walk-to-work
+    type: gap-choice
+    before: "If she"
+    after: "time, she walks to work."
+    translation: "Si elle a le temps, elle va au travail à pied."
+    options:
+      - text: "is"
+        feedback: "« Avoir le temps » se dit aussi avec have en anglais : if she has time."
+      - text: "have"
+        feedback: "Avec she, have devient has : if she has time."
+      - text: "has"
+        correct: true
+        feedback: "Has parce que c’est she, et walks pour la même raison."
+
+  - id: advice-with-if
+    type: explanation
+    text: "If sert aussi à donner un conseil. La suite se dit alors avec you should, ou directement avec le verbe."
+    examples:
+      - text: "If you feel ill, you should see a doctor."
+        translation: "Si vous vous sentez mal, vous devriez voir un médecin."
+      - text: "If you’re hungry, make a sandwich."
+        translation: "Si vous avez faim, faites-vous un sandwich."
+
+  - id: stay-in-bed
+    type: gap-choice
+    before: "If you feel ill,"
+    after: "at home."
+    translation: "Si vous vous sentez mal, restez chez vous."
+    options:
+      - text: "staying"
+        feedback: "Pour dire de faire quelque chose, le verbe reste tout simple : stay at home."
+      - text: "to stay"
+        feedback: "Pas de to pour dire de faire quelque chose : stay at home."
+      - text: "stay"
+        correct: true
+        feedback: "Le verbe tout seul, comme dans open the door."
+
+  - id: if-a-problem
+    type: gap-choice
+    before: "Call me"
+    after: "you have a problem."
+    translation: "Appelez-moi si vous avez un problème."
+    options:
+      - text: "if"
+        correct: true
+        feedback: "If, parce qu’il n’y aura peut-être aucun problème."
+      - text: "when"
+        feedback: "Avec when, vous annoncez que le problème va arriver. S’il n’est pas sûr, c’est if."
+      - text: "so"
+        feedback: "So, c’est « donc ». Pour « si », dites if."

@@ -1,0 +1,84 @@
+schema: 1
+id: liam-cant-sleep
+title: "Un ami qui dort mal"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: whats-wrong
+    type: explanation
+    text: "Quelqu’un n’a pas l’air bien ? Demandez what’s wrong. Et quand un conseil vous semble bon, dites you’re right."
+    examples:
+      - text: "You look sad. What’s wrong?"
+        translation: "Vous avez l’air triste. Qu’est-ce qui ne va pas ?"
+      - text: "You’re right, it’s late."
+        translation: "Vous avez raison, il est tard."
+
+  - id: at-the-bus-stop
+    type: dialogue
+    context: "Dimanche, 14 h 30. Liam vous attend à l’arrêt de bus, avec de petits yeux."
+    lines:
+      - speaker: Liam
+        text: "Hi! Is that coffee for me? Thank you, I’m so tired."
+        translation: "Bonjour ! Ce café est pour moi ? Merci, je suis tellement fatigué."
+      - prompt: "Demandez-lui ce qui ne va pas."
+        options:
+          - text: "What’s bad?"
+            feedback: "Bad se comprend, mais personne ne le demande ainsi. La question toute faite, c’est what’s wrong?"
+          - text: "What’s wrong?"
+            correct: true
+            feedback: "Trois petites secondes, et Liam sait que vous l’écoutez."
+          - text: "What you have?"
+            feedback: "« Qu’est-ce que vous avez ? » ne se traduit pas mot à mot : what’s wrong?"
+      - speaker: Liam
+        text: "When I go to bed, I think about work. So I can’t sleep."
+        translation: "Quand je me couche, je pense au travail. Alors je n’arrive pas à dormir."
+      - prompt: "Demandez-lui si son travail lui plaît."
+        options:
+          - text: "Do you enjoy to work there?"
+            feedback: "Après enjoy, pas de to : do you enjoy working there?"
+          - text: "Are you enjoy working there?"
+            feedback: "Enjoy est un verbe, la question se fait avec do : do you enjoy working there?"
+          - text: "Do you enjoy working there?"
+            correct: true
+            feedback: "Do pour la question, -ing après enjoy."
+      - speaker: Liam
+        text: "Not really. It’s boring, and I always finish late."
+        translation: "Pas vraiment. C’est ennuyeux, et je finis toujours tard."
+      - prompt: "Conseillez-lui de parler à son chef."
+        options:
+          - text: "You should talk to your boss."
+            correct: true
+            feedback: "Should, puis talk tout seul, et to devant la personne."
+          - text: "You should to talk to your boss."
+            feedback: "Un to de trop : après should, le verbe reste seul. You should talk to your boss."
+          - text: "You should talk at your boss."
+            feedback: "On parle à quelqu’un avec to : talk to your boss."
+      - speaker: Liam
+        text: "You’re right. And what should I do at night?"
+        translation: "Vous avez raison. Et la nuit, qu’est-ce que je devrais faire ?"
+      - prompt: "Déconseillez-lui de regarder son téléphone au lit."
+        options:
+          - text: "You don’t should look at your phone in bed."
+            feedback: "Should se passe de don’t : you shouldn’t look."
+          - text: "You shouldn’t look at your phone in bed."
+            correct: true
+            feedback: "Shouldn’t pour déconseiller, et at après look."
+          - text: "You shouldn’t look your phone in bed."
+            feedback: "Look a besoin de at devant ce que l’on regarde : look at your phone."
+      - speaker: Liam
+        text: "OK, no phone. And if I can’t sleep?"
+        translation: "D’accord, pas de téléphone. Et si je n’arrive pas à dormir ?"
+      - prompt: "Dites-lui de lire un livre, dans ce cas."
+        options:
+          - text: "If you can’t sleep, reading a book."
+            feedback: "Pour dire de faire quelque chose, le verbe reste tout simple : read a book."
+          - text: "If you won’t sleep, read a book."
+            feedback: "If you won’t sleep, c’est « si vous ne voulez pas dormir ». Il voudrait bien, mais il n’y arrive pas : if you can’t sleep."
+          - text: "If you can’t sleep, read a book."
+            correct: true
+            feedback: "If et le présent, puis le verbe tout seul."
+      - speaker: Liam
+        text: "A boring book! Good idea. Look, that’s our bus."
+        translation: "Un livre ennuyeux ! Bonne idée. Regardez, c’est notre bus."

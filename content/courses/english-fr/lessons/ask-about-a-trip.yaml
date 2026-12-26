@@ -19,7 +19,7 @@ steps:
 
   - id: back-from-italy
     type: dialogue
-    context: Votre voisine Grace rentre d’Italie avec sa famille. Vous la croisez dans la rue, à Édimbourg.
+    context: Votre voisine Grace rentre d’Italie avec sa famille. Vous la croisez dans la rue.
     lines:
       - prompt: Demandez-lui comment était son voyage.
         options:

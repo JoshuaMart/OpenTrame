@@ -7,7 +7,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Prêt | Pas encore |
 |---|---|
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
-| Test rapide, « Je connais déjà », choix des priorités | Phrases à voix haute au niveau A2 |
+| Test rapide, « Je connais déjà », choix des priorités | Phrases à voix haute dans les autres situations A2 |
 | Présentation en cinq écrans, parcours, progression, liste des cours | Autres réglages (rappels, taille du texte) |
 | Leçons d’anglais et d’échecs, dialogues à compléter, vocabulaire | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
@@ -91,7 +91,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 
 | Cours | Étapes |
 |---|---|
-| Anglais | A1 (8 épisodes), A2 (7 épisodes), B1 (2 épisodes, en construction) |
+| Anglais | A1 (8 épisodes), A2 (8 épisodes), B1 (2 épisodes, en construction) |
 | Échecs | Première partie (3 épisodes), Ne plus rien donner (5), Gagner du matériel (4), Finir la partie (4) |
 
 - **Chaque leçon d’anglais affiche son niveau.** Les épisodes vont du plus facile au plus difficile.

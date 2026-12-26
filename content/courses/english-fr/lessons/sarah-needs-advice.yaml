@@ -1,0 +1,63 @@
+schema: 1
+id: sarah-needs-advice
+title: "Aider quelqu’un à choisir"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: a-job-in-london
+    type: dialogue
+    context: "Vous allez mieux, et vous revoilà au bureau. Sarah vous parle tout bas."
+    lines:
+      - speaker: Sarah
+        text: "Can I ask you something? There’s a job for me in London, but I’m not sure."
+        translation: "Je peux vous demander quelque chose ? Il y a un travail pour moi à Londres, mais je ne suis pas sûre."
+      - prompt: "Demandez-lui si le travail est intéressant."
+        options:
+          - text: "Is the job interested?"
+            feedback: "Un travail ne ressent rien : is the job interesting?"
+          - text: "Is the job interesting?"
+            correct: true
+            feedback: "C’est le travail qui intéresse, donc -ing."
+          - text: "Does the job interesting?"
+            feedback: "Interesting n’est pas un verbe, il lui faut is : is the job interesting?"
+      - speaker: Sarah
+        text: "Yes, very. But I love living in Manchester."
+        translation: "Oui, très. Mais j’adore vivre à Manchester."
+      - prompt: "Demandez-lui si elle aime travailler ici."
+        options:
+          - text: "Do you like working here?"
+            correct: true
+            feedback: "Like, puis working. Et la question se fait avec do."
+          - text: "Do you like work here?"
+            feedback: "Le second verbe prend -ing : do you like working here?"
+          - text: "You like to working here?"
+            feedback: "To ou -ing, mais pas les deux. Et il manque do : do you like working here?"
+      - speaker: Sarah
+        text: "I like the people, but I’m often bored."
+        translation: "J’aime bien les gens, mais je m’ennuie souvent."
+      - prompt: "Conseillez-lui, avec douceur, de visiter d’abord le bureau de Londres."
+        options:
+          - text: "I think you should to visit the London office first."
+            feedback: "Pas de to après should, même avec I think devant : I think you should visit."
+          - text: "You have to visit the London office first."
+            feedback: "Have to, c’est une obligation. Pour un conseil en douceur : I think you should visit."
+          - text: "I think you should visit the London office first."
+            correct: true
+            feedback: "I think adoucit, should conseille."
+      - speaker: Sarah
+        text: "Good idea. And should I tell Ben?"
+        translation: "Bonne idée. Et est-ce que je devrais le dire à Ben ?"
+      - prompt: "Dites que vous ne le lui conseillez pas."
+        options:
+          - text: "No, I don’t think you should."
+            correct: true
+            feedback: "La négation est sur think, et la suite se devine : tell Ben."
+          - text: "No, you don’t should."
+            feedback: "Should ne prend pas don’t : I don’t think you should, ou no, you shouldn’t."
+          - text: "No, I think you don’t have to."
+            feedback: "You don’t have to, c’est « rien ne vous y oblige ». Pour le déconseiller : I don’t think you should."
+      - speaker: Sarah
+        text: "You’re right. If Ben knows, everybody knows!"
+        translation: "Vous avez raison. Si Ben le sait, tout le monde le sait !"

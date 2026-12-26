@@ -19,7 +19,7 @@ steps:
 
   - id: concert-in-the-park
     type: dialogue
-    context: Votre voisin Liam vous appelle, à Cork.
+    context: Votre voisin Liam vous appelle.
     lines:
       - speaker: Liam
         text: Hi! Are you free on Sunday? There’s a concert in the park.

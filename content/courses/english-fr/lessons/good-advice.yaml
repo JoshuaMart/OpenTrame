@@ -1,0 +1,81 @@
+schema: 1
+id: good-advice
+title: "Donner un conseil"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: should
+    type: explanation
+    text: "Pour donner un conseil, dites should, puis le verbe tout seul. Should ne change jamais, même avec he ou she. Pour déconseiller, c’est shouldn’t."
+    examples:
+      - text: "You should see a doctor."
+        translation: "Vous devriez voir un médecin."
+      - text: "He shouldn’t work so late."
+        translation: "Il ne devrait pas travailler si tard."
+
+  - id: early-night
+    type: gap-choice
+    before: "You"
+    after: "to bed early tonight."
+    translation: "Vous devriez vous coucher tôt ce soir."
+    options:
+      - text: "should to go"
+        feedback: "Pas de to après should : you should go."
+      - text: "should go"
+        correct: true
+        feedback: "Should, puis go tout seul."
+      - text: "should going"
+        feedback: "Pas de -ing après should : you should go."
+
+  - id: take-a-taxi
+    type: gap-choice
+    before: "She"
+    after: "a taxi. It’s late."
+    translation: "Elle devrait prendre un taxi. Il est tard."
+    options:
+      - text: "shoulds take"
+        feedback: "Should reste le même avec she : she should take."
+      - text: "should takes"
+        feedback: "Le -s de she disparaît après should : she should take."
+      - text: "should take"
+        correct: true
+        feedback: "Avec she non plus, rien ne change."
+
+  - id: so-much-coffee
+    type: gap-choice
+    before: "You"
+    after: "so much coffee."
+    translation: "Vous ne devriez pas boire autant de café."
+    options:
+      - text: "shouldn’t drink"
+        correct: true
+        feedback: "Shouldn’t, puis drink tout seul."
+      - text: "don’t should drink"
+        feedback: "Should se passe de don’t. Il prend son propre not : you shouldn’t drink."
+      - text: "shouldn’t to drink"
+        feedback: "Pas de to après shouldn’t : you shouldn’t drink."
+
+  - id: advice-or-rule
+    type: explanation
+    text: "En général, should conseille : la personne fait ce qu’elle veut. Have to annonce une règle, sans laisser le choix."
+    examples:
+      - text: "You should try this cake."
+        translation: "Vous devriez goûter ce gâteau."
+      - text: "You have to show your passport."
+        translation: "Vous devez montrer votre passeport."
+
+  - id: not-on-sundays
+    type: gap-choice
+    before: "He"
+    after: "work on Sundays."
+    translation: "Il ne devrait pas travailler le dimanche."
+    options:
+      - text: "doesn’t have to"
+        feedback: "He doesn’t have to work : rien ne l’y oblige. Ici, vous donnez votre avis : he shouldn’t work."
+      - text: "can’t"
+        feedback: "He can’t work : il ne peut pas. Ici, vous donnez votre avis : he shouldn’t work."
+      - text: "shouldn’t"
+        correct: true
+        feedback: "C’est votre avis, pas une règle."

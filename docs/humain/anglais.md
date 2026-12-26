@@ -63,7 +63,7 @@ Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’u
 
 ## La parole
 
-**Décidé :** on écoute une phrase, on la répète, puis on compare sa voix au modèle. Une leçon de quatre phrases termine chaque situation de niveau A1.
+**Décidé :** on écoute une phrase, on la répète, puis on compare sa voix au modèle. Une leçon de quatre phrases termine chaque situation de niveau A1, et « Conseiller un ami » en A2.
 
 - **Personne ne note.** C’est à vous d’entendre la différence. Un conseil dit quoi écouter : une lettre muette, un i long, le mot qui porte la voix.
 - **Votre voix reste dans le téléphone.** L’enregistrement s’efface à la phrase suivante.

@@ -1,0 +1,81 @@
+schema: 1
+id: what-should-i-do
+title: "Demander conseil"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: ask-for-advice
+    type: explanation
+    text: "Pour demander conseil, should passe devant I, comme can."
+    examples:
+      - text: "What should I do?"
+        translation: "Qu’est-ce que je devrais faire ?"
+      - text: "Should I wait?"
+        translation: "Est-ce que je devrais attendre ?"
+
+  - id: what-to-wear
+    type: gap-choice
+    before: "What"
+    after: "wear?"
+    translation: "Qu’est-ce que je devrais mettre ?"
+    options:
+      - text: "I should"
+        feedback: "Dans une question, should passe devant I : what should I wear?"
+      - text: "should I"
+        correct: true
+        feedback: "What, puis should I, comme what can I."
+      - text: "do I should"
+        feedback: "Should fait la question tout seul, sans do : what should I wear?"
+
+  - id: call-now
+    type: gap-choice
+    before: ""
+    after: "call her now?"
+    translation: "Est-ce que je devrais l’appeler maintenant ?"
+    options:
+      - text: "Should I"
+        correct: true
+        feedback: "Should ouvre la question, et call ne bouge pas."
+      - text: "Do I should"
+        feedback: "Pas de do avec should : should I call her?"
+      - text: "Should I to"
+        feedback: "Pas de to après should, même dans une question : should I call her?"
+
+  - id: i-think
+    type: explanation
+    text: "You should tout court peut sembler un peu sec. Avec I think devant, le conseil passe mieux. Et pour déconseiller, la négation va souvent sur think."
+    examples:
+      - text: "I think you should call him."
+        translation: "Je pense que vous devriez l’appeler."
+      - text: "I don’t think you should wait."
+        translation: "À mon avis, vous ne devriez pas attendre."
+
+  - id: not-the-car
+    type: gap-choice
+    before: "I"
+    after: "take the car tonight."
+    translation: "À mon avis, vous ne devriez pas prendre la voiture ce soir."
+    options:
+      - text: "don’t think you should"
+        correct: true
+        feedback: "La négation est sur think, et should reste positif."
+      - text: "think not you should"
+        feedback: "Not ne se place pas après think. C’est don’t think : I don’t think you should take the car."
+      - text: "don’t think you shouldn’t"
+        feedback: "Deux négations s’annulent : là, vous dites que vous ne le déconseillez pas. Une seule suffit : I don’t think you should."
+
+  - id: book-a-table
+    type: gap-choice
+    before: "“Should we book a table?” “Yes,"
+    after: ".”"
+    translation: "« On devrait réserver une table ? — Oui, on devrait. »"
+    options:
+      - text: "we do"
+        feedback: "La question commence par should, la réponse le reprend : yes, we should."
+      - text: "we should to"
+        feedback: "To ne sert à rien ici : yes, we should."
+      - text: "we should"
+        correct: true
+        feedback: "Should dans la question, should dans la réponse."

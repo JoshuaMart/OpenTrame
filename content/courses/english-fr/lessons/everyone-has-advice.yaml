@@ -1,0 +1,81 @@
+schema: 1
+id: everyone-has-advice
+title: "Tout le monde a un conseil"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: hear-should
+    type: explanation
+    text: "Le l de should ne s’entend pas, et le mot passe vite. Pour savoir si l’on vous conseille ou si l’on vous déconseille, guettez le n de shouldn’t."
+    examples:
+      - text: "You should eat something."
+        translation: "Vous devriez manger quelque chose."
+      - text: "You shouldn’t eat that."
+        translation: "Vous ne devriez pas manger ça."
+
+  - id: go-home-early
+    type: listening
+    context: "Lundi matin, au bureau. Il faisait froid au concert, et vous avez mal à la tête. Ben vous regarde."
+    speaker: Ben
+    text: "You look tired. You should go home early today."
+    translation: "Vous avez l’air fatigué. Vous devriez rentrer tôt aujourd’hui."
+    question: "Que vous conseille Ben ?"
+    options:
+      - text: "De boire un café"
+        feedback: "Un café, ce serait coffee. Ben dit go home early, rentrer tôt."
+      - text: "De rentrer tôt"
+        correct: true
+        feedback: "Go home, rentrer, et early, tôt."
+      - text: "De voir un médecin"
+        feedback: "Un médecin, ce serait a doctor. Ben dit go home early, rentrer tôt."
+
+  - id: not-when-ill
+    type: listening
+    context: "Sarah a tout entendu."
+    speaker: Sarah
+    text: "You shouldn’t work when you’re ill. Stay in bed tomorrow."
+    translation: "Vous ne devriez pas travailler quand vous êtes malade. Restez au lit demain."
+    question: "Que devez-vous faire demain, d’après Sarah ?"
+    options:
+      - text: "Rester au lit"
+        correct: true
+        feedback: "Shouldn’t work, puis stay in bed : demain, pas de bureau."
+      - text: "Venir travailler"
+        feedback: "Le n de shouldn’t change tout : you shouldn’t work, vous ne devriez pas travailler."
+      - text: "Aller à la pharmacie"
+        feedback: "La pharmacie, ce serait the chemist’s, ou the pharmacy. Sarah dit stay in bed, rester au lit."
+
+  - id: emma-says
+    type: listening
+    context: "Le soir, Emma vous appelle."
+    speaker: Emma
+    text: "If you don’t feel better tomorrow, call the doctor."
+    translation: "Si vous ne vous sentez pas mieux demain, appelez le médecin."
+    question: "Quand faut-il appeler le médecin ?"
+    options:
+      - text: "Tout de suite"
+        feedback: "Tout de suite, ce serait now. Emma attend de voir demain : if you don’t feel better tomorrow."
+      - text: "Demain, dans tous les cas"
+        feedback: "Il y a une condition, avec if : seulement si vous n’allez pas mieux."
+      - text: "Demain, si ça ne va pas mieux"
+        correct: true
+        feedback: "If annonce la condition, et tomorrow le jour."
+
+  - id: grace-goes-shopping
+    type: listening
+    context: "Mardi, Grace frappe à la porte."
+    speaker: Grace
+    text: "I’m going to the supermarket. What should I buy for you?"
+    translation: "Je vais au supermarché. Qu’est-ce que je devrais vous acheter ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "You should buy a car."
+        feedback: "Grace va au supermarché, pour vous rendre service. Demandez-lui plutôt some oranges."
+      - text: "Some oranges, please."
+        correct: true
+        feedback: "What demande une chose, et please ne fait jamais de mal."
+      - text: "Yes, you should."
+        feedback: "Yes répond à une question sans what. Grace demande quoi acheter : some oranges, please."

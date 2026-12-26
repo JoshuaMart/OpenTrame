@@ -20,7 +20,7 @@ steps:
 
   - id: monday-morning
     type: dialogue
-    context: Lundi matin, au bureau, à Londres. Votre collègue Ben arrive.
+    context: Lundi matin, au bureau. Votre collègue Ben arrive.
     lines:
       - speaker: Ben
         text: Good morning! Did you have a good weekend?

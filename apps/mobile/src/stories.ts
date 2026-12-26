@@ -121,6 +121,7 @@ const english: Story = {
     'cafe-restaurant': { title: 'À table', place: 'cafe', who: 'at-the-cafe/order-coffee', text: 'Un café à Londres, puis un dîner avec un ami. Vous commandez du poulet, et c’est un poisson qui arrive.' },
     shopping: { title: 'Bonnes affaires', place: 'market', who: 'at-the-market/buy-fruit', text: 'Un pull trop petit, des melons à Bristol, un chargeur qui ne marche pas. Vous allez devoir demander, comparer et vous faire rembourser.' },
     'weekend-and-plans': { title: 'La vie d’ici', place: 'office', who: 'Ben', text: 'Vous avez maintenant des collègues et des voisins, et ils sont curieux. Lundi matin, ils veulent savoir ce que vous avez fait de votre week-end.' },
+    'give-advice': { title: 'Les bons conseils', place: 'bus', who: 'Liam', line: 'I’m so tired. I can’t sleep.', text: 'Liam vous attend avec de petits yeux : il dort mal. Cette semaine, chacun a besoin d’un conseil, et vous aussi.' },
     'simple-or-continuous': { title: 'Tous les jours, ou là, maintenant ?', place: 'phone', who: 'Emma', line: 'What are you doing?', text: 'Emma appelle toujours au mauvais moment. Vous travaillez, oui, mais là, tout de suite, ou en général ? L’anglais fait la différence.' },
     'present-perfect': { title: 'Ça vous est déjà arrivé ?', place: 'street', who: 'Grace', line: 'Have you ever been to Rome?', text: 'Grace rentre de Rome et vous demande si vous connaissez la ville. Pour parler d’une expérience sans dire quand, l’anglais utilise « have ».' },
     'degree-adverbs': { title: 'Trop ou pas assez', place: 'cafe', who: 'Liam', line: 'It’s too hot. I can’t drink it!', text: 'Liam trouve son café trop chaud et la salle trop bruyante. Vous allez apprendre à dire comment, à quel point, et où mettre ces mots dans la phrase.' },
@@ -182,6 +183,8 @@ const english: Story = {
     'ask-about-a-trip/back-from-italy': { place: 'street' },
     'talk-about-plans/friday-evening': { place: 'office' },
     'make-plans-together/concert-in-the-park': { place: 'phone' },
+    'liam-cant-sleep/at-the-bus-stop': { place: 'bus' },
+    'sarah-needs-advice/a-job-in-london': { place: 'office' },
   },
   next: {
     'first-meeting': 'Vous emménagez bientôt à Manchester. Un voisin vous attend déjà dans l’escalier.',
@@ -229,6 +232,10 @@ const english: Story = {
     'office-lunch': 'La semaine passe vite. Vendredi soir, Sarah vous rattrape à la sortie du bureau.',
     'talk-about-plans': 'Votre téléphone sonne : c’est Liam, avec une idée pour dimanche.',
     'make-plans-together': 'Dimanche, 14 h 30, à l’arrêt de bus. Vous apportez le café.',
+    'liam-cant-sleep': 'Le concert était très bien, mais il faisait froid. Lundi matin, vous vous réveillez avec un gros mal de tête.',
+    'everyone-has-advice': 'Grace revient avec un sac plein d’oranges. Trois jours plus tard, vous retournez au bureau, et Sarah a quelque chose à vous dire.',
+    'sarah-needs-advice': 'Ben passe la tête par la porte. Vous parlez aussitôt de la pluie. Le soir, vous repensez à tous ces conseils, à voix haute.',
+    'advise-aloud': 'Liam vous écrit : il a dormi toute la nuit, le livre sur le nez. Et votre téléphone sonne déjà.',
   },
   reactions: {
     'first-meeting': {
@@ -449,6 +456,17 @@ const english: Story = {
       'No problem. I bring some hot coffee.': 'You do? Every time?',
       'Let’s meet to the bus stop.': 'To the bus stop, or at the bus stop?',
       'Perfect. I won’t late!': 'You won’t… what?',
+    },
+    'liam-cant-sleep': {
+      'What’s bad?': 'What’s bad? The coffee? No, it’s great!',
+      'What you have?': 'What do I have? Your coffee!',
+      'You should talk at your boss.': 'At him? That’s what he does to me!',
+      'If you won’t sleep, read a book.': 'But I want to sleep!',
+    },
+    'sarah-needs-advice': {
+      'Is the job interested?': 'Interested? In me? I hope so!',
+      'You have to visit the London office first.': 'I have to? Is that a rule?',
+      'No, I think you don’t have to.': 'I don’t have to. But is it a good idea?',
     },
   },
   puzzled: ['Sorry, what was that?', 'Hm? Could you say that again?', 'Sorry, I didn’t catch that.'],

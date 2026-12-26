@@ -421,7 +421,7 @@ skills:
     level: A2
     requires: [can]
     cefrj: [139]
-    lessons: []
+    lessons: [good-advice, what-should-i-do]
   - id: polite-requests
     title: Could you et would you
     theme: modals
@@ -512,6 +512,32 @@ skills:
     level: A2
     requires: [words-weather, past-simple, past-questions, going-to, will]
     lessons: [talk-about-the-weekend, ask-about-a-trip, office-lunch, talk-about-plans, make-plans-together]
+  - id: like-ing
+    title: Dire ce qu’on aime faire
+    theme: patterns
+    level: A2
+    requires: [present-simple]
+    cefrj: [112]
+    lessons: [like-doing]
+  - id: bored-boring
+    title: Bored ou boring
+    theme: nouns
+    level: A2
+    requires: [adjectives]
+    lessons: [bored-or-boring]
+  - id: zero-conditional
+    title: If et when
+    theme: conditionals
+    level: A2
+    requires: [present-simple]
+    cefrj: [155, 156]
+    lessons: [if-and-when]
+  - id: give-advice
+    title: Conseiller un ami
+    theme: situations
+    level: A2
+    requires: [should, like-ing, bored-boring, zero-conditional]
+    lessons: [liam-cant-sleep, everyone-has-advice, sarah-needs-advice, advise-aloud]
   - id: superlatives
     title: Superlatif
     theme: comparison
@@ -526,25 +552,12 @@ skills:
     requires: [place-prepositions]
     cefrj: [21]
     lessons: []
-  - id: like-ing
-    title: Like, love, enjoy + -ing
-    theme: patterns
-    level: A2
-    requires: [present-simple]
-    cefrj: [112]
-    lessons: []
   - id: two-objects
     title: Give me the book, explain it to me
     theme: patterns
     level: A2
     requires: [object-pronouns]
     cefrj: [197, 198]
-    lessons: []
-  - id: bored-boring
-    title: Bored ou boring
-    theme: nouns
-    level: A2
-    requires: [adjectives]
     lessons: []
   - id: purpose-to
     title: To pour exprimer le but
@@ -566,13 +579,6 @@ skills:
     level: A2
     requires: [basic-connectors]
     cefrj: [172, 173, 174]
-    lessons: []
-  - id: zero-conditional
-    title: If et when au présent
-    theme: conditionals
-    level: A2
-    requires: [present-simple]
-    cefrj: [155, 156]
     lessons: []
 
   # B1
