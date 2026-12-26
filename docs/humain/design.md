@@ -14,7 +14,7 @@ Elle reste, quand elle explique quelque chose :
 
 | Endroit | Ce que montre la ligne |
 |---|---|
-| Accueil et épisodes | Le chemin parcouru et ce qui reste |
+| Apprendre et Progression | Le chemin parcouru et ce qui reste |
 | Anglais | Le moment dont parle le verbe |
 | Échecs | Le coup joué et la réponse adverse |
 | Éditeur | Le lien entre une correction et le passage concerné |

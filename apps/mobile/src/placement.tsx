@@ -17,7 +17,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
   const { course, lessons } = content
   const skill = course.skills.find((s) => s.id === only)
   /* The course is followed at the end only: leaving the test must not skip the choice of a start. */
-  const back = only ? `chapter/${courseId}/${only}` : app.followed.includes(content) ? 'path' : `start/${courseId}`
+  const back = only ? `chapter/${courseId}/${only}` : app.followed.includes(content) ? 'progress' : `start/${courseId}`
 
   const intro = introOf(content)
 

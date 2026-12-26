@@ -100,7 +100,7 @@ export function Result({ content, app, test }: { content: CourseContent; app: Ap
         <h2>Vos réponses</h2>
         <p className="muted">Touchez une réponse pour comprendre.</p>
         <Answers content={content} app={app} test={test} />
-        <a className="link" href={app.followed.includes(content) ? '#' : `#start/${course.id}`}>Choisir plus tard</a>
+        <a className="link" href={app.followed.includes(content) ? '#progress' : `#start/${course.id}`}>Choisir plus tard</a>
       </div>
     </main>
   )

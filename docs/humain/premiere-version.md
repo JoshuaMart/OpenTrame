@@ -4,7 +4,7 @@
 
 ## Ce qu’elle contient
 
-- L’accueil, le parcours par chapitres et la liste des cours, dans le style de la maquette D.
+- Le parcours par chapitres, la progression et la liste des cours, dans le style de la maquette D.
 - Le [premier lancement](./premier-lancement), avec le choix du point de départ.
 - Un parcours court en anglais et un autre aux échecs.
 - Les explications après chaque erreur.

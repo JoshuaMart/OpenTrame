@@ -2,10 +2,10 @@ import { chapterOf, courseProgress } from '@opentrame/progress'
 import type { Lesson } from '@opentrame/schema'
 import { Stage, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
 import { useRef, useState } from 'react'
-import { go, REPOSITORY, type AppState, type Session } from './app.ts'
-import { chapterSummary, Title } from './screens.tsx'
+import { REPOSITORY, type AppState, type Session } from './app.ts'
+import { chapterSummary, Steps, Title } from './screens.tsx'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
-import { whenIs } from './words.ts'
+import { plural, whenIs } from './words.ts'
 
 function reportUrl(courseId: string, lessonId: string, stepId: string) {
   const place = `${courseId} / ${lessonId} / ${stepId}`
@@ -43,21 +43,26 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   if (!place || !lesson || !step) return <Finished session={session} app={app} results={Object.values(results)} />
 
   const id = `${lesson.id}/${step.id}`
+  const isReview = place.part.type === 'review'
+  const chapter = chapterOf(content, place.part.skillId)!
+  const { steps } = chapterSummary(content, app, chapter)
   return (
     <main className="page doing">
       <div className="bar">
         <a className="link" href={`#${session.from}`}>Quitter</a>
         <span className="where">
-          {place.part.reason.kind === 'due' && 'À revoir · '}<span className="hidden">Étape </span>{at + 1} sur {places.length}
+          <span className="hidden">Étape </span>{at + 1} sur {places.length}
           <About key={lesson.id} lesson={lesson} report={reportUrl(course.id, lesson.id, step.id)} />
         </span>
       </div>
+      <progress className="session" max={places.length} value={at} aria-hidden="true" />
+      <p className="ep">{isReview ? 'Révision' : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}`}</p>
       <div className={step.type === 'dialogue' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
       <StepView
         key={id}
         step={step}
         lang={course.targetLanguage}
-        staging={stagingOf(content, chapterOf(content, place.part.skillId)!, lesson.id, step.id)}
+        staging={stagingOf(content, chapter, lesson.id, step.id)}
         nextLabel={at === places.length - 1 ? 'Terminer' : 'Continuer'}
         onNext={() => setAt(at + 1)}
         onAnswer={(a) => {
@@ -84,12 +89,11 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
   const chapter = chapterOf(content, main.skillId)!
   const progress = courseProgress(content, app.attempts)
   const skills = [...new Set(parts.map((p) => p.skillId))].map((id) => ({ ...course.skills.find((s) => s.id === id)!, ...progress.get(id)! }))
-  const { done, line } = chapterSummary(content, app, chapter)
+  const { done, line, steps } = chapterSummary(content, app, chapter)
   const next = app.next(content)
   const following = next.at(-1)
   const goesOn = following && (following.type === 'lesson' || following.reason.kind === 'due')
   const right = results.filter(Boolean).length
-  const other = app.followed.find((c) => c.course.id !== course.id)
   const last = main.steps.at(-1)!.lessonId
   const episode = episodeOf(content, chapter)
   /* The story only goes on if the next lesson does: not after a lesson picked from another episode. */
@@ -100,8 +104,10 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
       <Stage place={episode.place} look={episode.look} mood="grin" bubble={results.length ? cheerOf(content, 'ends', right / results.length) : null} />
       <div className="page">
         <p className="ep">Épisode {episode.number} · {episode.title}</p>
-        <Title>{main.type === 'review' ? 'Révision terminée' : done === line.total ? 'Épisode terminé' : lessons.find((l) => l.id === last)!.title}</Title>
-        {results.length > 0 && <p>{right} sur {results.length} du premier coup.</p>}
+        <Title>{main.type === 'review' ? 'Révision terminée' : done === line.total ? 'Épisode terminé' : 'Leçon terminée'}</Title>
+        {main.type === 'lesson' && <p className="place"><Steps steps={steps} />{plural(done, 'leçon faite', 'leçons faites')} sur {line.total} dans cet épisode</p>}
+        {main.type === 'lesson' && <p className="lead">{lessons.find((l) => l.id === last)!.title}</p>}
+        {results.length > 0 && <p>{plural(right, 'bonne réponse', 'bonnes réponses')} sur {results.length} du premier coup{parts.length > 1 && main.type === 'lesson' && ', révisions comprises'}.</p>}
         {suite && <p className="lead"><b>À suivre…</b> {suite}</p>}
         <div className="stack">
           {goesOn ? (
@@ -116,6 +122,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
             <a className="primary" href="#">Revenir à l’accueil</a>
           )}
         </div>
+        <h2>Ce que vous avez travaillé</h2>
         <ul className="states">
           {skills.map((s) => (
             <li key={s.id}>
@@ -125,11 +132,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
           ))}
         </ul>
         {skills.some((s) => s.state === 'fragile') && <p className="muted">« Fragile », c’est normal au début. Trois réussites de suite, sur deux jours, et ce sera acquis.</p>}
-        {other && (
-          <button type="button" className="link" onClick={() => { app.show(other.course.id); go('') }}>
-            Passer à l’autre cours : {other.course.title}
-          </button>
-        )}
+        <a className="link" href="#progress">Voir toute ma progression</a>
       </div>
     </main>
   )

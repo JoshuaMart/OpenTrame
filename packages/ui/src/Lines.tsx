@@ -87,17 +87,6 @@ export const StateMark = ({ state }: { state: keyof typeof SHAPES }) => (
   </svg>
 )
 
-export const Legend = () => (
-  <ul className="legend">
-    {(['mastered', 'fragile', 'unseen'] as const).map((state) => (
-      <li key={state}>
-        <StateMark state={state} />
-        {STATE_NAMES[state]}
-      </li>
-    ))}
-  </ul>
-)
-
 const MEANING: Record<Tense, string> = {
   perfect: 'toujours vrai',
   past: 'fini',

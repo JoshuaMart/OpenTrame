@@ -32,7 +32,7 @@ Maquette D : <a href="/maquette/d-trace.html" target="_blank" rel="noreferrer">m
 | Fin, avec anneaux | À voir, un anneau par notion ou par leçon. Sans anneau au-delà de 15 : ils se touchent |
 | Creux | Réponse adverse aux échecs |
 
-Ne pas réutiliser un trait pour un autre sens. Le tireté veut déjà dire « fragile », donc pas « prévu » ou « facultatif ». La légende est dans « Épisodes ».
+Ne pas réutiliser un trait pour un autre sens. Le tireté veut déjà dire « fragile », donc pas « prévu » ou « facultatif ». « Progression » explique les trois états.
 
 ## Fonctions de la maquette
 
@@ -40,7 +40,7 @@ Le script intégré à la maquette contient un objet `Trace`. S’en servir comm
 
 | Fonction | Dessine | À savoir |
 |---|---|---|
-| `parcours` | Progression à l’accueil | Passé selon le temps réel, futur à intervalles réguliers. Courbe monotone : elle n’invente pas de recul |
+| `parcours` | « Progression », depuis le début | Passé selon le temps réel, futur à intervalles réguliers. Courbe monotone : elle n’invente pas de recul |
 | `mini` | Ligne compacte d’un cours | **À corriger**, voir [Mesure affichée](./progression#mesure-affichee) |
 | `frise` | Temps verbal | Trois cas seulement : `present`, `perfect`, `past` |
 | `coups` | Coups d’échecs | Le cavalier suit un L, du côté qui traverse le moins de pièces |
@@ -88,14 +88,17 @@ La maquette les charge depuis Google Fonts. L’application doit les inclure pou
 - Tracé animé en 0,9 s, seulement quand il explique quelque chose. Aucune animation si l’appareil demande de les réduire.
 - Le tracé est décoratif pour un lecteur d’écran : l’élément parent porte une phrase équivalente, par exemple « Anglais : 6 acquises, 3 fragiles, 3 à voir ».
 
-## Accueil
+## Apprendre
 
 | Cours suivis | Affichage |
 |---|---|
 | 0, sans aucune réponse | Présentation en cinq écrans, puis choix du cours en bannières (`onboarding.tsx`). Les textes et les images viennent de `pitch`, `tour` et `mistake` dans `stories.ts`, qui pointent vers de vrais exercices : un nouveau cours ajoute son écran sans toucher au code. Rien n’est enregistré |
-| 0 | « Que voulez-vous apprendre ? » et une carte par cours, avec son personnage |
-| 1 | La scène du chapitre en cours, le niveau ou l’Elo, et un lien discret « Ajouter un cours » |
-| 2 ou plus | La scène du cours actif en grand, les autres cours en une ligne |
+| 0 | « Par quoi commencer ? » et une bannière par cours |
+| 1 ou plus | Le cours actif : son nom, les leçons faites, la leçon du moment dans sa scène, puis le parcours. Les autres cours sont dans l’onglet « Cours » |
+
+- **Trois jauges, un seul jaune :** le cours entier (`progress`), l’épisode (`Steps`, un point par leçon), la séance (`progress.session`). Elles comptent des leçons ou des exercices, jamais des notions.
+- Les traits plein, tireté et fin restent réservés aux notions.
+- Dans le parcours, la ligne entre deux épisodes est jaune quand le premier est terminé.
 
 Un cours jamais commencé n’affiche ni date ni progression passée.
 

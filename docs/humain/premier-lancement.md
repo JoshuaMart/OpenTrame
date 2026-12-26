@@ -28,7 +28,7 @@ La même question revient à chaque cours ajouté : on peut débuter en échecs 
 | **J’ai déjà des bases** | Quelques bases, sans savoir où l’on en est | Un test de dix questions au plus, puis un chapitre conseillé |
 | **Selon votre besoin** | Un voyage, un repas, une difficulté précise | On choisit un [chapitre](./application#les-chapitres), qui commence tout de suite |
 
-En anglais, on peut aussi choisir des thèmes prioritaires, comme les adverbes, depuis « Épisodes ». Le dernier choix fait, chapitre ou thèmes, passe en premier.
+En anglais, on peut aussi choisir des thèmes prioritaires, comme les adverbes, en bas de « Apprendre ». Le dernier choix fait, chapitre ou thèmes, passe en premier.
 
 Aucun choix n’est définitif : on peut refaire le test ou changer de chapitre plus tard.
 
@@ -48,7 +48,7 @@ Les questions suivent les notions du parcours.
 
 ### Échecs
 
-Les questions sont des positions du parcours. L’Elo se saisit depuis l’accueil, quand on veut.
+Les questions sont des positions du parcours. L’Elo se saisit depuis « Progression », quand on veut.
 
 ## Ce que devient une notion réussie
 

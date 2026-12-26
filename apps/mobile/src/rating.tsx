@@ -17,7 +17,7 @@ export function RatingForm({ id, app }: { id: string; app: AppState }) {
   if (!content || content.course.metric !== 'rating') return <Home app={app} />
   return (
     <main className="page">
-      <a className="link" href="#">Retour</a>
+      <a className="link" href="#progress">Retour</a>
       <Title>Mon Elo</Title>
       <p>Recopiez l’Elo que vous voyez là où vous jouez. OpenTrame ne va pas le chercher tout seul.</p>
       <form
@@ -28,7 +28,7 @@ export function RatingForm({ id, app }: { id: string; app: AppState }) {
           const n = Number(value.trim())
           if (!/^\d+$/.test(value.trim()) || n < RATING_MIN || n > RATING_MAX) return setProblem(`Écrivez un nombre entre ${RATING_MIN} et ${RATING_MAX}.`)
           app.rate({ courseId: id, value: n, site, speed })
-          go('')
+          go('progress')
         }}
       >
         <label className="choice">

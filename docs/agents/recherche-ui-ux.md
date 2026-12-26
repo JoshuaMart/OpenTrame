@@ -68,7 +68,7 @@ Recherche du 26 décembre 2026, après un premier essai jugé mauvais dès l’o
 | Une présentation au lancement n’aide pas : 91 % de tâches réussies avec, 94 % sans (70 personnes, écart non significatif). Les tâches paraissent même plus difficiles [26]. NN/g conseille de s’en passer et de poser seulement les questions utiles [27] | Pas de visite guidée. Deux touchers avant la première leçon | Moyen |
 | L’attrait visuel se juge en 50 ms [28] et influence la facilité perçue [29] | Couleurs et tracé dès le premier écran, au lieu d’une liste blanche | Moyen, étudié sur des sites web, lu en extrait |
 | Duolingo est passé à un chemin unique, en petites unités, avec les révisions dedans, car des élèves ne savaient pas s’ils l’utilisaient bien [30]. Le principal reproche a été la perte du choix [31] | Un chemin par défaut, et n’importe quel chapitre reste accessible | Moyen, paroles de l’éditeur et réactions d’utilisateurs |
-| Un but proche motive mieux au début, le but final ensuite : 57 % de réussite avec les deux, contre 39 % et 34 % [32] | L’accueil montre le chapitre, « Parcours » le but final | Moyen, hors apprentissage des langues |
+| Un but proche motive mieux au début, le but final ensuite : 57 % de réussite avec les deux, contre 39 % et 34 % [32] | « Apprendre » montre l’épisode en grand et le cours entier en petit | Moyen, hors apprentissage des langues |
 | Mélanger les notions aide souvent en grammaire, mais pas toujours [33] | Quelques révisions, puis une seule leçon nouvelle | Fragile, lu en extrait |
 | Moins de dix choix par écran de personnalisation [34] | Neuf choix au départ en anglais, dont un seul mis en avant | Fragile, page qui n’est plus tenue à jour |
 
@@ -87,6 +87,22 @@ Recherche du 26 décembre 2026, après la remarque du mainteneur : « on ne comp
 | Duolingo mène à un exercice avant de proposer un compte [38] | Aucun compte à créer | Fragile, analyse d’un tiers |
 
 **À vérifier avec une vraie personne :** montrer le premier écran cinq secondes, puis demander à quoi sert l’application.
+
+## Menus et progression
+
+Recherche du 26 décembre 2026, après la remarque du mainteneur : « on ne comprend pas ce qu’on fait, où on en est, notre progression ». Elle fonde P33.
+
+| Constat | Ce qu’on en fait | Appui |
+|---|---|---|
+| Une page doit dire où l’on est, pas seulement où l’on peut aller : titre, onglet marqué, position dans une suite [39] | Cours, épisode et leçon sont toujours écrits. « Vous êtes ici » dans le parcours | Moyen, avis d’experts |
+| La barre du bas sert à aller dans une partie, pas à lancer une action. Trois à cinq onglets, un mot chacun, toujours visibles [40][41] | Quatre onglets avec icône et mot. Ils restent sur la page d’un épisode | Moyen, règles d’Apple et d’Android |
+| Un nom inventé se comprend moins bien qu’un mot courant [42] | « Épisodes » n’est plus un onglet. « Apprendre » et « Progression » disent ce qu’on y trouve | Moyen, avis d’experts, lu en extrait |
+| Un état qui change doit se voir et s’expliquer [43] | La fin d’une leçon montre le point gagné, puis ce qui reviendra | Moyen, avis d’experts |
+| Un but proche au début, le but final ensuite : 57 % de réussite, contre 34 % et 39 % [32] | L’épisode en grand, le cours entier en petit | Moyen, hors apprentissage |
+| Duolingo met les révisions dans un chemin unique [30]. Khan Academy compte à part les notions maîtrisées [44] | Les deux, sur deux écrans : le chemin, et ce que l’on sait | Fragile, choix d’éditeurs |
+| L’effet des jauges sur la motivation reste incertain [45] | Elles servent à se repérer. Aucune ne récompense | Lu en extrait |
+
+**À vérifier avec une vraie personne :** ouvrir « Apprendre » et demander « où en êtes-vous ? », puis « comment le savez-vous ? ».
 
 ## Limites
 
@@ -134,6 +150,13 @@ Recherche du 26 décembre 2026, après la remarque du mainteneur : « on ne comp
 36. ScreensDesign, [textes d’écrans d’accueil](https://screensdesign.com/articles/onboarding-welcome-screen-copy-examples/) (la page dit que ses exemples ne prouvent pas un effet)
 37. Apple, [Human Interface Guidelines, Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding), 2024
 38. Appcues, [premier lancement de Duolingo](https://goodux.appcues.com/blog/duolingo-user-onboarding) (non daté)
+39. NN/g, [Navigation: You Are Here](https://www.nngroup.com/articles/navigation-you-are-here/), 2015
+40. Apple, [Human Interface Guidelines, Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), 2026
+41. Android, [navigation](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns)
+42. NN/g, [Category names suck](https://www.nngroup.com/articles/category-names-suck/) (extrait)
+43. NN/g, [Visibility of system status](https://www.nngroup.com/articles/visibility-system-status/), 2018
+44. Khan Academy, [calcul de la maîtrise](https://support.khanacademy.org/hc/en-us/articles/48411237993357-How-is-my-mastery-percentage-calculated) (extrait)
+45. Université de Stuttgart, [thèse sur les visualisations de progression](https://elib.uni-stuttgart.de/server/api/core/bitstreams/5fbf6d68-0ab8-4ed5-a64a-5de68e832c64/content) (extrait)
 
 **Vue seulement en extrait dans les résultats de recherche** (page non lue) :
 

@@ -1,14 +1,16 @@
-import { canAssess, chapterOf, courseProgress, lessonActivity, type CourseContent } from '@opentrame/progress'
-import { Stage, STATE_NAMES } from '@opentrame/ui'
+import { canAssess, chapterOf, chaptersOf, courseProgress, lessonActivity, type CourseContent } from '@opentrame/progress'
+import { Stage } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, type AppState } from './app.ts'
-import { chapterSummary, Home, Title } from './screens.tsx'
+import { chapterSummary, Home, Steps, Title } from './screens.tsx'
 import { episodeOf } from './staging.ts'
 import { plural, whenIs } from './words.ts'
 
+const kindOf = ({ lessons }: CourseContent, id: string) => (lessons.find((l) => l.id === id)!.steps.some((s) => s.type === 'dialogue') ? 'Dialogue' : 'Leçon')
+
 /** « 3 règles, puis 3 dialogues » when the chapter has both. */
-function contents({ lessons }: CourseContent, ids: string[]): string {
-  const talks = ids.filter((id) => lessons.find((l) => l.id === id)!.steps.some((s) => s.type === 'dialogue')).length
+function contents(content: CourseContent, ids: string[]): string {
+  const talks = ids.filter((id) => kindOf(content, id) === 'Dialogue').length
   if (!talks || talks === ids.length) return `${plural(ids.length, 'leçon')}.`
   return `${plural(ids.length - talks, 'leçon')} pour apprendre, puis ${plural(talks, 'dialogue')} pour vous en servir.`
 }
@@ -18,7 +20,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
   const [courseId = '', skillId = ''] = route.split('/')
   const content = contentOf(courseId)
   const chapter = content && chapterOf(content, skillId)
-  const { steps, next } = content && chapter ? chapterSummary(content, app, chapter) : { steps: [], next: undefined }
+  const { steps, next, done } = content && chapter ? chapterSummary(content, app, chapter) : { steps: [], next: undefined, done: 0 }
   const [open, setOpen] = useState(next)
   if (!content || !chapter) return <Home app={app} />
   const { course } = content
@@ -36,8 +38,11 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
     <main>
       <Stage small place={episode.place} look={episode.look} bubble={episode.bubble} />
       <div className="page">
-      <p className="ep">Épisode {episode.number}{episode.title !== chapter.title && ` · ${chapter.title}`}</p>
+      <a className="link" href="#">Tout le parcours</a>
+      <p className="ep">{course.title} · Épisode {episode.number} sur {chaptersOf(content).length}</p>
       <Title>{episode.title}</Title>
+      {episode.title !== chapter.title && <p className="lead">{chapter.title}</p>}
+      <p className="place"><Steps steps={steps} now={next} />{done === steps.length ? 'Toutes les leçons sont faites' : `${plural(done, 'leçon faite', 'leçons faites')} sur ${steps.length}`}</p>
       {episode.text && <p>{episode.text}</p>}
       <p className="muted">{contents(content, steps.map((s) => s.lessonId))}</p>
       <ol className="way">
@@ -52,7 +57,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
               <button type="button" className="step" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? undefined : lessonId)}>
                 <b>{title}</b>
                 <small>
-                  {STATE_NAMES[state]}
+                  {kindOf(content, lessonId)} {state === 'unseen' ? (lessonId === next ? 'à faire maintenant' : 'à faire') : kindOf(content, lessonId) === 'Leçon' ? 'faite' : 'fait'}
                   {state !== 'unseen' && p.due && `, à revoir ${whenIs(p.due, app.day)}`}
                   {focus.includes(skill.theme) && ', prioritaire'}
                 </small>
@@ -73,7 +78,6 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
           )
         })}
       </ol>
-      <a className="link" href="#path">Tous les épisodes</a>
       </div>
     </main>
   )

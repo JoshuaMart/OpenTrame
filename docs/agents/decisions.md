@@ -68,13 +68,14 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P25 | Un contenu créé par l’IA pour un utilisateur ne rend jamais une notion acquise, et n’explique aucune règle de grammaire | Lui faire confiance : une réponse attendue peut être fausse |
 | P26 | Parcours découpé en [chapitres](./progression#chapitres), calculés depuis `requires` et les dialogues | Une liste de 35 notions. Un champ `chapters` dans le format : à écrire et à tenir à jour |
 | P27 | Une [séance](./progression#prochaine-seance) mêle au plus quatre révisions et une leçon. Remplace P20 | Les révisions d’abord, seules : à une séance par jour, la simulation donnait 7 notions vues en 30 jours, contre 22 |
-| P28 | L’accueil montre le chapitre en cours, « Épisodes » montre l’objectif complet | Une ligne vers les 35 notions : une leçon ne la faisait pas bouger |
+| P28 | **Remplacé par P33.** L’accueil montre le chapitre en cours, « Épisodes » montre l’objectif complet | Une ligne vers les 35 notions : une leçon ne la faisait pas bouger |
 | P29 | **Remplacé par D27.** Première ouverture sans visite guidée ni questionnaire : un cours, un départ, une leçon. Voir [sources](./recherche-ui-ux#parcours-utilisateur) | Trois écrans de présentation |
 | P30 | Le dernier choix de l’apprenant, chapitre ou thèmes prioritaires, passe en premier. Précise D23 | Un ordre fixe : le chapitre que l’on vient de choisir attendrait |
 | P31 | L’histoire est dans l’application (`apps/mobile/src/stories.ts`), pas dans les cours | L’ajouter au format : à décider avant l’éditeur, pour que la communauté puisse en écrire |
 | P32 | Le test rapide estime le plus haut niveau tenu : 70 % de réussite, deux questions au moins. Voir [Niveau estimé](./progression#niveau-estime) | Attendre la relecture d’un professeur, comme prévu avant D26 |
+| P33 | Quatre onglets, un rôle chacun : « Apprendre » (où j’en suis, que faire), « Progression » (ce que je sais), « Cours », « Réglages ». Les leçons se comptent dans le premier, les notions dans le deuxième. Voir [recherche](./recherche-ui-ux#menus-et-progression) | « Accueil » et « Épisodes » : la progression était cachée en bas de page, et trois comptes se mélangeaient |
 
-P26 à P32 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26. Ils restent « Proposé » jusqu’à son essai sur téléphone.
+P26 à P33 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 
 ## Ouvert
 

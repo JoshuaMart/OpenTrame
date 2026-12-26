@@ -44,7 +44,7 @@ export function explain(reason: Reason, today: string, titleOf: (skillId: string
     case 'next':
       return 'C’est la leçon suivante.'
     case 'practice':
-      return `Vous n’avez rien à revoir avant ${whenIs(reason.due, today)}, mais rien ne vous empêche de jouer.`
+      return `Vous n’avez rien à revoir avant ${whenIs(reason.due, today)}, mais vous pouvez vous entraîner.`
     case 'chosen':
       return 'Vous avez choisi cette leçon.'
   }

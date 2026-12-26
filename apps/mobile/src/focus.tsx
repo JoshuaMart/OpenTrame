@@ -10,7 +10,7 @@ export function Focus({ id, app }: { id: string; app: AppState }) {
   const { course } = content
   return (
     <main className="page">
-      <a className="link" href="#path">Retour</a>
+      <a className="link" href="#">Retour</a>
       <Title>Mes priorités</Title>
       <p>Cochez ce que vous voulez travailler d’abord. Seules les révisions du jour passeront avant.</p>
       <form

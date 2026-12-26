@@ -8,11 +8,9 @@ body::before { inset: 0 0 auto; height: env(safe-area-inset-top); }
   flex-direction: column;
   gap: 14px;
 }
-.with-tabs { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+.with-tabs { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 .stage + .page { padding-top: 18px; }
 .ep { color: var(--accent); font: 700 1.05rem/1.25 var(--title); }
-.steps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-weight: 600; }
-.steps .trace { --line: var(--accent); }
 
 .tabs {
   position: fixed; inset: auto 0 0; z-index: 10;
@@ -20,8 +18,9 @@ body::before { inset: 0 0 auto; height: env(safe-area-inset-top); }
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--night); border-top: 1px solid var(--rule);
 }
-.tabs a { position: relative; display: grid; place-items: center; min-height: 60px; color: inherit; font-weight: 600; font-size: min(1.0625rem, 4.4vw); text-decoration: none; }
-.tabs [aria-current]::after { content: ''; position: absolute; left: 24%; right: 24%; bottom: 8px; height: 6px; border-radius: 3px; background: var(--accent); }
+.tabs a { position: relative; display: grid; place-content: center; justify-items: center; gap: 2px; min-height: 64px; color: var(--muted); font-weight: 600; font-size: min(0.94rem, 3.9vw); text-decoration: none; }
+.tabs svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tabs [aria-current] { color: var(--accent); }
 
 .stack { display: grid; gap: 10px; }
 .stack small { font: 500 0.94rem var(--text); }
@@ -36,7 +35,6 @@ body::before { inset: 0 0 auto; height: env(safe-area-inset-top); }
 .rows b { display: block; font: 600 1.2rem/1.2 var(--title); }
 .rows small { display: block; font-size: 0.94rem; color: var(--muted); }
 .rows u { font-weight: 600; text-underline-offset: 4px; }
-.links { display: grid; justify-items: start; }
 
 .cards { list-style: none; display: grid; gap: 14px; }
 .card { display: flex; flex-wrap: wrap; border-radius: 24px; overflow: hidden; background: var(--panel); color: inherit; text-decoration: none; }
@@ -78,16 +76,57 @@ body::before { inset: 0 0 auto; height: env(safe-area-inset-top); }
 .onward { position: sticky; bottom: 0; margin-top: auto; display: flex; align-items: center; gap: 20px; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); background: var(--night); }
 .onward .primary { flex: 1; justify-content: center; }
 
-.posters { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: 12px; }
-.posters li { display: grid; }
-.posters a { position: relative; display: grid; align-content: start; gap: 4px; padding: 14px; border-radius: 20px; background: #28316a; color: inherit; text-decoration: none; }
-.posters .begun { background: var(--panel); }
-.posters .current { background: var(--accent); color: var(--on-accent); }
-.posters .number { position: absolute; top: 12px; right: 16px; font: 700 1.9rem/1 var(--title); }
-.posters .portrait { width: 76px; height: 76px; }
-.posters b { font: 700 1.15rem/1.15 var(--title); }
-.posters a > span:not(.number) { font-size: 0.94rem; line-height: 1.3; }
-.posters small { font-size: 0.94rem; line-height: 1.3; font-weight: 600; }
+.course { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.course .portrait { width: 40px; height: 40px; }
+.course b { flex: 1 0 auto; font: 700 1.3rem/1.1 var(--title); }
+
+/* How far: the whole course, one episode, one session. Always the same yellow. */
+progress { appearance: none; display: block; width: 100%; height: 12px; border: 0; border-radius: 6px; overflow: hidden; background: var(--rule); }
+progress::-webkit-progress-bar { background: var(--rule); }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 6px; }
+.session { height: 6px; }
+.overall { display: grid; gap: 6px; font-weight: 600; }
+.place { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-weight: 600; }
+.segments { display: flex; flex: 0 1 auto; gap: 4px; }
+.segments i { width: 14px; height: 10px; border-radius: 5px; background: #66709f; }
+.segments .done { background: var(--accent); }
+.segments .now { background: transparent; border: 3px solid var(--accent); }
+
+.now { border-radius: 24px; overflow: hidden; background: var(--panel); }
+section.now .stage { padding-top: 14px; padding-bottom: 44%; }
+section.now > div:last-child { display: grid; gap: 10px; padding: 16px 18px 18px; }
+section.now h1 { font-size: 1.7rem; }
+
+/* The path. The line is full once an episode is finished. */
+.trail { list-style: none; margin: 0; padding: 0; }
+.trail li { position: relative; }
+.trail li:not(:last-child)::before { content: ''; position: absolute; left: 34px; top: 50%; height: 100%; border-left: 4px solid var(--rule); }
+.trail .finished:not(:last-child)::before { border-color: var(--accent); }
+.trail a { position: relative; display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 10px; border: 2px solid transparent; border-radius: 20px; color: inherit; text-decoration: none; }
+.trail .here a { border-color: var(--accent); background: #28316a; }
+.trail .portrait { display: block; width: 52px; height: 52px; }
+.trail .face { position: relative; flex: none; border-radius: 50%; background: var(--night); }
+.trail .face i { position: absolute; right: -6px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #5fd6a0; color: #1b1030; font: 700 0.9rem/1 var(--text); }
+.trail a > span:last-child { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.trail b { font: 600 1.2rem/1.2 var(--title); }
+.trail em { font-style: normal; font-weight: 700; color: var(--accent); }
+.trail a > span > span, .trail small { font-size: 0.94rem; line-height: 1.3; color: var(--muted); }
+
+.counts { list-style: none; display: grid; gap: 10px; }
+.counts li { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 18px; background: var(--panel); }
+.counts b { display: block; font: 700 1.3rem/1.2 var(--title); }
+.counts small { font-size: 0.94rem; color: var(--muted); }
+.by-episode summary { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 0; cursor: pointer; list-style: none; }
+.by-episode summary::-webkit-details-marker { display: none; }
+.by-episode summary > span:first-child { flex: 1; }
+.by-episode summary b { display: block; font: 600 1.15rem/1.2 var(--title); }
+.by-episode summary small { color: var(--muted); font-size: 0.94rem; }
+.by-episode details { border-bottom: 1px solid var(--rule); }
+.by-episode details[open] { padding-bottom: 16px; }
+.by-episode .states { padding-top: 6px; }
+.pause summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pause[open] { display: grid; }
+.pause button { width: 100%; margin-top: 10px; }
 
 /* Result of the test. Each level says its state in words too. */
 .levels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(5.4rem, 100%), 1fr)); gap: 8px; }

@@ -11,7 +11,8 @@ import { Tour } from './onboarding.tsx'
 import { Placement } from './placement.tsx'
 import { RatingForm } from './rating.tsx'
 import { LastResult } from './result.tsx'
-import { Courses, Home, Path, StartPoint, Tabs } from './screens.tsx'
+import { Progress } from './progress.tsx'
+import { Courses, Home, StartPoint, Tabs } from './screens.tsx'
 import { Settings } from './settings.tsx'
 import './style.css'
 
@@ -24,15 +25,15 @@ function App() {
   if (route.startsWith('start/')) return <>{problem}<StartPoint id={route.slice(6)} app={app} /></>
   if (route.startsWith('test/')) return <>{problem}<Placement key={route} route={route.slice(5)} app={app} /></>
   if (route.startsWith('result/')) return <>{problem}<LastResult key={route} id={route.slice(7)} app={app} /></>
-  if (route.startsWith('chapter/')) return <>{problem}<ChapterPage key={route} route={route.slice(8)} app={app} /></>
+  if (route.startsWith('chapter/')) return <div className="with-tabs">{problem}<ChapterPage key={route} route={route.slice(8)} app={app} /><Tabs route="" /></div>
   if (route.startsWith('focus/')) return <>{problem}<Focus key={route} id={route.slice(6)} app={app} /></>
   if (route.startsWith('rating/')) return <>{problem}<RatingForm key={route} id={route.slice(7)} app={app} /></>
   if (route === 'backup') return <>{problem}<Backup app={app} /></>
   if (route.startsWith('intro/')) return <>{problem}<Tour at={Number(route.slice(6))} app={app} /></>
   /* Nothing to remember: someone who never answered nor chose a course is new. */
   if (route === '' && !app.followed.length && !app.attempts.length) return <>{problem}<Tour at={1} app={app} /></>
-  const tab = route === 'path' || route === 'courses' || route === 'settings' ? route : ''
-  const Screen = { '': Home, path: Path, courses: Courses, settings: Settings }[tab]
+  const tab = route === 'progress' || route === 'courses' || route === 'settings' ? route : ''
+  const Screen = { '': Home, progress: Progress, courses: Courses, settings: Settings }[tab]
   return (
     <div className="with-tabs">
       {problem}

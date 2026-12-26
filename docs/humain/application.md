@@ -8,7 +8,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 |---|---|
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
 | Test rapide, « Je connais déjà », choix des priorités | Prononciation et écoute |
-| Présentation en cinq écrans, accueil, épisodes, liste des cours | Autres réglages (rappels, taille du texte) |
+| Présentation en cinq écrans, parcours, progression, liste des cours | Autres réglages (rappels, taille du texte) |
 | Leçons d’anglais et d’échecs, dialogues à compléter | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
 | Notions acquises ou fragiles, révisions | |
@@ -25,14 +25,14 @@ pnpm run app:dev
 
 | Écran | Ce qu’on y fait |
 |---|---|
-| **Accueil** | Retrouver la scène en cours et lancer la séance |
-| **Épisodes** | Voir tous les épisodes, sa progression, et en choisir un autre |
+| **Apprendre** | Voir où l’on en est dans le cours, lancer la leçon du moment, suivre le parcours |
+| **Progression** | Voir ce que l’on sait, ce qui revient et quand, son niveau |
 | **Épisode** | Voir ses leçons, en faire une, ou dire « Je connais déjà » |
-| **Cours** | Ajouter un cours, en arrêter un |
+| **Cours** | Changer de cours, en ajouter un, en mettre un en pause |
 | **Réglages** | Sauvegarder sa progression, la remettre à zéro, ou revoir la présentation |
 | **Profs** | Découvrir les professeurs qui écrivent les cours. Absent de la première version |
 | **Exercice** | Répondre, comprendre son erreur, recommencer |
-| **Résultat du test** | Voir son niveau estimé et la correction de chaque réponse. On peut y revenir depuis l’accueil |
+| **Résultat du test** | Voir son niveau estimé et la correction de chaque réponse. On peut y revenir depuis « Progression » |
 | **Fin de séance** | Découvrir la suite de l’histoire, puis continuer ou s’arrêter |
 
 ## L’histoire
@@ -56,26 +56,34 @@ Un cours sans histoire fonctionne aussi, avec des personnages choisis automatiqu
 - **Aux échecs,** chaque notion est un chapitre.
 - Les notions qui ne servent à aucune situation sont dans « Pour aller plus loin », par thème.
 
-La petite ligne de l’accueil suit l’épisode en cours. Chaque leçon la fait donc avancer. Le chemin complet se trouve dans « Épisodes ».
+Dans « Apprendre », une suite de points montre les leçons de l’épisode en cours. Chaque leçon en remplit un. Le parcours complet est juste en dessous, avec « Vous êtes ici ».
 
-On peut changer de chapitre à tout moment. Le chapitre choisi devient celui de l’accueil.
+On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que propose « Apprendre ».
 
 ## La séance
 
-**Proposé.** Un seul bouton lance quelques questions à revoir, puis une leçon. À la fin, « Continuer » enchaîne sur la suite sans repasser par l’accueil.
+**Proposé.** Un seul bouton lance quelques questions à revoir, puis une leçon. À la fin, « Continuer » enchaîne sur la suite sans repasser par « Apprendre ».
 
-## L’accueil
+## Les menus
 
-**Décidé :** il doit rester clair avec un seul cours comme avec six.
+**Proposé.** Chaque onglet répond à une seule question.
 
-- Le cours du moment est affiché en grand, avec sa scène et **une seule action**.
-- Les autres cours tiennent sur une ligne chacun. Toucher une ligne met ce cours en grand.
-- Avec un seul cours, rien ne laisse penser qu’il en manque un.
-- Une phrase dit ce que contient la séance, et pourquoi.
+| Onglet | Question | Ce que l’on compte |
+|---|---|---|
+| **Apprendre** | Où j’en suis, et que faire maintenant ? | Les **leçons** faites |
+| **Progression** | Qu’est-ce que je sais vraiment ? | Les **notions** acquises, fragiles, à voir |
+| **Cours** | Qu’est-ce que je peux apprendre ? | |
+| **Réglages** | Comment régler l’application ? | |
+
+- **On ne mélange pas les deux comptes.** Une leçon faite le reste. Une notion peut redevenir fragile.
+- **« Apprendre » garde une seule action principale**, visible sans défiler. Au-dessus, le cours entier. En dessous, le parcours.
+- **On change de cours à un seul endroit :** l’onglet « Cours ». « Changer », en haut de l’écran, y mène.
+- **La même position partout :** « Épisode 2 sur 8, leçon 4 sur 8 », sur l’écran, pendant la leçon et à la fin.
+- Une raison n’est donnée que si la leçon proposée n’est pas simplement la suivante.
 
 ## Règles importantes
 
-- Arrêter un cours ne supprime jamais la progression.
+- Mettre un cours en pause ne supprime jamais la progression.
 - Seul « Remettre à zéro », dans Réglages, efface tout. Une confirmation dit ce qui sera perdu et propose d’abord une copie. L’application recommence ensuite comme à la première ouverture.
 - La barre du bas ne contient aucune matière, pour accueillir n’importe quel cours.
 - Un cours jamais commencé a son propre affichage, sans fausse progression.
@@ -84,7 +92,7 @@ Le parcours du premier usage est décrit dans [Premier lancement](./premier-lanc
 
 ## À améliorer
 
-- Avec six cours, l’accueil est long et l’ordre n’est pas modifiable.
+- L’ordre des cours suivis n’est pas modifiable.
 - Une règle a souvent trois exercices. Les mêmes questions reviennent donc en révision, tant que d’autres ne sont pas écrites.
 - L’histoire n’a pas encore été essayée sur un téléphone, ni par un vrai débutant.
 - Les leçons de règles sont peu mises en scène : un visage, mais pas de situation.
