@@ -144,10 +144,11 @@ main { max-width: 560px; margin: 0 auto; }
 :is(.wrong, .note) .sign-mark { background: var(--bad); color: var(--on-bad); }
 .sign-mark .icon { width: 16px; height: 16px; }
 .verdict-box .primary { margin-top: var(--s-2); }
-.notation { font-size: var(--t-sm); font-weight: 500; color: var(--hint); }
-.key { display: flex; flex-wrap: wrap; gap: var(--s-1) 18px; font-size: var(--t-sm); color: var(--muted); }
-.key i { display: inline-block; width: 24px; height: 7px; border-radius: 4px; background: var(--move); vertical-align: middle; margin-right: 7px; }
-.key i.hollow { background: #fff; border: 2px solid #1b1030; }
+.moves { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); margin-top: var(--s-1); font-size: var(--t-sm); color: var(--muted); }
+.moves .notation { margin-right: auto; color: var(--hint); font-weight: 500; }
+.moves span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.moves .who { flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+.moves svg { width: 32px; height: 13px; overflow: visible; }
 .transcript ol { display: grid; gap: var(--s-3); }
 .transcript li { display: grid; max-width: 88%; }
 .transcript .mine { justify-self: end; text-align: end; }
@@ -198,40 +199,49 @@ main > .stage::after { content: ''; position: absolute; inset: auto 0 0; height:
   @keyframes appear { from { opacity: 0; } }
 }
 
-/* Chessboard: light squares, so its own ink and its own colour for moves. */
-:root { --move: #4a3fd0; }
-.board-frame { --ink: #1b1030; --accent: var(--move); color: var(--ink); position: relative; margin: 0 -20px; }
+/* Chessboard: the wooden one of the club. It keeps its colours in every place. */
+.board-frame {
+  --light: #f3e4cb; --dark: #bd8a63; --wood: #6d4433; --deep: #4b2c22; --line-ink: #2b1a14;
+  position: relative; margin: 0 calc(-1 * var(--s-5)); border-block: solid var(--wood); border-width: 6px 0 1.125rem; box-shadow: 0 4px var(--deep);
+}
 .board { display: grid; grid-template-columns: repeat(8, 1fr); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
-.square { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: #f4f8f9; }
-.square.dark { background: #a9cbd1; }
+.square { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: var(--light); }
+.square.dark { background: var(--dark); }
 .square.movable { touch-action: none; }
-.square:focus-visible { outline-offset: -3px; z-index: 3; }
-.square.selected, .square.last { box-shadow: inset 0 0 0 4px var(--accent); }
-.square.last { box-shadow: inset 0 0 0 2px var(--accent); }
-.square.target::after { content: ''; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: var(--accent); }
-.square.capture::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; border: 4px solid var(--accent); }
-.square.checked::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 4px double #c2185b; }
+.square:focus-visible { outline: 3px solid #3a2bd0; outline-offset: -3px; z-index: 3; }
+/* A tint says where, a ring says which one is held: never the tint alone. */
+.square.last { background: #f5cf73; }
+.square.dark.last { background: #dba23f; }
+.square.selected { background: var(--accent); box-shadow: inset 0 0 0 3px var(--line-ink); }
+.square.target::after { content: ''; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: var(--line-ink); opacity: 0.62; }
+.square.capture::after { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 4px solid var(--line-ink); opacity: 0.75; }
+.square.checked { background: radial-gradient(circle, #ff8a75 35%, #d9553f 100%); }
+.square.checked::before { content: ''; position: absolute; inset: 5%; border-radius: 50%; border: 4px double #6b1420; }
 .square:has(.dragged) { z-index: 5; }
-.board .rank, .board .file { position: absolute; font: 600 0.6875rem/1 var(--text); pointer-events: none; }
+.board .rank, .board .file { position: absolute; font: 600 min(0.6875rem, 3.4vw)/1 var(--text); color: #6a3f2a; pointer-events: none; }
+.board .dark .rank { color: #3b1f13; }
 .board .rank { top: 3px; left: 3px; }
-.board .file { bottom: 3px; right: 3px; }
-.piece { position: relative; width: 88%; height: 88%; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
-.piece.white { fill: #fff; }
-.piece.black { fill: var(--ink); }
-.piece .detail { fill: none; }
-.piece .cross { fill: none; stroke-width: 3; }
-.piece .eye { fill: var(--ink); stroke: none; }
-.black .detail { stroke: #f4f8f9; }
-.black .eye { fill: #f4f8f9; }
+/* On the wooden edge: a king on the first row would hide it. */
+.board .file { top: 100%; inset-inline: 0; line-height: 1.125rem; text-align: center; color: var(--light); }
+.piece { position: relative; width: 97%; height: 97%; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 1.5px 0 rgb(43 26 20 / 0.28)); }
+.piece :is(.edge, .lines) { fill: none; stroke: var(--piece-line); stroke-width: 1.5; }
+.piece .body { fill: var(--piece); }
+.piece .shade { fill: var(--piece-shade); }
+.piece .lines { stroke: var(--piece-detail); }
+.piece .eye { fill: var(--piece-detail); }
+.piece.white { --piece: #fffaf0; --piece-shade: #e3d0b3; --piece-line: #3b2318; --piece-detail: #3b2318; }
+.piece.black { --piece: #4a3b52; --piece-shade: #2f2338; --piece-line: #1b1222; --piece-detail: #cbb9d4; }
 .piece.dragged { will-change: transform; pointer-events: none; }
-.board-traces { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Your move is a full yellow line. The reply is hollow. Both have a dark rim, readable on every square. */
+.board-frame > .board-traces { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.board-traces { --line-ink: #2b1a14; }
 .board-traces path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.board-traces .solid path { stroke: var(--accent); stroke-width: 0.13; }
-.board-traces .solid circle { fill: var(--accent); }
-.board-traces .hollow path { stroke: var(--ink); stroke-width: 0.17; }
-.board-traces .hollow .core { stroke: #fff; stroke-width: 0.08; }
-.square:focus-visible { outline-color: #c2185b; }
-
+.board-traces .rim { stroke: var(--line-ink); stroke-width: 0.25; }
+.board-traces .ink { stroke: var(--accent); stroke-width: 0.15; }
+.board-traces .hollow .ink { stroke: var(--say); }
+.board-traces .core { stroke: var(--line-ink); stroke-width: 0.06; }
+.board-traces .head { fill: var(--accent); stroke: var(--line-ink); stroke-width: 0.05; }
+.board-traces .hollow .head { fill: var(--line-ink); stroke: var(--say); stroke-width: 0.07; }
 
 @media (prefers-reduced-motion: no-preference) {
   .bubble { animation: say 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 55% 100%; }

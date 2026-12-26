@@ -139,10 +139,15 @@ export function tenseTrace(
 }
 
 export interface MoveTrace {
+  /** Stops where the head begins. */
   line: string
-  arrow: string
+  /** Closed triangle, to fill. */
+  head: string
   start: Point
 }
+
+/** Length of the head of an arrow. */
+const HEAD = 0.32
 
 /** Squares are numbered from 0 (a8) to 63 (h1). The unit is one square. */
 const centre = (square: number): Point => [(square % 8) + 0.5, Math.floor(square / 8) + 0.5]
@@ -169,10 +174,14 @@ export function moveTrace(from: number, to: number, occupied: (square: number) =
   const length = Math.hypot(b[0] - last[0], b[1] - last[1])
   const [ux, uy] = [(b[0] - last[0]) / length, (b[1] - last[1]) / length]
   const tip: Point = [b[0] - ux * 0.44, b[1] - uy * 0.44]
-  const wing = (side: 1 | -1): Point => [tip[0] - (ux + uy * side) * 0.17, tip[1] - (uy - ux * side) * 0.17]
+  const wing = (side: 1 | -1): Point => [tip[0] - ux * HEAD - uy * side * 0.19, tip[1] - uy * HEAD + ux * side * 0.19]
+  /* A piece next to its target leaves little room: the line may be shorter than the head, never go back. */
+  const room = isKnight ? Infinity : length - 0.44 - gap * length
+  const back = Math.min(HEAD * 0.7, Math.max(0, room - 0.01))
+  const neck: Point = [tip[0] - ux * back, tip[1] - uy * back]
   return {
-    line: roundedPath(isKnight ? [start, corner, tip] : [start, tip], 0.22),
-    arrow: roundedPath([wing(1), tip, wing(-1)], 0),
+    line: roundedPath(isKnight ? [start, corner, neck] : [start, neck], 0.22),
+    head: `${roundedPath([wing(1), tip, wing(-1)], 0)}Z`,
     start,
   }
 }

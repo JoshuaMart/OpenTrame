@@ -1,7 +1,7 @@
 import { judge, position, toBoardMove, type BoardMove, type Outcome } from '@opentrame/chess'
 import type { Step, StepOf } from '@opentrame/schema'
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
-import { Board, type BoardTrace } from './Board.tsx'
+import { Board, MoveMark, type BoardTrace } from './Board.tsx'
 import { Icon } from './Icon.tsx'
 import { GapSentence } from './Lines.tsx'
 import { PLAIN, Portrait, Stage, type Mood, type Staging } from './story.tsx'
@@ -245,6 +245,7 @@ export function ChessPosition({ fen, arrows }: { fen: string; arrows: readonly s
   )
 }
 
+/* No face here: the board already takes half the screen, and the text has to be read next to it. */
 const ChessExplanation = ({ step, nextLabel, onNext }: StepProps<StepOf<'chess-explanation'>>) => (
   <>
     <ChessPosition fen={step.fen} arrows={step.arrows ?? []} />
@@ -332,12 +333,16 @@ function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepPro
         traces={traces}
       />
       {traces.length > 0 && (
-        <p className="key" aria-hidden="true">
-          <span><i />{names.player}</span>
-          {traces.some((t) => t.hollow) && <span><i className="hollow" />{names.other}{wrong ? ', s’ils répondent' : ''}</span>}
+        <p className="moves">
+          {notation && <b className="notation">{notation}</b>}
+          {traces.some((t) => t.hollow) && (
+            <span className="who" aria-hidden="true">
+              <span><MoveMark />{names.player}</span>
+              <span><MoveMark hollow />{names.other}{wrong ? ', s’ils répondent' : ''}</span>
+            </span>
+          )}
         </p>
       )}
-      {notation && <p className="notation">{notation}</p>}
       {wrong ? (
         <Verdict key={`${played.length}${wrong.move}`} staging={staging} mark="✕" title="Il y a mieux" action={<Next label="Reprendre le coup" onNext={back} />}>
           {wrong.feedback}

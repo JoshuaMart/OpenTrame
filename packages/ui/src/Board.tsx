@@ -218,18 +218,13 @@ export function Board({ cells, turn, targetsFrom, onMove, lastMove, checked, tra
       <svg className="board-traces" viewBox="0 0 8 8" aria-hidden="true">
         {traces.map((t) => {
           const shape = moveTrace(place(indexOf(t.from)), place(indexOf(t.to)), (s) => cells[place(s)] != null)
+          const drawn = t.animated && !t.hollow ? ' drawn' : ''
           return (
             <g key={`${t.from}${t.to}`} className={t.hollow ? 'hollow' : 'solid'}>
-              <path d={shape.line} pathLength={1} className={t.animated && !t.hollow ? 'drawn' : ''} />
-              <path d={shape.arrow} />
-              {t.hollow ? (
-                <>
-                  <path className="core" d={shape.line} />
-                  <path className="core" d={shape.arrow} />
-                </>
-              ) : (
-                <circle cx={shape.start[0]} cy={shape.start[1]} r=".12" />
-              )}
+              <path className={`rim${drawn}`} d={shape.line} pathLength={1} />
+              <path className={`ink${drawn}`} d={shape.line} pathLength={1} />
+              {t.hollow && <path className="core" d={shape.line} />}
+              <path className="head" d={shape.head} />
             </g>
           )
         })}
@@ -237,3 +232,14 @@ export function Board({ cells, turn, targetsFrom, onMove, lastMove, checked, tra
     </div>
   )
 }
+
+/** The same arrow as on the board, next to the name of who plays it. */
+export const MoveMark = ({ hollow = false }: { hollow?: boolean }) => (
+  <svg className="board-traces" viewBox="0 0 1.5 .6" aria-hidden="true">
+    <g className={hollow ? 'hollow' : undefined}>
+      <path className="rim" d="M.2 .3H1.1" /><path className="ink" d="M.2 .3H1.1" />
+      {hollow && <path className="core" d="M.2 .3H1.1" />}
+      <path className="head" d="M1.05 .08L1.4 .3L1.05 .52Z" />
+    </g>
+  </svg>
+)

@@ -59,9 +59,8 @@ Toutes les valeurs communes sont au début de `packages/ui/src/style.css`. Ne pa
 | `--ground`, `--surface`, `--raised`, `--bar` | Fond, panneau, bouton secondaire, barre d’onglets. Calculés depuis `--place`, toujours sombres |
 | `--ink`, `--muted`, `--hint` | Texte, texte secondaire, repère au-dessus d’un titre |
 | `--accent` | Jaune : avancer, et les traits |
-| `--say` | Corail : réplique à choisir |
+| `--say` | Corail : réplique à choisir, et réponse adverse aux échecs |
 | `--good`, `--bad` et leurs fonds | Juste et faux, toujours avec un signe et un mot |
-| `--move` | Coups sur l’échiquier, qui reste clair |
 
 - « Progression », « Cours » et « Réglages » gardent la couleur du dernier lieu vu.
 - Un lieu clair ou orange a une couleur plus profonde dans `DEEP` (`places.tsx`).
@@ -77,6 +76,26 @@ Toutes les valeurs communes sont au début de `packages/ui/src/style.css`. Ne pa
 | Échecs | `#0b4f5e` | `#8fe3e6` | `#ffffff` | `#0b4f5e` |
 
 Un composant partagé lit ces valeurs. Il ne contient aucune couleur de matière.
+
+## Échiquier
+
+Proposé (P36). Le plateau en bois du club (`packages/ui/src/Board.tsx`, `pieces.tsx`). Il garde ses couleurs dans tous les lieux.
+
+| Élément | Dessin |
+|---|---|
+| Cases | Crème et bois. Lettres sur le bord en bois, chiffres dans la première colonne |
+| Pièces | Pleines, avec la lumière des personnages : ombre à droite. Les noires sont prune |
+| Coup joué | Flèche jaune pleine, et les deux cases teintées |
+| Réponse adverse | Flèche creuse, corail |
+| Pièce choisie | Case jaune et cadre sombre |
+| Coup possible | Point sombre, ou anneau autour d’une pièce à prendre |
+| Échec | Case rouge et double anneau |
+
+- **Toute flèche a un bord sombre** : sans lui, le jaune disparaît sur les cases claires.
+- Une teinte seule ne suffit jamais : elle va avec une flèche, un cadre ou un anneau.
+- La légende « vous » et « les Noirs » ne s’affiche que s’il y a deux flèches.
+- Une nouvelle couleur de case demande de revérifier les deux couleurs de pièces. Le cas le plus juste est la pièce noire sur le bois : 3,4:1 pour le corps, et un contour presque noir.
+- Pas de personnage à côté du texte d’une explication : le plateau prend déjà la moitié de l’écran.
 
 ## Typographie
 

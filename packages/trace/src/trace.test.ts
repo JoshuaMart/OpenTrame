@@ -6,12 +6,18 @@ const square = (name: string) => 'abcdefgh'.indexOf(name.charAt(0)) + (8 - Numbe
 
 test('a straight move stops before the target', () => {
   const t = moveTrace(square('e3'), square('e8'), () => false)
-  assert.equal(t.line, 'M4.5 5.5L4.5 0.94')
+  assert.equal(t.line, 'M4.5 5.5L4.5 1.16')
+  assert.match(t.head, /4\.5 0\.94.*Z$/)
+})
+
+test('a line next to its target is short, but never goes back', () => {
+  const t = moveTrace(square('e3'), square('e4'), () => true)
+  assert.equal(t.line, 'M4.5 5.1L4.5 5.09')
 })
 
 test('a move that is only possible does not cover its piece', () => {
   const t = moveTrace(square('d8'), square('g8'), (s) => s === square('d8'))
-  assert.equal(t.line, 'M3.9 0.5L6.06 0.5')
+  assert.equal(t.line, 'M3.9 0.5L5.84 0.5')
 })
 
 test('a knight goes round the side with fewer pieces', () => {

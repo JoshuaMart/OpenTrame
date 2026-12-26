@@ -30,6 +30,7 @@ Elle est calculée à partir du cours. Un contributeur n’a donc rien à dessin
 - Jaune pour avancer, corail pour parler.
 - Des titres comme dans un livre, et des textes simples. Le gras est rare.
 - Des icônes pleines, d’une seule famille.
+- Un échiquier en bois, comme celui du club. Vos coups sont en jaune, ceux de l’adversaire en corail.
 
 ## Les réglages
 

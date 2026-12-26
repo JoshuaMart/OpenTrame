@@ -78,8 +78,9 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P33 | Quatre onglets, un rôle chacun : « Apprendre » (où j’en suis, que faire), « Progression » (ce que je sais), « Cours », « Réglages ». Les leçons se comptent dans le premier, les notions dans le deuxième. Voir [recherche](./recherche-ui-ux#menus-et-progression) | « Accueil » et « Épisodes » : la progression était cachée en bas de page, et trois comptes se mélangeaient |
 | P34 | Niveau d’un épisode : celui de sa notion la plus haute. La révision d’étape remplace celle du dernier épisode. Rien n’est enregistré, tout vient des réponses. Voir [étapes](./progression#etapes-par-niveau) et [révisions](./progression#revisions-du-parcours) | Découper les épisodes pour ne garder qu’un niveau dans chacun : les dialogues perdraient leurs règles. Un champ dans la progression : à migrer et à sauvegarder |
 | P35 | Icône de l’application et écran de démarrage : une bulle avec un trait qui monte. Voir [design](./design-trace#icone-de-l-application-et-demarrage) | L’icône par défaut de Capacitor, qui était encore là |
+| P36 | Échiquier en bois, comme celui du club, avec des pièces pleines et des flèches jaunes. Voir [design](./design-trace#echiquier) | Le plateau bleu pâle à flèches violettes, qui ne ressemblait plus au reste. Un plateau coloré selon le lieu : les cases changeraient d’une leçon à l’autre |
 
-P26 à P35 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 et D32. Ils restent « Proposé » jusqu’à son essai sur téléphone.
+P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 et D32. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 
 ## Ouvert
 
