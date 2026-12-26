@@ -1,4 +1,4 @@
-import { isExercise } from '@opentrame/schema'
+import { isExercise, type Level } from '@opentrame/schema'
 import type { Attempt } from './attempt.ts'
 import { courseProgress, isPassed, key, lessonsOf, taught, type CourseContent } from './course.ts'
 import type { SkillState } from './state.ts'
@@ -9,21 +9,32 @@ export interface Chapter {
   id: string
   title: string
   skills: string[]
-  /** False: skills that no aim needs, grouped by theme. */
-  main: boolean
+  /** The highest level of its skills: what the learner needs to finish it. Null in a course without levels. */
+  level: Level | null
 }
 
 /**
  * A skill practised in a dialogue is an aim: its chapter holds the skills it requires, then itself.
- * The other skills are grouped by theme. A course without dialogue has one chapter per skill.
+ * The other skills are grouped by theme and level. A course without dialogue has one chapter per skill.
+ * Lower levels come first. Inside a level, the order is the one of the course, aims before the rest.
  */
 export function chaptersOf(content: CourseContent): Chapter[] {
   const { skills, themes } = content.course
-  const aims = skills.filter((s) => lessonsOf(content, s.id).some((l) => l.steps.some((step) => step.type === 'dialogue')))
-  if (!aims.length) return skills.map((s) => ({ id: s.id, title: s.title, skills: [s.id], main: true }))
+  const chapter = (title: string, own: string[]): Chapter => ({
+    id: own.at(-1)!,
+    title,
+    skills: own,
+    level: skills.flatMap((s) => (own.includes(s.id) && s.level) || []).toSorted().at(-1) ?? null,
+  })
+  const rank = (level: Level | null | undefined) => level ?? '~'
+  const byLevel = <T extends { level?: Level | null | undefined }>(list: T[]) => list.toSorted((a, b) => (rank(a.level) === rank(b.level) ? 0 : rank(a.level) < rank(b.level) ? -1 : 1))
+
+  /* By level, so that an aim does not take the skills that an easier one needs. */
+  const aims = byLevel(skills.filter((s) => lessonsOf(content, s.id).some((l) => l.steps.some((step) => step.type === 'dialogue'))))
+  if (!aims.length) return byLevel(skills.map((s) => chapter(s.title, [s.id])))
 
   const used = new Set<string>()
-  const chapters = aims.map((aim): Chapter => {
+  const chapters = aims.flatMap((aim) => {
     const own: string[] = []
     const add = (id: string) => {
       const skill = skills.find((s) => s.id === id)
@@ -33,14 +44,17 @@ export function chaptersOf(content: CourseContent): Chapter[] {
       own.push(id)
     }
     add(aim.id)
-    return { id: aim.id, title: aim.title, skills: own, main: true }
-  }).filter((c) => c.skills.length)
+    return own.length ? [chapter(aim.title, own)] : []
+  })
   const rest = skills.filter((s) => !used.has(s.id))
   for (const theme of themes) {
-    const own = rest.filter((s) => s.theme === theme.id).map((s) => s.id)
-    if (own.length) chapters.push({ id: own.at(-1)!, title: theme.title, skills: own, main: false })
+    const own = rest.filter((s) => s.theme === theme.id)
+    for (const level of new Set(own.map((s) => s.level))) {
+      const same = own.filter((s) => s.level === level)
+      chapters.push(chapter(same.length === 1 ? same[0]!.title : theme.title, same.map((s) => s.id)))
+    }
   }
-  return chapters
+  return byLevel(chapters)
 }
 
 export const chapterOf = (content: CourseContent, skillId: string) => chaptersOf(content).find((c) => c.skills.includes(skillId))

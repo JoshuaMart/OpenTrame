@@ -1,12 +1,15 @@
-import { isExercise, type Course, type Lesson } from '@opentrame/schema'
+import { isExercise, type Course, type Lesson, type Level } from '@opentrame/schema'
 import { dayNumber, dayOf, type Attempt } from './attempt.ts'
-import { chapterOf, chaptersOf } from './chapters.ts'
+import { chapterOf, chaptersOf, type Chapter } from './chapters.ts'
+import { checkpointSession } from './path.ts'
 import { PASS } from './placement.ts'
 import { skillProgress, type SkillProgress } from './state.ts'
 
 export interface CourseContent {
   course: Course
   lessons: Lesson[]
+  /** Skills that have no lesson yet, by level. They are not in `course`. */
+  planned?: Partial<Record<Level, number>>
 }
 
 const REVIEW_SIZE = 3
@@ -26,6 +29,8 @@ export type Reason =
   | { kind: 'prepares'; skillId: string }
   | { kind: 'next' }
   | { kind: 'practice'; due: string }
+  /** The mixed review that ends a chapter, or a whole stage. */
+  | { kind: 'checkpoint'; chapter: string; stage: boolean }
   /** The learner touched this lesson. */
   | { kind: 'chosen' }
 
@@ -59,7 +64,7 @@ function remainingSteps(lesson: Lesson, done: ReadonlySet<string>) {
 }
 
 /** Exercises of a skill, the ones answered longest ago first. */
-function review(content: CourseContent, attempts: readonly Attempt[], skillId: string, keep = (_key: string) => true, size = REVIEW_SIZE): Activity['steps'] {
+export function review(content: CourseContent, attempts: readonly Attempt[], skillId: string, keep = (_key: string) => true, size = REVIEW_SIZE): Activity['steps'] {
   const last = new Map<string, number>()
   for (const a of attemptsOf(attempts, content.course.id)) last.set(key(a.lessonId, a.stepId), Date.parse(a.at))
   return lessonsOf(content, skillId)
@@ -109,8 +114,33 @@ export interface Choices {
   chapter?: string | undefined
 }
 
+function teaching(content: CourseContent, attempts: readonly Attempt[]) {
+  const learnt = taught(content, attempts)
+  const hasStarted = (lesson: Lesson) => lesson.steps.some((s) => learnt.has(key(lesson.id, s.id)))
+  /* Failed at the assessment and never taught: the lesson comes first, not a review. */
+  const toTeach = (s: { id: string; streak: number }) => s.streak === 0 && !lessonsOf(content, s.id).some(hasStarted)
+  return { hasStarted, toTeach }
+}
+
+/** What comes back today, the oldest first: a few exercises already seen. */
+export function dueReviews(content: CourseContent, attempts: readonly Attempt[], today: string): Activity[] {
+  const answered = new Set(attemptsOf(attempts, content.course.id).map((a) => key(a.lessonId, a.stepId)))
+  const { toTeach } = teaching(content, attempts)
+  return [...courseProgress(content, attempts)]
+    .map(([id, p]) => ({ id, ...p }))
+    .filter((s) => s.state !== 'unseen' && s.due! <= today && !toTeach(s))
+    .toSorted((a, b) => dayNumber(a.lastDay!) - dayNumber(b.lastDay!))
+    .flatMap((s): Activity[] => {
+      const steps = review(content, attempts, s.id, (id) => answered.has(id), DUE_EXERCISES)
+      /* Empty if the course no longer has these exercises. */
+      return steps.length ? [{ type: 'review', skillId: s.id, steps, reason: { kind: 'due', lastDay: s.lastDay! } }] : []
+    })
+    .slice(0, DUE_SKILLS)
+}
+
 /**
- * What to do now, and why: a few reviews that are due, then one lesson. Empty if the course has no lesson.
+ * What to do now, and why: a few reviews that are due, then one lesson. After the last lesson of a chapter, its mixed review.
+ * Empty if the course has no lesson.
  * Reviews never fill a session: with short lessons, they would hide the course behind what is already known.
  */
 export function nextSession(content: CourseContent, attempts: readonly Attempt[], today: string, { start, focus = [], chapter }: Choices = {}): Activity[] {
@@ -121,21 +151,8 @@ export function nextSession(content: CourseContent, attempts: readonly Attempt[]
   const oldest = (a: Skill, b: Skill) => dayNumber(a.lastDay!) - dayNumber(b.lastDay!)
   const seen = skills.filter((s) => s.state !== 'unseen')
 
-  const answered = new Set(attemptsOf(attempts, course.id).map((a) => key(a.lessonId, a.stepId)))
-  const learnt = taught(content, attempts)
-  const hasStarted = (lesson: Lesson) => lesson.steps.some((s) => learnt.has(key(lesson.id, s.id)))
-  /* Failed at the assessment and never taught: the lesson comes first, not a review. */
-  const toTeach = (s: Skill) => s.streak === 0 && !lessonsOf(content, s.id).some(hasStarted)
-  const reviews = seen
-    .filter((s) => s.due! <= today && !toTeach(s))
-    .toSorted(oldest)
-    .flatMap((s): Activity[] => {
-      const steps = review(content, attempts, s.id, (id) => answered.has(id), DUE_EXERCISES)
-      /* Empty if the course no longer has these exercises. */
-      return steps.length ? [{ type: 'review', skillId: s.id, steps, reason: { kind: 'due', lastDay: s.lastDay! } }] : []
-    })
-    .slice(0, DUE_SKILLS)
-
+  const { hasStarted, toTeach } = teaching(content, attempts)
+  const reviews = dueReviews(content, attempts, today)
   /* For each skill needed by a chosen theme, the first skill that needs it. One level only, or a theme would bring half of the course. */
   const prepares = new Map<string, string>()
   const chosen = skills.filter((s) => s.hard).flatMap((s) => {
@@ -144,13 +161,20 @@ export function nextSession(content: CourseContent, attempts: readonly Attempt[]
     return [...needed, s]
   })
   /* The rest follows the chapters, from the one of the start. Inside it, the order stays: a dialogue needs its rules. */
-  const chapters = chaptersOf(content).map((c) => c.skills)
-  const from = Math.max(0, chapters.findIndex((c) => start !== undefined && c.includes(start)))
-  const current = chapter === undefined ? [] : (chapterOf(content, chapter)?.skills ?? [])
-  const path = [...chapters.slice(from), ...chapters.slice(0, from)].flat()
-  const order = [...new Set([...current, ...chosen.map((s) => s.id), ...path])]
+  const chapters = chaptersOf(content)
+  const from = Math.max(0, chapters.findIndex((c) => start !== undefined && c.skills.includes(start)))
+  const now = chapter === undefined ? undefined : chapterOf(content, chapter)
+  const current = now?.skills ?? []
+  /** The lessons of a chapter, then its review. */
+  const all = (c: Chapter) => [...c.skills, c]
+  const order = [...(now ? all(now) : []), ...chosen.map((s) => s.id), ...[...chapters.slice(from), ...chapters.slice(0, from)].flatMap(all)]
 
   for (const id of order) {
+    if (typeof id !== 'string') {
+      const mixed = checkpointSession(content, attempts, id.id)
+      if (mixed.length) return mixed
+      continue
+    }
     const s = skills.find((o) => o.id === id)
     if (!s || isPassed(content, attempts, id)) continue
     const lesson = activityFor(content, attempts, id, { kind: 'next' })

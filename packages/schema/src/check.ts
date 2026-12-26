@@ -1,4 +1,4 @@
-import { courseSchema, isExercise, lessonSchema, type Course, type Lesson } from './course.ts'
+import { courseSchema, isExercise, lessonSchema, type Course, type Lesson, type Level } from './course.ts'
 import { parseFile, type Issue, type ParsedFile } from './parse.ts'
 
 export interface SourceFile {
@@ -33,6 +33,13 @@ export function contrast(a: string, b: string): number {
 export function published(course: Course): Course {
   const skills = course.skills.filter((s) => s.lessons.length)
   return { ...course, skills, themes: course.themes.filter((t) => skills.some((s) => s.theme === t.id)) }
+}
+
+/** Skills still without a lesson, by level: the app says what a level is missing. */
+export function planned(course: Course): Partial<Record<Level, number>> {
+  const counts: Partial<Record<Level, number>> = {}
+  for (const { level, lessons } of course.skills) if (level && !lessons.length) counts[level] = (counts[level] ?? 0) + 1
+  return counts
 }
 
 /** Checks everything that does not depend on a subject. */
