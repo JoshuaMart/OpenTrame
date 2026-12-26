@@ -18,11 +18,11 @@
 
 | Question | Recommandation | À trancher avant |
 |---|---|---|
-| Quelle licence pour le code ? | AGPL-3.0 : une version modifiée proposée en ligne doit rester libre | Le premier code publié |
-| Quelle licence pour les cours ? | CC BY-SA 4.0 : réutilisables si l’auteur est cité et le partage conservé | Le premier cours publié |
 | Comment écrire les cours ? | Des fichiers texte simples, relus comme du code. Voir [Cours](./cours#a-quoi-ressemble-un-exercice) | L’étape 4 |
 | Qui valide l’anglais ? | Un professeur. En attendant, les leçons sont marquées « non relues » | L’étape 6 |
-| Comment mesurer le niveau aux échecs ? | Saisir son Elo, avec le site d’où il vient | L’étape 4 |
+| Comment mesurer le niveau d’anglais ? | Un test court et un test complet. Voir [Niveau et lacunes](./niveau) | Les premières questions de test |
+
+**Déjà choisi :** AGPL-3.0 pour le code (une version modifiée proposée en ligne reste libre), CC BY-SA 4.0 pour les cours (réutilisables si l’auteur est cité et le partage conservé).
 
 ::: warning Avant de réserver un nom de domaine
 Vérifier qu’« OpenTrame » n’est pas une marque déposée, sur le site de l’INPI. Cette recherche n’a pas encore été faite.

@@ -24,6 +24,7 @@ Les applications comme Duolingo font revenir chaque jour, mais on peut y passer 
 | [Cours](./cours) | Ce que l’on apprend, dans quel ordre |
 | [Anglais](./anglais) et [Échecs](./echecs) | Les deux premières matières |
 | [Progression et révisions](./progression) | Savoir ce qui est acquis et quand le revoir |
+| [Niveau et lacunes](./niveau) | Connaître son niveau et savoir quoi travailler |
 | [IA](./ia) | Dialogues, explications et adaptation plus fine |
 | [Éditeur et relecture](./editeur) | Écrire un cours et le faire valider |
 | [Communauté et professeurs](./communaute) | Mettre en avant ceux qui contribuent |

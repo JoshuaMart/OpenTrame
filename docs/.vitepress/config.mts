@@ -14,6 +14,7 @@ const humain = [
     items: [
       { text: 'Application mobile', link: '/humain/application' },
       { text: 'Premier lancement', link: '/humain/premier-lancement' },
+      { text: 'Niveau et lacunes', link: '/humain/niveau' },
       { text: 'Cours', link: '/humain/cours' },
       { text: 'Anglais', link: '/humain/anglais' },
       { text: 'Échecs', link: '/humain/echecs' },
@@ -52,6 +53,7 @@ const agents = [
       { text: 'Choix mobile', link: '/agents/choix-mobile' },
       { text: 'Format des cours', link: '/agents/format-cours' },
       { text: 'Modèle de progression', link: '/agents/progression' },
+      { text: 'Niveau et lacunes', link: '/agents/niveau-et-lacunes' },
       { text: 'Échecs', link: '/agents/echecs' },
       { text: 'Design et tracé', link: '/agents/design-trace' },
       { text: 'Recherche UI/UX', link: '/agents/recherche-ui-ux' },

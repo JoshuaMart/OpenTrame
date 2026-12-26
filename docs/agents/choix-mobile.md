@@ -77,7 +77,7 @@ La reconnaissance vocale s’essaiera au moment de la développer : 20 démarrag
 
 - **Apple 4.2 :** une application doit apporter plus qu’un site emballé. Le contenu inclus et le fonctionnement hors ligne aident, sans garantie.
 - **Apple 2.5.2 :** pas de téléchargement de code qui change les fonctions. Un cours est une **donnée**. Un nouveau type d’exercice passe par une mise à jour de l’application.
-- **AGPL et App Store :** compatibilité discutée. Une autorisation supplémentaire pour les boutiques se décide avant d’accepter des contributions extérieures (O1).
+- **AGPL et App Store :** compatibilité discutée. Une autorisation supplémentaire pour les boutiques se décide avant d’accepter des contributions extérieures (O9).
 - **Chessground est en GPL-3.0 :** on ne pourrait pas ajouter cette autorisation pour son code. Écrire notre propre échiquier.
 
 ## Non vérifié

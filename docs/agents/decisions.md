@@ -24,6 +24,9 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D16 | 2026-12-26 | Application mobile avec React, Vite et Capacitor | [Essai](./choix-mobile#resultats-sur-telephone) concluant sur le téléphone du mainteneur. Remplace P12 |
 | D17 | 2026-12-26 | Format des cours : fichiers YAML dans le dépôt, valeurs lues comme du texte, explications propres à chaque coup aux échecs, champ `ai: true` | Validé après l’écriture de sept leçons. Remplace P5, P15, P16 et P17 |
 | D18 | 2026-12-26 | Cours d’échecs de départ limité à 500–800 Elo | Trois notions ne mènent pas à 1800. L’objectif du projet reste 1800. Remplace P18 |
+| D19 | 2026-12-26 | Code sous AGPL-3.0 (`AGPL-3.0-only`) | Une version modifiée proposée en ligne reste libre. Répond à O1 |
+| D20 | 2026-12-26 | Cours, dans `content/`, sous CC BY-SA 4.0 | Réutilisables si l’auteur est cité et le partage conservé. Répond à O2 |
+| D21 | 2026-12-26 | Elo saisi à la main, avec son site et sa cadence | L’application n’invente aucun chiffre. Répond à O4 |
 
 ## Proposé
 
@@ -49,19 +52,23 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P18 | Cours d’échecs de départ limité à 500–800 Elo. **Décidé, voir D18** | Annoncer 1800 avec trois notions |
 | P19 | Une notion fragile revient le lendemain, une notion acquise à la date de `ts-fsrs` | Laisser `ts-fsrs` seul : une notion fragile attendrait plusieurs jours pour rien |
 | P20 | Après trois réussites de suite le même jour, passer à la notion suivante | Refaire la même notion sans pouvoir l’acquérir avant le lendemain |
+| P21 | Deux tests de niveau en anglais, court (20 questions) et complet (60), selon le CECRL. Voir [Niveau et lacunes](./niveau-et-lacunes) | Dix questions : bon niveau un peu plus d’une fois sur deux |
+| P22 | Lacunes trouvées par trois sources : ce que dit l’apprenant, le test complet, les erreurs répétées | Le test seul : il ne voit pas tout |
+| P23 | Carte des notions d’anglais de A1 à B2 avant d’écrire les tests | Écrire les questions d’abord : elles ne mèneraient à aucune leçon |
 
 ## Ouvert
 
 | N° | Question | Recommandation | Bloque |
 |---|---|---|---|
-| O1 | Licence du code | AGPL-3.0, avec une autorisation pour les boutiques d’applications à étudier | Premier code publié, et toute contribution extérieure |
-| O2 | Licence des cours | CC BY-SA 4.0 | Premier cours publié |
+| O1 | Licence du code. **Répondu par D19** | | |
+| O2 | Licence des cours. **Répondu par D20** | | |
 | O3 | Plateforme de test. **Répondu par D14** | | |
-| O4 | Source de l’Elo affiché | Saisie manuelle avec le site d’origine | Accueil des échecs |
+| O4 | Source de l’Elo affiché. **Répondu par D21** | | |
 | O5 | Critères du relecteur reconnu | Aucune | Éditeur |
 | O6 | Aide visuelle pour la prononciation et les situations | Aucune | Leçons concernées |
 | O7 | Marque « OpenTrame » à l’INPI | À vérifier par le mainteneur | Nom de domaine, publication |
 | O8 | Identifiant de l’application (`dev.opentrame.app` pour l’instant) | Nom de domaine du projet, inversé. **Impossible à changer après publication** | Publication sur les boutiques |
+| O9 | Autorisation ajoutée à l’AGPL pour les boutiques d’applications | À étudier | **Première contribution extérieure :** il faudrait ensuite l’accord de chaque auteur |
 
 <style scoped>
 table:first-of-type td:nth-child(2) { white-space: nowrap; }

@@ -70,7 +70,7 @@ Source : [database.lichess.org](https://database.lichess.org/#puzzles), licence 
 
 Ne pas reprendre Chessground : sa licence GPL-3.0 limiterait nos choix, voir [Choix mobile](./choix-mobile#boutiques-et-licences).
 
-Stockfish reste dans les contrôles (P11). Ne jamais l’importer depuis `apps` ou `packages`. L’embarquer dans l’application engage sa licence : attendre la réponse à O1, et vérifier les conditions des boutiques d’applications.
+Stockfish reste dans les contrôles (P11). Ne jamais l’importer depuis `apps` ou `packages`. L’embarquer dans l’application engage sa licence : attendre la réponse à O9, et vérifier les conditions des boutiques d’applications.
 
 ## Accessibilité
 

@@ -4,7 +4,7 @@ Cette section s’adresse aux agents qui écrivent le code. Elle contient ce qui
 
 ## État du projet
 
-**Au 26 décembre 2026 : première application mobile (`apps/mobile`) testée dans Chrome et compilée pour Android, pas encore ouverte sur un téléphone.** Manquent : saisie de l’Elo (O4), réglages, mémoire, fin de l’essai 3 sur téléphone. Mettre cette ligne à jour à chaque étape franchie.
+**Au 26 décembre 2026 : première application mobile (`apps/mobile`) testée dans Chrome et compilée pour Android, pas encore ouverte sur un téléphone.** Manquent : niveau d’anglais et lacunes (P21 à P23), réglages, mémoire, fin de l’essai 3 sur téléphone. Mettre cette ligne à jour à chaque étape franchie.
 
 ## Avant de coder
 
@@ -35,6 +35,7 @@ Une information a une seule place. Les autres pages font un lien.
 | Structure des fichiers de cours, commandes de contrôle | [Format des cours](./format-cours) |
 | Calcul des états et des révisions | [Modèle de progression](./progression) |
 | Calcul du point de départ | [Modèle de progression](./progression#evaluation-de-depart) |
+| Test de niveau et lacunes en anglais (proposé) | [Niveau et lacunes](./niveau-et-lacunes) |
 | Notation, puzzles, moteur | [Échecs](./echecs) |
 | Traits, couleurs, géométrie | [Design et tracé](./design-trace) |
 
