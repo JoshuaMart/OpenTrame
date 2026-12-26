@@ -1,3 +1,4 @@
+import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
 import { attemptsOf, canAssess, courseProgress, dayNumber, dayOf, masteredHistory, ratingHistory, ratingOnLine, skillProgress, type CourseContent } from '@opentrame/progress'
 import { isExercise, type Course } from '@opentrame/schema'
 import { Legend, MiniLine, ProgressLine, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
@@ -124,6 +125,17 @@ function StartButton({ content, app }: { content: CourseContent; app: AppState }
   )
 }
 
+/** The clock and battery turn light while the coloured header is on screen. */
+function LightStatusBar() {
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return
+    const set = (style: SystemBarsStyle) => void SystemBars.setStyle({ style, bar: SystemBarType.StatusBar }).catch(() => {})
+    set(SystemBarsStyle.Dark)
+    return () => set(SystemBarsStyle.Light)
+  }, [])
+  return null
+}
+
 export function Home({ app }: { app: AppState }) {
   if (!app.active) return <Welcome app={app} />
   const { course } = app.active
@@ -132,6 +144,7 @@ export function Home({ app }: { app: AppState }) {
   return (
     <main>
       <section className="hero" style={theme(course)} key={course.id}>
+        <LightStatusBar />
         <p className="course-name">{course.title}</p>
         <Title>{s.title}</Title>
         {s.rating && <p>{sourceOf(s.rating)}, le {shortDate(dayOf(s.rating.at))}</p>}

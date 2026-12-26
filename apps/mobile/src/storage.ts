@@ -1,6 +1,7 @@
 import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite'
 import { Capacitor } from '@capacitor/core'
 import type { Attempt, Profile } from '@opentrame/progress'
+import { scriptsFrom } from './migrations.ts'
 
 export const NEW_PROFILE: Profile = { followed: [], active: null, starts: {}, ratings: [], focus: {} }
 
@@ -12,11 +13,6 @@ export interface Storage {
 }
 
 const DATABASE = 'opentrame'
-/** Add a new entry to change the tables. Never edit one that was released. */
-const MIGRATIONS = [
-  `CREATE TABLE attempt (id TEXT PRIMARY KEY NOT NULL, course_id TEXT NOT NULL, at TEXT NOT NULL, data TEXT NOT NULL);
-   CREATE TABLE setting (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);`,
-]
 
 async function openSqlite(): Promise<Storage> {
   const sqlite = new SQLiteConnection(CapacitorSQLite)
@@ -26,7 +22,7 @@ async function openSqlite(): Promise<Storage> {
   const db = consistent && known ? await sqlite.retrieveConnection(DATABASE, false) : await sqlite.createConnection(DATABASE, false, 'no-encryption', 1, false)
   await db.open()
   const version = Number((await db.query('PRAGMA user_version;')).values?.[0]?.user_version ?? 0)
-  for (let v = version; v < MIGRATIONS.length; v++) await db.execute(`${MIGRATIONS[v]} PRAGMA user_version = ${v + 1};`, true)
+  for (const script of scriptsFrom(version)) await db.execute(script, true)
 
   return {
     async load() {

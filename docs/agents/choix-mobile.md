@@ -69,7 +69,19 @@ Galaxy S23 Ultra, 26 décembre 2026. Mesures en situation normale, avec Samsung 
 
 Avis du mainteneur, sans chiffres transmis : TalkBack et texte agrandi, « tout semble bon ».
 
-**Pas couvert :** un gestionnaire de mots de passe qui passe par le service d’accessibilité, un téléphone modeste, et l’essai 3 (SQLite), **à faire maintenant** avec `apps/mobile`.
+**Pas couvert :** un gestionnaire de mots de passe qui passe par le service d’accessibilité, un téléphone modeste.
+
+**Essai 3 (SQLite), même téléphone, avec `apps/mobile` :** réussi après une correction. La progression reste après un arrêt forcé et après une mise à jour. Le redémarrage complet du téléphone n’a pas été essayé.
+
+Cet essai a trouvé des défauts invisibles dans Chrome :
+
+| Défaut | Cause | Règle |
+|---|---|---|
+| Progression illisible au deuxième lancement | L’extension coupe un script SQL à `;` suivi d’un retour à la ligne, et Android n’exécute que la première instruction de chaque morceau, sans erreur | Une instruction par ligne, voir `migrations.ts` et son test |
+| Bouton sous la barre de navigation, qui garde les appuis | L’application s’affiche sous les barres du système | Bandes opaques sous les barres, bouton principal toujours visible en bas |
+| Heure et batterie illisibles sur l’accueil | Icônes sombres sur l’en-tête coloré | `LightStatusBar` tant que l’en-tête est affiché |
+
+**Après tout changement de stockage ou de mise en page,** réessayer sur un téléphone : lancer, répondre, forcer l’arrêt, rouvrir, puis réinstaller avec `adb install -r`.
 
 La reconnaissance vocale s’essaiera au moment de la développer : 20 démarrages et arrêts, un refus d’autorisation et un essai hors connexion.
 

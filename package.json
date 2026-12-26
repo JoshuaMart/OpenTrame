@@ -13,7 +13,7 @@
     "courses:check": "node tools/check-courses/src/main.ts",
     "courses:facts": "node tools/check-courses/src/main.ts --facts",
     "courses:puzzles": "node tools/check-courses/src/puzzles.ts",
-    "check": "tsc && tsc -p packages/ui && tsc -p apps/mobile && node --test \"packages/**/*.test.ts\" \"tools/**/*.test.ts\" && pnpm run courses:check",
+    "check": "tsc && tsc -p packages/ui && tsc -p apps/mobile && node --test \"packages/**/*.test.ts\" \"tools/**/*.test.ts\" \"apps/*/src/**/*.test.ts\" && pnpm run courses:check",
     "app:dev": "pnpm --filter @opentrame/mobile dev",
     "app:apk": "pnpm --filter @opentrame/mobile android:apk",
     "app:install": "pnpm --filter @opentrame/mobile android:install"

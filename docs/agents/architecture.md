@@ -52,7 +52,7 @@ Les types sont inscrits dans un registre. Le code partagé ne contient pas de `i
 | Donnée | Emplacement (première version) |
 |---|---|
 | Cours | Validés, convertis en JSON et inclus à la compilation (`apps/mobile/vite.config.ts`). Un cours invalide arrête la compilation |
-| Réponses, cours suivis, réglages | SQLite sur l’appareil (`apps/mobile/src/storage.ts`). `localStorage` dans un navigateur, pour développer seulement |
+| Réponses, cours suivis, réglages | SQLite sur l’appareil (`apps/mobile/src/storage.ts`, tables dans `migrations.ts`). `localStorage` dans un navigateur, pour développer seulement |
 | Clé IA, plus tard | Stockage sécurisé du système (`@aparajita/capacitor-secure-storage`), jamais SQLite, journaux ou export |
 
 Ne pas utiliser `localStorage` ni IndexedDB pour la progression : le système peut vider le stockage d’une WebView.
