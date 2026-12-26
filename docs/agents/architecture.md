@@ -57,7 +57,7 @@ Les types sont inscrits dans un registre. Le code partagé ne contient pas de `i
 
 Ne pas utiliser `localStorage` ni IndexedDB pour la progression : le système peut vider le stockage d’une WebView.
 
-Prévoir dès le départ un export et un import de la progression : sans compte, c’est la seule sauvegarde.
+Sans compte, la seule copie est le [fichier de sauvegarde](./progression#sauvegarde).
 
 ## IA, plus tard
 

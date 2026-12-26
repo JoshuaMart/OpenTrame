@@ -1,10 +1,10 @@
 import {
-  activityFor, courseProgress, dayOf, localIso, nextActivity,
-  type Activity, type Attempt, type CourseContent, type Reason,
+  activityFor, courseProgress, dayOf, localIso, mergeBackup, nextActivity, readBackup, writeBackup,
+  type Activity, type Attempt, type CourseContent, type Profile, type Reason,
 } from '@opentrame/progress'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import courses from 'virtual:courses'
-import { NEW_PROFILE, openStorage, type Profile, type Storage } from './storage.ts'
+import { NEW_PROFILE, openStorage, type Storage } from './storage.ts'
 
 export { courses }
 export const contentOf = (id: string) => courses.find((c) => c.course.id === id)
@@ -55,6 +55,9 @@ export interface AppState {
   begin: (content: CourseContent, activity: Activity) => void
   next: (content: CourseContent) => Activity | null
   choose: (content: CourseContent, skillId: string) => Activity | null
+  backup: () => string
+  /** Number of answers added, or null if the file cannot be used. */
+  restore: (text: string) => Promise<number | null>
 }
 export interface Session {
   id: number
@@ -97,7 +100,7 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
     (a: Omit<Attempt, 'id' | 'at'>) => {
       const attempt: Attempt = { ...a, id: crypto.randomUUID(), at: localIso(new Date()) }
       setAttempts((all) => [...all, attempt])
-      if (storage) save(storage.addAttempt(attempt))
+      if (storage) save(storage.addAttempts([attempt]))
     },
     [storage, save],
   )
@@ -134,6 +137,17 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
       const seen = courseProgress(content, attempts).get(skillId)
       const reason: Reason = seen?.lastDay ? { kind: 'due', lastDay: seen.lastDay } : { kind: 'start' }
       return activityFor(content, attempts, skillId, reason)
+    },
+    backup: () => writeBackup(attempts, profile),
+    restore: async (text) => {
+      const file = readBackup(text)
+      if (!file) return null
+      const merged = mergeBackup({ attempts, profile }, file)
+      await storage.addAttempts(merged.added)
+      await storage.saveProfile(merged.profile)
+      setAttempts([...attempts, ...merged.added])
+      setProfile(merged.profile)
+      return merged.added.length
     },
   }
 }

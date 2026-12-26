@@ -15,7 +15,7 @@ La même question revient à chaque cours ajouté : on peut débuter en échecs 
 | Choix | Pour qui | Ce qui se passe |
 |---|---|---|
 | **Je débute** | Aucune base | On commence à la première notion |
-| **Évaluer mon niveau** | Quelques bases, sans savoir où l’on en est | Une dizaine de questions, puis un point de départ conseillé |
+| **Évaluer mon niveau** | Quelques bases, sans savoir où l’on en est | Dix questions au plus, puis un point de départ conseillé |
 | **Choisir où commencer** | On sait ce que l’on veut travailler | On choisit une notion dans le parcours |
 
 Aucun choix n’est définitif : on peut refaire l’évaluation ou changer de notion plus tard.
@@ -25,6 +25,7 @@ Aucun choix n’est définitif : on peut refaire l’évaluation ou changer de n
 - **Courte :** cinq minutes au plus, et on peut l’arrêter à tout moment.
 - **Adaptée :** plus difficile après une bonne réponse, plus facile après une erreur.
 - **Honnête :** un bouton « Je ne sais pas » évite de deviner.
+- **Sans correction en cours de route :** l’explication d’une question donnerait la réponse de la suivante.
 - **Utile :** le résultat montre les notions réussies et celles à travailler, pas une note.
 
 Elle ne dit pas « vous êtes B1 » : dix questions ne suffisent pas pour l’affirmer.

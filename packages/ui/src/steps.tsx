@@ -16,6 +16,8 @@ export interface StepProps<T extends Step = Step> {
   /** Language being learnt. */
   lang: string | undefined
   nextLabel: string
+  /** Assessment: one try, no help, and no correction before the end. */
+  exam?: boolean
   /** Called at each try. The first one is the one that counts. */
   onAnswer: (answer: Answer) => void
   onNext: () => void
@@ -64,7 +66,7 @@ function Explanation({ step, lang, nextLabel, onNext }: StepProps<StepOf<'explan
   )
 }
 
-function GapChoice({ step, lang, nextLabel, onAnswer, onNext }: StepProps<StepOf<'gap-choice'>>) {
+function GapChoice({ step, lang, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf<'gap-choice'>>) {
   const [chosen, setChosen] = useState<string | null>(null)
   const [tried, setTried] = useState<string[]>([])
   const option = step.options.find((o) => o.text === chosen)
@@ -105,6 +107,7 @@ function GapChoice({ step, lang, nextLabel, onAnswer, onNext }: StepProps<StepOf
               disabled={tried.includes(o.text)}
               onClick={() => {
                 onAnswer({ answer: o.text, correct: o.correct, assisted: false, retry: tried.length > 0 })
+                if (exam) return onNext()
                 setTried([...tried, o.text])
                 setChosen(o.text)
               }}
@@ -138,7 +141,7 @@ function ChessExplanation({ step, nextLabel, onNext }: StepProps<StepOf<'chess-e
 
 const REPLY_MS = 1100
 
-function ChessLine({ step, nextLabel, onAnswer, onNext }: StepProps<StepOf<'chess-line'>>) {
+function ChessLine({ step, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf<'chess-line'>>) {
   const [played, setPlayed] = useState<string[]>([])
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [hints, setHints] = useState(0)
@@ -160,6 +163,10 @@ function ChessLine({ step, nextLabel, onAnswer, onNext }: StepProps<StepOf<'ches
 
   const onMove = (move: BoardMove) => {
     const result = judge(step, played.length / 2, played, move)
+    if (exam && (result.kind === 'wrong' || result.finished)) {
+      onAnswer({ answer: [...played, result.move].join(' '), correct: result.kind === 'right', assisted: false, retry: false })
+      return onNext()
+    }
     setOutcome(result)
     setPlayed([...played, result.move])
     if (result.kind === 'wrong') {
@@ -219,9 +226,9 @@ function ChessLine({ step, nextLabel, onAnswer, onNext }: StepProps<StepOf<'ches
       ) : (
         <div role="status">
           {waiting ? (
-            <p>Bon coup. L’adversaire répond.</p>
+            <p>{exam ? 'L’adversaire répond.' : 'Bon coup. L’adversaire répond.'}</p>
           ) : outcome?.kind === 'right' ? (
-            <p>{outcome.after ?? 'À vous de jouer.'}</p>
+            <p>{(!exam && outcome.after) || 'À vous de jouer.'}</p>
           ) : hints === 0 ? (
             <p>Touchez une pièce, puis sa case d’arrivée.</p>
           ) : (
@@ -250,7 +257,7 @@ function ChessLine({ step, nextLabel, onAnswer, onNext }: StepProps<StepOf<'ches
         </button>
       ) : solved ? (
         <Next label={nextLabel} onNext={onNext} />
-      ) : (
+      ) : exam ? null : (
         <div className="row">
           {played.length === 0 && hints < step.hints.length && (
             <button type="button" className="secondary" onClick={() => setHints(hints + 1)}>

@@ -88,7 +88,7 @@ export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools && export PATH=
 - L’application fonctionne sans connexion.
 - La progression reste sur le téléphone.
 
-En contrepartie, changer de téléphone fait perdre la progression. **Proposé :** permettre de l’exporter dans un fichier dès la première version.
+En contrepartie, changer de téléphone fait perdre la progression. On peut donc en garder une copie dans un fichier, et la reprendre sur un autre téléphone.
 
 ## Ce qui coûtera de l’argent
 

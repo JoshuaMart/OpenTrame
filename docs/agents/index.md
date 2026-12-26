@@ -4,7 +4,7 @@ Cette section s’adresse aux agents qui écrivent le code. Elle contient ce qui
 
 ## État du projet
 
-**Au 26 décembre 2026 : première application mobile (`apps/mobile`) testée dans Chrome et compilée pour Android, pas encore ouverte sur un téléphone.** Manquent : évaluation de départ, « Je connais déjà », saisie de l’Elo, export de la progression, réglages. Mettre cette ligne à jour à chaque étape franchie.
+**Au 26 décembre 2026 : première application mobile (`apps/mobile`) testée dans Chrome et compilée pour Android, pas encore ouverte sur un téléphone.** Manquent : saisie de l’Elo (O4), réglages, mémoire, fin de l’essai 3 sur téléphone. Mettre cette ligne à jour à chaque étape franchie.
 
 ## Avant de coder
 

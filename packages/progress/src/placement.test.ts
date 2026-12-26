@@ -1,0 +1,89 @@
+import type { Course, Lesson } from '@opentrame/schema'
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { MAX_QUESTIONS, mergeBackup, nextActivity, nextQuestion, placementResult, readBackup, writeBackup, type Attempt, type CourseContent, type PlacementAnswer } from './index.ts'
+
+const make = (ids: string[], exercises = 3): CourseContent => ({
+  course: { id: 'c', skills: ids.map((id) => ({ id, lessons: [`l-${id}`] })) } as Course,
+  lessons: ids.map((id) => ({ id: `l-${id}`, steps: [{ id: 'text', type: 'explanation' }, ...Array.from({ length: exercises }, (_, i) => ({ id: `x${i}`, type: 'gap-choice' }))] }) as Lesson),
+})
+/** Answers every question as a learner who knows `known`. */
+function run(content: CourseContent, known: string[], only?: string) {
+  const answers: PlacementAnswer[] = []
+  for (let q = nextQuestion(content, answers, only); q; q = nextQuestion(content, answers, only)) {
+    answers.push({ ...q, correct: known.includes(q.skillId) })
+    assert.ok(answers.length <= MAX_QUESTIONS)
+  }
+  return { answers, result: placementResult(content, answers) }
+}
+const toAttempts = (answers: PlacementAnswer[], day = '2026-12-01'): Attempt[] =>
+  answers.map((a, i) => ({ ...a, id: `${day}-${i}`, courseId: 'c', answer: '', assisted: false, retry: false, source: 'placement', at: `${day}T10:00:${String(i).padStart(2, '0')}.000+01:00` }))
+const small = make(['a', 'b', 'c'])
+
+test('a small course is tested entirely, whatever the answers', () => {
+  for (const known of [[], ['a'], ['b'], ['a', 'c'], ['a', 'b', 'c']]) {
+    const { result, answers } = run(small, known)
+    assert.deepEqual(result.skills.map((s) => s.verdict === 'passed'), ['a', 'b', 'c'].map((id) => known.includes(id)))
+    assert.equal(new Set(answers.map((a) => a.skillId + a.stepId)).size, answers.length, 'no question twice')
+  }
+})
+test('the start is the first skill that is not passed', () => {
+  assert.equal(run(small, ['a', 'c']).result.start, 'b')
+  assert.equal(run(small, ['a', 'b', 'c']).result.start, null)
+})
+test('it goes further after a success, and back after a mistake', () => {
+  const big = make([...'abcdefghi'])
+  assert.equal(nextQuestion(big, [])!.skillId, 'e')
+  const e = (correct: boolean): PlacementAnswer[] => ['x0', 'x1'].slice(0, correct ? 2 : 1).map((stepId) => ({ skillId: 'e', lessonId: 'l-e', stepId, correct }))
+  assert.ok(nextQuestion(big, e(true))!.skillId > 'e')
+  assert.ok(nextQuestion(big, e(false))!.skillId < 'e')
+})
+test('stopping after one right answer says nothing', () => {
+  const [q] = [nextQuestion(small, [])!]
+  assert.ok(placementResult(small, [{ ...q, correct: true }]).skills.every((s) => s.verdict === 'untested'))
+})
+test('« je connais déjà » asks two questions about this skill only', () => {
+  const { answers } = run(small, ['c'], 'c')
+  assert.deepEqual(answers.map((a) => a.skillId), ['c', 'c'])
+  assert.equal(run(make(['a'], 1), ['a']).answers.length, 0)
+})
+
+test('after the assessment, a missed skill starts with its explanation', () => {
+  const next = nextActivity(small, toAttempts(run(small, ['a', 'c']).answers), '2026-12-01', 'b')!
+  assert.deepEqual([next.type, next.skillId, next.reason.kind, next.steps[0]!.stepId], ['lesson', 'b', 'placed', 'text'])
+})
+test('a passed skill is not asked again the same day, and comes back tomorrow', () => {
+  const attempts = toAttempts(run(small, ['a', 'b', 'c']).answers)
+  assert.equal(nextActivity(small, attempts, '2026-12-01')!.reason.kind, 'practice')
+  const tomorrow = nextActivity(small, attempts, '2026-12-02')!
+  assert.deepEqual([tomorrow.type, tomorrow.reason.kind], ['review', 'due'])
+})
+test('the next day too, a missed skill starts with its lesson', () => {
+  const next = nextActivity(small, toAttempts(run(small, []).answers), '2026-12-02')!
+  assert.deepEqual([next.type, next.steps[0]!.stepId], ['lesson', 'text'])
+})
+test('the second lesson of a skill is not called unfinished', () => {
+  const two = make(['a'])
+  two.course.skills[0]!.lessons.push('more')
+  two.lessons.push({ id: 'more', steps: [{ id: 'y', type: 'gap-choice' }] } as Lesson)
+  const done = ['x0', 'x1', 'x2'].map((stepId, i): Attempt => ({ ...toAttempts([{ skillId: 'a', lessonId: 'l-a', stepId, correct: true }])[0]!, id: String(i), source: 'lesson' }))
+  assert.equal(nextActivity(two, done, '2026-12-01')!.reason.kind, 'nextLesson')
+  assert.equal(nextActivity(two, done.slice(1), '2026-12-01')!.reason.kind, 'unfinished')
+})
+
+const profile = { followed: ['c'], active: 'c', starts: { c: 'a' } }
+test('a backup can be read again, and imported twice without effect', () => {
+  const attempts = toAttempts(run(small, ['a']).answers)
+  const file = readBackup(writeBackup(attempts, profile))!
+  assert.deepEqual(file.attempts.map((a) => a.id), attempts.map((a) => a.id))
+  assert.equal(mergeBackup({ attempts: [], profile: { followed: [], active: null, starts: {} } }, file).added.length, attempts.length)
+  assert.equal(mergeBackup({ attempts, profile }, file).added.length, 0)
+})
+test('importing keeps what is on the device', () => {
+  const merged = mergeBackup({ attempts: [], profile: { followed: ['d'], active: 'd', starts: { c: 'b' } } }, { attempts: [], profile })
+  assert.deepEqual(merged.profile, { followed: ['d', 'c'], active: 'd', starts: { c: 'b' } })
+})
+test('any other file is refused', () => {
+  for (const text of ['', 'bonjour', '{}', '[]', '{"format":"opentrame-progress","version":2,"attempts":[],"profile":{}}', writeBackup([{ at: 'hier' } as Attempt], profile)])
+    assert.equal(readBackup(text), null)
+})

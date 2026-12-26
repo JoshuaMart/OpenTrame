@@ -6,11 +6,12 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 
 | Prêt | Pas encore |
 |---|---|
-| Choisir un cours et son point de départ | Évaluer son niveau |
-| Accueil, parcours et catalogue | « Je connais déjà » |
-| Leçons d’anglais et d’échecs, avec explications | Prononciation et dialogues |
-| Notions acquises ou fragiles, révisions | Saisie de l’Elo |
-| Progression gardée sur le téléphone | Export de la progression |
+| Choisir un cours et son point de départ | Saisie de l’Elo |
+| Évaluer son niveau, « Je connais déjà » | Prononciation et dialogues |
+| Accueil, parcours et catalogue | Réglages |
+| Leçons d’anglais et d’échecs, avec explications | Ce que l’application a retenu |
+| Notions acquises ou fragiles, révisions | |
+| Progression sur le téléphone, avec une copie dans un fichier | |
 
 Pour l’essayer dans un navigateur :
 

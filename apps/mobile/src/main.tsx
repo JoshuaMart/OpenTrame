@@ -3,6 +3,8 @@ import '@fontsource-variable/wix-madefor-text/wght.css'
 import '@opentrame/ui/style.css'
 import { createRoot } from 'react-dom/client'
 import { useApp, useRoute } from './app.ts'
+import { Backup } from './backup.tsx'
+import { Placement } from './placement.tsx'
 import { Catalogue, Doing, Home, Path, StartPoint, Tabs } from './screens.tsx'
 import './style.css'
 
@@ -13,6 +15,8 @@ function App() {
   const problem = app.problem && <p className="problem" role="alert">{app.problem}</p>
   if (route === 'do' && app.session) return <>{problem}<Doing key={app.session.id} session={app.session} app={app} /></>
   if (route.startsWith('start/')) return <>{problem}<StartPoint id={route.slice(6)} app={app} /></>
+  if (route.startsWith('test/')) return <>{problem}<Placement key={route} route={route.slice(5)} app={app} /></>
+  if (route === 'backup') return <>{problem}<Backup app={app} /></>
   const tab = route === 'path' || route === 'catalogue' ? route : ''
   const Screen = { '': Home, path: Path, catalogue: Catalogue }[tab]
   return (

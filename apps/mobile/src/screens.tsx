@@ -1,4 +1,4 @@
-import { attemptsOf, courseProgress, dayNumber, masteredHistory, skillProgress, type CourseContent } from '@opentrame/progress'
+import { attemptsOf, canAssess, courseProgress, dayNumber, masteredHistory, skillProgress, type CourseContent } from '@opentrame/progress'
 import { isExercise, type Course } from '@opentrame/schema'
 import { Legend, MiniLine, ProgressLine, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
@@ -10,7 +10,7 @@ const REPOSITORY = 'https://github.com/JoshuaMart/OpenTrame'
 export const theme = ({ colors: c }: Course) =>
   ({ '--background': c.background, '--on-background': c.line, '--text-on-background': c.text, '--accent': c.lineOnWhite }) as CSSProperties
 
-function Title({ children }: { children: ReactNode }) {
+export function Title({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     scrollTo(0, 0)
@@ -137,7 +137,10 @@ export function Home({ app }: { app: AppState }) {
             </ul>
           </>
         )}
-        {courses.length > app.followed.length && <a className="link" href="#catalogue">Ajouter un cours</a>}
+        <div className="links">
+          {courses.length > app.followed.length && <a className="link" href="#catalogue">Ajouter un cours</a>}
+          <a className="link" href="#backup">Sauvegarder ma progression</a>
+        </div>
       </div>
     </main>
   )
@@ -165,6 +168,7 @@ function Welcome({ app }: { app: AppState }) {
       <Title>Que voulez-vous apprendre ?</Title>
       <p>{app.attempts.length ? 'Votre progression est gardée. Reprenez un cours quand vous voulez.' : 'Choisissez un cours pour commencer. Vous pourrez en ajouter d’autres.'}</p>
       <CourseChoice list={courses} label="Choisir" />
+      <a className="link" href="#backup">Reprendre une sauvegarde</a>
     </main>
   )
 }
@@ -201,6 +205,9 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
           <p>{course.description}. Par où voulez-vous commencer ?</p>
           <div className="stack">
             <button type="button" className="primary" onClick={() => start(course.skills[0]!.id)}>Je débute</button>
+            {course.skills.some((s) => canAssess(content, s.id)) && (
+              <button type="button" className="secondary" onClick={() => { app.follow(id); go(`test/${id}`) }}>Évaluer mon niveau</button>
+            )}
             <button type="button" className="secondary" onClick={() => setChoosing(true)}>Choisir où commencer</button>
           </div>
         </>
@@ -245,10 +252,14 @@ export function Path({ app }: { app: AppState }) {
                 </span>
                 <span>{STATE_NAMES[p.state]}</span>
               </button>
+              {p.state !== 'mastered' && p.streak < 2 && canAssess(content, s.id) && (
+                <a className="link known" href={`#test/${course.id}/${s.id}`} aria-label={`Je connais déjà : ${s.title}`}>Je connais déjà</a>
+              )}
             </li>
           )
         })}
       </ul>
+      {course.skills.some((s) => canAssess(content, s.id)) && <a className="link" href={`#test/${course.id}`}>Évaluer mon niveau</a>}
     </main>
   )
 }

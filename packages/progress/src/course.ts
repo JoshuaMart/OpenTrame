@@ -1,5 +1,6 @@
 import { isExercise, type Course, type Lesson } from '@opentrame/schema'
 import { dayNumber, dayOf, type Attempt } from './attempt.ts'
+import { PASS } from './placement.ts'
 import { skillProgress, type SkillProgress } from './state.ts'
 
 export interface CourseContent {
@@ -13,6 +14,8 @@ const STREAK_TODAY = 3
 export type Reason =
   | { kind: 'due'; lastDay: string }
   | { kind: 'unfinished' }
+  | { kind: 'nextLesson' }
+  | { kind: 'placed' }
   | { kind: 'fragile' }
   | { kind: 'start' }
   | { kind: 'next' }
@@ -58,9 +61,13 @@ function review(content: CourseContent, attempts: readonly Attempt[], skillId: s
     .slice(0, REVIEW_SIZE)
 }
 
+/** Exercises met with their explanations. An assessment question teaches nothing: its lesson is still to do. */
+const taught = ({ course }: CourseContent, attempts: readonly Attempt[]) =>
+  new Set(attemptsOf(attempts, course.id).filter((a) => a.source !== 'placement').map((a) => key(a.lessonId, a.stepId)))
+
 /** What to do for one skill, when the learner chooses it. Null if it has no lesson. */
 export function activityFor(content: CourseContent, attempts: readonly Attempt[], skillId: string, reason: Reason): Activity | null {
-  const done = new Set(attemptsOf(attempts, content.course.id).map((a) => key(a.lessonId, a.stepId)))
+  const done = taught(content, attempts)
   for (const lesson of lessonsOf(content, skillId)) {
     const steps = remainingSteps(lesson, done)
     if (steps.length) return { type: 'lesson', skillId, steps: steps.map((s) => ({ lessonId: lesson.id, stepId: s.id })), reason }
@@ -81,20 +88,30 @@ export function nextActivity(content: CourseContent, attempts: readonly Attempt[
   const oldest = (a: SkillProgress, b: SkillProgress) => dayNumber(a.lastDay!) - dayNumber(b.lastDay!)
 
   const answered = new Set(attemptsOf(attempts, course.id).map((a) => key(a.lessonId, a.stepId)))
+  const learnt = taught(content, attempts)
+  const hasStarted = (lesson: Lesson) => lesson.steps.some((s) => learnt.has(key(lesson.id, s.id)))
   for (const due of ordered.filter((s) => s.due !== null && s.due <= today).toSorted(oldest)) {
+    /* Failed at the assessment and never taught: the lesson comes first. */
+    if (due.streak === 0 && !lessonsOf(content, due.id).some(hasStarted)) return activityFor(content, attempts, due.id, { kind: 'placed' })
     const steps = review(content, attempts, due.id, (id) => answered.has(id))
     /* Empty if the course no longer has these exercises. */
     if (steps.length) return { type: 'review', skillId: due.id, steps, reason: { kind: 'due', lastDay: due.lastDay! } }
   }
 
   const seen = ordered.filter((s) => s.state !== 'unseen')
-  for (const s of seen) {
+  /* A skill passed at the assessment has no lesson started: its lessons stay optional. */
+  for (const s of seen.filter((s) => lessonsOf(content, s.id).some(hasStarted))) {
     const activity = activityFor(content, attempts, s.id, { kind: 'unfinished' })
-    if (activity?.type === 'lesson') return activity
+    if (activity?.type !== 'lesson') continue
+    const lesson = lessonsOf(content, s.id).find((l) => l.id === activity.steps[0]!.lessonId)!
+    return hasStarted(lesson) ? activity : { ...activity, reason: { kind: 'nextLesson' } }
   }
   /* Three right answers today are enough: the rest of the way is another day. */
-  const weak = seen.filter((s) => s.state === 'fragile' && s.streak < STREAK_TODAY).toSorted(oldest)[0]
-  if (weak) return activityFor(content, attempts, weak.id, { kind: 'fragile' })
+  const passed = (id: string) => attemptsOf(attempts, course.id).filter((a) => a.skillId === id && a.source === 'placement').length > 0
+  const weak = seen
+    .filter((s) => s.state === 'fragile' && s.streak < (passed(s.id) ? PASS : STREAK_TODAY))
+    .toSorted(oldest)[0]
+  if (weak) return activityFor(content, attempts, weak.id, { kind: lessonsOf(content, weak.id).some(hasStarted) ? 'fragile' : 'placed' })
 
   const unseen = ordered.find((s) => s.state === 'unseen')
   if (unseen) return activityFor(content, attempts, unseen.id, { kind: seen.length ? 'next' : 'start' })

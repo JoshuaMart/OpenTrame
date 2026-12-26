@@ -25,6 +25,10 @@ export function explain(reason: Reason, today: string): string {
       return `Vous l’avez travaillée ${whenWas(reason.lastDay, today)}. La revoir aide à la retenir.`
     case 'unfinished':
       return 'Vous avez commencé cette leçon sans la finir.'
+    case 'nextLesson':
+      return 'C’est la leçon suivante de cette notion.'
+    case 'placed':
+      return 'Votre évaluation montre que cette notion est à travailler.'
     case 'fragile':
       return 'Vous avez fait une erreur sur cette notion, ou elle manque encore d’exercices.'
     case 'start':

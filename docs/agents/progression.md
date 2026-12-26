@@ -1,6 +1,6 @@
 # Modèle de progression
 
-**Proposé** (P9, P10, P13, P14, P19, P20). **Le code est la référence :** `packages/progress`. L’évaluation de départ n’est pas encore écrite.
+**Proposé** (P9, P10, P13, P14, P19, P20). **Le code est la référence :** `packages/progress`.
 
 ## Principe
 
@@ -29,15 +29,17 @@ Le jour est celui du fuseau de l’appareil au moment de la réponse. Ne pas le 
 
 ## Évaluation de départ
 
-Sert au premier lancement d’un cours et au bouton « Je connais déjà ».
+Code : `packages/progress/src/placement.ts`. Sert au premier lancement d’un cours, et au bouton « Je connais déjà » pour une seule notion.
 
 - Les questions viennent des exercices du cours. Il n’y a pas de contenu séparé.
-- Une notion est **réussie** après 2 réponses justes à 2 exercices différents. Une notion évaluable a donc au moins 2 exercices.
-- Ces 2 réponses, avec `source: 'placement'`, comptent comme les autres. La même règle donne alors `fragile`, puis `mastered` après une réussite un autre jour. **Aucun cas particulier dans le calcul.**
-- « Je ne sais pas » est une réponse fausse, enregistrée comme telle. Une notion jamais posée reste `unseen`.
-- La première révision d’une notion réussie est prévue dès le lendemain.
+- Une notion est **réussie** après 2 réponses justes à 2 exercices différents. Une seule erreur suffit à la dire « à travailler ».
+- 10 questions au plus. Après une réussite, on va plus loin dans le cours. Après une erreur, on revient. S’il reste de la place, toutes les notions sont testées.
+- **Ni correction ni aide pendant l’évaluation** (`exam` dans `StepView`) : l’explication du premier exercice donnerait la réponse du deuxième.
+- Les réponses, avec `source: 'placement'`, comptent comme les autres. La même règle donne `fragile`, puis `mastered` après une réussite un autre jour. **Aucun cas particulier dans le calcul de l’état.**
+- **Une question d’évaluation n’enseigne rien.** Elle ne marque pas l’exercice comme fait : une notion ratée commence par sa leçon et son explication.
+- « Je ne sais pas » est une réponse fausse, enregistrée avec `answer: 'unknown'`. Une notion jamais posée reste `unseen`.
 - Point de départ conseillé : la première notion du parcours qui n’est pas réussie.
-- Arrêter en cours de route garde les réponses déjà données.
+- Arrêter en cours de route garde les réponses déjà données. Une seule bonne réponse ne permet pas de conclure.
 
 Choisir une notion soi-même ne crée aucune réponse. On enregistre seulement le point de départ, et les notions sautées restent `unseen`. Le prochain exercice part de ce point, puis revient aux notions sautées à la fin.
 
@@ -55,9 +57,9 @@ Choisir une notion soi-même ne crée aucune réponse. On enregistre seulement l
 
 Dans cet ordre (`nextActivity`) :
 
-1. une révision due, la plus ancienne d’abord ;
-2. une leçon commencée et non finie, reprise au premier exercice sans réponse ;
-3. une notion fragile avec moins de 3 réussites de suite ;
+1. une révision due, la plus ancienne d’abord, ou la leçon si la notion n’a été que ratée à l’évaluation ;
+2. la suite d’une notion commencée : leçon non finie, reprise au premier exercice sans réponse, ou leçon suivante ;
+3. une notion fragile avec moins de 3 réussites de suite, ou 2 après une évaluation ;
 4. la première notion `unseen` à partir du point de départ, puis les notions sautées ;
 5. sinon, un entraînement facultatif.
 
@@ -74,6 +76,14 @@ Le tracé `rating` attend la saisie de l’Elo (O4). D’ici là, le cours d’�
 
 La même mesure sert au grand tracé **et** à la petite ligne des autres cours. La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
 
+## Sauvegarde
+
+Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses et les cours suivis.
+
+- L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
+- Un fichier non reconnu ne change rien.
+- Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne.
+
 ## Mémoire
 
 Deux sources à ne pas mélanger :
@@ -85,4 +95,4 @@ Les deux sont lisibles et effaçables. Effacer un constat ne supprime pas les r�
 
 ## Cas testés
 
-Dans `packages/progress/src/progress.test.ts`. Ajouter un cas avant de changer une règle.
+Dans `packages/progress/src/*.test.ts`. Ajouter un cas avant de changer une règle.

@@ -40,11 +40,15 @@ main { max-width: 560px; margin: 0 auto; }
 .small { min-height: 48px; padding: 6px 14px; font-size: 1rem; flex: none; }
 .rows { list-style: none; }
 .rows li { border-bottom: 1px solid var(--rule); }
-.rows li:not(:has(> button:only-child)), .rows li > button:only-child { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 0; text-align: start; }
+.rows li:not(:has(> button:first-child)), .rows li > button:first-child { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 0; text-align: start; }
 .rows li > span:first-child, .rows button > span:not(.tint):not(:last-child) { flex: 1; }
 .rows b { display: block; font: 600 1.2rem/1.2 var(--title); }
 .rows small { display: block; font-size: 0.94rem; color: var(--muted); }
 .rows u { font-weight: 600; text-underline-offset: 4px; }
+.known { margin: -8px 0 4px 48px; font-size: 0.94rem; }
+.links { display: grid; justify-items: start; }
+.results { list-style: none; display: grid; gap: 8px; }
+.results li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .tint { --line: var(--accent); flex: none; }
 .choice { display: grid; gap: 6px; font-weight: 600; }
 .choice select { min-height: 50px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; color: inherit; font: inherit; }
@@ -57,3 +61,7 @@ main { max-width: 560px; margin: 0 auto; }
 .state { display: flex; gap: 14px; align-items: baseline; }
 .state b { display: block; font: 600 1.2rem/1.3 var(--title); }
 .problem { margin: 0; padding: calc(14px + env(safe-area-inset-top)) 20px 14px; background: #ffe9f1; color: #7a0f3c; font-weight: 600; }
+.file { position: relative; cursor: pointer; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file:focus-within { outline: 3px solid #b81f69; outline-offset: 2px; }
+.primary:disabled { background: #e4dfe7; border-color: #e4dfe7; color: #594e60; cursor: default; }
