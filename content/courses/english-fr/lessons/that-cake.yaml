@@ -1,0 +1,88 @@
+schema: 1
+id: that-cake
+title: Montrer ce que l’on veut
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: point-and-ask
+    type: explanation
+    text: >-
+      Vous ne savez pas ce qu’il y a dans votre assiette ? Demandez what’s this. Pour le prix d’une
+      chose, c’est how much is. S’il y en a plusieurs, is devient are.
+    examples:
+      - text: What’s this?
+        translation: Qu’est-ce que c’est ?
+      - text: How much is this sandwich?
+        translation: Combien coûte ce sandwich ?
+
+  - id: price-of-biscuits
+    type: gap-choice
+    before: How much
+    after: these biscuits?
+    translation: Combien coûtent ces biscuits ?
+    options:
+      - text: is
+        feedback: "Il y a plusieurs biscuits : how much are."
+      - text: do
+        feedback: "Do irait avec le verbe cost : how much do these biscuits cost? Sans lui, c’est how much are."
+      - text: are
+        correct: true
+        feedback: Plusieurs biscuits, donc are.
+
+  - id: behind-the-glass
+    type: dialogue
+    context: Vous revenez au café avec Kenji. La vitrine est pleine de gâteaux, et celui du fond vous intrigue.
+    lines:
+      - speaker: Serveur
+        text: Hello again! What would you like today?
+        translation: Vous revoilà ! Que désirez-vous aujourd’hui ?
+      - prompt: Montrez le gâteau du fond, et demandez ce que c’est.
+        options:
+          - text: What’s that?
+            correct: true
+            feedback: Un seul gâteau, un peu loin, donc that.
+          - text: What’s those?
+            feedback: "Those, c’est pour plusieurs choses. Un seul gâteau, un peu loin : what’s that?"
+          - text: What that is?
+            feedback: "Dans une question, is passe devant : what is that, ou what’s that."
+      - speaker: Serveur
+        text: It’s a carrot cake. It’s very good.
+        translation: C’est un gâteau aux carottes. Il est très bon.
+      - prompt: Demandez combien il coûte.
+        options:
+          - text: How much is he?
+            feedback: "He, c’est pour une personne. Un gâteau, c’est it : how much is it?"
+          - text: How much is it?
+            correct: true
+            feedback: How much is, puis it pour le gâteau.
+          - text: How much it is?
+            feedback: "C’est une question, donc is passe devant it : how much is it?"
+      - speaker: Serveur
+        text: It’s four pounds.
+        translation: Quatre livres.
+      - prompt: Prenez celui-là, avec un jus d’orange.
+        options:
+          - text: I’d like that ones and an orange juice, please.
+            feedback: "Ones, c’est pour plusieurs. Vous prenez un seul gâteau : that one."
+          - text: I’d like that one and a juice of orange, please.
+            feedback: "En anglais, le fruit passe devant : an orange juice."
+          - text: I’d like that one and an orange juice, please.
+            correct: true
+            feedback: That one pour ne pas répéter cake, et orange juice dans le bon ordre.
+      - speaker: Kenji
+        text: And a tea for me, please. Where would you like to sit?
+        translation: Et un thé pour moi, s’il vous plaît. Où voulez-vous vous asseoir ?
+      - prompt: Dites à Kenji que vous voudriez vous asseoir ici.
+        options:
+          - text: I’d like sit here.
+            feedback: "Entre like et le verbe, il faut to : I’d like to sit here."
+          - text: I’d like to sit here.
+            correct: true
+            feedback: I’d like to, puis le verbe tout simple.
+          - text: I’d like to sit hear.
+            feedback: "Les deux se prononcent pareil, mais hear, c’est « entendre ». « Ici » s’écrit here."
+      - speaker: Kenji
+        text: Perfect. I love this café!
+        translation: Parfait. J’adore ce café !

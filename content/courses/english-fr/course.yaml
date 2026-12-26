@@ -257,7 +257,7 @@ skills:
     title: Nourriture et repas
     theme: words
     level: A1
-    lessons: [food-words]
+    lessons: [food-words, drinks-and-snacks]
   - id: words-verbs
     title: Verbes de tous les jours
     theme: words
@@ -296,6 +296,12 @@ skills:
     level: A1
     requires: [words-home, a-an-the, there-is, object-pronouns, can]
     lessons: [flat-by-phone, visit-a-flat]
+  - id: first-cafe
+    title: Commander dans un café
+    theme: situations
+    level: A1
+    requires: [words-food, want-to, there-is, can, some-any, this-that]
+    lessons: [order-a-tea, busy-cafe, that-cake]
   - id: feeling-ill
     title: Dire ce qui ne va pas
     theme: situations

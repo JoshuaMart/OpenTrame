@@ -53,11 +53,11 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, journée | Heure, travail, verbes courants, *don’t*, réponses courtes, *be + -ing*, *because / so*, puis une écoute et un dialogue | 9 | 28 |
 | **Anglais**, logement | Maison, *a / an / the*, *me / him / them*, puis une écoute et un dialogue | 5 | 14 |
 | **Anglais**, pharmacie | Corps et santé, *was / were*, puis une écoute et un dialogue | 4 | 11 |
-| **Anglais**, nourriture | Deux listes de mots, avant le restaurant | 1 | 2 |
+| **Anglais**, premier café | Nourriture et boissons, *would like*, *some / any*, *this / that*, puis une écoute et deux dialogues | 8 | 22 |
 | **Anglais**, chemin et train | Ville, questions, *in / on / at*, impératif, puis une écoute et quatre dialogues | 10 | 29 |
 | **Anglais**, hôtel et aéroport | *There is*, *can*, *have to*, puis une écoute et quatre dialogues | 7 | 18 |
-| **Anglais**, café et restaurant | *Some / any*, *would like*, *could you*, puis une écoute et cinq dialogues | 7 | 18 |
-| **Anglais**, achats | Vêtements et couleurs, *this / that*, *much / many*, comparatif, puis une écoute et quatre dialogues | 10 | 28 |
+| **Anglais**, café et restaurant | *Could you*, puis une écoute et cinq dialogues | 5 | 12 |
+| **Anglais**, achats | Vêtements et couleurs, *much / many*, comparatif, puis une écoute et quatre dialogues | 9 | 24 |
 | **Anglais**, week-end et projets | Météo et mois, questions au passé, *going to*, *will*, puis une écoute et quatre dialogues | 9 | 23 |
 | **Anglais**, les deux présents | *I work* ou *I’m working* | 1 | 4 |
 | **Échecs**, première partie | Déplacements, échec, mat et pat, roque, promotion, prise en passant | 8 | 18 |

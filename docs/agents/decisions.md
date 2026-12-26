@@ -42,6 +42,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D34 | 2026-12-26 | Problèmes d’échecs facultatifs, adaptés au niveau, en plus des leçons et des révisions | Même demande : des problèmes qui font progresser sans frustrer. Règles d’une série en P38 |
 | D35 | 2026-12-26 | Bouton « Écouter » dans les leçons d’anglais, avec la voix du téléphone, sans réseau. Pas encore d’exercice d’écoute | Le mainteneur trouvait que l’oral manquait. Il a écouté neuf voix sur son téléphone et les juge « assez naturelles ». Détail en P40 |
 | D36 | 2026-12-26 | Anglais : toutes les bases A1 de la liste, puis du vocabulaire par thèmes, avec le son et des révisions. Avant les exercices de parole | Demande du mainteneur : « ça manque de cours sur les bases », « et du vocabulaire ». Format en P41, épisodes en P42 |
+| D37 | 2026-12-26 | Un premier café au niveau A1, avant les autres ajouts de l’audit | Choix du mainteneur : on finissait A1 sans savoir commander. Détail en P48 |
 
 ## Proposé
 
@@ -94,6 +95,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P45 | Dans les `words`, une partie des questions se pose à l’oreille quand il y a une voix. Lire le mot reste un exercice complet | Compter la lecture comme une aide : dans un train, une liste ne serait jamais acquise |
 | P46 | Neuf autres leçons d’anglais, choisies par l’[audit](./audit-cours) : nombres et prix, verbes, ville, vêtements, météo, verbes irréguliers (deux), noms que l’on ne compte pas, *I work* ou *I’m working* | Commencer par *should* ou le superlatif : ils ne bloquent aucune autre leçon |
 | P47 | Une notion d’échecs de plus, « Enfilades et attaques à la découverte », dans « Gagner du matériel ». Précise P37 : 16 notions, 33 leçons | Deux notions et deux épisodes, pour deux idées proches |
+| P48 | Épisode `first-cafe`, après « Visiter un logement » : *some / any* demande les questions et négations avec *do*, *there is* et *can*. Il prend la nourriture, *would like*, *some / any* et *this / that*, qui restent des préalables du restaurant et des achats | Passer `cafe-restaurant` en A1 : il a besoin de *could you*, de niveau A2. Le mettre avant l’appartement : il faudrait y ajouter ces leçons, et l’épisode en aurait dix |
 
 P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 à D34. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 

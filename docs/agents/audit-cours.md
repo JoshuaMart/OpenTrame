@@ -10,7 +10,7 @@ Lecteur visé : un adulte francophone qui débute ou reprend l’anglais, et un 
 
 | N° | Creux | Appui | Réponse |
 |---|---|---|---|
-| 1 | **Aucun exercice d’écoute en anglais.** Le bouton « Écouter » lit, mais rien ne demande de comprendre | Constaté | **Fait :** 43 écoutes dans 10 leçons, une par épisode de situation, et des mots à l’oreille |
+| 1 | **Aucun exercice d’écoute en anglais.** Le bouton « Écouter » lit, mais rien ne demande de comprendre | Constaté | **Fait :** 47 écoutes dans 11 leçons, une par épisode de situation, et des mots à l’oreille |
 | 2 | **Nombres incomplets et prix absents.** 14, 16, 17, 19, 60, 70 et les nombres comme 75 manquaient, alors que des dialogues demandent un prix | Constaté | **Fait :** `more-numbers` |
 | 3 | **Vocabulaire courant absent.** Des verbes comme *write* ou *put*, dix mois sur douze, le métro, l’avion, la plupart des vêtements. 93 mots en listes | Constaté | **Fait en partie :** 5 notions touchées, 84 entrées. Reste le n° 7 |
 | 4 | **Notion utilisée avant sa leçon.** Le present perfect demande les participes (*been*, *seen*), et `irregular-verbs` était vide | Constaté | **Fait :** `bought-took-came`, `done-seen-been` |
@@ -23,7 +23,7 @@ Lecteur visé : un adulte francophone qui débute ou reprend l’anglais, et un 
 | 11 | **Pas de lecture d’un vrai texte** : message, affiche, courriel. Aucune question de compréhension écrite | Constaté | Type d’étape à concevoir |
 | 12 | **Pas d’écriture libre** | Constaté | Demande de corriger une réponse ouverte (O6). Hors de portée sans IA, sauf réponses très courtes |
 | 13 | **Urgences et formalités** : accident, police, adresse, courriel, mot de passe | Constaté | Une situation A2 |
-| 14 | ***I’d like*, *this / that* et la nourriture arrivent en A2**, car leur épisode est A2. On finit donc A1 sans savoir commander | Constaté | Choix à soumettre : un premier café en A1 |
+| 14 | ***I’d like*, *this / that* et la nourriture arrivent en A2**, car leur épisode est A2. On finit donc A1 sans savoir commander | Constaté | **Fait** (D37) : épisode `first-cafe`, cinquième du niveau A1 |
 | 15 | **B1 et B2 presque vides** : 2 notions prêtes sur 43, puis 0 sur 20 | Constaté | Après A2 (D24) |
 
 Le niveau des notions n’a pas été revu : il demande un professeur.

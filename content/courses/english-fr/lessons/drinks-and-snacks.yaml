@@ -1,0 +1,64 @@
+schema: 1
+id: drinks-and-snacks
+title: Boire et grignoter
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: drinks
+    type: words
+    text: Pour le petit déjeuner, ou la pause de l’après-midi.
+    words:
+      - text: coffee
+        translation: le café
+      - text: tea
+        translation: le thé
+      - text: orange juice
+        translation: le jus d’orange
+      - text: sugar
+        translation: le sucre
+      - text: cup
+        translation: la tasse
+
+  - id: snacks
+    type: words
+    text: Et de quoi manger un peu.
+    words:
+      - text: cake
+        translation: le gâteau
+      - text: biscuit
+        translation: le biscuit
+        note: Aux États-Unis, on dit cookie.
+      - text: butter
+        translation: le beurre
+      - text: ham
+        translation: le jambon
+      - text: apple
+        translation: la pomme
+      - text: chips
+        translation: les frites
+        note: Au Royaume-Uni. Aux États-Unis, les frites se disent fries, et chips désigne les chips en sachet.
+
+  - id: cup-of
+    type: explanation
+    text: >-
+      « Une tasse de thé » se dit dans le même ordre qu’en français : la tasse, of, puis ce qu’il y a
+      dedans.
+    examples:
+      - text: I drink a cup of coffee in the morning.
+        translation: Je bois une tasse de café le matin.
+
+  - id: cup-of-tea
+    type: gap-choice
+    before: My mother is making a
+    after: .
+    translation: Ma mère prépare une tasse de thé.
+    options:
+      - text: teacup
+        feedback: "A teacup, c’est la tasse elle-même, même vide. Avec du thé dedans : a cup of tea."
+      - text: cup of tea
+        correct: true
+        feedback: La tasse, of, puis le thé.
+      - text: cup tea
+        feedback: "Il manque le petit mot entre les deux : a cup of tea."

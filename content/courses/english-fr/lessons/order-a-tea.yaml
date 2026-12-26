@@ -1,0 +1,85 @@
+schema: 1
+id: order-a-tea
+title: Commander un thé
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: at-the-counter
+    type: explanation
+    text: >-
+      Pour commander, une phrase suffit : I’d like, ce que vous voulez, et please à la fin. Ne
+      l’oubliez pas, son absence se remarque. Quand on vous tend quelque chose, vous entendrez here
+      you are.
+    examples:
+      - text: I’d like a coffee, please.
+        translation: Je voudrais un café, s’il vous plaît.
+      - text: Here you are.
+        translation: Tenez, voilà.
+
+  - id: first-tea
+    type: dialogue
+    context: C’est votre premier matin dans l’appartement. Vous entrez dans le petit café au coin de la rue.
+    lines:
+      - speaker: Serveur
+        text: Good morning! What would you like?
+        translation: Bonjour ! Que désirez-vous ?
+      - prompt: Demandez un thé et un sandwich.
+        options:
+          - text: I would a tea and a sandwich, please.
+            feedback: >-
+              Would tout seul ne veut pas dire « je voudrais ». Il lui faut like : I would like, ou
+              I’d like.
+          - text: I’d like a tea and a sandwich, please.
+            correct: true
+            feedback: I’d like, la commande, please. Tout y est.
+          - text: I’d like have a tea and a sandwich, please.
+            feedback: >-
+              Avec un verbe, il faudrait to : I’d like to have. Mais vous pouvez vous passer du verbe :
+              I’d like a tea.
+      - speaker: Serveur
+        text: Of course. Cheese or chicken?
+        translation: Bien sûr. Fromage ou poulet ?
+      - prompt: Choisissez le fromage.
+        options:
+          - text: Cheese, please.
+            correct: true
+            feedback: Un mot et please, cela suffit pour choisir.
+          - text: Chicken, please.
+            feedback: "Chicken, c’est le poulet. Pour le fromage : cheese, please."
+          - text: Yes, please.
+            feedback: >-
+              Il vous donne le choix entre deux choses, et yes ne dit pas laquelle. Répondez cheese,
+              please.
+      - speaker: Serveur
+        text: Would you like milk and sugar?
+        translation: Voulez-vous du lait et du sucre ?
+      - prompt: Dites oui au lait, mais non au sucre.
+        options:
+          - text: Milk, please, but any sugar.
+            feedback: >-
+              Any a besoin d’une négation, comme don’t : I don’t want any sugar. En plus court : no
+              sugar.
+          - text: Milk, please, but no of sugar.
+            feedback: "Le « de » de « pas de sucre » ne se traduit pas : no sugar."
+          - text: Milk, please, but no sugar.
+            correct: true
+            feedback: No devant le nom, et c’est réglé.
+      - speaker: Serveur
+        text: That’s seven pounds, please.
+        translation: Cela fait sept livres, s’il vous plaît.
+      - prompt: Vous lui tendez un billet. Que dites-vous ?
+        options:
+          - text: Here you are. Thank you!
+            correct: true
+            feedback: Here you are, puisque c’est vous qui donnez cette fois.
+          - text: Here I am. Thank you!
+            feedback: "Here I am, c’est « me voilà ». Pour donner quelque chose : here you are."
+          - text: Take. Thank you!
+            feedback: >-
+              « Tenez » ne se traduit pas mot à mot, et take tout seul sonne comme un ordre. Dites here
+              you are.
+      - speaker: Serveur
+        text: Thank you! Enjoy your breakfast!
+        translation: Merci ! Bon petit déjeuner !

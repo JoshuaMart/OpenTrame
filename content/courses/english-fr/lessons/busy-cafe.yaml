@@ -1,0 +1,86 @@
+schema: 1
+id: busy-cafe
+title: Autour de vous, au café
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: or-and-from
+    type: explanation
+    text: >-
+      Quand vous entendez or, « ou », on vous donne le choix : votre réponse est en général l’un des
+      deux mots autour. Pour les horaires, from donne le début, et to la fin. Et méfiez-vous de
+      large, qui veut dire « grand ».
+    examples:
+      - text: Tea or coffee?
+        translation: Thé ou café ?
+      - text: The café is open from nine to five.
+        translation: Le café est ouvert de neuf heures à dix-sept heures.
+      - text: A large coffee, please.
+        translation: Un grand café, s’il vous plaît.
+
+  - id: woman-order
+    type: listening
+    context: Votre sandwich est bon. Au comptoir, une femme commande.
+    speaker: Cliente
+    text: Hello. I’d like two coffees and an orange juice, please.
+    translation: Bonjour. Je voudrais deux cafés et un jus d’orange, s’il vous plaît.
+    question: Que commande-t-elle ?
+    options:
+      - text: Un café et deux jus d’orange
+        feedback: "C’est l’inverse : two va avec coffees, et an, « un », avec orange juice."
+      - text: Deux cafés et un jus d’orange
+        correct: true
+        feedback: Two coffees, puis an orange juice.
+      - text: Deux thés et un jus d’orange
+        feedback: Le thé, c’est tea. Elle a dit two coffees, deux cafés.
+
+  - id: cake-price
+    type: listening
+    context: Un homme montre un gâteau, et le serveur lui donne le prix.
+    speaker: Serveur
+    text: The chocolate cake is three pounds.
+    translation: Le gâteau au chocolat est à trois livres.
+    question: Combien coûte le gâteau ?
+    options:
+      - text: 3 £
+        correct: true
+        feedback: Three pounds, trois livres.
+      - text: 5 £
+        feedback: Cinq, c’est five. Le serveur a dit three, trois.
+      - text: 10 £
+        feedback: Dix, c’est ten. Le serveur a dit three, trois.
+
+  - id: breakfast-time
+    type: listening
+    context: Le téléphone sonne. Un client veut savoir quand venir, et le serveur lui répond.
+    speaker: Serveur
+    text: Breakfast is from eight to eleven.
+    translation: Le petit déjeuner est servi de huit heures à onze heures.
+    question: Jusqu’à quelle heure peut-on prendre le petit déjeuner ?
+    options:
+      - text: Huit heures
+        feedback: "Eight vient après from, « de » : c’est l’heure où cela commence. Cela finit à eleven, onze heures."
+      - text: Dix heures
+        feedback: Dix, c’est ten. Après to, « à », il a dit eleven, onze.
+      - text: Onze heures
+        correct: true
+        feedback: From donne le début, to donne la fin, et la fin est à eleven.
+
+  - id: coffee-now
+    type: listening
+    context: Le serveur s’arrête à votre table.
+    speaker: Serveur
+    text: Would you like a coffee now? Small or large?
+    translation: Voulez-vous un café maintenant ? Petit ou grand ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: Cheese, please.
+        feedback: "Cheese, c’est le fromage. Il vous propose un café, small or large : dites large, please."
+      - text: Large, please.
+        correct: true
+        feedback: Large, « grand », avec please.
+      - text: Two, please.
+        feedback: "Il ne demande pas combien, mais quelle taille, small or large : dites large, please."
