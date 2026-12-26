@@ -3,6 +3,7 @@ import type { Step, StepOf } from '@opentrame/schema'
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { Board, type BoardTrace } from './Board.tsx'
 import { GapSentence } from './Lines.tsx'
+import { PLAIN, Portrait, Stage, type Mood, type Staging } from './story.tsx'
 
 export interface Answer {
   answer: string
@@ -18,13 +19,15 @@ export interface StepProps<T extends Step = Step> {
   nextLabel: string
   /** Assessment: one try, no help, and no correction before the end. */
   exam?: boolean
+  /** Place and faces of the lesson. */
+  staging?: Staging | undefined
   /** Called at each try. The first one is the one that counts. */
   onAnswer: (answer: Answer) => void
   onNext: () => void
 }
 
 /** Moves the screen reader and the scroll to the result. */
-function Verdict({ mark, title, children }: { mark?: '✓' | '✕'; title: string; children: ReactNode }) {
+function Verdict({ mark, title, staging, children }: { mark?: '✓' | '✕'; title: string; staging?: Staging | undefined; children: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     ref.current?.focus({ preventScroll: true })
@@ -32,6 +35,7 @@ function Verdict({ mark, title, children }: { mark?: '✓' | '✕'; title: strin
   }, [])
   return (
     <div className="verdict-box">
+      {staging && <Portrait look={staging.lead} mood={mark === '✕' ? 'huh' : 'grin'} />}
       <h2 ref={ref} tabIndex={-1}>
         {mark && `${mark} `}
         {title}
@@ -47,10 +51,13 @@ const Next = ({ label, onNext }: { label: string; onNext: () => void }) => (
   </button>
 )
 
-function Explanation({ step, lang, nextLabel, onNext }: StepProps<StepOf<'explanation'>>) {
+function Explanation({ step, lang, nextLabel, staging, onNext }: StepProps<StepOf<'explanation'>>) {
   return (
     <>
-      <p className="lead">{step.text}</p>
+      <div className="says">
+        {staging && <Portrait look={staging.lead} mood="talk" />}
+        <p className="lead">{step.text}</p>
+      </div>
       {step.examples && (
         <ul className="examples">
           {step.examples.map((e) => (
@@ -66,7 +73,7 @@ function Explanation({ step, lang, nextLabel, onNext }: StepProps<StepOf<'explan
   )
 }
 
-function GapChoice({ step, lang, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf<'gap-choice'>>) {
+function GapChoice({ step, lang, nextLabel, exam, staging, onAnswer, onNext }: StepProps<StepOf<'gap-choice'>>) {
   const [chosen, setChosen] = useState<string | null>(null)
   const [tried, setTried] = useState<string[]>([])
   const option = step.options.find((o) => o.text === chosen)
@@ -86,7 +93,7 @@ function GapChoice({ step, lang, nextLabel, exam, onAnswer, onNext }: StepProps<
       </GapSentence>
       {option ? (
         <>
-          <Verdict key={option.text} mark={option.correct ? '✓' : '✕'} title={option.correct ? 'C’est juste' : 'Pas tout à fait'}>
+          <Verdict key={option.text} staging={staging} mark={option.correct ? '✓' : '✕'} title={option.correct ? 'C’est juste' : 'Pas tout à fait'}>
             {option.feedback}
           </Verdict>
           {option.correct ? (
@@ -121,22 +128,22 @@ function GapChoice({ step, lang, nextLabel, exam, onAnswer, onNext }: StepProps<
   )
 }
 
-function Dialogue({ step, lang, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf<'dialogue'>>) {
+/** A scene: one line at a time, and the other person reacts to what the learner says. */
+function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNext }: StepProps<StepOf<'dialogue'>>) {
   const { lines } = step
   const nextReply = (from: number) => lines.findIndex((l, i) => i >= from && l.kind === 'reply')
   const [at, setAt] = useState(() => nextReply(0))
   const [chosen, setChosen] = useState<string | null>(null)
   const [tried, setTried] = useState<string[]>([])
-  const [translated, setTranslated] = useState(false)
   /** One mistake anywhere is the answer that counts, as in a line of moves. */
   const failed = useRef(false)
   const prompt = useRef<HTMLParagraphElement>(null)
   const first = useRef(true)
   useEffect(() => {
-    /* The button that was pressed is gone: move to what has just been said. */
+    /* The button that was pressed is gone: move to what has to be said now. */
     if (!first.current) {
       prompt.current?.focus({ preventScroll: true })
-      prompt.current?.parentElement?.scrollIntoView({ block: 'nearest' })
+      scrollTo(0, 0)
     }
     first.current = false
   }, [at])
@@ -144,48 +151,41 @@ function Dialogue({ step, lang, nextLabel, exam, onAnswer, onNext }: StepProps<S
   const line = lines[at]
   if (line?.kind !== 'reply') return null
   const option = line.options.find((o) => o.text === chosen)
-  const isLast = nextReply(at + 1) < 0
-  const said = (l: (typeof lines)[number]) => (l.kind === 'reply' ? l.options.find((o) => o.correct)!.text : l.text)
-  const shown = lines.slice(0, option?.correct ? (isLast ? lines.length : at + 1) : at)
+  const following = nextReply(at + 1)
+  const isLast = following < 0
+  const end = option?.correct ? (isLast ? lines.length : following) : at
+  const shown = lines.slice(0, end)
+  /** What was said just before the reply numbered `end`. */
+  const heard = lines.slice(shown.findLastIndex((l) => l.kind === 'reply') + 1, end).flatMap((l) => (l.kind === 'said' ? [l] : []))
+  const speaker = (heard[0] ?? lines.find((l) => l.kind === 'said'))?.speaker ?? ''
+  const mood: Mood = option ? (option.correct ? 'grin' : 'huh') : 'talk'
+  const words = option && !option.correct ? staging.react(option.text) : heard.map((l) => l.text).join(' ')
   const advance = () => {
-    setAt(nextReply(at + 1))
+    setAt(following)
     setChosen(null)
     setTried([])
   }
 
   return (
     <>
-      <p>{step.context}</p>
-      <ol className="dialogue">
-        {shown.map((l, i) => (
-          <li key={i} className={l.kind === 'reply' ? 'mine' : undefined}>
-            <small>{l.kind === 'reply' ? 'Vous' : l.speaker}</small>
-            <b lang={lang}>{said(l)}</b>
-            {translated && l.kind === 'said' && <span>{l.translation}</span>}
-          </li>
-        ))}
-      </ol>
-      {shown.length > 0 && (
-        <button type="button" className="link" aria-pressed={translated} onClick={() => setTranslated(!translated)}>
-          {translated ? 'Masquer les traductions' : 'Afficher les traductions'}
-        </button>
-      )}
+      <Stage place={staging.place} look={staging.lookOf(speaker)} mood={mood} bubble={words ? { name: speaker, text: words, lang } : null} />
       {option ? (
         <>
           <Verdict key={`${at}${option.text}`} mark={option.correct ? '✓' : '✕'} title={option.correct ? 'C’est juste' : 'Pas tout à fait'}>
-            {!option.correct && <>{'«\u00a0'}<span lang={lang}>{option.text}</span>{'\u00a0»'}<br /></>}
+            {'«\u00a0'}<b lang={lang}>{option.text}</b>{'\u00a0»'}<br />
             {option.feedback}
           </Verdict>
           {!option.correct ? (
-            <button type="button" className="primary" onClick={() => setChosen(null)}>Réessayer</button>
+            <button type="button" className="primary" onClick={() => setChosen(null)}>Le dire autrement</button>
           ) : isLast ? (
             <Next label={nextLabel} onNext={onNext} />
           ) : (
-            <Next label="Suite du dialogue" onNext={advance} />
+            <Next label="Continuer la conversation" onNext={advance} />
           )}
         </>
       ) : (
         <div>
+          {at === nextReply(0) && <p className="context">{step.context}</p>}
           <p className="prompt" ref={prompt} tabIndex={-1}><b>À vous.</b> {line.prompt}</p>
           <div className="choices long" lang={lang}>
             {line.options.map((o) => (
@@ -211,6 +211,20 @@ function Dialogue({ step, lang, nextLabel, exam, onAnswer, onNext }: StepProps<S
           </div>
         </div>
       )}
+      {shown.length > 0 && (
+        <details className="transcript">
+          <summary>Relire et traduire</summary>
+          <ol>
+            {shown.map((l, i) => (
+              <li key={i} className={l.kind === 'reply' ? 'mine' : undefined}>
+                <small>{l.kind === 'reply' ? 'Vous' : l.speaker}</small>
+                <b lang={lang}>{l.kind === 'reply' ? l.options.find((o) => o.correct)!.text : l.text}</b>
+                {l.kind === 'said' && <span>{l.translation}</span>}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
     </>
   )
 }
@@ -235,7 +249,7 @@ function ChessExplanation({ step, nextLabel, onNext }: StepProps<StepOf<'chess-e
 
 const REPLY_MS = 1100
 
-function ChessLine({ step, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf<'chess-line'>>) {
+function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepProps<StepOf<'chess-line'>>) {
   const [played, setPlayed] = useState<string[]>([])
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [hints, setHints] = useState(0)
@@ -310,11 +324,11 @@ function ChessLine({ step, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf
         </p>
       )}
       {wrong ? (
-        <Verdict key={`${played.length}${wrong.move}`} mark="✕" title="Ce n’est pas le bon coup">
+        <Verdict key={`${played.length}${wrong.move}`} staging={staging} mark="✕" title="Ce n’est pas le bon coup">
           {wrong.feedback}
         </Verdict>
       ) : solved ? (
-        <Verdict mark="✓" title={failed.current && !outcome ? 'La solution' : 'C’est trouvé'}>
+        <Verdict staging={staging} mark="✓" title={failed.current && !outcome ? 'La solution' : 'C’est trouvé'}>
           {step.success}
         </Verdict>
       ) : (
