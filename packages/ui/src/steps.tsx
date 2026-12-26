@@ -3,7 +3,8 @@ import type { Step, StepOf } from '@opentrame/schema'
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { Board, MoveMark, type BoardTrace } from './Board.tsx'
 import { Icon } from './Icon.tsx'
-import { GapSentence } from './Lines.tsx'
+import { fullSentence, GapSentence } from './Lines.tsx'
+import { Listen } from './Speech.tsx'
 import { PLAIN, Portrait, Stage, type Mood, type Staging } from './story.tsx'
 
 export interface Answer {
@@ -66,8 +67,11 @@ function Explanation({ step, lang, nextLabel, staging, onNext }: StepProps<StepO
         <ul className="examples">
           {step.examples.map((e) => (
             <li key={e.text}>
-              <b lang={lang}>{e.text}</b>
-              <span>{e.translation}</span>
+              <div>
+                <b lang={lang}>{e.text}</b>
+                <span>{e.translation}</span>
+              </div>
+              <Listen text={e.text} lang={lang} />
             </li>
           ))}
         </ul>
@@ -94,6 +98,8 @@ function GapChoice({ step, lang, nextLabel, exam, staging, onAnswer, onNext }: S
         lang={lang}
       >
         <p className="muted">{step.translation}</p>
+        {/* Not before: it would give the answer, or teach a wrong sentence. */}
+        {option?.correct && <Listen text={fullSentence(step.before, option.text, step.after)} lang={lang} />}
       </GapSentence>
       {option ? (
         <Verdict
@@ -169,18 +175,24 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
 
   return (
     <>
-      <Stage place={staging.place} look={staging.lookOf(speaker)} mood={mood} bubble={words ? { name: speaker, text: words, lang } : null} />
+      <Stage place={staging.place} look={staging.lookOf(speaker)} mood={mood} bubble={words ? { name: speaker, text: words, lang, action: <Listen text={words} lang={lang} brief /> } : null} />
       {shown.length > 0 && (
         <details className="transcript">
           <summary>Relire et traduire<Icon name="down" /></summary>
           <ol>
-            {shown.map((l, i) => (
-              <li key={i} className={l.kind === 'reply' ? 'mine' : undefined}>
-                <small>{l.kind === 'reply' ? 'Vous' : l.speaker}</small>
-                <b lang={lang}>{l.kind === 'reply' ? l.options.find((o) => o.correct)!.text : l.text}</b>
-                {l.kind === 'said' && <span>{l.translation}</span>}
-              </li>
-            ))}
+            {shown.map((l, i) => {
+              const text = l.kind === 'reply' ? l.options.find((o) => o.correct)!.text : l.text
+              return (
+                <li key={i} className={l.kind === 'reply' ? 'mine' : undefined}>
+                  <div>
+                    <small>{l.kind === 'reply' ? 'Vous' : l.speaker}</small>
+                    <b lang={lang}>{text}</b>
+                    {l.kind === 'said' && <span>{l.translation}</span>}
+                  </div>
+                  <Listen text={text} lang={lang} />
+                </li>
+              )
+            })}
           </ol>
         </details>
       )}
@@ -195,7 +207,10 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
             : <Next label="Continuer la conversation" onNext={advance} />
           }
         >
-          {'«\u00a0'}<b lang={lang}>{option.text}</b>{'\u00a0»'}<br />
+          <span className="spoken">
+            <span>{'«\u00a0'}<b lang={lang}>{option.text}</b>{'\u00a0»'}</span>
+            {option.correct && <Listen text={option.text} lang={lang} />}
+          </span>
           {option.feedback}
         </Verdict>
       ) : (

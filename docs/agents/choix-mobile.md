@@ -85,6 +85,25 @@ Cet essai a trouvé des défauts invisibles dans Chrome :
 
 La reconnaissance vocale s’essaiera au moment de la développer : 20 démarrages et arrêts, un refus d’autorisation et un essai hors connexion.
 
+## La voix
+
+D35 et P40. `ui` ne connaît que `SpeechContext` (`packages/ui/src/Speech.tsx`). `Doing` le fournit : l’évaluation, la présentation et les problèmes n’ont donc pas de bouton.
+
+| Fichier | Rôle |
+|---|---|
+| `apps/mobile/src/voices.ts` | Choix de la voix, testé |
+| `apps/mobile/src/speech.ts` | Téléphone, ou `speechSynthesis` dans un navigateur |
+| `SpeechPlugin.java` | Voix d’Android |
+
+- **Android liste des voix non téléchargées.** Seul `KEY_FEATURE_NOT_INSTALLED` le dit. Sans ce contrôle, une voix britannique absente serait choisie.
+- `<queries>` avec `TTS_SERVICE` dans le manifeste : sans lui, Android cache les moteurs.
+- Une voix « en ligne » envoie la phrase à un serveur : jamais utilisée.
+- `speak` répond à la fin de la phrase **ou à son arrêt** (`onStop`).
+
+Essai du 26 décembre 2026, Galaxy S23 Ultra, application séparée non gardée : neuf voix américaines installées, aucune britannique. Son en moins de 0,1 s le plus souvent, jusqu’à 0,9 s à la première écoute d’une voix. Demander le moteur de Samsung a donné les voix de Google : Samsung n’est donc pas testé. `onRangeStart` signale chaque mot, ce qui permettrait de les surligner.
+
+Non vérifié : TalkBack en même temps que la voix, le mode avion, un téléphone sans moteur Google, iPhone (l’extension n’existe que pour Android).
+
 ## Boutiques et licences
 
 - **Apple 4.2 :** une application doit apporter plus qu’un site emballé. Le contenu inclus et le fonctionnement hors ligne aident, sans garantie.

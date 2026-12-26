@@ -101,6 +101,6 @@ Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichi
 
 ## Non couvert
 
-- Prononciation, écoute et réponse écrite libre (O6). La notion « finales en *-ed* » attend un type d’exercice.
+- Exercices de prononciation et d’écoute, et réponse écrite libre (O6). Le bouton « Écouter » lit les phrases du cours sans rien ajouter aux fichiers (D35). La notion « finales en *-ed* » attend un type d’exercice.
 - Profils des auteurs et des relecteurs : `authors` et `reviewers` contiennent des identifiants qui ne pointent encore vers rien.
 - Mats en plus de deux coups.

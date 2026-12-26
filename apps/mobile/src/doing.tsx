@@ -1,9 +1,10 @@
 import { checkpointOf, courseProgress } from '@opentrame/progress'
 import type { Lesson } from '@opentrame/schema'
-import { Icon, Stage, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
+import { Icon, SpeechContext, Stage, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
 import { useRef, useState } from 'react'
 import { REPOSITORY, type AppState, type Session } from './app.ts'
 import { chapterFor, chapterSummary, nameOf, stageName, Steps, Title, usePlace } from './screens.tsx'
+import { useSpeech } from './speech.ts'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
 import { plural, whenIs } from './words.ts'
 
@@ -42,6 +43,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   const step = lesson?.steps.find((s) => s.id === place?.stepId)
   const scene = lesson && step ? stagingOf(content, chapterFor(content, place!.part), lesson.id, step.id) : episodeOf(content, chapterFor(content, parts.at(-1)!))
   usePlace(scene.place)
+  const speech = useSpeech(course.targetLanguage)
   if (!place || !lesson || !step) return <Finished session={session} app={app} results={Object.values(results)} />
 
   const id = `${lesson.id}/${step.id}`
@@ -61,25 +63,27 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
       <progress className="session" max={places.length} value={at} aria-hidden="true" />
       <p className="ep">{isReview ? (place.part.reason.kind === 'checkpoint' ? nameOf(content, place.part) : 'Révision') : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}${level ? ` · ${level}` : ''}`}</p>
       <div className={step.type === 'dialogue' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
-      <StepView
-        key={id}
-        step={step}
-        lang={course.targetLanguage}
-        staging={stagingOf(content, chapter, lesson.id, step.id)}
-        nextLabel={at === places.length - 1 ? 'Terminer' : 'Continuer'}
-        onNext={() => setAt(at + 1)}
-        onAnswer={(a) => {
-          if (results[id] === undefined) setResults({ ...results, [id]: a.correct && !a.assisted })
-          app.record({
-            ...a,
-            courseId: course.id,
-            skillId: place.part.skillId,
-            lessonId: lesson.id,
-            stepId: step.id,
-            source: place.part.type,
-          })
-        }}
-      />
+      <SpeechContext value={speech}>
+        <StepView
+          key={id}
+          step={step}
+          lang={course.targetLanguage}
+          staging={stagingOf(content, chapter, lesson.id, step.id)}
+          nextLabel={at === places.length - 1 ? 'Terminer' : 'Continuer'}
+          onNext={() => setAt(at + 1)}
+          onAnswer={(a) => {
+            if (results[id] === undefined) setResults({ ...results, [id]: a.correct && !a.assisted })
+            app.record({
+              ...a,
+              courseId: course.id,
+              skillId: place.part.skillId,
+              lessonId: lesson.id,
+              stepId: step.id,
+              source: place.part.type,
+            })
+          }}
+        />
+      </SpeechContext>
     </main>
   )
 }

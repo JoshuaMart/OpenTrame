@@ -1,0 +1,57 @@
+import { Capacitor, registerPlugin } from '@capacitor/core'
+import type { Speech } from '@opentrame/ui'
+import { useEffect, useMemo, useState } from 'react'
+import { pickVoice, type Voice } from './voices.ts'
+
+interface Device {
+  voices: (options: { lang: string }) => Promise<{ voices: Voice[] }>
+  /** Ends with the sentence, or when it is stopped. Fails if there is no sound. */
+  speak: (options: { text: string; voice: string }) => Promise<void>
+  stop: () => Promise<void>
+}
+
+/** For development in a browser. */
+const browser: Device = {
+  voices: async () => {
+    const all = () => speechSynthesis.getVoices()
+    /* Chrome gives an empty list at first. */
+    if (!all().length) await new Promise((done) => { speechSynthesis.addEventListener('voiceschanged', done, { once: true }); setTimeout(done, 1500) })
+    return { voices: all().map((v) => ({ name: v.voiceURI, lang: v.lang, online: !v.localService, missing: false })) }
+  },
+  speak: ({ text, voice }) =>
+    new Promise((done, fail) => {
+      speechSynthesis.cancel()
+      const said = new SpeechSynthesisUtterance(text)
+      said.voice = speechSynthesis.getVoices().find((v) => v.voiceURI === voice) ?? null
+      said.onend = () => done()
+      said.onerror = (e) => (e.error === 'interrupted' || e.error === 'canceled' ? done() : fail(new Error(e.error)))
+      speechSynthesis.speak(said)
+    }),
+  stop: async () => speechSynthesis.cancel(),
+}
+
+const device = Capacitor.isNativePlatform() ? registerPlugin<Device>('Speech') : 'speechSynthesis' in window ? browser : null
+
+/** The voice of the phone for a language. Null: no voice, so no button. */
+export function useSpeech(lang: string | undefined): Speech | null {
+  const [voice, setVoice] = useState<string | null>(null)
+  useEffect(() => {
+    if (!device || !lang) return
+    let current = true
+    const look = () => {
+      if (document.visibilityState === 'hidden') return
+      device.voices({ lang }).then(({ voices }) => current && setVoice(pickVoice(voices, lang)?.name ?? null), console.error)
+    }
+    look()
+    /* Someone may come back from the settings with a new voice. */
+    document.addEventListener('visibilitychange', look)
+    return () => {
+      current = false
+      document.removeEventListener('visibilitychange', look)
+    }
+  }, [lang])
+  return useMemo(
+    () => (device && lang && voice ? { say: (text) => device.speak({ text, voice }), stop: () => void device.stop().catch(console.error) } : null),
+    [lang, voice],
+  )
+}

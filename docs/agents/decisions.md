@@ -40,6 +40,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D32 | 2026-12-26 | Style « Grand décor » : la scène remplit le haut de l’écran, et le lieu colore l’application. Newsreader et Figtree, icônes Phosphor, réglages réorganisés. Le fond bleu nuit de D26 ne sert plus que sans lieu | Choisi parmi trois, essayés sur les vrais écrans. L’interface était jugée « cheap » et « grossière », avec des icônes « bof » et des réglages « vraiment bof ». Personnages, parcours et leçons de D26 à D31 restent |
 | D33 | 2026-12-26 | Le cours d’échecs va de 0 à 800, en quatre étapes, à partir des règles. Remplace D18 | Idée du mainteneur, qui a validé le plan après une recherche. L’objectif du projet reste 1800. Contenu des étapes en P37 |
 | D34 | 2026-12-26 | Problèmes d’échecs facultatifs, adaptés au niveau, en plus des leçons et des révisions | Même demande : des problèmes qui font progresser sans frustrer. Règles d’une série en P38 |
+| D35 | 2026-12-26 | Bouton « Écouter » dans les leçons d’anglais, avec la voix du téléphone, sans réseau. Pas encore d’exercice d’écoute | Le mainteneur trouvait que l’oral manquait. Il a écouté neuf voix sur son téléphone et les juge « assez naturelles ». Détail en P40 |
 
 ## Proposé
 
@@ -84,6 +85,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P37 | Contenu des quatre étapes d’échecs (D33) : 15 notions, 32 leçons. Une étape a un nom, pas un Elo. Voir [parcours](./recherche-echecs#le-parcours) | Nommer les étapes « 0 à 400 », « 400 à 600 » : rien ne le mesure |
 | P38 | Règles des problèmes (D34) : séries de six, environ trois réussites sur quatre, un seul « Défi » au-dessus du niveau. Voir [problèmes](./recherche-echecs#les-problemes) | Tout un peu au-dessus du niveau : deux échecs sur trois dans la simulation |
 | P39 | Explications des problèmes construites depuis des faits vérifiés par le code. Voir [banque](./echecs#banque-de-problemes) | Des centaines d’explications à écrire, ou l’IA |
+| P40 | Extension Android maison pour la voix, choix automatique d’une voix britannique puis américaine, jamais de voix en ligne. Voir [la voix](./choix-mobile#la-voix) | `@capacitor-community/text-to-speech` : il présente comme disponibles des voix non téléchargées, et ne répond pas après un arrêt |
 
 P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 à D34. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 

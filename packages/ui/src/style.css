@@ -123,7 +123,7 @@ main { max-width: 560px; margin: 0 auto; }
 .halo { fill: rgb(255 255 255 / 0.2); }
 .lead { font-size: var(--t-md); }
 .examples { display: grid; }
-.examples li { display: grid; padding: var(--s-3) var(--s-1); }
+.examples li { padding: var(--s-3) var(--s-1); }
 .examples li + li { border-top: 1px solid var(--hair); }
 .examples b { font: 500 var(--t-xl)/1.35 var(--title); }
 .examples span { color: var(--muted); font-size: var(--t-sm); }
@@ -151,10 +151,19 @@ main { max-width: 560px; margin: 0 auto; }
 .moves .who { flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
 .moves svg { width: 32px; height: 13px; overflow: visible; }
 .transcript ol { display: grid; gap: var(--s-3); }
-.transcript li { display: grid; max-width: 88%; }
-.transcript .mine { justify-self: end; text-align: end; }
-.transcript :is(small, span) { color: var(--muted); }
+.transcript .mine { text-align: end; }
+.transcript li > div > :is(small, span) { color: var(--muted); }
 
+
+/* Listen: beside the sentence it says, or under it when a large text leaves no room. */
+:is(.examples, .transcript) li, .spoken, .bubble:has(.listen) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
+:is(.examples, .transcript) li > div { flex: 1 1 8em; display: grid; }
+.spoken > span, .bubble:has(.listen) > span { flex: 1 1 7em; }
+.listen { flex: none; min-width: 64px; min-height: 52px; padding: 6px var(--s-2); display: inline-grid; justify-items: center; align-content: center; gap: 2px; border-radius: var(--r-m); background: var(--tile); color: var(--ink); }
+.listen small { font: 500 var(--t-xs)/1.2 var(--text); }
+.listen:active { transform: scale(0.97); }
+.zone > .listen { margin-top: var(--s-3); }
+.spoken { margin-bottom: var(--s-2); }
 
 /* Scene */
 .stage { position: relative; overflow: hidden; padding: calc(var(--s-4) + var(--safe-t)) var(--s-5) 62%; background: var(--wall); }
@@ -170,6 +179,9 @@ main > .stage::after { content: ''; position: absolute; inset: auto 0 0; height:
 .bubble::after { content: ''; position: absolute; left: calc(50% - 4px); bottom: -6px; width: 16px; height: 16px; background: #fff; transform: rotate(45deg); border-radius: 0 0 4px 0; }
 .bubble small { display: block; font-size: var(--t-xs); color: #565d85; }
 .bubble span { position: relative; z-index: 1; }
+.bubble > small { flex-basis: 100%; }
+.bubble .listen { position: relative; z-index: 1; background: #e9e8f4; color: inherit; }
+.bubble .listen small { color: inherit; }
 
 
 /* Lines */

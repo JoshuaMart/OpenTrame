@@ -99,6 +99,10 @@ const DESCRIPTION: Record<Tense, string> = {
 }
 
 /** The sentence with its gap, and its time line if it has one. The line starts from the gap, wherever the text wraps. */
+/** No space before a full stop or a comma. */
+const joint = (after: string) => (/^[.,!?]/.test(after) ? '' : ' ')
+export const fullSentence = (before: string, answer: string, after: string) => `${before} ${answer}${joint(after)}${after}`.trim()
+
 export function GapSentence({ before, answer, after, wrong = false, tense = null, start = null, lang, children }: {
   before: string
   answer: string | null
@@ -152,7 +156,7 @@ export function GapSentence({ before, answer, after, wrong = false, tense = null
           {answer === null ? <span className="hidden" lang="fr">(mot à trouver)</span> : wrong ? <s>{answer}</s> : answer}
           {answer === null && '\u00a0'}
         </span>
-        {/^[.,!?]/.test(after) ? '' : ' '}
+        {joint(after)}
         {after}
       </p>
       {children}

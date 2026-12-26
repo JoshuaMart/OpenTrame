@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 import { SETS, type Place } from './places.tsx'
 export { PLACES, tintOf, type Place } from './places.tsx'
@@ -19,6 +19,8 @@ export interface Bubble {
   name?: string | undefined
   text: string
   lang?: string | undefined
+  /** Next to the text. */
+  action?: ReactNode
 }
 
 /** A place, a character, and what they say. The drawing is decorative: the words are real text. */
@@ -40,6 +42,7 @@ export function Stage({ place, look, mood = 'smile', bubble, small = false }: { 
           <p className="bubble" key={bubble.text}>
             {bubble.name && <small>{bubble.name}</small>}
             <span lang={bubble.lang}>{bubble.text}</span>
+            {bubble.action}
           </p>
         )}
       </div>
