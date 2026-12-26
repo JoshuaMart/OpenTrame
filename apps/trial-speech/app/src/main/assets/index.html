@@ -56,7 +56,7 @@
 
 <details>
   <summary>Pour l’essai</summary>
-  <label><input type="checkbox" id="copy">Enregistrer la voix, puis la donner à la reconnaissance</label>
+  <label><input type="checkbox" id="direct">Laisser Android ouvrir le micro lui-même</label>
   <button id="self">Contrôle sans parler, sans bruit</button>
   <button id="cycles">Démarrer et arrêter 20 fois</button>
   <pre id="log" tabindex="0"></pre>
@@ -91,9 +91,10 @@ let turn = null
 window.heard = (type, e) => {
   if (awaited[type]) { const done = awaited[type]; delete awaited[type]; done(e) }
   if (type === 'download') return downloading(e)
+  if (type === 'sound') { note(`  son : ${e.length} ms, niveau ${e.level}, crête ${e.peak}`); if (turn?.id === e.id) turn.peak = e.peak; return }
   if (!turn || e.id !== turn.id) return
   turn.quiet = false
-  if (type === 'results' || type === 'error') { const t = turn; turn = null; t.done({ type, ...e, ready: t.ready }) }
+  if (type === 'results' || type === 'error') { const t = turn; turn = null; t.done({ type, ...e, ready: t.ready, peak: t.peak }) }
   else { if (type === 'ready') turn.ready = e.ms; turn.on?.(type, e) }
 }
 let serial = 0
@@ -145,7 +146,7 @@ function show(mode, text = '') {
   $('talk').hidden = mode === 'think' || mode === 'done'; $('talk').disabled = mode === 'open'
   $('talk').textContent = mode === 'record' ? 'J’ai fini' : tries ? 'Redire la phrase' : 'Parler'
   $('next').hidden = mode !== 'done'; $('more').hidden = busy; $('skip').hidden = mode === 'done'
-  $('mine').hidden = !native.hasTake(); $('self').disabled = $('cycles').disabled = $('copy').disabled = busy
+  $('mine').hidden = !native.hasTake(); $('self').disabled = $('cycles').disabled = $('direct').disabled = busy
 }
 function phrase() {
   native.forget(); tries = 0
@@ -162,7 +163,7 @@ function marks(item, heard) {
 const line = (r) => r.type === 'error' ? `erreur ${r.code} ${ERRORS[r.code] ?? ''}` : `« ${r.texts.join(' | ')} » sûreté ${r.scores.join(' ') || '?'} mots ${r.parts.join(' ') || '?'}${r.early ? ' (texte reçu avant la fin)' : ''}`
 async function talk() {
   if (turn) { show('think', 'Un instant…'); return native.finish() }
-  const item = ITEMS[at], copy = $('copy').checked, s = state()
+  const item = ITEMS[at], copy = !$('direct').checked, s = state()
   if (!s.allowed) { $('card').hidden = true; $('start').hidden = false; return }
   plain(item); show('open', 'Le micro s’ouvre…')
   const r = await ask((id) => native.listen(id, lang, copy), (type, e) => {
@@ -174,7 +175,7 @@ async function talk() {
   tries++
   const texts = r.texts ?? [], heard = texts.find((t) => understood(item, [t])) ?? texts[0] ?? '', right = judge(item, texts)
   note(`${at + 1}${item.wrong ? ' (exprès : ' + item.wrong + ')' : ''} essai ${tries}, ${copy ? 'enregistré' : 'direct'}, réseau ${s.network ? 'oui' : 'non'}, avion ${s.plane ? 'oui' : 'non'}, prêt ${r.ready ?? '?'} ms, réponse ${r.wait ?? '?'} ms : ${line(r)} → ${right ? 'juste' : 'faux'}`)
-  if (r.type === 'error') return show('idle', r.code === 6 || r.code === 7 ? 'Le téléphone n’a rien compris. Réessayez, ou passez.' : `La reconnaissance n’a pas marché : ${ERRORS[r.code] ?? r.code}.`)
+  if (r.type === 'error') return show('idle', r.peak < 700 ? 'Le micro n’a presque rien entendu. Parlez plus près du bas du téléphone.' : r.code === 6 || r.code === 7 ? 'Le téléphone n’a rien compris. Réessayez, ou passez.' : `La reconnaissance n’a pas marché : ${ERRORS[r.code] ?? r.code}.`)
   answers[at] ??= { heard, right }
   marks(item, heard); show('done', item.wrong ? `${right ? 'Erreur remarquée.' : 'Erreur non remarquée.'} Entendu\u00a0: «\u00a0${heard}\u00a0»` : `${right ? 'Compris.' : 'Pas tout compris.'} Entendu\u00a0: «\u00a0${heard}\u00a0»`)
   if (!right && !item.wrong) { $('talk').hidden = false; $('talk').textContent = 'Redire la phrase' }
@@ -201,8 +202,8 @@ $('again').onclick = () => { at = 0; answers = []; $('end').hidden = true; $('ca
 async function control(run) {
   if (!lang) return note('pas d’anglais installé')
   if (busy) return
-  for (const id of ['self', 'cycles', 'talk', 'next', 'skip', 'copy', 'go']) $(id).disabled = true
-  try { await run() } finally { for (const id of ['self', 'cycles', 'talk', 'next', 'skip', 'copy', 'go']) $(id).disabled = false }
+  for (const id of ['self', 'cycles', 'talk', 'next', 'skip', 'direct', 'go']) $(id).disabled = true
+  try { await run() } finally { for (const id of ['self', 'cycles', 'talk', 'next', 'skip', 'direct', 'go']) $(id).disabled = false }
 }
 $('self').onclick = () => control(async () => {
   let good = 0, caught = 0
@@ -221,7 +222,7 @@ $('cycles').onclick = () => control(async () => {
   if (!state().allowed) return note('autorisez d’abord le micro')
   const times = []
   for (let i = 0; i < 20; i++) {
-    const copy = $('copy').checked, r = await ask((id) => native.listen(id, lang, copy), (type, e) => { if (type === 'ready') { native.cancel(); const t = turn; turn = null; t.done({ type: 'ready', ms: e.ms }) } })
+    const copy = !$('direct').checked, r = await ask((id) => native.listen(id, lang, copy), (type, e) => { if (type === 'ready') { native.cancel(); const t = turn; turn = null; t.done({ type: 'ready', ms: e.ms }) } })
     if (r.type !== 'ready') { note(`  arrêt au tour ${i + 1} : ${r.type} ${r.code ?? ''} ${ERRORS[r.code] ?? ''}`); break }
     times.push(r.ms); await wait(200)
   }

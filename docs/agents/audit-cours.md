@@ -66,7 +66,7 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 
 - Douze phrases : huit normales, puis quatre avec une erreur faite exprès (*leave* pour *live*, *angry* pour *hungry*, *tree* pour *three*, *work* pour *works*). La reconnaissance peut deviner le bon mot : c’est ce que mesurent ces quatre-là.
 - « Contrôle sans parler » donne à la reconnaissance la voix du téléphone, dans un fichier, sans bruit. S’il échoue, le problème n’est pas l’accent.
-- La case « Enregistrer la voix » vérifie qu’un même enregistrement peut servir à se réécouter **et** à être reconnu (`EXTRA_AUDIO_SOURCE`).
+- Un même enregistrement sert à se réécouter **et** à être reconnu (`EXTRA_AUDIO_SOURCE`). La case « Laisser Android ouvrir le micro lui-même » permet de comparer.
 - L’application n’a pas l’accès à Internet, mais la reconnaissance tourne dans une autre, qui l’a. La documentation d’Android ne promet pas que le son reste sur le téléphone : **seul un essai en mode avion, Wi-Fi coupé, montre qu’elle s’en passe.**
 - « 9:30 » vaut *half past nine*, et *tee* vaut *tea* : voir `match.js` et son test.
 - `createOnDeviceSpeechRecognizer` est annoncé comme déprécié pour une version future d’Android. À revoir avant de l’utiliser dans les leçons.
@@ -75,6 +75,7 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 
 - L’anglais n’est pas installé au départ. `triggerModelDownload` l’a téléchargé en quelques secondes.
 - Avec `EXTRA_AUDIO_SOURCE`, le texte arrive dans `onPartialResults` et **`onResults` est vide** : garder le dernier texte reçu. Le son doit arriver à la vitesse d’une voix : envoyé d’un coup, la réponse était vide. Ces deux points ont été corrigés à la suite, sans être séparés.
+- **Ne pas laisser Android ouvrir le micro lui-même.** Quatre prises du mainteneur, aucune comprise : aucune voix détectée trois fois, un texte vide une fois. Cause exacte inconnue. L’essai enregistre donc lui-même, puis donne le son ; **ce chemin n’a pas encore été essayé avec une voix.**
 - Accepter une phrase si **une** des propositions convient : même la voix du téléphone donne « free », puis « three ».
 - Dans une classe exposée à la page, une méthode de même nom masque celle de l’activité : `cancel()` annulait la phrase qui démarrait, et l’écran restait sur « Le micro s’ouvre… ».
 

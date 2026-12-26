@@ -95,7 +95,7 @@ public class Main extends Activity {
   /** One sentence. Its answers stop counting once it is over: a late one must not land on the next sentence. */
   class Session implements RecognitionListener {
     final String id; final long start = SystemClock.elapsedRealtime(); long ended; volatile boolean over; double level = -99;
-    ParcelFileDescriptor read; volatile boolean recording; List<String> partial = List.of(); final Runnable late = () -> fail(-1);
+    ParcelFileDescriptor read; volatile boolean recording; boolean known; List<String> partial = List.of(); final Runnable late = () -> fail(-1);
     Session(String id) { this.id = id; }
     long ms() { return SystemClock.elapsedRealtime() - start; }
     void limit(long ms) { main.removeCallbacks(late); main.postDelayed(late, ms); }
@@ -118,21 +118,27 @@ public class Main extends Activity {
       AudioRecord mic = null; ShortBuffer kept = ShortBuffer.allocate(RATE * 15);
       try (OutputStream out = new ParcelFileDescriptor.AutoCloseOutputStream(write)) {
         if (sound != null) {
-          double sum = 0; for (short x : sound) sum += x * (double) x;
-          Log.i(TAG, "file " + sound.length * 1000 / RATE + " ms, level " + Math.round(Math.sqrt(sum / Math.max(1, sound.length))));
+          Log.i(TAG, "file " + sound.length * 1000 / RATE + " ms, level " + Math.round(rms(sound, sound.length)));
           /* At the pace of a voice: sent all at once, the recognizer answers with an empty text. */
           int part = RATE / 20; short[] all = new short[RATE / 2 + sound.length + RATE]; System.arraycopy(sound, 0, all, RATE / 2, sound.length);
           for (int i = 0; i < all.length && !over; i += part) { out.write(bytes(Arrays.copyOfRange(all, i, i + part), part)); SystemClock.sleep(50); }
         }
         else {
           mic = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, RATE);
-          mic.startRecording(); short[] part = new short[RATE / 20];
-          while (recording && kept.remaining() >= part.length) { int n = mic.read(part, 0, part.length); if (n <= 0) break; kept.put(part, 0, n); out.write(bytes(part, n)); }
+          mic.startRecording(); short[] part = new short[RATE / 20]; boolean first = true;
+          while (recording && kept.remaining() >= part.length) {
+            int n = mic.read(part, 0, part.length); if (n <= 0) { Log.w(TAG, "microphone read " + n); break; }
+            kept.put(part, 0, n); out.write(bytes(part, n));
+            /* We hold the sound: no need to wait for the recognizer to say that it is ready. */
+            if (first) { first = false; main.post(() -> onReadyForSpeech(null)); }
+            double level = 20 * Math.log10(Math.max(1, rms(part, n))); main.post(() -> onRmsChanged((float) ((level - 36) / 3)));
+          }
+          recording = false; mic.stop();
         }
-        if (sound == null && !over) out.write(new byte[RATE * 2]);
+        if (sound == null) for (int i = 0; i < 20 && !over; i++) { out.write(new byte[RATE / 10]); SystemClock.sleep(50); }
       } catch (IOException | RuntimeException e) { Log.i(TAG, "sound no longer read: " + e.getMessage()); }
       finally {
-        if (mic != null) { mic.release(); short[] all = Arrays.copyOf(kept.array(), kept.position()); main.post(() -> { if (session == this && all.length > 0) take = all; }); }
+        if (mic != null) { mic.release(); short[] all = Arrays.copyOf(kept.array(), kept.position()); int peak = 0; for (short x : all) peak = Math.max(peak, Math.abs(x)); send("sound", "id", id, "length", all.length * 1000 / RATE, "level", Math.round(rms(all, all.length)), "peak", peak); main.post(() -> { if (session == this && all.length > 0) take = all; }); }
       }
     }
     void close() {
@@ -144,11 +150,14 @@ public class Main extends Activity {
       close(); if (code < 0) drop();
       send("error", "id", id, "code", code, "ms", ms());
     }
-    @Override public void onReadyForSpeech(Bundle b) { if (over) return; limit(20000); send("ready", "id", id, "ms", ms()); }
+    @Override public void onReadyForSpeech(Bundle b) { if (over || known) return; known = true; limit(20000); send("ready", "id", id, "ms", ms()); }
     @Override public void onBeginningOfSpeech() { if (!over) send("begin", "id", id, "ms", ms()); }
     @Override public void onRmsChanged(float db) { if (!over && Math.abs(db - level) > 1) { level = db; send("level", "id", id, "db", (double) db); } }
     @Override public void onEndOfSpeech() { if (over) return; ended = ms(); recording = false; limit(10000); send("end", "id", id, "ms", ended); }
-    @Override public void onError(int code) { fail(code); }
+    @Override public void onError(int code) {
+      /* « Nothing recognized » after a sentence that did arrive: keep the sentence. */
+      if (!over && code >= 6 && code <= 7 && !blank(partial)) onResults(new Bundle()); else fail(code);
+    }
     @Override public void onResults(Bundle b) {
       if (over) return;
       close();
@@ -169,6 +178,7 @@ public class Main extends Activity {
     boolean blank(List<String> t) { return t == null || t.isEmpty() || t.get(0).isBlank(); }
     @Override public void onEvent(int type, Bundle b) {}
   }
+  static double rms(short[] s, int n) { double sum = 0; for (int i = 0; i < n; i++) sum += s[i] * (double) s[i]; return Math.sqrt(sum / Math.max(1, n)); }
   static byte[] bytes(short[] s, int n) { ByteBuffer b = ByteBuffer.allocate(n * 2).order(ByteOrder.LITTLE_ENDIAN); b.asShortBuffer().put(s, 0, n); return b.array(); }
   /** Not « cancel »: inside Bridge, that name is the page's own method, which only posts. It once cancelled the sentence that was starting. */
   void abandon() { if (session != null && !session.over) { session.close(); if (recognizer != null) recognizer.cancel(); } }
