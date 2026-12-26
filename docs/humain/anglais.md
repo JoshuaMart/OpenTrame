@@ -2,13 +2,14 @@
 
 **Objectif de départ :** consolider son anglais, avec une meilleure maîtrise de la grammaire, de la conjugaison et de la prononciation, et s’entraîner à des situations précises. Les leçons sont écrites pour des francophones.
 
-## Les cinq volets
+## Les six volets
 
 | Volet | Exemple | Sans IA | Avec IA, plus tard |
 |---|---|---|---|
 | **Grammaire** | *since* ou *for* | Exercices et explications | Explication reformulée |
 | **Conjugaison** | present perfect ou prétérit | Exercices et frise du temps | Exercices sur ses propres erreurs |
 | **Vocabulaire** | la famille, la maison, le corps | [Listes à écouter et questions](#le-vocabulaire) | Mots de son métier |
+| **Écoute** | une annonce, un message, un prix | [Écouter, puis répondre](#l-ecoute) | Conversation libre |
 | **Prononciation** | les finales en *-ed* | Écouter et comparer | Retour sur sa voix |
 | **Situations** | restaurant, hôtel, entretien | [Dialogue à compléter](#les-situations) | Conversation libre |
 
@@ -51,13 +52,21 @@ Pour les dialogues sur son métier, voir [IA](./ia#les-dialogues-sur-son-metier)
 
 ## Le vocabulaire
 
-Sept thèmes, 93 mots : nombres, famille, heure et jours, travail, maison, corps et santé, nourriture. Chaque thème sert dans une situation juste après.
+Onze thèmes : nombres, famille, heure et jours, verbes courants, travail, maison, corps et santé, ville et transports, nourriture, vêtements et couleurs, météo et mois. Chaque thème sert dans une situation juste après.
 
-1. On découvre une liste de six à huit mots, chacun avec son bouton « Écouter ».
-2. On répond à une question par mot, dans les deux sens.
+1. On découvre une liste de quatre à huit mots, chacun avec son bouton « Écouter ».
+2. On répond à une question par mot, dans les deux sens. Certains mots s’entendent sans s’afficher.
 3. Un mot raté est expliqué, puis revient à la fin.
 
-Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’un début :** un niveau A1 demande plusieurs centaines de mots.
+Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’un début :** un niveau A1 demande plusieurs centaines de mots. Les adjectifs de tous les jours manquent encore.
+
+## L’écoute
+
+**Proposé.** Chaque situation a une leçon d’écoute, avec quatre ou cinq phrases dites par la voix du téléphone. On repère une information utile, ou on choisit quoi répondre. Le texte ne vient qu’après. Voir [Application](./application#les-exercices-d-ecoute).
+
+La voix est la même pour tout le monde, et souvent américaine. Elle ne remplace pas de vraies conversations.
+
+Ce qui manque encore est classé dans l’[audit des cours](/agents/audit-cours).
 
 ## Premier parcours
 

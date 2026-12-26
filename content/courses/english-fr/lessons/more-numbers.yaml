@@ -1,0 +1,101 @@
+schema: 1
+id: more-numbers
+title: Les autres nombres et les prix
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: teens
+    type: words
+    text: Il manquait quatre nombres avant vingt. Tous finissent par -teen.
+    words:
+      - text: fourteen
+        translation: quatorze
+      - text: sixteen
+        translation: seize
+      - text: seventeen
+        translation: dix-sept
+      - text: nineteen
+        translation: dix-neuf
+
+  - id: large-numbers
+    type: words
+    text: Et voici les plus grands, à partir de soixante.
+    words:
+      - text: sixty
+        translation: soixante
+      - text: seventy
+        translation: soixante-dix
+      - text: two hundred
+        translation: deux cents
+        note: Hundred ne prend pas de -s après un nombre.
+      - text: a thousand
+        translation: mille
+      - text: a million
+        translation: un million
+
+  - id: simple-tens
+    type: explanation
+    text: "Bonne nouvelle : l’anglais n’a ni « soixante-quinze » ni « quatre-vingt-douze ». On dit
+      la dizaine, puis le chiffre, avec un trait d’union à l’écrit."
+    examples:
+      - text: twenty-one
+        translation: vingt et un
+      - text: ninety-eight
+        translation: quatre-vingt-dix-huit
+
+  - id: seventy-five
+    type: gap-choice
+    before: My grandmother is
+    after: .
+    translation: Ma grand-mère a soixante-quinze ans.
+    options:
+      - text: sixty-fifteen
+        feedback: "C’est « soixante-quinze » mot à mot. En anglais, prenez la dizaine d’au-dessus :
+          seventy-five."
+      - text: seventy-five
+        correct: true
+        feedback: Seventy pour soixante-dix, puis five.
+      - text: sixty-five
+        feedback: "Sixty-five, c’est soixante-cinq. Il manque dix ans à votre grand-mère : seventy-five."
+
+  - id: ninety-two
+    type: gap-choice
+    before: My uncle is
+    after: .
+    translation: Mon oncle a quatre-vingt-douze ans.
+    options:
+      - text: eighty-twelve
+        feedback: "« Quatre-vingt-douze » ne se construit pas comme cela. Dites ninety, «
+          quatre-vingt-dix », puis two : ninety-two."
+      - text: eighty-two
+        feedback: "Eighty-two, c’est quatre-vingt-deux. Pour quatre-vingt-douze, partez de ninety :
+          ninety-two."
+      - text: ninety-two
+        correct: true
+        feedback: Ninety, puis two.
+
+  - id: saying-prices
+    type: explanation
+    text: Pour un prix, on dit les livres, puis les pence, sans rien entre les deux. Avec des euros,
+      c’est le même ordre.
+    examples:
+      - text: It’s six pounds twenty.
+        translation: C’est 6,20 £.
+      - text: It’s two euros fifty.
+        translation: C’est 2,50 €.
+
+  - id: four-fifty
+    type: gap-choice
+    before: That’s
+    after: ", please."
+    translation: Cela fait 4,50 £, s’il vous plaît.
+    options:
+      - text: four pounds fifty
+        correct: true
+        feedback: Les livres d’abord, puis les pence.
+      - text: four fifty pounds
+        feedback: "Pounds vient juste après four, comme « quatre euros cinquante » : four pounds fifty."
+      - text: four pounds and a half
+        feedback: "« Et demi » ne va pas avec un prix. Dites les pence : four pounds fifty."

@@ -1,0 +1,87 @@
+schema: 1
+id: usually-or-now
+title: D’habitude, ou maintenant ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-presents
+    type: explanation
+    text: « Je travaille » a deux traductions. I work, c’est votre vie en général. I’m working,
+      c’est ce que vous faites en ce moment. Le français ne choisit pas, l’anglais oui.
+    examples:
+      - text: I work in a bank.
+        translation: Je travaille dans une banque.
+      - text: I’m working. Can I call you later?
+        translation: Je travaille. Je peux vous rappeler plus tard ?
+
+  - id: every-day
+    type: gap-choice
+    before: Paul
+    after: to work by bus every day.
+    translation: Paul va au travail en bus tous les jours.
+    options:
+      - text: is going
+        feedback: Every day, c’est une habitude. Pour une habitude, dites goes.
+      - text: goes
+        correct: true
+        feedback: "Every day : une habitude, donc le présent simple."
+      - text: go
+        feedback: "L’habitude, oui, mais avec Paul il faut -es : goes."
+
+  - id: washing-the-car
+    type: gap-choice
+    context: On cherche Ben en ce moment.
+    before: Where’s Ben? He
+    after: the car.
+    translation: Où est Ben ? Il lave la voiture.
+    options:
+      - text: washes
+        feedback: "He washes the car, c’est dire qu’il le fait d’habitude. Là, il est en train de le
+          faire : he is washing."
+      - text: washing
+        feedback: "Il manque be devant washing : he is washing."
+      - text: is washing
+        correct: true
+        feedback: "Il est en train de le faire : be, puis -ing."
+
+  - id: the-clues
+    type: explanation
+    text: Cherchez les indices. Usually, often et every day vont avec l’habitude. Now, at the moment
+      et look! vont avec ce qui se passe sous vos yeux.
+    examples:
+      - text: She usually drinks tea.
+        translation: D’habitude, elle boit du thé.
+      - text: She’s drinking coffee at the moment.
+        translation: Elle boit du café en ce moment.
+
+  - id: usually-at-home
+    type: gap-choice
+    before: I usually
+    after: at home on Sundays.
+    translation: D’habitude, je mange à la maison le dimanche.
+    options:
+      - text: eat
+        correct: true
+        feedback: Usually annonce une habitude.
+      - text: am eating
+        feedback: "Usually annonce une habitude, pas ce que vous faites maintenant : I usually eat."
+      - text: eating
+        feedback: "Eating tout seul ne suffit pas, et usually annonce une habitude : I usually eat."
+
+  - id: doing-right-now
+    type: gap-choice
+    context: Emma vous appelle, et elle entend du bruit.
+    before: What
+    after: right now?
+    translation: Qu’est-ce que vous faites, là, tout de suite ?
+    options:
+      - text: do you do
+        feedback: "What do you do? demande votre métier. Emma demande ce que vous faites en ce moment :
+          what are you doing?"
+      - text: are you doing
+        correct: true
+        feedback: "Right now : c’est maintenant."
+      - text: you are doing
+        feedback: "Dans une question, are passe devant you : what are you doing?"

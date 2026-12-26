@@ -8,11 +8,11 @@ export interface Speech {
   stop: () => void
 }
 
-/** Null, as in a test or without a voice: no button. */
-export const SpeechContext = createContext<Speech | null>(null)
+/** Null, as in a test or without a voice: no button. Undefined: the device is still looking for a voice. */
+export const SpeechContext = createContext<Speech | null | undefined>(null)
 
-/** `brief`: the sentence is just before, a screen reader does not need it again. */
-export function Listen({ text, lang, brief = false }: { text: string; lang: string | undefined; brief?: boolean }) {
+/** Plays one sentence, and stops it when it leaves the screen. */
+export function usePlay(text: string, onFail?: () => void) {
   const speech = useContext(SpeechContext)
   const [state, setState] = useState<'ready' | 'playing' | 'failed'>('ready')
   /** What to stop when this sentence leaves the screen. */
@@ -21,10 +21,9 @@ export function Listen({ text, lang, brief = false }: { text: string; lang: stri
     playing.current?.stop()
     playing.current = null
   }, [text])
-  /* A character may only answer « … ». */
-  if (!speech || !/\p{L}/u.test(text)) return null
 
   const play = () => {
+    if (!speech) return
     if (state === 'playing') return speech.stop()
     playing.current = speech
     setState('playing')
@@ -35,8 +34,17 @@ export function Listen({ text, lang, brief = false }: { text: string; lang: stri
     speech.say(text).then(() => end('ready'), (e: unknown) => {
       console.error(e)
       end('failed')
+      onFail?.()
     })
   }
+  return { speech, state, play }
+}
+
+/** `brief`: the sentence is just before, or must not be given: a screen reader does not say it. */
+export function Listen({ text, lang, brief = false, onFail }: { text: string; lang: string | undefined; brief?: boolean; onFail?: () => void }) {
+  const { speech, state, play } = usePlay(text, onFail)
+  /* A character may only answer « … ». */
+  if (!speech || !/\p{L}/u.test(text)) return null
   return (
     <button type="button" className="listen" onClick={play}>
       <Icon name={state === 'playing' ? 'stop' : 'listen'} />

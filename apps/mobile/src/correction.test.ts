@@ -15,7 +15,7 @@ test('every wrong answer of the courses has a correction', () => {
   let n = 0
   for (const step of steps) {
     const wrong =
-      step.type === 'gap-choice' ? step.options.filter((o) => !o.correct).map((o) => o.text)
+      step.type === 'gap-choice' || step.type === 'listening' ? step.options.filter((o) => !o.correct).map((o) => o.text)
       : step.type === 'dialogue' ? step.lines.flatMap((l) => (l.kind === 'reply' ? l.options.filter((o) => !o.correct).map((o) => o.text) : []))
       : step.type === 'words' ? step.words.flatMap((w, i) => { const other = step.words[(i + 1) % step.words.length]!; return [`${w.text} → ${other.text}`, `${w.text} → ${other.translation}`] })
       : step.type === 'chess-line' ? step.moves[0]!.mistakes.flatMap((m) => m.moves)
@@ -28,6 +28,14 @@ test('every wrong answer of the courses has a correction', () => {
     }
   }
   assert.ok(n > 300)
+})
+test('the correction of a listening exercise gives back the sentence and its meaning', () => {
+  const step = steps.find((s) => s.id === 'york-platform')!
+  const c = correctionOf(step, 'Quai 5')!
+  assert.equal(c.expected, 'Quai 2')
+  assert.equal(c.foreign, false)
+  assert.match(c.why, /platform two.*quai deux/)
+  assert.equal(correctionOf(steps.find((s) => s.id === 'lost-traveller')!, 'Yes, I am.')!.foreign, true)
 })
 test('« Je ne sais pas » shows the answer, and an answer that no longer exists shows nothing', () => {
   const gap = steps.find((s) => s.type === 'gap-choice')!

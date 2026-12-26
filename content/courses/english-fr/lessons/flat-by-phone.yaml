@@ -1,0 +1,83 @@
+schema: 1
+id: flat-by-phone
+title: L’appartement au téléphone
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-words
+    type: explanation
+    text: "There is se dit presque toujours there’s, très vite. Si vous l’avez manqué, ce n’est pas
+      grave : c’est la suite qui compte, une pièce ou un objet."
+    examples:
+      - text: There’s a big kitchen.
+        translation: Il y a une grande cuisine.
+      - text: There’s a park near here.
+        translation: Il y a un parc près d’ici.
+
+  - id: which-rooms
+    type: listening
+    context: Vous appelez pour un appartement à louer. La propriétaire vous le décrit.
+    speaker: Propriétaire
+    text: The flat has one bedroom, a small kitchen and a big living room.
+    translation: L’appartement a une chambre, une petite cuisine et un grand salon.
+    question: Quelle pièce est grande ?
+    options:
+      - text: La cuisine
+        feedback: La cuisine est small, petite. Big va avec living room, le salon.
+      - text: La chambre
+        feedback: Il y a une chambre, one bedroom, mais elle n’en dit pas la taille. Le salon, lui, est
+          grand.
+      - text: Le salon
+        correct: true
+        feedback: Big est juste devant living room.
+
+  - id: near-the-flat
+    type: listening
+    context: Vous demandez ce qu’il y a dehors.
+    speaker: Propriétaire
+    text: There’s no garden, but there’s a park near the flat.
+    translation: Il n’y a pas de jardin, mais il y a un parc près de l’appartement.
+    question: Qu’est-ce qu’il y a près de l’appartement ?
+    options:
+      - text: Un parc
+        correct: true
+        feedback: "But annonce la bonne nouvelle : a park."
+      - text: Un jardin
+        feedback: "Garden vient après no : il n’y en a pas. En revanche, il y a un parc tout près."
+      - text: Une gare
+        feedback: Une gare, c’est a station. Elle parle d’un parc, a park.
+
+  - id: visit-day
+    type: listening
+    context: Elle vous propose une visite.
+    speaker: Propriétaire
+    text: You can see the flat on Saturday morning.
+    translation: Vous pouvez voir l’appartement samedi matin.
+    question: Quand pouvez-vous visiter ?
+    options:
+      - text: Dimanche matin
+        feedback: Morning, c’est bien le matin. Mais Saturday, c’est samedi, et dimanche se dit Sunday.
+      - text: Samedi matin
+        correct: true
+        feedback: "Saturday, puis morning : samedi, le matin."
+      - text: Samedi après-midi
+        feedback: Le jour est juste. L’après-midi, ce serait afternoon, et elle a dit morning.
+
+  - id: any-pets
+    type: listening
+    context: Elle a une dernière question.
+    speaker: Propriétaire
+    text: Do you have a dog or a cat?
+    translation: Vous avez un chien ou un chat ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: Yes, I have a dog.
+        correct: true
+        feedback: A dog, un chien. Mieux vaut le dire avant la visite.
+      - text: Yes, there’s a window.
+        feedback: "Elle parle d’animaux : a dog, un chien, a cat, un chat. Dites I have a dog."
+      - text: No, it isn’t far.
+        feedback: Ce serait la réponse à « c’est loin ? ». Elle demande si vous avez un chien ou un chat.

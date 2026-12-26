@@ -10,7 +10,7 @@
 |---|---|---|
 | **Première partie** | Jouer une partie en suivant les règles | 8 |
 | **Ne plus rien donner** | Voir ce qui est attaqué avant de jouer | 10 |
-| **Gagner du matériel** | Attaquer deux choses à la fois | 6 |
+| **Gagner du matériel** | Attaquer deux choses à la fois | 7 |
 | **Finir la partie** | Transformer un avantage en victoire | 8 |
 
 Ceux qui savent déjà jouer passent la première étape avec le test rapide, ou choisissent leur épisode. **Aucun joueur n’a encore relu ces leçons**, écrites avec l’IA.
@@ -20,7 +20,7 @@ Ceux qui savent déjà jouer passent la première étape avec le test rapide, ou
 | Volet | Exemple | État |
 |---|---|---|
 | **Règles** | Déplacements, échec, mat et pat, roque, promotion | **Prêt** |
-| **Tactique** | Pièces en prise, mats simples, fourchettes, mat du couloir, clouages | **Prêt** jusqu’à 800 |
+| **Tactique** | Pièces en prise, mats simples, fourchettes, mat du couloir, clouages, enfilades | **Prêt** jusqu’à 800 |
 | **Finales** | Roi et pion contre roi | Les bases |
 | **Ouvertures** | Occuper le centre, protéger son roi | Les bases |
 | **Stratégie** | Faire un plan. Utile plus tard | À écrire |

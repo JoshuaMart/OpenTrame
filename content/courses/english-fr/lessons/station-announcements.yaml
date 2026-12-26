@@ -1,0 +1,96 @@
+schema: 1
+id: station-announcements
+title: Les annonces de la gare
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: late-or-cancelled
+    type: explanation
+    text: "Deux mots changent tout dans une gare : delayed, « en retard », et cancelled, « annulé ».
+      Pour le reste, écoutez la ville, puis le quai ou l’heure."
+    examples:
+      - text: The train to Oxford is delayed.
+        translation: Le train pour Oxford a du retard.
+      - text: The next train is cancelled.
+        translation: Le prochain train est annulé.
+
+  - id: york-platform
+    type: listening
+    context: Vous attendez le train pour York. Une annonce passe.
+    text: The train to York leaves from platform two.
+    translation: Le train pour York part du quai deux.
+    question: De quel quai part votre train ?
+    options:
+      - text: Quai 2
+        correct: true
+        feedback: "Platform two : quai deux."
+      - text: Quai 5
+        feedback: Cinq, c’est five. L’annonce dit platform two.
+      - text: Quai 10
+        feedback: Dix, c’est ten. L’annonce dit platform two.
+
+  - id: leeds-late
+    type: listening
+    context: Une autre annonce, pour vos voisins de quai.
+    text: The train to Leeds is delayed. It arrives in twenty minutes.
+    translation: Le train pour Leeds a du retard. Il arrive dans vingt minutes.
+    question: Qu’est-ce qui se passe avec le train pour Leeds ?
+    options:
+      - text: Il est annulé
+        feedback: "Annulé, ce serait cancelled. Celui-ci arrive dans vingt minutes : delayed, « en
+          retard »."
+      - text: Il est en retard
+        correct: true
+        feedback: Delayed, et il arrive in twenty minutes.
+      - text: Il change de quai
+        feedback: L’annonce ne parle d’aucun quai, platform. Le train est delayed, en retard.
+
+  - id: cambridge-cancelled
+    type: listening
+    context: Les gens qui vont à Cambridge se lèvent d’un coup.
+    text: The train to Cambridge is cancelled. The next train is at half past two.
+    translation: Le train pour Cambridge est annulé. Le prochain train est à deux heures et demie.
+    question: À quelle heure peut-on partir pour Cambridge ?
+    options:
+      - text: À deux heures et demie
+        correct: true
+        feedback: Le premier train est annulé, et le suivant part at half past two.
+      - text: Tout de suite
+        feedback: Ce train-là est annulé, cancelled. Il faut attendre le suivant, à deux heures et demie.
+      - text: À six heures et demie
+        feedback: Six heures et demie, ce serait half past six. L’annonce dit half past two.
+
+  - id: your-bags
+    type: listening
+    context: Encore une annonce, cette fois pour tout le monde.
+    text: Please don’t leave your bags on the platform.
+    translation: Merci de ne pas laisser vos sacs sur le quai.
+    question: Que demande-t-on ?
+    options:
+      - text: De montrer son billet
+        feedback: Le billet, c’est the ticket. L’annonce parle de vos sacs, your bags.
+      - text: De changer de quai
+        feedback: "Vous avez reconnu platform, le quai. Mais on demande don’t leave your bags : ne pas y
+          laisser ses sacs."
+      - text: De ne pas laisser ses sacs
+        correct: true
+        feedback: "Don’t leave your bags : ne les laissez pas là."
+
+  - id: lost-traveller
+    type: listening
+    context: Un train entre en gare. C’est le vôtre, celui pour York. Une voyageuse vous arrête.
+    speaker: Voyageuse
+    text: Excuse me, does this train go to York?
+    translation: Excusez-moi, ce train va à York ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: Yes, I am.
+        feedback: "Elle parle du train, pas de vous. Sa question commence par does : yes, it does."
+      - text: Yes, it does.
+        correct: true
+        feedback: Does this train…? Yes, it does. Vous voyagerez ensemble.
+      - text: At ten past two.
+        feedback: C’est une heure. Elle demande si le train va à York, et la réponse est yes, it does.

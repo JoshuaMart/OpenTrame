@@ -1,0 +1,87 @@
+schema: 1
+id: everyday-verbs
+title: Les verbes de la journée
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: from-morning-to-night
+    type: words
+    text: De votre réveil jusqu’au soir, voici de quoi raconter une journée.
+    words:
+      - text: wake up
+        translation: se réveiller
+      - text: get up
+        translation: se lever
+      - text: wash
+        translation: laver, se laver
+      - text: leave home
+        translation: partir de chez soi
+      - text: get home
+        translation: rentrer chez soi
+      - text: go to bed
+        translation: se coucher
+
+  - id: useful-verbs
+    type: words
+    text: Et des verbes qui servent à peu près partout.
+    words:
+      - text: need
+        translation: avoir besoin de
+      - text: think
+        translation: penser, croire
+      - text: know
+        translation: savoir, connaître
+        note: Le k ne s’entend pas.
+      - text: find
+        translation: trouver
+      - text: give
+        translation: donner
+      - text: say
+        translation: dire
+      - text: put
+        translation: mettre, poser
+      - text: write
+        translation: écrire
+        note: Le w ne s’entend pas.
+
+  - id: no-myself
+    type: explanation
+    text: "« Je me lève », « je me couche » : en anglais, pas de « me ». On dit simplement I get up,
+      I go to bed. Le petit mot up reste avec le verbe."
+    examples:
+      - text: I get up at seven.
+        translation: Je me lève à sept heures.
+      - text: We go to bed early.
+        translation: Nous nous couchons tôt.
+
+  - id: she-gets-up
+    type: gap-choice
+    before: She
+    after: at half past six.
+    translation: Elle se lève à six heures et demie.
+    options:
+      - text: gets up
+        correct: true
+        feedback: Le -s va sur get, et up suit.
+      - text: gets her up
+        feedback: "« Se » ne se traduit pas ici. Gets her up voudrait dire qu’elle fait lever quelqu’un
+          d’autre : dites she gets up."
+      - text: get up
+        feedback: "Avec she, il faut un -s, et il va sur le verbe : she gets up."
+
+  - id: i-need
+    type: gap-choice
+    before: I
+    after: a coffee.
+    translation: J’ai besoin d’un café.
+    options:
+      - text: have need of
+        feedback: "C’est « j’ai besoin de » mot à mot. En anglais, un seul verbe suffit : I need a
+          coffee."
+      - text: need
+        correct: true
+        feedback: Un seul mot pour « avoir besoin de ».
+      - text: am need
+        feedback: "Need est déjà un verbe, il n’a pas besoin de am : I need a coffee."

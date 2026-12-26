@@ -9,6 +9,7 @@ import { HELD, heldOf, plural, shortDate, sourceOf, whenIs, type Held } from './
 /** What an exercise trains, in the words of a learner. A new type of step needs a line here to be counted. */
 const KINDS: readonly { name: string; types: readonly Step['type'][] }[] = [
   { name: 'Mots', types: ['words'] },
+  { name: 'Écoutes', types: ['listening'] },
   { name: 'Conversations', types: ['dialogue'] },
   { name: 'Phrases', types: ['gap-choice'] },
   { name: 'Règles du jeu', types: ['chess-squares'] },
@@ -49,7 +50,9 @@ export function Progress({ app }: { app: AppState }) {
   const states = inStage.map(held)
   const share = (h: Held[]) => states.filter((x) => h.includes(x)).length
 
-  const done = new Set(own.filter((a) => a.source !== 'placement').map((a) => `${a.lessonId}/${a.stepId}`))
+  /* A listening that was read is not one that was heard. */
+  const listenings = new Set(lessons.flatMap((l) => l.steps.filter((x) => x.type === 'listening').map((x) => `${l.id}/${x.id}`)))
+  const done = new Set(own.filter((a) => a.source !== 'placement' && !(a.assisted && listenings.has(`${a.lessonId}/${a.stepId}`))).map((a) => `${a.lessonId}/${a.stepId}`))
   const steps = lessons.filter((l) => course.skills.some((k) => inStage.includes(k.id) && k.lessons.includes(l.id))).flatMap((l) => l.steps.map((step) => ({ step, seen: done.has(`${l.id}/${step.id}`) })))
   const kinds = KINDS.flatMap(({ name, types }) => {
     const mine = steps.filter((x) => types.includes(x.step.type))

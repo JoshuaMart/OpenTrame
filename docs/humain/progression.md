@@ -7,7 +7,7 @@ C’est le cœur du projet : montrer un progrès réel, pas une activité.
 | État | Sens | Trait |
 |---|---|---|
 | **Acquis** | Réussi plusieurs fois, sur des jours différents | Plein |
-| **À confirmer** | Réussi, mais pas encore sur deux jours | Tireté |
+| **À confirmer** | Commencé sans erreur, mais pas encore sûr | Tireté |
 | **À retravailler** | La dernière réponse était fausse | Tireté |
 | **À voir** | Jamais travaillé | Fin |
 

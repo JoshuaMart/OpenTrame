@@ -1,0 +1,75 @@
+schema: 1
+id: clothes-and-colours
+title: Les vêtements et les couleurs
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: colours
+    type: words
+    text: Red, c’est « rouge », et blue ressemble à « bleu ». Voici les autres.
+    words:
+      - text: black
+        translation: noir
+      - text: white
+        translation: blanc
+      - text: green
+        translation: vert
+      - text: yellow
+        translation: jaune
+      - text: brown
+        translation: marron
+      - text: grey
+        translation: gris
+        note: Aux États-Unis, on écrit gray.
+      - text: pink
+        translation: rose
+      - text: purple
+        translation: violet
+
+  - id: clothes
+    type: words
+    text: De quoi remplir une valise.
+    words:
+      - text: shirt
+        translation: la chemise
+      - text: trousers
+        translation: le pantalon
+        note: Toujours au pluriel. Aux États-Unis, on dit pants.
+      - text: dress
+        translation: la robe
+      - text: coat
+        translation: le manteau
+      - text: jacket
+        translation: la veste
+      - text: shoes
+        translation: les chaussures
+      - text: socks
+        translation: les chaussettes
+      - text: hat
+        translation: le chapeau
+
+  - id: trousers-are
+    type: explanation
+    text: Trousers est un pluriel, même pour un seul pantalon. Le verbe aussi, et this devient
+      these. C’est pareil pour jeans.
+    examples:
+      - text: These trousers are too big.
+        translation: Ce pantalon est trop grand.
+      - text: Your jeans are on the chair.
+        translation: Ton jean est sur la chaise.
+
+  - id: black-trousers
+    type: gap-choice
+    before: My black trousers
+    after: in the suitcase.
+    translation: Mon pantalon noir est dans la valise.
+    options:
+      - text: is
+        feedback: "« Pantalon » est au singulier, mais trousers est un pluriel : my trousers are."
+      - text: are
+        correct: true
+        feedback: Trousers est un pluriel, donc are.
+      - text: be
+        feedback: "Be change avec ce qui est devant. Trousers est un pluriel : are."

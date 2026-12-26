@@ -10,6 +10,8 @@ export interface SkillProgress {
   state: SkillState
   /** Counted answers that are right, since the last wrong one. */
   streak: number
+  /** The last counted answer is wrong. False when nothing counted yet, as after a listening read instead of heard. */
+  missed: boolean
   /** Day of the next review. Null while the skill is unseen. */
   due: string | null
   lastDay: string | null
@@ -32,7 +34,7 @@ const byDate = (a: Attempt, b: Attempt) => Date.parse(a.at) - Date.parse(b.at)
 
 /** State of one skill, from its answers only. Changing a threshold needs no migration. */
 export function skillProgress(attempts: readonly Attempt[]): SkillProgress {
-  if (!attempts.length) return { state: 'unseen', streak: 0, due: null, lastDay: null }
+  if (!attempts.length) return { state: 'unseen', streak: 0, missed: false, due: null, lastDay: null }
   const sorted = attempts.toSorted(byDate)
   const lastDay = dayOf(sorted.at(-1)!.at)
   const counted = sorted.filter(counts)
@@ -43,5 +45,5 @@ export function skillProgress(attempts: readonly Attempt[]): SkillProgress {
   const mastered = streak >= STREAK && days.size >= DAYS
   /* A fragile skill needs a success on another day: waiting longer than tomorrow would be useless. */
   const due = mastered ? scheduledDay(counted) : dayFromNumber(dayNumber(lastDay) + 1)
-  return { state: mastered ? 'mastered' : 'fragile', streak, due, lastDay }
+  return { state: mastered ? 'mastered' : 'fragile', streak, missed: lastWrong >= 0 && streak === 0, due, lastDay }
 }

@@ -1,6 +1,6 @@
 # Format des cours
 
-**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (quatre-vingt-six depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
+**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (cent vingt-huit depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
 
 ## Où sont les choses
 
@@ -31,6 +31,7 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 | `gap-choice` | Mot manquant à choisir | Oui |
 | `dialogue` | Conversation, avec des répliques à choisir | Oui |
 | `words` | Mots d’un thème : une liste à écouter, puis une question par mot | Oui |
+| `listening` | Phrase à entendre, puis une question sur ce qu’on a compris | Oui |
 | `chess-explanation` | Texte, position et flèches | Non |
 | `chess-line` | Suite de coups à trouver, voir [Échecs](./echecs#etape-d-echecs) | Oui |
 | `chess-squares` | Cases à toucher sur l’échiquier, voir [Échecs](./echecs#cases-a-toucher) | Oui |
@@ -56,7 +57,35 @@ Exemple à copier : `english-fr/lessons/home-words.yaml`. Une étape `words` con
 - Un mot raté revient à la fin de la série. **La série est un seul exercice** : une erreur compte pour toute la liste. D’où des listes courtes, en général deux par leçon.
 - En révision, la liste ne s’affiche pas avant les questions. En évaluation, trois mots seulement, sans son.
 - Réponse enregistrée : `kitchen → la salle de bains`. Changer un mot ou sa traduction rend illisible la correction d’un ancien test.
+- Avec une voix, une partie des questions vers le français se pose **à l’oreille**, jamais la première. « Lire le mot » affiche la question habituelle, qui compte normalement (P45). Ne pas mettre deux mots de son voisin dans la même liste, comme *shirt* et *skirt*.
 - Une notion de vocabulaire a le thème `words`. La mettre dans le `requires` d’une situation, sinon elle va dans un épisode à part.
+
+### Écoute
+
+**Proposé** (P43). Exemple à copier : `english-fr/lessons/station-announcements.yaml`.
+
+```yaml
+- id: york-platform
+  type: listening
+  context: Vous attendez le train pour York. Une annonce passe.
+  text: The train to York leaves from platform two.
+  translation: Le train pour York part du quai deux.
+  question: De quel quai part votre train ?
+  options:
+    - text: Quai 2
+      correct: true
+      feedback: "Platform two : quai deux."
+```
+
+- `speaker` nomme celui qui parle. Sans lui, c’est une annonce : personne n’est dessiné.
+- `reply: true` quand les options sont des réponses à dire, en anglais. Sinon, elles sont en français.
+- **Un seul essai :** le texte, la traduction et l’explication s’affichent juste après la réponse. Chaque explication donne donc la bonne réponse.
+- Sans voix, après une panne ou avec « Je ne peux pas écouter maintenant », le texte s’affiche avant la réponse, qui est alors `assisted`.
+- **`text` ne contient ni chiffre ni symbole de monnaie**, le contrôle le refuse : chaque voix les lit à sa façon.
+- La voix est souvent américaine. Ne pas faire dépendre la réponse de deux sons proches (*fifteen* et *fifty*, *can* et *can’t*, *nine* et *five*), ni d’un mot qui change de sens d’un pays à l’autre : *second floor* est notre premier étage aux États-Unis.
+- **La question et le contexte ne doivent pas suffire.** « Un homme montre la chaise » donnait la réponse sans écouter.
+- N’utiliser que des mots déjà vus dans le parcours, ou présentés juste avant.
+- Ces étapes ne servent jamais dans une évaluation (`isAssessable`). Elles ne comptent pas parmi les deux exercices qu’il faut à une notion.
 
 ## Notions et thèmes
 
@@ -79,6 +108,12 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 - Une notion a besoin de deux exercices pour l’[évaluation de départ](./progression#evaluation-de-depart). C’est un avertissement, pas une erreur.
 - `targetLanguage` est la langue étudiée. Elle sert à la prononciation et aux lecteurs d’écran.
 - **Un contrôle réussi ne dit pas que les explications sont vraies.** Seule la relecture le dit.
+
+## Ajouter à un cours suivi
+
+Une leçon est faite quand **tous** ses exercices le sont. Un exercice ajouté à une leçon déjà faite la remet donc « à faire ». Écrire une nouvelle leçon : les anciennes restent faites, et seule la nouvelle est à faire.
+
+Elle passe alors avant la suite du parcours, même si son épisode était terminé. Pour une notion déjà acquise, l’état ne change pas.
 
 ## Écrire les textes
 
@@ -113,6 +148,7 @@ Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichi
 
 ## Non couvert
 
-- Exercices de prononciation et d’écoute, et réponse écrite libre (O6). Le bouton « Écouter » lit les phrases du cours sans rien ajouter aux fichiers (D35). La notion « finales en *-ed* » attend un type d’exercice. Pour les `words`, une question sans le texte écrit serait le premier exercice d’écoute.
+- Exercices de parole, voir [Audit des cours](./audit-cours#l-exercice-de-parole), et réponse écrite libre (O6). La notion « finales en *-ed* » attend un type d’exercice.
+- Écoute à deux voix, ou plus lente : l’extension de la voix n’a ni l’un ni l’autre.
 - Profils des auteurs et des relecteurs : `authors` et `reviewers` contiennent des identifiants qui ne pointent encore vers rien.
 - Mats en plus de deux coups.

@@ -30,10 +30,10 @@ Les Elo sont des repères de l’auteur, pas une mesure. Le cours ne promet pas 
 |---|---|---|---|
 | **1. Première partie** (0) | Jouer une partie en suivant les règles | Déplacements, prises, échec, mat et pat, roque, promotion, prise en passant | 8 leçons |
 | **2. Ne plus rien donner** (jusqu’à 400) | Voir ce qui est attaqué avant de jouer | Valeur des pièces, défendre, échanges, mat en un coup, parer un mat, mat avec la dame | 10 leçons |
-| **3. Gagner du matériel** (400 à 600) | Attaquer deux choses à la fois | Fourchettes, clouages, supprimer un défenseur | 6 leçons |
+| **3. Gagner du matériel** (400 à 600) | Attaquer deux choses à la fois | Fourchettes, clouages, enfilade et découverte, supprimer un défenseur | 7 leçons |
 | **4. Finir la partie** (600 à 800) | Mater ou transformer un avantage | Mat du couloir, mat en deux, roi et pion, débuter une partie | 8 leçons |
 
-22 leçons ont été ajoutées aux 10 présentes, par une IA. **Aucun joueur ne les a relues.** Celui qui sait jouer passe l’étape 1 par le test rapide.
+22 leçons ont été ajoutées aux 10 présentes, puis une après l’[audit](./audit-cours#echecs), par une IA. **Aucun joueur ne les a relues.** Celui qui sait jouer passe l’étape 1 par le test rapide.
 
 ## Les problèmes
 

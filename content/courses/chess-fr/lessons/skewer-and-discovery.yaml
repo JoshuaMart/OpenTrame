@@ -1,0 +1,75 @@
+schema: 1
+id: skewer-and-discovery
+title: Attaquer à travers une pièce
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: skewer-idea
+    type: chess-explanation
+    text: >-
+      La tour donne échec, et la dame noire est juste derrière son roi. Le roi doit partir, et la
+      tour prend la dame. C’est une enfilade : un clouage à l’envers, où la pièce la plus précieuse
+      est devant.
+    fen: 4q3/8/4k3/8/8/8/5PPP/4R1K1 b - - 0 1
+    arrows: [e1e8]
+
+  # Position composée, contrôlée avec Stockfish.
+  - id: bishop-skewer
+    type: chess-line
+    prompt: Les Blancs jouent et gagnent la dame.
+    fen: q7/5ppp/8/3k4/8/6P1/5P1P/5BK1 w - - 0 1
+    goal: material
+    hints:
+      - Le roi et la dame noirs sont sur la même diagonale.
+    moves:
+      - play: f1g2
+        fallback: Le roi noir et sa dame sont alignés, de d5 à a8. Votre fou pouvait se placer sur cette diagonale.
+        reply: d5c5
+        after: Le roi a dû quitter la diagonale. Sa dame n’a plus rien devant elle.
+      - play: g2a8
+        fallback: Le roi ne barrait plus la diagonale. Votre fou pouvait prendre la dame en a8.
+    success: Le roi était devant, la dame derrière. Il a dû bouger, et votre fou est allé jusqu’au bout.
+
+  # Position composée, contrôlée avec Stockfish.
+  - id: rook-skewer
+    type: chess-line
+    prompt: Les Noirs jouent et gagnent une tour.
+    fen: 4k2r/pp3pp1/2n5/8/8/5N2/PP3PP1/R3K3 b - - 0 1
+    goal: material
+    hints:
+      - Le roi blanc et sa tour sont sur la même rangée.
+    moves:
+      - play: h8h1
+        fallback: Le roi blanc et sa tour partagent la 1re rangée, et la colonne h est ouverte pour votre tour.
+        reply: e1d2
+        after: Le roi s’est mis à l’abri, mais sa tour est restée derrière.
+      - play: h1a1
+        fallback: Rien ne protégeait la tour a1. Votre tour pouvait la prendre.
+    success: Le roi devait répondre à l’échec, et la tour derrière lui est tombée.
+
+  - id: discovery-idea
+    type: chess-explanation
+    text: >-
+      Le fou e5 cache votre tour e1. Dès qu’il s’en va, la tour attaque la dame : c’est une attaque à
+      la découverte. Si le fou attaque aussi quelque chose, cela fait deux menaces à la fois.
+    fen: r5k1/pp2qppp/8/4B3/8/8/PP3PPP/3RR1K1 w - - 0 1
+    arrows: [e1e7]
+
+  # Position composée, contrôlée avec Stockfish.
+  - id: open-the-file
+    type: chess-line
+    prompt: Les Blancs jouent et gagnent la dame contre un fou.
+    fen: r1b2rk1/pp3ppp/8/8/3q4/3B4/PPP2PPP/R2Q1RK1 w - - 0 1
+    goal: material
+    hints:
+      - Votre fou cache votre dame. Où peut-il aller en donnant échec ?
+    moves:
+      - play: d3h7
+        fallback: Votre fou était entre les deux dames. En partant avec un échec, il ne laissait pas le temps à la dame noire de se sauver.
+        reply: g8h7
+        after: Le roi a pris le fou. Plus rien ne sépare les deux dames.
+      - play: d1d4
+        fallback: Plus rien ne séparait les deux dames, et celle des Noirs n’était pas protégée.
+    success: Les Noirs ont dû répondre à l’échec, et votre dame a pris la leur. Vous n’avez donné qu’un fou.

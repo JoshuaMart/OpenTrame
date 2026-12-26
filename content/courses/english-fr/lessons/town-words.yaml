@@ -1,0 +1,70 @@
+schema: 1
+id: town-words
+title: La ville et les transports
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-town
+    type: words
+    text: Ces mots reviennent dès que l’on vous explique un chemin.
+    words:
+      - text: street
+        translation: la rue
+      - text: bridge
+        translation: le pont
+      - text: church
+        translation: l’église
+      - text: library
+        translation: la bibliothèque
+        note: La librairie, c’est a bookshop.
+      - text: post office
+        translation: la poste
+      - text: hospital
+        translation: l’hôpital
+      - text: car park
+        translation: le parking
+
+  - id: getting-there
+    type: words
+    text: Et voici de quoi y aller.
+    words:
+      - text: plane
+        translation: l’avion
+      - text: bike
+        translation: le vélo
+      - text: boat
+        translation: le bateau
+      - text: underground
+        translation: le métro
+        note: C’est le mot à Londres. À New York, on dit subway.
+      - text: ticket
+        translation: le billet
+      - text: bus stop
+        translation: l’arrêt de bus
+      - text: traffic lights
+        translation: les feux
+
+  - id: by-bus
+    type: explanation
+    text: Pour dire comment vous venez, by, puis le transport, sans a ni the. À pied, c’est on foot.
+    examples:
+      - text: I go to work by bike.
+        translation: Je vais au travail à vélo.
+      - text: We’re going on foot.
+        translation: Nous y allons à pied.
+
+  - id: by-train
+    type: gap-choice
+    before: They come to work
+    after: .
+    translation: Ils viennent au travail en train.
+    options:
+      - text: in train
+        feedback: "« En train » donne envie de dire in, mais ici c’est by : by train."
+      - text: by the train
+        feedback: "By va bien, mais il se passe de the : by train."
+      - text: by train
+        correct: true
+        feedback: By, puis le transport tout seul.

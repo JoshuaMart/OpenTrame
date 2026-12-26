@@ -1,0 +1,83 @@
+schema: 1
+id: can-you-count-it
+title: Des mots que l’anglais ne compte pas
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: no-s
+    type: explanation
+    text: "En français, on compte « des informations » et « des conseils ». En anglais, information
+      et advice ne se comptent pas : ni a, ni -s. Pour en demander, dites some."
+    examples:
+      - text: I have some information for you.
+        translation: J’ai des informations pour vous.
+      - text: This is good advice.
+        translation: Ce sont de bons conseils.
+
+  - id: some-information
+    type: gap-choice
+    before: I need
+    after: about the trains.
+    translation: J’ai besoin de renseignements sur les trains.
+    options:
+      - text: informations
+        feedback: Information ne prend jamais de -s. Dites some information.
+      - text: some information
+        correct: true
+        feedback: Some, et pas de -s.
+      - text: an information
+        feedback: Information ne se compte pas, donc pas de an non plus. Dites some information.
+
+  - id: thanks-for-advice
+    type: gap-choice
+    before: Thank you for your
+    after: .
+    translation: Merci pour vos conseils.
+    options:
+      - text: advices
+        feedback: Il y a plusieurs conseils en français, mais advice ne prend jamais de -s.
+      - text: advice
+        correct: true
+        feedback: Advice ne bouge pas, même pour plusieurs conseils.
+      - text: advise
+        feedback: Avec un s, advise est le verbe « conseiller ». Le nom s’écrit advice.
+
+  - id: one-hair
+    type: explanation
+    text: Du coup, le verbe est au singulier. « Les cheveux », c’est hair, et on dit hair is. Même
+      chose pour luggage, « les bagages », furniture, « les meubles », et money, « l’argent ».
+    examples:
+      - text: The furniture is old.
+        translation: Les meubles sont vieux.
+      - text: My money is in my bag.
+        translation: Mon argent est dans mon sac.
+
+  - id: her-hair
+    type: gap-choice
+    before: Her hair
+    after: very long.
+    translation: Ses cheveux sont très longs.
+    options:
+      - text: are
+        feedback: "« Cheveux » est un pluriel, mais pas hair : her hair is."
+      - text: have
+        feedback: "Il s’agit de décrire, donc c’est be. Et hair est au singulier : her hair is."
+      - text: is
+        correct: true
+        feedback: Hair est au singulier, donc is.
+
+  - id: a-piece-of-advice
+    type: gap-choice
+    before: Can I give you
+    after: advice?
+    translation: Je peux vous donner un conseil ?
+    options:
+      - text: an
+        feedback: Advice ne se compte pas, donc pas de an. Pour un seul conseil, dites a piece of advice.
+      - text: a piece of
+        correct: true
+        feedback: C’est la façon d’en compter un seul.
+      - text: one
+        feedback: One compte, et advice ne se compte pas. Passez par a piece of advice.

@@ -1,0 +1,84 @@
+schema: 1
+id: voice-messages
+title: Messages vocaux
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: day-and-time
+    type: explanation
+    text: "Dans un message, cherchez surtout le jour et l’heure. Le petit mot on annonce le jour, et
+      at annonce l’heure : quand vous entendez l’un des deux, tendez l’oreille."
+    examples:
+      - text: The class is on Monday.
+        translation: Le cours est lundi.
+      - text: It starts at half past eight.
+        translation: Il commence à huit heures et demie.
+
+  - id: kenji-class
+    type: listening
+    context: Vous avez quatre messages. Le premier est de Kenji.
+    speaker: Kenji
+    text: Hi, it’s Kenji. The English class is on Friday, not on Monday.
+    translation: Salut, c’est Kenji. Le cours d’anglais est vendredi, pas lundi.
+    question: Quel jour est le cours ?
+    options:
+      - text: Vendredi
+        correct: true
+        feedback: Kenji cite deux jours, mais not écarte Monday.
+      - text: Lundi
+        feedback: "Monday est bien dans le message, mais juste après not : ce n’est pas lundi. Le cours
+          est vendredi."
+      - text: Mercredi
+        feedback: Mercredi, c’est Wednesday. Kenji a dit Friday, vendredi.
+
+  - id: boss-meeting
+    type: listening
+    context: Deuxième message. Il vient du bureau.
+    speaker: Votre chef
+    text: Good morning. The meeting starts at half past nine, not at ten.
+    translation: Bonjour. La réunion commence à neuf heures et demie, pas à dix heures.
+    question: À quelle heure commence la réunion ?
+    options:
+      - text: À dix heures
+        feedback: "Ten est dit après not : ce n’est plus la bonne heure. Il faut venir à neuf heures et
+          demie."
+      - text: À neuf heures et demie
+        correct: true
+        feedback: "Half past nine : neuf heures, plus une demi-heure."
+      - text: À huit heures et demie
+        feedback: La demie est juste, mais l’heure est nine, neuf.
+
+  - id: tom-tonight
+    type: listening
+    context: "Troisième message : votre voisin Tom devait passer ce soir."
+    speaker: Tom
+    text: Hi, it’s Tom. I’m sorry, I can’t come tonight because I’m working.
+    translation: Salut, c’est Tom. Je suis désolé, je ne peux pas venir ce soir parce que je travaille.
+    question: Pourquoi Tom ne vient-il pas ?
+    options:
+      - text: Il est malade
+        feedback: "Malade, ce serait ill, ou sick. Après because, Tom dit I’m working : il travaille."
+      - text: Il est à une fête
+        feedback: "Une fête, c’est a party. Tom, lui, travaille : I’m working."
+      - text: Il travaille
+        correct: true
+        feedback: "Because donne la raison : I’m working."
+
+  - id: sister-question
+    type: listening
+    context: "Dernier message : votre sœur vous pose une question."
+    speaker: Votre sœur
+    text: Hi, Camille! What time do you finish work today?
+    translation: Coucou, Camille ! À quelle heure tu finis le travail aujourd’hui ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: With my colleagues.
+        feedback: C’est avec qui vous êtes. What time demande une heure, comme at half past five.
+      - text: At half past five.
+        correct: true
+        feedback: What time demande une heure, et at l’introduit.
+      - text: In an office.
+        feedback: C’est un lieu. Votre sœur demande what time, « à quelle heure ».

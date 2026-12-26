@@ -1,0 +1,83 @@
+schema: 1
+id: boarding-announcements
+title: Avant l’embarquement
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: flight-words
+    type: explanation
+    text: "Dans un aéroport, flight, c’est le vol, et boarding, l’embarquement. Quand vous entendez
+      le nom de votre ville, écoutez surtout la suite : une porte, une heure ou un retard."
+    examples:
+      - text: The flight to Rome is now boarding.
+        translation: Le vol pour Rome embarque maintenant.
+      - text: The flight is delayed.
+        translation: Le vol a du retard.
+
+  - id: leave-the-water
+    type: listening
+    context: Au contrôle, un agent vous arrête.
+    speaker: Agent
+    text: Excuse me. You have to leave your water here.
+    translation: Excusez-moi. Vous devez laisser votre eau ici.
+    question: Que devez-vous faire ?
+    options:
+      - text: Ouvrir votre sac
+        feedback: "Ouvrir, c’est open. L’agent dit leave your water here : il faut laisser votre eau."
+      - text: Enlever votre manteau
+        feedback: L’agent ne parle pas de vêtement, mais de votre eau, your water. Il faut la laisser.
+      - text: Laisser votre eau
+        correct: true
+        feedback: Have to, vous n’avez pas le choix. Leave, ici, c’est « laisser ».
+
+  - id: new-gate
+    type: listening
+    context: Votre carte d’embarquement pour Dublin indique la porte 22. Une annonce passe.
+    text: The flight to Dublin now leaves from gate eight.
+    translation: Le vol pour Dublin part maintenant de la porte huit.
+    question: Où devez-vous aller ?
+    options:
+      - text: Porte 22
+        feedback: "C’est écrit sur votre carte, mais now annonce un changement : gate eight, porte 8."
+      - text: Porte 8
+        correct: true
+        feedback: Now annonce le changement, et gate eight la nouvelle porte.
+      - text: Porte 3
+        feedback: Trois, ce serait three. L’annonce dit gate eight, porte 8.
+
+  - id: why-late
+    type: listening
+    context: L’annonce suivante concerne Madrid.
+    text: The flight to Madrid is delayed because of the snow.
+    translation: Le vol pour Madrid a du retard à cause de la neige.
+    question: Pourquoi ce vol a-t-il du retard ?
+    options:
+      - text: À cause de la neige
+        correct: true
+        feedback: "Because of donne la raison : the snow."
+      - text: À cause d’un bagage perdu
+        feedback: Un bagage, ce serait a suitcase ou a bag. Après because of, vous avez the snow, la
+          neige.
+      - text: À cause d’un problème technique
+        feedback: L’annonce ne dit pas a problem. Après because of, elle dit the snow, la neige.
+
+  - id: wrong-seat
+    type: listening
+    context: Dans l’avion, un passager s’arrête devant vous.
+    speaker: Passager
+    text: Sorry, I think you’re in my seat.
+    translation: Pardon, je crois que vous êtes à ma place.
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: No, thank you.
+        feedback: Il ne vous propose rien. Il dit que vous êtes in my seat, à sa place. Commencez par
+          I’m sorry.
+      - text: Yes, it’s free.
+        feedback: "Il ne demande pas si une place est libre. Il dit que vous êtes in my seat, à sa place
+          : dites I’m sorry."
+      - text: Oh, I’m sorry!
+        correct: true
+        feedback: "In my seat : vous êtes à sa place. On s’excuse, et on vérifie son numéro."

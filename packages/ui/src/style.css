@@ -166,6 +166,13 @@ main { max-width: 560px; margin: 0 auto; }
 .listen:active { transform: scale(0.97); }
 .zone > .listen { margin-top: var(--s-3); }
 .spoken { margin-bottom: var(--s-2); }
+/* To hear: a large button in place of the word. */
+.zone > .listen:first-child { min-width: 120px; min-height: 96px; }
+.zone:has(.listen:first-child) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); }
+.zone:has(.listen:first-child) .icon { width: 2.25rem; height: 2.25rem; }
+.verdict-box :is(.meaning, .aside) { display: block; }
+.verdict-box .meaning { margin-bottom: var(--s-2); font-weight: 600; }
+.verdict-box .aside { margin-top: var(--s-2); font-size: var(--t-sm); color: var(--muted); }
 
 /* Scene */
 .stage { position: relative; overflow: hidden; padding: calc(var(--s-4) + var(--safe-t)) var(--s-5) 62%; background: var(--wall); }

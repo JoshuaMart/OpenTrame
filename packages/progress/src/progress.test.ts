@@ -21,6 +21,13 @@ test('help and new tries do not count', () => {
   assert.equal(state(answer(D1), answer(D1), answer(D2, true, { assisted: true })), 'fragile')
   assert.equal(state(answer(D1), answer(D1), answer(D2, true, { retry: true })), 'fragile')
 })
+test('missed: only after a wrong answer that counts', () => {
+  const missed = (...all: Attempt[]) => skillProgress(all).missed
+  assert.equal(missed(answer(D1, true, { assisted: true })), false)
+  assert.equal(missed(answer(D1, false)), true)
+  assert.equal(missed(answer(D1, false), answer(D1, true, { retry: true })), true)
+  assert.equal(missed(answer(D1, false), answer(D2)), false)
+})
 test('placement, then one success the next day: mastered', () => {
   const placed = [answer(D1, true, { source: 'placement' }), answer(D1, true, { source: 'placement' })]
   assert.equal(state(...placed, answer(D1)), 'fragile')

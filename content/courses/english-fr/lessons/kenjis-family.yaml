@@ -1,0 +1,83 @@
+schema: 1
+id: kenjis-family
+title: Les photos de Kenji
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: whose-first
+    type: explanation
+    text: "Pour suivre, repérez l’ordre. My father’s friend, c’est l’ami de mon père : le premier
+      mot dit à qui, le dernier dit de qui l’on parle."
+    examples:
+      - text: my father’s friend
+        translation: l’ami de mon père
+      - text: my sister’s children
+        translation: les enfants de ma sœur
+
+  - id: kenji-sister
+    type: listening
+    context: Au café, Kenji vous montre ses photos de famille. Voici la première.
+    speaker: Kenji
+    text: This is my sister. She has two children.
+    translation: Voici ma sœur. Elle a deux enfants.
+    question: Combien d’enfants a la sœur de Kenji ?
+    options:
+      - text: Deux
+        correct: true
+        feedback: "Two children : ils sont deux."
+      - text: Trois
+        feedback: Trois, ce serait three. Kenji a dit two.
+      - text: Huit
+        feedback: Huit, ce serait eight. Kenji a dit two.
+
+  - id: kenji-house
+    type: listening
+    context: "Photo suivante : une maison."
+    speaker: Kenji
+    text: My grandparents’ house is small, but the garden is very big.
+    translation: La maison de mes grands-parents est petite, mais le jardin est très grand.
+    question: Comment est cette maison ?
+    options:
+      - text: Grande, avec un petit jardin
+        feedback: C’est l’inverse. Small va avec house, et big avec garden.
+      - text: Petite, avec un grand jardin
+        correct: true
+        feedback: "But annonce le contraste : petite maison, grand jardin."
+      - text: Grande, sans jardin
+        feedback: Il y a un jardin, garden, et c’est lui qui est grand.
+
+  - id: kenji-man
+    type: listening
+    context: Sur la photo, un homme fait un signe de la main.
+    speaker: Kenji
+    text: The tall man is my brother’s friend. He’s an actor.
+    translation: Le grand, là, c’est l’ami de mon frère. Il est acteur.
+    question: Qui est cet homme ?
+    options:
+      - text: Le frère de Kenji
+        feedback: "Le frère est bien cité, mais la phrase finit par friend : c’est son ami."
+      - text: Un ami de Kenji
+        feedback: "Pas de Kenji, mais de son frère : my brother’s friend."
+      - text: Un ami de son frère
+        correct: true
+        feedback: "My brother’s friend : brother d’abord, friend ensuite."
+
+  - id: your-turn
+    type: listening
+    context: Kenji pose son téléphone et vous regarde.
+    speaker: Kenji
+    text: And you? Do you have any brothers or sisters?
+    translation: Et vous ? Vous avez des frères et sœurs ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: I’m twenty-five.
+        feedback: Kenji ne demande pas votre âge. Do you have…? demande si vous avez des frères et sœurs.
+      - text: I have a brother and a sister.
+        correct: true
+        feedback: "Do you have…, I have… : la réponse reprend le verbe de la question."
+      - text: It’s a small house.
+        feedback: La maison, c’était la photo d’avant. Il demande maintenant si vous avez brothers or
+          sisters.

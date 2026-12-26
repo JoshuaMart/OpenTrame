@@ -24,7 +24,7 @@ export interface Bubble {
 }
 
 /** A place, a character, and what they say. The drawing is decorative: the words are real text. */
-export function Stage({ place, look, mood = 'smile', bubble, small = false }: { place: Place; look: Look; mood?: Mood; bubble?: Bubble | null; small?: boolean }) {
+export function Stage({ place, look, mood = 'smile', bubble, small = false }: { place: Place; /** Null: nobody, as for an announcement. */ look: Look | null; mood?: Mood; bubble?: Bubble | null; small?: boolean }) {
   const { wall, back, front } = SETS[place]
   return (
     <div className={`stage${small ? ' small-stage' : ''}`} style={{ '--wall': wall } as CSSProperties}>
@@ -34,7 +34,7 @@ export function Stage({ place, look, mood = 'smile', bubble, small = false }: { 
         <radialGradient id="light"><stop stopColor="#fff" stopOpacity=".22" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
         <ellipse cx="70" cy="10" rx="330" ry="260" fill="url(#light)" />
         {/* A bun needs room above the head. */}
-        <g transform={`translate(212 ${look.hair === 'bun' ? 174 : 160})`}><Person look={look} mood={mood} /></g>
+        {look && <g transform={`translate(212 ${look.hair === 'bun' ? 174 : 160})`}><Person look={look} mood={mood} /></g>}
         {front}
       </svg>
       <div aria-live="polite">

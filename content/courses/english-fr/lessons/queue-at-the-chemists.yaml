@@ -1,0 +1,84 @@
+schema: 1
+id: queue-at-the-chemists
+title: Dans la file d’attente
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: listen-for-the-body
+    type: explanation
+    text: "Autour de vous, on parle vite. Accrochez-vous aux mots que vous connaissez : head, back,
+      cough. Un seul suffit souvent pour comprendre de quoi il s’agit."
+    examples:
+      - text: Take this tablet now.
+        translation: Prenez ce comprimé maintenant.
+
+  - id: man-ill
+    type: listening
+    context: À la pharmacie, trois personnes passent avant vous. Un homme parle à la pharmacienne.
+    speaker: Client
+    text: Hello. I have a cough and a bad headache.
+    translation: Bonjour. J’ai de la toux et un gros mal de tête.
+    question: Qu’est-ce qu’il a ?
+    options:
+      - text: Il tousse et il a mal au dos
+        feedback: "La toux, oui : cough. Mais le dos, c’est the back, et il a dit headache, le mal de
+          tête."
+      - text: Il a mal aux dents
+        feedback: Les dents, ce sont les teeth. Dans headache, vous entendez head, la tête.
+      - text: Il tousse et il a mal à la tête
+        correct: true
+        feedback: Cough pour la toux, headache pour la tête.
+
+  - id: how-many-tablets
+    type: listening
+    context: La pharmacienne lui tend une boîte.
+    speaker: Pharmacienne
+    text: Take two tablets in the morning, and one in the evening.
+    translation: Prenez deux comprimés le matin, et un le soir.
+    question: Combien de comprimés le soir ?
+    options:
+      - text: Deux
+        feedback: Deux, c’est pour le matin, in the morning. Le soir, un seul suffit.
+      - text: Un seul
+        correct: true
+        feedback: "One in the evening : un, le soir."
+      - text: Aucun
+        feedback: "Il en faut un : one in the evening."
+
+  - id: daughter-today
+    type: listening
+    context: C’est au tour d’une femme.
+    speaker: Cliente
+    text: My daughter was ill yesterday, but she’s at school today.
+    translation: Ma fille était malade hier, mais elle est à l’école aujourd’hui.
+    question: Où est sa fille aujourd’hui ?
+    options:
+      - text: À l’école
+        correct: true
+        feedback: Hier elle était malade, was ill. Aujourd’hui, today, elle est at school.
+      - text: Au lit
+        feedback: "Au lit, ce serait in bed. Elle était malade hier, mais elle va mieux : she’s at
+          school today."
+      - text: Chez le médecin
+        feedback: Le médecin, c’est the doctor. Sa fille est at school, à l’école.
+
+  - id: free-chair
+    type: listening
+    context: Un vieil homme s’approche de vous.
+    speaker: Homme
+    text: Excuse me, is this chair free?
+    translation: Excusez-moi, cette chaise est libre ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: I have a cold.
+        feedback: Il ne demande pas ce que vous avez. Il demande si la chaise est libre, is this chair
+          free? Dites yes, it is.
+      - text: It’s half past ten.
+        feedback: Il ne demande pas l’heure. Il demande si la chaise est libre, is this chair free?
+          Dites yes, it is.
+      - text: Yes, it is.
+        correct: true
+        feedback: Is this chair free? Yes, it is. Il peut s’asseoir.

@@ -100,6 +100,12 @@ skills:
     stage: win-material
     requires: [hanging-pieces]
     lessons: [pin-a-piece, use-a-pin]
+  - id: line-attacks
+    title: Enfilades et attaques à la découverte
+    theme: tactics
+    stage: win-material
+    requires: [pins]
+    lessons: [skewer-and-discovery]
   - id: remove-defender
     title: Supprimer un défenseur
     theme: tactics

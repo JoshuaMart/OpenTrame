@@ -1,0 +1,86 @@
+schema: 1
+id: next-table
+title: À la table d’à côté
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: spoken-prices
+    type: explanation
+    text: "Au comptoir, les prix vont vite. Après les livres, le mot pence disparaît presque
+      toujours : six livres vingt, c’est six pounds twenty, ou seulement six twenty."
+    examples:
+      - text: That’s six twenty, please.
+        translation: Cela fait 6,20 £, s’il vous plaît.
+      - text: It’s three pounds.
+        translation: C’est trois livres.
+
+  - id: how-much
+    type: listening
+    context: Votre café refroidit. Au comptoir, la serveuse annonce un prix à un client.
+    speaker: Serveuse
+    text: That’s eight twenty, please.
+    translation: Cela fait huit livres vingt, s’il vous plaît.
+    question: Combien doit-il payer ?
+    options:
+      - text: 4,20 £
+        feedback: "Les vingt pence y sont, mais four, c’est quatre. Elle a dit eight : 8,20 £."
+      - text: 8,20 £
+        correct: true
+        feedback: Eight pour les livres, twenty pour les pence.
+      - text: 8,50 £
+        feedback: "Huit livres, c’est juste. Mais cinquante se dit fifty, et elle a dit twenty : 8,20 £."
+
+  - id: his-order
+    type: listening
+    context: Une table plus loin, un homme commande.
+    speaker: Client
+    text: Could I have a tea and some bread and cheese, please?
+    translation: Pourrais-je avoir un thé, du pain et du fromage, s’il vous plaît ?
+    question: Que commande-t-il ?
+    options:
+      - text: Un thé, du pain et du fromage
+        correct: true
+        feedback: "Tea, bread, cheese : tout y est."
+      - text: Un café, du pain et du fromage
+        feedback: Le café, c’est coffee. Lui prend a tea, un thé.
+      - text: Un thé et du poulet
+        feedback: Le thé, oui. Mais le poulet, c’est chicken, et il a dit bread and cheese, du pain et
+          du fromage.
+
+  - id: no-chicken
+    type: listening
+    context: Sa voisine voudrait du poulet.
+    speaker: Serveuse
+    text: I’m sorry, we don’t have any chicken today, but we have fish.
+    translation: Je suis désolée, nous n’avons pas de poulet aujourd’hui, mais nous avons du poisson.
+    question: Que peut-elle manger ?
+    options:
+      - text: Du poulet
+        feedback: "Chicken vient après we don’t have any : il n’y en a pas aujourd’hui. Il reste fish,
+          du poisson."
+      - text: Des œufs
+        feedback: Les œufs, ce sont les eggs. Après but, la serveuse propose fish, du poisson.
+      - text: Du poisson
+        correct: true
+        feedback: "But annonce ce qu’il reste : fish."
+
+  - id: some-milk
+    type: listening
+    context: La serveuse passe à votre table.
+    speaker: Serveuse
+    text: Would you like some milk in your coffee?
+    translation: Voulez-vous du lait dans votre café ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: A tea, please.
+        feedback: "Vous avez déjà votre café. Elle vous propose du lait, some milk : dites no, thank
+          you, ou yes, please."
+      - text: No, thank you.
+        correct: true
+        feedback: Would you like propose quelque chose. Pour refuser, no, thank you.
+      - text: A table for two, please.
+        feedback: "Vous êtes déjà à table. Elle vous propose du lait, some milk : dites no, thank you,
+          ou yes, please."

@@ -1,0 +1,111 @@
+schema: 1
+id: waiting-room
+title: Dans la salle d’attente
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: question-first
+    type: explanation
+    text: "Vous n’avez pas besoin de tout comprendre. Lisez d’abord la question : elle dit quoi
+      chercher. Puis écoutez, autant de fois que vous voulez."
+    examples:
+      - text: My name’s Paul.
+        translation: Je m’appelle Paul.
+      - text: I’m from Spain.
+        translation: Je viens d’Espagne.
+
+  - id: sofia-works
+    type: listening
+    context: L’école vous fait patienter avant l’inscription. Une femme se présente.
+    speaker: Sofia
+    text: Hi, I’m Sofia. I’m from Spain, and I work in a hospital.
+    translation: Bonjour, je suis Sofia. Je viens d’Espagne, et je travaille dans un hôpital.
+    question: Où travaille Sofia ?
+    options:
+      - text: Dans une banque
+        feedback: Une banque, c’est a bank. Sofia travaille in a hospital, dans un hôpital.
+      - text: Dans un hôpital
+        correct: true
+        feedback: Hospital ressemble au français, mais le h s’entend.
+      - text: Dans une école
+        feedback: Une école, c’est a school. Sofia a dit hospital.
+
+  - id: omar-brothers
+    type: listening
+    context: Son voisin se présente à son tour.
+    speaker: Omar
+    text: I’m Omar. I have two brothers. They live in Paris.
+    translation: Je suis Omar. J’ai deux frères. Ils habitent à Paris.
+    question: Que dit Omar de ses frères ?
+    options:
+      - text: Ils ont deux ans
+        feedback: "Two compte les frères : il en a deux. Leur âge, il n’en parle pas. Il dit qu’ils
+          habitent à Paris."
+      - text: Ils travaillent à Paris
+        feedback: Travailler, ce serait work. Omar dit live, « habiter ».
+      - text: Ils habitent à Paris
+        correct: true
+        feedback: "They live in Paris : ils y habitent."
+
+  - id: where-from
+    type: listening
+    context: Omar se tourne vers vous.
+    speaker: Omar
+    text: And you? Where are you from?
+    translation: Et vous ? D’où venez-vous ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: I’m from Lyon.
+        correct: true
+        feedback: Where demande un lieu, et from dit que l’on en vient.
+      - text: I’m a teacher.
+        feedback: C’est votre métier. Omar demande where, « où ». Répondez I’m from Lyon.
+      - text: I’m twenty-five.
+        feedback: C’est un âge. Avec where are you from, on vous demande d’où vous venez.
+
+  - id: your-job
+    type: listening
+    context: Sofia veut en savoir plus.
+    speaker: Sofia
+    text: Nice! And what do you do?
+    translation: C’est bien ! Et que faites-vous dans la vie ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: I’m hungry.
+        feedback: Avoir faim, ce n’est pas un métier. What do you do? demande ce que vous faites dans la
+          vie.
+      - text: I’m a teacher.
+        correct: true
+        feedback: What do you do? C’est bien votre métier qu’elle demande.
+      - text: I live near the station.
+        feedback: Sofia ne demande pas où vous habitez. What do you do?, c’est « que faites-vous dans la
+          vie ? ».
+
+  - id: spelling
+    type: explanation
+    text: "On va vous demander d’épeler votre nom. Quelques lettres sont des pièges : A se dit « éï
+      », E se dit « i », et I se dit « aï ». Pour G, c’est « dji », et pour J, « djéï »."
+    examples:
+      - text: My surname is Green. G, R, E, E, N.
+        translation: Mon nom de famille est Green. G, R, E, E, N.
+
+  - id: spelled-name
+    type: listening
+    context: À l’accueil, un homme épelle son nom de famille.
+    speaker: Homme
+    text: B, A, K, E, R.
+    translation: B, A, K, E, R.
+    question: Quel est ce nom ?
+    options:
+      - text: Smith
+        feedback: "Smith commence par S. Ici, la première lettre était B, dite « bi » : c’est Baker."
+      - text: Wilson
+        feedback: "Wilson commence par W, dit « deubeul-you ». Ici, la première lettre était B : c’est
+          Baker."
+      - text: Baker
+        correct: true
+        feedback: "B, A, K, E, R : le A se dit « éï », et le E « i »."
