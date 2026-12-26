@@ -29,7 +29,7 @@ export function Settings({ app }: { app: AppState }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
-  const empty = !app.attempts.length && !app.profile.followed.length && !app.profile.ratings.length
+  const empty = !app.voiceKey && !app.attempts.length && !app.profile.followed.length && !app.profile.ratings.length
   const { active } = app
   const themes = active?.course.themes ?? []
   const focus = themes.filter((t) => app.profile.focus[active!.course.id]?.includes(t.id))
@@ -46,14 +46,13 @@ export function Settings({ app }: { app: AppState }) {
         <a className={empty ? 'secondary' : 'primary'} href="#backup"><Icon name="save" />{empty ? 'Reprendre une copie' : 'Sauvegarder'}</a>
       </section>
 
-      {themes.length > 1 && (
-        <>
-          <h2>Apprentissage</h2>
-          <ul className="group">
-            <Row icon="focus" title="Thèmes prioritaires" about={focus.length ? focus.map((t) => t.title).join(', ') : `Aucun pour l’instant, en ${active!.course.title.toLowerCase()}`} to={`#focus/${active!.course.id}/settings`} />
-          </ul>
-        </>
-      )}
+      <h2>Apprentissage</h2>
+      <ul className="group">
+        {themes.length > 1 && (
+          <Row icon="focus" title="Thèmes prioritaires" about={focus.length ? focus.map((t) => t.title).join(', ') : `Aucun pour l’instant, en ${active!.course.title.toLowerCase()}`} to={`#focus/${active!.course.id}/settings`} />
+        )}
+        <Row icon="mic" title="Correction de la prononciation" about={app.voiceKey ? 'Activée, avec votre clé OpenAI' : 'Désactivée. Une IA écoute vos phrases à voix haute'} to="#pronunciation" />
+      </ul>
 
       <h2>À propos</h2>
       <ul className="group">
@@ -73,7 +72,7 @@ export function Settings({ app }: { app: AppState }) {
 
       <dialog ref={dialog} aria-labelledby="reset-title" onCancel={(e) => busy && e.preventDefault()}>
         <h2 id="reset-title">Tout effacer{'\u00a0'}?</h2>
-        <p>{contents(app)}. C’est définitif, sauf si vous avez une copie.</p>
+        <p>{contents(app)}. C’est définitif, sauf si vous avez une copie.{app.voiceKey && ' Votre clé OpenAI sera effacée aussi, et elle n’est pas dans la copie.'}</p>
         {failed && <p role="alert"><b>L’effacement n’a pas abouti. Fermez l’application, puis rouvrez-la pour voir ce qui reste.</b></p>}
         <button type="button" className="primary" autoFocus disabled={busy} onClick={() => dialog.current?.close()}>Garder ma progression</button>
         <a className="secondary" href="#backup"><Icon name="save" />Faire une copie d’abord</a>

@@ -229,6 +229,7 @@ fieldset { border: 0; min-width: 0; }
 .check input:checked { background: var(--accent); border-color: var(--accent); }
 .check input:checked::after { content: ''; width: 6px; height: 11px; margin-top: -3px; border: solid var(--on-accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 .check small { display: block; color: var(--muted); }
+.facts { display: grid; gap: var(--s-2); margin: 0; padding-left: 1.2em; list-style: disc; }
 .picker { position: relative; cursor: pointer; }
 .picker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .picker:focus-within { outline: 3px solid #fff; outline-offset: 2px; }

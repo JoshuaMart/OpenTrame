@@ -1,6 +1,6 @@
 # IA
 
-L’IA améliore l’expérience, mais on doit pouvoir apprendre sans elle. Elle n’est pas dans la première version.
+L’IA améliore l’expérience, mais on doit pouvoir apprendre sans elle. Une seule fonction existe : [corriger la prononciation](./anglais#se-faire-corriger), désactivée au départ.
 
 ## Ce qu’elle apporte
 
@@ -41,4 +41,4 @@ Une partie de cette mémoire vient simplement des réponses données. Elle fonct
 | **Sa propre clé** | Payé directement au fournisseur d’IA | En premier |
 | **Abonnement** | Payé à OpenTrame | Quand l’application aura des utilisateurs |
 
-La clé reste sur le téléphone. Avant d’activer l’IA, l’application dit quelles données seront envoyées au fournisseur.
+La clé reste sur le téléphone, chiffrée, et n’entre pas dans les sauvegardes. Avant d’activer l’IA, l’application dit quelles données seront envoyées au fournisseur.

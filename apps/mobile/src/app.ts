@@ -4,6 +4,7 @@ import {
 } from '@opentrame/progress'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import courses from 'virtual:courses'
+import { secret } from './secret.ts'
 import { NEW_PROFILE, openStorage, type Storage } from './storage.ts'
 
 export { courses }
@@ -49,6 +50,9 @@ export interface AppState {
   /** What is being done now. */
   session: Session | null
   problem: string | null
+  /** Key of the learner for the correction of pronunciation. Null: it is off. */
+  voiceKey: string | null
+  setVoiceKey: (key: string | null) => Promise<void>
   record: (a: Omit<Attempt, 'id' | 'at'>) => void
   show: (courseId: string) => void
   /** `chapter` is a skill of the chapter to do now. */
@@ -64,7 +68,7 @@ export interface AppState {
   backup: () => string
   /** Number of answers added, or null if the file cannot be used. */
   restore: (text: string) => Promise<number | null>
-  /** Erases every answer and choice on this device. */
+  /** Erases every answer, choice and key on this device. */
   reset: () => Promise<void>
 }
 export interface Session {
@@ -83,6 +87,7 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
   const [profile, setProfile] = useState<Profile>(NEW_PROFILE)
   const [session, setSession] = useState<Session | null>(null)
   const [problem, setProblem] = useState<string | null>(null)
+  const [voiceKey, setKey] = useState<string | null>(null)
 
   useEffect(() => {
     void (async () => {
@@ -99,6 +104,9 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
       }
     })()
   }, [])
+
+  /* Apart from the progress: without its key, the app still opens. */
+  useEffect(() => void secret.get().then(({ value }) => setKey(value), (e: unknown) => console.error(e)), [])
 
   const save = useCallback((work: Promise<void>) => {
     work.catch((e: unknown) => {
@@ -127,7 +135,11 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
   const active = followed.find((c) => c.course.id === profile.active) ?? followed[0] ?? null
 
   return {
-    day, attempts, profile, followed, active, session, problem, record,
+    day, attempts, profile, followed, active, session, problem, record, voiceKey,
+    setVoiceKey: async (value) => {
+      await (value ? secret.set({ value }) : secret.clear())
+      setKey(value)
+    },
     show: (id) => change({ ...profile, active: id }),
     follow: (id, { start, chapter } = {}) =>
       change({
@@ -173,6 +185,8 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
       return merged.added.length
     },
     reset: async () => {
+      await secret.clear()
+      setKey(null)
       await storage.reset()
       setSession(null)
       setAttempts([])

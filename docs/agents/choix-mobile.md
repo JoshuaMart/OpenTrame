@@ -121,9 +121,28 @@ D39, D40, P50 et P51. `ui` ne connaît que `MicContext` (`packages/ui/src/Speaki
 - La fenêtre d’autorisation met l’activité en pause : n’annuler une prise que sur `visibilitychange`, jamais sur `onPause`.
 - `getUserMedia` peut ne jamais répondre. Une fois l’accord donné, abandonner après 5 s.
 - Android ne redemande pas le micro après deux refus. L’exercice continue alors sans.
-- Rien n’est écrit dans un fichier ni dans les réponses. La politique de confidentialité et la fiche Play devront citer le micro (O8).
+- Rien n’est écrit dans un fichier ni dans les réponses. La politique de confidentialité et la fiche Play devront citer le micro et l’envoi facultatif de la voix à OpenAI (O8).
 
 Non vérifié sur un téléphone : cet arrêt automatique refait, un lieu bruyant, 20 ouvertures de suite, un casque Bluetooth, TalkBack (sa voix peut entrer dans l’enregistrement), un appel reçu en pleine prise.
+
+### La correction de la prononciation
+
+D47 et P58. `ui` ne connaît que `CoachContext` ; il est vide sans clé ou hors de l’anglais, et l’exercice reste alors celui d’avant.
+
+| Fichier | Rôle |
+|---|---|
+| `apps/mobile/src/coach.ts` | Question à OpenAI, lecture de la réponse, conseils en français. Testé |
+| `apps/mobile/src/pronunciation.tsx` | Réglage : ce qui part, le prix, la clé, l’accord |
+| `apps/mobile/src/secret.ts`, `SecretPlugin.java` | Clé chiffrée. Dans un navigateur, `sessionStorage` : pour le développement seulement |
+
+- **La question, le modèle et l’effort sont ceux qui ont été mesurés.** Refaire les mesures avant de les changer. Le son part en 16 kHz mono, comme dans les mesures.
+- Le modèle ne donne que le mot, le son attendu, le son entendu et `sure`. `adviceFor` en tire le conseil. Le modèle écrit tantôt un son, tantôt le mot entier, tantôt « omitted » : comparer les deux textes, sans supposer un format.
+- Une réponse coupée ou refusée est une panne, jamais « rien à reprendre ».
+- La correction ne bloque rien : on peut comparer, refaire ou continuer pendant l’attente. Une nouvelle prise annule la demande.
+- `api.openai.com` accepte les appels d’une page (CORS) : pas besoin d’extension réseau.
+- La clé est vérifiée par une vraie petite question. Une clé peut exister sans crédit ni accès au modèle.
+
+Testé dans Chrome avec une fausse réponse d’OpenAI. **Non vérifié :** une vraie voix, le stockage chiffré sur un téléphone, un réseau lent.
 
 ## Boutiques et licences
 

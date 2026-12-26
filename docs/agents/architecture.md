@@ -61,9 +61,12 @@ Ne pas utiliser `localStorage` ni IndexedDB pour la progression : le système pe
 
 Sans compte, la seule copie est le [fichier de sauvegarde](./progression#sauvegarde).
 
-## IA, plus tard
+## IA
+
+Une seule fonction : [la correction de la prononciation](./choix-mobile#la-correction-de-la-prononciation).
 
 - Avec la clé de l’utilisateur, l’appel part de l’appareil vers le fournisseur. La clé ne passe pas par un serveur OpenTrame.
+- **La clé ne va ni dans la base, ni dans la sauvegarde, ni dans les journaux.** `secret.ts` la confie à `SecretPlugin.java`, qui la chiffre avec Android Keystore. La remise à zéro l’efface aussi.
 - L’abonnement demande un serveur qui garde la clé d’OpenTrame et limite l’usage.
 - Une sortie d’IA est validée par le même schéma que les cours avant affichage.
 

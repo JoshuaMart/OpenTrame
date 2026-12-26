@@ -67,11 +67,20 @@ Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’u
 **Décidé :** on écoute une phrase, on la répète, puis on compare sa voix au modèle. Une leçon de quatre phrases termine chaque situation de niveau A1, et quatre en A2 : « Conseiller un ami », « Faire visiter sa ville », « Retrouver un objet perdu » et « Préparer une fête ».
 
 - **Personne ne note.** C’est à vous d’entendre la différence. Un conseil dit quoi écouter : une lettre muette, un i long, le mot qui porte la voix.
-- **Votre voix reste dans le téléphone.** L’enregistrement s’efface à la phrase suivante.
+- **Votre voix reste dans le téléphone**, sauf si vous activez la correction. L’enregistrement s’efface à la phrase suivante.
 - **Le micro n’est pas obligatoire.** Sans lui, on répète à voix haute. « Je ne peux pas parler maintenant » passe la phrase.
 - Ces phrases ne reviennent pas en révision et ne rendent pas une notion acquise.
 
-L’application ne dit pas si l’on prononce bien, ni si l’on serait compris.
+### Se faire corriger
+
+**Décidé**, en option. Dans les Réglages, on colle sa clé OpenAI et on accepte d’envoyer sa voix. Une IA écoute alors chaque phrase dite et signale **un ou deux mots à reprendre**, avec un conseil : « On entend « t » au lieu de « th ». Mettez le bout de la langue entre les dents. »
+
+- **Ce n’est pas une note.** Rien ne change dans la progression.
+- **Elle se tait quand elle hésite**, car une fausse correction ferait plus de mal qu’un oubli.
+- **Prix :** environ 0,3 centime de dollar par phrase, payé à OpenAI.
+- **Limite :** les mesures sont très bonnes, mais avec des voix de synthèse seulement. De vrais débutants restent à écouter.
+
+Sans cette option, l’application ne dit pas si l’on prononce bien.
 
 ## L’écoute
 

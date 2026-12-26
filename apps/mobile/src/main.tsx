@@ -13,6 +13,7 @@ import { Problems } from './problems.tsx'
 import { RatingForm } from './rating.tsx'
 import { LastResult } from './result.tsx'
 import { Progress } from './progress.tsx'
+import { Pronunciation } from './pronunciation.tsx'
 import { Courses, Home, StartPoint, Tabs } from './screens.tsx'
 import { Settings } from './settings.tsx'
 import './style.css'
@@ -30,6 +31,7 @@ function App() {
   if (route.startsWith('focus/')) return <>{problem}<Focus key={route} route={route.slice(6)} app={app} /></>
   if (route.startsWith('rating/')) return <>{problem}<RatingForm key={route} id={route.slice(7)} app={app} /></>
   if (route.startsWith('problems/')) return <>{problem}<Problems key={route} id={route.slice(9)} app={app} /></>
+  if (route === 'pronunciation') return <>{problem}<Pronunciation app={app} /></>
   if (route === 'backup') return <>{problem}<Backup app={app} /></>
   if (route.startsWith('intro/')) return <>{problem}<Tour at={Number(route.slice(6))} app={app} /></>
   /* Nothing to remember: someone who never answered nor chose a course is new. */

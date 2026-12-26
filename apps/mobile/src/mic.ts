@@ -13,7 +13,20 @@ const ALLOWED = 'mic'
  */
 const decode = async (parts: Blob[]) => (await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await new Blob(parts).arrayBuffer())).getChannelData(0)
 
-function takeOf(sound: Float32Array): Take {
+/** Lighter to send, and what the correction was measured with. */
+const SENT_RATE = 16_000
+async function lighter(sound: Float32Array<ArrayBuffer>): Promise<Blob> {
+  const context = new OfflineAudioContext(1, Math.ceil((sound.length * SENT_RATE) / RATE), SENT_RATE)
+  const buffer = context.createBuffer(1, sound.length, RATE)
+  buffer.copyToChannel(sound, 0)
+  const source = context.createBufferSource()
+  source.buffer = buffer
+  source.connect(context.destination)
+  source.start()
+  return new Blob([wavOf((await context.startRendering()).getChannelData(0), SENT_RATE)], { type: 'audio/wav' })
+}
+
+function takeOf(sound: Float32Array<ArrayBuffer>): Take {
   const url = URL.createObjectURL(new Blob([wavOf(sound, RATE)], { type: 'audio/wav' }))
   let audio: HTMLAudioElement | null = null
   let end = () => {}
@@ -23,6 +36,7 @@ function takeOf(sound: Float32Array): Take {
   }
   return {
     bars: barsOf(sound, 44),
+    sound: () => lighter(sound),
     play: () =>
       new Promise((done, fail) => {
         stop()

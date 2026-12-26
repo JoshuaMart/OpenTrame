@@ -87,7 +87,7 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 
 ### Corriger les sons
 
-**Ouvert.** Recherche du 26 décembre 2026. Une autre famille d’outils connaît la phrase attendue, aligne l’enregistrement dessus et note **chaque son**.
+**Décidé** (D47). Recherche du 26 décembre 2026. Une autre famille d’outils connaît la phrase attendue, aligne l’enregistrement dessus et note **chaque son**.
 
 | Outil | Ce qu’il fait | Pour OpenTrame |
 |---|---|---|
@@ -155,7 +155,7 @@ Astra seul, mis en difficulté :
 - **Voix françaises lisant l’anglais** : 75 bonnes réponses sur 84, et 27 sur 27 pour le *th* et le *h*. Les erreurs viennent surtout de *live* / *leave* et *sit* / *seat*, où le « i » français est entre les deux.
 - Une sortie JSON contrainte (`text.format`, `json_schema`) marche avec du son dans l’API Responses.
 
-**Conclusion : seul Astra passe le seuil, avec des voix de synthèse.** Reste à le vérifier avec de vraies voix françaises, dont celle du mainteneur, avant toute leçon. Voir P58.
+**Conclusion : seul Astra passe le seuil, avec des voix de synthèse.** Le mainteneur a demandé de l’ajouter directement à l’application, en option (D47). Reste à le vérifier avec de vraies voix françaises, dont la sienne.
 
 Relancer le contrôle de l’essai sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
 

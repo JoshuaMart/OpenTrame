@@ -1,8 +1,9 @@
 import { checkpointOf, courseProgress } from '@opentrame/progress'
 import type { Lesson } from '@opentrame/schema'
-import { Icon, MicContext, SpeechContext, Stage, StateMark, StepView } from '@opentrame/ui'
-import { useRef, useState } from 'react'
+import { CoachContext, Icon, MicContext, SpeechContext, Stage, StateMark, StepView } from '@opentrame/ui'
+import { useMemo, useRef, useState } from 'react'
 import { REPOSITORY, type AppState, type Session } from './app.ts'
+import { coachWith } from './coach.ts'
 import { mic } from './mic.ts'
 import { chapterFor, chapterSummary, nameOf, stageName, Steps, Title, usePlace } from './screens.tsx'
 import { useSpeech } from './speech.ts'
@@ -45,6 +46,8 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   const scene = lesson && step ? stagingOf(content, chapterFor(content, place!.part), lesson.id, step.id) : episodeOf(content, chapterFor(content, parts.at(-1)!))
   usePlace(scene.place)
   const speech = useSpeech(course.targetLanguage)
+  /* What it hears was measured in English only. */
+  const coach = useMemo(() => (app.voiceKey && course.targetLanguage === 'en' ? coachWith(app.voiceKey) : null), [app.voiceKey, course.targetLanguage])
   if (!place || !lesson || !step) return <Finished session={session} app={app} results={Object.values(results)} />
 
   const id = `${lesson.id}/${step.id}`
@@ -65,6 +68,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
       <p className="ep">{isReview ? (place.part.reason.kind === 'checkpoint' ? nameOf(content, place.part) : 'Révision') : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}${level ? ` · ${level}` : ''}`}</p>
       <div className={step.type === 'dialogue' || step.type === 'listening' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
       <MicContext value={mic}>
+      <CoachContext value={coach}>
       <SpeechContext value={speech}>
         <StepView
           key={id}
@@ -89,6 +93,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
           }}
         />
       </SpeechContext>
+      </CoachContext>
       </MicContext>
     </main>
   )
