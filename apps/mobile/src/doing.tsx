@@ -1,12 +1,12 @@
 import { checkpointOf, courseProgress } from '@opentrame/progress'
 import type { Lesson } from '@opentrame/schema'
-import { Icon, SpeechContext, Stage, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
+import { Icon, SpeechContext, Stage, StateMark, StepView } from '@opentrame/ui'
 import { useRef, useState } from 'react'
 import { REPOSITORY, type AppState, type Session } from './app.ts'
 import { chapterFor, chapterSummary, nameOf, stageName, Steps, Title, usePlace } from './screens.tsx'
 import { useSpeech } from './speech.ts'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
-import { plural, whenIs } from './words.ts'
+import { HELD, heldOf, plural, whenIs } from './words.ts'
 
 function reportUrl(courseId: string, lessonId: string, stepId: string) {
   const place = `${courseId} / ${lessonId} / ${stepId}`
@@ -138,11 +138,11 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
           {skills.map((s) => (
             <li key={s.id}>
               <span className="tint"><StateMark state={s.state} /></span>
-              <p><b>{s.title}</b> {STATE_NAMES[s.state]}{s.due && `, à revoir ${whenIs(s.due, app.day)}`}</p>
+              <p><b>{s.title}</b> {HELD[heldOf(s)]}{s.due && `, à revoir ${whenIs(s.due, app.day)}`}</p>
             </li>
           ))}
         </ul>
-        {skills.some((s) => s.state === 'fragile') && <p className="muted">« Fragile », c’est normal au début. Trois réussites de suite, sur deux jours, et ce sera acquis.</p>}
+        {skills.some((s) => s.state === 'fragile') && <p className="muted">Trois réussites de suite, sur deux jours, et ce sera acquis.</p>}
         <a className="secondary quiet" href="#progress"><Icon name="progress" />Voir toute ma progression</a>
       </div>
     </main>

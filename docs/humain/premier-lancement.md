@@ -9,7 +9,7 @@
    - en anglais, on répond à des personnages ;
    - aux échecs, on cherche le bon coup ;
    - une erreur est expliquée, avec l’exemple de Tom et du chien ;
-   - on voit ce qui est acquis, fragile ou à voir.
+   - on voit ce qui est acquis, à confirmer ou à voir.
 2. **Choisir un cours.** Deux bannières horizontales, visibles ensemble sans faire défiler. Chacune dit à quoi sert le cours et à qui il s’adresse.
 3. **Choisir son point de départ** (voir ci-dessous). L’écran dit ce que l’on va apprendre, en combien d’épisodes et de leçons.
 4. **Faire une première leçon.** Elle s’ouvre tout de suite.
@@ -52,7 +52,7 @@ Les questions sont des positions du parcours. L’Elo se saisit depuis « Progre
 
 ## Ce que devient une notion réussie
 
-Elle est **fragile**, pas encore acquise. Une seule réussite un autre jour suffit ensuite à l’acquérir, au lieu de trois. On ne refait donc pas tout, sans déclarer acquis ce qui était peut-être de la chance.
+Elle est **à confirmer**, pas encore acquise. Une seule réussite un autre jour suffit ensuite à l’acquérir, au lieu de trois. On ne refait donc pas tout, sans déclarer acquis ce qui était peut-être de la chance.
 
 ## « Je connais déjà »
 

@@ -1,3 +1,4 @@
+import type { SkillState } from '@opentrame/progress'
 import { dayNumber, type Rating, type Reason } from '@opentrame/progress'
 import type { Level } from '@opentrame/schema'
 
@@ -55,3 +56,8 @@ export function explain(reason: Reason, today: string, titleOf: (skillId: string
       return 'Vous avez choisi cette leçon.'
   }
 }
+
+/** What the learner reads. A fragile skill is « à confirmer » while the answers are right: one more day is needed. */
+export type Held = 'mastered' | 'confirm' | 'again' | 'unseen'
+export const HELD: Record<Held, string> = { mastered: 'acquis', confirm: 'à confirmer', again: 'à retravailler', unseen: 'pas encore vu' }
+export const heldOf = ({ state, streak }: { state: SkillState; streak: number }): Held => (state !== 'fragile' ? state : streak ? 'confirm' : 'again')

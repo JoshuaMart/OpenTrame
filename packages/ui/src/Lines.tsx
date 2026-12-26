@@ -79,7 +79,7 @@ const SHAPES = {
     </>
   ),
 }
-export const STATE_NAMES = { mastered: 'acquis', fragile: 'fragile', unseen: 'à voir' } as const
+export const STATE_NAMES = { mastered: 'acquis', fragile: 'à confirmer', unseen: 'à voir' } as const
 
 export const StateMark = ({ state }: { state: keyof typeof SHAPES }) => (
   <svg className="trace mark" width="34" height="16" viewBox="0 0 34 16" aria-hidden="true">

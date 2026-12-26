@@ -7,7 +7,8 @@ C’est le cœur du projet : montrer un progrès réel, pas une activité.
 | État | Sens | Trait |
 |---|---|---|
 | **Acquis** | Réussi plusieurs fois, sur des jours différents | Plein |
-| **Fragile** | Déjà travaillé, mais pas encore sûr | Tireté |
+| **À confirmer** | Réussi, mais pas encore sur deux jours | Tireté |
+| **À retravailler** | La dernière réponse était fausse | Tireté |
 | **À voir** | Jamais travaillé | Fin |
 
 Une notion acquise peut redevenir fragile si on se trompe en la révisant. C’est normal : la ligne doit dire la vérité.

@@ -1,77 +1,139 @@
 import { canAssess, courseProgress, dayOf, dueReviews, estimateLevel, lastTest, stagesOf, type CourseContent } from '@opentrame/progress'
-import { Icon, MiniLine, STATE_NAMES, StateMark } from '@opentrame/ui'
+import type { Step } from '@opentrame/schema'
+import { Icon } from '@opentrame/ui'
 import type { AppState } from './app.ts'
 import { Welcome } from './onboarding.tsx'
 import { CourseHeader, CourseLine, exercisesIn, stageName, summary, Title } from './screens.tsx'
-import { episodeOf } from './staging.ts'
-import { plural, shortDate, sourceOf, whenIs } from './words.ts'
+import { HELD, heldOf, plural, shortDate, sourceOf, whenIs, type Held } from './words.ts'
 
-const MEANING = {
-  mastered: 'Réussi plusieurs fois, sur des jours différents',
-  fragile: 'Déjà vu, mais pas encore sûr',
-  unseen: 'Pas encore commencé',
-} as const
-const COUNTED = { mastered: ['acquise', 'acquises'], fragile: ['fragile', 'fragiles'], unseen: ['à voir', 'à voir'] } as const
+/** What an exercise trains, in the words of a learner. A new type of step needs a line here to be counted. */
+const KINDS: readonly { name: string; types: readonly Step['type'][] }[] = [
+  { name: 'Mots', types: ['words'] },
+  { name: 'Conversations', types: ['dialogue'] },
+  { name: 'Phrases', types: ['gap-choice'] },
+  { name: 'Règles du jeu', types: ['chess-squares'] },
+  { name: 'Positions', types: ['chess-line'] },
+]
+/** A word is one thing to know, a dialogue too. */
+const sizeOf = (step: Step) => (step.type === 'words' ? step.words.length : 1)
 
 /** The first ones, then how many are left. */
 const listed = (titles: string[]) => (titles.length > 5 ? `${titles.slice(0, 4).join(', ')} et ${titles.length - 4} autres` : titles.join(', '))
+const capital = (text: string) => text[0]!.toUpperCase() + text.slice(1)
 
-/** What is known, what comes back and when. What to do next is on the other screen. */
+/** « 2 acquises, 1 à confirmer ». Nothing for what was not seen: it is not a failure. */
+function sentence(all: readonly Held[]): string {
+  const n = (h: Held) => all.filter((x) => x === h).length
+  return [n('mastered') && plural(n('mastered'), 'acquise'), n('confirm') && `${n('confirm')} à confirmer`, n('again') && `${n('again')} à retravailler`].filter(Boolean).join(', ')
+}
+
+/** What is known, what comes back and when. What to do next, and what was never seen, are on the other screen. */
 export function Progress({ app }: { app: AppState }) {
   const content = app.active
   if (!content) return <Welcome app={app} />
-  const { course } = content
+  const { course, lessons } = content
   const progress = courseProgress(content, app.attempts)
   const s = summary(content, app)
-  const count = (state: keyof typeof MEANING) => [...progress.values()].filter((p) => p.state === state).length
   const reviews = dueReviews(content, app.attempts, app.day)
+  const own = app.attempts.filter((a) => a.courseId === course.id && a.source !== 'problem')
 
   /* A skill failed at the quick test and never taught gets a lesson, not a review. */
-  const met = new Set(app.attempts.filter((a) => a.courseId === course.id && a.source !== 'problem' && (a.source !== 'placement' || a.correct)).map((a) => a.skillId))
+  const met = new Set(own.filter((a) => a.source !== 'placement' || a.correct).map((a) => a.skillId))
+  const held = (id: string): Held => (met.has(id) ? heldOf(progress.get(id)!) : 'unseen')
+  const titleOf = (id: string) => course.skills.find((k) => k.id === id)!.title
+
+  const stages = stagesOf(content)
+  const latest = own.findLast((a) => met.has(a.skillId))?.skillId
+  const stage = stages.find((x) => x.chapters.some((c) => latest && c.skills.includes(latest))) ?? stages[0]!
+  const inStage = stage.chapters.flatMap((c) => c.skills)
+  const states = inStage.map(held)
+  const share = (h: Held[]) => states.filter((x) => h.includes(x)).length
+
+  const done = new Set(own.filter((a) => a.source !== 'placement').map((a) => `${a.lessonId}/${a.stepId}`))
+  const steps = lessons.filter((l) => course.skills.some((k) => inStage.includes(k.id) && k.lessons.includes(l.id))).flatMap((l) => l.steps.map((step) => ({ step, seen: done.has(`${l.id}/${step.id}`) })))
+  const kinds = KINDS.flatMap(({ name, types }) => {
+    const mine = steps.filter((x) => types.includes(x.step.type))
+    const total = mine.reduce((n, x) => n + sizeOf(x.step), 0)
+    return total ? [{ name, total, seen: mine.reduce((n, x) => n + (x.seen ? sizeOf(x.step) : 0), 0) }] : []
+  })
+
   const days = new Map<string, string[]>()
-  for (const skill of course.skills) {
-    const { due } = progress.get(skill.id)!
-    if (!due || !met.has(skill.id)) continue
+  for (const id of met) {
+    const { due } = progress.get(id)!
+    if (!due) continue
     const day = due < app.day ? app.day : due
-    days.set(day, [...(days.get(day) ?? []), skill.title])
+    days.set(day, [...(days.get(day) ?? []), titleOf(id)])
   }
-  const coming = [...days].toSorted(([a], [b]) => (a < b ? -1 : 1)).slice(0, 3)
+  const [soon] = [...days].toSorted(([a], [b]) => (a < b ? -1 : 1))
+
+  const seen = stages.flatMap((x) => x.chapters).filter((c) => c.skills.some((id) => met.has(id)))
+  const left = stages.flatMap((x) => x.chapters).length - seen.length
 
   return (
     <main className="page">
       <CourseHeader content={content} />
       <Title>Ce que vous savez</Title>
-      <p className="muted">{plural(progress.size, 'notion')} dans ce cours. Chacune se travaille en leçon, puis en révision.</p>
-      <ul className="counts">
-        {(['mastered', 'fragile', 'unseen'] as const).map((state) => (
-          <li key={state}>
-            <b>{count(state)}</b>
-            <span className="tint"><StateMark state={state} /></span>
-            <p><strong>{COUNTED[state][count(state) > 1 ? 1 : 0]}</strong><small>{MEANING[state]}</small></p>
-          </li>
-        ))}
-      </ul>
 
-      <h2>Vos révisions</h2>
-      {coming.length ? (
-        <ul className="rows">
-          {coming.map(([day, titles]) => {
-            const when = whenIs(day, app.day)
-            return <li key={day}><span><b>{when[0]!.toUpperCase() + when.slice(1)}</b><small>{listed(titles)}</small></span></li>
-          })}
-        </ul>
+      {met.size === 0 ? (
+        <>
+          <p>Après votre première leçon, vous verrez ici ce que vous savez, et ce qu’il faut revoir.</p>
+          <a className="primary" href="#">Aller à la leçon<Icon name="go" /></a>
+        </>
       ) : (
-        <p>Rien à revoir pour l’instant. Ce que vous apprenez reviendra ici, avec sa date.</p>
-      )}
-      {reviews.length > 0 && (
-        <button type="button" className="primary" onClick={() => app.begin(content, reviews)}>
-          <span>Réviser</span>
-          <small>{plural(exercisesIn(content, reviews), 'question')}</small>
-          <Icon name="go" />
-        </button>
+        <section className="standing">
+          <h2>{stageName(content, stage.level) ?? course.title}</h2>
+          <div className="held-bar" aria-hidden="true">
+            {([[['mastered'], ''], [['confirm', 'again'], 'part'], [['unseen'], 'rest']] as [Held[], string][]).map(([h, name]) => share(h) > 0 && <i key={name} className={name} style={{ flexGrow: share(h) }} />)}
+          </div>
+          <p>{capital(sentence(states) || 'Rien pour l’instant')}{sentence(states).includes(',') && ','} sur {plural(inStage.length, 'notion')}.</p>
+          <h3>Déjà travaillé</h3>
+          <dl>
+            {kinds.map((k) => <div key={k.name}><dt>{k.name}</dt><dd><b>{k.seen}</b> sur {k.total}</dd></div>)}
+          </dl>
+        </section>
       )}
 
-      <h2>Votre niveau</h2>
+      {soon && (
+        <>
+          <h2>{reviews.length ? 'À revoir aujourd’hui' : 'Prochaine révision'}</h2>
+          <p>{reviews.length ? listed(soon[1]) : `${capital(whenIs(soon[0], app.day))} : ${listed(soon[1])}`}.</p>
+          {reviews.length > 0 && (
+            <button type="button" className="primary" onClick={() => app.begin(content, reviews)}>
+              <span>Réviser</span>
+              <small>{plural(exercisesIn(content, reviews), 'question')}</small>
+              <Icon name="go" />
+            </button>
+          )}
+        </>
+      )}
+
+      {seen.length > 0 && (
+        <>
+          <h2>Ce que vous avez travaillé</h2>
+          <div className="by-episode">
+            {seen.map((chapter) => {
+              const all = chapter.skills.map(held)
+              const known = all.every((h) => h === 'mastered')
+              const unseen = all.filter((h) => h === 'unseen').length
+              return (
+                <details key={chapter.id}>
+                  <summary>
+                    <span><b>{chapter.title}</b><small>{known ? 'Tout est acquis' : `${capital(sentence(all))}${unseen ? `, ${unseen} à découvrir` : ''}`}</small></span>
+                    <Icon name={known ? 'check' : 'down'} />
+                  </summary>
+                  <ul className="held">
+                    {chapter.skills.map((id) => <li key={id} className={held(id)}><b>{titleOf(id)}</b><span>{capital(HELD[held(id)])}</span></li>)}
+                  </ul>
+                </details>
+              )
+            })}
+          </div>
+          <p className="muted">« Acquis », c’est trois réussites de suite, sur deux jours au moins.</p>
+          {left > 0 && <a className="secondary quiet" href="#"><Icon name="learn" />Encore {plural(left, 'épisode')} à découvrir</a>}
+        </>
+      )}
+
+      <h2>{course.metric === 'rating' ? 'Votre Elo' : 'Votre niveau'}</h2>
       <ul className="rows">
         <LevelRow content={content} app={app} />
         {course.metric === 'rating' && (
@@ -86,41 +148,8 @@ export function Progress({ app }: { app: AppState }) {
           </li>
         )}
       </ul>
-
-      {(s.started || s.rating) && (
-        <>
-          <h2>Depuis le début</h2>
-          <CourseLine content={content} app={app} />
-        </>
-      )}
-
-      <h2>Notion par notion</h2>
-      <div className="by-episode">
-        {stagesOf(content).flatMap(({ level, chapters }) => [
-          level && <h3 key={level}>{stageName(content, level)}</h3>,
-          ...chapters.map((chapter) => {
-          const skills = chapter.skills.map((id) => ({ title: course.skills.find((k) => k.id === id)!.title, ...progress.get(id)! }))
-          const n = (state: string) => skills.filter((k) => k.state === state).length
-          const episode = episodeOf(content, chapter)
-          return (
-            <details key={chapter.id}>
-              <summary>
-                <span><b>{episode.number}. {episode.title}</b><small>{plural(n('mastered'), 'acquise')} sur {skills.length}{n('fragile') > 0 && `, ${plural(n('fragile'), 'fragile')}`}</small></span>
-                <span className="tint"><MiniLine mastered={n('mastered')} fragile={n('fragile')} total={skills.length} /></span>
-              </summary>
-              <ul className="states">
-                {skills.map((k) => (
-                  <li key={k.title}>
-                    <span className="tint"><StateMark state={k.state} /></span>
-                    <p><b>{k.title}</b> {STATE_NAMES[k.state]}</p>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )
-          }),
-        ])}
-      </div>
+      {/* The line has a real measure only with an Elo. */}
+      {s.rating && <CourseLine content={content} app={app} />}
     </main>
   )
 }

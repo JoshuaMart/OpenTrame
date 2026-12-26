@@ -145,11 +145,23 @@ summary > .icon:last-child { width: 1.15em; height: 1.15em; }
 
 
 /* Progress */
-.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6.4rem, 100%), 1fr)); border-radius: var(--r-l); background: var(--surface); padding: var(--s-2); }
-.counts li { display: grid; justify-items: start; align-content: start; gap: var(--s-1); padding: var(--s-3); }
-.counts b { font: 500 var(--t-3xl)/1 var(--title); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.counts strong { display: block; font-weight: 600; line-height: 1.3; }
-.counts small { display: block; margin-top: 2px; font-size: var(--t-xs); line-height: 1.4; color: var(--muted); }
+/* Where one is: what is known is full, what was started is striped, the rest is only a track. */
+.standing { display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: var(--r-l); background: var(--surface); }
+.standing h2 { margin: 0; }
+.held-bar { display: flex; gap: 3px; height: 12px; border-radius: var(--r-full); overflow: hidden; }
+.held-bar i { flex: 0 1 0; min-width: 0; background: var(--accent); }
+.held-bar .part { background: repeating-linear-gradient(115deg, var(--accent) 0 4px, transparent 4px 8px); }
+.held-bar .rest { background: var(--empty); }
+.standing h3 { padding-top: var(--s-3); border-top: 1px solid var(--hair); font: 600 var(--t-md)/1.3 var(--text); letter-spacing: 0; }
+.standing dl { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+.standing dt { color: var(--muted); font-size: var(--t-sm); }
+.standing dd b { font: 500 var(--t-xl)/1.2 var(--title); font-variant-numeric: tabular-nums; }
+.held { display: grid; }
+.held li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-3); padding: var(--s-2) 0; border-top: 1px solid var(--hair); }
+.held b { font-weight: 500; }
+.held span { color: var(--muted); font-size: var(--t-sm); }
+.held .mastered span { color: var(--accent); }
+.held .again span { color: var(--bad-ink); }
 .by-episode { display: grid; gap: var(--s-2); }
 .by-episode h3 { padding-top: var(--s-3); }
 .by-episode details { border-radius: var(--r-m); background: var(--surface); padding: 0 var(--s-4); }
@@ -165,7 +177,7 @@ summary > .icon:last-child { width: 1.15em; height: 1.15em; }
 .states b { color: var(--ink); font-size: var(--t-md); }
 .tint { flex: none; }
 /* What the rings of a line hide: the panel they are drawn on. */
-:is(.counts, .by-episode) { --behind: var(--surface); }
+.by-episode { --behind: var(--surface); }
 .known { --behind: var(--raised); }
 
 

@@ -157,7 +157,7 @@ L’interface affiche le contenu de la séance et la raison du choix, issus de c
 - Sans Elo saisi, le cours compte ses notions.
 - L’Elo ne change ni les notions ni le prochain exercice.
 
-Cette mesure sert au tracé de « Progression ». « Apprendre » compte des leçons (P33). La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
+Cette mesure sert au tracé de « Progression » pour un cours suivi avec un Elo. Sans Elo, l’écran n’a plus de tracé : la ligne montait vers un but que rien ne mesurait. Dans le code, l’état reste `fragile`. À l’écran, il devient « à confirmer » (`streak` > 0) ou « à retravailler », voir `heldOf` dans `apps/mobile/src/words.ts`. « Apprendre » compte des leçons (P33). La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
 
 ## Sauvegarde
 

@@ -11,7 +11,7 @@ Un cours est un ensemble de notions à maîtriser, avec les leçons qui les ense
 | **Leçon** | *Since ou for ?* |
 | **Étape** | Une explication ou un exercice |
 
-La **notion** est l’unité importante : c’est elle qui devient acquise ou fragile, et c’est elle que l’on révise.
+La **notion** est l’unité importante : c’est elle qui devient acquise ou à retravailler, et c’est elle que l’on révise.
 
 ## Ce qu’une bonne leçon contient
 

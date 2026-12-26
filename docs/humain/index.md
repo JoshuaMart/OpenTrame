@@ -8,7 +8,7 @@ Les applications comme Duolingo font revenir chaque jour, mais on peut y passer 
 
 ## Les principes
 
-1. **Progresser d’abord.** L’application montre ce qui est acquis, ce qui est fragile et ce qui reste à voir.
+1. **Progresser d’abord.** L’application montre ce qui est acquis, ce qui est à confirmer et ce qui reste à voir.
 2. **Expliquer les erreurs.** Une mauvaise réponse est suivie d’une explication, pas seulement d’un « faux ».
 3. **Des cours ouverts.** Chacun peut proposer ou corriger un cours, dans le code ou dans un éditeur web.
 4. **Gratuit.** Seule l’IA peut coûter quelque chose, et on peut utiliser sa propre clé.

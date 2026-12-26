@@ -12,7 +12,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Leçons d’anglais et d’échecs, dialogues à compléter, vocabulaire | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
 | Bouton pour écouter les phrases anglaises | |
-| Notions acquises ou fragiles, révisions | |
+| Notions acquises, à confirmer ou à retravailler, révisions | |
 | Elo saisi à la main, avec sa ligne | |
 | [Problèmes d’échecs](./echecs#les-problemes) adaptés au niveau | |
 | Progression sur le téléphone, avec une copie dans un fichier | |
@@ -74,11 +74,12 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 | Onglet | Question | Ce que l’on compte |
 |---|---|---|
 | **Apprendre** | Où j’en suis, et que faire maintenant ? | Les **leçons** faites |
-| **Progression** | Qu’est-ce que je sais vraiment ? | Les **notions** acquises, fragiles, à voir |
+| **Progression** | Qu’est-ce que je sais vraiment ? | Les **notions** acquises, à confirmer, à retravailler |
 | **Cours** | Qu’est-ce que je peux apprendre ? | |
 | **Réglages** | Comment régler l’application ? | |
 
-- **On ne mélange pas les deux comptes.** Une leçon faite le reste. Une notion peut redevenir fragile.
+- **On ne mélange pas les deux comptes.** Une leçon faite le reste. Une notion acquise peut redevenir à retravailler.
+- **« Progression » ne montre que ce que l’on a déjà vu.** Le reste est dans « Apprendre ». En haut, le niveau en cours, avec les mots, les conversations et les phrases déjà travaillés. Puis ce qu’il faut revoir, et le détail par situation.
 - **« Apprendre » garde une seule action principale**, visible sans défiler. Au-dessus, le cours entier. En dessous, le parcours.
 - **On change de cours à un seul endroit :** l’onglet « Cours ». « Changer », en haut de l’écran, y mène.
 - **La même position partout :** « Épisode 2 sur 8, leçon 4 sur 8 », sur l’écran, pendant la leçon et à la fin.
