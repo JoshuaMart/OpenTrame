@@ -1,6 +1,7 @@
 import { chapterOf, courseProgress } from '@opentrame/progress'
+import type { Lesson } from '@opentrame/schema'
 import { Stage, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { go, REPOSITORY, type AppState, type Session } from './app.ts'
 import { chapterSummary, Title } from './screens.tsx'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
@@ -9,6 +10,24 @@ import { whenIs } from './words.ts'
 function reportUrl(courseId: string, lessonId: string, stepId: string) {
   const place = `${courseId} / ${lessonId} / ${stepId}`
   return `${REPOSITORY}/issues/new?${new URLSearchParams({ title: `Erreur dans ${place}`, body: `Exercice : ${place}\n\nCe qui ne va pas :\n` })}`
+}
+
+/** A small badge: the scene stays whole, and who wrote the lesson is one touch away. */
+function About({ lesson, report }: { lesson: Lesson; report: string }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  return (
+    <>
+      <button type="button" className="badge" aria-label={lesson.ai ? 'Leçon écrite avec l’IA, en savoir plus' : 'À propos de cette leçon'} onClick={() => dialog.current?.showModal()}>
+        <span aria-hidden="true">{lesson.ai ? 'IA' : 'i'}</span>
+      </button>
+      <dialog ref={dialog} aria-labelledby="about-title" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
+        <h2 id="about-title">{lesson.ai ? 'Écrite avec l’IA' : 'À propos de cette leçon'}</h2>
+        <p>{lesson.reviewers.length ? 'Une personne l’a relue.' : 'Personne ne l’a encore relue.'} Si quelque chose vous paraît faux, vous pouvez le signaler.</p>
+        <button type="button" className="primary" autoFocus onClick={() => dialog.current?.close()}>Continuer la leçon</button>
+        <a className="secondary" href={report} target="_blank" rel="noreferrer">Signaler une erreur</a>
+      </dialog>
+    </>
+  )
 }
 
 export function Doing({ session, app }: { session: Session; app: AppState }) {
@@ -28,7 +47,10 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
     <main className="page doing">
       <div className="bar">
         <a className="link" href={`#${session.from}`}>Quitter</a>
-        <span>{place.part.reason.kind === 'due' && 'À revoir · '}<span className="hidden">Étape </span>{at + 1} sur {places.length}</span>
+        <span className="where">
+          {place.part.reason.kind === 'due' && 'À revoir · '}<span className="hidden">Étape </span>{at + 1} sur {places.length}
+          <About key={lesson.id} lesson={lesson} report={reportUrl(course.id, lesson.id, step.id)} />
+        </span>
       </div>
       <div className={step.type === 'dialogue' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
       <StepView
@@ -50,12 +72,6 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
           })
         }}
       />
-      <footer>
-        {(lesson.ai || !lesson.reviewers.length) && (
-          <p className="muted">{lesson.ai ? 'Leçon écrite avec l’IA' : 'Leçon'}{lesson.reviewers.length ? '.' : ', pas encore relue par une personne.'}</p>
-        )}
-        <a className="link" href={reportUrl(course.id, lesson.id, step.id)} target="_blank" rel="noreferrer">Signaler une erreur</a>
-      </footer>
     </main>
   )
 }
@@ -85,7 +101,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
       <div className="page">
         <p className="ep">Épisode {episode.number} · {episode.title}</p>
         <Title>{main.type === 'review' ? 'Révision terminée' : done === line.total ? 'Épisode terminé' : lessons.find((l) => l.id === last)!.title}</Title>
-        {results.length > 0 && <p>{right} sur {results.length} du premier coup, sans aide.</p>}
+        {results.length > 0 && <p>{right} sur {results.length} du premier coup.</p>}
         {suite && <p className="lead"><b>À suivre…</b> {suite}</p>}
         <div className="stack">
           {goesOn ? (
@@ -108,7 +124,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
             </li>
           ))}
         </ul>
-        {skills.some((s) => s.state === 'fragile') && <p className="muted">Une notion fragile devient acquise après trois réussites de suite, sur deux jours différents.</p>}
+        {skills.some((s) => s.state === 'fragile') && <p className="muted">« Fragile », c’est normal au début. Trois réussites de suite, sur deux jours, et ce sera acquis.</p>}
         {other && (
           <button type="button" className="link" onClick={() => { app.show(other.course.id); go('') }}>
             Passer à l’autre cours : {other.course.title}

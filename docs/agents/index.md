@@ -50,7 +50,7 @@ Quand du code existe pour un format ou un calcul, **le code devient la référen
 - Arrêter un cours ne supprime aucune donnée. Seule la remise à zéro efface, après confirmation.
 - Une réponse fausse affiche une explication, jamais seulement « faux ».
 - Pas de coffre, de gemme, de classement ni de série quotidienne.
-- Un contenu non relu ou généré par IA est signalé comme tel.
+- Un contenu non relu ou généré par IA est signalé comme tel. Dans une leçon, un badge « IA » suffit, et il ouvre le détail (D28).
 - Ne jamais afficher un niveau (Elo, B1) que rien ne justifie.
 
 ## Langue

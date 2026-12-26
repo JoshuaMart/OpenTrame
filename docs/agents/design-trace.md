@@ -13,6 +13,8 @@ Code : `packages/ui/src/story.tsx` (dessins) et `apps/mobile/src/stories.ts` (te
 | Humeur (`Mood`) | `talk` : il parle. `grin` : juste. `huh` : faux. `smile` : il attend |
 | Bulle | Du vrai texte, jamais dans le dessin. Elle pousse le personnage vers le bas |
 
+**Badge « IA »** : en haut de la leçon, à côté de « 1 sur 4 », avec une zone tactile de 48 px. Il ouvre une fenêtre qui dit si une personne a relu la leçon, et permet de signaler une erreur. Aucune mention dans le cours lui-même. Une leçon écrite sans IA montre « i ».
+
 **Réactions aux erreurs** (`reactions`) : une phrase par mauvaise réponse, quand l’erreur peut vraiment être mal comprise ou reprise avec douceur. Jamais de moquerie envers l’apprenant. Sinon, une phrase neutre (`puzzled`). L’explication de la leçon s’affiche toujours en dessous.
 
 `stories.test.ts` échoue si une leçon change et que l’histoire ne correspond plus : épisode, scène ou réponse introuvable. Corriger alors `stories.ts`.

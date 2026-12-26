@@ -44,7 +44,9 @@ pnpm run app:dev
 - **Une erreur a une conséquence.** Si vous dites *I’m a dog* au lieu de *I have a dog*, le voisin s’étonne. L’explication en français suit toujours.
 - **À la fin d’un dialogue,** une phrase annonce la suite. Rien n’est perdu si l’on revient dans un mois.
 
-L’histoire a été écrite avec l’IA et n’a pas encore été relue. Un cours sans histoire fonctionne aussi, avec des personnages choisis automatiquement.
+L’histoire a été écrite avec l’IA et aucune personne ne l’a encore relue. Dans une leçon, un petit badge « IA » le rappelle. Le toucher donne le détail et permet de signaler une erreur.
+
+Un cours sans histoire fonctionne aussi, avec des personnages choisis automatiquement.
 
 ## Les chapitres
 
