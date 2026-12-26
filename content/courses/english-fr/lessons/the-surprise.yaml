@@ -1,0 +1,83 @@
+schema: 1
+id: the-surprise
+title: "Le soir de la fête"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: emma-at-the-window
+    type: dialogue
+    context: "Samedi, huit heures, dans votre salon. Tout le monde se cache, et Emma surveille l’escalier."
+    lines:
+      - speaker: Emma
+        text: "She’s coming! What do we do?"
+        translation: "Elle arrive ! Qu’est-ce qu’on fait ?"
+      - prompt: "Demandez-lui d’éteindre la lumière."
+        options:
+          - text: "Close the lights, please!"
+            feedback: "Close, c’est pour une porte ou une fenêtre : turn off the lights."
+          - text: "Turn off the lights, please!"
+            correct: true
+            feedback: "Off, et tout le monde se tait."
+          - text: "Turn on the lights, please!"
+            feedback: "On, c’est pour allumer. Pour éteindre : turn off."
+      - speaker: Emma
+        text: "OK. And the music?"
+        translation: "D’accord. Et la musique ?"
+      - prompt: "Dites-lui de l’éteindre aussi."
+        options:
+          - text: "Turn off it too."
+            feedback: "It se met au milieu : turn it off."
+          - text: "Turn off too."
+            feedback: "Il manque it, pour la musique : turn it off."
+          - text: "Turn it off too."
+            correct: true
+            feedback: "It au milieu, off à la fin."
+      - speaker: Emma
+        text: "I have the present here!"
+        translation: "J’ai le cadeau ici !"
+      - prompt: "Dites-lui de le donner à Liam."
+        options:
+          - text: "Give it to Liam."
+            correct: true
+            feedback: "It, puis to et la personne."
+          - text: "Give to Liam it."
+            feedback: "It passe d’abord : give it to Liam."
+          - text: "Give it at Liam."
+            feedback: "Avec give, c’est to : give it to Liam."
+      - speaker: Emma
+        text: "Quick, she’s at the door!"
+        translation: "Vite, elle est à la porte !"
+
+  - id: grace-comes-in
+    type: dialogue
+    context: "La porte s’ouvre. Vous rallumez la lumière."
+    lines:
+      - speaker: Grace
+        text: "Oh! What are you all doing here?"
+        translation: "Oh ! Qu’est-ce que vous faites tous ici ?"
+      - prompt: "Souhaitez-lui un joyeux anniversaire."
+        options:
+          - text: "Surprise! Good birthday, Grace!"
+            feedback: "« Joyeux anniversaire » se dit toujours avec happy : happy birthday!"
+          - text: "Surprise! Happy anniversary, Grace!"
+            feedback: "Anniversary, c’est pour un mariage ou un événement. Pour l’âge : happy birthday!"
+          - text: "Surprise! Happy birthday, Grace!"
+            correct: true
+            feedback: "Happy birthday, et Grace a déjà les yeux qui brillent."
+      - speaker: Grace
+        text: "Thank you! Is this present for me?"
+        translation: "Merci ! Ce cadeau est pour moi ?"
+      - prompt: "Dites que oui, pour la remercier des oranges."
+        options:
+          - text: "Yes, for say thank you for the oranges."
+            feedback: "Devant un verbe, « pour » se dit to : to say thank you."
+          - text: "Yes, to say thank you for the oranges."
+            correct: true
+            feedback: "To devant le verbe, for devant les oranges."
+          - text: "Yes, to say thank you to the oranges."
+            feedback: "Thank you to, c’est pour la personne. Pour la raison : thank you for the oranges."
+      - speaker: Grace
+        text: "You’re so kind! This is the best birthday of my life."
+        translation: "C’est tellement gentil ! C’est le plus bel anniversaire de ma vie."

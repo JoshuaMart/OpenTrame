@@ -1,0 +1,95 @@
+schema: 1
+id: give-it-to-me
+title: "Donner quelque chose à quelqu’un"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-orders
+    type: explanation
+    text: "Avec give, send ou show, vous avez deux ordres au choix. La personne d’abord, sans to. Ou la chose d’abord, puis to et la personne."
+    examples:
+      - text: "I gave Emma a book."
+        translation: "J’ai donné un livre à Emma."
+      - text: "I gave a book to Emma."
+        translation: "J’ai donné un livre à Emma."
+
+  - id: the-key
+    type: gap-choice
+    before: "Can you give"
+    after: "?"
+    translation: "Vous pouvez me donner la clé ?"
+    options:
+      - text: "the key me"
+        feedback: "La chose d’abord, il faut to : give the key to me. Ou bien : give me the key."
+      - text: "me the key"
+        correct: true
+        feedback: "La personne, puis la chose, sans to."
+      - text: "to me the key"
+        feedback: "Quand la personne passe d’abord, pas de to : give me the key."
+
+  - id: photo-to-liam
+    type: gap-choice
+    before: "I’ll send"
+    after: "."
+    translation: "J’enverrai la photo à Liam."
+    options:
+      - text: "the photo to Liam"
+        correct: true
+        feedback: "La chose, puis to et la personne. I’ll send Liam the photo se dit aussi."
+      - text: "to Liam the photo"
+        feedback: "Quand la personne passe d’abord, pas de to : send Liam the photo. Ou bien : the photo to Liam."
+      - text: "the photo Liam"
+        feedback: "La chose d’abord, il faut to : the photo to Liam."
+
+  - id: it-comes-first
+    type: explanation
+    text: "Avec it ou them, dites en général la chose d’abord : give it to me. Avec explain et say, c’est toujours to. Et avec buy ou make, to devient for."
+    examples:
+      - text: "Can you explain the rule to me?"
+        translation: "Vous pouvez m’expliquer la règle ?"
+      - text: "I made a cake for Grace."
+        translation: "J’ai fait un gâteau pour Grace."
+
+  - id: give-her-the-present
+    type: gap-choice
+    before: "Here’s the present. Give"
+    after: "."
+    translation: "Voici le cadeau. Donnez-le-lui."
+    options:
+      - text: "it at her"
+        feedback: "Avec give, c’est to : give it to her."
+      - text: "to her it"
+        feedback: "It passe d’abord, puis to her : give it to her."
+      - text: "it to her"
+        correct: true
+        feedback: "It, puis to et la personne."
+
+  - id: explain-the-game
+    type: gap-choice
+    before: "Can you explain"
+    after: "?"
+    translation: "Vous pouvez m’expliquer le jeu ?"
+    options:
+      - text: "me the game"
+        feedback: "Explain ne marche pas comme give. Il veut toujours to : explain the game to me."
+      - text: "the game to me"
+        correct: true
+        feedback: "Le jeu, puis to me."
+      - text: "the game me"
+        feedback: "Il manque to : explain the game to me."
+
+  - id: flowers-for-grace
+    type: gap-choice
+    before: "I bought"
+    after: "Grace."
+    translation: "J’ai acheté des fleurs pour Grace."
+    options:
+      - text: "some flowers to"
+        feedback: "Avec buy, c’est for : I bought some flowers for Grace."
+      - text: "for some flowers"
+        feedback: "For va devant la personne, pas devant les fleurs : some flowers for Grace."
+      - text: "some flowers for"
+        correct: true
+        feedback: "Buy, puis for. I bought Grace some flowers se dit aussi."

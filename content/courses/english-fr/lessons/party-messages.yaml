@@ -1,0 +1,81 @@
+schema: 1
+id: party-messages
+title: "Écouter qui vient"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: listen-for-the-day
+    type: explanation
+    text: "Vous avez invité tout le monde, et les réponses arrivent. Accrochez-vous au jour, et à ce qui vient après but."
+    examples:
+      - text: "I’m working in the morning, but I’m free in the evening."
+        translation: "Je travaille le matin, mais le soir, je suis libre."
+      - text: "I’ll call you after lunch."
+        translation: "Je vous appellerai après le déjeuner."
+
+  - id: emma-is-coming
+    type: listening
+    context: "Jeudi, vous écoutez vos messages. Voici celui d’Emma."
+    speaker: Emma
+    text: "I’m coming on Friday to help you with the food."
+    translation: "Je viens vendredi pour vous aider avec le repas."
+    question: "Quand Emma arrive-t-elle ?"
+    options:
+      - text: "Samedi, pour la fête"
+        feedback: "La fête est samedi, mais Emma vient la veille : on Friday."
+      - text: "Vendredi, pour vous aider"
+        correct: true
+        feedback: "On Friday, vendredi, et to help you, pour vous aider."
+      - text: "Jeudi, pour cuisiner"
+        feedback: "Jeudi, ce serait on Thursday. Emma dit on Friday, vendredi."
+
+  - id: sarah-is-working
+    type: listening
+    context: "Le message suivant est de Sarah."
+    speaker: Sarah
+    text: "I’m working on Saturday, but I’m coming after work."
+    translation: "Je travaille samedi, mais je viens après le travail."
+    question: "Sarah sera-t-elle à la fête ?"
+    options:
+      - text: "Oui, après son travail"
+        correct: true
+        feedback: "But change tout : I’m coming after work."
+      - text: "Non, elle travaille"
+        feedback: "Elle travaille, oui, mais écoutez après but : I’m coming after work, je viens après."
+      - text: "Oui, avant son travail"
+        feedback: "Avant, ce serait before. Sarah dit after work, après."
+
+  - id: ben-needs-something
+    type: listening
+    context: "Et voici Ben."
+    speaker: Ben
+    text: "I’m making a salad for the party. Can you send me your address?"
+    translation: "Je fais une salade pour la fête. Vous pouvez m’envoyer votre adresse ?"
+    question: "De quoi Ben a-t-il besoin ?"
+    options:
+      - text: "De votre numéro de téléphone"
+        feedback: "Il vous appelle, donc il l’a déjà. Ben dit your address, votre adresse."
+      - text: "D’une salade"
+        feedback: "La salade, il la fait lui-même : I’m making a salad. Il lui faut your address."
+      - text: "De votre adresse"
+        correct: true
+        feedback: "Send me your address : envoyez-moi votre adresse."
+
+  - id: grace-is-curious
+    type: listening
+    context: "Vendredi, vous montez l’escalier, les bras chargés de courses. Grace descend, et la fête doit rester secrète."
+    speaker: Grace
+    text: "That’s a lot of food! Are you having a party?"
+    translation: "Ça fait beaucoup à manger ! Vous faites une fête ?"
+    question: "Que répondez-vous, sans gâcher la surprise ?"
+    reply: true
+    options:
+      - text: "Yes, for your birthday!"
+        feedback: "Adieu, la surprise ! Pour garder le secret : no, I’m just very hungry."
+      - text: "No, she isn’t."
+        feedback: "Grace vous parle de vous : are you having. Pour garder le secret : no, I’m just very hungry."
+      - text: "No, I’m just very hungry."
+        correct: true
+        feedback: "Le secret est gardé. Grace vous trouve juste un peu bizarre."

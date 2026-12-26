@@ -1,0 +1,106 @@
+schema: 1
+id: turn-it-off
+title: "Les petits mots qui changent tout"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-words
+    type: words
+    text: "Un verbe, plus un petit mot, et le sens change. Vous en connaissez déjà : wake up, get up, get off."
+    words:
+      - text: "turn on"
+        translation: "allumer"
+      - text: "turn off"
+        translation: "éteindre"
+      - text: "put on"
+        translation: "mettre, enfiler"
+      - text: "take off"
+        translation: "enlever"
+        note: "Pour un avion, take off veut dire « décoller »."
+      - text: "pick up"
+        translation: "ramasser, passer prendre"
+      - text: "look for"
+        translation: "chercher"
+      - text: "come back"
+        translation: "revenir"
+
+  - id: the-lights
+    type: gap-choice
+    before: "Can you"
+    after: "the lights, please?"
+    translation: "Vous pouvez éteindre la lumière, s’il vous plaît ?"
+    options:
+      - text: "close"
+        feedback: "Close, c’est pour une porte ou une fenêtre : turn off the lights."
+      - text: "turn off"
+        correct: true
+        feedback: "Off, comme sur un interrupteur."
+      - text: "turn on"
+        feedback: "On, c’est pour allumer. Pour éteindre : turn off."
+
+  - id: looking-for-a-present
+    type: gap-choice
+    before: "I’m looking"
+    after: "a present for Grace."
+    translation: "Je cherche un cadeau pour Grace."
+    options:
+      - text: "at"
+        feedback: "Look at, c’est regarder. Vous n’avez pas encore le cadeau : look for."
+      - text: "after"
+        feedback: "Look after, c’est s’occuper de quelqu’un. Pour chercher : look for."
+      - text: "for"
+        correct: true
+        feedback: "Look for : vous cherchez."
+
+  - id: your-coat
+    type: gap-choice
+    before: "It’s hot in here."
+    after: "your coat."
+    translation: "Il fait chaud ici. Enlevez votre manteau."
+    options:
+      - text: "Take off"
+        correct: true
+        feedback: "Off, le manteau s’en va."
+      - text: "Put on"
+        feedback: "Put on, c’est l’inverse : mettre son manteau. Pour l’enlever : take off."
+      - text: "Take"
+        feedback: "Sans off, vous dites de prendre le manteau. Pour l’enlever : take off."
+
+  - id: it-in-the-middle
+    type: explanation
+    text: "Avec un nom, vous avez le choix : turn off the music, ou turn the music off. Avec it ou them, le petit mot passe à la fin. Look for ne se sépare jamais : look for it."
+    examples:
+      - text: "Turn it off, please."
+        translation: "Éteignez-la, s’il vous plaît."
+      - text: "I’ll pick them up at six."
+        translation: "Je passerai les prendre à six heures."
+
+  - id: music-off
+    type: gap-choice
+    before: "I don’t like this music."
+    after: "!"
+    translation: "Je n’aime pas cette musique. Éteignez-la !"
+    options:
+      - text: "Turn off it"
+        feedback: "It se met au milieu : turn it off."
+      - text: "Turn it"
+        feedback: "Il manque le petit mot : turn it off."
+      - text: "Turn it off"
+        correct: true
+        feedback: "It au milieu, off à la fin."
+
+  - id: get-the-cake
+    type: gap-choice
+    before: "The cake is ready. I’ll"
+    after: "at five."
+    translation: "Le gâteau est prêt. Je passerai le prendre à cinq heures."
+    options:
+      - text: "pick up it"
+        feedback: "It se met au milieu : pick it up."
+      - text: "pick it up"
+        correct: true
+        feedback: "It au milieu, up à la fin."
+      - text: "look for it"
+        feedback: "Look for, c’est chercher ce que l’on ne trouve pas. Le gâteau est prêt : pick it up."

@@ -1,0 +1,95 @@
+schema: 1
+id: in-your-diary
+title: "Ce qui est déjà prévu"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: fixed-plans
+    type: explanation
+    text: "Be et -ing servent aussi pour ce qui est déjà organisé : un rendez-vous, un dîner, une visite. Le mot qui dit quand évite de confondre avec maintenant."
+    examples:
+      - text: "I’m meeting Sarah at six."
+        translation: "Je retrouve Sarah à six heures."
+      - text: "They’re coming on Friday."
+        translation: "Ils viennent vendredi."
+
+  - id: grace-tonight
+    type: gap-choice
+    before: "We"
+    after: "Grace tonight."
+    translation: "Nous voyons Grace ce soir."
+    options:
+      - text: "see"
+        feedback: "We see Grace, tout court, parle plutôt d’une habitude. Pour ce soir, c’est déjà prévu : we’re seeing Grace."
+      - text: "are seeing"
+        correct: true
+        feedback: "C’est prévu, donc be et -ing."
+      - text: "are see"
+        feedback: "Il manque -ing : we’re seeing Grace."
+
+  - id: on-sunday
+    type: gap-choice
+    before: "What"
+    after: "on Sunday?"
+    translation: "Que faites-vous dimanche ?"
+    options:
+      - text: "do you do"
+        feedback: "What do you do demande ce que vous faites d’habitude. Pour dimanche qui vient : what are you doing?"
+      - text: "you are doing"
+        feedback: "Dans une question, are passe devant you : what are you doing?"
+      - text: "are you doing"
+        correct: true
+        feedback: "Pour connaître les projets de quelqu’un, c’est la question à retenir."
+
+  - id: arriving-friday
+    type: gap-choice
+    before: "My sister"
+    after: "on Friday."
+    translation: "Ma sœur arrive vendredi."
+    options:
+      - text: "is arriving"
+        correct: true
+        feedback: "Is, arriving, et Friday pour dire quand."
+      - text: "arriving"
+        feedback: "Il manque is : my sister is arriving."
+      - text: "is arrive"
+        feedback: "Il manque -ing : my sister is arriving."
+
+  - id: or-going-to
+    type: explanation
+    text: "Pour un projet, going to marche aussi : la différence est petite. Mais pour prévoir ce qui va arriver tout seul, comme la pluie, be et -ing ne va pas."
+    examples:
+      - text: "I’m having lunch with Ben tomorrow."
+        translation: "Je déjeune avec Ben demain."
+      - text: "It’s going to be cold tomorrow."
+        translation: "Il va faire froid demain."
+
+  - id: look-at-the-sky
+    type: gap-choice
+    before: "Look at the sky! It"
+    after: "."
+    translation: "Regardez le ciel ! Il va pleuvoir."
+    options:
+      - text: "is raining"
+        feedback: "It’s raining : il pleut déjà. Pour « il va pleuvoir » : it’s going to rain."
+      - text: "is going to rain"
+        correct: true
+        feedback: "Personne n’a organisé la pluie. Vous la voyez venir : going to."
+      - text: "is going rain"
+        feedback: "Il manque un petit to : it’s going to rain."
+
+  - id: office-closed
+    type: gap-choice
+    before: "I"
+    after: "tomorrow. The office is closed."
+    translation: "Je ne travaille pas demain. Le bureau est fermé."
+    options:
+      - text: "am not working"
+        correct: true
+        feedback: "Not se glisse entre am et working."
+      - text: "not working"
+        feedback: "Il manque am : I’m not working tomorrow."
+      - text: "don’t working"
+        feedback: "Avec -ing, la négation se fait avec be : I’m not working."

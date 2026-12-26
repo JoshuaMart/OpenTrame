@@ -1,0 +1,35 @@
+schema: 1
+id: party-aloud
+title: "Préparer une fête à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: saturday-evening
+    type: speaking
+    context: "Vous voulez savoir si un ami est libre."
+    text: "What are you doing on Saturday?"
+    translation: "Que faites-vous samedi ?"
+    tip: "Appuyez sur doing et sur le début de Saturday. What are you passe d’un trait."
+
+  - id: call-to-invite
+    type: speaking
+    context: "Vous téléphonez à une amie."
+    text: "I’m calling to invite you."
+    translation: "Je vous appelle pour vous inviter."
+    tip: "Dans invite, la voix appuie sur la fin du mot."
+
+  - id: lights-off
+    type: speaking
+    context: "Les invités se cachent."
+    text: "Turn off the lights, please!"
+    translation: "Éteignez la lumière, s’il vous plaît !"
+    tip: "Le gh de lights ne s’entend pas."
+
+  - id: happy-birthday
+    type: speaking
+    context: "La porte s’ouvre."
+    text: "Happy birthday, Grace!"
+    translation: "Joyeux anniversaire, Grace !"
+    tip: "Pour le th de birthday, touchez à peine les dents avec la langue et soufflez, sans la voix. Ce n’est ni un s, ni un f."

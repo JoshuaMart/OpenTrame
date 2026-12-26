@@ -389,12 +389,6 @@ skills:
     requires: [present-simple]
     cefrj: [141]
     lessons: [decide-and-predict]
-  - id: present-for-future
-    title: Présent en be + -ing pour un projet
-    theme: future
-    level: A2
-    requires: [present-continuous]
-    lessons: []
   - id: have-to
     title: Have to et don’t have to
     theme: modals
@@ -428,12 +422,6 @@ skills:
     level: A2
     requires: [words-food, want-to, some-any, polite-requests]
     lessons: [at-the-cafe, next-table, at-the-restaurant, mistake-and-bill]
-  - id: zero-article
-    title: Quand ne pas mettre the
-    theme: nouns
-    level: A2
-    requires: [a-an-the, plurals]
-    lessons: []
   - id: countable-nouns
     title: Noms dénombrables ou non
     theme: nouns
@@ -571,27 +559,45 @@ skills:
     level: A2
     requires: [possessive-pronouns, somebody-anything, past-continuous, movement-prepositions]
     lessons: [bag-on-the-bus, follow-the-bag, liam-has-it, say-what-you-lost]
+  - id: present-for-future
+    title: Ce qui est déjà prévu
+    theme: future
+    level: A2
+    requires: [present-continuous]
+    lessons: [in-your-diary]
+  - id: zero-article
+    title: Quand ne pas mettre the
+    theme: nouns
+    level: A2
+    requires: [a-an-the, plurals]
+    lessons: [with-or-without-the]
   - id: two-objects
-    title: Give me the book, explain it to me
+    title: Donner quelque chose à quelqu’un
     theme: patterns
     level: A2
     requires: [object-pronouns]
     cefrj: [197, 198]
-    lessons: []
+    lessons: [give-it-to-me]
   - id: purpose-to
-    title: To pour exprimer le but
+    title: Dire pourquoi, dire pour qui
     theme: patterns
     level: A2
     requires: [want-to]
     cefrj: [88]
-    lessons: []
+    lessons: [what-is-it-for]
   - id: phrasal-verbs
     title: Verbes à particule les plus courants
     theme: patterns
     level: A2
     requires: [present-simple]
     cefrj: [55]
-    lessons: []
+    lessons: [turn-it-off]
+  - id: plan-a-party
+    title: Préparer une fête
+    theme: situations
+    level: A2
+    requires: [present-for-future, zero-article, two-objects, purpose-to, phrasal-verbs]
+    lessons: [liams-idea, party-messages, the-surprise, party-aloud]
 
   # B1
   - id: present-perfect-or-past

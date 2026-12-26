@@ -1,0 +1,95 @@
+schema: 1
+id: what-is-it-for
+title: "Dire pourquoi, dire pour qui"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: to-and-a-verb
+    type: explanation
+    text: "Pour dire dans quel but vous faites quelque chose, « pour » devant un verbe se dit to, et non for."
+    examples:
+      - text: "I went to the shop to buy some bread."
+        translation: "J’ai fait un saut au magasin pour acheter du pain."
+      - text: "She’s calling to say hello."
+        translation: "Elle appelle pour dire bonjour."
+
+  - id: to-the-market
+    type: gap-choice
+    before: "I’m going to the market"
+    after: "some flowers."
+    translation: "Je vais au marché pour acheter des fleurs."
+    options:
+      - text: "for buy"
+        feedback: "Devant un verbe, « pour » se dit to : to buy."
+      - text: "to buy"
+        correct: true
+        feedback: "To, puis le verbe tout simple."
+      - text: "for to buy"
+        feedback: "Un seul petit mot suffit : to buy."
+
+  - id: need-for-a-cake
+    type: gap-choice
+    before: "What do you need"
+    after: "a cake?"
+    translation: "De quoi avez-vous besoin pour faire un gâteau ?"
+    options:
+      - text: "to make"
+        correct: true
+        feedback: "To, puis make tout simple."
+      - text: "for make"
+        feedback: "Devant un verbe, « pour » se dit to : to make."
+      - text: "make"
+        feedback: "Il manque « pour » : what do you need to make a cake?"
+
+  - id: why-he-came
+    type: gap-choice
+    before: "“Why did he come?” “"
+    after: "us.”"
+    translation: "« Pourquoi est-il venu ? — Pour nous aider. »"
+    options:
+      - text: "For help"
+        feedback: "Devant un verbe, « pour » se dit to : to help us."
+      - text: "To helping"
+        feedback: "Pas de -ing ici : to help us."
+      - text: "To help"
+        correct: true
+        feedback: "To, puis le verbe. Pas besoin de because."
+
+  - id: for-and-a-noun
+    type: explanation
+    text: "For revient devant une personne ou une chose."
+    examples:
+      - text: "This is for you."
+        translation: "C’est pour vous."
+      - text: "I’m here for the party."
+        translation: "Je suis là pour la fête."
+
+  - id: cake-for-grace
+    type: gap-choice
+    before: "This cake is"
+    after: "Grace."
+    translation: "Ce gâteau est pour Grace."
+    options:
+      - text: "to"
+        feedback: "To Grace dirait plutôt où il va. Le gâteau lui est destiné : for Grace."
+      - text: "at"
+        feedback: "At dit où l’on est. « Pour Grace », c’est for Grace."
+      - text: "for"
+        correct: true
+        feedback: "Une personne, donc for."
+
+  - id: here-for-the-concert
+    type: gap-choice
+    before: "We’re here"
+    after: "the concert."
+    translation: "Nous sommes là pour le concert."
+    options:
+      - text: "for"
+        correct: true
+        feedback: "Un concert est une chose, donc for. Avec un verbe : to see the concert."
+      - text: "to"
+        feedback: "To va devant un verbe : to see the concert. Devant the concert tout seul, c’est for."
+      - text: "because"
+        feedback: "Because donne une raison, avec une phrase entière. Ici : for the concert."

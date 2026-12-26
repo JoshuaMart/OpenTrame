@@ -62,6 +62,7 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, conseiller un ami | *Should*, *like + -ing*, *bored / boring*, *if* et *when*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 9 | 33 |
 | **Anglais**, faire visiter sa ville | *The oldest*, *the best*, *who / which / that*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 8 | 27 |
 | **Anglais**, retrouver un objet perdu | *Mine / yours*, *somebody / anything*, *was / were + -ing*, *to / into / from*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 8 | 29 |
+| **Anglais**, préparer une fête | Projets prévus, quand se passer de *the*, *give it to me*, *to* pour dire « pour », *turn it off*, puis une écoute et trois dialogues, et quatre phrases à voix haute | 9 | 37 |
 | **Anglais**, les deux présents | *I work* ou *I’m working* | 1 | 4 |
 | **Échecs**, première partie | Déplacements, échec, mat et pat, roque, promotion, prise en passant | 8 | 18 |
 | **Échecs**, ne plus rien donner | Valeur des pièces, pièces en prise, protéger, mats simples, parer un mat | 10 | 25 |

@@ -30,4 +30,4 @@ L’application dit toujours d’où vient une lacune. S’il manque des répons
 
 ## Ce qu’il faut d’abord
 
-La [liste des notions](./notions-anglais) de A1 à B2 existe, mais peu ont des leçons. Il en faut davantage, puis des questions relues par un professeur. Sinon, le test trouverait des lacunes sans leçon pour les combler.
+La [liste des notions](./notions-anglais) de A1 à B2 existe, mais presque toutes celles de B1 et B2 attendent encore leurs leçons. Il en faut davantage, puis des questions relues par un professeur. Sinon, le test trouverait des lacunes sans leçon pour les combler.

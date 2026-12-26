@@ -1,0 +1,96 @@
+schema: 1
+id: with-or-without-the
+title: "Quand se passer de the"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-general
+    type: explanation
+    text: "Quand vous parlez d’une chose en général, « le, la, les » ne se traduit pas, le plus souvent. The, c’est pour une chose précise, celle que l’autre peut reconnaître."
+    examples:
+      - text: "I love chocolate."
+        translation: "J’adore le chocolat."
+      - text: "The chocolate on the table is for Grace."
+        translation: "Le chocolat sur la table est pour Grace."
+
+  - id: not-coffee
+    type: gap-choice
+    context: "Vous parlez de vos goûts."
+    before: "I don’t like"
+    after: "."
+    translation: "Je n’aime pas le café."
+    options:
+      - text: "the coffee"
+        feedback: "The coffee, ce serait celui de cette tasse. Le café en général : I don’t like coffee."
+      - text: "coffee"
+        correct: true
+        feedback: "Le café en général, donc sans the."
+      - text: "a coffee"
+        feedback: "A coffee, c’est une tasse de café. Pour vos goûts : I don’t like coffee."
+
+  - id: cakes-you-bought
+    type: gap-choice
+    before: ""
+    after: "you bought are for tonight."
+    translation: "Les gâteaux que vous avez achetés sont pour ce soir."
+    options:
+      - text: "The cakes"
+        correct: true
+        feedback: "Ces gâteaux-là, donc the."
+      - text: "Cakes"
+        feedback: "Cakes tout seul, ce sont les gâteaux en général. Ceux que vous avez achetés : the cakes."
+      - text: "Some of cakes"
+        feedback: "« Les » ne se traduit pas par some of. Pour des gâteaux précis : the cakes."
+
+  - id: other-cases
+    type: explanation
+    text: "Pas de the non plus, en général, devant les repas, les langues, les sports, les jours et la plupart des pays. Mais on dit the United States et the United Kingdom."
+    examples:
+      - text: "We have dinner at eight."
+        translation: "Nous dînons à huit heures."
+      - text: "She speaks English."
+        translation: "Elle parle anglais."
+
+  - id: lunch-at-noon
+    type: gap-choice
+    before: "We have"
+    after: "at noon."
+    translation: "Nous prenons le déjeuner à midi."
+    options:
+      - text: "the lunch"
+        feedback: "Les repas se passent de the : we have lunch."
+      - text: "lunch"
+        correct: true
+        feedback: "Un repas, donc sans the."
+      - text: "at lunch"
+        feedback: "At n’a rien à faire après have : we have lunch."
+
+  - id: football-on-sundays
+    type: gap-choice
+    before: "They play"
+    after: "on Sundays."
+    translation: "Ils jouent au football le dimanche."
+    options:
+      - text: "the football"
+        feedback: "Les sports se passent de the : they play football."
+      - text: "at football"
+        feedback: "« Au » ne se traduit pas : they play football."
+      - text: "football"
+        correct: true
+        feedback: "Play, puis le sport, sans rien au milieu."
+
+  - id: live-in-the-states
+    type: gap-choice
+    before: "My brother lives in"
+    after: "."
+    translation: "Mon frère habite aux États-Unis."
+    options:
+      - text: "the United States"
+        correct: true
+        feedback: "L’un des quelques pays qui gardent the."
+      - text: "United States"
+        feedback: "Ce pays-là garde the : in the United States."
+      - text: "the United State"
+        feedback: "Comme en français, le nom est au pluriel : in the United States."

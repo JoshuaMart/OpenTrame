@@ -1,0 +1,70 @@
+schema: 1
+id: liams-idea
+title: "Organiser une fête"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: party-words
+    type: explanation
+    text: "Un anniversaire, c’est a birthday, un cadeau, a present, ou a gift, très courant aux États-Unis. Et inviter ressemble au français : invite."
+    examples:
+      - text: "It’s my birthday on Friday."
+        translation: "C’est mon anniversaire vendredi."
+
+  - id: birthday-plan
+    type: dialogue
+    context: "Mercredi soir, Liam frappe à votre porte et parle tout bas. Grace habite juste au-dessus."
+    lines:
+      - speaker: Liam
+        text: "It’s Grace’s birthday on Saturday! What are you doing in the evening?"
+        translation: "C’est l’anniversaire de Grace samedi ! Vous faites quoi le soir ?"
+      - prompt: "Dites que vous n’avez rien de prévu, et que vous ne travaillez pas."
+        options:
+          - text: "Nothing. I’m not work on Saturday."
+            feedback: "Il manque -ing : I’m not working on Saturday."
+          - text: "Nothing. I’m not working on Saturday."
+            correct: true
+            feedback: "Be et -ing pour ce qui est prévu, ou pas."
+          - text: "Nothing. I no working on Saturday."
+            feedback: "La négation se fait avec be, puis not : I’m not working."
+      - speaker: Liam
+        text: "Great! Let’s have a party at your flat."
+        translation: "Super ! Faisons une fête chez vous."
+      - prompt: "Acceptez, et dites que vous appellerez Emma pour l’inviter."
+        options:
+          - text: "OK. I’ll call Emma for invite her."
+            feedback: "Devant un verbe, « pour » se dit to : to invite her."
+          - text: "OK. I’ll call Emma to inviting her."
+            feedback: "Pas de -ing ici : to invite her."
+          - text: "OK. I’ll call Emma to invite her."
+            correct: true
+            feedback: "To, puis le verbe tout simple."
+      - speaker: Liam
+        text: "Good idea. What does Grace like?"
+        translation: "Bonne idée. Qu’est-ce que Grace aime ?"
+      - prompt: "Répondez qu’elle adore le chocolat."
+        options:
+          - text: "She loves chocolate."
+            correct: true
+            feedback: "Le chocolat en général, donc sans the."
+          - text: "She loves the chocolate."
+            feedback: "The chocolate, ce serait un chocolat précis. En général : she loves chocolate."
+          - text: "She love chocolate."
+            feedback: "Avec she, il faut un -s : she loves chocolate."
+      - speaker: Liam
+        text: "Then I’ll make the cake! And the present?"
+        translation: "Alors je ferai le gâteau ! Et le cadeau ?"
+      - prompt: "Proposez de lui offrir un livre sur Rome."
+        options:
+          - text: "We can give to her a book about Rome."
+            feedback: "La personne passe d’abord, donc pas de to : give her a book."
+          - text: "We can give her a book about Rome."
+            correct: true
+            feedback: "La personne, puis la chose. Et « offrir », pour un cadeau, c’est give."
+          - text: "We can offer her a book about Rome."
+            feedback: "Offer, c’est surtout « proposer ». Pour un cadeau : give her a book."
+      - speaker: Liam
+        text: "Perfect! But don’t say anything to her. It’s a surprise!"
+        translation: "Parfait ! Mais ne lui dites rien. C’est une surprise !"
