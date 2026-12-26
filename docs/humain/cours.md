@@ -46,22 +46,23 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 
 | Cours | Notions | Leçons | Exercices |
 |---|---|---|---|
-| **Anglais**, le passé | Prétérit, present perfect, *since / for / ago* | 5 | 12 |
+| **Anglais**, le passé | Prétérit, present perfect, *since / for / ago*, verbes irréguliers | 7 | 20 |
 | **Anglais**, les adverbes | Fréquence, manière, place, *very / too / enough*, *still / already / yet* | 9 | 27 |
-| **Anglais**, se présenter | *Be*, être ou avoir, présent simple, puis quatre dialogues | 6 | 13 |
-| **Anglais**, famille | Nombres, famille, *his / her*, *’s*, pluriel, adjectifs, puis un dialogue | 7 | 19 |
-| **Anglais**, journée | Heure, travail, *don’t*, réponses courtes, *be + -ing*, *because / so*, puis un dialogue | 7 | 20 |
-| **Anglais**, logement | Maison, *a / an / the*, *me / him / them*, puis un dialogue | 4 | 10 |
-| **Anglais**, pharmacie | Corps et santé, *was / were*, puis un dialogue | 3 | 7 |
+| **Anglais**, se présenter | *Be*, être ou avoir, présent simple, puis une écoute et quatre dialogues | 7 | 18 |
+| **Anglais**, famille | Nombres, famille, *his / her*, *’s*, pluriel, adjectifs, puis une écoute et un dialogue | 9 | 28 |
+| **Anglais**, journée | Heure, travail, verbes courants, *don’t*, réponses courtes, *be + -ing*, *because / so*, puis une écoute et un dialogue | 9 | 28 |
+| **Anglais**, logement | Maison, *a / an / the*, *me / him / them*, puis une écoute et un dialogue | 5 | 14 |
+| **Anglais**, pharmacie | Corps et santé, *was / were*, puis une écoute et un dialogue | 4 | 11 |
 | **Anglais**, nourriture | Deux listes de mots, avant le restaurant | 1 | 2 |
-| **Anglais**, chemin et train | Questions, *in / on / at*, impératif, puis quatre dialogues | 8 | 21 |
-| **Anglais**, hôtel et aéroport | *There is*, *can*, *have to*, puis quatre dialogues | 6 | 14 |
-| **Anglais**, café et restaurant | *Some / any*, *would like*, *could you*, puis cinq dialogues | 6 | 14 |
-| **Anglais**, achats | *This / that*, *much / many*, comparatif, puis quatre dialogues | 7 | 16 |
-| **Anglais**, week-end et projets | Questions au passé, *going to*, *will*, puis quatre dialogues | 7 | 15 |
+| **Anglais**, chemin et train | Ville, questions, *in / on / at*, impératif, puis une écoute et quatre dialogues | 10 | 29 |
+| **Anglais**, hôtel et aéroport | *There is*, *can*, *have to*, puis une écoute et quatre dialogues | 7 | 18 |
+| **Anglais**, café et restaurant | *Some / any*, *would like*, *could you*, puis une écoute et cinq dialogues | 7 | 18 |
+| **Anglais**, achats | Vêtements et couleurs, *this / that*, *much / many*, comparatif, puis une écoute et quatre dialogues | 10 | 28 |
+| **Anglais**, week-end et projets | Météo et mois, questions au passé, *going to*, *will*, puis une écoute et quatre dialogues | 9 | 23 |
+| **Anglais**, les deux présents | *I work* ou *I’m working* | 1 | 4 |
 | **Échecs**, première partie | Déplacements, échec, mat et pat, roque, promotion, prise en passant | 8 | 18 |
 | **Échecs**, ne plus rien donner | Valeur des pièces, pièces en prise, protéger, mats simples, parer un mat | 10 | 25 |
-| **Échecs**, gagner du matériel | Fourchettes, clouages, supprimer un défenseur | 6 | 16 |
+| **Échecs**, gagner du matériel | Fourchettes, clouages, enfilades, supprimer un défenseur | 7 | 19 |
 | **Échecs**, finir la partie | Mat du couloir, mat en deux coups, roi et pion, débuter une partie | 8 | 17 |
 
 ## Vérifier un cours

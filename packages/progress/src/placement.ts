@@ -1,4 +1,4 @@
-import { isExercise } from '@opentrame/schema'
+import { isAssessable } from '@opentrame/schema'
 import type { CourseContent } from './course.ts'
 
 /** Two right answers to two different exercises: the skill is passed. One mistake: it is not. */
@@ -18,10 +18,10 @@ export type Verdict = 'passed' | 'failed' | 'untested'
 
 const exercisesOf = ({ course, lessons }: CourseContent, skillId: string): Question[] =>
   (course.skills.find((s) => s.id === skillId)?.lessons ?? []).flatMap((lessonId) =>
-    (lessons.find((l) => l.id === lessonId)?.steps ?? []).filter(isExercise).map((s) => ({ skillId, lessonId, stepId: s.id })),
+    (lessons.find((l) => l.id === lessonId)?.steps ?? []).filter(isAssessable).map((s) => ({ skillId, lessonId, stepId: s.id })),
   )
 
-/** A skill with a single exercise cannot be assessed. */
+/** A skill with a single exercise cannot be assessed. Listening does not count: there is no voice here. */
 export const canAssess = (content: CourseContent, skillId: string) => exercisesOf(content, skillId).length >= PASS
 
 function verdictOf(answers: readonly PlacementAnswer[], skillId: string): Verdict | 'started' {

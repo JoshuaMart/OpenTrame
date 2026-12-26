@@ -14,6 +14,7 @@ Type `Attempt` : `packages/progress/src/attempt.ts`. Calcul : `state.ts` et `cou
 
 - Une réponse avec `assisted` ou `retry` est enregistrée, mais ne compte pas comme une réussite.
 - Lire une explication ne crée pas de réponse.
+- **Une écoute lue au lieu d’être entendue** est `assisted`, même fausse : ni réussite, ni erreur. La leçon est faite quand même, et le bilan de fin ne la compte pas.
 
 ## Calcul de l’état
 
@@ -33,14 +34,14 @@ Affichée « Test rapide » dans l’application. **Elle ne mesure pas un niveau
 
 Code : `packages/progress/src/placement.ts`. Sert au premier lancement d’un cours, et au bouton « Je connais déjà » pour une seule notion.
 
-- Les questions viennent des exercices du cours. Il n’y a pas de contenu séparé.
+- Les questions viennent des exercices du cours, sauf les écoutes (`isAssessable`) : il n’y a pas de voix ici. Il n’y a pas de contenu séparé.
 - Une notion est **réussie** après 2 réponses justes à 2 exercices différents. Une seule erreur suffit à la dire « à travailler ».
 - 10 questions au plus. Après une réussite, on va plus loin dans le cours. Après une erreur, on revient. S’il reste de la place, toutes les notions sont testées.
 - **Ni correction ni aide pendant l’évaluation** (`exam` dans `StepView`) : l’explication du premier exercice donnerait la réponse du deuxième.
 - Les réponses, avec `source: 'placement'`, comptent comme les autres. La même règle donne `fragile`, puis `mastered` après une réussite un autre jour. **Aucun cas particulier dans le calcul de l’état.**
 - **Une question d’évaluation n’enseigne rien.** Elle ne marque pas l’exercice comme fait : une notion ratée commence par sa leçon et son explication.
 - « Je ne sais pas » est une réponse fausse, enregistrée avec `answer: 'unknown'`. Une notion jamais posée reste `unseen`.
-- Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester. **Le cours d’anglais en a 57 avec des leçons (26 décembre 2026), dont 38 de niveau A1 :** la plupart restent « Pas évaluée ». À revoir avec le test court (P21).
+- Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester. **Le cours d’anglais en a 64 avec des leçons (26 décembre 2026), dont 42 de niveau A1 :** la plupart restent « Pas évaluée ». À revoir avec le test court (P21).
 - Arrêter en cours de route garde les réponses déjà données. Une seule bonne réponse ne permet pas de conclure.
 
 Choisir un chapitre soi-même ne crée aucune réponse. On enregistre seulement le choix, et les chapitres sautés restent `unseen`. La séance part de ce point, puis revient aux chapitres sautés à la fin.
@@ -126,7 +127,7 @@ Une notion jamais vue dont un thème choisi a besoin (`requires`) passe juste av
 
 L’interface affiche le contenu de la séance et la raison du choix, issus de cette règle.
 
-**Simulation** (26 décembre 2026, cours d’anglais, 30 jours, une séance par jour, 80 % de réussite la première fois puis 95 %) : 19 notions vues et 16 acquises. Avant les révisions du parcours : 22 et 18. Sans leçon garantie à chaque séance (P20) : 7 et 6. Ces taux sont supposés. Le cours entier demande environ 65 séances.
+**Simulation** (26 décembre 2026, cours d’anglais, 30 jours, une séance par jour, 80 % de réussite la première fois puis 95 %) : 19 notions vues et 16 acquises. Avant les révisions du parcours : 22 et 18. Sans leçon garantie à chaque séance (P20) : 7 et 6. Ces taux sont supposés. Le cours entier demandait environ 65 séances, avant les 19 leçons de P44 et P46.
 
 ## Problèmes
 

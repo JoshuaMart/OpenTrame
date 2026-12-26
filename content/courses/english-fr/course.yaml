@@ -88,7 +88,7 @@ skills:
     theme: situations
     level: A1
     requires: [be-present, be-or-have, present-simple]
-    lessons: [first-meeting, talk-about-family, first-day]
+    lessons: [first-meeting, talk-about-family, waiting-room, first-day]
   - id: present-continuous
     title: Dire ce qui se passe maintenant
     theme: present
@@ -283,31 +283,31 @@ skills:
     theme: situations
     level: A1
     requires: [words-family, possessives, possessive-s, words-numbers, plurals, adjectives]
-    lessons: [show-family-photos]
+    lessons: [kenjis-family, show-family-photos]
   - id: daily-life
     title: Raconter sa journée
     theme: situations
     level: A1
     requires: [words-time, words-verbs, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors]
-    lessons: [talk-about-your-day]
+    lessons: [voice-messages, talk-about-your-day]
   - id: find-a-flat
     title: Visiter un logement
     theme: situations
     level: A1
     requires: [words-home, a-an-the, there-is, object-pronouns, can]
-    lessons: [visit-a-flat]
+    lessons: [flat-by-phone, visit-a-flat]
   - id: feeling-ill
     title: Dire ce qui ne va pas
     theme: situations
     level: A1
     requires: [words-body, was-were, can]
-    lessons: [at-the-chemists]
+    lessons: [queue-at-the-chemists, at-the-chemists]
   - id: getting-around
     title: Demander son chemin, prendre le train
     theme: situations
     level: A1
     requires: [words-town, questions-do, question-words, place-prepositions, time-prepositions, imperative]
-    lessons: [ask-the-way, at-the-station, on-the-train]
+    lessons: [ask-the-way, at-the-station, station-announcements, on-the-train]
 
   # A2
   - id: simple-or-continuous
@@ -381,7 +381,7 @@ skills:
     theme: situations
     level: A2
     requires: [there-is, can, have-to]
-    lessons: [at-the-hotel, at-the-airport, lost-suitcase]
+    lessons: [at-the-hotel, at-the-airport, boarding-announcements, lost-suitcase]
   - id: should
     title: Should
     theme: modals
@@ -401,7 +401,7 @@ skills:
     theme: situations
     level: A2
     requires: [words-food, want-to, some-any, polite-requests]
-    lessons: [at-the-cafe, at-the-restaurant, mistake-and-bill]
+    lessons: [at-the-cafe, next-table, at-the-restaurant, mistake-and-bill]
   - id: zero-article
     title: Quand ne pas mettre the
     theme: nouns
@@ -472,13 +472,13 @@ skills:
     theme: situations
     level: A2
     requires: [words-clothes, this-that, much-many, comparatives]
-    lessons: [at-the-clothes-shop, at-the-market, compare-and-choose, take-it-back]
+    lessons: [at-the-clothes-shop, at-the-market, in-the-big-shop, compare-and-choose, take-it-back]
   - id: weekend-and-plans
     title: Raconter son week-end, ses projets
     theme: situations
     level: A2
     requires: [words-weather, past-simple, past-questions, going-to, will]
-    lessons: [talk-about-the-weekend, ask-about-a-trip, talk-about-plans, make-plans-together]
+    lessons: [talk-about-the-weekend, ask-about-a-trip, office-lunch, talk-about-plans, make-plans-together]
   - id: superlatives
     title: Superlatif
     theme: comparison

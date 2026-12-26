@@ -1,7 +1,7 @@
 import type { Course, Lesson } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { MAX_QUESTIONS, mergeBackup, nextQuestion, nextSession, placementResult, readBackup, writeBackup, type Attempt, type CourseContent, type PlacementAnswer } from './index.ts'
+import { canAssess, courseProgress, MAX_QUESTIONS, mergeBackup, nextQuestion, nextSession, placementResult, readBackup, writeBackup, type Attempt, type CourseContent, type PlacementAnswer } from './index.ts'
 
 const make = (ids: string[], exercises = 3): CourseContent => ({
   course: { id: 'c', skills: ids.map((id) => ({ id, requires: [] as string[], lessons: [`l-${id}`] })) } as Course,
@@ -102,6 +102,32 @@ test('the second lesson of a skill is not called unfinished', () => {
   const done = ['x0', 'x1', 'x2'].map((stepId, i): Attempt => ({ ...toAttempts([{ skillId: 'a', lessonId: 'l-a', stepId, correct: true }])[0]!, id: String(i), source: 'lesson' }))
   assert.equal(nextActivity(two, done, '2026-12-01')!.reason.kind, 'nextLesson')
   assert.equal(nextActivity(two, done.slice(1), '2026-12-01')!.reason.kind, 'unfinished')
+})
+
+test('nothing to hear is asked: an assessment has no voice', () => {
+  const heard = (types: string[]): CourseContent => ({ ...small, lessons: small.lessons.map((l) => ({ ...l, steps: types.map((type, i) => ({ id: `x${i}`, type })) }) as Lesson) })
+  const mixed = heard(['listening', 'gap-choice', 'listening', 'gap-choice', 'gap-choice'])
+  for (const only of [undefined, 'a']) {
+    const { answers } = run(mixed, ['a', 'b', 'c'], only)
+    assert.ok(answers.length)
+    assert.deepEqual(answers.map((a) => a.stepId).filter((id) => id === 'x0' || id === 'x2'), [])
+    /* Same questions, in the same order, as without anything to hear. */
+    const plain = { ...mixed, lessons: mixed.lessons.map((l) => ({ ...l, steps: l.steps.filter((s) => s.type !== 'listening') })) }
+    assert.deepEqual(answers, run(plain, ['a', 'b', 'c'], only).answers)
+  }
+  assert.equal(canAssess(heard(['listening', 'listening', 'gap-choice']), 'a'), false)
+  assert.equal(nextQuestion(heard(['listening', 'listening']), []), null)
+})
+test('a sentence read instead of heard finishes the lesson, and is neither a success nor a mistake', () => {
+  const heard: CourseContent = { ...small, lessons: small.lessons.map((l) => ({ ...l, steps: [{ id: 'x0', type: 'listening' }, { id: 'x1', type: 'gap-choice' }] }) as Lesson) }
+  const answer = (stepId: string, day: string, over: Partial<Attempt> = {}): Attempt => ({ ...toAttempts([{ skillId: 'a', lessonId: 'l-a', stepId, correct: true }], day)[0]!, id: `${day}${stepId}${over.assisted ?? ''}`, source: 'lesson', ...over })
+  const right = [answer('x0', '2026-12-01'), answer('x1', '2026-12-01'), answer('x1', '2026-12-02', { source: 'review' })]
+  const read = answer('x0', '2026-12-02', { source: 'review', assisted: true, correct: false })
+  assert.equal(courseProgress(heard, right).get('a')!.state, 'mastered')
+  assert.deepEqual(courseProgress(heard, [...right, read]).get('a'), courseProgress(heard, right).get('a'))
+  const first = [answer('x0', '2026-12-01', { assisted: true }), answer('x1', '2026-12-01')]
+  assert.equal(courseProgress(heard, first).get('a')!.streak, 1)
+  assert.equal(nextActivity(heard, first, '2026-12-01')!.skillId, 'b')
 })
 
 const profile = { followed: ['c'], active: 'c', starts: { c: 'a' }, ratings: [], focus: {}, chapter: {} }

@@ -1,4 +1,5 @@
 import { canAssess, chapterOf, chaptersOf, checkpointOf, checkpointSession, courseProgress, lessonActivity, type CourseContent } from '@opentrame/progress'
+import type { Step } from '@opentrame/schema'
 import { Stage } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, type AppState } from './app.ts'
@@ -6,13 +7,17 @@ import { Back, chapterSummary, Home, LevelMark, stageName, stageReview, Steps, T
 import { episodeOf } from './staging.ts'
 import { plural, whenIs } from './words.ts'
 
-const kindOf = ({ lessons }: CourseContent, id: string) => (lessons.find((l) => l.id === id)!.steps.some((s) => s.type === 'dialogue') ? 'Dialogue' : 'Leçon')
+const kindOf = ({ lessons }: CourseContent, id: string) => {
+  const has = (type: Step['type']) => lessons.find((l) => l.id === id)!.steps.some((s) => s.type === type)
+  return has('dialogue') ? 'Dialogue' : has('listening') ? 'Écoute' : 'Leçon'
+}
 
-/** « 3 règles, puis 3 dialogues » when the chapter has both. */
+/** « 3 leçons, puis 3 dialogues et 1 écoute » when the chapter has both. */
 function contents(content: CourseContent, ids: string[]): string {
-  const talks = ids.filter((id) => kindOf(content, id) === 'Dialogue').length
-  if (!talks || talks === ids.length) return `${plural(ids.length, 'leçon')}.`
-  return `${plural(ids.length - talks, 'leçon')} pour apprendre, puis ${plural(talks, 'dialogue')} pour vous en servir.`
+  const n = (kind: string) => ids.filter((id) => kindOf(content, id) === kind).length
+  const used = [n('Dialogue') && plural(n('Dialogue'), 'dialogue'), n('Écoute') && plural(n('Écoute'), 'écoute')].filter(Boolean)
+  if (!used.length || !n('Leçon')) return `${plural(ids.length, 'leçon')}.`
+  return `${plural(n('Leçon'), 'leçon')} pour apprendre, puis ${used.join(' et ')} pour vous en servir.`
 }
 
 /** Address: `<course>/<skill>`, any skill of the chapter. */
@@ -59,7 +64,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
               <button type="button" className="step" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? undefined : lessonId)}>
                 <b>{title} <LevelMark content={content} skillId={id} /></b>
                 <small>
-                  {kindOf(content, lessonId)} {state === 'unseen' ? (lessonId === next ? 'à faire maintenant' : 'à faire') : kindOf(content, lessonId) === 'Leçon' ? 'faite' : 'fait'}
+                  {kindOf(content, lessonId)} {state === 'unseen' ? (lessonId === next ? 'à faire maintenant' : 'à faire') : kindOf(content, lessonId) === 'Dialogue' ? 'fait' : 'faite'}
                   {state !== 'unseen' && p.due && `, à revoir ${whenIs(p.due, app.day)}`}
                   {focus.includes(skill.theme) && ', prioritaire'}
                 </small>

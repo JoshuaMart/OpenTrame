@@ -10,7 +10,7 @@ Lecteur visé : un adulte francophone qui débute ou reprend l’anglais, et un 
 
 | N° | Creux | Appui | Réponse |
 |---|---|---|---|
-| 1 | **Aucun exercice d’écoute en anglais.** Le bouton « Écouter » lit, mais rien ne demande de comprendre | Constaté | **En cours** |
+| 1 | **Aucun exercice d’écoute en anglais.** Le bouton « Écouter » lit, mais rien ne demande de comprendre | Constaté | **Fait :** 43 écoutes dans 10 leçons, une par épisode de situation, et des mots à l’oreille |
 | 2 | **Nombres incomplets et prix absents.** 14, 16, 17, 19, 60, 70 et les nombres comme 75 manquaient, alors que des dialogues demandent un prix | Constaté | **Fait :** `more-numbers` |
 | 3 | **Vocabulaire courant absent.** Des verbes comme *write* ou *put*, dix mois sur douze, le métro, l’avion, la plupart des vêtements. 93 mots en listes | Constaté | **Fait en partie :** 5 notions touchées, 84 entrées. Reste le n° 7 |
 | 4 | **Notion utilisée avant sa leçon.** Le present perfect demande les participes (*been*, *seen*), et `irregular-verbs` était vide | Constaté | **Fait :** `bought-took-came`, `done-seen-been` |
@@ -30,7 +30,7 @@ Le niveau des notions n’a pas été revu : il demande un professeur.
 
 ### Marches trop hautes
 
-- L’épisode 1 demande d’épeler son nom sans avoir appris les lettres. La leçon d’écoute de cet épisode les expliquera.
+- L’épisode 1 demande d’épeler son nom sans avoir appris les lettres. `waiting-room` en explique cinq.
 - *What do you do?* et *Do you have any pets?* viennent avant les leçons sur *do* et *any*. L’élève n’a qu’à les reconnaître, et une explication précède la première. Rien changé.
 - La gare de King’s Cross vendait un billet pour Cambridge, puis le train partait pour York. La suite racontée relie maintenant les deux voyages.
 
@@ -65,4 +65,4 @@ Elle dirait si l’on est **compris**, pas si l’on prononce bien. L’applicat
 
 ## Comment refaire cet audit
 
-Le vocabulaire a été cherché dans tous les textes anglais du cours, à partir d’une liste d’environ 315 mots courants écrite par l’agent. **Ce n’est pas une liste officielle.**
+Le vocabulaire a été cherché dans tous les textes anglais du cours, à partir d’une liste d’environ 315 mots courants écrite par l’agent. **Ce n’est pas une liste officielle.** Chaque écoute a été comparée aux mots vus avant elle dans le parcours : il ne reste que des noms propres et quelques mots transparents ou très courants, comme *sorry*.

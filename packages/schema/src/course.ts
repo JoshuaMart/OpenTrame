@@ -154,6 +154,31 @@ const words = z
       })
   })
 
+/** A sentence to hear, then one question on it. Its text is shown after the answer, or at once to someone who cannot listen. */
+const listening = z
+  .strictObject({
+    id,
+    type: z.literal('listening'),
+    /** Where the learner is, and who speaks to whom. */
+    context: text,
+    /** None for an announcement or a recorded message: nobody is drawn. */
+    speaker: text.optional(),
+    /* A voice reads « 9.15 » or « £3 » in its own way: the answer must not depend on it. */
+    text: text.regex(/^[^\d£€$%]*$/, 'écrire les nombres et les prix en lettres : chaque voix les lit à sa façon'),
+    translation: text,
+    question: text,
+    /** The options are things to say, in the language being learnt. */
+    reply: flag.default(false),
+    options: z.array(z.strictObject({ text, correct: flag.default(false), feedback: text })).min(3, 'il faut au moins trois réponses'),
+  })
+  .superRefine(({ options }, ctx) => {
+    const correct = options.filter((o) => o.correct).length
+    if (correct !== 1) ctx.addIssue({ code: 'custom', path: ['options'], message: `il faut une seule option correcte, il y en a ${correct}` })
+    options.forEach((o, i) => {
+      if (options.findIndex((other) => other.text === o.text) !== i) ctx.addIssue({ code: 'custom', path: ['options', i, 'text'], message: 'cette option existe déjà' })
+    })
+  })
+
 const chessExplanation = z.strictObject({
   id,
   type: z.literal('chess-explanation'),
@@ -225,7 +250,7 @@ const chessLine = z
     })
   })
 
-export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, chessExplanation, chessSquares, chessLine])
+export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, listening, chessExplanation, chessSquares, chessLine])
 
 export const lessonSchema = z
   .strictObject({
@@ -251,5 +276,7 @@ export type Lesson = z.output<typeof lessonSchema>
 export type Step = z.output<typeof stepSchema>
 export type StepOf<T extends Step['type']> = Extract<Step, { type: T }>
 
-const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'chess-squares', 'chess-line']
+const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'listening', 'chess-squares', 'chess-line']
 export const isExercise = (step: Step) => EXERCISES.includes(step.type)
+/** Can be asked in an assessment, which has no voice. */
+export const isAssessable = (step: Step) => isExercise(step) && step.type !== 'listening'

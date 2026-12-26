@@ -41,6 +41,12 @@ export function correctionOf(step: Step, answer: string): Correction | null {
     const why = [...new Set([word, chosen])].map((w) => `${w.text} : ${w.translation}.${w.note ? ` ${w.note}` : ''}`).join(' ')
     return { question: foreign ? word.translation : `Que veut dire ${word.text} ?`, given: said!, expected: foreign ? word.text : word.translation, why, foreign }
   }
+  if (step.type === 'listening') {
+    const right = step.options.find((o) => o.correct)!
+    const chosen = given === null ? right : step.options.find((o) => o.text === given)
+    if (!chosen) return null
+    return { question: `${step.context} ${step.question}`, given, expected: right.text, why: `« ${step.text} » : ${step.translation} ${chosen.feedback}`, foreign: step.reply }
+  }
   if (step.type === 'chess-squares') {
     const expected = squaresOf(step).join(' ')
     return { question: step.prompt, given, expected, why: given === expected ? step.success : step.hint, foreign: false }

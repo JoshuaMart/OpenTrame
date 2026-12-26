@@ -1,0 +1,83 @@
+schema: 1
+id: office-lunch
+title: À la pause déjeuner
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: listen-for-when
+    type: explanation
+    text: "À l’oreille, le -ed de worked s’entend à peine. Pour savoir si c’est fait ou à venir,
+      accrochez-vous au mot qui dit quand : last week ou next week."
+    examples:
+      - text: We visited my aunt last week.
+        translation: Nous avons rendu visite à ma tante la semaine dernière.
+      - text: We’re going to visit my aunt next week.
+        translation: Nous allons rendre visite à ma tante la semaine prochaine.
+
+  - id: ben-brother
+    type: listening
+    context: Au bureau, tout le monde déjeune ensemble. Ben commence.
+    speaker: Ben
+    text: I’m going to visit my brother next weekend.
+    translation: Je vais rendre visite à mon frère le week-end prochain.
+    question: Quand Ben voit-il son frère ?
+    options:
+      - text: Le week-end dernier
+        feedback: "Le week-end dernier, ce serait last weekend. Ben dit next weekend, et I’m going to :
+          c’est à venir."
+      - text: Le week-end prochain
+        correct: true
+        feedback: I’m going to pour le projet, next weekend pour la date.
+      - text: Ce soir
+        feedback: Ce soir, ce serait tonight. Ben dit next weekend, le week-end prochain.
+
+  - id: sarah-film
+    type: listening
+    context: Sarah, à côté de lui, raconte son samedi.
+    speaker: Sarah
+    text: We saw a film on Saturday, but it was too long.
+    translation: Nous avons vu un film samedi, mais il était trop long.
+    question: Qu’a-t-elle pensé du film ?
+    options:
+      - text: Il était très bon
+        feedback: "Après but, on attend une critique : too long, trop long."
+      - text: Il était trop triste
+        feedback: Triste, ce serait sad. Sarah dit too long, trop long.
+      - text: Il était trop long
+        correct: true
+        feedback: Too, c’est « trop », et long se comprend tout seul.
+
+  - id: cold-sunday
+    type: listening
+    context: Ben revient sur son dimanche.
+    speaker: Ben
+    text: It was cold on Sunday, so we stayed at home and cooked.
+    translation: Il faisait froid dimanche, alors nous sommes restés à la maison et nous avons cuisiné.
+    question: Qu’ont-ils fait dimanche ?
+    options:
+      - text: Ils ont cuisiné chez eux
+        correct: true
+        feedback: "So donne la suite : at home, à la maison, et cooked."
+      - text: Ils ont mangé au restaurant
+        feedback: "Ils sont restés at home, à la maison, à cause du froid. Et ils ont cuisiné : cooked."
+      - text: Ils sont allés à la mer
+        feedback: "Il faisait trop froid. Ben dit stayed at home : ils sont restés à la maison."
+
+  - id: last-night
+    type: listening
+    context: Sarah se tourne vers vous.
+    speaker: Sarah
+    text: And you? What did you do last night?
+    translation: Et vous ? Qu’avez-vous fait hier soir ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: I’ll watch a film.
+        feedback: "I’ll parle de ce qui vient. Did et last night parlent d’hier : I watched a film."
+      - text: I’m watching a film.
+        feedback: "Vous êtes en train de déjeuner. Last night, c’est hier soir : I watched a film."
+      - text: I watched a film.
+        correct: true
+        feedback: "Did et last night demandent un passé : watched."

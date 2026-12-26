@@ -1,10 +1,10 @@
 import { judge, position, squaresOf, toBoardMove, type BoardMove, type Outcome } from '@opentrame/chess'
 import type { Step, StepOf } from '@opentrame/schema'
-import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { useContext, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { Board, MoveMark, type BoardTrace } from './Board.tsx'
 import { Icon } from './Icon.tsx'
 import { fullSentence, GapSentence } from './Lines.tsx'
-import { Listen } from './Speech.tsx'
+import { Listen, SpeechContext, usePlay } from './Speech.tsx'
 import { PLAIN, Portrait, Stage, type Mood, type Staging } from './story.tsx'
 
 export interface Answer {
@@ -247,18 +247,100 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
   )
 }
 
+/**
+ * One sentence to hear, one question, one try: the text is shown right after.
+ * Without a voice, or on demand, the text is shown first. The answer is then `assisted`: never a listening mistake.
+ */
+function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }: StepProps<StepOf<'listening'>>) {
+  const [read, setRead] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [begun, setBegun] = useState(false)
+  const [chosen, setChosen] = useState<string | null>(null)
+  const question = useRef<HTMLParagraphElement>(null)
+  const { speech, state, play } = usePlay(step.text, () => {
+    setFailed(true)
+    setRead(true)
+  })
+  /* Once read, it stays read: a voice that arrives later must not hide the text again. */
+  useEffect(() => {
+    if (speech === null) setRead(true)
+  }, [speech])
+  const written = read || speech === null
+  const option = step.options.find((o) => o.text === chosen)
+  const { speaker } = step
+  const mood: Mood = option ? (option.correct ? 'grin' : 'huh') : 'talk'
+  return (
+    <>
+      <Stage
+        small
+        place={staging.place}
+        look={speaker ? staging.lookOf(speaker) : null}
+        mood={mood}
+        bubble={{ name: speaker ?? 'Annonce', text: written || option ? step.text : '…', lang, action: option && <Listen text={step.text} lang={lang} brief /> }}
+      />
+      {!option && <p className="context">{step.context}</p>}
+      <p className="prompt" ref={question} tabIndex={-1}><b>{step.question}</b></p>
+      {option ? (
+        <Verdict
+          mark={option.correct ? '✓' : '✕'}
+          title={option.correct ? 'C’est ça' : 'Pas tout à fait'}
+          action={<Next label={nextLabel} onNext={onNext} />}
+        >
+          <span className="meaning">{`«\u00a0${step.translation}\u00a0»`}</span>
+          {option.feedback}
+          {written && <span className="aside">Vous avez lu la phrase au lieu de l’entendre : cette réponse ne change pas votre progression.</span>}
+        </Verdict>
+      ) : (
+        <div className="turn">
+          {written ? (
+            <p className="muted" role="status">{failed ? 'La voix n’a pas marché. Voici le texte.' : speech === null ? 'Cet appareil n’a pas de voix pour cette langue. Voici le texte.' : 'Voici le texte. Vous pourrez l’écouter après votre réponse.'}</p>
+          ) : (
+            <button type="button" className={begun ? 'secondary' : 'primary'} disabled={!speech} onClick={() => { setBegun(true); play() }}>
+              <Icon name={state === 'playing' ? 'stop' : 'listen'} />
+              {!speech ? 'On cherche la voix…' : state === 'playing' ? 'Arrêter' : begun ? 'Réécouter' : 'Écouter'}
+            </button>
+          )}
+          {/* The question comes first: it says what to listen for. The answers come once there is something to answer. */}
+          {(begun || written) && (
+            <div className={`choices${step.reply ? ' long' : ''}`} lang={step.reply ? lang : undefined}>
+              {step.options.map((o) => (
+                <button
+                  key={o.text}
+                  type="button"
+                  className="secondary"
+                  onClick={() => {
+                    onAnswer({ answer: o.text, correct: o.correct, assisted: written, retry: false })
+                    setChosen(o.text)
+                  }}
+                >
+                  {o.text}
+                </button>
+              ))}
+            </div>
+          )}
+          {!written && (
+            <button type="button" className="link" onClick={() => { speech?.stop(); setRead(true); question.current?.focus({ preventScroll: true }) }}>Je ne peux pas écouter maintenant</button>
+          )}
+        </div>
+      )}
+    </>
+  )
+}
+
 type Word = StepOf<'words'>['words'][number]
 interface WordQuestion {
   word: Word
   /** From the language being learnt, or towards it. */
   way: 'from' | 'to'
+  /** Heard instead of read, if there is a voice. Never the first one: reading comes before hearing. */
+  ear: boolean
   options: Word[]
 }
 const EXAM_WORDS = 3
 
 const shuffled = <T,>(list: readonly T[]) => list.map((item) => ({ item, at: Math.random() })).toSorted((a, b) => a.at - b.at).map(({ item }) => item)
 const questionsOf = (words: readonly Word[]): WordQuestion[] =>
-  shuffled(words).map((word, i) => ({ word, way: i % 2 ? 'to' : 'from', options: shuffled([word, ...shuffled(words.filter((w) => w !== word)).slice(0, 3)]) }))
+  shuffled(words).map((word, i) => ({ word, way: i % 2 ? 'to' : 'from', ear: i > 0 && i % 2 === 0, options: shuffled([word, ...shuffled(words.filter((w) => w !== word)).slice(0, 3)]) }))
 
 const WordList = ({ words, lang }: { words: readonly Word[]; lang: string | undefined }) => (
   <ul className="examples">
@@ -282,6 +364,9 @@ function Words({ step, lang, nextLabel, exam, known, staging, onAnswer, onNext }
   const [chosen, setChosen] = useState<Word | null>(null)
   /** One mistake anywhere is the answer that counts, as in a dialogue. */
   const failed = useRef(false)
+  const speech = useContext(SpeechContext)
+  /** The question shown in letters, because the learner asked for it or the voice failed. Reading is a full exercise here. */
+  const [read, setRead] = useState<WordQuestion | null>(null)
   const asked = useRef<HTMLParagraphElement>(null)
   const question = queue[0]
   const first = useRef(question)
@@ -305,6 +390,7 @@ function Words({ step, lang, nextLabel, exam, known, staging, onAnswer, onNext }
   if (!question) return null
 
   const { word, way, options } = question
+  const heard = question.ear && Boolean(speech) && !exam && !chosen && read !== question
   const shown = (w: Word) => (way === 'from' ? w.translation : w.text)
   const right = chosen === word
   const rest = right ? queue.slice(1) : [...queue.slice(1), question]
@@ -319,12 +405,13 @@ function Words({ step, lang, nextLabel, exam, known, staging, onAnswer, onNext }
   return (
     <>
       <p ref={asked} className="prompt" tabIndex={-1}>
-        {way === 'from' ? 'Que veut dire ce mot ?' : 'Comment dit-on ?'}
+        {heard ? 'Que veut dire le mot que vous entendez ?' : way === 'from' ? 'Que veut dire ce mot ?' : 'Comment dit-on ?'}
         {!exam && <span className="muted">{queue.length > 1 ? ` Encore ${queue.length} mots.` : ' Dernier mot.'}</span>}
       </p>
       <div className="zone">
-        <p className="sentence" lang={way === 'from' ? lang : undefined}>{way === 'from' ? word.text : word.translation}</p>
-        {way === 'from' && !chosen && <Listen text={word.text} lang={lang} brief />}
+        {!heard && <p className="sentence" lang={way === 'from' ? lang : undefined}>{way === 'from' ? word.text : word.translation}</p>}
+        {way === 'from' && !chosen && <Listen text={word.text} lang={lang} brief onFail={() => setRead(question)} />}
+        {heard && <button type="button" className="link" onClick={() => { setRead(question); asked.current?.focus({ preventScroll: true }) }}>Lire le mot</button>}
       </div>
       {chosen ? (
         <Verdict
@@ -567,6 +654,7 @@ const VIEWS: { [T in Step['type']]: ComponentType<StepProps<StepOf<T>>> } = {
   'gap-choice': GapChoice,
   dialogue: Dialogue,
   words: Words,
+  listening: Listening,
   'chess-explanation': ChessExplanation,
   'chess-squares': ChessSquares,
   'chess-line': ChessLine,

@@ -1,4 +1,4 @@
-import { chaptersOf } from '@opentrame/progress'
+import { chaptersOf, nextQuestion, type PlacementAnswer } from '@opentrame/progress'
 import { checkCourse, published } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -26,11 +26,22 @@ for (const [id, story] of Object.entries(STORIES))
       for (const id of skill.requires) if (path.includes(id)) assert.ok(path.indexOf(id) < path.indexOf(skill.id), `${skill.id} comes before ${id}`)
 
     const dialogues = content.lessons.flatMap((l) => l.steps.flatMap((s) => (s.type === 'dialogue' ? [{ key: `${l.id}/${s.id}`, lesson: l.id, lines: s.lines }] : [])))
-    assert.deepEqual(Object.keys(story.scenes).toSorted(), dialogues.map((d) => d.key).toSorted(), 'one scene per dialogue')
-    assert.deepEqual(Object.keys(story.next).toSorted(), [...new Set(dialogues.map((d) => d.lesson))].toSorted(), 'one sentence after each lesson with a dialogue')
+    const heard = content.lessons.flatMap((l) => l.steps.flatMap((s) => (s.type === 'listening' ? [{ key: `${l.id}/${s.id}`, lesson: l.id, speaker: s.speaker }] : [])))
+    assert.deepEqual(Object.keys(story.scenes).filter((key) => !heard.some((h) => h.key === key)).toSorted(), dialogues.map((d) => d.key).toSorted(), 'one scene per dialogue')
+    assert.deepEqual(Object.keys(story.next).toSorted(), [...new Set([...dialogues, ...heard].map((d) => d.lesson))].toSorted(), 'one sentence after each lesson with a dialogue or something to hear')
+    for (const h of heard) if (h.speaker) assert.ok(story.cast[h.speaker] ?? story.cast[h.key], `no face for ${h.speaker} in ${h.key}`)
     for (const d of dialogues)
       for (const line of d.lines) if (line.kind === 'said') assert.ok(story.cast[line.speaker] ?? story.cast[d.key], `no face for ${line.speaker} in ${d.key}`)
     for (const who of [story.intro.who, ...Object.values(story.episodes).map((e) => e.who)]) assert.ok(story.cast[who], `no face for ${who}`)
+
+    /* « Je connais déjà », for every skill: no question needs a voice. */
+    for (const { id: only } of content.course.skills) {
+      const answers: PlacementAnswer[] = []
+      for (let q = nextQuestion(content, answers, only); q; q = nextQuestion(content, answers, only)) {
+        assert.notEqual(content.lessons.find((l) => l.id === q.lessonId)!.steps.find((s) => s.id === q.stepId)!.type, 'listening')
+        answers.push({ ...q, correct: true })
+      }
+    }
 
     const stepOf = (at: { lesson: string; step: string }) => content.lessons.find((l) => l.id === at.lesson)?.steps.find((step) => step.id === at.step)
     const shown = stepOf(story.tour)

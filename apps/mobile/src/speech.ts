@@ -32,26 +32,35 @@ const browser: Device = {
 
 const device = Capacitor.isNativePlatform() ? registerPlugin<Device>('Speech') : 'speechSynthesis' in window ? browser : null
 
-/** The voice of the phone for a language. Null: no voice, so no button. */
-export function useSpeech(lang: string | undefined): Speech | null {
-  const [voice, setVoice] = useState<string | null>(null)
+/** An engine that does not answer must not block a listening exercise. */
+const PATIENCE_MS = 3000
+
+/** The voice of the phone for a language. Null: no voice, so no button. Undefined while the phone looks for one. */
+export function useSpeech(lang: string | undefined): Speech | null | undefined {
+  const [voice, setVoice] = useState<string | null | undefined>(device && lang ? undefined : null)
   useEffect(() => {
     if (!device || !lang) return
     let current = true
+    const none = () => current && setVoice((v) => v ?? null)
+    const timer = setTimeout(none, PATIENCE_MS)
     const look = () => {
       if (document.visibilityState === 'hidden') return
-      device.voices({ lang }).then(({ voices }) => current && setVoice(pickVoice(voices, lang)?.name ?? null), console.error)
+      device.voices({ lang }).then(({ voices }) => current && setVoice(pickVoice(voices, lang)?.name ?? null), (e: unknown) => {
+        console.error(e)
+        none()
+      })
     }
     look()
     /* Someone may come back from the settings with a new voice. */
     document.addEventListener('visibilitychange', look)
     return () => {
       current = false
+      clearTimeout(timer)
       document.removeEventListener('visibilitychange', look)
     }
   }, [lang])
   return useMemo(
-    () => (device && lang && voice ? { say: (text) => device.speak({ text, voice }), stop: () => void device.stop().catch(console.error) } : null),
+    () => (device && lang && voice ? { say: (text) => device.speak({ text, voice }), stop: () => void device.stop().catch(console.error) } : voice === undefined ? undefined : null),
     [lang, voice],
   )
 }

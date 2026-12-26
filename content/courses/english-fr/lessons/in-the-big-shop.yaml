@@ -1,0 +1,95 @@
+schema: 1
+id: in-the-big-shop
+title: Au grand magasin
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sale-words
+    type: explanation
+    text: Au Royaume-Uni, in the sale veut dire « en solde ». Aux États-Unis, on entend plutôt on
+      sale. Et half price, c’est « à moitié prix ». Le reste de l’annonce dit quoi, et où.
+    examples:
+      - text: These shoes are in the sale.
+        translation: Ces chaussures sont en solde.
+      - text: Everything is half price today.
+        translation: Tout est à moitié prix aujourd’hui.
+
+  - id: which-floor
+    type: listening
+    context: Vous cherchez un sac à dos dans un grand magasin de Bristol. Une annonce passe.
+    text: Bags and suitcases are on the second floor.
+    translation: Les sacs et les valises sont au deuxième étage.
+    question: À quel étage sont les sacs ?
+    options:
+      - text: Au cinquième étage
+        feedback: Cinquième, ce serait fifth. L’annonce dit second, « deuxième ».
+      - text: Au deuxième étage
+        correct: true
+        feedback: "On the second floor : au deuxième. Aux États-Unis, ce serait notre premier étage."
+      - text: Au dixième étage
+        feedback: Dixième, ce serait tenth. L’annonce dit second, « deuxième ».
+
+  - id: half-price
+    type: listening
+    context: Tout le monde se tourne vers un rayon.
+    text: Today, all jumpers are half price.
+    translation: Aujourd’hui, tous les pulls sont à moitié prix.
+    question: Qu’est-ce qui est moins cher aujourd’hui ?
+    options:
+      - text: Les pulls
+        correct: true
+        feedback: Jumpers, les pulls, et half price, à moitié prix.
+      - text: Les chaussures
+        feedback: Les chaussures, ce sont les shoes. L’annonce parle de jumpers, les pulls.
+      - text: Les valises
+        feedback: Les valises, ce sont les suitcases. L’annonce parle de jumpers, les pulls.
+
+  - id: black-bag
+    type: listening
+    context: Au deuxième étage, une vendeuse compare deux sacs pour un client.
+    speaker: Vendeuse
+    text: The black bag is cheaper than the blue one, but it’s smaller.
+    translation: Le sac noir est moins cher que le bleu, mais il est plus petit.
+    question: Comment est le sac noir ?
+    options:
+      - text: Plus cher et plus grand
+        feedback: C’est le contraire. Cheaper, moins cher, et smaller, plus petit.
+      - text: Moins cher et plus grand
+        feedback: "Moins cher, oui. Mais après but, elle dit smaller : plus petit."
+      - text: Moins cher et plus petit
+        correct: true
+        feedback: Cheaper pour le prix, smaller pour la taille.
+
+  - id: which-colour
+    type: listening
+    context: Elle se tourne vers vous.
+    speaker: Vendeuse
+    text: Hello! What colour would you like?
+    translation: Bonjour ! Quelle couleur voulez-vous ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: It’s too small.
+        feedback: "C’est une taille. Elle demande what colour, « quelle couleur » : black, please."
+      - text: Black, please.
+        correct: true
+        feedback: What colour demande une couleur, et please suffit pour la politesse.
+      - text: Just one, please.
+        feedback: "C’est un nombre. Elle demande what colour, « quelle couleur » : black, please."
+
+  - id: closing-soon
+    type: listening
+    context: Pendant que vous réfléchissez, une dernière annonce passe.
+    text: The shop closes in ten minutes.
+    translation: Le magasin ferme dans dix minutes.
+    question: Combien de temps vous reste-t-il ?
+    options:
+      - text: Dix minutes
+        correct: true
+        feedback: "In ten minutes : dans dix minutes."
+      - text: Vingt minutes
+        feedback: Vingt, c’est twenty. L’annonce dit ten minutes, dix minutes.
+      - text: Une heure
+        feedback: Une heure, c’est an hour. L’annonce dit ten minutes, dix minutes.
