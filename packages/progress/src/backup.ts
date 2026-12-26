@@ -23,6 +23,8 @@ const profile = z.object({
   ratings: z.array(ratingSchema).default([]),
   /** Themes the learner finds hard, by course. */
   focus: z.record(z.string(), z.array(z.string())).default({}),
+  /** A skill of the chapter chosen last, by course. */
+  chapter: z.record(z.string(), z.string()).default({}),
 })
 const backup = z.object({ format: z.literal('opentrame-progress'), version: z.literal(1), attempts: z.array(attempt), profile })
 
@@ -55,6 +57,7 @@ export function mergeBackup(
       active: here.profile.active ?? file.profile.active,
       starts: { ...file.profile.starts, ...here.profile.starts },
       focus: { ...file.profile.focus, ...here.profile.focus },
+      chapter: { ...file.profile.chapter, ...here.profile.chapter },
       ratings: [...here.profile.ratings, ...file.profile.ratings.filter((r) => !rated.has(r.id))],
     },
   }

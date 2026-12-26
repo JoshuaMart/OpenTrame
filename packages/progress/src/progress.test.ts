@@ -1,7 +1,7 @@
 import type { Course, Lesson } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { dayNumber, localIso, masteredHistory, nextActivity, skillProgress, type Attempt, type CourseContent } from './index.ts'
+import { dayNumber, localIso, masteredHistory, nextSession, skillProgress, type Attempt, type CourseContent } from './index.ts'
 
 let n = 0
 const answer = (day: string, correct = true, more: Partial<Attempt> = {}): Attempt => ({
@@ -56,6 +56,7 @@ const content: CourseContent = {
     lesson('lc', [exercise('z1')]),
   ],
 }
+const nextActivity = (c: CourseContent, attempts: Attempt[], today: string, start?: string) => nextSession(c, attempts, today, { start })[0]
 const next = (attempts: Attempt[], today: string, start?: string) => {
   const a = nextActivity(content, attempts, today, start)!
   return [a.type, a.reason.kind, a.skillId, a.steps.map((s) => s.stepId).join(' ')]
@@ -74,8 +75,8 @@ test('an interrupted lesson goes on where it stopped', () => {
   assert.deepEqual(next([answer(D1), answer(D1, true, { stepId: 'x2' })], D1), ['lesson', 'unfinished', 'a', 't2 x3'])
 })
 test('a lesson done without mistake leads to the next skill, not to the same one again', () => assert.deepEqual(next(all(D1), D1).slice(0, 3), ['lesson', 'next', 'b']))
-test('a lesson with a mistake is practised again', () => assert.deepEqual(next([...all(D1).slice(0, 2), answer(D1, false, { stepId: 'x3' })], D1).slice(0, 3), ['review', 'fragile', 'a']))
-test('a due review comes first, oldest exercises first', () => assert.deepEqual(next(all(D1), D2), ['review', 'due', 'a', 'x1 x2 x3']))
+test('a lesson with a mistake is not asked again at once: it comes back tomorrow', () => assert.deepEqual(next([...all(D1).slice(0, 2), answer(D1, false, { stepId: 'x3' })], D1).slice(0, 3), ['lesson', 'next', 'b']))
+test('a due review comes first, oldest exercises first', () => assert.deepEqual(next(all(D1), D2), ['review', 'due', 'a', 'x1 x2']))
 test('a due review only asks what was already seen', () => assert.equal(next([answer(D1)], D2)[3], 'x1'))
 test('nothing due: practice stays possible', () => {
   const one = { ...content, course: { ...content.course, skills: [content.course.skills[0]!] } }

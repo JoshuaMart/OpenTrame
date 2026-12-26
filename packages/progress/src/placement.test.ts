@@ -1,7 +1,7 @@
 import type { Course, Lesson } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { MAX_QUESTIONS, mergeBackup, nextActivity, nextQuestion, placementResult, readBackup, writeBackup, type Attempt, type CourseContent, type PlacementAnswer } from './index.ts'
+import { MAX_QUESTIONS, mergeBackup, nextQuestion, nextSession, placementResult, readBackup, writeBackup, type Attempt, type CourseContent, type PlacementAnswer } from './index.ts'
 
 const make = (ids: string[], exercises = 3): CourseContent => ({
   course: { id: 'c', skills: ids.map((id) => ({ id, requires: [] as string[], lessons: [`l-${id}`] })) } as Course,
@@ -18,6 +18,7 @@ function run(content: CourseContent, known: string[], only?: string) {
 }
 const toAttempts = (answers: PlacementAnswer[], day = '2026-12-01'): Attempt[] =>
   answers.map((a, i) => ({ ...a, id: `${day}-${i}`, courseId: 'c', answer: '', assisted: false, retry: false, source: 'placement', at: `${day}T10:00:${String(i).padStart(2, '0')}.000+01:00` }))
+const nextActivity = (content: CourseContent, attempts: Attempt[], day: string, start?: string, focus?: string[]) => nextSession(content, attempts, day, { start, focus })[0]
 const small = make(['a', 'b', 'c'])
 
 test('a small course is tested entirely, whatever the answers', () => {
@@ -103,17 +104,17 @@ test('the second lesson of a skill is not called unfinished', () => {
   assert.equal(nextActivity(two, done.slice(1), '2026-12-01')!.reason.kind, 'unfinished')
 })
 
-const profile = { followed: ['c'], active: 'c', starts: { c: 'a' }, ratings: [], focus: {} }
+const profile = { followed: ['c'], active: 'c', starts: { c: 'a' }, ratings: [], focus: {}, chapter: {} }
 test('a backup can be read again, and imported twice without effect', () => {
   const attempts = toAttempts(run(small, ['a']).answers)
   const file = readBackup(writeBackup(attempts, profile))!
   assert.deepEqual(file.attempts.map((a) => a.id), attempts.map((a) => a.id))
-  assert.equal(mergeBackup({ attempts: [], profile: { followed: [], active: null, starts: {}, ratings: [], focus: {} } }, file).added.length, attempts.length)
+  assert.equal(mergeBackup({ attempts: [], profile: { followed: [], active: null, starts: {}, ratings: [], focus: {}, chapter: {} } }, file).added.length, attempts.length)
   assert.equal(mergeBackup({ attempts, profile }, file).added.length, 0)
 })
 test('importing keeps what is on the device', () => {
-  const merged = mergeBackup({ attempts: [], profile: { followed: ['d'], active: 'd', starts: { c: 'b' }, ratings: [], focus: {} } }, { attempts: [], profile })
-  assert.deepEqual(merged.profile, { followed: ['d', 'c'], active: 'd', starts: { c: 'b' }, ratings: [], focus: {} })
+  const merged = mergeBackup({ attempts: [], profile: { followed: ['d'], active: 'd', starts: { c: 'b' }, ratings: [], focus: {}, chapter: {} } }, { attempts: [], profile })
+  assert.deepEqual(merged.profile, { followed: ['d', 'c'], active: 'd', starts: { c: 'b' }, ratings: [], focus: {}, chapter: {} })
 })
 test('any other file is refused', () => {
   for (const text of ['', 'bonjour', '{}', '[]', '{"format":"opentrame-progress","version":2,"attempts":[],"profile":{}}', writeBackup([{ at: 'hier' } as Attempt], profile)])
