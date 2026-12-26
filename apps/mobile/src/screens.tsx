@@ -1,5 +1,5 @@
 import {
-  canAssess, chapterOf, chaptersOf, chapterSteps, courseProgress, dayNumber, dayOf, masteredHistory, ratingHistory, ratingOnLine,
+  canAssess, chapterOf, chaptersOf, chapterSteps, checkpointOf, checkpointSession, courseProgress, dayNumber, dayOf, masteredHistory, ratingHistory, ratingOnLine, stagesOf,
   type Activity, type Chapter, type ChapterStep, type CourseContent,
 } from '@opentrame/progress'
 import { isExercise } from '@opentrame/schema'
@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { contentOf, courses, go, type AppState } from './app.ts'
 import { Welcome } from './onboarding.tsx'
 import { episodeOf, introOf, nextOf, pitchOf, sceneIn } from './staging.ts'
-import { explain, plural, shortDate } from './words.ts'
+import { explain, LEVEL_NAMES, plural, shortDate } from './words.ts'
 
 export function Title({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null)
@@ -112,6 +112,28 @@ export function CourseLine({ content, app }: { content: CourseContent; app: AppS
   return <Line days={days} line={line} today={app.day} goal={course.metric === 'rating' && !rating ? plural(line.total, 'notion') : course.goal} />
 }
 
+/** « Niveau A1 », or what the course aims at when it has no levels. */
+export const stageName = ({ course }: CourseContent, level: Chapter['level']) =>
+  level ? `Niveau ${level}` : course.metric === 'rating' ? `De ${course.rating.start} à ${course.rating.target} Elo` : null
+export const stageReview = (level: Chapter['level']) => (level ? `Révision du niveau ${level}` : 'Révision du cours')
+export const LevelMark = ({ content, skillId }: { content: CourseContent; skillId: string }) => {
+  const level = content.course.skills.find((s) => s.id === skillId)?.level
+  return level ? <span className="level"><span className="hidden">Niveau </span>{level}</span> : null
+}
+
+/** The chapter an activity belongs to. A review of a whole stage belongs to its last chapter. */
+export const chapterFor = (content: CourseContent, { reason, skillId }: Activity) =>
+  (reason.kind === 'checkpoint' ? chaptersOf(content).find((c) => c.id === reason.chapter) : chapterOf(content, skillId))!
+
+/** What the activity is called everywhere: in the path, during it, and after it. */
+export function nameOf(content: CourseContent, part: Activity): string {
+  const { reason } = part
+  const chapter = chapterFor(content, part)
+  if (reason.kind === 'checkpoint') return reason.stage ? stageReview(chapter.level) : `Révision de l’épisode ${episodeOf(content, chapter).number}`
+  if (part.type === 'lesson') return lessonTitle(content, part.steps[0]!.lessonId)
+  return reason.kind === 'due' ? 'Révision du jour' : 'Un peu d’entraînement'
+}
+
 const lessonTitle = ({ lessons }: CourseContent, id: string) => lessons.find((l) => l.id === id)!.title
 
 export function chapterSummary(content: CourseContent, app: AppState, chapter: Chapter) {
@@ -165,74 +187,140 @@ function waiting(content: CourseContent, app: AppState, chapter: Chapter) {
   return { episode, scene: sceneIn(content, left) ?? episode, text: (left.length && done && nextOf(content, done.lessonId)) || episode.text }
 }
 
-/** Where the learner is in the whole course, what to do now, then the path. */
+/** Below this share of its skills with a lesson, a level is barely started. */
+const DRAFT = 0.25
+
+/** What a level still misses. The end of its lessons is not the end of the level. */
+function missing({ course, planned }: CourseContent, level: Chapter['level']) {
+  const ready = course.skills.filter((s) => s.level === level).length
+  const total = ready + ((level && planned?.[level]) || 0)
+  return { ready, total, draft: ready / total < DRAFT }
+}
+
+/** Where the learner is in the level, what to do now, then the whole path. */
 export function Home({ app }: { app: AppState }) {
   const content = app.active
   if (!content) return <Welcome app={app} />
   const { course } = content
   const parts = app.next(content)
   const main = parts.at(-1)
-  const chapters = chaptersOf(content)
-  const chapter = chapterOf(content, main?.skillId ?? course.skills[0]!.id)!
+  const stages = stagesOf(content).map((stage) => {
+    const chapters = stage.chapters.map((c) => ({ chapter: c, episode: episodeOf(content, c), review: checkpointOf(content, app.attempts, c.id), ...chapterSummary(content, app, c) }))
+    return { ...stage, chapters, done: chapters.reduce((n, c) => n + c.done, 0), total: chapters.reduce((n, c) => n + c.line.total, 0) }
+  })
+  const all = stages.flatMap((s) => s.chapters)
+  const done = stages.reduce((n, s) => n + s.done, 0)
+  const total = stages.reduce((n, s) => n + s.total, 0)
+  const chapter = main ? chapterFor(content, main) : all[0]!.chapter
+  const stage = stages.find((s) => s.chapters.some((c) => c.chapter.id === chapter.id))!
   const { episode, scene, text } = waiting(content, app, chapter)
   const { steps } = chapterSummary(content, app, chapter)
-  const all = chapters.map((c) => ({ chapter: c, episode: episodeOf(content, c), ...chapterSummary(content, app, c) }))
-  const done = all.reduce((n, c) => n + c.done, 0)
-  const total = all.reduce((n, c) => n + c.line.total, 0)
   const lessonId = main?.type === 'lesson' ? main.steps[0]!.lessonId : undefined
+  const mixed = main?.reason.kind === 'checkpoint'
   const details = main ? programme(content, app, parts) : ''
-  const trail = (list: typeof all) => (
-    <ol className="trail">
-      {list.map((c) => {
-        const here = c.chapter.id === chapter.id && done < total
-        const finished = c.done === c.line.total
-        return (
-          <li key={c.chapter.id} className={here ? 'here' : finished ? 'finished' : undefined}>
-            <a href={`#chapter/${course.id}/${c.chapter.id}`} aria-current={here ? 'step' : undefined}>
-              <span className="face"><Portrait look={c.episode.look} />{finished && <i aria-hidden="true">✓</i>}</span>
-              <span>
-                {here && <em>Vous êtes ici</em>}
-                <b>{c.episode.number}. {c.episode.title}</b>
-                {c.episode.title !== c.chapter.title && <span>{c.chapter.title}</span>}
-                <small>{finished ? 'Terminé' : c.done ? `${c.done} sur ${plural(c.line.total, 'leçon')}` : plural(c.line.total, 'leçon')}</small>
-              </span>
-            </a>
-          </li>
-        )
-      })}
-    </ol>
-  )
-  const more = all.filter((c) => !c.chapter.main)
+  /* A review is never an obstacle: the next lessons can come first, and it stays in the path. */
+  const at = all.findIndex((c) => c.chapter.id === chapter.id)
+  const after = mixed ? [...all.slice(at + 1), ...all.slice(0, at)].find((c) => c.next) : undefined
+  const levels = stages.flatMap((s) => (s.level ? [{ level: s.level, ...missing(content, s.level) }] : []))
   return (
     <main className="page" key={course.id}>
       <CourseHeader content={content} />
       <div className="overall">
-        <progress max={total} value={done} aria-label="Leçons faites" />
-        <p>{plural(done, 'leçon faite', 'leçons faites')} sur {total}</p>
+        <p><b>{stageName(content, stage.level) ?? 'Tout le cours'}</b><span>{plural(stage.done, 'leçon faite', 'leçons faites')} sur {stage.total}</span></p>
+        <progress max={stage.total} value={stage.done} aria-label="Leçons faites" />
       </div>
       {main && (
         <section className="now">
           <Stage small {...scene} />
           <div>
-            <p className="ep">Épisode {episode.number} sur {chapters.length} · {episode.title}</p>
-            <Title key={main.steps[0]!.lessonId}>{lessonId ? lessonTitle(content, lessonId) : main.reason.kind === 'due' ? 'Révision du jour' : 'Un peu d’entraînement'}</Title>
+            <p className="ep">Épisode {episode.number} sur {all.length} · {episode.title}</p>
+            <Title key={main.steps[0]!.lessonId}>{nameOf(content, main)}</Title>
             {lessonId && (
-              <p className="place"><Steps steps={steps} now={lessonId} />Leçon {steps.findIndex((s) => s.lessonId === lessonId) + 1} sur {steps.length}</p>
+              <p className="place"><Steps steps={steps} now={lessonId} />Leçon {steps.findIndex((s) => s.lessonId === lessonId) + 1} sur {steps.length} <LevelMark content={content} skillId={main.skillId} /></p>
             )}
             {lessonId && text && <p>{text}</p>}
             {details && <p className="muted">{details}</p>}
             <button type="button" className="primary" onClick={() => app.begin(content, parts)}>
-              <span>{lessonId ? (done || main.reason.kind === 'unfinished' ? 'Continuer' : 'Commencer') : main.reason.kind === 'due' ? 'Réviser' : 'S’entraîner'}</span>
+              <span>{lessonId ? (done || main.reason.kind === 'unfinished' ? 'Continuer' : 'Commencer') : mixed || main.reason.kind === 'due' ? 'Réviser' : 'S’entraîner'}</span>
               <small>{plural(exercisesIn(content, parts), 'exercice')}</small>
             </button>
+            {after && <button type="button" className="link" onClick={() => app.follow(course.id, { chapter: after.chapter.id })}>Plus tard, passer à l’épisode {after.episode.number}</button>}
           </div>
         </section>
       )}
       <h2>Votre parcours</h2>
-      {trail(all.filter((c) => c.chapter.main))}
-      {more.length > 0 && <h2>Pour aller plus loin</h2>}
-      {more.length > 0 && trail(more)}
+      <p>{plural(done, 'leçon faite', 'leçons faites')} sur {total}.{levels.length > 0 && ' Les niveaux sont une estimation.'}</p>
+      {stages.map((s) => (
+        <section key={s.level ?? ''} className="stage-path">
+          {stageName(content, s.level) && (
+            <h3>
+              {stageName(content, s.level)}
+              <small>
+                {s.level && `${LEVEL_NAMES[s.level]}, `}{s.done === s.total ? 'toutes les leçons sont faites' : s.done ? `${s.done} sur ${plural(s.total, 'leçon')}` : plural(s.total, 'leçon')}
+                {s.level && missing(content, s.level).draft && '. En construction'}
+              </small>
+            </h3>
+          )}
+          <ol className="trail">
+            {s.chapters.flatMap((c) => {
+              const here = c.chapter.id === chapter.id && done < total && !mixed
+              const finished = c.done === c.line.total
+              const { review } = c
+              const hereToo = mixed && c.chapter.id === chapter.id
+              const row = (
+                <li key={c.chapter.id} className={here ? 'here' : finished ? 'finished' : undefined}>
+                  <a href={`#chapter/${course.id}/${c.chapter.id}`} aria-current={here ? 'step' : undefined}>
+                    <span className="face"><Portrait look={c.episode.look} />{finished && <i aria-hidden="true">✓</i>}</span>
+                    <span>
+                      {here && <em>Vous êtes ici</em>}
+                      <b>{c.episode.number}. {c.episode.title}</b>
+                      {c.episode.title !== c.chapter.title && <span>{c.chapter.title}</span>}
+                      <small>{finished ? 'Terminé' : c.done ? `${c.done} sur ${plural(c.line.total, 'leçon')}` : plural(c.line.total, 'leçon')}</small>
+                    </span>
+                  </a>
+                </li>
+              )
+              if (!review) return [row]
+              const about = (
+                <>
+                  <span className="face" aria-hidden="true">{review.state === 'done' ? '✓' : '↻'}</span>
+                  <span>
+                    {hereToo && <em>Vous êtes ici</em>}
+                    <b>{review.stage ? stageReview(s.level) : 'Révision'}</b>
+                    {review.state !== 'later' && <small>{review.state === 'done' ? 'Faite' : 'À faire'}</small>}
+                  </span>
+                </>
+              )
+              return [
+                row,
+                <li key={`${c.chapter.id}/review`} className={`review ${hereToo ? 'here' : review.state === 'done' ? 'finished' : ''}`}>
+                  {review.state === 'ready' ? (
+                    <button type="button" aria-current={hereToo ? 'step' : undefined} onClick={() => app.begin(content, checkpointSession(content, app.attempts, c.chapter.id))}>{about}</button>
+                  ) : (
+                    <p>{about}</p>
+                  )}
+                </li>,
+              ]
+            })}
+          </ol>
+        </section>
+      ))}
       {course.themes.length > 1 && <a className="link" href={`#focus/${course.id}`}>Travailler un thème en priorité</a>}
+      {(levels.length > 0 || course.metric === 'rating') && (
+        <details className="pause">
+          <summary>Que veut dire ce niveau ?</summary>
+          {levels.length > 0 ? (
+            <>
+              <p>L’auteur du cours a choisi le niveau de chaque leçon. Aucun professeur n’a encore vérifié ces choix.</p>
+              <p>Un épisode peut contenir des leçons plus faciles que son niveau, parce que la suite en a besoin.</p>
+              <p>Finir les leçons {levels[0]!.level} ne veut pas dire que vous avez le niveau {levels[0]!.level}. Il manque encore des leçons :</p>
+              <ul>{levels.map((l) => <li key={l.level}>{l.level} : {plural(l.ready, 'notion prête', 'notions prêtes')} sur {l.total}</li>)}</ul>
+            </>
+          ) : (
+            <p>Le cours est écrit pour les joueurs de cet Elo. Le finir ne garantit pas de l’atteindre.</p>
+          )}
+        </details>
+      )}
     </main>
   )
 }
@@ -303,7 +391,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
             <li key={c.id}>
               <button type="button" onClick={() => start(c)}>
                 <Portrait look={episodeOf(content, c).look} />
-                <span><b>{c.title}</b><small>{plural(chapterSteps(content, [], c).length, 'leçon')}</small></span>
+                <span><b>{c.title}</b><small>{c.level && `${stageName(content, c.level)}, `}{plural(chapterSteps(content, [], c).length, 'leçon')}</small></span>
                 <u>Choisir</u>
               </button>
             </li>

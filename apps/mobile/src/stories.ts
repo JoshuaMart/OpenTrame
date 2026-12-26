@@ -81,10 +81,13 @@ const english: Story = {
   episodes: {
     'introduce-yourself': { title: 'Premières rencontres', place: 'party', who: 'Emma', text: 'Une soirée à Dublin, un nouveau voisin à Manchester, un premier cours à Londres : tout le monde va vous demander qui vous êtes.' },
     'getting-around': { title: 'Sur la route', place: 'street', who: 'ask-the-way/find-museum', text: 'Vous cherchez un musée, puis le bon bus, puis le train de York. Il va falloir arrêter des gens dans la rue.' },
+    'frequency-adverbs': { title: 'Petites habitudes', place: 'cafe', who: 'Kenji', line: 'I always drink tea in the morning.', text: 'Kenji boit toujours du thé, et jamais de café. Pour parler de vos habitudes, il vous reste à savoir où placer « always » et « never ».' },
     'hotel-airport': { title: 'La valise perdue', place: 'hotel', who: 'at-the-hotel/check-in', text: 'L’hôtel n’a pas d’eau chaude, et l’avion pour Dublin décolle demain. Votre valise, elle, a d’autres projets.' },
     'cafe-restaurant': { title: 'À table', place: 'cafe', who: 'at-the-cafe/order-coffee', text: 'Un café à Londres, puis un dîner avec un ami. Vous commandez du poulet, et c’est un poisson qui arrive.' },
     shopping: { title: 'Bonnes affaires', place: 'market', who: 'at-the-market/buy-fruit', text: 'Un pull trop petit, des melons à Bristol, un chargeur qui ne marche pas. Vous allez devoir demander, comparer et vous faire rembourser.' },
     'weekend-and-plans': { title: 'La vie d’ici', place: 'office', who: 'Ben', text: 'Vous avez maintenant des collègues et des voisins, et ils sont curieux. Lundi matin, ils veulent savoir ce que vous avez fait de votre week-end.' },
+    'present-perfect': { title: 'Ça vous est déjà arrivé ?', place: 'street', who: 'Grace', line: 'Have you ever been to Rome?', text: 'Grace rentre de Rome et vous demande si vous connaissez la ville. Pour parler d’une expérience sans dire quand, l’anglais utilise « have ».' },
+    'degree-adverbs': { title: 'Trop ou pas assez', place: 'cafe', who: 'Liam', line: 'It’s too hot. I can’t drink it!', text: 'Liam trouve son café trop chaud et la salle trop bruyante. Vous allez apprendre à dire comment, à quel point, et où mettre ces mots dans la phrase.' },
     'since-for-ago': { title: 'Depuis quand ?', place: 'street', who: 'Grace', line: 'How long have you lived here?', text: 'Grace vous demande depuis combien de temps vous habitez là. En anglais, « depuis » se dit de deux façons.' },
     'still-already-yet': { title: 'Toujours, déjà, pas encore', place: 'office', who: 'Sarah', line: 'Do you always work so late?', text: 'Il est tard, et Sarah vous trouve encore au bureau. « Encore », « déjà », « toujours » : elle les utilise à longueur de journée.' },
   },

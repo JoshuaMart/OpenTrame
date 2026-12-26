@@ -20,6 +20,11 @@ for (const [id, story] of Object.entries(STORIES))
     const chapters = chaptersOf(content).map((c) => c.id)
     assert.deepEqual(Object.keys(story.episodes).toSorted(), chapters.toSorted(), 'one episode per chapter')
 
+    /* Chapters are sorted by level. A level given too low would put a rule after the lesson that needs it. */
+    const path = chaptersOf(content).flatMap((c) => c.skills)
+    for (const skill of content.course.skills)
+      for (const id of skill.requires) if (path.includes(id)) assert.ok(path.indexOf(id) < path.indexOf(skill.id), `${skill.id} comes before ${id}`)
+
     const dialogues = content.lessons.flatMap((l) => l.steps.flatMap((s) => (s.type === 'dialogue' ? [{ key: `${l.id}/${s.id}`, lesson: l.id, lines: s.lines }] : [])))
     assert.deepEqual(Object.keys(story.scenes).toSorted(), dialogues.map((d) => d.key).toSorted(), 'one scene per dialogue')
     assert.deepEqual(Object.keys(story.next).toSorted(), [...new Set(dialogues.map((d) => d.lesson))].toSorted(), 'one sentence after each lesson with a dialogue')

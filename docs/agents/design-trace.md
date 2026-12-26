@@ -96,9 +96,12 @@ La maquette les charge depuis Google Fonts. L’application doit les inclure pou
 | 0 | « Par quoi commencer ? » et une bannière par cours |
 | 1 ou plus | Le cours actif : son nom, les leçons faites, la leçon du moment dans sa scène, puis le parcours. Les autres cours sont dans l’onglet « Cours » |
 
-- **Trois jauges, un seul jaune :** le cours entier (`progress`), l’épisode (`Steps`, un point par leçon), la séance (`progress.session`). Elles comptent des leçons ou des exercices, jamais des notions.
+- **Trois jauges, un seul jaune :** l’étape (`progress`), l’épisode (`Steps`, un point par leçon), la séance (`progress.session`). Elles comptent des leçons ou des exercices, jamais des notions.
 - Les traits plein, tireté et fin restent réservés aux notions.
 - Dans le parcours, la ligne entre deux épisodes est jaune quand le premier est terminé.
+- La jauge du haut suit l’**étape** en cours, pas le cours entier. Le total est écrit sous « Votre parcours ».
+- Une révision du parcours est un petit rond : ↻ avant, ✓ après.
+- Le niveau d’une leçon est une étiquette grise. Le jaune reste réservé à l’avancement.
 
 Un cours jamais commencé n’affiche ni date ni progression passée.
 

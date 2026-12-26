@@ -1,8 +1,8 @@
-import { canAssess, chapterOf, chaptersOf, courseProgress, lessonActivity, type CourseContent } from '@opentrame/progress'
+import { canAssess, chapterOf, chaptersOf, checkpointOf, checkpointSession, courseProgress, lessonActivity, type CourseContent } from '@opentrame/progress'
 import { Stage } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, type AppState } from './app.ts'
-import { chapterSummary, Home, Steps, Title } from './screens.tsx'
+import { chapterSummary, Home, LevelMark, stageName, stageReview, Steps, Title } from './screens.tsx'
 import { episodeOf } from './staging.ts'
 import { plural, whenIs } from './words.ts'
 
@@ -27,6 +27,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
   const episode = episodeOf(content, chapter)
   const progress = courseProgress(content, app.attempts)
   const focus = app.profile.focus[courseId] ?? []
+  const review = checkpointOf(content, app.attempts, chapter.id)
 
   /** The chapter becomes the current one: the home screen and the next sessions follow it. */
   const goOn = () => {
@@ -39,7 +40,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
       <Stage small place={episode.place} look={episode.look} bubble={episode.bubble} />
       <div className="page">
       <a className="link" href="#">Tout le parcours</a>
-      <p className="ep">{course.title} · Épisode {episode.number} sur {chaptersOf(content).length}</p>
+      <p className="ep">{stageName(content, chapter.level) ?? course.title} · Épisode {episode.number} sur {chaptersOf(content).length}</p>
       <Title>{episode.title}</Title>
       {episode.title !== chapter.title && <p className="lead">{chapter.title}</p>}
       <p className="place"><Steps steps={steps} now={next} />{done === steps.length ? 'Toutes les leçons sont faites' : `${plural(done, 'leçon faite', 'leçons faites')} sur ${steps.length}`}</p>
@@ -55,7 +56,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
           return (
             <li key={lessonId} className={state}>
               <button type="button" className="step" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? undefined : lessonId)}>
-                <b>{title}</b>
+                <b>{title} <LevelMark content={content} skillId={id} /></b>
                 <small>
                   {kindOf(content, lessonId)} {state === 'unseen' ? (lessonId === next ? 'à faire maintenant' : 'à faire') : kindOf(content, lessonId) === 'Leçon' ? 'faite' : 'fait'}
                   {state !== 'unseen' && p.due && `, à revoir ${whenIs(p.due, app.day)}`}
@@ -77,6 +78,17 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
             </li>
           )
         })}
+        {review && (
+          <li className={`review ${review.state}`}>
+            <div className="step">
+              <b>{review.stage ? stageReview(chapter.level) : 'Révision de l’épisode'}</b>
+              <small>{review.state === 'done' ? 'Faite' : review.state === 'ready' ? 'À faire' : review.stage ? `Après les leçons ${chapter.level ? 'du niveau' : 'du cours'}` : 'Après les leçons de l’épisode'}</small>
+            </div>
+            {review.state === 'ready' && (
+              <div className="detail"><button type="button" className="primary" onClick={() => app.begin(content, checkpointSession(content, app.attempts, chapter.id))}>Réviser</button></div>
+            )}
+          </li>
+        )}
       </ol>
       </div>
     </main>

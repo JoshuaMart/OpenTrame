@@ -54,7 +54,7 @@ Un cours sans histoire fonctionne aussi, avec des personnages choisis automatiqu
 
 - **En anglais,** un but est une situation : se présenter, prendre le train, commander au restaurant. Le chapitre contient les règles utiles, puis les dialogues qui s’en servent.
 - **Aux échecs,** chaque notion est un chapitre.
-- Les notions qui ne servent à aucune situation sont dans « Pour aller plus loin », par thème.
+- Les notions qui ne servent à aucune situation ont leurs propres épisodes, par thème, à la fin de leur niveau.
 
 Dans « Apprendre », une suite de points montre les leçons de l’épisode en cours. Chaque leçon en remplit un. Le parcours complet est juste en dessous, avec « Vous êtes ici ».
 
@@ -80,6 +80,20 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 - **On change de cours à un seul endroit :** l’onglet « Cours ». « Changer », en haut de l’écran, y mène.
 - **La même position partout :** « Épisode 2 sur 8, leçon 4 sur 8 », sur l’écran, pendant la leçon et à la fin.
 - Une raison n’est donnée que si la leçon proposée n’est pas simplement la suivante.
+
+## Les niveaux et les révisions
+
+**Décidé** (D31) : le parcours suit les niveaux. Les règles exactes sont proposées.
+
+| Cours | Étapes |
+|---|---|
+| Anglais | A1 (3 épisodes), A2 (6 épisodes), B1 (2 épisodes, en construction) |
+| Échecs | De 500 à 800 Elo (5 épisodes) |
+
+- **Chaque leçon d’anglais affiche son niveau.** Les épisodes vont du plus facile au plus difficile.
+- **Un épisode se termine par une révision** qui mélange ses notions. Le dernier d’un niveau se termine par la révision de tout le niveau, dix questions au plus.
+- **Rien n’est bloqué.** On peut passer une révision : elle reste dans le parcours et revient plus tard.
+- **Finir les leçons A1 ne veut pas dire « avoir le niveau A1 ».** Il manque des leçons, et l’application ne fait travailler ni l’écoute ni l’oral. Aucun professeur n’a vérifié les niveaux. L’application le dit.
 
 ## Règles importantes
 

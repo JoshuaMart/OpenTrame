@@ -1,6 +1,10 @@
 import { dayNumber, type Rating, type Reason } from '@opentrame/progress'
+import type { Level } from '@opentrame/schema'
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`
+
+/** Everyday words next to the letters, for those who never met them. */
+export const LEVEL_NAMES: Record<Level, string> = { A1: 'Débutant', A2: 'Élémentaire', B1: 'Intermédiaire', B2: 'Intermédiaire avancé' }
 
 export const SITES: Record<Rating['site'], string> = { 'chess.com': 'Chess.com', lichess: 'Lichess', federation: 'FFE ou FIDE', other: 'Autre site' }
 export const SPEEDS: Record<Rating['speed'], string> = { rapid: 'Rapide', blitz: 'Blitz', bullet: 'Bullet', classical: 'Lente' }
@@ -45,6 +49,8 @@ export function explain(reason: Reason, today: string, titleOf: (skillId: string
       return 'C’est la leçon suivante.'
     case 'practice':
       return `Vous n’avez rien à revoir avant ${whenIs(reason.due, today)}, mais vous pouvez vous entraîner.`
+    case 'checkpoint':
+      return reason.stage ? 'Des questions prises un peu partout dans ce que vous avez appris.' : 'Quelques questions mélangées, pour vérifier ce qui reste.'
     case 'chosen':
       return 'Vous avez choisi cette leçon.'
   }

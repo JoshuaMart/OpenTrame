@@ -1,8 +1,8 @@
-import { canAssess, chaptersOf, courseProgress, estimateLevel, lastTest, dayOf, type CourseContent } from '@opentrame/progress'
+import { canAssess, courseProgress, dayOf, dueReviews, estimateLevel, lastTest, stagesOf, type CourseContent } from '@opentrame/progress'
 import { MiniLine, STATE_NAMES, StateMark } from '@opentrame/ui'
 import type { AppState } from './app.ts'
 import { Welcome } from './onboarding.tsx'
-import { CourseHeader, CourseLine, exercisesIn, summary, Title } from './screens.tsx'
+import { CourseHeader, CourseLine, exercisesIn, stageName, summary, Title } from './screens.tsx'
 import { episodeOf } from './staging.ts'
 import { plural, shortDate, sourceOf, whenIs } from './words.ts'
 
@@ -24,7 +24,7 @@ export function Progress({ app }: { app: AppState }) {
   const progress = courseProgress(content, app.attempts)
   const s = summary(content, app)
   const count = (state: keyof typeof MEANING) => [...progress.values()].filter((p) => p.state === state).length
-  const reviews = app.next(content).filter((p) => p.reason.kind === 'due')
+  const reviews = dueReviews(content, app.attempts, app.day)
 
   /* A skill failed at the quick test and never taught gets a lesson, not a review. */
   const met = new Set(app.attempts.filter((a) => a.courseId === course.id && (a.source !== 'placement' || a.correct)).map((a) => a.skillId))
@@ -94,7 +94,9 @@ export function Progress({ app }: { app: AppState }) {
 
       <h2>Notion par notion</h2>
       <div className="by-episode">
-        {chaptersOf(content).map((chapter) => {
+        {stagesOf(content).flatMap(({ level, chapters }) => [
+          level && <h3 key={level}>{stageName(content, level)}</h3>,
+          ...chapters.map((chapter) => {
           const skills = chapter.skills.map((id) => ({ title: course.skills.find((k) => k.id === id)!.title, ...progress.get(id)! }))
           const n = (state: string) => skills.filter((k) => k.state === state).length
           const episode = episodeOf(content, chapter)
@@ -114,7 +116,8 @@ export function Progress({ app }: { app: AppState }) {
               </ul>
             </details>
           )
-        })}
+          }),
+        ])}
       </div>
     </main>
   )

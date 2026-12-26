@@ -50,9 +50,9 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 
 - **`lessons: []` est une notion prévue.** Elle sert de plan aux auteurs. `published` la retire de l’application à la compilation : elle ne compte ni dans la progression, ni dans l’objectif.
 - `requires` ne cite que des notions placées **avant**, d’un niveau égal ou inférieur. Le contrôle le vérifie, il n’y a donc jamais de boucle. L’application ne bloque pas une notion pour autant.
-- `level` est une estimation de l’auteur. Ne pas l’afficher dans l’application avant la relecture d’un professeur.
+- `level` est une estimation de l’auteur. L’application l’affiche et s’en sert pour ordonner le parcours (D31) : elle dit que c’est une estimation, et qu’aucun professeur ne l’a vérifiée. Un niveau trop bas place la leçon trop tôt.
 - `cefrj` cite des formes proches du CEFR-J Grammar Profile. Ses niveaux disent où une forme **apparaît**, pas quand elle est maîtrisée. Garder la citation en tête de liste : c’est la condition d’utilisation.
-- Les chapitres de l’application viennent de `requires` et des leçons avec un `dialogue`, voir [Chapitres](./progression#chapitres). Un `requires` oublié envoie la règle dans « Pour aller plus loin ».
+- Les chapitres de l’application viennent de `requires` et des leçons avec un `dialogue`, voir [Chapitres](./progression#chapitres). Un `requires` oublié envoie la règle dans un épisode à part, à la fin de son niveau.
 - L’identifiant d’un thème ne change jamais non plus : les priorités y sont attachées.
 
 ## Règles non évidentes

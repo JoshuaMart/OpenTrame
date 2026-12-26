@@ -1,9 +1,9 @@
-import { chapterOf, courseProgress } from '@opentrame/progress'
+import { checkpointOf, courseProgress } from '@opentrame/progress'
 import type { Lesson } from '@opentrame/schema'
 import { Stage, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
 import { useRef, useState } from 'react'
 import { REPOSITORY, type AppState, type Session } from './app.ts'
-import { chapterSummary, Steps, Title } from './screens.tsx'
+import { chapterFor, chapterSummary, nameOf, Steps, Title } from './screens.tsx'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
 import { plural, whenIs } from './words.ts'
 
@@ -44,7 +44,8 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
 
   const id = `${lesson.id}/${step.id}`
   const isReview = place.part.type === 'review'
-  const chapter = chapterOf(content, place.part.skillId)!
+  const chapter = chapterFor(content, place.part)
+  const { level } = course.skills.find((s) => s.id === place.part.skillId)!
   const { steps } = chapterSummary(content, app, chapter)
   return (
     <main className="page doing">
@@ -56,7 +57,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
         </span>
       </div>
       <progress className="session" max={places.length} value={at} aria-hidden="true" />
-      <p className="ep">{isReview ? 'Révision' : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}`}</p>
+      <p className="ep">{isReview ? (place.part.reason.kind === 'checkpoint' ? nameOf(content, place.part) : 'Révision') : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}${level ? ` · ${level}` : ''}`}</p>
       <div className={step.type === 'dialogue' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
       <StepView
         key={id}
@@ -86,40 +87,42 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
   const { content, parts } = session
   const { course, lessons } = content
   const main = parts.at(-1)!
-  const chapter = chapterOf(content, main.skillId)!
+  const chapter = chapterFor(content, main)
+  const review = main.reason.kind === 'checkpoint' ? checkpointOf(content, app.attempts, chapter.id) : null
   const progress = courseProgress(content, app.attempts)
   const skills = [...new Set(parts.map((p) => p.skillId))].map((id) => ({ ...course.skills.find((s) => s.id === id)!, ...progress.get(id)! }))
   const { done, line, steps } = chapterSummary(content, app, chapter)
   const next = app.next(content)
   const following = next.at(-1)
-  const goesOn = following && (following.type === 'lesson' || following.reason.kind === 'due')
+  const goesOn = following && (following.type === 'lesson' || following.reason.kind === 'due' || following.reason.kind === 'checkpoint')
   const right = results.filter(Boolean).length
   const last = main.steps.at(-1)!.lessonId
   const episode = episodeOf(content, chapter)
   /* The story only goes on if the next lesson does: not after a lesson picked from another episode. */
-  const after = goesOn ? episodeOf(content, chapterOf(content, following.skillId)!).number - episode.number : -1
+  const after = goesOn ? episodeOf(content, chapterFor(content, following)).number - episode.number : -1
   const suite = main.type === 'lesson' && (after === 0 || after === 1) ? nextOf(content, last) : null
   return (
     <main>
       <Stage place={episode.place} look={episode.look} mood="grin" bubble={results.length ? cheerOf(content, 'ends', right / results.length) : null} />
       <div className="page">
-        <p className="ep">Épisode {episode.number} · {episode.title}</p>
+        <p className="ep">{main.reason.kind === 'checkpoint' ? nameOf(content, main) : `Épisode ${episode.number} · ${episode.title}`}</p>
         <Title>{main.type === 'review' ? 'Révision terminée' : done === line.total ? 'Épisode terminé' : 'Leçon terminée'}</Title>
         {main.type === 'lesson' && <p className="place"><Steps steps={steps} />{plural(done, 'leçon faite', 'leçons faites')} sur {line.total} dans cet épisode</p>}
         {main.type === 'lesson' && <p className="lead">{lessons.find((l) => l.id === last)!.title}</p>}
         {results.length > 0 && <p>{plural(right, 'bonne réponse', 'bonnes réponses')} sur {results.length} du premier coup{parts.length > 1 && main.type === 'lesson' && ', révisions comprises'}.</p>}
+        {review?.stage && review.state === 'done' && <p className="lead">Vous avez fait toutes les leçons {chapter.level ? `de niveau ${chapter.level}` : 'du cours'}.</p>}
         {suite && <p className="lead"><b>À suivre…</b> {suite}</p>}
         <div className="stack">
           {goesOn ? (
             <>
               <button type="button" className="primary" onClick={() => app.begin(content, next)}>
-                <span>{suite ? 'La suite' : 'Continuer'}</span>
-                <small>{lessons.find((l) => l.id === following.steps[0]!.lessonId)!.title}</small>
+                <span>{suite && following.type === 'lesson' ? 'La suite' : 'Continuer'}</span>
+                <small>{nameOf(content, following)}</small>
               </button>
               <a className="secondary" href="#">C’est tout pour aujourd’hui</a>
             </>
           ) : (
-            <a className="primary" href="#">Revenir à l’accueil</a>
+            <a className="primary" href="#">Revenir au parcours</a>
           )}
         </div>
         <h2>Ce que vous avez travaillé</h2>

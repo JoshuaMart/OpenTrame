@@ -61,12 +61,36 @@ Choisir un chapitre soi-même ne crée aucune réponse. On enregistre seulement 
 
 - Une notion dont une leçon contient un `dialogue` est un **but**. Son chapitre contient les notions de `requires`, en remontant toute la chaîne, puis elle-même.
 - Une notion n’est que dans un chapitre : le premier qui en a besoin.
-- Les autres notions sont groupées par thème (`main: false`, « Pour aller plus loin »).
+- Les autres notions sont groupées par thème **et par niveau**. Un groupe d’une seule notion porte son titre.
 - Un cours sans dialogue a un chapitre par notion.
 
 **Conséquence pour les cours :** ajouter un `dialogue` à une leçon de règle, ou changer `requires`, déplace des notions d’un chapitre à l’autre. Aucune progression n’est perdue.
 
 L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leçon reste `unseen` tant que tous ses exercices n’ont pas été faits, puis prend l’état de sa notion. Une notion réussie à l’évaluation compte comme faite.
+
+## Étapes par niveau
+
+**Proposé** (P34), à partir de D31. Code : `stagesOf` dans `packages/progress/src/path.ts`.
+
+- Le niveau d’un chapitre est le **plus haut** `level` de ses notions. Un chapitre A2 peut donc contenir des leçons A1.
+- Les chapitres sont triés par niveau. À niveau égal, l’ordre du cours reste, les buts avant les autres.
+- Un cours sans `level` a une seule étape. Si sa mesure est `rating`, elle s’appelle « De 500 à 800 Elo », d’après `start` et `target`.
+- `planned` (`packages/schema`) compte les notions sans leçon, par niveau. Sous un quart de notions prêtes, l’étape est dite « En construction ».
+- Un test vérifie que, dans les cours présents, aucune notion ne passe avant une notion dont elle a besoin. Un `level` trop bas le fait échouer.
+
+**Finir une étape ne donne pas un niveau.** L’application dit « toutes les leçons de niveau A1 », jamais « vous avez le niveau A1 ».
+
+## Révisions du parcours
+
+**Proposé** (P34). Code : `checkpointOf` et `checkpointSession`, même fichier. À ne pas confondre avec les révisions dues, qui reviennent selon la date.
+
+- Un chapitre se termine par une révision mélangée. Le **dernier chapitre d’une étape** se termine par celle de toute l’étape, dix notions au plus, les moins sûres d’abord.
+- Une question par notion, deux si trois notions ou moins. Les notions alternent.
+- Un chapitre de moins de trois notions est complété avec celles des chapitres d’avant. S’il n’y a rien à mélanger, il n’y a pas de révision : c’est le cas du premier épisode d’échecs.
+- **Rien n’est enregistré.** Une notion compte comme révisée si elle l’a été, où que ce soit, après la dernière leçon du chapitre ou de l’étape. Des révisions dues peuvent donc terminer une révision du parcours.
+- Une erreur ne la fait pas recommencer : la notion devient `fragile` et revient le lendemain.
+- Elle ne bloque rien. « Plus tard » choisit le chapitre suivant (`chapter`), et la révision reste dans le parcours. Elle est reproposée quand ce chapitre est fini.
+- Une notion réussie au test rapide n’est pas reposée ici.
 
 ## Niveau estimé
 
@@ -83,7 +107,7 @@ L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leç
 **Proposé** (P27). `nextSession` renvoie une liste d’activités :
 
 1. les révisions dues, les plus anciennes d’abord : 2 notions au plus, 2 exercices chacune ;
-2. **une** leçon : la première qui a encore des exercices à faire, dans cet ordre : chapitre choisi (`chapter`), thèmes prioritaires (`focus`), puis les chapitres à partir de celui du point de départ (`start`) ;
+2. **une** leçon : la première qui a encore des exercices à faire, dans cet ordre : chapitre choisi (`chapter`), thèmes prioritaires (`focus`), puis les chapitres à partir de celui du point de départ (`start`). Quand les leçons d’un chapitre sont finies, sa [révision](#revisions-du-parcours) passe avant la leçon suivante, seule dans la séance ;
 3. sans leçon ni révision, un entraînement facultatif.
 
 - Une notion ratée à l’évaluation passe par sa leçon, jamais par une révision.
@@ -98,7 +122,7 @@ Une notion jamais vue dont un thème choisi a besoin (`requires`) passe juste av
 
 L’interface affiche le contenu de la séance et la raison du choix, issus de cette règle.
 
-**Simulation** (26 décembre 2026, cours d’anglais, 30 jours, une séance par jour, 80 % de réussite la première fois puis 95 %) : 22 notions vues et 18 acquises, contre 7 et 6 avec l’ancienne règle. Ces taux sont supposés. Un peu plus de la moitié des exercices restent déjà faits : une règle a souvent trois exercices.
+**Simulation** (26 décembre 2026, cours d’anglais, 30 jours, une séance par jour, 80 % de réussite la première fois puis 95 %) : 19 notions vues et 16 acquises. Avant les révisions du parcours : 22 et 18. Sans leçon garantie à chaque séance (P20) : 7 et 6. Ces taux sont supposés. Le cours entier demande environ 65 séances.
 
 ## Mesure affichée
 
