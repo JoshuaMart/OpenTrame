@@ -1,5 +1,5 @@
 import { chaptersOf } from '@opentrame/progress'
-import { checkCourse, published } from '@opentrame/schema'
+import { checkCourse, isExercise, published } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -26,6 +26,13 @@ for (const [id, story] of Object.entries(STORIES))
     for (const d of dialogues)
       for (const line of d.lines) if (line.kind === 'said') assert.ok(story.cast[line.speaker] ?? story.cast[d.key], `no face for ${line.speaker} in ${d.key}`)
     for (const who of [story.intro.who, ...Object.values(story.episodes).map((e) => e.who)]) assert.ok(story.cast[who], `no face for ${who}`)
+
+    const demo = content.lessons.find((l) => l.id === story.demo.lesson)?.steps.find((step) => step.id === story.demo.step)
+    assert.ok(demo && isExercise(demo), 'an exercise to try')
+    if (demo.type === 'dialogue') {
+      const start = demo.lines.findIndex((l) => l.kind === 'said' && l.text === story.demo.from)
+      assert.deepEqual(demo.lines.slice(start, start + 3).map((l) => l.kind), ['said', 'reply', 'said'], 'the example is one full exchange')
+    }
 
     for (const [lesson, replies] of Object.entries(story.reactions)) {
       const options = dialogues.filter((d) => d.lesson === lesson).flatMap((d) => d.lines.flatMap((l) => (l.kind === 'reply' ? l.options : [])))

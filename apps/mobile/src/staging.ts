@@ -1,5 +1,5 @@
-import { chaptersOf, type Chapter, type CourseContent } from '@opentrame/progress'
-import type { StepOf } from '@opentrame/schema'
+import { chapterOf, chaptersOf, type Chapter, type CourseContent } from '@opentrame/progress'
+import type { Lesson, Step, StepOf } from '@opentrame/schema'
 import { lookOf, type Bubble, type Look, type Place, type Staging } from '@opentrame/ui'
 import { STORIES } from './stories.ts'
 
@@ -24,6 +24,29 @@ const castOf = (content: CourseContent, name: string, scene = '') => {
 }
 /** A key such as « lesson/step » is a face without a name. */
 const named = (who: string) => (who.includes('/') ? undefined : who)
+
+/** Courses with a story first, in the order of the stories. */
+export const byStory = (a: CourseContent, b: CourseContent) => {
+  const at = ({ course }: CourseContent) => (Object.keys(STORIES).indexOf(course.id) + 1 || Infinity)
+  return at(a) === at(b) ? 0 : at(a) - at(b)
+}
+
+/** What the course is for, in a few words. */
+export const pitchOf = (content: CourseContent): { subject: string; gain: string | null; level: string | null } =>
+  storyOf(content)?.pitch ?? { subject: content.course.title, gain: null, level: null }
+
+/** One exercise to try. A long dialogue is cut down to a single exchange. */
+export function demoOf(content: CourseContent): { chapter: Chapter; lesson: Lesson; step: Step } | null {
+  const demo = storyOf(content)?.demo
+  const lesson = content.lessons.find((l) => l.id === demo?.lesson)
+  const step = lesson?.steps.find((s) => s.id === demo?.step)
+  const skill = content.course.skills.find((s) => lesson && s.lessons.includes(lesson.id))
+  const chapter = skill && chapterOf(content, skill.id)
+  if (!demo || !lesson || !step || !chapter) return null
+  if (step.type !== 'dialogue') return { chapter, lesson, step }
+  const start = step.lines.findIndex((l) => l.kind === 'said' && l.text === demo.from)
+  return start < 0 ? null : { chapter, lesson, step: { ...step, lines: step.lines.slice(start, start + 3) } }
+}
 
 /** Who welcomes the learner in this course. */
 export function introOf(content: CourseContent): Scene & { text: string } {

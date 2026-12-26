@@ -4,14 +4,16 @@
 
 ## Le déroulé
 
-1. **Découvrir en trois écrans** : une histoire, une question à essayer, à votre rythme. « Passer » mène tout de suite au choix du cours.
-2. **Choisir un cours**, un seul pour commencer. Dans chaque carte, quelqu’un vous parle déjà.
-3. **Choisir son point de départ** (voir ci-dessous).
+1. **Comprendre et choisir**, sur un seul écran. Le titre dit ce que l’on apprend : « Apprenez l’anglais ou les échecs ». Chaque carte dit à quoi sert le cours et à qui il s’adresse.
+2. **Essayer un exemple** du cours choisi : répondre à Tom, ou trouver un mat en un coup. C’est un vrai exercice, avec sa correction. Rien n’est enregistré, et on peut passer.
+3. **Choisir son point de départ** (voir ci-dessous). L’écran dit ce que l’on va apprendre, en combien d’épisodes et de leçons.
 4. **Faire une première leçon.** Elle s’ouvre tout de suite.
 
-Il n’y a pas de questionnaire, et rien à retenir : le deuxième écran fait répondre à Tom, qui réagit. Avec « Passer », trois touchers suffisent.
+Il n’y a ni questionnaire ni visite guidée. Avec « Passer », trois touchers suffisent.
 
-Ces écrans disparaissent dès le premier cours choisi. Ils reviennent après une remise à zéro.
+Ces écrans disparaissent dès le premier cours choisi. Ils reviennent après une remise à zéro. Quelqu’un qui a déjà répondu, puis arrêté tous ses cours, retrouve seulement le choix, sans l’exemple.
+
+**Pourquoi ce changement ?** Les trois écrans précédents parlaient de l’histoire, sans jamais dire « anglais » ni « échecs ». On ne comprenait pas ce que propose l’application. Les sources sont dans la [recherche](/agents/recherche-ui-ux#premier-lancement).
 
 La même question revient à chaque cours ajouté : on peut débuter en échecs et avoir de bonnes bases en anglais.
 

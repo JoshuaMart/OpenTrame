@@ -5,6 +5,10 @@ import type { Look, Place } from '@opentrame/ui'
  * Written with AI, like the lessons. A course without a story still works, see `staging.ts`.
  */
 export interface Story {
+  /** For someone who does not know the app yet. `gain` follows « apprendre à ». */
+  pitch: { subject: string; gain: string; level: string }
+  /** A real exercise to try before starting. In a dialogue, only the exchange that begins with `from`. */
+  demo: { lesson: string; step: string; from?: string }
   /** First words of the course, and who the learner is. */
   intro: { place: Place; who: string; line: string; text: string }
   /** What the estimated level is about: a quick test does not measure everything. */
@@ -33,6 +37,8 @@ const VIOLET = '#b9a2ff'
 const WHITE = '#f4f1fb'
 
 const english: Story = {
+  pitch: { subject: 'l’anglais', gain: 'vous débrouiller en voyage, au restaurant et dans les magasins', level: 'Pour débuter ou reprendre' },
+  demo: { lesson: 'talk-about-family', step: 'new-neighbour', from: 'Great. Do you have any pets?' },
   intro: { place: 'party', who: 'Emma', line: 'Hi! You’re new here, right?', text: 'Vous vous appelez Camille Martin, et vous venez de quitter Lyon. À Dublin comme à Londres, il va falloir se débrouiller en anglais.' },
   measure: 'en grammaire et vocabulaire',
   cheers: ['Welcome! Let’s start together.', 'Good start! Let’s keep going.', 'You did really well!'],
@@ -297,6 +303,8 @@ const english: Story = {
 }
 
 const chess: Story = {
+  pitch: { subject: 'les échecs', gain: 'gagner des pièces, en attaquer deux à la fois et mater', level: 'Si vous savez déjà déplacer les pièces' },
+  demo: { lesson: 'lone-king', step: 'king-and-rook' },
   intro: { place: 'club', who: 'Marcel', line: 'La place est libre. Vous jouez ?', text: 'Vous poussez la porte du club d’échecs. Nino joue trop vite, Rosa n’abandonne jamais, et Marcel vous attend devant l’échiquier.' },
   cheers: ['Bienvenue ! On va commencer tranquillement.', 'Vous avez déjà joué, ça se voit.', 'Je vais devoir me méfier de vous.'],
   ends: ['Elle était dure, celle-là. On la reprendra.', 'Pas mal du tout. On en refait une ?', 'Bien joué !'],

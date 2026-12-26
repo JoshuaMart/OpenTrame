@@ -6,7 +6,8 @@ import { isExercise, type Course } from '@opentrame/schema'
 import { Legend, MiniLine, Portrait, ProgressLine, Stage } from '@opentrame/ui'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { contentOf, courses, go, type AppState } from './app.ts'
-import { episodeOf, introOf, nextOf, sceneIn } from './staging.ts'
+import { Welcome } from './onboarding.tsx'
+import { episodeOf, introOf, nextOf, pitchOf, sceneIn } from './staging.ts'
 import { explain, plural, shortDate, sourceOf } from './words.ts'
 
 export function Title({ children }: { children: ReactNode }) {
@@ -226,18 +227,20 @@ function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
   )
 }
 
-/** A course to discover: someone is already there. The whole card can be touched. */
-const CourseCards = ({ list }: { list: CourseContent[] }) => (
+/** A course to discover: a face, what it is for, and for whom. The whole card can be touched. */
+export const CourseCards = ({ list, to }: { list: CourseContent[]; to: 'start' | 'try' }) => (
   <ul className="cards">
     {list.map((content) => {
       const { course } = content
-      const { text, ...scene } = introOf(content)
+      const { place, look } = introOf(content)
+      const { gain, level } = pitchOf(content)
       return (
         <li key={course.id}>
-          <a className="card" href={`#start/${course.id}`}>
-            <Stage small {...scene} />
+          <a className="card" href={`#${to}/${course.id}`}>
+            <Stage small place={place} look={look} />
             <b>{course.title}</b>
-            <span>{course.description}</span>
+            <span>{gain ? `Pour ${gain}.` : course.description}</span>
+            {level && <small>{level}</small>}
             <span className="go">Choisir</span>
           </a>
         </li>
@@ -246,18 +249,6 @@ const CourseCards = ({ list }: { list: CourseContent[] }) => (
   </ul>
 )
 
-export function Welcome({ app }: { app: AppState }) {
-  return (
-    <main className="page">
-      <p className="brand">OpenTrame</p>
-      <Title>Que voulez-vous apprendre{'\u00a0'}?</Title>
-      <p>{app.attempts.length ? 'Votre progression est toujours là. Reprenez un cours quand vous voulez.' : 'Vous pourrez en ajouter un autre plus tard.'}</p>
-      <CourseCards list={courses} />
-      <a className="link" href="#backup">Reprendre une sauvegarde</a>
-    </main>
-  )
-}
-
 /** One touch starts the story. Other choices stay below, for those who have a need or some knowledge. */
 export function StartPoint({ id, app }: { id: string; app: AppState }) {
   const content = contentOf(id)
@@ -265,6 +256,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
   const { course } = content
   const [first, ...others] = chaptersOf(content)
   const { text, ...scene } = introOf(content)
+  const { gain } = pitchOf(content)
   const start = (chapter?: Chapter) => {
     const choices = chapter ? { start: chapter.skills[0]!, chapter: chapter.id } : { start: first!.skills[0]! }
     app.follow(id, choices)
@@ -275,11 +267,15 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
       <Stage {...scene} />
       <div className="page">
         <Title>{course.title}</Title>
+        {gain && <p>Vous allez apprendre à {gain}.</p>}
         <p>{text}</p>
+        <p className="muted">
+          {plural(others.length + 1, 'épisode')} et {plural(content.lessons.length, 'leçon')}. Ce que vous avez appris revient les jours suivants, jusqu’à ce que ce soit acquis.
+        </p>
         <div className="stack">
           <button type="button" className="primary" onClick={() => start()}>
-            <span>Commencer l’histoire</span>
-            <small>Depuis le début</small>
+            <span>Commencer au début</span>
+            <small>Épisode 1</small>
           </button>
           {course.skills.some((s) => canAssess(content, s.id)) && (
             <a className="secondary" href={`#test/${id}`}>
@@ -288,8 +284,8 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
             </a>
           )}
         </div>
-        <a className="link" href={app.followed.length ? '#courses' : '#welcome'}>Retour</a>
-        <h2>Ou commencez ailleurs</h2>
+        <a className="link" href={app.followed.length ? '#courses' : '#'}>Retour</a>
+        <h2>Ou choisissez un épisode</h2>
         <ul className="rows">
           {others.map((c) => (
             <li key={c.id}>
@@ -408,7 +404,7 @@ export function Courses({ app }: { app: AppState }) {
       {fresh.length > 0 && (
         <>
           <h2>{app.followed.length + known.length ? 'Ajouter un cours' : 'Tous les cours'}</h2>
-          <CourseCards list={fresh} />
+          <CourseCards list={fresh} to="start" />
         </>
       )}
     </main>

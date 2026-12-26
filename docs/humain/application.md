@@ -8,7 +8,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 |---|---|
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
 | Test rapide, « Je connais déjà », choix des priorités | Prononciation et écoute |
-| Écrans de découverte, accueil, épisodes, liste des cours | Autres réglages (rappels, taille du texte) |
+| Premier lancement avec un exemple à essayer, accueil, épisodes, liste des cours | Autres réglages (rappels, taille du texte) |
 | Leçons d’anglais et d’échecs, dialogues à compléter | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
 | Notions acquises ou fragiles, révisions | |

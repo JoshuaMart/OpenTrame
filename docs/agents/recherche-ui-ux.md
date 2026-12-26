@@ -74,6 +74,20 @@ Recherche du 26 décembre 2026, après un premier essai jugé mauvais dès l’o
 
 **Pas mesuré :** aucun débutant n’a essayé ce parcours.
 
+## Premier lancement
+
+Recherche du 26 décembre 2026, après la remarque du mainteneur : « on ne comprend même pas ce que propose l’application ». Elle fonde D29.
+
+| Constat | Ce qu’on en fait | Appui |
+|---|---|---|
+| Dire la fonction principale en une phrase dès le premier écran, et vérifier qu’elle est comprise en cinq secondes [35] | Le titre nomme les matières. Une phrase dit comment on apprend | Fragile, conseil d’un éditeur |
+| Nommer un résultat concret plutôt qu’une promesse large [36] | « Vous débrouiller en voyage, au restaurant », au lieu de « Apprenez en vivant une histoire » | Fragile, exemples commentés sans mesure |
+| Des cartes à faire défiler n’aident pas et font paraître l’application plus difficile [26]. Pour les langues, le choix de la langue et du niveau est justifié [27] | Pas de cartes. Le premier écran sert à choisir | Moyen |
+| Laisser essayer une action sans risque, de façon courte et facultative [37] | Un vrai exercice, non enregistré, avec « Passer » | Moyen, règle d’Apple |
+| Duolingo mène à un exercice avant de proposer un compte [38] | Aucun compte. L’exemple vient au deuxième écran | Fragile, analyse d’un tiers |
+
+**À vérifier avec une vraie personne :** montrer le premier écran cinq secondes, puis demander à quoi sert l’application.
+
 ## Limites
 
 - Aucune étude indépendante trouvée sur l'ergonomie des échiquiers sur téléphone, ni sur les éditeurs de cours pour non-techniciens. Les règles 13 et 14 s'appuient sur des produits existants.
@@ -116,6 +130,10 @@ Recherche du 26 décembre 2026, après un premier essai jugé mauvais dès l’o
 32. Stanford GSB, [petites étapes puis grand but](https://www.gsb.stanford.edu/insights/focus-small-steps-first-then-shift-larger-goal), 2017
 33. Pan et al., [pratique mêlée et conjugaison](https://sc-pan.github.io/pdf/PLPR_2019.pdf), 2019 (extrait)
 34. Material Design 1, [Onboarding](https://m1.material.io/growth-communications/onboarding.html)
+35. Clutch, [cinq conseils pour l’onboarding mobile](https://clutch.co/resources/5-ways-to-improve-the-user-experience-of-mobile-app-onboarding), 2026 (contenu commercial, enquête auprès de 501 personnes aux États-Unis)
+36. ScreensDesign, [textes d’écrans d’accueil](https://screensdesign.com/articles/onboarding-welcome-screen-copy-examples/) (la page dit que ses exemples ne prouvent pas un effet)
+37. Apple, [Human Interface Guidelines, Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding), 2024
+38. Appcues, [premier lancement de Duolingo](https://goodux.appcues.com/blog/duolingo-user-onboarding) (non daté)
 
 **Vue seulement en extrait dans les résultats de recherche** (page non lue) :
 
