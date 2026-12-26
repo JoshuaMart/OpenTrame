@@ -79,8 +79,11 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P34 | Niveau d’un épisode : celui de sa notion la plus haute. La révision d’étape remplace celle du dernier épisode. Rien n’est enregistré, tout vient des réponses. Voir [étapes](./progression#etapes-par-niveau) et [révisions](./progression#revisions-du-parcours) | Découper les épisodes pour ne garder qu’un niveau dans chacun : les dialogues perdraient leurs règles. Un champ dans la progression : à migrer et à sauvegarder |
 | P35 | Icône de l’application et écran de démarrage : une bulle avec un trait qui monte. Voir [design](./design-trace#icone-de-l-application-et-demarrage) | L’icône par défaut de Capacitor, qui était encore là |
 | P36 | Échiquier en bois, comme celui du club, avec des pièces pleines et des flèches jaunes. Voir [design](./design-trace#echiquier) | Le plateau bleu pâle à flèches violettes, qui ne ressemblait plus au reste. Un plateau coloré selon le lieu : les cases changeraient d’une leçon à l’autre |
+| P37 | Cours d’échecs de 0 à 800, en quatre étapes. Changerait D18. Voir [recherche](./recherche-echecs#le-parcours) | Garder 500 à 800 : le cours suppose que l’on sait déjà jouer |
+| P38 | Séries de six problèmes facultatives, environ trois réussites sur quatre, un seul « Défi » au-dessus du niveau. Voir [problèmes](./recherche-echecs#les-problemes) | Tout un peu au-dessus du niveau : deux échecs sur trois dans la simulation |
+| P39 | Explications des problèmes construites depuis des faits vérifiés par le code | Des centaines d’explications à écrire, ou l’IA |
 
-P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 et D32. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. Ils restent « Proposé » jusqu’à son essai sur téléphone.
+P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 et D32. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. P37 à P39 viennent d’une recherche demandée par le mainteneur, sans code. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 
 ## Ouvert
 

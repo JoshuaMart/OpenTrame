@@ -1,6 +1,6 @@
 # Échecs
 
-**Objectif de départ :** passer de 500 à 1 800 Elo. C’est ambitieux, sans doute sur plusieurs années. **Proposé :** viser d’abord 800, puis 1 000.
+**Objectif de départ :** passer de 500 à 1 800 Elo. C’est ambitieux, sans doute sur plusieurs années. **Proposé :** viser d’abord 800, puis 1 000. **Proposé aussi :** commencer à 0, avec les règles, et ajouter des problèmes adaptés. Voir la [recherche](/agents/recherche-echecs).
 
 ## Ce qu’il faut travailler
 

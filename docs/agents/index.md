@@ -37,6 +37,7 @@ Une information a une seule place. Les autres pages font un lien.
 | Calcul du point de départ | [Modèle de progression](./progression#evaluation-de-depart) |
 | Test de niveau et lacunes en anglais (proposé) | [Niveau et lacunes](./niveau-et-lacunes) |
 | Notation, puzzles, moteur | [Échecs](./echecs) |
+| Échecs de 0 à 800 et problèmes adaptés (proposé) | [Recherche échecs](./recherche-echecs) |
 | Scènes, traits, couleurs, géométrie | [Design et tracé](./design-trace) |
 
 En cas de contradiction, `decisions.md` l’emporte. Corriger l’autre page dans la même modification.
