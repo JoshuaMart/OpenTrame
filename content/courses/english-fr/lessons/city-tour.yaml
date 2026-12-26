@@ -1,0 +1,79 @@
+schema: 1
+id: city-tour
+title: "Écouter le guide"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: listen-for-most
+    type: explanation
+    text: "Dans une visite, tout est « le plus » quelque chose. À l’oreille, -est est court, alors accrochez-vous à l’adjectif, ou à most. Le guide vous dit aussi où regarder."
+    examples:
+      - text: "On your right, you can see the biggest hotel in the city."
+        translation: "Sur votre droite, vous pouvez voir le plus grand hôtel de la ville."
+
+  - id: on-your-left
+    type: listening
+    context: "Vous êtes dans un bus touristique, avec Emma. Le guide prend son micro."
+    speaker: Guide
+    text: "On your left, you can see the oldest building in the city."
+    translation: "Sur votre gauche, vous pouvez voir le plus vieux bâtiment de la ville."
+    question: "Qu’est-ce qui se trouve à gauche ?"
+    options:
+      - text: "Le bâtiment le plus haut"
+        feedback: "Le plus haut, ce serait the tallest. Le guide dit the oldest, le plus vieux."
+      - text: "Le bâtiment le plus vieux"
+        correct: true
+        feedback: "The oldest building, le plus vieux bâtiment."
+      - text: "Le bâtiment le plus cher"
+        feedback: "Le plus cher, ce serait the most expensive. Le guide dit the oldest, le plus vieux."
+
+  - id: it-was-a-bank
+    type: listening
+    context: "Le bus tourne dans une grande rue."
+    speaker: Guide
+    text: "This was a bank, but now it’s the most expensive hotel in Manchester."
+    translation: "C’était une banque, mais maintenant, c’est l’hôtel le plus cher de Manchester."
+    question: "Que trouve-t-on ici aujourd’hui ?"
+    options:
+      - text: "Une banque"
+        feedback: "C’était une banque, avant : this was a bank. But now annonce ce qu’il y a aujourd’hui, un hôtel."
+      - text: "Le plus grand hôtel de la ville"
+        feedback: "L’hôtel, oui, mais le guide ne parle pas de sa taille : the most expensive, le plus cher."
+      - text: "L’hôtel le plus cher de la ville"
+        correct: true
+        feedback: "Now, maintenant, et the most expensive, le plus cher."
+
+  - id: best-cakes
+    type: listening
+    context: "Emma n’écoute plus que d’une oreille, jusqu’à cette phrase."
+    speaker: Guide
+    text: "The shop that has the best cakes is next to the station."
+    translation: "Le magasin qui a les meilleurs gâteaux est à côté de la gare."
+    question: "Où sont les meilleurs gâteaux ?"
+    options:
+      - text: "À côté de la gare"
+        correct: true
+        feedback: "Next to, à côté de, et the station, la gare."
+      - text: "En face de la gare"
+        feedback: "En face de, ce serait opposite. Aux États-Unis, across from. Le guide dit next to, à côté de."
+      - text: "À côté du marché"
+        feedback: "Le marché, ce serait the market. Le guide dit the station, la gare."
+
+  - id: best-thing-today
+    type: listening
+    context: "Vous descendez du bus. Emma a encore du sucre sur le nez."
+    speaker: Emma
+    text: "That was great! What was the best thing about today?"
+    translation: "C’était super ! C’était quoi, le meilleur moment de la journée ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "Yes, I did."
+        feedback: "Yes répond à une question sans what. Emma demande quoi : the cake we ate."
+      - text: "The cake we ate!"
+        correct: true
+        feedback: "What demande une chose, et vous la donnez : « le gâteau que nous avons mangé »."
+      - text: "It’s next to the station."
+        feedback: "Là, vous dites où. Emma demande quoi, avec what : the cake we ate."

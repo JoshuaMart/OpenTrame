@@ -1,0 +1,63 @@
+schema: 1
+id: emma-comes-to-town
+title: "Faire visiter sa ville"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: where-first
+    type: dialogue
+    context: "Samedi matin, dans le centre de Manchester. Emma vous retrouve, son sac sur le dos."
+    lines:
+      - speaker: Emma
+        text: "Hi! I’m so happy to be here. Where are we going first?"
+        translation: "Bonjour ! Je suis tellement contente d’être ici. Où allons-nous en premier ?"
+      - prompt: "Proposez la plus vieille bibliothèque de la ville."
+        options:
+          - text: "Let’s visit the older library in the city."
+            feedback: "The older compare deux bibliothèques. Parmi toutes celles de la ville : the oldest."
+          - text: "Let’s visit the oldest library in the city."
+            correct: true
+            feedback: "The oldest, puis in parce que la ville est un lieu."
+          - text: "Let’s visit the oldest library of the city."
+            feedback: "Of se comprend, mais après « la plus vieille », un lieu prend normalement in : in the city."
+      - speaker: Emma
+        text: "Great! Is it far?"
+        translation: "Super ! C’est loin ?"
+      - prompt: "Dites que non, et qu’il y a un bus qui y va."
+        options:
+          - text: "No, and there’s a bus that goes there."
+            correct: true
+            feedback: "Un bus est une chose, donc that. Which marche aussi."
+          - text: "No, and there’s a bus who goes there."
+            feedback: "Who, c’est pour une personne. Un bus prend that ou which."
+          - text: "No, and there’s a bus it goes there."
+            feedback: "It commence une nouvelle phrase. Pour relier les deux idées : a bus that goes there."
+      - speaker: Emma
+        text: "Perfect. But I’m hungry. Do you know a good café?"
+        translation: "Parfait. Mais j’ai faim. Vous connaissez un bon café ?"
+      - prompt: "Répondez que vous connaissez le meilleur café de Manchester."
+        options:
+          - text: "Yes, I know the most good café in Manchester."
+            feedback: "Good a son propre mot pour « le meilleur » : the best café."
+          - text: "Yes, I know the better café in Manchester."
+            feedback: "Better compare deux cafés. Quand il bat tous les autres : the best café."
+          - text: "Yes, I know the best café in Manchester."
+            correct: true
+            feedback: "The best, puis in devant la ville."
+      - speaker: Emma
+        text: "Oh, is it the café you like so much?"
+        translation: "Ah, c’est le café que vous aimez tant ?"
+      - prompt: "Dites que oui, et que les gens qui y travaillent sont très sympathiques."
+        options:
+          - text: "Yes, and the people who works there are very friendly."
+            feedback: "People est un pluriel : the people who work there."
+          - text: "Yes, and the people who work there are very friendly."
+            correct: true
+            feedback: "Who pour des personnes, work parce que people est un pluriel."
+          - text: "Yes, and the people which work there are very friendly."
+            feedback: "Which, c’est pour des choses. Pour des gens : the people who work there."
+      - speaker: Emma
+        text: "OK. The café first, and then the library!"
+        translation: "D’accord. D’abord le café, et ensuite la bibliothèque !"

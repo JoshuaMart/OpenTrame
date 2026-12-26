@@ -1,0 +1,95 @@
+schema: 1
+id: the-best-in-town
+title: "Le meilleur de la ville"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-or-of
+    type: explanation
+    text: "Le meilleur « de » quoi ? Pour un lieu, « de » devient in, en général. Pour une période, comme la semaine ou l’année, c’est of."
+    examples:
+      - text: "It’s the best restaurant in the city."
+        translation: "C’est le meilleur restaurant de la ville."
+      - text: "It’s the coldest day of the year."
+        translation: "C’est le jour le plus froid de l’année."
+
+  - id: market-in-the-country
+    type: gap-choice
+    before: "It’s the biggest market"
+    after: "the country."
+    translation: "C’est le plus grand marché du pays."
+    options:
+      - text: "of"
+        feedback: "« Du pays » donne envie de dire of. Mais un pays est un lieu : in the country."
+      - text: "in"
+        correct: true
+        feedback: "Un pays est un lieu, donc in."
+      - text: "than"
+        feedback: "Than va avec une comparaison entre deux choses : bigger than. Ici, c’est in the country."
+
+  - id: coldest-month
+    type: gap-choice
+    before: "January is the coldest month"
+    after: "the year."
+    translation: "Janvier est le mois le plus froid de l’année."
+    options:
+      - text: "from"
+        feedback: "From dit d’où l’on vient. Pour « de l’année », c’est of the year."
+      - text: "than"
+        feedback: "Than sert à comparer deux choses : colder than. Ici, c’est of the year."
+      - text: "of"
+        correct: true
+        feedback: "L’année est une période, donc of."
+
+  - id: one-of-the-best
+    type: explanation
+    text: "Pour « l’un des meilleurs », dites one of the best, puis un nom au pluriel. Et my, your ou his prennent la place de the."
+    examples:
+      - text: "It’s one of the best films of the year."
+        translation: "C’est l’un des meilleurs films de l’année."
+      - text: "She’s my best friend."
+        translation: "C’est ma meilleure amie."
+
+  - id: one-of-the-churches
+    type: gap-choice
+    before: "It’s one of the oldest"
+    after: "in the city."
+    translation: "C’est l’une des plus vieilles églises de la ville."
+    options:
+      - text: "church"
+        feedback: "Il y en a plusieurs, et vous parlez de l’une d’elles : one of the oldest churches."
+      - text: "churches"
+        correct: true
+        feedback: "Une parmi plusieurs, donc le pluriel."
+      - text: "of churches"
+        feedback: "Of est déjà avant the. Après oldest, le nom vient directement : churches."
+
+  - id: best-friend
+    type: gap-choice
+    before: "Emma is"
+    after: "friend."
+    translation: "Emma est ma meilleure amie."
+    options:
+      - text: "the my best"
+        feedback: "The ou my, mais pas les deux : my best friend."
+      - text: "my better"
+        feedback: "Better compare deux personnes. « Ma meilleure amie », c’est my best friend."
+      - text: "my best"
+        correct: true
+        feedback: "My prend la place de the."
+
+  - id: nearest-stop
+    type: gap-choice
+    before: "Excuse me, where’s"
+    after: "bus stop?"
+    translation: "Excusez-moi, où est l’arrêt de bus le plus proche ?"
+    options:
+      - text: "the nearest"
+        correct: true
+        feedback: "À retenir pour tous vos voyages."
+      - text: "the next"
+        feedback: "The next bus stop, c’est l’arrêt suivant, par exemple quand vous êtes déjà dans le bus. Le plus proche : the nearest."
+      - text: "the most near"
+        feedback: "Near est court, donc -est : the nearest."

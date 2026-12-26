@@ -1,0 +1,81 @@
+schema: 1
+id: the-oldest
+title: "Le plus vieux, le meilleur"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: est-or-most
+    type: explanation
+    text: "« Le plus » suit la même logique que « plus ». Un adjectif court prend -est, un long prend most devant. Et il y a presque toujours the."
+    examples:
+      - text: "It’s the oldest church in the city."
+        translation: "C’est la plus vieille église de la ville."
+      - text: "This is the most expensive room."
+        translation: "C’est la chambre la plus chère."
+
+  - id: tall-building
+    type: gap-choice
+    before: "It’s"
+    after: "building in the city."
+    translation: "C’est le plus haut immeuble de la ville."
+    options:
+      - text: "the taller"
+        feedback: "The taller compare deux immeubles. Parmi tous ceux de la ville : the tallest."
+      - text: "the tallest"
+        correct: true
+        feedback: "Tall est court, donc -est, avec the devant."
+      - text: "the most tall"
+        feedback: "Tall est court, il se passe de most : the tallest."
+
+  - id: beautiful-street
+    type: gap-choice
+    before: "This is"
+    after: "street in Manchester."
+    translation: "C’est la plus belle rue de Manchester."
+    options:
+      - text: "the beautifulest"
+        feedback: "Beautiful est trop long pour -est : the most beautiful."
+      - text: "the more beautiful"
+        feedback: "More compare deux choses. Ici, une rue bat toutes les autres : the most beautiful."
+      - text: "the most beautiful"
+        correct: true
+        feedback: "Beautiful est long, donc the most."
+
+  - id: best-and-worst
+    type: explanation
+    text: "Les mêmes mots n’en font qu’à leur tête : good devient the best, et bad devient the worst. Big double son g, the biggest. Et busy devient the busiest, avec un i."
+    examples:
+      - text: "You make the best tea!"
+        translation: "Vous faites le meilleur thé !"
+      - text: "Monday is the busiest day."
+        translation: "Le lundi est le jour le plus chargé."
+
+  - id: best-coffee
+    type: gap-choice
+    before: "They have"
+    after: "coffee in the city."
+    translation: "Ils ont le meilleur café de la ville."
+    options:
+      - text: "the best"
+        correct: true
+        feedback: "Good, better, the best."
+      - text: "the better"
+        feedback: "Better compare deux cafés. Quand il bat tous les autres, c’est the best."
+      - text: "the most good"
+        feedback: "Good a son propre mot pour « le meilleur » : the best."
+
+  - id: worst-day
+    type: gap-choice
+    before: "It was"
+    after: "day of the week."
+    translation: "C’était la pire journée de la semaine."
+    options:
+      - text: "the baddest"
+        feedback: "Bad est irrégulier : bad, worse, the worst."
+      - text: "the worst"
+        correct: true
+        feedback: "Bad, worse, the worst."
+      - text: "the worse"
+        feedback: "Worse compare deux journées. La pire de toute la semaine, c’est the worst."

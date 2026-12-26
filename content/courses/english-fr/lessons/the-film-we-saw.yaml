@@ -1,0 +1,81 @@
+schema: 1
+id: the-film-we-saw
+title: "Le film que nous avons vu"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: that-or-nothing
+    type: explanation
+    text: "« Que » se dit aussi that. La bonne nouvelle, c’est que vous pouvez souvent vous en passer, surtout à l’oral."
+    examples:
+      - text: "The film that we saw was great."
+        translation: "Le film que nous avons vu était super."
+      - text: "The film we saw was great."
+        translation: "Le film que nous avons vu était super."
+
+  - id: flat-we-visited
+    type: gap-choice
+    before: "The flat"
+    after: "we saw is too small."
+    translation: "L’appartement que nous avons visité est trop petit."
+    options:
+      - text: "what"
+        feedback: "« Que » n’est pas what ici. Après un nom, c’est that, ou rien du tout : the flat we saw."
+      - text: "that"
+        correct: true
+        feedback: "That, ou rien du tout : the flat we saw se dit aussi."
+      - text: "who"
+        feedback: "Who, c’est pour une personne. Un appartement prend that ou which."
+
+  - id: cake-you-made
+    type: gap-choice
+    before: "The cake"
+    after: "was excellent."
+    translation: "Le gâteau que vous avez fait était excellent."
+    options:
+      - text: "you made it"
+        feedback: "It est de trop : le gâteau est déjà nommé au début. The cake you made."
+      - text: "who you made"
+        feedback: "Who, c’est pour une personne. Dites the cake that you made, ou the cake you made."
+      - text: "you made"
+        correct: true
+        feedback: "That a disparu, et tout le monde comprend."
+
+  - id: keep-for-qui
+    type: explanation
+    text: "Attention, « que » peut disparaître, mais pas « qui » tout seul, comme dans « la femme qui a appelé ». Là, gardez who, which ou that."
+    examples:
+      - text: "The woman I met is a doctor."
+        translation: "La femme que j’ai rencontrée est médecin."
+      - text: "The woman who called is a doctor."
+        translation: "La femme qui a appelé est médecin."
+
+  - id: friend-in-dublin
+    type: gap-choice
+    before: "I have a friend"
+    after: "in Dublin."
+    translation: "J’ai une amie qui habite à Dublin."
+    options:
+      - text: "lives"
+        feedback: "Le français dit « qui », donc who doit rester : a friend who lives."
+      - text: "who lives"
+        correct: true
+        feedback: "« Qui », donc who reste, et lives avec un -s."
+      - text: "who live"
+        feedback: "A friend, c’est he ou she, donc lives : a friend who lives."
+
+  - id: woman-on-the-train
+    type: gap-choice
+    before: "She’s the woman"
+    after: "on the train."
+    translation: "C’est la femme que j’ai rencontrée dans le train."
+    options:
+      - text: "I met"
+        correct: true
+        feedback: "« Que » peut disparaître. The woman who I met se dit aussi."
+      - text: "I met her"
+        feedback: "Her est de trop : la femme est déjà nommée. The woman I met."
+      - text: "which I met"
+        feedback: "Which, c’est pour une chose. Dites the woman I met, ou who I met."

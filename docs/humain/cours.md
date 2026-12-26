@@ -60,6 +60,7 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, achats | Vêtements et couleurs, *much / many*, comparatif, puis une écoute et quatre dialogues | 9 | 24 |
 | **Anglais**, week-end et projets | Météo et mois, questions au passé, *going to*, *will*, puis une écoute et quatre dialogues | 9 | 23 |
 | **Anglais**, conseiller un ami | *Should*, *like + -ing*, *bored / boring*, *if* et *when*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 9 | 33 |
+| **Anglais**, faire visiter sa ville | *The oldest*, *the best*, *who / which / that*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 8 | 27 |
 | **Anglais**, les deux présents | *I work* ou *I’m working* | 1 | 4 |
 | **Échecs**, première partie | Déplacements, échec, mat et pat, roque, promotion, prise en passant | 8 | 18 |
 | **Échecs**, ne plus rien donner | Valeur des pièces, pièces en prise, protéger, mats simples, parer un mat | 10 | 25 |

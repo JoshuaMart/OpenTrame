@@ -1,0 +1,81 @@
+schema: 1
+id: the-woman-who
+title: "Les gens qui, les choses qui"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: who-which-that
+    type: explanation
+    text: "« Qui » se dit who pour une personne, et which pour une chose. That marche pour les deux, et on l’entend sans arrêt."
+    examples:
+      - text: "I have a friend who lives in Leeds."
+        translation: "J’ai un ami qui habite à Leeds."
+      - text: "Is there a bus that goes to the airport?"
+        translation: "Est-ce qu’il y a un bus qui va à l’aéroport ?"
+
+  - id: woman-who-works
+    type: gap-choice
+    before: "The woman"
+    after: "works here is very kind."
+    translation: "La femme qui travaille ici est très gentille."
+    options:
+      - text: "which"
+        feedback: "Which, c’est pour une chose. Une personne prend who."
+      - text: "she"
+        feedback: "She commence une nouvelle phrase. Pour relier les deux idées : the woman who works here."
+      - text: "who"
+        correct: true
+        feedback: "Une personne, donc who. That se dit aussi."
+
+  - id: light-bag
+    type: gap-choice
+    before: "I’d like a bag"
+    after: "isn’t too heavy."
+    translation: "Je voudrais un sac qui ne soit pas trop lourd."
+    options:
+      - text: "that"
+        correct: true
+        feedback: "Un sac est une chose, donc that. Which marche aussi."
+      - text: "who"
+        feedback: "Who, c’est pour une personne. Un sac prend that ou which."
+      - text: "it"
+        feedback: "It commence une nouvelle phrase. Pour relier les deux idées : a bag that isn’t too heavy."
+
+  - id: no-extra-word
+    type: explanation
+    text: "Quand who, which ou that veut dire « qui », il tient déjà la place de he, she, it ou they. Ne les ajoutez pas : a man who works, sans he. Le verbe, lui, suit la personne ou la chose dont vous parlez."
+    examples:
+      - text: "I know a man who works there."
+        translation: "Je connais un homme qui travaille là-bas."
+      - text: "I know two people who work there."
+        translation: "Je connais deux personnes qui travaillent là-bas."
+
+  - id: man-in-the-shop
+    type: gap-choice
+    before: "I know a man who"
+    after: "in this shop."
+    translation: "Je connais un homme qui travaille dans ce magasin."
+    options:
+      - text: "he works"
+        feedback: "He est de trop, who a déjà pris sa place : a man who works."
+      - text: "works"
+        correct: true
+        feedback: "A man, c’est he, donc works."
+      - text: "work"
+        feedback: "A man, c’est he, et le verbe prend son -s : a man who works."
+
+  - id: noisy-people
+    type: gap-choice
+    before: "The people who"
+    after: "upstairs are very noisy."
+    translation: "Les gens qui habitent au-dessus sont très bruyants."
+    options:
+      - text: "live"
+        correct: true
+        feedback: "People est un pluriel, donc live."
+      - text: "lives"
+        feedback: "People est un pluriel, même sans -s : the people who live upstairs."
+      - text: "they live"
+        feedback: "They est de trop, who a déjà pris sa place : the people who live upstairs."

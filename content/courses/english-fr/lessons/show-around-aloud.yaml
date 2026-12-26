@@ -1,0 +1,35 @@
+schema: 1
+id: show-around-aloud
+title: "Faire visiter à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: oldest-library
+    type: speaking
+    context: "Vous montrez un bâtiment."
+    text: "It’s the oldest library in the city."
+    translation: "C’est la plus vieille bibliothèque de la ville."
+    tip: "Dans oldest, appuyez sur le début. La fin est courte, presque « ist »."
+
+  - id: best-cafe
+    type: speaking
+    context: "Votre invitée a faim."
+    text: "I know the best café in Manchester."
+    translation: "Je connais le meilleur café de Manchester."
+    tip: "Le k de know ne s’entend pas : le mot commence par le son n."
+
+  - id: friendly-people
+    type: speaking
+    context: "Elle vous demande si l’endroit est agréable."
+    text: "The people who work there are very friendly."
+    translation: "Les gens qui y travaillent sont très sympathiques."
+    tip: "Le w de who ne s’entend pas. Soufflez le h : « hou »."
+
+  - id: funniest-person
+    type: speaking
+    context: "Elle vous montre une dame qui rit."
+    text: "That’s Grace, the funniest person I know."
+    translation: "C’est Grace, la personne la plus drôle que je connaisse."
+    tip: "Appuyez sur le début de funniest, puis sur le début de person."

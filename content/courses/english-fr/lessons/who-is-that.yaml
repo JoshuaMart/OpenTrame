@@ -1,0 +1,72 @@
+schema: 1
+id: who-is-that
+title: "Dire qui est qui"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: the-one-who
+    type: explanation
+    text: "Pour montrer quelqu’un dans un groupe, « celui qui » ou « celle qui » se dit the one who. Pour une chose, c’est the one that."
+    examples:
+      - text: "My brother is the one who’s cooking."
+        translation: "Mon frère, c’est celui qui cuisine."
+      - text: "My bag is the one that’s open."
+        translation: "Mon sac, c’est celui qui est ouvert."
+
+  - id: party-at-liams
+    type: dialogue
+    context: "Le soir, chez Liam. Emma ne connaît personne, et elle vous parle à l’oreille."
+    lines:
+      - speaker: Emma
+        text: "There are so many people! Who’s the man near the door?"
+        translation: "Il y a tellement de monde ! Qui est l’homme près de la porte ?"
+      - prompt: "Dites que c’est Ben, et qu’il travaille avec vous."
+        options:
+          - text: "That’s Ben, the man who he works with me."
+            feedback: "He est de trop, who a déjà pris sa place : the man who works with me."
+          - text: "That’s Ben, the man which works with me."
+            feedback: "Which, c’est pour une chose. Ben mérite un who : the man who works with me."
+          - text: "That’s Ben, the man who works with me."
+            correct: true
+            feedback: "Who relie les deux idées, et works garde son -s."
+      - speaker: Emma
+        text: "And the woman next to him?"
+        translation: "Et la femme à côté de lui ?"
+      - prompt: "Dites que c’est Grace, la personne la plus drôle que vous connaissiez."
+        options:
+          - text: "That’s Grace, the funnier person I know."
+            feedback: "Funnier compare deux personnes. Parmi toutes celles que vous connaissez : the funniest."
+          - text: "That’s Grace, the funniest person I know."
+            correct: true
+            feedback: "Funny devient funniest, avec un i. Et « que » a disparu, sans regret."
+          - text: "That’s Grace, the most funniest person I know."
+            feedback: "Most ou -est, mais pas les deux : the funniest."
+      - speaker: Emma
+        text: "And your friend who can’t sleep? Which one is he?"
+        translation: "Et votre ami qui n’arrive pas à dormir ? C’est lequel ?"
+      - prompt: "Montrez-lui Liam, celui qui fait les sandwichs."
+        options:
+          - text: "He’s the one who’s making the sandwiches."
+            correct: true
+            feedback: "The one who, « celui qui »."
+          - text: "He’s this who’s making the sandwiches."
+            feedback: "« Celui qui » ne se traduit pas par this who : the one who."
+          - text: "He’s the one who making the sandwiches."
+            feedback: "Il manque is devant making : the one who’s making."
+      - speaker: Emma
+        text: "He looks happy now! This is the best party of the year."
+        translation: "Il a l’air content, maintenant ! C’est la meilleure fête de l’année."
+      - prompt: "Proposez-lui de venir rencontrer les gens que vous connaissez."
+        options:
+          - text: "Come and meet the people what I know."
+            feedback: "« Que » n’est pas what ici. Dites the people I know, ou the people that I know."
+          - text: "Come and meet the people I know them."
+            feedback: "Them est de trop : les gens sont déjà nommés. The people I know."
+          - text: "Come and meet the people I know."
+            correct: true
+            feedback: "The people I know, « les gens que je connais »."
+      - speaker: Emma
+        text: "OK, but first, I’d like one of those sandwiches!"
+        translation: "D’accord, mais d’abord, j’aimerais un de ces sandwichs !"

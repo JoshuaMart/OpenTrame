@@ -544,7 +544,20 @@ skills:
     level: A2
     requires: [comparatives]
     cefrj: [40, 41]
-    lessons: []
+    lessons: [the-oldest, the-best-in-town]
+  - id: relative-pronouns
+    title: Who, which, that
+    theme: linking
+    level: A2
+    requires: [basic-connectors]
+    cefrj: [172, 173, 174]
+    lessons: [the-woman-who, the-film-we-saw]
+  - id: show-around
+    title: Faire visiter sa ville
+    theme: situations
+    level: A2
+    requires: [superlatives, relative-pronouns]
+    lessons: [emma-comes-to-town, city-tour, who-is-that, show-around-aloud]
   - id: movement-prepositions
     title: To, into, from
     theme: prepositions
@@ -572,13 +585,6 @@ skills:
     level: A2
     requires: [present-simple]
     cefrj: [55]
-    lessons: []
-  - id: relative-pronouns
-    title: Who, which, that
-    theme: linking
-    level: A2
-    requires: [basic-connectors]
-    cefrj: [172, 173, 174]
     lessons: []
 
   # B1
