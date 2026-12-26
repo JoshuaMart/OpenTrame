@@ -19,7 +19,7 @@ features:
     details: Les règles, formats et pièges à connaître avant d’écrire du code.
     link: /agents/
   - title: Maquette
-    details: L’aspect de l’application : trois directions, « L’histoire » est retenue.
+    details: L’aspect visé pour l’application, avec la direction « L’histoire ».
     link: /maquette/histoire.html
     target: _blank
 ---
