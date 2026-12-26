@@ -106,6 +106,28 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 - Aucune mesure trouvée pour des francophones et ces sons. Il faut la faire : d’abord sur ordinateur, avec des voix de synthèse anglaises et une voix française qui lit l’anglais, puis avec de vraies voix.
 - Seuil proposé avant toute leçon : moins d’une fausse alerte sur vingt phrases bien dites.
 
+**Mesure du modèle libre, 26 décembre 2026, sur Mac.** `buddy-pronunciation-onnx`, fichier anglais `en/v1`, tiré de `nrshoudi/speech_ocean_wav2vec_mdd`, entraîné sur des locuteurs du mandarin. Phrases courtes dites par 8 voix anglaises naturelles de macOS, une fois juste, une fois avec le mot fautif (*three* / *tree*). On compare la probabilité des deux suites de sons. Pour les cinq premières lignes, plus de la moitié des phrases ont été écrites après le premier résultat, pour le vérifier. Les deux dernières n’ont que la première série.
+
+| Erreur | Fausses alertes | Erreurs trouvées | Fausses alertes, bruit léger |
+|---|---|---|---|
+| *h* oublié | 1 sur 88 | 84 sur 88 | 4 sur 48 |
+| *-s* final oublié | 5 sur 80 | 79 sur 80 | 9 sur 48 |
+| *-ed* final oublié | 5 sur 72 | 55 sur 72 | 6 sur 48 |
+| *live* dit *leave* | 19 sur 72 | 51 sur 72 | 13 sur 40 |
+| *th* dit *t* | 16 sur 48 | 47 sur 48 | 6 sur 32 |
+| *th* dit *s* | 3 sur 24 | 8 sur 24 | non mesuré |
+| *th* dit *d* | 1 sur 16 | 6 sur 16 | non mesuré |
+
+- **Seul le *h* oublié passe le seuil, et seulement sans bruit.** Le *-s* et le *-ed* en sont proches.
+- **Le *th* dit *s* ou *z* n’est presque jamais trouvé au début d’un mot.** « I sink » est lu *think* pour les 8 voix. Trois voix françaises qui disent « sink », « zis » et « zey » passent aussi pour justes, 9 fois sur 9. C’est l’erreur française la plus connue.
+- Noter toute la phrase est exclu : 14 % des sons d’une phrase juste sont lus autrement (accents britannique et américain compris).
+- Avec les voix françaises, un *-s* ou un *-ed* bien dit est souvent refusé (7 fois sur 18). Leur texte est écrit à la française, donc ce chiffre est fragile.
+- Vitesse sur Mac : environ 45 ms pour 1,5 s de son. Rien mesuré sur téléphone.
+- Les voix robotiques de macOS (Eddy, Flo, Fred…) donnent bien plus de fausses alertes : ne pas les utiliser pour régler un outil.
+- **Aucune vraie voix testée.** Des voix de synthèse sont nettes et sans accent : le résultat réel sera sans doute moins bon.
+
+**Conclusion : ne pas mettre ce modèle dans les leçons en l’état.** À essayer avec les mêmes phrases : le modèle d’origine de Facebook (`wav2vec2-xlsr-53-espeak-cv-ft`), puis OpenAI.
+
 Relancer le contrôle de l’essai sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
 
 Construire : `cd apps/trial-speech && ./gradlew assembleDebug`, avec `ANDROID_HOME`. Tester la comparaison : `node --test apps/trial-speech/test/*.mjs`.
