@@ -15,12 +15,12 @@ La même question revient à chaque cours ajouté : on peut débuter en échecs 
 | Choix | Pour qui | Ce qui se passe |
 |---|---|---|
 | **Je débute** | Aucune base | On commence à la première notion |
-| **Évaluer mon niveau** | Quelques bases, sans savoir où l’on en est | Dix questions au plus, puis un point de départ conseillé |
+| **Faire un test rapide** | Quelques bases, sans savoir où l’on en est | Dix questions au plus, puis un point de départ conseillé |
 | **Choisir où commencer** | On sait ce que l’on veut travailler | On choisit une notion dans le parcours |
 
-Aucun choix n’est définitif : on peut refaire l’évaluation ou changer de notion plus tard.
+Aucun choix n’est définitif : on peut refaire le test ou changer de notion plus tard.
 
-## L’évaluation
+## Le test rapide
 
 - **Courte :** cinq minutes au plus, et on peut l’arrêter à tout moment.
 - **Adaptée :** plus difficile après une bonne réponse, plus facile après une erreur.
@@ -28,7 +28,7 @@ Aucun choix n’est définitif : on peut refaire l’évaluation ou changer de n
 - **Sans correction en cours de route :** l’explication d’une question donnerait la réponse de la suivante.
 - **Utile :** le résultat montre les notions réussies et celles à travailler, pas une note.
 
-Elle ne dit pas « vous êtes B1 » : dix questions ne suffisent pas pour l’affirmer.
+Il ne dit pas « vous êtes B1 » : dix questions ne suffisent pas. Voir [Niveau et lacunes](./niveau).
 
 ### Anglais
 
@@ -36,7 +36,7 @@ Les questions suivent les notions du parcours.
 
 ### Échecs
 
-On demande d’abord son Elo, s’il y en a un, et le site d’où il vient. Il sert à choisir la difficulté des premiers puzzles.
+Les questions sont des positions du parcours. L’Elo se saisit depuis l’accueil, quand on veut.
 
 ## Ce que devient une notion réussie
 
@@ -44,4 +44,4 @@ Elle est **fragile**, pas encore acquise. Une seule réussite un autre jour suff
 
 ## « Je connais déjà »
 
-Ce bouton est présent sur chaque notion du parcours. Il pose deux questions et applique la même règle. On peut ainsi avancer vite sans repasser l’évaluation.
+Ce bouton est présent sur chaque notion du parcours. Il pose deux questions et applique la même règle. On peut ainsi avancer vite sans repasser le test.

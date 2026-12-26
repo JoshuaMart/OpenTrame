@@ -71,17 +71,17 @@ test('the second lesson of a skill is not called unfinished', () => {
   assert.equal(nextActivity(two, done.slice(1), '2026-12-01')!.reason.kind, 'unfinished')
 })
 
-const profile = { followed: ['c'], active: 'c', starts: { c: 'a' } }
+const profile = { followed: ['c'], active: 'c', starts: { c: 'a' }, ratings: [] }
 test('a backup can be read again, and imported twice without effect', () => {
   const attempts = toAttempts(run(small, ['a']).answers)
   const file = readBackup(writeBackup(attempts, profile))!
   assert.deepEqual(file.attempts.map((a) => a.id), attempts.map((a) => a.id))
-  assert.equal(mergeBackup({ attempts: [], profile: { followed: [], active: null, starts: {} } }, file).added.length, attempts.length)
+  assert.equal(mergeBackup({ attempts: [], profile: { followed: [], active: null, starts: {}, ratings: [] } }, file).added.length, attempts.length)
   assert.equal(mergeBackup({ attempts, profile }, file).added.length, 0)
 })
 test('importing keeps what is on the device', () => {
-  const merged = mergeBackup({ attempts: [], profile: { followed: ['d'], active: 'd', starts: { c: 'b' } } }, { attempts: [], profile })
-  assert.deepEqual(merged.profile, { followed: ['d', 'c'], active: 'd', starts: { c: 'b' } })
+  const merged = mergeBackup({ attempts: [], profile: { followed: ['d'], active: 'd', starts: { c: 'b' }, ratings: [] } }, { attempts: [], profile })
+  assert.deepEqual(merged.profile, { followed: ['d', 'c'], active: 'd', starts: { c: 'b' }, ratings: [] })
 })
 test('any other file is refused', () => {
   for (const text of ['', 'bonjour', '{}', '[]', '{"format":"opentrame-progress","version":2,"attempts":[],"profile":{}}', writeBackup([{ at: 'hier' } as Attempt], profile)])

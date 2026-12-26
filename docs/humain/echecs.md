@@ -25,4 +25,4 @@ Les leçons ne suffisent pas. Il faut aussi jouer de vraies parties et comprendr
 
 ## Mesurer son niveau
 
-Un niveau en puzzles n’est pas un Elo en partie, et l’Elo diffère d’un site à l’autre. **Proposé :** saisir son Elo et indiquer d’où il vient. L’application ne doit pas inventer un chiffre.
+Un niveau en puzzles n’est pas un Elo en partie, et l’Elo diffère d’un site à l’autre. On saisit donc son Elo soi-même, avec le site et la cadence. La ligne ne relie que des Elo de même origine : 900 sur Lichess et 900 sur Chess.com ne veulent pas dire la même chose. L’application n’invente aucun chiffre.

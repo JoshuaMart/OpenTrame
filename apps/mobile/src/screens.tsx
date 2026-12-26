@@ -1,9 +1,9 @@
-import { attemptsOf, canAssess, courseProgress, dayNumber, masteredHistory, skillProgress, type CourseContent } from '@opentrame/progress'
+import { attemptsOf, canAssess, courseProgress, dayNumber, dayOf, masteredHistory, ratingHistory, ratingOnLine, skillProgress, type CourseContent } from '@opentrame/progress'
 import { isExercise, type Course } from '@opentrame/schema'
 import { Legend, MiniLine, ProgressLine, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { contentOf, courses, go, type AppState, type Session } from './app.ts'
-import { explain, plural, shortDate, whenIs } from './words.ts'
+import { explain, plural, shortDate, sourceOf, whenIs } from './words.ts'
 
 const REPOSITORY = 'https://github.com/JoshuaMart/OpenTrame'
 
@@ -30,48 +30,69 @@ export const Tabs = ({ route }: { route: string }) => (
   </nav>
 )
 
-/** Everything a screen says about a course, from the answers only. */
+/** Everything a screen says about a course, from the answers and from the ratings typed by the learner. */
 function summary(content: CourseContent, app: AppState) {
+  const { course } = content
   const progress = [...courseProgress(content, app.attempts).values()]
   const n = (state: string) => progress.filter((p) => p.state === state).length
   const [mastered, fragile, unseen, total] = [n('mastered'), n('fragile'), n('unseen'), progress.length]
+  const skills =
+    mastered > 0
+      ? `${plural(mastered, 'notion acquise', 'notions acquises')} sur ${total}`
+      : fragile > 0
+        ? plural(fragile, 'notion en cours', 'notions en cours')
+        : 'Prêt à commencer'
+  const base = { skills, started: fragile + mastered > 0 }
+  const rating = course.metric === 'rating' ? ratingHistory(app.profile.ratings, course.id).at(-1) : undefined
+  /* The large line and the small one use the same measure. */
+  if (rating && course.metric === 'rating') {
+    const { start, target } = course.rating
+    return {
+      ...base,
+      rating,
+      reached: rating.value >= target,
+      title: `${rating.value} Elo`,
+      spoken: `${rating.value} Elo, objectif ${target}`,
+      line: { mastered: ratingOnLine(rating.value, course.rating), fragile: 0, unseen: 0, total: target - start },
+    }
+  }
   return {
-    mastered, fragile, unseen, total,
-    started: fragile + mastered > 0,
-    title:
-      mastered > 0
-        ? `${plural(mastered, 'notion acquise', 'notions acquises')} sur ${total}`
-        : fragile > 0
-          ? plural(fragile, 'notion en cours', 'notions en cours')
-          : 'Prêt à commencer',
+    ...base,
+    rating: undefined,
+    reached: false,
+    title: skills,
     spoken: `${plural(mastered, 'acquise')}, ${plural(fragile, 'fragile')}, ${unseen} à voir`,
+    line: { mastered, fragile, unseen, total },
   }
 }
 
 function CourseLine({ content, app }: { content: CourseContent; app: AppState }) {
-  const s = summary(content, app)
-  const history = useMemo(() => {
-    const days = masteredHistory(content, app.attempts)
-    const [first] = days
-    if (!first) return []
-    const span = dayNumber(app.day) - dayNumber(first.day)
-    if (span <= 0) return [{ time: 1, value: s.mastered }]
-    const points = [{ time: 0, value: 0 }]
-    for (const d of days) {
-      const time = (dayNumber(d.day) - dayNumber(first.day)) / span
-      if (time > 0 && time < 1) points.push({ time, value: d.mastered })
-    }
-    return [...points, { time: 1, value: s.mastered }]
-  }, [content, app.attempts, app.day, s.mastered])
-  const first = attemptsOf(app.attempts, content.course.id)[0]
+  const { course } = content
+  const { rating, line } = summary(content, app)
+  const days = useMemo(
+    () =>
+      rating && course.metric === 'rating'
+        ? ratingHistory(app.profile.ratings, course.id).map((r) => ({ day: dayOf(r.at), value: ratingOnLine(r.value, course.rating) }))
+        : masteredHistory(content, app.attempts).map((d) => ({ day: d.day, value: d.mastered })),
+    [content, course, rating, app.attempts, app.profile.ratings],
+  )
+  const [first] = days
+  const span = first ? dayNumber(app.day) - dayNumber(first.day) : 0
+  const history =
+    !first || span <= 0
+      ? first ? [{ time: 1, value: line.mastered }] : []
+      : [
+          ...days.map((d) => ({ time: (dayNumber(d.day) - dayNumber(first.day)) / span, value: d.value })).filter((d) => d.time < 1),
+          { time: 1, value: line.mastered },
+        ]
   return (
     <ProgressLine
       history={history}
-      remaining={[...Array<'fragile'>(s.fragile).fill('fragile'), ...Array<'unseen'>(s.unseen).fill('unseen')]}
-      total={s.total}
-      from={first ? shortDate(first.at.slice(0, 10)) : null}
+      remaining={[...Array<'fragile'>(line.fragile).fill('fragile'), ...Array<'unseen'>(line.unseen).fill('unseen')]}
+      total={line.total}
+      from={first ? shortDate(first.day) : null}
       /* A level such as an Elo is not shown at the end of a line that counts skills. */
-      goal={content.course.metric === 'rating' ? plural(s.total, 'notion') : content.course.goal}
+      goal={course.metric === 'rating' && !rating ? plural(line.total, 'notion') : course.goal}
     />
   )
 }
@@ -107,11 +128,15 @@ export function Home({ app }: { app: AppState }) {
       <section className="hero" style={theme(course)} key={course.id}>
         <p className="course-name">{course.title}</p>
         <Title>{s.title}</Title>
-        <p>Objectif : {course.goal}</p>
+        {s.rating && <p>{sourceOf(s.rating)}, le {shortDate(dayOf(s.rating.at))}</p>}
+        <p>{s.reached ? `Objectif de ${course.goal} atteint` : `Objectif\u00a0: ${course.goal}`}</p>
         <a className="graph" href="#path" aria-label={`${course.title} : ${s.spoken}. Ouvrir le parcours`}>
           <CourseLine content={app.active} app={app} />
         </a>
-        <Legend />
+        {s.rating ? <p>Leçons{'\u00a0'}: {s.skills.toLowerCase()}</p> : <Legend />}
+        {course.metric === 'rating' && (
+          <a className="link" href={`#rating/${course.id}`}>{s.rating ? 'Mettre à jour mon Elo' : 'Saisir mon Elo'}</a>
+        )}
         <StartButton content={app.active} app={app} />
       </section>
       <div className="page">
@@ -128,7 +153,7 @@ export function Home({ app }: { app: AppState }) {
                         <b>{c.course.title}</b>
                         <small>{o.title}</small>
                       </span>
-                      <span className="tint"><MiniLine {...o} /></span>
+                      <span className="tint"><MiniLine {...o.line} /></span>
                       <u>Afficher</u>
                     </button>
                   </li>
@@ -206,7 +231,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
           <div className="stack">
             <button type="button" className="primary" onClick={() => start(course.skills[0]!.id)}>Je débute</button>
             {course.skills.some((s) => canAssess(content, s.id)) && (
-              <button type="button" className="secondary" onClick={() => { app.follow(id); go(`test/${id}`) }}>Évaluer mon niveau</button>
+              <button type="button" className="secondary" onClick={() => { app.follow(id); go(`test/${id}`) }}>Faire un test rapide</button>
             )}
             <button type="button" className="secondary" onClick={() => setChoosing(true)}>Choisir où commencer</button>
           </div>
@@ -259,7 +284,7 @@ export function Path({ app }: { app: AppState }) {
           )
         })}
       </ul>
-      {course.skills.some((s) => canAssess(content, s.id)) && <a className="link" href={`#test/${course.id}`}>Évaluer mon niveau</a>}
+      {course.skills.some((s) => canAssess(content, s.id)) && <a className="link" href={`#test/${course.id}`}>Refaire un test rapide</a>}
     </main>
   )
 }

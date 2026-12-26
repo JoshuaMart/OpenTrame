@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import type { Attempt } from './attempt.ts'
+import { ratingSchema } from './rating.ts'
 
 const attempt = z.object({
   id: z.string().min(1),
@@ -18,6 +19,8 @@ const profile = z.object({
   followed: z.array(z.string()),
   active: z.string().nullable(),
   starts: z.record(z.string(), z.string()),
+  /** Absent from the first files. */
+  ratings: z.array(ratingSchema).default([]),
 })
 const backup = z.object({ format: z.literal('opentrame-progress'), version: z.literal(1), attempts: z.array(attempt), profile })
 
@@ -41,6 +44,7 @@ export function mergeBackup(
   file: { attempts: readonly Attempt[]; profile: Profile },
 ): { added: Attempt[]; profile: Profile } {
   const known = new Set(here.attempts.map((a) => a.id))
+  const rated = new Set(here.profile.ratings.map((r) => r.id))
   const added = file.attempts.filter((a) => !known.has(a.id) && known.add(a.id))
   return {
     added,
@@ -48,6 +52,7 @@ export function mergeBackup(
       followed: [...new Set([...here.profile.followed, ...file.profile.followed])],
       active: here.profile.active ?? file.profile.active,
       starts: { ...file.profile.starts, ...here.profile.starts },
+      ratings: [...here.profile.ratings, ...file.profile.ratings.filter((r) => !rated.has(r.id))],
     },
   }
 }

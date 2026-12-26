@@ -1,6 +1,6 @@
 import {
-  activityFor, courseProgress, dayOf, localIso, mergeBackup, nextActivity, readBackup, writeBackup,
-  type Activity, type Attempt, type CourseContent, type Profile, type Reason,
+  activityFor, addRating, courseProgress, dayOf, localIso, mergeBackup, nextActivity, readBackup, writeBackup,
+  type Activity, type Attempt, type CourseContent, type Profile, type Rating, type Reason,
 } from '@opentrame/progress'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import courses from 'virtual:courses'
@@ -55,6 +55,8 @@ export interface AppState {
   begin: (content: CourseContent, activity: Activity) => void
   next: (content: CourseContent) => Activity | null
   choose: (content: CourseContent, skillId: string) => Activity | null
+  rate: (rating: Omit<Rating, 'id' | 'at'>) => void
+  unrate: (id: string) => void
   backup: () => string
   /** Number of answers added, or null if the file cannot be used. */
   restore: (text: string) => Promise<number | null>
@@ -120,6 +122,7 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
     show: (id) => change({ ...profile, active: id }),
     follow: (id, start) =>
       change({
+        ...profile,
         followed: profile.followed.includes(id) ? profile.followed : [...profile.followed, id],
         active: id,
         starts: start ? { ...profile.starts, [id]: start } : profile.starts,
@@ -138,6 +141,8 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
       const reason: Reason = seen?.lastDay ? { kind: 'due', lastDay: seen.lastDay } : { kind: 'start' }
       return activityFor(content, attempts, skillId, reason)
     },
+    rate: (r) => change({ ...profile, ratings: addRating(profile.ratings, { ...r, id: crypto.randomUUID(), at: localIso(new Date()) }) }),
+    unrate: (id) => change({ ...profile, ratings: profile.ratings.filter((r) => r.id !== id) }),
     backup: () => writeBackup(attempts, profile),
     restore: async (text) => {
       const file = readBackup(text)

@@ -21,10 +21,10 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
     return (
       <main className="page" style={theme(course)}>
         <a className="link" href="#">Retour</a>
-        <Title>Évaluer mon niveau</Title>
+        <Title>Test rapide</Title>
         <p>
-          {MAX_QUESTIONS} questions au plus, sur les notions du cours. Il n’y a ni note ni correction pendant l’évaluation : elle sert
-          seulement à savoir par où commencer.
+          {MAX_QUESTIONS} questions au plus, sur les notions du cours. Il sert seulement à savoir par où commencer : il ne mesure pas
+          votre niveau. Il n’y a pas de correction pendant le test.
         </p>
         <p>Si vous ne savez pas, dites-le plutôt que de deviner.</p>
         <button type="button" className="primary" onClick={() => setBegun(true)}>Commencer</button>
@@ -44,7 +44,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
           <button type="button" className="link" onClick={() => (answers.length ? setStopped(true) : go(only ? 'path' : ''))}>Arrêter</button>
           <span>{only ? `Question ${answers.length + 1} sur ${PASS}` : `Question ${answers.length + 1}`}</span>
         </div>
-        <Title key={answers.length}>{skill?.title ?? 'Évaluation'}</Title>
+        <Title key={answers.length}>{skill?.title ?? 'Test rapide'}</Title>
         <StepView
           key={`${question.lessonId}/${question.stepId}`}
           exam
@@ -64,7 +64,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
   const own = result.skills.find((s) => s.id === only)
   return (
     <main className="page" style={theme(course)}>
-      <Title>{only ? (skill?.title ?? '') : 'Votre évaluation'}</Title>
+      <Title>{only ? (skill?.title ?? '') : 'Résultat du test'}</Title>
       {own ? (
         <p className="lead">
           {own.verdict === 'passed'

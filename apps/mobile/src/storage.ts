@@ -2,7 +2,7 @@ import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite'
 import { Capacitor } from '@capacitor/core'
 import type { Attempt, Profile } from '@opentrame/progress'
 
-export const NEW_PROFILE: Profile = { followed: [], active: null, starts: {} }
+export const NEW_PROFILE: Profile = { followed: [], active: null, starts: {}, ratings: [] }
 
 export interface Storage {
   load: () => Promise<{ attempts: Attempt[]; profile: Profile }>
@@ -53,7 +53,7 @@ async function openSqlite(): Promise<Storage> {
 function openBrowser(): Storage {
   const read = <T>(key: string, fallback: T) => JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback
   return {
-    load: async () => ({ attempts: read<Attempt[]>('attempts', []), profile: read('profile', NEW_PROFILE) }),
+    load: async () => ({ attempts: read<Attempt[]>('attempts', []), profile: { ...NEW_PROFILE, ...read<Partial<Profile>>('profile', {}) } }),
     addAttempts: async (all) => localStorage.setItem('attempts', JSON.stringify([...read<Attempt[]>('attempts', []), ...all])),
     saveProfile: async (p) => localStorage.setItem('profile', JSON.stringify(p)),
   }

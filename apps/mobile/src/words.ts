@@ -1,6 +1,10 @@
-import { dayNumber, type Reason } from '@opentrame/progress'
+import { dayNumber, type Rating, type Reason } from '@opentrame/progress'
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`
+
+export const SITES: Record<Rating['site'], string> = { 'chess.com': 'Chess.com', lichess: 'Lichess', federation: 'FFE ou FIDE', other: 'Autre site' }
+export const SPEEDS: Record<Rating['speed'], string> = { rapid: 'Rapide', blitz: 'Blitz', bullet: 'Bullet', classical: 'Lente' }
+export const sourceOf = (r: Rating) => `${SITES[r.site]}, ${SPEEDS[r.speed].toLowerCase()}`
 
 const dateOf = (day: string) => new Date(`${day}T12:00:00`)
 export const shortDate = (day: string) => dateOf(day).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
@@ -28,7 +32,7 @@ export function explain(reason: Reason, today: string): string {
     case 'nextLesson':
       return 'C’est la leçon suivante de cette notion.'
     case 'placed':
-      return 'Votre évaluation montre que cette notion est à travailler.'
+      return 'Votre test montre que cette notion est à travailler.'
     case 'fragile':
       return 'Vous avez fait une erreur sur cette notion, ou elle manque encore d’exercices.'
     case 'start':

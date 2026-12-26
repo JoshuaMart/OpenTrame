@@ -29,6 +29,8 @@ Le jour est celui du fuseau de l’appareil au moment de la réponse. Ne pas le 
 
 ## Évaluation de départ
 
+Affichée « Test rapide » dans l’application. **Elle ne mesure pas un niveau**, voir [Niveau et lacunes](./niveau-et-lacunes).
+
 Code : `packages/progress/src/placement.ts`. Sert au premier lancement d’un cours, et au bouton « Je connais déjà » pour une seule notion.
 
 - Les questions viennent des exercices du cours. Il n’y a pas de contenu séparé.
@@ -45,7 +47,7 @@ Choisir une notion soi-même ne crée aucune réponse. On enregistre seulement l
 
 **Anglais :** les notions ne sont pas strictement ordonnées. Ne pas déduire qu’une notion est connue parce qu’une notion plus loin est réussie.
 
-**Échecs :** l’Elo saisi fixe la difficulté des premiers puzzles. Il ne marque aucune notion comme réussie.
+**Échecs :** l’Elo saisi ne marque aucune notion comme réussie. Il fixera la difficulté des puzzles quand il y en aura.
 
 ## Révisions
 
@@ -72,13 +74,19 @@ L’interface affiche la raison du choix, issue de cette règle.
 | `skills` | notions acquises / total |
 | `rating` | `(valeur - start) / (target - start)` |
 
-Le tracé `rating` attend la saisie de l’Elo (O4). D’ici là, le cours d’échecs compte ses notions et n’affiche aucun Elo.
+**Elo** (D21) : `packages/progress/src/rating.ts`. Saisi à la main, avec son site et sa cadence.
+
+- La ligne ne relie que les Elo du **même site et de la même cadence** que le dernier saisi. Mélanger deux échelles dessinerait un progrès qui n’existe pas. Aucune conversion.
+- Une deuxième saisie le même jour, pour la même origine, est une correction.
+- La hauteur est bornée entre `start` et `target`. Le nombre affiché ne l’est jamais.
+- Sans Elo saisi, le cours compte ses notions.
+- L’Elo ne change ni les notions ni le prochain exercice.
 
 La même mesure sert au grand tracé **et** à la petite ligne des autres cours. La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
 
 ## Sauvegarde
 
-Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses et les cours suivis.
+Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis et les Elo saisis.
 
 - L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
 - Un fichier non reconnu ne change rien.
