@@ -1,8 +1,9 @@
 import { canAssess, chapterOf, courseProgress, lessonActivity, type CourseContent } from '@opentrame/progress'
-import { STATE_NAMES } from '@opentrame/ui'
+import { Stage, STATE_NAMES } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, type AppState } from './app.ts'
-import { chapterSummary, Home, theme, Title } from './screens.tsx'
+import { chapterSummary, Home, Title } from './screens.tsx'
+import { episodeOf } from './staging.ts'
 import { plural, whenIs } from './words.ts'
 
 /** « 3 règles, puis 3 dialogues » when the chapter has both. */
@@ -17,11 +18,11 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
   const [courseId = '', skillId = ''] = route.split('/')
   const content = contentOf(courseId)
   const chapter = content && chapterOf(content, skillId)
-  const steps = content && chapter ? chapterSummary(content, app, chapter).steps : []
-  const next = steps.find((s) => s.state === 'unseen')?.lessonId
+  const { steps, next } = content && chapter ? chapterSummary(content, app, chapter) : { steps: [], next: undefined }
   const [open, setOpen] = useState(next)
   if (!content || !chapter) return <Home app={app} />
   const { course } = content
+  const episode = episodeOf(content, chapter)
   const progress = courseProgress(content, app.attempts)
   const focus = app.profile.focus[courseId] ?? []
 
@@ -32,10 +33,13 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
     app.begin(content, app.next(content, choices))
   }
   return (
-    <main className="page" style={theme(course)}>
-      <a className="link" href="#path">Retour</a>
-      <Title>{chapter.title}</Title>
-      <p>{contents(content, steps.map((s) => s.lessonId))}</p>
+    <main>
+      <Stage small place={episode.place} look={episode.look} bubble={episode.bubble} />
+      <div className="page">
+      <p className="ep">Épisode {episode.number}{episode.title !== chapter.title && ` · ${chapter.title}`}</p>
+      <Title>{episode.title}</Title>
+      {episode.text && <p>{episode.text}</p>}
+      <p className="muted">{contents(content, steps.map((s) => s.lessonId))}</p>
       <ol className="way">
         {steps.map(({ lessonId, skillId: id, state }) => {
           const skill = course.skills.find((s) => s.id === id)!
@@ -69,6 +73,8 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
           )
         })}
       </ol>
+      <a className="link" href="#path">Tous les épisodes</a>
+      </div>
     </main>
   )
 }

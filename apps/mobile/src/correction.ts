@@ -1,0 +1,46 @@
+import { frenchLine, judge, toBoardMove } from '@opentrame/chess'
+import type { Step } from '@opentrame/schema'
+
+export interface Correction {
+  question: string
+  /** The sentence to complete, in the language being learnt. */
+  sentence?: string
+  /** Null: « Je ne sais pas ». */
+  given: string | null
+  expected: string
+  why: string
+  /** The answers are in the language being learnt. */
+  foreign: boolean
+}
+
+export const UNKNOWN = 'unknown'
+
+/** What was asked, what was answered and why, from an answer that was saved. Null if the lesson has changed since. */
+export function correctionOf(step: Step, answer: string): Correction | null {
+  const given = answer === UNKNOWN ? null : answer
+  if (step.type === 'gap-choice') {
+    const right = step.options.find((o) => o.correct)!
+    const chosen = given === null ? right : step.options.find((o) => o.text === given)
+    if (!chosen) return null
+    return { question: step.translation, sentence: `${step.before} ____ ${step.after}`.replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim(), given, expected: right.text, why: chosen.feedback, foreign: true }
+  }
+  if (step.type === 'dialogue') {
+    const replies = step.lines.flatMap((l) => (l.kind === 'reply' ? [l] : []))
+    const line = given === null ? replies[0] : replies.findLast((l) => l.options.some((o) => o.text === given))
+    if (!line) return null
+    const right = line.options.find((o) => o.correct)!
+    return { question: line.prompt, given, expected: right.text, why: (line.options.find((o) => o.text === given) ?? right).feedback, foreign: true }
+  }
+  if (step.type === 'chess-line') {
+    const played = given?.split(' ') ?? []
+    const last = played.at(-1)
+    const line = step.moves.flatMap((m) => [m.play, ...(m.reply ? [m.reply] : [])])
+    try {
+      const outcome = last ? judge(step, (played.length - 1) / 2, played.slice(0, -1), toBoardMove(last)) : null
+      return { question: step.prompt, given: given && frenchLine(step.fen, played), expected: frenchLine(step.fen, line), why: outcome?.kind === 'wrong' ? outcome.feedback : step.success, foreign: false }
+    } catch {
+      return null
+    }
+  }
+  return null
+}

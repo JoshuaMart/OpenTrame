@@ -1,7 +1,7 @@
 import { RATING_MAX, RATING_MIN, ratingHistory, type Rating } from '@opentrame/progress'
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
-import { Home, theme, Title } from './screens.tsx'
+import { Home, Title } from './screens.tsx'
 import { shortDate, SITES, sourceOf, SPEEDS } from './words.ts'
 
 const entries = <K extends string>(names: Record<K, string>) => Object.entries(names) as [K, string][]
@@ -16,7 +16,7 @@ export function RatingForm({ id, app }: { id: string; app: AppState }) {
   const [problem, setProblem] = useState('')
   if (!content || content.course.metric !== 'rating') return <Home app={app} />
   return (
-    <main className="page" style={theme(content.course)}>
+    <main className="page">
       <a className="link" href="#">Retour</a>
       <Title>Mon Elo</Title>
       <p>Recopiez l’Elo affiché par le site où vous jouez. OpenTrame ne le calcule pas et ne se connecte à aucun site.</p>

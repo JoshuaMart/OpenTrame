@@ -1,0 +1,36 @@
+import { checkCourse } from '@opentrame/schema'
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { correctionOf } from './correction.ts'
+
+const root = join(import.meta.dirname, '../../../content/courses')
+const steps = readdirSync(root).flatMap((id) => {
+  const files = (readdirSync(join(root, id), { recursive: true }) as string[]).filter((f) => f.endsWith('.yaml')).map((path) => ({ path, source: readFileSync(join(root, id, path), 'utf8') }))
+  return checkCourse(id, files).lessons.flatMap((l) => l.lesson.steps)
+})
+
+test('every wrong answer of the courses has a correction', () => {
+  let n = 0
+  for (const step of steps) {
+    const wrong =
+      step.type === 'gap-choice' ? step.options.filter((o) => !o.correct).map((o) => o.text)
+      : step.type === 'dialogue' ? step.lines.flatMap((l) => (l.kind === 'reply' ? l.options.filter((o) => !o.correct).map((o) => o.text) : []))
+      : step.type === 'chess-line' ? step.moves[0]!.mistakes.flatMap((m) => m.moves)
+      : []
+    for (const answer of wrong) {
+      const c = correctionOf(step, answer)
+      assert.ok(c?.given && c.expected && c.why && c.question, `${step.id}: ${answer}`)
+      assert.notEqual(c.given, c.expected)
+      n++
+    }
+  }
+  assert.ok(n > 300)
+})
+test('« Je ne sais pas » shows the answer, and an answer that no longer exists shows nothing', () => {
+  const gap = steps.find((s) => s.type === 'gap-choice')!
+  assert.equal(correctionOf(gap, 'unknown')!.given, null)
+  assert.equal(correctionOf(gap, 'an old option'), null)
+  assert.equal(correctionOf(steps.find((s) => s.type === 'chess-line')!, 'a1a1'), null)
+})

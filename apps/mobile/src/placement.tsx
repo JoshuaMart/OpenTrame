@@ -1,9 +1,10 @@
 import { chapterOf, MAX_QUESTIONS, nextQuestion, PASS, placementResult, type PlacementAnswer } from '@opentrame/progress'
-import { StepView } from '@opentrame/ui'
+import { Stage, StepView } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
-import { Home, theme, Title } from './screens.tsx'
-import { plural } from './words.ts'
+import { Result } from './result.tsx'
+import { Home, Title } from './screens.tsx'
+import { introOf, stagingOf } from './staging.ts'
 
 /** Address: `<course>` for the whole assessment, `<course>/<skill>` for « Je connais déjà ». */
 export function Placement({ route, app }: { route: string; app: AppState }) {
@@ -18,17 +19,19 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
   /* The course is followed at the end only: leaving the test must not skip the choice of a start. */
   const back = only ? `chapter/${courseId}/${only}` : app.followed.includes(content) ? 'path' : `start/${courseId}`
 
+  const intro = introOf(content)
+
   if (!begun)
     return (
-      <main className="page" style={theme(course)}>
-        <a className="link" href={`#${back}`}>Retour</a>
-        <Title>Test rapide</Title>
-        <p>
-          {MAX_QUESTIONS} questions au plus, sur les notions du cours. Il sert seulement à savoir par où commencer : il ne mesure pas
-          votre niveau. Il n’y a pas de correction pendant le test.
-        </p>
-        <p>Si vous ne savez pas, dites-le plutôt que de deviner.</p>
-        <button type="button" className="primary" onClick={() => setBegun(true)}>Commencer</button>
+      <main>
+        <Stage small place={intro.place} look={intro.look} bubble={null} />
+        <div className="page">
+          <Title>Test rapide</Title>
+          <p>{MAX_QUESTIONS} questions au plus. À la fin, vous verrez {course.skills.some((s) => s.level) && 'une estimation de votre niveau, '}la correction de chaque réponse et par où commencer.</p>
+          <p>Si vous ne savez pas, dites-le plutôt que de deviner.</p>
+          <button type="button" className="primary" onClick={() => setBegun(true)}>Commencer</button>
+          <a className="link" href={`#${back}`}>Retour</a>
+        </div>
       </main>
     )
 
@@ -40,7 +43,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
       setAnswers([...answers, { ...question, correct }])
     }
     return (
-      <main className="page doing" style={theme(course)}>
+      <main className="page doing">
         <div className="bar">
           <button type="button" className="link" onClick={() => (answers.length ? setStopped(true) : go(back))}>Arrêter</button>
           <span>{only ? `Question ${answers.length + 1} sur ${PASS}` : `Question ${answers.length + 1}`}</span>
@@ -51,6 +54,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
           exam
           step={step}
           lang={course.targetLanguage}
+          staging={stagingOf(content, chapterOf(content, question.skillId)!, question.lessonId, question.stepId)}
           nextLabel=""
           onAnswer={(a) => save(a.answer, a.correct)}
           onNext={() => {}}
@@ -60,11 +64,10 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
     )
   }
 
-  const result = placementResult(content, answers)
-  const own = result.skills.find((s) => s.id === only)
+  const own = placementResult(content, answers).skills.find((s) => s.id === only)
   if (own)
     return (
-      <main className="page" style={theme(course)}>
+      <main className="page">
         <Title>{skill?.title ?? ''}</Title>
         <p className="lead">
           {own.verdict === 'passed'
@@ -73,38 +76,11 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
               ? 'Pas encore. Une leçon vous aidera à la revoir.'
               : 'Pas assez de réponses pour conclure.'}
         </p>
-        <a className="primary" href={`#${back}`}>Revenir au chapitre</a>
+        <a className="primary" href={`#${back}`}>Revenir à l’épisode</a>
       </main>
     )
 
-  const start = result.start ?? undefined
-  const chapter = start && chapterOf(content, start)
-  const titles = (verdict: string) => result.skills.filter((r) => r.verdict === verdict).map((r) => course.skills.find((s) => s.id === r.id)!.title)
-  const [passed, failed, untested] = [titles('passed'), titles('failed'), titles('untested')]
-  return (
-    <main className="page" style={theme(course)}>
-      {/* The advice first: the detail is only there to explain it. */}
-      <Title>{chapter ? 'Voici par où commencer' : 'Tout est réussi'}</Title>
-      {chapter ? (
-        <p className="lead"><b>{chapter.title}</b></p>
-      ) : (
-        <p className="lead">Une bonne réponse un autre jour, et ces notions seront acquises.</p>
-      )}
-      <button
-        type="button"
-        className="primary"
-        onClick={() => {
-          app.follow(courseId, start ? { start } : {})
-          const parts = app.next(content, { start, focus: app.profile.focus[courseId] })
-          if (chapter && parts.length) app.begin(content, parts)
-          else go('')
-        }}
-      >
-        {chapter ? 'Commencer' : 'Continuer'}
-      </button>
-      {passed.length > 0 && <><h2>✓ Réussi</h2><p>{passed.join(', ')}.</p></>}
-      {failed.length > 0 && <><h2>À travailler</h2><p>{failed.join(', ')}.</p></>}
-      {untested.length > 0 && <p className="muted">{plural(untested.length, 'autre notion n’a pas été évaluée', 'autres notions n’ont pas été évaluées')}. Vous pouvez choisir un autre chapitre dans le parcours.</p>}
-    </main>
-  )
+  /* The answers were just saved: they are the last ones of this course. */
+  const test = app.attempts.filter((a) => a.courseId === courseId && a.source === 'placement').slice(-answers.length)
+  return <Result content={content} app={app} test={test} />
 }

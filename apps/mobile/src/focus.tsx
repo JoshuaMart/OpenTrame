@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
-import { Home, theme, Title } from './screens.tsx'
+import { Home, Title } from './screens.tsx'
 
 /** The learner says what is hard or needed first. Only themes with lessons are offered: a promise without a lesson would be useless. */
 export function Focus({ id, app }: { id: string; app: AppState }) {
@@ -9,7 +9,7 @@ export function Focus({ id, app }: { id: string; app: AppState }) {
   if (!content) return <Home app={app} />
   const { course } = content
   return (
-    <main className="page" style={theme(course)}>
+    <main className="page">
       <a className="link" href="#path">Retour</a>
       <Title>Mes priorités</Title>
       <p>Les thèmes cochés passent en premier, après les révisions du jour. Vous pouvez changer d’avis à tout moment.</p>
