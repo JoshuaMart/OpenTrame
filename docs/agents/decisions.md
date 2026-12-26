@@ -44,6 +44,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D36 | 2026-12-26 | Anglais : toutes les bases A1 de la liste, puis du vocabulaire par thèmes, avec le son et des révisions. Avant les exercices de parole | Demande du mainteneur : « ça manque de cours sur les bases », « et du vocabulaire ». Format en P41, épisodes en P42 |
 | D37 | 2026-12-26 | Un premier café au niveau A1, avant les autres ajouts de l’audit | Choix du mainteneur : on finissait A1 sans savoir commander. Détail en P48 |
 | D38 | 2026-12-26 | Les adjectifs de tous les jours au niveau A1, après le premier café | Accord du mainteneur sur le manque suivant de l’audit. Détail en P49 |
+| D39 | 2026-12-26 | La parole vient ensuite, d’abord sous la forme « écouter, répéter, comparer ». Un essai à part avant de l’ajouter aux leçons | Choix du mainteneur. Rien n’est noté. Détail en P50 |
 
 ## Proposé
 
@@ -98,6 +99,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P47 | Une notion d’échecs de plus, « Enfilades et attaques à la découverte », dans « Gagner du matériel ». Précise P37 : 16 notions, 33 leçons | Deux notions et deux épisodes, pour deux idées proches |
 | P48 | Épisode `first-cafe`, après « Visiter un logement » : *some / any* demande les questions et négations avec *do*, *there is* et *can*. Il prend la nourriture, *would like*, *some / any* et *this / that*, qui restent des préalables du restaurant et des achats | Passer `cafe-restaurant` en A1 : il a besoin de *could you*, de niveau A2. Le mettre avant l’appartement : il faudrait y ajouter ces leçons, et l’épisode en aurait dix |
 | P49 | Cinq notions d’adjectifs, chacune dans l’épisode où elle sert : les plus simples (premières rencontres), les gens (famille), les lieux (appartement), l’humeur (rhume), *right / wrong* (train). Un dialogue de plus, `emma-is-worried`, dans l’épisode du rhume, le plus court des épisodes de situation | Une seule notion de soixante mots : trop longue à réviser d’un bloc, et loin des situations |
+| P50 | Enregistrer avec `getUserMedia`, dans la page : Capacitor sait déjà demander le micro. L’enregistrement reste en mémoire et s’efface à la phrase suivante. Voir [l’essai](./choix-mobile#la-parole) | Une extension Android de plus, à garder si l’essai montre un son étouffé ou trop faible |
 
 P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 à D34. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 

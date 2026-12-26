@@ -105,6 +105,22 @@ Essai du 26 décembre 2026, Galaxy S23 Ultra, application séparée non gardée 
 
 Non vérifié : les exercices d’écoute sur un téléphone, une lettre dite seule (*B, A, K, E, R*), TalkBack en même temps que la voix, le mode avion, un téléphone sans moteur Google, iPhone (l’extension n’existe que pour Android).
 
+## La parole
+
+D39 et P50. **Essai écrit, pas encore lancé sur un téléphone.** Application séparée (`dev.opentrame.speak`, « Essai parole »), hors du dépôt, sans la permission Internet. Six phrases : écouter le modèle, répéter, puis entendre les deux à la suite.
+
+| À prouver sur le téléphone | Pourquoi |
+|---|---|
+| Le son du modèle reste fort et dans le haut-parleur après un enregistrement | Un micro ouvert peut passer Android en mode « appel » |
+| Sa propre voix s’entend aussi bien que le modèle | Sinon on ne compare rien |
+| L’arrêt automatique ne coupe pas une phrase, même dans le bruit | Seuil calculé sur le moment le plus calme de la prise |
+| Refus du micro, puis accord dans les réglages | L’exercice doit rester faisable |
+| 20 ouvertures de suite, départ de l’application en pleine prise | Le micro doit toujours se refermer |
+
+- **La fenêtre d’autorisation met l’activité en pause.** Un arrêt de l’enregistrement sur `onPause` annulerait la première prise : ne rien annuler tant que la réponse est attendue.
+- `getUserMedia` peut ne jamais répondre. Une fois l’accord donné, abandonner après 5 s.
+- Vérifié dans Chrome avec un faux micro : prise, silence, refus, arrêt, départ, 360 px et texte à 200 %.
+
 ## Boutiques et licences
 
 - **Apple 4.2 :** une application doit apporter plus qu’un site emballé. Le contenu inclus et le fonctionnement hors ligne aident, sans garantie.

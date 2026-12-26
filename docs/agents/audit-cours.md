@@ -50,7 +50,7 @@ La notion « Enfilades et attaques à la découverte » n’a pas de [problèmes
 
 ## L’exercice de parole
 
-Non construit. Deux formes, de la plus simple à la plus risquée :
+Pas dans les leçons. La forme 1 est choisie (D39) et a un [essai à part](./choix-mobile#la-parole). Deux formes, de la plus simple à la plus risquée :
 
 1. **Répéter et se réécouter.** Le modèle, puis sa propre voix, l’un après l’autre. Il faut l’autorisation du micro et un enregistrement gardé seulement le temps de l’exercice. Rien n’est noté : la réponse serait `assisted`.
 2. **Dire une réponse, et vérifier les mots reconnus.** Il faut la reconnaissance vocale d’Android, donc une extension maison (voir [Contre ce choix](./choix-mobile#contre-ce-choix)).
