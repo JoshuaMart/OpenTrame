@@ -20,7 +20,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .muted { color: var(--muted); }
 
-.link { align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.link { align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .primary, .secondary {
   min-height: 54px; padding: 8px 20px; border-radius: 14px; border: 2px solid var(--accent);
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -67,6 +67,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .zone { position: relative; margin: 0 -20px; padding: 0 28px; }
 .sentence { font-size: 2.1rem; line-height: 1.62; font-weight: 600; letter-spacing: -0.01em; }
+.gap.empty { box-shadow: inset 0 -4px var(--accent); line-height: 1.2; }
 .gap { display: inline-block; min-width: min(4.6em, 100%); text-align: center; position: relative; }
 .time-space { height: 8.5rem; }
 .choices button { font: 600 1.3rem var(--text); }
@@ -91,9 +92,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .square.capture::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; border: 4px solid var(--accent); }
 .square.checked::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 4px double #b81f69; }
 .square:has(.dragged) { z-index: 5; }
-.rank, .file { position: absolute; font: 600 0.6875rem/1 var(--text); pointer-events: none; }
-.rank { top: 3px; left: 3px; }
-.file { bottom: 3px; right: 3px; }
+.board .rank, .board .file { position: absolute; font: 600 0.6875rem/1 var(--text); pointer-events: none; }
+.board .rank { top: 3px; left: 3px; }
+.board .file { bottom: 3px; right: 3px; }
 .piece { position: relative; width: 88%; height: 88%; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 .piece.white { fill: #fff; }
 .piece.black { fill: var(--ink); }

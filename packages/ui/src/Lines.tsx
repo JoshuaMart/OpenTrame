@@ -157,7 +157,7 @@ export function GapSentence({ before, answer, after, wrong = false, tense = null
     <div className="zone" ref={zone}>
       <p className="sentence" lang={lang}>
         {before}{' '}
-        <span className="gap" ref={gap}>
+        <span className={`gap${answer === null && start === null ? ' empty' : ''}`} ref={gap}>
           {answer === null ? <span className="hidden" lang="fr">(mot à trouver)</span> : wrong ? <s>{answer}</s> : answer}
           {answer === null && '\u00a0'}
         </span>

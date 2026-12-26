@@ -48,7 +48,7 @@ export function Backup({ app }: { app: AppState }) {
       </button>
       <h2>Reprendre une copie</h2>
       <p>Les réponses du fichier s’ajoutent à celles du téléphone. Rien n’est effacé.</p>
-      <label className="secondary file">
+      <label className="secondary picker">
         Choisir un fichier
         <input
           type="file"

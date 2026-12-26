@@ -83,6 +83,7 @@ Relevés le 25 décembre 2026.
 - **Capacitor 9.** Demande Node 24, Xcode 27 et Android Studio 2026.1.4 au minimum. Garder la même version majeure pour `@capacitor/*` et les extensions.
 - **Poste du mainteneur.** Au 26 décembre 2026 : outils Android en ligne de commande dans `/opt/homebrew/share/android-commandlinetools` (plateforme 37.0, build-tools 37.0.0) et Java 21. Ni Android Studio, ni émulateur, ni Xcode. `ANDROID_HOME` n’est pas défini par défaut.
 - **Stockage.** Si la lecture échoue, l’application affiche un message et ne démarre pas vide : une progression absente ressemblerait à une progression perdue.
+- **Styles.** Les classes de `packages/ui` et de `apps/mobile` sont globales. Un nom repris (`.file`) a déformé l’échiquier sans qu’aucun test ne le voie. Préfixer les classes d’un composant par son conteneur (`.board .file`), et regarder les écrans après un changement de style.
 - **pnpm.** Les scripts d’installation sont bloqués par défaut. Autoriser au cas par cas avec `pnpm approve-builds <paquet>`, qui écrit dans `pnpm-workspace.yaml`. Seul `esbuild` est autorisé.
 - **VitePress.** Version 1.6.4 fixée. La 2.0 est encore en alpha.
 - **Maquette.** `docs/public/maquette/d-trace.html` est un fichier autonome généré. Ne pas le modifier ni en copier le code tel quel. Y accéder avec une balise `<a target="_blank">` : un lien Markdown vers ce fichier est vu comme un lien mort.
