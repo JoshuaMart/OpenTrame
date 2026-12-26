@@ -1,0 +1,43 @@
+schema: 1
+id: home-words
+title: La maison
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: rooms
+    type: words
+    text: Voici les mots que vous entendrez si vous visitez un logement.
+    words:
+      - text: kitchen
+        translation: la cuisine
+      - text: bathroom
+        translation: la salle de bains
+      - text: bedroom
+        translation: la chambre
+        note: À l’hôtel, on dit simplement a room.
+      - text: living room
+        translation: le salon
+      - text: stairs
+        translation: l’escalier
+        note: Le mot est au pluriel en anglais.
+      - text: garden
+        translation: le jardin
+
+  - id: things-at-home
+    type: words
+    text: Et ce qu’on trouve dedans.
+    words:
+      - text: bed
+        translation: le lit
+      - text: chair
+        translation: la chaise
+      - text: window
+        translation: la fenêtre
+      - text: door
+        translation: la porte
+      - text: fridge
+        translation: le frigo
+      - text: key
+        translation: la clé

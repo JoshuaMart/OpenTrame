@@ -1,0 +1,77 @@
+schema: 1
+id: call-me
+title: Me, le, la, les
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: after-the-verb
+    type: explanation
+    text: >-
+      Après un verbe, I devient me, he devient him, she devient her, we devient us, et they
+      devient them. You et it ne changent pas. Ces mots se placent derrière le verbe, jamais
+      devant.
+    examples:
+      - text: I know him.
+        translation: Je le connais.
+      - text: Can you help us?
+        translation: Vous pouvez nous aider ?
+
+  - id: know-emma
+    type: gap-choice
+    before: Do you know Emma? I
+    after: well.
+    translation: Vous connaissez Emma ? Je la connais bien.
+    options:
+      - text: her know
+        feedback: >-
+          C’est l’ordre du français, « je la connais ». En anglais, her passe derrière : I
+          know her.
+      - text: know she
+        feedback: >-
+          She fait l’action. Après un verbe, il devient her : I know her.
+      - text: know her
+        correct: true
+        feedback: Le verbe d’abord, puis her.
+
+  - id: call-parents
+    type: gap-choice
+    before: My parents live in Spain. I call
+    after: every week.
+    translation: Mes parents habitent en Espagne. Je les appelle toutes les semaines.
+    options:
+      - text: them
+        correct: true
+        feedback: Vos parents, c’est they, qui devient them après call.
+      - text: they
+        feedback: >-
+          Après un verbe, they devient them : I call them.
+      - text: their
+        feedback: >-
+          Their, c’est « leur », comme dans « leur maison ». Ici : I call them.
+
+  - id: after-for
+    type: explanation
+    text: C’est pareil après un petit mot comme for, with ou to.
+    examples:
+      - text: This is for you.
+        translation: C’est pour vous.
+      - text: Come with me.
+        translation: Venez avec moi.
+
+  - id: message-for-ben
+    type: gap-choice
+    before: Ben is here. I have a message for
+    after: "."
+    translation: Ben est là. J’ai un message pour lui.
+    options:
+      - text: he
+        feedback: >-
+          Après for, he devient him : a message for him.
+      - text: him
+        correct: true
+        feedback: Ben, c’est he, qui devient him après for.
+      - text: his
+        feedback: >-
+          His, c’est « son » ou « le sien ». Pour « lui » : him.

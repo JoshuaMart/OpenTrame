@@ -1,0 +1,78 @@
+schema: 1
+id: one-or-more
+title: Un ou plusieurs
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: add-s
+    type: explanation
+    text: >-
+      Comme en français, on ajoute un -s, mais en anglais il s’entend. En général, après -s,
+      -sh, -ch ou -x, c’est -es. Et après une consonne, le -y se change en -ies : baby, babies.
+    examples:
+      - text: two tickets
+        translation: deux billets
+      - text: three boxes
+        translation: trois boîtes
+
+  - id: three-churches
+    type: gap-choice
+    before: There are three
+    after: in this street.
+    translation: Il y a trois églises dans cette rue.
+    options:
+      - text: church
+        feedback: >-
+          Il y en a trois, le mot doit changer : churches.
+      - text: churchs
+        feedback: >-
+          Après -ch, un -s seul ne se prononce pas bien. On ajoute -es : churches.
+      - text: churches
+        correct: true
+        feedback: Church finit par -ch, donc -es.
+
+  - id: no-s
+    type: explanation
+    text: >-
+      Quelques mots très courants changent à leur façon, sans -s : man donne men, woman donne
+      women, child donne children, et person donne en général people.
+    examples:
+      - text: two men and a woman
+        translation: deux hommes et une femme
+      - text: Four people are waiting.
+        translation: Quatre personnes attendent.
+
+  - id: two-children
+    type: gap-choice
+    before: We have two
+    after: "."
+    translation: Nous avons deux enfants.
+    options:
+      - text: children
+        correct: true
+        feedback: Un child, deux children.
+      - text: childs
+        feedback: >-
+          Child ne prend pas de -s, il change : children.
+      - text: childrens
+        feedback: Children est déjà un pluriel, il n’a pas besoin d’un -s de plus.
+
+  - id: women-neighbours
+    type: gap-choice
+    before: Those
+    after: are my neighbours.
+    translation: Ces femmes sont mes voisines.
+    options:
+      - text: woman
+        feedback: >-
+          Une seule femme, c’est woman. Elles sont plusieurs : women.
+      - text: women
+        correct: true
+        feedback: >-
+          Une woman, plusieurs women. On entend surtout la différence sur la première
+          syllabe.
+      - text: womans
+        feedback: >-
+          Woman ne prend pas de -s, il change : women.

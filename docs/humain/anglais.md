@@ -2,12 +2,13 @@
 
 **Objectif de départ :** consolider son anglais, avec une meilleure maîtrise de la grammaire, de la conjugaison et de la prononciation, et s’entraîner à des situations précises. Les leçons sont écrites pour des francophones.
 
-## Les quatre volets
+## Les cinq volets
 
 | Volet | Exemple | Sans IA | Avec IA, plus tard |
 |---|---|---|---|
 | **Grammaire** | *since* ou *for* | Exercices et explications | Explication reformulée |
 | **Conjugaison** | present perfect ou prétérit | Exercices et frise du temps | Exercices sur ses propres erreurs |
+| **Vocabulaire** | la famille, la maison, le corps | [Listes à écouter et questions](#le-vocabulaire) | Mots de son métier |
 | **Prononciation** | les finales en *-ed* | Écouter et comparer | Retour sur sa voix |
 | **Situations** | restaurant, hôtel, entretien | [Dialogue à compléter](#les-situations) | Conversation libre |
 
@@ -23,7 +24,7 @@ Elle ne sert qu’aux temps verbaux. **À choisir :** une aide visuelle pour la 
 
 ## Les notions
 
-La [liste complète](./notions-anglais) va de A1 à B2. Les leçons commencent par le passé et les adverbes. On peut choisir ses thèmes prioritaires : ils passent en premier.
+La [liste complète](./notions-anglais) va de A1 à B2. **Toutes celles de niveau A1 ont une leçon.** On peut choisir ses thèmes prioritaires : ils passent en premier.
 
 ## Les situations
 
@@ -37,10 +38,26 @@ La [liste complète](./notions-anglais) va de A1 à B2. Les leçons commencent p
 | 4 | À l’hôtel, à l’aéroport | *there is*, *can*, *have to* | **Prêt** |
 | 5 | Faire des achats | *much / many*, *this / that*, comparatif | **Prêt** |
 | 6 | Raconter son week-end, ses projets | questions au passé, *going to*, *will* | **Prêt** |
+| 7 | Présenter sa famille | *my / his / her*, *’s*, pluriel, adjectifs | **Prêt** |
+| 8 | Raconter sa journée | *don’t*, réponses courtes, *be + -ing*, *because* | **Prêt** |
+| 9 | Visiter un logement | *a / an / the*, *me / him / them* | **Prêt** |
+| 10 | Dire ce qui ne va pas, à la pharmacie | *was / were* | **Prêt** |
+
+Les lots 7 à 10 sont de niveau A1 : l’application les propose avant l’hôtel et le café.
 
 Dans un **dialogue à compléter**, le serveur parle en anglais et on choisit sa réponse. Chaque mauvaise réponse a son explication : « addition » se dit *bill*, *plate* est une assiette. Les traductions s’affichent si on les demande.
 
 Pour les dialogues sur son métier, voir [IA](./ia#les-dialogues-sur-son-metier).
+
+## Le vocabulaire
+
+Sept thèmes, 93 mots : nombres, famille, heure et jours, travail, maison, corps et santé, nourriture. Chaque thème sert dans une situation juste après.
+
+1. On découvre une liste de six à huit mots, chacun avec son bouton « Écouter ».
+2. On répond à une question par mot, dans les deux sens.
+3. Un mot raté est expliqué, puis revient à la fin.
+
+Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’un début :** un niveau A1 demande plusieurs centaines de mots.
 
 ## Premier parcours
 

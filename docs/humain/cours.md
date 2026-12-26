@@ -49,6 +49,11 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, le passé | Prétérit, present perfect, *since / for / ago* | 5 | 12 |
 | **Anglais**, les adverbes | Fréquence, manière, place, *very / too / enough*, *still / already / yet* | 9 | 27 |
 | **Anglais**, se présenter | *Be*, être ou avoir, présent simple, puis quatre dialogues | 6 | 13 |
+| **Anglais**, famille | Nombres, famille, *his / her*, *’s*, pluriel, adjectifs, puis un dialogue | 7 | 19 |
+| **Anglais**, journée | Heure, travail, *don’t*, réponses courtes, *be + -ing*, *because / so*, puis un dialogue | 7 | 20 |
+| **Anglais**, logement | Maison, *a / an / the*, *me / him / them*, puis un dialogue | 4 | 10 |
+| **Anglais**, pharmacie | Corps et santé, *was / were*, puis un dialogue | 3 | 7 |
+| **Anglais**, nourriture | Deux listes de mots, avant le restaurant | 1 | 2 |
 | **Anglais**, chemin et train | Questions, *in / on / at*, impératif, puis quatre dialogues | 8 | 21 |
 | **Anglais**, hôtel et aéroport | *There is*, *can*, *have to*, puis quatre dialogues | 6 | 14 |
 | **Anglais**, café et restaurant | *Some / any*, *would like*, *could you*, puis cinq dialogues | 6 | 14 |

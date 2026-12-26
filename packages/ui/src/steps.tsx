@@ -21,6 +21,8 @@ export interface StepProps<T extends Step = Step> {
   nextLabel: string
   /** Assessment: one try, no help, and no correction before the end. */
   exam?: boolean
+  /** A review: what was already taught is not shown again before the question. */
+  known?: boolean
   /** Place and faces of the lesson. */
   staging?: Staging | undefined
   /** Called at each try. The first one is the one that counts. */
@@ -44,7 +46,7 @@ function Verdict({ mark, title, staging, action, children }: { mark?: '✓' | '�
         </h2>
         {staging && <Portrait look={staging.lead} mood={mark === '✕' ? 'huh' : 'grin'} />}
       </div>
-      <p>{children}</p>
+      {children && <p>{children}</p>}
       {action}
     </div>
   )
@@ -239,6 +241,108 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
               </button>
             ))}
           </div>
+        </div>
+      )}
+    </>
+  )
+}
+
+type Word = StepOf<'words'>['words'][number]
+interface WordQuestion {
+  word: Word
+  /** From the language being learnt, or towards it. */
+  way: 'from' | 'to'
+  options: Word[]
+}
+const EXAM_WORDS = 3
+
+const shuffled = <T,>(list: readonly T[]) => list.map((item) => ({ item, at: Math.random() })).toSorted((a, b) => a.at - b.at).map(({ item }) => item)
+const questionsOf = (words: readonly Word[]): WordQuestion[] =>
+  shuffled(words).map((word, i) => ({ word, way: i % 2 ? 'to' : 'from', options: shuffled([word, ...shuffled(words.filter((w) => w !== word)).slice(0, 3)]) }))
+
+const WordList = ({ words, lang }: { words: readonly Word[]; lang: string | undefined }) => (
+  <ul className="examples">
+    {words.map((w) => (
+      <li key={w.text}>
+        <div>
+          <b lang={lang}>{w.text}</b>
+          <span>{w.translation}</span>
+          {w.note && <small>{w.note}</small>}
+        </div>
+        <Listen text={w.text} lang={lang} />
+      </li>
+    ))}
+  </ul>
+)
+
+/** The list first, then one question per word. A missed word comes back at the end. */
+function Words({ step, lang, nextLabel, exam, known, staging, onAnswer, onNext }: StepProps<StepOf<'words'>>) {
+  const [begun, setBegun] = useState(Boolean(exam || known))
+  const [queue, setQueue] = useState(() => questionsOf(step.words).slice(0, exam ? EXAM_WORDS : undefined))
+  const [chosen, setChosen] = useState<Word | null>(null)
+  /** One mistake anywhere is the answer that counts, as in a dialogue. */
+  const failed = useRef(false)
+  const asked = useRef<HTMLParagraphElement>(null)
+  const question = queue[0]
+  const first = useRef(question)
+  useEffect(() => {
+    if (!begun || question === first.current && (exam || known)) return
+    asked.current?.focus({ preventScroll: true })
+    scrollTo(0, 0)
+  }, [begun, question, exam, known])
+
+  if (!begun)
+    return (
+      <>
+        <div className="says">
+          {staging && <Portrait look={staging.lead} mood="talk" />}
+          <p>{step.text}</p>
+        </div>
+        <WordList words={step.words} lang={lang} />
+        <Next label="Je m’entraîne" onNext={() => setBegun(true)} />
+      </>
+    )
+  if (!question) return null
+
+  const { word, way, options } = question
+  const shown = (w: Word) => (way === 'from' ? w.translation : w.text)
+  const right = chosen === word
+  const rest = right ? queue.slice(1) : [...queue.slice(1), question]
+  const answer = (w: Word) => {
+    const correct = w === word
+    const last = correct && queue.length === 1
+    if (!correct || last) onAnswer({ answer: `${word.text} → ${shown(w)}`, correct, assisted: false, retry: failed.current })
+    if (exam) return !correct || last ? onNext() : setQueue(queue.slice(1))
+    if (!correct) failed.current = true
+    setChosen(w)
+  }
+  return (
+    <>
+      <p ref={asked} className="prompt" tabIndex={-1}>
+        {way === 'from' ? 'Que veut dire ce mot ?' : 'Comment dit-on ?'}
+        {!exam && <span className="muted">{queue.length > 1 ? ` Encore ${queue.length} mots.` : ' Dernier mot.'}</span>}
+      </p>
+      <div className="zone">
+        <p className="sentence" lang={way === 'from' ? lang : undefined}>{way === 'from' ? word.text : word.translation}</p>
+        {way === 'from' && !chosen && <Listen text={word.text} lang={lang} brief />}
+      </div>
+      {chosen ? (
+        <Verdict
+          staging={staging}
+          mark={right ? '✓' : '✕'}
+          title={right ? 'C’est ça' : 'Pas tout à fait'}
+          action={
+            <>
+              <WordList words={right ? [word] : [word, chosen]} lang={lang} />
+              <Next label={rest.length ? 'Mot suivant' : nextLabel} onNext={() => { if (!rest.length) return onNext(); setQueue(rest); setChosen(null) }} />
+            </>
+          }
+        >
+          {right ? null : 'Ce mot reviendra à la fin.'}
+        </Verdict>
+      ) : (
+        <div className="choices" lang={way === 'to' ? lang : undefined}>
+          {options.map((w) => <button key={w.text} type="button" className="secondary" onClick={() => answer(w)}>{shown(w)}</button>)}
         </div>
       )}
     </>
@@ -462,6 +566,7 @@ const VIEWS: { [T in Step['type']]: ComponentType<StepProps<StepOf<T>>> } = {
   explanation: Explanation,
   'gap-choice': GapChoice,
   dialogue: Dialogue,
+  words: Words,
   'chess-explanation': ChessExplanation,
   'chess-squares': ChessSquares,
   'chess-line': ChessLine,

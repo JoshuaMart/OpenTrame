@@ -1,0 +1,43 @@
+schema: 1
+id: work-words
+title: Les mots du travail
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: at-the-office
+    type: words
+    text: Au travail, vous entendrez ces mots à peu près tous les jours.
+    words:
+      - text: job
+        translation: le travail, le métier
+      - text: office
+        translation: le bureau (le lieu)
+        note: Le meuble, c’est a desk.
+      - text: meeting
+        translation: la réunion
+      - text: colleague
+        translation: le ou la collègue
+      - text: boss
+        translation: le ou la chef
+      - text: lunch break
+        translation: la pause déjeuner
+
+  - id: work-verbs
+    type: words
+    text: Et quelques verbes pour raconter votre journée.
+    words:
+      - text: start
+        translation: commencer
+      - text: finish
+        translation: finir
+      - text: send
+        translation: envoyer
+      - text: call
+        translation: appeler
+      - text: learn
+        translation: apprendre
+      - text: meet
+        translation: rencontrer
+        note: Meet veut aussi dire « retrouver quelqu’un ».

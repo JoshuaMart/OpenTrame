@@ -4,7 +4,7 @@ Cette section s’adresse aux agents qui écrivent le code. Elle contient ce qui
 
 ## État du projet
 
-**Au 26 décembre 2026 : première application mobile (`apps/mobile`) installée sur le téléphone du mainteneur. Son parcours et son design ont été refaits (P26 à P36, D26 à D32). L’échiquier en bois (P36), les échecs de 0 à 800 (D33) et les problèmes (D34) sont testés dans Chrome seulement.** Aucun joueur n’a relu les leçons d’échecs. Manquent : tests de niveau et erreurs répétées (P21, P22), leçons pour la plupart des notions d’anglais, réglages, mémoire. Mettre cette ligne à jour à chaque étape franchie.
+**Au 26 décembre 2026 : première application mobile (`apps/mobile`) installée sur le téléphone du mainteneur. Son parcours et son design ont été refaits (P26 à P36, D26 à D32). L’échiquier en bois (P36), les échecs de 0 à 800 (D33) et les problèmes (D34) sont testés dans Chrome seulement.** Aucun joueur n’a relu les leçons d’échecs. Manquent : tests de niveau et erreurs répétées (P21, P22), leçons d’anglais A2 à B2 (chaque notion A1 de la liste en a, D36), réglages, mémoire. Mettre cette ligne à jour à chaque étape franchie.
 
 ## Avant de coder
 

@@ -1,0 +1,82 @@
+schema: 1
+id: a-an-or-the
+title: A, an ou the ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: a-an
+    type: explanation
+    text: >-
+      « Un » et « une » se disent a, ou an devant un son de voyelle. Fiez-vous à l’oreille plus
+      qu’à la lettre : university commence par le son de you, donc a. Et le h de hour ne
+      s’entend pas, donc an.
+    examples:
+      - text: a university
+        translation: une université
+      - text: an hour
+        translation: une heure
+
+  - id: old-house
+    type: gap-choice
+    before: It’s
+    after: old house.
+    translation: C’est une vieille maison.
+    options:
+      - text: a
+        feedback: >-
+          House prendrait a. Mais le mot juste après, c’est old, qui commence par une
+          voyelle : an old house.
+      - text: an
+        correct: true
+        feedback: Le mot juste après, c’est old. Il commence par une voyelle, donc an.
+      - text: the
+        feedback: >-
+          The, c’est « la ». Pour « une vieille maison » : an old house.
+
+  - id: the
+    type: explanation
+    text: >-
+      The, c’est « le », « la » ou « les ». On le choisit quand l’autre sait de quoi vous parlez
+      : vous venez d’en parler, ou il n’y en a qu’un.
+    examples:
+      - text: There’s a bank here. The bank is closed.
+        translation: Il y a une banque ici. La banque est fermée.
+      - text: Where’s the station?
+        translation: Où est la gare ?
+
+  - id: the-cat
+    type: gap-choice
+    before: I have a cat and a dog.
+    after: cat is very old.
+    translation: J’ai un chat et un chien. Le chat est très vieux.
+    options:
+      - text: The
+        correct: true
+        feedback: Vous venez de parler de ce chat, donc the.
+      - text: A
+        feedback: >-
+          A, ce serait un chat parmi d’autres. Vous venez de parler du vôtre : the cat.
+      - text: It
+        feedback: >-
+          It remplace le nom tout entier : it is very old. Devant cat, il faut the.
+
+  - id: one-window
+    type: gap-choice
+    context: Il n’y a qu’une fenêtre dans la pièce.
+    before: Can you close
+    after: window, please?
+    translation: Vous pouvez fermer la fenêtre, s’il vous plaît ?
+    options:
+      - text: a
+        feedback: >-
+          A window, ce serait n’importe laquelle. Il n’y en a qu’une : the window.
+      - text: an
+        feedback: >-
+          An va devant un son de voyelle, et il veut dire « une ». Ici, c’est « la » fenêtre
+          : the.
+      - text: the
+        correct: true
+        feedback: >-
+          Il n’y en a qu’une, on sait laquelle : the.

@@ -1,0 +1,99 @@
+schema: 1
+id: talk-about-your-day
+title: Raconter sa journée
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: ask-the-time
+    type: explanation
+    text: >-
+      Pour demander l’heure de quelque chose, on commence par what time, sans rien devant.
+    examples:
+      - text: What time do you have lunch?
+        translation: À quelle heure déjeunez-vous ?
+
+  - id: when-finish
+    type: gap-choice
+    before: What time do you
+    after: work?
+    translation: À quelle heure finissez-vous le travail ?
+    options:
+      - text: finishes
+        feedback: >-
+          Le -s va avec he, she et it, et il passerait dans does. Avec do you : finish.
+      - text: finish
+        correct: true
+        feedback: Do pose la question, finish ne bouge pas.
+      - text: finishing
+        feedback: >-
+          Pas de -ing après do : do you finish.
+
+  - id: emma-calls
+    type: dialogue
+    context: Un soir, Emma vous appelle de Dublin. Vous êtes dans votre cuisine.
+    lines:
+      - speaker: Emma
+        text: Hi, it’s Emma! Are you at work?
+        translation: Bonsoir, c’est Emma ! Vous êtes au travail ?
+      - prompt: Dites que non, et que vous préparez le dîner.
+        options:
+          - text: No, I don’t. I’m making dinner.
+            feedback: >-
+              Emma demande are you. On reprend be : no, I’m not.
+          - text: No, I’m not. I make dinner.
+            feedback: >-
+              I make, c’est ce que vous faites d’habitude. En ce moment : I’m making
+              dinner.
+          - text: No, I’m not. I’m making dinner.
+            correct: true
+            feedback: >-
+              I’m not pour répondre à are you, et I’m making pour ce que vous faites en
+              ce moment.
+      - speaker: Emma
+        text: Nice! And how’s the new job? What time do you start?
+        translation: Super ! Et ce nouveau travail ? Vous commencez à quelle heure ?
+      - prompt: Dites que vous commencez à huit heures et demie.
+        options:
+          - text: I start at half past eight.
+            correct: true
+            feedback: La demi-heure d’abord, past, puis l’heure.
+          - text: I start at eight and half.
+            feedback: >-
+              C’est du français mot à mot. La demie passe devant : half past eight.
+          - text: I start at half to eight.
+            feedback: >-
+              Half ne va pas avec to. Huit heures et demie : half past eight.
+      - speaker: Emma
+        text: That’s early! Do you like it?
+        translation: C’est tôt ! Ça vous plaît ?
+      - prompt: Dites que oui, mais que vous ne comprenez pas votre chef.
+        options:
+          - text: Yes, I like, but I don’t understand my boss.
+            feedback: >-
+              La réponse courte reprend do : yes, I do. Sinon, il faut dire yes, I like
+              it.
+          - text: Yes, I do, but I don’t understand my boss.
+            correct: true
+            feedback: Do pour dire oui, don’t pour dire non.
+          - text: Yes, I do, but I not understand my boss.
+            feedback: >-
+              Not tout seul ne suffit pas : I don’t understand.
+      - speaker: Emma
+        text: Oh no! Why not?
+        translation: Oh non ! Pourquoi ?
+      - prompt: Dites que c’est parce qu’il parle très vite.
+        options:
+          - text: So he speaks very fast.
+            feedback: >-
+              So, c’est « donc ». Emma demande la raison : because.
+          - text: Because he speak very fast.
+            feedback: >-
+              Because, c’est bien. Mais avec he, le verbe prend un -s : he speaks.
+          - text: Because he speaks very fast.
+            correct: true
+            feedback: Because pour la raison, et un -s à speaks.
+      - speaker: Emma
+        text: Don’t worry. I don’t understand my boss either!
+        translation: Ne vous inquiétez pas. Moi non plus, je ne comprends pas mon chef !

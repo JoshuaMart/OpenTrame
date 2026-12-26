@@ -1,0 +1,80 @@
+schema: 1
+id: dont-or-doesnt
+title: Dire non
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: not-doing
+    type: explanation
+    text: >-
+      Pour dire non, on glisse don’t devant le verbe, ou doesn’t avec he, she et it. Le verbe
+      qui suit ne prend jamais de -s. Cela marche avec presque tous les verbes.
+    examples:
+      - text: I don’t like coffee.
+        translation: Je n’aime pas le café.
+      - text: He doesn’t drive.
+        translation: Il ne conduit pas.
+
+  - id: know-answer
+    type: gap-choice
+    before: I
+    after: the answer.
+    translation: Je ne connais pas la réponse.
+    options:
+      - text: know not
+        feedback: >-
+          C’est l’ordre du français. En anglais, la négation passe devant le verbe : I don’t
+          know.
+      - text: don’t know
+        correct: true
+        feedback: Don’t devant, et know ne bouge pas.
+      - text: am not know
+        feedback: >-
+          Am et know ne vont pas ensemble. Avec un verbe comme know, c’est don’t : I don’t
+          know.
+
+  - id: sister-meat
+    type: gap-choice
+    before: My sister
+    after: meat.
+    translation: Ma sœur ne mange pas de viande.
+    options:
+      - text: don’t eat
+        feedback: >-
+          Votre sœur, c’est she, et don’t devient doesn’t : she doesn’t eat.
+      - text: doesn’t eats
+        feedback: >-
+          Le -s est déjà dans doesn’t. Le verbe n’en prend pas un deuxième : doesn’t eat.
+      - text: doesn’t eat
+        correct: true
+        feedback: Votre sœur, c’est she, donc doesn’t, et eat sans -s.
+
+  - id: be-can-not
+    type: explanation
+    text: >-
+      Pour décrire ou raconter, be et can se passent de don’t. On ajoute juste not derrière,
+      presque toujours en version courte : isn’t, aren’t, can’t. Avec I, on dit I’m not.
+    examples:
+      - text: It isn’t far.
+        translation: Ce n’est pas loin.
+      - text: We aren’t from here.
+        translation: Nous ne sommes pas d’ici.
+
+  - id: room-ready
+    type: gap-choice
+    before: My room
+    after: ready.
+    translation: Ma chambre n’est pas prête.
+    options:
+      - text: isn’t
+        correct: true
+        feedback: Ready est un adjectif, il va avec be. Une chambre, c’est it, donc isn’t.
+      - text: doesn’t
+        feedback: >-
+          Doesn’t a besoin d’un verbe derrière lui. Ready est un adjectif : my room isn’t
+          ready.
+      - text: not
+        feedback: >-
+          Il manque le verbe : my room is not ready, ou isn’t ready.

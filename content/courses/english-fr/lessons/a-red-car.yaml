@@ -1,0 +1,75 @@
+schema: 1
+id: a-red-car
+title: Une voiture rouge
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: before-the-noun
+    type: explanation
+    text: >-
+      En français, on dit « une voiture rouge ». En anglais, la couleur passe devant, comme tous
+      les adjectifs ou presque. Et l’adjectif ne change jamais, même au pluriel.
+    examples:
+      - text: a red car
+        translation: une voiture rouge
+      - text: two red cars
+        translation: deux voitures rouges
+
+  - id: white-house
+    type: gap-choice
+    before: They live in
+    after: "."
+    translation: Ils habitent une maison blanche.
+    options:
+      - text: a house white
+        feedback: >-
+          C’est l’ordre du français. En anglais, white passe devant : a white house.
+      - text: white house
+        feedback: >-
+          White est à la bonne place, mais il manque « une » : a white house.
+      - text: a white house
+        correct: true
+        feedback: White passe devant house.
+
+  - id: big-dogs
+    type: gap-choice
+    before: She has two
+    after: "."
+    translation: Elle a deux gros chiens.
+    options:
+      - text: bigs dogs
+        feedback: >-
+          Seul dog prend un -s. L’adjectif ne change pas : big dogs.
+      - text: big dogs
+        correct: true
+        feedback: Un -s à dogs, rien à big.
+      - text: dogs big
+        feedback: >-
+          Big passe devant : big dogs.
+
+  - id: after-be
+    type: explanation
+    text: >-
+      Après be, l’adjectif vient derrière, comme en français. Il ne change toujours pas.
+    examples:
+      - text: The rooms are small.
+        translation: Les chambres sont petites.
+
+  - id: nice-neighbours
+    type: gap-choice
+    before: My neighbours are very
+    after: "."
+    translation: Mes voisins sont très gentils.
+    options:
+      - text: nice
+        correct: true
+        feedback: Ils sont plusieurs, mais nice reste nice.
+      - text: nices
+        feedback: >-
+          Un adjectif ne prend jamais de -s : very nice.
+      - text: nicely
+        feedback: >-
+          Nicely dit comment on fait quelque chose. Pour dire comment sont vos voisins :
+          nice.

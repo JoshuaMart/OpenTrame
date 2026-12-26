@@ -1,0 +1,81 @@
+schema: 1
+id: doing-it-now
+title: Ce que vous faites en ce moment
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: right-now
+    type: explanation
+    text: >-
+      Pour ce qui se passe là, maintenant, il faut deux morceaux : be, puis le verbe avec -ing.
+      En français, « je cuisine » suffit, alors on en oublie souvent un.
+    examples:
+      - text: I’m cooking.
+        translation: Je cuisine.
+      - text: They’re waiting for us.
+        translation: Ils nous attendent.
+
+  - id: cant-talk
+    type: gap-choice
+    before: I can’t talk now. I
+    after: "."
+    translation: Je ne peux pas parler maintenant. Je conduis.
+    options:
+      - text: drive
+        feedback: >-
+          I drive, c’est « je conduis » en général. Là, vous êtes au volant : I am driving.
+      - text: am driving
+        correct: true
+        feedback: >-
+          Vous êtes au volant en ce moment : am, puis driving.
+      - text: driving
+        feedback: >-
+          Il manque be : I am driving.
+
+  - id: snowing
+    type: gap-choice
+    before: Look!
+    after: "."
+    translation: Regardez ! Il neige.
+    options:
+      - text: It snows
+        feedback: >-
+          It snows parle de ce qui arrive souvent, « il neige en hiver ». Là, vous le voyez
+          : it’s snowing.
+      - text: It snowing
+        feedback: >-
+          Il manque is : it’s snowing.
+      - text: It’s snowing
+        correct: true
+        feedback: >-
+          Vous voyez la neige tomber : it’s snowing.
+
+  - id: ask-now
+    type: explanation
+    text: Pour une question, be passe devant la personne. Pour dire non, on ajoute not.
+    examples:
+      - text: Are you waiting for the bus?
+        translation: Vous attendez le bus ?
+      - text: She isn’t working today.
+        translation: Elle ne travaille pas aujourd’hui.
+
+  - id: what-reading
+    type: gap-choice
+    context: Dans le train, votre voisin a un livre ouvert.
+    before: What
+    after: "?"
+    translation: Qu’est-ce que vous lisez ?
+    options:
+      - text: are you reading
+        correct: true
+        feedback: >-
+          Il lit devant vous, en ce moment : are you reading.
+      - text: do you read
+        feedback: >-
+          Do you read, c’est « que lisez-vous d’habitude ». Il lit en ce moment : are you
+          reading.
+      - text: you are reading
+        feedback: >-
+          Dans une question, are passe devant you : what are you reading?

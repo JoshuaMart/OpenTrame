@@ -1,0 +1,91 @@
+schema: 1
+id: because-or-so
+title: Relier deux idées
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: four-words
+    type: explanation
+    text: And ajoute, but oppose. Because donne la raison, et so donne le résultat.
+    examples:
+      - text: It’s late, so I’m going home.
+        translation: Il est tard, donc je rentre.
+      - text: I walk to work because it’s near.
+        translation: Je vais au travail à pied parce que c’est près.
+
+  - id: flat-too-expensive
+    type: gap-choice
+    before: I like this flat,
+    after: it’s too expensive.
+    translation: J’aime bien cet appartement, mais il est trop cher.
+    options:
+      - text: so
+        feedback: >-
+          So donne un résultat, comme « donc ». Ici, le prix vous fait hésiter : but.
+      - text: because
+        feedback: >-
+          Because dirait que le prix trop élevé vous plaît. Ici, il vous gêne : but.
+      - text: but
+        correct: true
+        feedback: >-
+          L’appartement vous plaît, le prix non : but.
+
+  - id: cant-come
+    type: gap-choice
+    before: I can’t come tonight
+    after: I’m working.
+    translation: Je ne peux pas venir ce soir parce que je travaille.
+    options:
+      - text: because
+        correct: true
+        feedback: Le travail est la raison, donc because.
+      - text: so
+        feedback: >-
+          So va dans l’autre sens : I’m working, so I can’t come. Pour la raison, dites
+          because.
+      - text: but
+        feedback: >-
+          But oppose deux idées. Ici, vous donnez la raison : because.
+
+  - id: shops-closed
+    type: gap-choice
+    before: The shops are closed,
+    after: we can’t buy bread.
+    translation: Les magasins sont fermés, donc nous ne pouvons pas acheter de pain.
+    options:
+      - text: but
+        feedback: >-
+          But annonce une surprise. Des magasins fermés et pas de pain, c’est logique : so.
+      - text: so
+        correct: true
+        feedback: >-
+          Pas de pain, c’est le résultat : so.
+      - text: because
+        feedback: >-
+          Because ferait du pain la raison de la fermeture. C’est l’inverse : so.
+
+  - id: because-of
+    type: explanation
+    text: Devant un nom tout seul, « à cause de » se dit because of.
+    examples:
+      - text: The train is late because of the snow.
+        translation: Le train est en retard à cause de la neige.
+
+  - id: stay-rain
+    type: gap-choice
+    before: We’re staying at home
+    after: the rain.
+    translation: Nous restons à la maison à cause de la pluie.
+    options:
+      - text: because
+        feedback: >-
+          Because va devant une phrase : because it’s raining. Devant the rain, il faut
+          because of.
+      - text: because of
+        correct: true
+        feedback: The rain est un nom tout seul, donc because of.
+      - text: so
+        feedback: >-
+          So, c’est « donc ». La pluie est la cause : because of the rain.

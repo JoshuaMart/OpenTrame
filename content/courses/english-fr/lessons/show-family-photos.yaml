@@ -1,0 +1,101 @@
+schema: 1
+id: show-family-photos
+title: Montrer des photos de famille
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: this-is
+    type: explanation
+    text: >-
+      Pour présenter quelqu’un, sur une photo ou en vrai, on dit this is, même pour une
+      personne.
+    examples:
+      - text: This is my brother.
+        translation: Voici mon frère.
+      - text: Who’s this?
+        translation: Qui est-ce ?
+
+  - id: introduce-friend
+    type: gap-choice
+    context: Vous présentez une amie à vos parents.
+    before: ""
+    after: my friend Emma.
+    translation: Voici mon amie Emma.
+    options:
+      - text: Here is
+        feedback: >-
+          Here is se dit plutôt quand vous tendez quelque chose, ou quand quelqu’un arrive.
+          Pour présenter une personne : this is.
+      - text: This is
+        correct: true
+        feedback: This is, puis la personne.
+      - text: She’s is
+        feedback: Is est déjà dans she’s. Et pour présenter quelqu’un, dites this is.
+
+  - id: photos-on-the-phone
+    type: dialogue
+    context: >-
+      Vous prenez un café avec Kenji après le cours. Il voit une photo de famille sur votre
+      téléphone.
+    lines:
+      - speaker: Kenji
+        text: Is this your family?
+        translation: C’est votre famille ?
+      - prompt: Dites que oui, et que là, c’est votre mère.
+        options:
+          - text: Yes, it is. This is the my mother.
+            feedback: >-
+              My suffit, sans the : this is my mother.
+          - text: Yes, it is. This is my mother.
+            correct: true
+            feedback: This is, puis my mother.
+          - text: Yes, it is. This is me mother.
+            feedback: >-
+              Me, c’est « moi ». Pour « ma mère » : my mother.
+      - speaker: Kenji
+        text: She looks nice! And who’s this?
+        translation: Elle a l’air gentille ! Et elle, qui est-ce ?
+      - prompt: Dites que c’est la femme de votre frère.
+        options:
+          - text: She’s my brother’s wife.
+            correct: true
+            feedback: Votre frère d’abord, ’s, puis wife.
+          - text: She’s my brother wife.
+            feedback: >-
+              Il manque le ’s entre les deux : my brother’s wife.
+          - text: She’s my wife’s brother.
+            feedback: >-
+              C’est à l’envers : « le frère de ma femme ». Dites my brother’s wife.
+      - speaker: Kenji
+        text: And the two little girls?
+        translation: Et les deux petites filles ?
+      - prompt: Dites que ce sont leurs filles, et qu’elles ont six et neuf ans.
+        options:
+          - text: They’re their daughters. They have six and nine.
+            feedback: >-
+              Pour l’âge, en anglais, on « est » : they’re six and nine.
+          - text: They’re there daughters. They’re six and nine.
+            feedback: >-
+              There veut dire « là ». « Leurs », qui se prononce pareil, s’écrit their.
+          - text: They’re their daughters. They’re six and nine.
+            correct: true
+            feedback: Their pour « leurs », et they’re pour l’âge.
+      - speaker: Kenji
+        text: They’re lovely! Do you have any children?
+        translation: Elles sont adorables ! Vous avez des enfants ?
+      - prompt: Dites que non, mais que vous avez un gros chien noir.
+        options:
+          - text: No, but I have a dog big and black.
+            feedback: >-
+              Les deux adjectifs passent devant dog : a big black dog.
+          - text: No, but I have a big black dog.
+            correct: true
+            feedback: A, les deux adjectifs, puis dog.
+          - text: No, but I have big black dog.
+            feedback: >-
+              Il manque « un » : a big black dog.
+      - speaker: Kenji
+        text: A dog? I want to see a photo!
+        translation: Un chien ? Je veux voir une photo !

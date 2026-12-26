@@ -1,0 +1,94 @@
+schema: 1
+id: visit-a-flat
+title: Visiter un appartement
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: where-in-the-flat
+    type: explanation
+    text: >-
+      Pour dire où se trouve une pièce, next to, c’est « à côté de », et opposite, « en face de
+      ».
+    examples:
+      - text: The kitchen is opposite the living room.
+        translation: La cuisine est en face du salon.
+
+  - id: next-to-bedroom
+    type: gap-choice
+    before: The bathroom is
+    after: the bedroom.
+    translation: La salle de bains est à côté de la chambre.
+    options:
+      - text: next to
+        correct: true
+        feedback: Next to, en deux mots, pour « à côté de ».
+      - text: next
+        feedback: >-
+          Il manque to : next to the bedroom.
+      - text: near of
+        feedback: Near se passe de of. Et pour « à côté de », dites next to.
+
+  - id: flat-to-rent
+    type: dialogue
+    context: >-
+      Vous visitez un appartement à louer, à Manchester. La propriétaire vous ouvre la porte.
+    lines:
+      - speaker: Propriétaire
+        text: Come in! So, this is the living room.
+        translation: Entrez ! Voici le salon.
+      - prompt: Dites que c’est joli, et demandez s’il y a un frigo.
+        options:
+          - text: It’s nice. Is it a fridge?
+            feedback: >-
+              Is it, c’est « est-ce que c’est ». Pour « est-ce qu’il y a » : is there a
+              fridge?
+          - text: It’s nice. Is there a fridge?
+            correct: true
+            feedback: Is there pour « est-ce qu’il y a », et a devant fridge.
+          - text: It’s nice. Is there fridge?
+            feedback: >-
+              Il manque « un » : is there a fridge?
+      - speaker: Propriétaire
+        text: Yes, it’s in the kitchen. And there’s one bedroom.
+        translation: Oui, il est dans la cuisine. Et il y a une chambre.
+      - prompt: Demandez si vous pouvez voir la chambre.
+        options:
+          - text: Can I see the bathroom?
+            feedback: Bathroom, c’est la salle de bains. La chambre, c’est the bedroom.
+          - text: Can I see a bedroom?
+            feedback: >-
+              Il n’y en a qu’une, et on vient de vous en parler : the bedroom.
+          - text: Can I see the bedroom?
+            correct: true
+            feedback: Il n’y en a qu’une, donc the.
+      - speaker: Propriétaire
+        text: Of course. The bed and the chairs are new.
+        translation: Bien sûr. Le lit et les chaises sont neufs.
+      - prompt: Dites que vous les aimez bien.
+        options:
+          - text: I like them.
+            correct: true
+            feedback: Le verbe d’abord, puis them.
+          - text: I them like.
+            feedback: >-
+              C’est l’ordre du français. En anglais, them passe derrière : I like them.
+          - text: I like they.
+            feedback: >-
+              Après un verbe, they devient them : I like them.
+      - speaker: Propriétaire
+        text: Good! The flat is free now. Do you have any questions?
+        translation: Parfait ! L’appartement est libre tout de suite. Vous avez des questions ?
+      - prompt: Demandez si vous pouvez avoir les clés aujourd’hui.
+        options:
+          - text: Can I have the keys tomorrow?
+            feedback: Tomorrow, c’est demain. Aujourd’hui, c’est today.
+          - text: Can I have the keys today?
+            correct: true
+            feedback: The keys, puis today à la fin.
+          - text: Can I have a keys today?
+            feedback: A va devant une seule chose. « Les clés », c’est the keys.
+      - speaker: Propriétaire
+        text: Today? Well, yes, you can!
+        translation: Aujourd’hui ? Eh bien oui, c’est possible !

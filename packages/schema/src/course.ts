@@ -138,6 +138,22 @@ const dialogue = z.strictObject({
   lines: z.array(dialogueLine).refine((lines) => lines.some((l) => l.kind === 'reply'), 'il faut au moins une réponse à choisir'),
 })
 
+/** Words of one theme: a list to hear, then a question on each. The wrong answers are the other words of the list. */
+const words = z
+  .strictObject({
+    id,
+    type: z.literal('words'),
+    text,
+    words: z.array(z.strictObject({ text, translation: text, /** A trap, or another form. */ note: text.optional() })).min(4).max(8),
+  })
+  .superRefine((step, ctx) => {
+    /* Two words with the same meaning would both be right. */
+    for (const key of ['text', 'translation'] as const)
+      step.words.forEach((w, i) => {
+        if (step.words.findIndex((other) => other[key] === w[key]) !== i) ctx.addIssue({ code: 'custom', path: ['words', i, key], message: 'cette réponse est déjà dans la liste' })
+      })
+  })
+
 const chessExplanation = z.strictObject({
   id,
   type: z.literal('chess-explanation'),
@@ -209,7 +225,7 @@ const chessLine = z
     })
   })
 
-export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, chessExplanation, chessSquares, chessLine])
+export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, chessExplanation, chessSquares, chessLine])
 
 export const lessonSchema = z
   .strictObject({
@@ -235,5 +251,5 @@ export type Lesson = z.output<typeof lessonSchema>
 export type Step = z.output<typeof stepSchema>
 export type StepOf<T extends Step['type']> = Extract<Step, { type: T }>
 
-const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'chess-squares', 'chess-line']
+const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'chess-squares', 'chess-line']
 export const isExercise = (step: Step) => EXERCISES.includes(step.type)

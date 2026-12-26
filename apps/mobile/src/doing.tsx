@@ -68,6 +68,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
           key={id}
           step={step}
           lang={course.targetLanguage}
+          known={isReview}
           staging={stagingOf(content, chapter, lesson.id, step.id)}
           nextLabel={at === places.length - 1 ? 'Terminer' : 'Continuer'}
           onNext={() => setAt(at + 1)}

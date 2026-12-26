@@ -30,6 +30,7 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 | `explanation` | Texte, avec exemples traduits | Non |
 | `gap-choice` | Mot manquant à choisir | Oui |
 | `dialogue` | Conversation, avec des répliques à choisir | Oui |
+| `words` | Mots d’un thème : une liste à écouter, puis une question par mot | Oui |
 | `chess-explanation` | Texte, position et flèches | Non |
 | `chess-line` | Suite de coups à trouver, voir [Échecs](./echecs#etape-d-echecs) | Oui |
 | `chess-squares` | Cases à toucher sur l’échiquier, voir [Échecs](./echecs#cases-a-toucher) | Oui |
@@ -44,7 +45,18 @@ Exemple à copier : `english-fr/lessons/at-the-cafe.yaml`. Chaque ligne est soit
 - **Un dialogue est un seul exercice**, comme une suite de coups aux échecs : une erreur dans une réplique compte pour tout le dialogue.
 - La réplique suivante doit rester logique après la bonne réponse seulement : une mauvaise réponse est reprise, le dialogue ne bifurque pas.
 - Relire la scène comme une pièce de théâtre : dans un premier essai, le client trouvait son plat délicieux avant de l’avoir goûté. Faire deux dialogues si du temps passe. Dans un autre, un voisin inconnu demandait « vous vivez seul ? » dans l’escalier. Se demander si la question serait posée dans la vraie vie.
-- Une notion de situation a besoin de deux dialogues pour être évaluée.
+- Une notion de situation a besoin de deux exercices pour être évaluée : deux dialogues, ou un dialogue et une phrase à compléter.
+
+### Mots
+
+Exemple à copier : `english-fr/lessons/home-words.yaml`. Une étape `words` contient `text`, puis 4 à 8 `words` (`text`, `translation`, et `note` pour un piège ou un pluriel irrégulier). Il n’y a rien d’autre à écrire : les questions, les mauvaises réponses et la correction viennent de la liste.
+
+- La moitié des questions va de l’anglais au français, l’autre moitié dans l’autre sens.
+- **Les mauvaises réponses sont les autres mots de la liste.** Deux mots proches (*supper* et *dinner*) seraient justes tous les deux : ne pas les mettre ensemble. Le contrôle ne voit que les textes identiques.
+- Un mot raté revient à la fin de la série. **La série est un seul exercice** : une erreur compte pour toute la liste. D’où des listes courtes, en général deux par leçon.
+- En révision, la liste ne s’affiche pas avant les questions. En évaluation, trois mots seulement, sans son.
+- Réponse enregistrée : `kitchen → la salle de bains`. Changer un mot ou sa traduction rend illisible la correction d’un ancien test.
+- Une notion de vocabulaire a le thème `words`. La mettre dans le `requires` d’une situation, sinon elle va dans un épisode à part.
 
 ## Notions et thèmes
 
@@ -101,6 +113,6 @@ Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichi
 
 ## Non couvert
 
-- Exercices de prononciation et d’écoute, et réponse écrite libre (O6). Le bouton « Écouter » lit les phrases du cours sans rien ajouter aux fichiers (D35). La notion « finales en *-ed* » attend un type d’exercice.
+- Exercices de prononciation et d’écoute, et réponse écrite libre (O6). Le bouton « Écouter » lit les phrases du cours sans rien ajouter aux fichiers (D35). La notion « finales en *-ed* » attend un type d’exercice. Pour les `words`, une question sans le texte écrit serait le premier exercice d’écoute.
 - Profils des auteurs et des relecteurs : `authors` et `reviewers` contiennent des identifiants qui ne pointent encore vers rien.
 - Mats en plus de deux coups.

@@ -1,0 +1,48 @@
+schema: 1
+id: family-words
+title: Les mots de la famille
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: close-family
+    type: words
+    text: Pour parler de vos proches, ces six mots suffisent souvent.
+    words:
+      - text: mother
+        translation: la mère
+        note: En famille, on dit plutôt mum.
+      - text: father
+        translation: le père
+        note: En famille, on dit plutôt dad.
+      - text: sister
+        translation: la sœur
+      - text: brother
+        translation: le frère
+      - text: daughter
+        translation: la fille de quelqu’un
+        note: Une fille en général, c’est a girl.
+      - text: son
+        translation: le fils
+
+  - id: wider-family
+    type: words
+    text: Et maintenant, le reste de la photo de famille.
+    words:
+      - text: husband
+        translation: le mari
+      - text: wife
+        translation: l’épouse
+        note: Une femme en général, c’est a woman.
+      - text: child
+        translation: l’enfant
+        note: >-
+          Au pluriel : children.
+      - text: aunt
+        translation: la tante
+      - text: uncle
+        translation: l’oncle
+      - text: grandmother
+        translation: la grand-mère
+        note: Le grand-père, c’est grandfather.

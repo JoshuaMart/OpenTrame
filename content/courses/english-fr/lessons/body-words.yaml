@@ -1,0 +1,52 @@
+schema: 1
+id: body-words
+title: Le corps et la santé
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: body
+    type: words
+    text: >-
+      Pour montrer où vous avez mal, un doigt suffit. Pour le dire au téléphone, il vous faut
+      ces mots.
+    words:
+      - text: head
+        translation: la tête
+      - text: back
+        translation: le dos
+      - text: stomach
+        translation: le ventre
+      - text: throat
+        translation: la gorge
+      - text: tooth
+        translation: la dent
+        note: >-
+          Au pluriel : teeth.
+      - text: foot
+        translation: le pied
+        note: >-
+          Au pluriel : feet.
+
+  - id: feeling-bad
+    type: words
+    text: Ce qu’on dit à la pharmacie ou chez le médecin.
+    words:
+      - text: headache
+        translation: le mal de tête
+      - text: cold
+        translation: le rhume
+        note: C’est aussi l’adjectif « froid ».
+      - text: cough
+        translation: la toux
+        note: À la fin, on entend un f.
+      - text: tablet
+        translation: le comprimé
+        note: C’est aussi une tablette tactile.
+      - text: doctor
+        translation: le médecin
+        note: Le médicament, c’est medicine.
+      - text: chemist’s
+        translation: la pharmacie
+        note: Au Royaume-Uni. On dit aussi pharmacy.

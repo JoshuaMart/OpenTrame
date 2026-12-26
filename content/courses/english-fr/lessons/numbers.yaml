@@ -1,0 +1,71 @@
+schema: 1
+id: numbers
+title: Les nombres jusqu’à cent
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-to-ten
+    type: words
+    text: >-
+      One, c’est « un », et six s’écrit comme en français. Voici les autres, jusqu’à dix.
+      Écoutez-les, puis répétez-les à voix haute.
+    words:
+      - text: two
+        translation: deux
+        note: Le w ne s’entend pas.
+      - text: three
+        translation: trois
+      - text: four
+        translation: quatre
+      - text: five
+        translation: cinq
+      - text: seven
+        translation: sept
+      - text: eight
+        translation: huit
+        note: Le gh ne s’entend pas.
+      - text: nine
+        translation: neuf
+      - text: ten
+        translation: dix
+
+  - id: eleven-to-twenty
+    type: words
+    text: >-
+      De treize à dix-neuf, les nombres finissent par -teen. Onze et douze ont leur propre nom.
+    words:
+      - text: eleven
+        translation: onze
+      - text: twelve
+        translation: douze
+      - text: thirteen
+        translation: treize
+      - text: fifteen
+        translation: quinze
+        note: Five devient fif-.
+      - text: eighteen
+        translation: dix-huit
+      - text: twenty
+        translation: vingt
+
+  - id: thirty-to-hundred
+    type: words
+    text: >-
+      Les dizaines finissent par -ty. Attention à l’oreille : thirteen et thirty se ressemblent
+      beaucoup.
+    words:
+      - text: thirty
+        translation: trente
+      - text: forty
+        translation: quarante
+        note: Four a un u, forty n’en a pas.
+      - text: fifty
+        translation: cinquante
+      - text: eighty
+        translation: quatre-vingts
+      - text: ninety
+        translation: quatre-vingt-dix
+      - text: a hundred
+        translation: cent

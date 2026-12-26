@@ -1,0 +1,42 @@
+schema: 1
+id: food-words
+title: Manger et boire
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-plate
+    type: words
+    text: De quoi lire une bonne partie des menus.
+    words:
+      - text: bread
+        translation: le pain
+      - text: cheese
+        translation: le fromage
+      - text: chicken
+        translation: le poulet
+      - text: fish
+        translation: le poisson
+      - text: vegetables
+        translation: les légumes
+      - text: potatoes
+        translation: les pommes de terre
+
+  - id: meals
+    type: words
+    text: Et de quoi parler des repas.
+    words:
+      - text: water
+        translation: l’eau
+      - text: milk
+        translation: le lait
+      - text: egg
+        translation: l’œuf
+      - text: breakfast
+        translation: le petit déjeuner
+      - text: lunch
+        translation: le déjeuner
+      - text: dinner
+        translation: le dîner
+        note: Dans certaines régions, dinner désigne le repas de midi.

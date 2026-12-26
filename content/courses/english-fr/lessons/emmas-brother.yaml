@@ -1,0 +1,78 @@
+schema: 1
+id: emmas-brother
+title: Dire à qui c’est
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: the-other-way-round
+    type: explanation
+    text: >-
+      « Le frère d’Emma » se dit à l’envers : d’abord Emma, puis ’s, puis brother. Devant un
+      prénom, pas de the.
+    examples:
+      - text: Emma’s brother
+        translation: le frère d’Emma
+      - text: my neighbour’s dog
+        translation: le chien de mon voisin
+
+  - id: pauls-car
+    type: gap-choice
+    before: This is
+    after: "."
+    translation: C’est la voiture de Paul.
+    options:
+      - text: the Paul’s car
+        feedback: >-
+          Paul’s suffit, the est de trop : this is Paul’s car.
+      - text: Paul’s car
+        correct: true
+        feedback: Paul d’abord, ’s, puis la voiture.
+      - text: the car Paul
+        feedback: >-
+          Il manque le lien entre les deux, et l’ordre s’inverse : Paul’s car.
+
+  - id: already-an-s
+    type: explanation
+    text: >-
+      Si le mot est au pluriel et finit déjà par -s, l’apostrophe suffit. Sinon, on garde ’s,
+      même au pluriel.
+    examples:
+      - text: my parents’ house
+        translation: la maison de mes parents
+      - text: the children’s room
+        translation: la chambre des enfants
+
+  - id: grandparents-flat
+    type: gap-choice
+    before: We’re staying at my
+    after: flat.
+    translation: Nous logeons dans l’appartement de mes grands-parents.
+    options:
+      - text: grandparents
+        feedback: >-
+          À l’écrit, il manque l’apostrophe : grandparents’ flat. À l’oral, on n’entend pas
+          la différence.
+      - text: grandparents’s
+        feedback: >-
+          Grandparents finit déjà par -s, l’apostrophe suffit : grandparents’.
+      - text: grandparents’
+        correct: true
+        feedback: Un pluriel qui finit déjà par -s, donc juste l’apostrophe.
+
+  - id: womens-shoes
+    type: gap-choice
+    before: Where are the
+    after: shoes?
+    translation: Où sont les chaussures des femmes ?
+    options:
+      - text: women’s
+        correct: true
+        feedback: Women est un pluriel sans -s, donc ’s.
+      - text: women
+        feedback: >-
+          Il manque le lien entre les femmes et les chaussures : the women’s shoes.
+      - text: womens’
+        feedback: >-
+          Women n’a pas de -s. On l’ajoute avec l’apostrophe devant : women’s.

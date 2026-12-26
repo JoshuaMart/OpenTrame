@@ -3,7 +3,7 @@ id: english-fr
 title: Anglais
 locale: fr
 targetLanguage: en
-description: Se présenter, voyager, commander au restaurant, faire des achats, raconter son week-end et utiliser les adverbes
+description: Se présenter, raconter sa journée, voyager, commander au restaurant, faire des achats, raconter son week-end et utiliser les adverbes
 goal: Se débrouiller au quotidien
 metric: skills
 colors:
@@ -15,6 +15,8 @@ colors:
 themes:
   - id: situations
     title: Vie courante et voyage
+  - id: words
+    title: Vocabulaire
   - id: present
     title: Présent
   - id: past
@@ -88,18 +90,18 @@ skills:
     requires: [be-present, be-or-have, present-simple]
     lessons: [first-meeting, talk-about-family, first-day]
   - id: present-continuous
-    title: Présent en be + -ing
+    title: Dire ce qui se passe maintenant
     theme: present
     level: A1
     requires: [present-simple]
     cefrj: [61]
-    lessons: []
+    lessons: [doing-it-now]
   - id: negation-do
-    title: Négation avec don’t et doesn’t
+    title: Dire non au présent
     theme: questions
     level: A1
     requires: [present-simple]
-    lessons: []
+    lessons: [dont-or-doesnt]
   - id: questions-do
     title: Questions avec do et does
     theme: questions
@@ -111,7 +113,7 @@ skills:
     theme: questions
     level: A1
     requires: [questions-do]
-    lessons: []
+    lessons: [yes-i-do]
   - id: question-words
     title: Mots interrogatifs
     theme: questions
@@ -124,23 +126,24 @@ skills:
     theme: nouns
     level: A1
     cefrj: [13, 14]
-    lessons: []
+    lessons: [a-an-or-the]
   - id: plurals
     title: Pluriel des noms
     theme: nouns
     level: A1
-    lessons: []
+    lessons: [one-or-more]
   - id: adjectives
-    title: L’adjectif, avant le nom et sans accord
+    title: Place et forme de l’adjectif
     theme: nouns
     level: A1
     requires: [plurals]
-    lessons: []
+    lessons: [a-red-car]
   - id: possessive-s
-    title: Possession avec ’s
+    title: Dire à qui c’est
     theme: nouns
     level: A1
-    lessons: []
+    requires: [plurals]
+    lessons: [emmas-brother]
   - id: some-any
     title: Some et any
     theme: nouns
@@ -160,13 +163,13 @@ skills:
     theme: pronouns
     level: A1
     cefrj: [6]
-    lessons: []
+    lessons: [his-or-her]
   - id: object-pronouns
-    title: Me, him, her, them
+    title: Me, le, la, les, lui
     theme: pronouns
     level: A1
     cefrj: [7]
-    lessons: []
+    lessons: [call-me]
   - id: frequency-adverbs
     title: Always, often, never
     theme: adverbs
@@ -199,12 +202,6 @@ skills:
     level: A1
     cefrj: [117, 120]
     lessons: [go-and-dont]
-  - id: getting-around
-    title: Demander son chemin, prendre le train
-    theme: situations
-    level: A1
-    requires: [questions-do, question-words, place-prepositions, time-prepositions, imperative]
-    lessons: [ask-the-way, at-the-station, on-the-train]
   - id: want-to
     title: Want to et would like to
     theme: patterns
@@ -217,14 +214,80 @@ skills:
     theme: linking
     level: A1
     cefrj: [150, 161]
-    lessons: []
+    lessons: [because-or-so]
   - id: was-were
     title: Was et were
     theme: past
     level: A1
     requires: [be-present]
     cefrj: [64]
-    lessons: []
+    lessons: [was-or-were]
+  - id: words-numbers
+    title: Nombres
+    theme: words
+    level: A1
+    lessons: [numbers]
+  - id: words-family
+    title: Famille
+    theme: words
+    level: A1
+    lessons: [family-words]
+  - id: words-time
+    title: Heure, jours et moments
+    theme: words
+    level: A1
+    requires: [words-numbers]
+    lessons: [time-and-days]
+  - id: words-work
+    title: Travail
+    theme: words
+    level: A1
+    lessons: [work-words]
+  - id: words-home
+    title: Maison
+    theme: words
+    level: A1
+    lessons: [home-words]
+  - id: words-body
+    title: Corps et santé
+    theme: words
+    level: A1
+    lessons: [body-words]
+  - id: words-food
+    title: Nourriture et repas
+    theme: words
+    level: A1
+    lessons: [food-words]
+  - id: family-photos
+    title: Présenter sa famille
+    theme: situations
+    level: A1
+    requires: [words-family, possessives, possessive-s, words-numbers, plurals, adjectives]
+    lessons: [show-family-photos]
+  - id: daily-life
+    title: Raconter sa journée
+    theme: situations
+    level: A1
+    requires: [words-time, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors]
+    lessons: [talk-about-your-day]
+  - id: find-a-flat
+    title: Visiter un logement
+    theme: situations
+    level: A1
+    requires: [words-home, a-an-the, there-is, object-pronouns, can]
+    lessons: [visit-a-flat]
+  - id: feeling-ill
+    title: Dire ce qui ne va pas
+    theme: situations
+    level: A1
+    requires: [words-body, was-were, can]
+    lessons: [at-the-chemists]
+  - id: getting-around
+    title: Demander son chemin, prendre le train
+    theme: situations
+    level: A1
+    requires: [questions-do, question-words, place-prepositions, time-prepositions, imperative]
+    lessons: [ask-the-way, at-the-station, on-the-train]
 
   # A2
   - id: simple-or-continuous
@@ -317,7 +380,7 @@ skills:
     title: Au café et au restaurant
     theme: situations
     level: A2
-    requires: [want-to, some-any, polite-requests]
+    requires: [words-food, want-to, some-any, polite-requests]
     lessons: [at-the-cafe, at-the-restaurant, mistake-and-bill]
   - id: zero-article
     title: Quand ne pas mettre the

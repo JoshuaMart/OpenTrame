@@ -9,7 +9,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
 | Test rapide, « Je connais déjà », choix des priorités | Exercices d’écoute, prononciation |
 | Présentation en cinq écrans, parcours, progression, liste des cours | Autres réglages (rappels, taille du texte) |
-| Leçons d’anglais et d’échecs, dialogues à compléter | Ce que l’application a retenu |
+| Leçons d’anglais et d’échecs, dialogues à compléter, vocabulaire | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
 | Bouton pour écouter les phrases anglaises | |
 | Notions acquises ou fragiles, révisions | |
@@ -90,7 +90,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 
 | Cours | Étapes |
 |---|---|
-| Anglais | A1 (3 épisodes), A2 (6 épisodes), B1 (2 épisodes, en construction) |
+| Anglais | A1 (7 épisodes), A2 (6 épisodes), B1 (2 épisodes, en construction) |
 | Échecs | Première partie (3 épisodes), Ne plus rien donner (5), Gagner du matériel (3), Finir la partie (4) |
 
 - **Chaque leçon d’anglais affiche son niveau.** Les épisodes vont du plus facile au plus difficile.
@@ -105,6 +105,7 @@ Dans les leçons d’anglais, un bouton « Écouter » lit la phrase avec la voi
 | Où | Ce qu’on entend |
 |---|---|
 | Explication | Chaque exemple |
+| Vocabulaire | Chaque mot de la liste, puis le mot anglais de la question |
 | Phrase à compléter | La phrase entière, **après** la bonne réponse |
 | Dialogue | Ce que dit le personnage, puis votre bonne réponse |
 | « Relire et traduire » | Chaque réplique |

@@ -1,0 +1,76 @@
+schema: 1
+id: his-or-her
+title: Son, sa, ses
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: look-at-the-person
+    type: explanation
+    text: >-
+      En français, on dit « sa sœur » parce que « sœur » est féminin. En anglais, regardez
+      plutôt à qui est la sœur : his si c’est à un homme, her si c’est à une femme.
+    examples:
+      - text: Tom and his sister
+        translation: Tom et sa sœur
+      - text: Emma and her brother
+        translation: Emma et son frère
+
+  - id: sarahs-husband
+    type: gap-choice
+    before: Sarah is here with
+    after: husband.
+    translation: Sarah est là avec son mari.
+    options:
+      - text: his
+        feedback: >-
+          His irait pour un homme. Ici, c’est le mari de Sarah : her husband.
+      - text: her
+        correct: true
+        feedback: C’est le mari de Sarah, une femme, donc her.
+      - text: hers
+        feedback: Hers, c’est « le sien », tout seul. Devant husband, dites her.
+
+  - id: bens-job
+    type: gap-choice
+    before: Ben loves
+    after: job.
+    translation: Ben adore son travail.
+    options:
+      - text: him
+        feedback: >-
+          Him, c’est « lui ». Pour « son » travail : his job.
+      - text: her
+        feedback: >-
+          Her, ce serait le travail d’une femme. C’est celui de Ben : his job.
+      - text: his
+        correct: true
+        feedback: C’est le travail de Ben, un homme, donc his.
+
+  - id: the-others
+    type: explanation
+    text: >-
+      My pour « mon, ma, mes », your pour « votre » ou « ton », our pour « notre », their pour «
+      leur ». Ils ne prennent jamais de -s, même devant plusieurs choses.
+    examples:
+      - text: my keys
+        translation: mes clés
+      - text: our children
+        translation: nos enfants
+
+  - id: parents-garden
+    type: gap-choice
+    before: My parents love
+    after: garden.
+    translation: Mes parents adorent leur jardin.
+    options:
+      - text: their
+        correct: true
+        feedback: Le jardin est à eux, donc their.
+      - text: they’re
+        feedback: >-
+          Cela sonne pareil, mais they’re veut dire « ils sont ». « Leur », c’est their.
+      - text: his
+        feedback: >-
+          His, ce serait le jardin d’un seul homme. Vos parents sont deux : their garden.

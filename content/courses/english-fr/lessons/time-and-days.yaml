@@ -1,0 +1,74 @@
+schema: 1
+id: time-and-days
+title: L’heure et les jours
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: week
+    type: words
+    text: Les jours prennent toujours une majuscule en anglais.
+    words:
+      - text: Monday
+        translation: lundi
+      - text: Tuesday
+        translation: mardi
+      - text: Wednesday
+        translation: mercredi
+        note: Le premier d ne s’entend pas.
+      - text: Thursday
+        translation: jeudi
+      - text: Friday
+        translation: vendredi
+      - text: Saturday
+        translation: samedi
+      - text: Sunday
+        translation: dimanche
+
+  - id: parts-of-the-day
+    type: words
+    text: Avec ces mots, vous pouvez déjà dire quand.
+    words:
+      - text: morning
+        translation: le matin
+      - text: afternoon
+        translation: l’après-midi
+      - text: evening
+        translation: le soir
+        note: Night, c’est plutôt la nuit.
+      - text: today
+        translation: aujourd’hui
+      - text: tomorrow
+        translation: demain
+      - text: yesterday
+        translation: hier
+
+  - id: half-past
+    type: explanation
+    text: >-
+      En général, les minutes passent devant. Past, c’est après l’heure, et to, c’est avant
+      l’heure suivante. On entend aussi seven thirty, dans l’ordre du français.
+    examples:
+      - text: It’s half past seven.
+        translation: Il est sept heures et demie.
+      - text: It’s ten to six.
+        translation: Il est six heures moins dix.
+
+  - id: quarter-to-nine
+    type: gap-choice
+    before: It’s
+    after: nine.
+    translation: Il est neuf heures moins le quart.
+    options:
+      - text: quarter past
+        feedback: >-
+          Quarter past nine, c’est neuf heures et quart. Avant neuf heures, dites quarter to
+          nine.
+      - text: quarter to
+        correct: true
+        feedback: >-
+          Un quart d’heure avant neuf heures : quarter to nine.
+      - text: less quarter
+        feedback: >-
+          « Moins » ne se traduit pas ici. Avant l’heure, c’est to : quarter to nine.

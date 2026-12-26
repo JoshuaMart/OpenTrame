@@ -1,0 +1,77 @@
+schema: 1
+id: was-or-were
+title: Hier, j’étais
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-forms
+    type: explanation
+    text: >-
+      Au passé, be n’a que deux formes : was avec I, he, she et it, et were avec you, we et
+      they.
+    examples:
+      - text: I was at home.
+        translation: J’étais chez moi.
+      - text: We were late.
+        translation: Nous étions en retard.
+
+  - id: friends-party
+    type: gap-choice
+    before: My friends
+    after: at the party last night.
+    translation: Mes amis étaient à la fête hier soir.
+    options:
+      - text: was
+        feedback: >-
+          Vos amis, c’est they, et they prend were : my friends were.
+      - text: are
+        feedback: Are, c’est maintenant. Hier soir, c’est were.
+      - text: were
+        correct: true
+        feedback: >-
+          Vos amis, c’est they, et la soirée est passée : were.
+
+  - id: long-film
+    type: gap-choice
+    before: The film
+    after: very long.
+    translation: Le film était très long.
+    options:
+      - text: was
+        correct: true
+        feedback: Un film, c’est it, donc was.
+      - text: were
+        feedback: >-
+          Were va avec you, we et they. Un film, c’est it : was.
+      - text: been
+        feedback: >-
+          Been ne s’emploie pas tout seul. Pour « était » : was.
+
+  - id: ask-and-deny
+    type: explanation
+    text: >-
+      Pour une question, was et were passent devant, tout seuls. Pour dire non : wasn’t et
+      weren’t.
+    examples:
+      - text: Were they at work?
+        translation: Ils étaient au travail ?
+      - text: It wasn’t expensive.
+        translation: Ce n’était pas cher.
+
+  - id: ill-yesterday
+    type: gap-choice
+    before: ""
+    after: ill yesterday?
+    translation: Vous étiez malade hier ?
+    options:
+      - text: Did you be
+        feedback: >-
+          Did, c’est le do du passé, et be s’en passe : were you ill?
+      - text: Were you
+        correct: true
+        feedback: Were passe devant you.
+      - text: Was you
+        feedback: >-
+          You prend toujours were, même pour une seule personne : were you.

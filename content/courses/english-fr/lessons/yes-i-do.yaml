@@ -1,0 +1,84 @@
+schema: 1
+id: yes-i-do
+title: Répondre en trois mots
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: pick-up-the-word
+    type: explanation
+    text: >-
+      Un yes tout seul peut sembler un peu sec. Le plus souvent, on reprend le petit mot du
+      début de la question : do, does, are, is, can.
+    examples:
+      - text: Do they live here? Yes, they do.
+        translation: Ils habitent ici ? Oui.
+      - text: Is it far? No, it isn’t.
+        translation: C’est loin ? Non.
+
+  - id: like-tea
+    type: gap-choice
+    context: >-
+      On vous demande : « Do you like tea? »
+    before: Yes, I
+    after: "."
+    translation: Oui.
+    options:
+      - text: like
+        feedback: >-
+          La réponse courte reprend do, pas le verbe : yes, I do. Sinon, il faut dire toute
+          la phrase : yes, I like tea.
+      - text: do
+        correct: true
+        feedback: La question commence par do, et la réponse le reprend.
+      - text: am
+        feedback: >-
+          Am répond à une question avec are. Ici, on vous dit do you : yes, I do.
+
+  - id: sister-married
+    type: gap-choice
+    context: >-
+      On vous demande : « Is your sister married? »
+    before: No, she
+    after: "."
+    translation: Non.
+    options:
+      - text: doesn’t
+        feedback: >-
+          Doesn’t répond à une question avec does. Celle-ci commence par is : no, she isn’t.
+      - text: not
+        feedback: >-
+          Il manque le verbe : no, she isn’t, ou no, she’s not.
+      - text: isn’t
+        correct: true
+        feedback: La question commence par is, donc isn’t.
+
+  - id: no-short-yes
+    type: explanation
+    text: >-
+      Si la phrase s’arrête là, on ne raccourcit pas après yes : yes, we are, et non « yes,
+      we’re ». Après no, on raccourcit presque toujours : no, I’m not.
+    examples:
+      - text: Are they here? Yes, they are.
+        translation: Ils sont là ? Oui.
+      - text: Are you cold? No, I’m not.
+        translation: Vous avez froid ? Non.
+
+  - id: are-you-camille
+    type: gap-choice
+    context: >-
+      On vous demande : « Are you Camille? »
+    before: Yes,
+    after: "."
+    translation: Oui.
+    options:
+      - text: I’m
+        feedback: >-
+          À la fin d’une phrase, I am reste entier : yes, I am.
+      - text: I am
+        correct: true
+        feedback: La question dit are you, la réponse I am, en entier.
+      - text: I do
+        feedback: >-
+          Do répond à do you. On vous dit are you : yes, I am.

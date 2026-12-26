@@ -1,0 +1,99 @@
+schema: 1
+id: at-the-chemists
+title: À la pharmacie
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: it-hurts
+    type: explanation
+    text: >-
+      Pour certaines douleurs, il y a un mot tout prêt, comme stomach ache. Pour le reste, dites
+      ce qui fait mal, puis hurt, « faire mal ».
+    examples:
+      - text: I have a stomach ache.
+        translation: J’ai mal au ventre.
+      - text: My back hurts.
+        translation: J’ai mal au dos.
+
+  - id: feet-hurt
+    type: gap-choice
+    before: My feet
+    after: "."
+    translation: J’ai mal aux pieds.
+    options:
+      - text: hurts
+        feedback: >-
+          Vos pieds sont deux, c’est they : le verbe ne prend pas de -s. My feet hurt.
+      - text: have bad
+        feedback: >-
+          « Avoir mal » ne se traduit pas mot à mot. Dites my feet hurt.
+      - text: hurt
+        correct: true
+        feedback: Vos deux pieds, c’est they, donc hurt sans -s.
+
+  - id: feeling-ill
+    type: dialogue
+    context: Vous ne vous sentez pas bien. Vous entrez dans une pharmacie, à Manchester.
+    lines:
+      - speaker: Pharmacienne
+        text: Hello. How can I help?
+        translation: Bonjour. Que puis-je pour vous ?
+      - prompt: Dites que vous avez mal à la tête.
+        options:
+          - text: I have bad at the head.
+            feedback: >-
+              C’est du français mot à mot. Un seul mot suffit : I have a headache.
+          - text: I have a headache.
+            correct: true
+            feedback: Have, a, et le mot tout prêt.
+          - text: I’m a headache.
+            feedback: >-
+              Vous dites que vous êtes un mal de tête. Pour cela, on prend have : I have
+              a headache.
+      - speaker: Pharmacienne
+        text: Oh dear. Were you ill yesterday too?
+        translation: Oh là là. Vous étiez déjà malade hier ?
+      - prompt: Dites que oui, et que vous étiez au lit.
+        options:
+          - text: Yes, I was. I was in bed.
+            correct: true
+            feedback: On vous dit were you, vous répondez I was.
+          - text: Yes, I were. I was in bed.
+            feedback: >-
+              Were va avec you. Avec I : yes, I was.
+          - text: Yes, I did. I was in bed.
+            feedback: >-
+              Did, c’est le do du passé. Ici, on vous dit were you : yes, I was.
+      - speaker: Pharmacienne
+        text: And do you have a cough?
+        translation: Et vous toussez ?
+      - prompt: Dites que non, mais que vous avez un rhume.
+        options:
+          - text: No, I don’t, but I’m cold.
+            feedback: >-
+              I’m cold, c’est « j’ai froid ». Le rhume, on l’a : I have a cold.
+          - text: No, I’m not, but I have a cold.
+            feedback: >-
+              La question commence par do you : no, I don’t.
+          - text: No, I don’t, but I have a cold.
+            correct: true
+            feedback: Don’t pour répondre à do you, et have a cold pour le rhume.
+      - speaker: Pharmacienne
+        text: OK. These tablets are good for a cold.
+        translation: D’accord. Ces comprimés sont efficaces contre le rhume.
+      - prompt: Demandez si vous pouvez travailler aujourd’hui.
+        options:
+          - text: Can I to work today?
+            feedback: >-
+              Après can, pas de to : can I work today?
+          - text: Do I can work today?
+            feedback: >-
+              Can se passe de do, il passe lui-même devant : can I work today?
+          - text: Can I work today?
+            correct: true
+            feedback: Can passe devant I, et work ne bouge pas.
+      - speaker: Pharmacienne
+        text: No! Go home and stay in bed.
+        translation: Non ! Rentrez chez vous, et restez au lit.
