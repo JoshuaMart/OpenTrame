@@ -1,0 +1,45 @@
+schema: 1
+id: stop-the-mate
+title: Parer un mat
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: give-air
+    type: chess-explanation
+    fen: 3r2k1/5ppp/8/8/8/8/1R3PPP/6K1 w - - 0 1
+    arrows: [d8d1]
+    text: >-
+      La tour noire menace d’aller en d1. Vos pions f2, g2 et h2 enferment votre roi : ce serait
+      mat. Pour l’éviter, on peut garder la première rangée, ou ouvrir une sortie au roi.
+
+  - id: make-room
+    type: chess-line
+    prompt: Les Noirs menacent un mat en d1. Jouez un coup qui ne perd rien.
+    fen: 3r2k1/5ppp/8/8/8/8/1R3PPP/6K1 w - - 0 1
+    goal: safe
+    hints:
+      - Si la tour arrive en d1, votre roi n’aura aucune case.
+      - Un pion peut lui ouvrir une porte.
+    moves:
+      - play: h2h3
+        also: [h2h4, g2g3, g2g4, f2f3, f2f4, g1f1, b2b1]
+        fallback: >-
+          La menace était la tour en d1. Il fallait garder la première rangée, ou donner une case à
+          votre roi.
+    success: Le mat est paré. Donner une case à son roi assez tôt évite bien des surprises.
+
+  - id: take-the-danger
+    type: chess-line
+    prompt: La dame noire menace un mat en g2. Trouvez la réponse.
+    fen: 6k1/5pp1/7p/8/N3b3/6q1/5PP1/6K1 w - - 0 1
+    goal: material
+    hints:
+      - Qu’est-ce qui attaque la dame noire ?
+      - Un pion prend en diagonale.
+    moves:
+      - play: f2g3
+        fallback: >-
+          La dame noire est venue trop près : votre pion f2 pouvait la prendre.
+    success: Le meilleur moyen de parer une menace est souvent de prendre la pièce qui la fait.

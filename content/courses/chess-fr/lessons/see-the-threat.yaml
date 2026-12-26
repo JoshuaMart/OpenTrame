@@ -1,0 +1,56 @@
+schema: 1
+id: see-the-threat
+title: Voir venir un mat
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: early-queen
+    type: chess-explanation
+    fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+    arrows: [h5f7, c4f7]
+    text: >-
+      La dame et le fou blancs visent le même pion, f7. Seul le roi le protège. Si les Noirs ne font
+      rien, la dame prend en f7, et c’est mat.
+
+  - id: stop-the-shepherd
+    type: chess-line
+    prompt: À vous les Noirs. Parez le mat en f7, sans rien perdre.
+    fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+    goal: safe
+    hints:
+      - Quelle case la dame veut-elle prendre ?
+      - Un pion peut se mettre entre la dame et f7.
+    moves:
+      - play: g7g6
+        also: [d8e7, d8f6, g8h6]
+        mistakes:
+          - moves: [g8f6]
+            feedback: >-
+              Vous attaquez la dame, mais elle prend en f7, et c’est mat. Il faut d’abord parer le
+              mat.
+          - moves: [d7d5]
+            feedback: Le mat est paré, mais un pion ou le fou prend votre pion d5.
+        fallback: >-
+          La dame blanche menaçait de prendre en f7. Il fallait protéger ce pion, ou couper la route
+          de la dame.
+    success: Le mat est paré, et vous n’avez rien perdu.
+
+  - id: fastest-mate
+    type: chess-line
+    prompt: >-
+      À vous les Noirs. Les Blancs ont affaibli leur roi : matez en un coup.
+    fen: rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2
+    goal: mate
+    hints:
+      - Les pions f et g ont avancé. Quelle diagonale mène maintenant au roi ?
+      - Votre dame peut aller sur cette diagonale.
+    moves:
+      - play: d8h4
+        fallback: >-
+          La diagonale de h4 au roi e1 était ouverte. Votre dame pouvait y donner échec, et rien ne
+          pouvait se mettre devant.
+    success: >-
+      C’est le mat le plus rapide qui existe. Au début, évitez d’avancer les pions f et g sans
+      raison.

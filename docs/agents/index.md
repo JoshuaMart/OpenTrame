@@ -4,7 +4,7 @@ Cette section s’adresse aux agents qui écrivent le code. Elle contient ce qui
 
 ## État du projet
 
-**Au 26 décembre 2026 : première application mobile (`apps/mobile`) installée sur le téléphone du mainteneur. Son parcours et son design ont été refaits (P26 à P36, D26 à D32). Le style « Grand décor » (D32) est testé dans Chrome seulement.** Manquent : tests de niveau et erreurs répétées (P21, P22), leçons pour la plupart des notions d’anglais, réglages, mémoire. Mettre cette ligne à jour à chaque étape franchie.
+**Au 26 décembre 2026 : première application mobile (`apps/mobile`) installée sur le téléphone du mainteneur. Son parcours et son design ont été refaits (P26 à P36, D26 à D32). L’échiquier en bois (P36), les échecs de 0 à 800 (D33) et les problèmes (D34) sont testés dans Chrome seulement.** Aucun joueur n’a relu les leçons d’échecs. Manquent : tests de niveau et erreurs répétées (P21, P22), leçons pour la plupart des notions d’anglais, réglages, mémoire. Mettre cette ligne à jour à chaque étape franchie.
 
 ## Avant de coder
 
@@ -36,8 +36,8 @@ Une information a une seule place. Les autres pages font un lien.
 | Calcul des états et des révisions | [Modèle de progression](./progression) |
 | Calcul du point de départ | [Modèle de progression](./progression#evaluation-de-depart) |
 | Test de niveau et lacunes en anglais (proposé) | [Niveau et lacunes](./niveau-et-lacunes) |
-| Notation, puzzles, moteur | [Échecs](./echecs) |
-| Échecs de 0 à 800 et problèmes adaptés (proposé) | [Recherche échecs](./recherche-echecs) |
+| Notation, exercices, banque de problèmes, moteur | [Échecs](./echecs) |
+| Pourquoi 0 à 800 et des problèmes adaptés | [Recherche échecs](./recherche-echecs) |
 | Scènes, traits, couleurs, géométrie | [Design et tracé](./design-trace) |
 
 En cas de contradiction, `decisions.md` l’emporte. Corriger l’autre page dans la même modification.

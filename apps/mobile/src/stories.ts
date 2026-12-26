@@ -314,10 +314,10 @@ const english: Story = {
 }
 
 const chess: Story = {
-  pitch: { subject: 'les échecs', gain: 'gagner des pièces, en attaquer deux à la fois et mater', level: 'Si vous savez déjà déplacer les pièces' },
+  pitch: { subject: 'les échecs', gain: 'jouer une partie, gagner des pièces et mater', level: 'Pour débuter ou reprendre' },
   tour: {
     title: 'Aux échecs, vous trouvez le bon coup',
-    text: 'On vous montre une position, et c’est à vous de jouer. Vous apprenez à gagner des pièces et à mater.',
+    text: 'On vous montre une position, et c’est à vous de jouer. Vous partez des règles, puis vous apprenez à gagner des pièces et à mater.',
     lesson: 'lone-king',
     step: 'king-and-rook',
   },
@@ -332,6 +332,16 @@ const chess: Story = {
     Hana: { skin: 1, hair: 'bob', colour: 'black', shirt: BLUE },
   },
   episodes: {
+    'piece-moves': { title: 'Le vieux plateau', place: 'club', who: 'Marcel', line: 'Asseyez-vous. On commence par la tour.', text: 'Marcel sort un vieux plateau du placard. Chaque pièce a sa façon d’avancer, et il a tout son temps.' },
+    'check-and-mate': { title: 'Le premier « échec »', place: 'club', who: 'Rosa', line: 'Échec ! Alors, vous faites quoi ?', text: 'Rosa vous annonce « échec », et vous ne savez pas quoi répondre. Elle va vous l’apprendre.' },
+    'special-moves': { title: 'Les coups que l’on oublie', place: 'club', who: 'Hana', line: 'Mais si, j’ai le droit. C’est le roque.', text: 'Hana vient de déplacer deux pièces d’un coup, et elle jure que c’est permis. Elle a raison.' },
+    'piece-values': { title: 'La caisse de Rosa', place: 'club', who: 'Rosa', line: 'Votre tour contre mon cavalier ? Marché conclu.', text: 'Rosa a tenu un magasin pendant trente ans. Aux échecs aussi, elle compte tout. Apprenez à compter avec elle.' },
+    defending: { title: 'Nino revient à la charge', place: 'club', who: 'Nino', line: 'Ah, vous aviez vu ?', text: 'Nino attaque tout ce qui dépasse. Avant de jouer, regardez ce qu’il vise.' },
+    'stopping-mate': { title: 'Le coup du berger', place: 'club', who: 'Nino', line: 'Quatre coups, et c’est fini !', text: 'Nino mate tous les nouveaux en quatre coups. Pas vous, pas cette fois.' },
+    'remove-defender': { title: 'Le garde du corps', place: 'club', who: 'Idris', line: 'Elle est bien gardée. Enfin, elle l’était.', text: 'La pièce que vous voulez est protégée. Idris, lui, commence toujours par s’occuper du gardien.' },
+    'mate-in-two': { title: 'Un coup d’avance', place: 'club', who: 'Hana', line: 'Je sais déjà ce que vous allez jouer.', text: 'Hana prévoit votre réponse, parce qu’elle ne vous en laisse qu’une. À vous d’essayer.' },
+    'king-and-pawn': { title: 'Le petit pion de Marcel', place: 'club', who: 'Marcel', line: 'Il me reste un pion. C’est bien assez.', text: 'Il n’y a presque plus rien sur le plateau, et Marcel sourit. Son dernier pion va peut-être tout changer.' },
+    'opening-basics': { title: 'Les premiers coups', place: 'club', who: 'Idris', line: 'Avant d’attaquer, sortez vos pièces.', text: 'Votre première vraie partie contre Idris approche. Il vous montre comment bien la commencer.' },
     'hanging-pieces': { title: 'Nino joue trop vite', place: 'club', who: 'Nino', line: 'Moi, je joue vite. Réfléchir, ça m’ennuie.', text: 'Nino joue si vite qu’il oublie de protéger ses pièces. À vous de les repérer, sans oublier les vôtres.' },
     'basic-mates': { title: 'Rosa attend le mat', place: 'club', who: 'Rosa', line: 'Une dame de plus ? Je n’abandonne pas pour si peu.', text: 'Rosa n’abandonne jamais, même quand il ne lui reste que son roi. Il va falloir aller jusqu’au mat.' },
     forks: { title: 'Le cavalier d’Idris', place: 'club', who: 'Idris', line: 'Regardez bien mon cavalier.', text: 'Le cavalier d’Idris attaque toujours deux pièces à la fois, et vous ne pouvez en sauver qu’une. Apprenez à lui rendre la pareille.' },

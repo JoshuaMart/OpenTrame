@@ -1,0 +1,46 @@
+schema: 1
+id: stop-or-push
+title: Arrêter un pion, ou le pousser
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: step-back
+    type: chess-explanation
+    fen: 8/8/8/4k3/8/4K3/4P3/8 w - - 0 1
+    text: >-
+      Quand on défend, le roi se place devant le pion, face au roi adverse. Une seule case les
+      sépare. Ici, celui qui doit jouer est obligé de céder la place. Plus loin, quand le roi blanc
+      est sur la 6e rangée devant son pion, cela ne suffit plus.
+
+  - id: hold-the-draw
+    type: chess-line
+    prompt: À vous les Noirs. Un seul coup permet de faire partie nulle.
+    fen: 8/4k3/4P3/4K3/8/8/8/8 b - - 0 1
+    goal: safe
+    hints:
+      - Votre roi doit pouvoir se mettre face au roi blanc.
+      - Reculez tout droit, devant le pion.
+    moves:
+      - play: e7e8
+        fallback: >-
+          Votre roi devait reculer tout droit, en e8. Ailleurs, le roi blanc se place face à vous et
+          le pion passe.
+    success: >-
+      Si le roi blanc va en d6, vous irez en d8. S’il va en f6, vous irez en f8. Toujours face à
+      lui, et le pion ne passe pas.
+
+  - id: promote-now
+    type: chess-line
+    prompt: Les Blancs jouent et font une dame.
+    fen: 8/2P5/8/1k6/8/8/8/6K1 w - - 0 1
+    goal: promote
+    hints:
+      - Le roi noir est tout près.
+      - Avancez sans attendre.
+    moves:
+      - play: c7c8q
+        fallback: Votre pion n’avait plus qu’une case à faire pour devenir une dame.
+    success: >-
+      Une dame et un roi contre un roi seul : vous savez déjà mater dans ce cas.

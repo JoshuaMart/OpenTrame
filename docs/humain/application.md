@@ -13,6 +13,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Niveau estimé et correction à la fin du test rapide | |
 | Notions acquises ou fragiles, révisions | |
 | Elo saisi à la main, avec sa ligne | |
+| [Problèmes d’échecs](./echecs#les-problemes) adaptés au niveau | |
 | Progression sur le téléphone, avec une copie dans un fichier | |
 
 Pour l’essayer dans un navigateur :
@@ -31,6 +32,7 @@ pnpm run app:dev
 | **Cours** | Changer de cours, en ajouter un, en mettre un en pause |
 | **Réglages** | Sauvegarder sa progression, choisir ses thèmes prioritaires, revoir la présentation, ou tout remettre à zéro |
 | **Profs** | Découvrir les professeurs qui écrivent les cours. Absent de la première version |
+| **Problèmes** | Résoudre six positions d’échecs, puis voir ce qu’il fallait trouver |
 | **Exercice** | Répondre, comprendre son erreur, recommencer |
 | **Résultat du test** | Voir son niveau estimé et la correction de chaque réponse. On peut y revenir depuis « Progression » |
 | **Fin de séance** | Découvrir la suite de l’histoire, puis continuer ou s’arrêter |
@@ -88,7 +90,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 | Cours | Étapes |
 |---|---|
 | Anglais | A1 (3 épisodes), A2 (6 épisodes), B1 (2 épisodes, en construction) |
-| Échecs | De 500 à 800 Elo (5 épisodes) |
+| Échecs | Première partie (3 épisodes), Ne plus rien donner (5), Gagner du matériel (3), Finir la partie (4) |
 
 - **Chaque leçon d’anglais affiche son niveau.** Les épisodes vont du plus facile au plus difficile.
 - **Un épisode se termine par une révision** qui mélange ses notions. Le dernier d’un niveau se termine par la révision de tout le niveau, dix questions au plus.

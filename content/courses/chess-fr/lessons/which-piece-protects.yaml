@@ -1,0 +1,47 @@
+schema: 1
+id: which-piece-protects
+title: Qui protège la cible ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: one-guard
+    type: chess-explanation
+    fen: 6k1/5ppp/2n5/1B2p3/8/8/5PPP/4R1K1 w - - 0 1
+    arrows: [e1e5, b5c6]
+    text: >-
+      Votre tour vise le pion e5, mais le cavalier c6 le protège. Quand une pièce est bien gardée,
+      regardez son gardien : peut-on le prendre, ou le chasser ? Ici, votre fou peut prendre le
+      cavalier.
+
+  - id: find-the-guard
+    type: chess-squares
+    prompt: Touchez toutes les pièces noires qui protègent le cavalier d7.
+    fen: 4rrk1/1p1n1ppp/p3b3/2p5/3N4/1PP2N1P/P4KP1/R2R4 w - - 0 21
+    ask: defenders
+    square: d7
+    hint: Cherchez qui pourrait reprendre en d7.
+    success: Le fou e6 est le seul gardien du cavalier. Sans lui, le cavalier est à vous.
+
+  - id: remove-the-bishop
+    type: chess-line
+    # Position : Lichess, puzzle 4hd3N, licence CC0
+    prompt: Les Blancs jouent et gagnent une pièce.
+    fen: 4rrk1/1p1n1ppp/p3b3/2p5/3N4/1PP2N1P/P4KP1/R2R4 w - - 0 21
+    goal: material
+    hints:
+      - Vous venez de trouver le gardien.
+      - Votre cavalier d4 attaque le fou e6.
+    moves:
+      - play: d4e6
+        fallback: >-
+          Le fou e6 protégeait le cavalier d7. Votre cavalier d4 pouvait le prendre, et ouvrir la
+          colonne à votre tour.
+        reply: e8e6
+        after: La tour a repris. Mais plus rien ne protège le cavalier d7.
+      - play: d1d7
+        fallback: Le cavalier d7 n’avait plus de gardien, et votre tour pouvait le prendre.
+    success: >-
+      Le fou gardait le cavalier. Une fois le fou échangé, votre tour a pris le cavalier
+      gratuitement.

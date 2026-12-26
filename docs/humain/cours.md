@@ -54,7 +54,10 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, café et restaurant | *Some / any*, *would like*, *could you*, puis cinq dialogues | 6 | 14 |
 | **Anglais**, achats | *This / that*, *much / many*, comparatif, puis quatre dialogues | 7 | 16 |
 | **Anglais**, week-end et projets | Questions au passé, *going to*, *will*, puis quatre dialogues | 7 | 15 |
-| **Échecs**, de 500 à 800 Elo | Pièces en prise, mats simples, fourchettes, mat du couloir, clouages | 10 | 28 |
+| **Échecs**, première partie | Déplacements, échec, mat et pat, roque, promotion, prise en passant | 8 | 18 |
+| **Échecs**, ne plus rien donner | Valeur des pièces, pièces en prise, protéger, mats simples, parer un mat | 10 | 25 |
+| **Échecs**, gagner du matériel | Fourchettes, clouages, supprimer un défenseur | 6 | 16 |
+| **Échecs**, finir la partie | Mat du couloir, mat en deux coups, roi et pion, débuter une partie | 8 | 17 |
 
 ## Vérifier un cours
 

@@ -1,14 +1,28 @@
 # Échecs
 
-**Objectif de départ :** passer de 500 à 1 800 Elo. C’est ambitieux, sans doute sur plusieurs années. **Proposé :** viser d’abord 800, puis 1 000. **Proposé aussi :** commencer à 0, avec les règles, et ajouter des problèmes adaptés. Voir la [recherche](/agents/recherche-echecs).
+**Objectif de départ :** passer de 500 à 1 800 Elo. C’est ambitieux, sans doute sur plusieurs années.
+
+**Décidé :** le cours commence à 0, avec les règles, et va jusqu’à 800. **Proposé :** viser ensuite 1 000. Le cours ne promet pas un Elo : c’est un repère.
+
+## Le parcours
+
+| Étape | À la fin, on sait… | Leçons |
+|---|---|---|
+| **Première partie** | Jouer une partie en suivant les règles | 8 |
+| **Ne plus rien donner** | Voir ce qui est attaqué avant de jouer | 10 |
+| **Gagner du matériel** | Attaquer deux choses à la fois | 6 |
+| **Finir la partie** | Transformer un avantage en victoire | 8 |
+
+Ceux qui savent déjà jouer passent la première étape avec le test rapide, ou choisissent leur épisode. **Aucun joueur n’a encore relu ces leçons**, écrites avec l’IA.
 
 ## Ce qu’il faut travailler
 
 | Volet | Exemple | État |
 |---|---|---|
-| **Tactique** | Pièces en prise, mats simples, fourchettes, mat du couloir, clouages | **Prêt** pour 500 à 800 Elo |
-| **Finales** | Roi et pion contre roi | À écrire |
-| **Ouvertures** | Occuper le centre, protéger son roi | À écrire |
+| **Règles** | Déplacements, échec, mat et pat, roque, promotion | **Prêt** |
+| **Tactique** | Pièces en prise, mats simples, fourchettes, mat du couloir, clouages | **Prêt** jusqu’à 800 |
+| **Finales** | Roi et pion contre roi | Les bases |
+| **Ouvertures** | Occuper le centre, protéger son roi | Les bases |
 | **Stratégie** | Faire un plan. Utile plus tard | À écrire |
 
 Les leçons ne suffisent pas. Il faut aussi jouer de vraies parties et comprendre ses erreurs. **Proposé :** continuer à jouer sur Lichess ou Chess.com, et ajouter l’analyse de ses parties après la première version.
@@ -19,11 +33,27 @@ Les leçons ne suffisent pas. Il faut aussi jouer de vraies parties et comprendr
 - Un mauvais coup est suivi d’une explication et, si besoin, de la réponse adverse.
 - Deux indices sont disponibles avant la solution.
 
+- Pour les règles, on touche toutes les cases où une pièce peut aller.
+
+## Les problèmes
+
+**Décidé :** en plus des leçons, on peut résoudre des problèmes adaptés à son niveau. C’est facultatif. La ligne « Problèmes » est sous la leçon du jour, dès qu’une notion a été vue.
+
+- **Six par série.** Environ trois sur quatre sont à portée. Un seul est plus dur, et il est annoncé : « Défi ».
+- **Deux erreurs de suite**, et le suivant est beaucoup plus facile. « Plus facile » et « Plus difficile » restent disponibles.
+- **Un problème raté est expliqué**, puis revient le lendemain et quelques jours plus tard.
+- **Trois erreurs sur la même notion**, et l’application propose de revoir la leçon.
+- Ni chronomètre, ni score, ni niveau affiché.
+
+Les raisons de ces choix sont dans la [recherche](/agents/recherche-echecs).
+
 ## D’où viennent les puzzles
 
-[Lichess](https://database.lichess.org/#puzzles) partage plus de six millions de puzzles, classés par difficulté et par thème. Ils sont libres de droits. Les explications restent à écrire : c’est là qu’OpenTrame apporte quelque chose.
+[Lichess](https://database.lichess.org/#puzzles) partage plus de six millions de puzzles, classés par difficulté et par thème. Ils sont libres de droits. Ils n’ont pas d’explication : c’est là qu’OpenTrame apporte quelque chose.
 
-Une commande choisit des positions faciles et bien notées, et ne garde que celles qui ont une seule bonne réponse. Le cours en utilise 18. Les plus élémentaires, comme le mat avec deux tours, sont composées pour le cours.
+Une commande choisit des positions faciles et bien notées, et ne garde que celles qui ont une seule bonne réponse. Les leçons les plus simples utilisent des positions composées pour le cours.
+
+Les séries en utilisent 792. Leurs explications sont construites par le code, sans IA : il ne dit que ce qu’il a vérifié sur la position, comme « Personne ne protégeait la tour en d1 ».
 
 ## Mesurer son niveau
 

@@ -1,0 +1,56 @@
+schema: 1
+id: before-you-play
+title: Avant de jouer
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: ask-first
+    type: chess-explanation
+    fen: 6k1/5pp1/7p/8/8/2n2N2/1r3PPP/3R2K1 w - - 0 1
+    arrows: [c3d1]
+    text: >-
+      Après chaque coup adverse, posez-vous deux questions. Qu’est-ce que ce coup attaque ? Ici, le
+      cavalier noir vise votre tour : il faut s’en occuper. Et chez l’adversaire, qu’est-ce que je
+      peux prendre sans rien perdre ?
+
+  - id: their-hanging-pieces
+    type: chess-squares
+    prompt: Touchez toutes les pièces noires attaquées que rien ne protège.
+    fen: 6k1/1b3ppp/4p3/3n4/1R6/6B1/5PPP/3R2K1 w - - 0 1
+    ask: hanging
+    side: b
+    hint: Regardez ce que visent vos deux tours et votre fou.
+    success: >-
+      Le fou b7 est seul face à votre tour b4. Le cavalier d5, attaqué par l’autre tour, est
+      protégé, entre autres par le pion e6.
+
+  - id: take-the-free-one
+    type: chess-line
+    prompt: Les Blancs jouent et gagnent une pièce.
+    fen: 6k1/1b3pp1/4p2p/3n4/1R6/6B1/5PPP/6K1 w - - 0 1
+    goal: material
+    hints:
+      - Le cavalier d5 attaque votre tour. Que peut-elle faire de mieux que fuir ?
+      - Regardez la colonne b, au-dessus de votre tour.
+    moves:
+      - play: b4b7
+        fallback: >-
+          Le cavalier d5 attaquait votre tour, et personne ne protégeait le fou b7. Elle pouvait le
+          prendre.
+    success: Votre tour était attaquée, et elle s’est mise à l’abri en prenant le fou.
+
+  - id: take-it-first
+    type: chess-line
+    prompt: Les Blancs jouent et gagnent une tour.
+    fen: 6k1/5ppp/2p5/3p4/8/8/r4PPP/1B4K1 w - - 0 1
+    goal: material
+    hints:
+      - Quelle pièce noire est entrée dans votre camp ?
+      - Un fou voit ses deux diagonales, même la plus courte.
+    moves:
+      - play: b1a2
+        fallback: Votre fou pouvait prendre la tour a2, que rien ne protégeait.
+    success: >-
+      La tour s’était mise juste à côté de votre fou, sans protection. Vous l’avez vue à temps.

@@ -1,0 +1,54 @@
+schema: 1
+id: force-the-king
+title: Mater en deux coups
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: only-one-answer
+    type: chess-explanation
+    fen: 7k/8/5K2/8/8/8/8/R7 w - - 0 1
+    arrows: [a1h1]
+    text: >-
+      Pour mater en deux coups, cherchez d’abord un coup qui ne laisse qu’une réponse. Un échec est
+      idéal : l’adversaire doit s’en occuper. Ici, si la tour donne échec en h1, le roi noir n’a
+      plus qu’une case, g8.
+
+  - id: ladder
+    type: chess-line
+    # Position : Lichess, puzzle 0RAjl, licence CC0
+    prompt: Les Blancs jouent et matent en deux coups.
+    fen: 5k2/2R3pp/4Kp2/5P2/4P3/8/8/3r4 w - - 4 53
+    goal: mate
+    hints:
+      - Votre roi garde déjà les cases devant le roi noir.
+      - Donnez échec sur la 8e rangée.
+    moves:
+      - play: c7c8
+        fallback: Votre roi gardait e7 et f7. Un échec sur la 8e rangée ne laissait qu’une réponse.
+        reply: d1d8
+        after: La tour noire s’est mise devant. C’était le seul coup.
+      - play: c8d8
+        fallback: La tour d8 n’était pas protégée. La vôtre pouvait la prendre, et c’était mat.
+    success: La tour noire n’a fait que retarder le mat d’un coup.
+
+  - id: along-the-edge
+    type: chess-line
+    # Position : Lichess, puzzle 0uAqp, licence CC0
+    prompt: Les Blancs jouent et matent en deux coups.
+    fen: 5k2/4p2p/R4b1P/8/2B5/1K6/3rp3/6r1 w - - 0 42
+    goal: mate
+    hints:
+      - Le roi noir a peu de cases. Cherchez un échec.
+      - Votre tour peut aller sur la 8e rangée.
+    moves:
+      - play: a6a8
+        fallback: >-
+          Votre fou gardait f7 et g8, et votre pion gardait g7. Il manquait un échec sur la 8e
+          rangée.
+        reply: d2d8
+        after: Les Noirs n’avaient que ce coup.
+      - play: a8d8
+        fallback: Votre tour pouvait prendre en d8, et c’était mat.
+    success: Votre fou et votre pion fermaient les sorties. La tour a fini le travail.

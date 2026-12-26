@@ -31,6 +31,8 @@ Les révisions ne remplissent jamais toute la séance : on apprend toujours quel
 
 On peut toujours choisir une autre leçon ou un autre chapitre.
 
+Aux échecs, on peut aussi faire des [problèmes](./echecs#les-problemes). Ils ne changent pas l’état des notions : seules les leçons et les révisions le font.
+
 ## La gamification
 
 **Décidé :** elle est facultative et ne doit pas faire perdre de temps.

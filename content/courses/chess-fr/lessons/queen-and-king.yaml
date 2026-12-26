@@ -1,0 +1,43 @@
+schema: 1
+id: queen-and-king
+title: La dame et le roi
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: queen-lines
+    type: chess-explanation
+    fen: 4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1
+    arrows: [d4d8, d4d1, d4a4, d4h4, d4h8, d4a7, d4a1, d4g1]
+    text: >-
+      La dame réunit la tour et le fou : tout droit et en diagonale, aussi loin qu’elle veut. C’est
+      la pièce la plus forte.
+
+  - id: queen-squares
+    type: chess-squares
+    prompt: Touchez toutes les cases où votre dame peut aller.
+    fen: 4k3/8/1P3p2/3P4/1P1Q1P2/2P1P3/3P4/4K3 w - - 0 1
+    ask: reach
+    square: d4
+    hint: Elle est très entourée. Regardez ses huit directions, une par une.
+    success: >-
+      Vos pions la gênent presque partout. En f6, c’est un pion noir : elle peut le prendre.
+
+  - id: king-steps
+    type: chess-explanation
+    fen: 4k3/8/8/8/3K4/8/8/8 w - - 0 1
+    arrows: [d4d5, d4e5, d4e4, d4e3, d4d3, d4c3, d4c4, d4c5]
+    text: >-
+      Le roi avance d’une seule case, dans toutes les directions. C’est la pièce à protéger : si on
+      ne peut plus le sauver, la partie est perdue.
+
+  - id: king-squares
+    type: chess-squares
+    prompt: >-
+      Votre roi ne peut pas aller sur une case attaquée. Touchez toutes les cases où il peut aller.
+    fen: 4k3/8/8/8/8/3r4/8/4K3 w - - 0 1
+    ask: reach
+    square: e1
+    hint: La tour noire garde toute la colonne d.
+    success: En d1 et en d2, la tour pourrait prendre votre roi. Ces deux cases lui sont interdites.

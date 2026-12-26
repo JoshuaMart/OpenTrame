@@ -1,10 +1,10 @@
 # Recherche échecs : de 0 à 800
 
-**Proposé** (P37 à P39). Rien n’est codé. Recherche du 26 décembre 2026, à la demande du mainteneur : commencer à 0 plutôt qu’à 500, avec des révisions et des problèmes adaptés, « pour que les problèmes ne soient pas une frustration mais permettent de vraiment progresser ».
+**Réalisé** (D33 et D34, détails en P37 à P39). Le code et les cours font référence, cette page garde les raisons. Recherche du 26 décembre 2026, à la demande du mainteneur : commencer à 0 plutôt qu’à 500, avec des révisions et des problèmes adaptés, « pour que les problèmes ne soient pas une frustration mais permettent de vraiment progresser ».
 
 ## L’essentiel
 
-1. **Oui, commencer à 0.** Le cours actuel suppose que l’on sait déjà jouer.
+1. **Oui, commencer à 0.** Le cours d’avant supposait que l’on savait déjà jouer.
 2. **Les problèmes seuls ne suffisent pas.** Ils font progresser à peu près autant que jouer. Comprendre ses erreurs et suivre des leçons fait beaucoup mieux [1].
 3. **« Un peu plus haut » doit rester l’exception.** Un problème 100 points au-dessus du niveau est raté presque deux fois sur trois.
 
@@ -28,12 +28,12 @@ Les Elo sont des repères de l’auteur, pas une mesure. Le cours ne promet pas 
 
 | Étape | On sait… | Notions | État |
 |---|---|---|---|
-| **1. Première partie** (0) | Jouer une partie en suivant les règles | Déplacements, prises, échec, mat et pat, roque, promotion, prise en passant | À écrire |
-| **2. Ne plus rien donner** (jusqu’à 400) | Voir ce qui est attaqué avant de jouer | Valeur des pièces, défendre, échanges, mat en un coup, parer un mat, mat avec la dame | À écrire, sauf « Pièces en prise » et « Mats simples » |
-| **3. Gagner du matériel** (400 à 600) | Attaquer deux choses à la fois | Fourchettes, clouages, supprimer un défenseur | Deux notions prêtes |
-| **4. Finir la partie** (600 à 800) | Mater ou transformer un avantage | Mat du couloir, mat en deux, roi et pion, débuter une partie | Une notion prête |
+| **1. Première partie** (0) | Jouer une partie en suivant les règles | Déplacements, prises, échec, mat et pat, roque, promotion, prise en passant | 8 leçons |
+| **2. Ne plus rien donner** (jusqu’à 400) | Voir ce qui est attaqué avant de jouer | Valeur des pièces, défendre, échanges, mat en un coup, parer un mat, mat avec la dame | 10 leçons |
+| **3. Gagner du matériel** (400 à 600) | Attaquer deux choses à la fois | Fourchettes, clouages, supprimer un défenseur | 6 leçons |
+| **4. Finir la partie** (600 à 800) | Mater ou transformer un avantage | Mat du couloir, mat en deux, roi et pion, débuter une partie | 8 leçons |
 
-Environ 20 leçons à écrire, en plus des 10 présentes. Celui qui sait jouer passe l’étape 1 par le test rapide.
+22 leçons ont été ajoutées aux 10 présentes, par une IA. **Aucun joueur ne les a relues.** Celui qui sait jouer passe l’étape 1 par le test rapide.
 
 ## Les problèmes
 
@@ -59,6 +59,18 @@ Le défi est annoncé : le rater est normal. La série finit par un problème fa
 | Mélange, niveau sous-estimé de 300 | 88 % | 1 % |
 
 **Toujours partir trop bas.** Se tromper vers le haut coûte bien plus cher. C’est un modèle : à vérifier avec de vraies réponses.
+
+**Avec la vraie banque et le code** (12 séries par personne, une par jour) :
+
+| Niveau réel | Réussite | Séries avec 0 ou 1 réussite |
+|---|---|---|
+| 300 | 48 % | 16 % |
+| 450 | 66 % | 2 % |
+| 600 | 76 % | 0 % |
+| 800 | 83 % | 0 % |
+| 1 000 | 89 % | 0 % |
+
+En bas, les problèmes manquent : même les plus faciles sont estimés à 300. Cette difficulté est supposée, pas mesurée. À revoir avec de vraies réponses de débutants.
 
 ### Contre la frustration
 
@@ -103,7 +115,7 @@ Mesuré sur les 26 premiers Mo du fichier de Lichess (519 636 problèmes, un dou
 
 **Les explications.** Ces problèmes n’en ont pas. Une phrase construite depuis des faits vérifiés par le code (« Votre cavalier attaque le roi et la tour ») évite d’en écrire des centaines, sans IA ni moteur dans l’application. Si aucun fait n’est sûr, ne pas garder le problème.
 
-## Ce que cela demande
+## Ce que cela demandait
 
 | Travail | Difficulté |
 |---|---|
@@ -113,7 +125,7 @@ Mesuré sur les 26 premiers Mo du fichier de Lichess (519 636 problèmes, un dou
 | Choix de la difficulté et retour des problèmes ratés, dans `packages/progress`, avec des tests | Moyenne |
 | Environ 20 leçons, à faire relire par un joueur | La plus longue |
 
-## Ordre proposé
+## Ordre suivi
 
 1. Étape 2, « Ne plus rien donner » : elle sert à tous ceux qui savent déjà jouer un peu.
 2. Problèmes, sur les notions qui existent.

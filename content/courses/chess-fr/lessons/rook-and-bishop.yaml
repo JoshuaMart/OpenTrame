@@ -1,0 +1,70 @@
+schema: 1
+id: rook-and-bishop
+title: La tour et le fou
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: square-names
+    type: chess-explanation
+    fen: 7k/8/8/8/3R4/8/8/K7 w - - 0 1
+    text: >-
+      Vous jouez les Blancs, en bas. Chaque case a un nom : la lettre de sa colonne, puis le chiffre
+      de sa rangée. Ici, la tour est en d4 : colonne d, 4e rangée.
+
+  - id: rook-lines
+    type: chess-explanation
+    fen: 7k/8/8/8/3R4/8/8/K7 w - - 0 1
+    arrows: [d4d8, d4d1, d4a4, d4h4]
+    text: >-
+      La tour avance tout droit : vers le haut, le bas, la gauche ou la droite. Elle va aussi loin
+      qu’elle veut, tant que rien ne l’arrête.
+
+  - id: rook-squares
+    type: chess-squares
+    prompt: Touchez toutes les cases où votre tour peut aller.
+    fen: 7k/8/3p4/8/1N1R4/8/8/K7 w - - 0 1
+    ask: reach
+    square: d4
+    hint: >-
+      Elle ne saute jamais par-dessus une pièce. Mais elle peut prendre une pièce noire, et
+      s’arrêter à sa place.
+    success: >-
+      Votre cavalier bloque la tour à gauche. En haut, elle peut prendre le pion d6, mais pas aller
+      plus loin.
+
+  - id: bishop-lines
+    type: chess-explanation
+    fen: 4k3/8/8/8/3B4/8/8/4K3 w - - 0 1
+    arrows: [d4h8, d4a7, d4a1, d4g1]
+    text: >-
+      Le fou avance en diagonale, aussi loin qu’il veut. Il reste donc toute la partie sur des cases
+      de la même couleur.
+
+  - id: bishop-squares
+    type: chess-squares
+    prompt: Touchez toutes les cases où votre fou peut aller.
+    fen: 4k3/8/8/2p5/3B4/8/5P2/4K3 w - - 0 1
+    ask: reach
+    square: d4
+    hint: Suivez ses quatre diagonales, une par une, jusqu’à la première pièce.
+    success: >-
+      Le fou peut prendre le pion c5. Votre propre pion f2 l’arrête en e3 : on ne prend jamais ses
+      pièces.
+
+  - id: one-capture
+    type: chess-line
+    prompt: Prenez une pièce noire. Une seule est à votre portée.
+    fen: 4k3/8/1p3n2/8/1R6/3B4/8/4K3 w - - 0 1
+    goal: capture
+    hints:
+      - Suivez les lignes de votre tour, puis les diagonales de votre fou.
+      - Regardez vers le haut, sur la colonne b.
+    moves:
+      - play: b4b6
+        fallback: >-
+          Suivez la colonne b : votre tour pouvait prendre le pion b6.
+    success: >-
+      Votre tour a pris le pion b6. Le cavalier f6 n’était ni sur une ligne de la tour, ni sur une
+      diagonale du fou.

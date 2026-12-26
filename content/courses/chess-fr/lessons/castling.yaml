@@ -1,0 +1,51 @@
+schema: 1
+id: castling
+title: Le roque
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-pieces
+    type: chess-explanation
+    fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+    arrows: [e1g1, h1f1]
+    text: >-
+      Le roque met le roi à l’abri. Le roi fait deux pas vers une tour, et la tour passe de l’autre
+      côté. Il faut que ni l’un ni l’autre n’ait bougé, et qu’il n’y ait rien entre eux.
+
+  - id: castle-now
+    type: chess-line
+    prompt: Roquez, du côté que vous voulez. Touchez votre roi, puis sa case d’arrivée.
+    fen: r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1
+    goal: castle
+    hints:
+      - Le roi se déplace de deux cases.
+      - Il peut aller en g1 ou en c1.
+    moves:
+      - play: e1g1
+        also: [e1c1]
+        fallback: >-
+          Pour roquer, le roi fait deux pas vers une tour : en g1 ou en c1.
+    success: Votre roi est à l’abri derrière ses pions, et votre tour est prête à jouer.
+
+  - id: when-not-to
+    type: chess-explanation
+    fen: 4k1r1/8/8/8/8/8/5P1P/4K2R w K - 0 1
+    arrows: [g8g1]
+    text: >-
+      Trois cas empêchent de roquer : votre roi est en échec, il passerait sur une case attaquée, ou
+      il arriverait sur une case attaquée. Ici, la tour noire garde g1 : le roi ne peut pas y aller.
+
+  - id: castle-one-side
+    type: chess-line
+    prompt: Votre roi peut roquer d’un seul côté. Lequel ?
+    fen: 4k1r1/8/8/8/8/8/PPP2P1P/R3K2R w KQ - 0 1
+    goal: castle
+    hints:
+      - Le roi ne peut pas arriver sur une case attaquée.
+      - La tour noire garde toute la colonne g.
+    moves:
+      - play: e1c1
+        fallback: La tour noire garde g1. Le roi pouvait roquer de l’autre côté, en c1.
+    success: En g1, votre roi aurait été attaqué par la tour. De l’autre côté, rien ne le menaçait.

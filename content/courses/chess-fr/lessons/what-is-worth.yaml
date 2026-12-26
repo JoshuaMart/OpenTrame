@@ -1,0 +1,48 @@
+schema: 1
+id: what-is-worth
+title: Ce que vaut une pièce
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: the-values
+    type: chess-explanation
+    fen: 4k3/8/2r1n3/3P4/8/8/8/4K3 w - - 0 1
+    arrows: [d5c6, d5e6]
+    text: >-
+      Pour savoir si on gagne à un échange, on compte. Un pion vaut 1, un cavalier ou un fou 3, une
+      tour 5 et une dame 9. Le roi n’a pas de prix. Gagner du matériel, c’est prendre plus que l’on
+      ne donne. Ici, votre pion attaque une tour et un cavalier.
+
+  - id: take-the-best
+    type: chess-line
+    prompt: Votre pion attaque deux pièces. Prenez celle qui vaut le plus.
+    fen: 6k1/5pp1/1pr1n2p/3P4/8/2N4P/PP3PP1/6K1 w - - 0 1
+    goal: material
+    hints:
+      - Comparez ce que valent les deux pièces.
+      - Une tour vaut 5, un cavalier vaut 3.
+    moves:
+      - play: d5c6
+        mistakes:
+          - moves: [d5e6]
+            feedback: Vous prenez un cavalier, qui vaut 3. La tour en valait 5.
+        fallback: Votre pion pouvait prendre la tour c6, qui vaut 5.
+    success: >-
+      Une tour contre rien : c’était la meilleure des deux prises.
+
+  - id: rook-for-knight
+    type: chess-line
+    prompt: Les Blancs jouent et gagnent au change.
+    fen: 6k1/p4pp1/1p2r2p/8/3N4/7P/PP3PP1/6K1 w - - 0 1
+    goal: material
+    hints:
+      - Votre cavalier attaque une pièce plus chère que lui.
+      - Le pion f7 peut reprendre. Comptez quand même.
+    moves:
+      - play: d4e6
+        fallback: >-
+          Votre cavalier pouvait prendre la tour e6. Même repris par le pion f7, il vaut moins
+          qu’elle.
+    success: Le pion f7 peut reprendre votre cavalier. Mais vous donnez 3 et vous prenez 5.

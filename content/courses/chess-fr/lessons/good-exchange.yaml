@@ -1,0 +1,47 @@
+schema: 1
+id: good-exchange
+title: Compter avant de prendre
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: count-first
+    type: chess-explanation
+    fen: 6k1/5pp1/2p4p/3n4/8/8/5PPP/3R2K1 w - - 0 1
+    arrows: [d1d5, c6d5]
+    text: >-
+      Votre tour peut prendre le cavalier d5, mais le pion c6 reprendrait. Vous donneriez 5 pour
+      prendre 3. Avant chaque prise, demandez-vous qui peut reprendre, et comptez.
+
+  - id: bishop-for-rook
+    type: chess-line
+    prompt: Les Blancs jouent et gagnent au change.
+    fen: 6k1/1p3pp1/2r4p/8/8/8/PP3PBP/6K1 w - - 0 1
+    goal: material
+    hints:
+      - Votre fou voit très loin.
+      - Sur la grande diagonale, il y a une tour.
+    moves:
+      - play: g2c6
+        fallback: >-
+          Votre fou pouvait prendre la tour c6. Le pion b7 reprend, mais un fou vaut moins qu’une
+          tour.
+    success: >-
+      Le pion b7 peut reprendre. Vous aurez donné un fou, qui vaut 3, contre une tour, qui vaut 5.
+
+  - id: right-capture
+    type: chess-line
+    prompt: Votre tour peut prendre deux pièces. Une seule est un bon choix.
+    fen: 6k1/5pp1/2p4p/3n4/b2R4/8/5PPP/6K1 w - - 0 1
+    goal: material
+    hints:
+      - Pour chaque pièce, cherchez qui pourrait reprendre.
+      - Le pion c6 protège le cavalier d5.
+    moves:
+      - play: d4a4
+        mistakes:
+          - moves: [d4d5]
+            feedback: Le pion c6 reprend votre tour. Vous donnez 5 pour prendre 3.
+        fallback: Votre tour pouvait prendre le fou a4. Personne ne le protégeait.
+    success: Le fou a4 n’avait aucune protection. Le cavalier d5, lui, était gardé par le pion c6.
