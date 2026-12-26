@@ -1,0 +1,63 @@
+schema: 1
+id: more-there-is
+title: "There is et there are"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: three-bedrooms
+    type: gap-choice
+    before: ""
+    after: "three bedrooms in this flat."
+    translation: "Il y a trois chambres dans cet appartement."
+    options:
+      - text: "There is"
+        feedback: "Trois chambres, c’est un pluriel : there are three bedrooms."
+      - text: "There are"
+        correct: true
+        feedback: "Trois chambres, donc there are."
+      - text: "They are"
+        feedback: "They are, c’est « elles sont ». Pour « il y a » : there are."
+
+  - id: bank-near-here
+    type: gap-choice
+    before: ""
+    after: "a bank near here?"
+    translation: "Est-ce qu’il y a une banque près d’ici ?"
+    options:
+      - text: "Is there"
+        correct: true
+        feedback: "Is passe devant there pour la question."
+      - text: "There is"
+        feedback: "Dans une question, is passe devant : is there a bank?"
+      - text: "Is it"
+        feedback: "Is it, c’est « est-ce que c’est ». Pour « y a-t-il » : is there."
+
+  - id: no-milk-left
+    type: gap-choice
+    before: "There"
+    after: "any milk in the fridge."
+    translation: "Il n’y a pas de lait dans le frigo."
+    options:
+      - text: "aren’t"
+        feedback: "Le lait ne se compte pas, donc le singulier : there isn’t any milk."
+      - text: "not"
+        feedback: "Il manque is : there isn’t any milk."
+      - text: "isn’t"
+        correct: true
+        feedback: "Le lait ne se compte pas, donc isn’t."
+
+  - id: how-many-rooms
+    type: gap-choice
+    before: "How many rooms"
+    after: "?"
+    translation: "Combien y a-t-il de pièces ?"
+    options:
+      - text: "there are"
+        feedback: "Dans une question, are passe devant : how many rooms are there?"
+      - text: "are there"
+        correct: true
+        feedback: "Are devant there, et rooms est au pluriel."
+      - text: "is there"
+        feedback: "Rooms est un pluriel : how many rooms are there?"

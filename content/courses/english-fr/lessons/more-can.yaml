@@ -1,0 +1,63 @@
+schema: 1
+id: more-can
+title: "Can et can’t"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: he-can-cook
+    type: gap-choice
+    before: "He"
+    after: "very well."
+    translation: "Il sait très bien cuisiner."
+    options:
+      - text: "can cooks"
+        feedback: "Après can, le verbe ne prend pas de -s : he can cook."
+      - text: "can cook"
+        correct: true
+        feedback: "Can ne change pas, cook non plus."
+      - text: "cans cook"
+        feedback: "Can ne prend jamais de -s : he can cook."
+
+  - id: can-you-help
+    type: gap-choice
+    before: ""
+    after: "me with my suitcase?"
+    translation: "Vous pouvez m’aider avec ma valise ?"
+    options:
+      - text: "Can you help"
+        correct: true
+        feedback: "Can passe devant you, sans do."
+      - text: "Do you can help"
+        feedback: "Can se passe de do : can you help me?"
+      - text: "Can you to help"
+        feedback: "Pas de to après can : can you help me?"
+
+  - id: cant-hear
+    type: gap-choice
+    before: "I"
+    after: "you. It’s very noisy."
+    translation: "Je ne vous entends pas. C’est très bruyant."
+    options:
+      - text: "don’t can hear"
+        feedback: "Can se passe de don’t : I can’t hear you."
+      - text: "can’t to hear"
+        feedback: "Pas de to après can’t : I can’t hear you."
+      - text: "can’t hear"
+        correct: true
+        feedback: "Can’t, puis le verbe tout simple."
+
+  - id: no-smoking
+    type: gap-choice
+    before: "You"
+    after: "here."
+    translation: "Vous ne pouvez pas fumer ici."
+    options:
+      - text: "not can smoke"
+        feedback: "Not se place après can, et les deux se collent : you can’t smoke."
+      - text: "can’t smoke"
+        correct: true
+        feedback: "Ce n’est pas permis : can’t."
+      - text: "can’t smoking"
+        feedback: "Après can’t, le verbe reste tout simple : you can’t smoke."

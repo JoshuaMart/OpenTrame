@@ -1,0 +1,63 @@
+schema: 1
+id: more-words-time
+title: "Heure, jours et moments"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: after-tuesday
+    type: gap-choice
+    before: "After Tuesday, it’s"
+    after: "."
+    translation: "Après mardi, c’est mercredi."
+    options:
+      - text: "Thursday"
+        feedback: "Thursday, c’est jeudi. Mercredi, c’est Wednesday."
+      - text: "Monday"
+        feedback: "Monday, c’est lundi. Mercredi, c’est Wednesday."
+      - text: "Wednesday"
+        correct: true
+        feedback: "Le premier d ne s’entend pas."
+
+  - id: half-past-six
+    type: gap-choice
+    before: "It’s"
+    after: "past six."
+    translation: "Il est six heures et demie."
+    options:
+      - text: "half"
+        correct: true
+        feedback: "Half past six, « la moitié après six »."
+      - text: "middle"
+        feedback: "Middle, c’est « le milieu ». « Et demie », c’est half past."
+      - text: "quarter"
+        feedback: "Quarter past six, c’est six heures et quart. « Et demie » : half past six."
+
+  - id: free-tomorrow
+    type: gap-choice
+    before: "I can’t come today, but I’m free"
+    after: "."
+    translation: "Je ne peux pas venir aujourd’hui, mais je suis libre demain."
+    options:
+      - text: "yesterday"
+        feedback: "Yesterday, c’est hier. Pour « demain » : tomorrow."
+      - text: "tomorrow"
+        correct: true
+        feedback: "Tomorrow, demain."
+      - text: "morning"
+        feedback: "Morning, c’est le matin. « Demain », c’est tomorrow."
+
+  - id: ten-to-eight
+    type: gap-choice
+    before: "It’s ten"
+    after: "eight."
+    translation: "Il est huit heures moins dix."
+    options:
+      - text: "less"
+        feedback: "« Moins » ne se dit pas less pour l’heure : ten to eight."
+      - text: "past"
+        feedback: "Ten past eight, c’est huit heures dix. « Moins dix » : ten to eight."
+      - text: "to"
+        correct: true
+        feedback: "Dix minutes jusqu’à huit heures : ten to eight."

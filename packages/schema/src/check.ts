@@ -1,4 +1,4 @@
-import { courseSchema, isAssessable, isExercise, lessonSchema, type Course, type Lesson, type Level } from './course.ts'
+import { courseSchema, isAssessable, isExercise, isScored, lessonSchema, type Course, type Lesson, type Level } from './course.ts'
 import { parseFile, type Issue, type ParsedFile } from './parse.ts'
 
 export interface SourceFile {
@@ -63,7 +63,7 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
       if (stages.indexOf(id) !== i) issues.push(parsed.issue(['stages', i, 'id'], 'cet identifiant existe déjà'))
       if (!course.skills.some((s) => s.stage === id)) issues.push(parsed.issue(['stages', i], 'aucune notion dans cette étape'))
     })
-    const all = course.skills.flatMap((s) => s.lessons)
+    const all = course.skills.flatMap((s) => [...s.lessons, ...s.practice])
     let before = 0
     course.skills.forEach((s, i) => {
       if (course.skills.findIndex((other) => other.id === s.id) !== i) issues.push(parsed.issue(['skills', i, 'id'], 'cet identifiant existe déjà'))
@@ -82,12 +82,15 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
         else if (other >= i) issues.push(parsed.issue(where, `la notion ${r} doit être placée avant`))
         else if (s.level && (course.skills[other]!.level ?? 'A1') > s.level) issues.push(parsed.issue(where, `la notion ${r} est d’un niveau plus élevé`))
       })
-      s.lessons.forEach((l, j) => {
-        const where = ['skills', i, 'lessons', j]
-        if (!files.some((f) => f.path === `lessons/${l}.yaml`)) issues.push(parsed.issue(where, `le fichier lessons/${l}.yaml n’existe pas`))
-        if (all.indexOf(l) !== before + j) issues.push(parsed.issue(where, `la leçon ${l} est déjà dans une notion`))
-      })
-      before += s.lessons.length
+      for (const list of ['lessons', 'practice'] as const) {
+        s[list].forEach((l, j) => {
+          const where = ['skills', i, list, j]
+          if (!files.some((f) => f.path === `lessons/${l}.yaml`)) issues.push(parsed.issue(where, `le fichier lessons/${l}.yaml n’existe pas`))
+          if (all.indexOf(l) !== before + j) issues.push(parsed.issue(where, `la leçon ${l} est déjà dans une notion`))
+        })
+        before += s[list].length
+      }
+      if (s.practice.length && !s.lessons.length) issues.push(parsed.issue(['skills', i, 'practice'], 'une notion sans leçon n’est jamais révisée : écrire d’abord sa leçon'))
     })
     const c = course.colors
     const pairs = [
@@ -114,10 +117,13 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
     if (!lesson) continue
     lessons.push({ path: at(file.path), lesson, issue })
     if (`lessons/${lesson.id}.yaml` !== file.path) issues.push(issue(['id'], 'l’identifiant doit être le nom du fichier'))
-    if (course && !course.skills.some((s) => s.lessons.includes(lesson.id))) issues.push(issue(['id'], 'aucune notion de course.yaml ne contient cette leçon'))
+    if (course && !course.skills.some((s) => [...s.lessons, ...s.practice].includes(lesson.id))) issues.push(issue(['id'], 'aucune notion de course.yaml ne contient cette leçon'))
     lesson.steps.forEach((s, i) => {
       if (lesson.steps.findIndex((other) => other.id === s.id) !== i) issues.push(issue(['steps', i, 'id'], 'cet identifiant existe déjà dans la leçon'))
     })
+    /* In a review, nobody reads an explanation first. */
+    if (course?.skills.some((s) => s.practice.includes(lesson.id)))
+      lesson.steps.forEach((s, i) => !isScored(s) && issues.push(issue(['steps', i], 'une leçon de practice n’a que des exercices notés')))
     if (!lesson.steps.some(isExercise)) issues.push(issue(['steps'], 'cette leçon n’a pas d’exercice', 'warning'))
   }
 

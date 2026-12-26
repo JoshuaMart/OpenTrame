@@ -1,0 +1,63 @@
+schema: 1
+id: more-negation-do
+title: "Dire non au présent"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: no-meat
+    type: gap-choice
+    before: "We"
+    after: "meat."
+    translation: "Nous ne mangeons pas de viande."
+    options:
+      - text: "doesn’t eat"
+        feedback: "Doesn’t va avec he, she et it. Avec we : we don’t eat."
+      - text: "not eat"
+        feedback: "Il manque do : we don’t eat meat."
+      - text: "don’t eat"
+        correct: true
+        feedback: "Avec we, don’t, puis le verbe tout simple."
+
+  - id: no-english
+    type: gap-choice
+    before: "He"
+    after: "English."
+    translation: "Il ne parle pas anglais."
+    options:
+      - text: "doesn’t speak"
+        correct: true
+        feedback: "Doesn’t prend le -s, et speak le perd."
+      - text: "don’t speak"
+        feedback: "Avec he, don’t devient doesn’t : he doesn’t speak."
+      - text: "doesn’t speaks"
+        feedback: "Un seul -s suffit, et doesn’t l’a déjà : he doesn’t speak."
+
+  - id: no-car
+    type: gap-choice
+    before: "I"
+    after: "a car."
+    translation: "Je n’ai pas de voiture."
+    options:
+      - text: "am not have"
+        feedback: "Have est un verbe, il prend do : I don’t have a car."
+      - text: "don’t have"
+        correct: true
+        feedback: "Have se comporte ici comme les autres verbes."
+      - text: "not have"
+        feedback: "Il manque do : I don’t have a car."
+
+  - id: not-at-home
+    type: gap-choice
+    before: "They"
+    after: "at home."
+    translation: "Ils ne sont pas chez eux."
+    options:
+      - text: "don’t"
+        feedback: "« Ils ne sont pas », c’est be, qui se passe de do : they aren’t at home."
+      - text: "not be"
+        feedback: "Be change avec la personne : they aren’t at home."
+      - text: "aren’t"
+        correct: true
+        feedback: "Be fait sa négation tout seul."

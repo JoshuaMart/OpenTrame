@@ -52,8 +52,12 @@ export function courseProgress({ course }: CourseContent, attempts: readonly Att
   return new Map(course.skills.map((s) => [s.id, skillProgress(own.filter((a) => a.skillId === s.id))]))
 }
 
-export const lessonsOf = ({ course, lessons }: CourseContent, skillId: string) =>
-  course.skills.find((s) => s.id === skillId)?.lessons.flatMap((id) => lessons.find((l) => l.id === id) ?? []) ?? []
+const read = ({ course, lessons }: CourseContent, skillId: string, list: 'lessons' | 'practice') =>
+  (course.skills.find((s) => s.id === skillId)?.[list] ?? []).flatMap((id) => lessons.find((l) => l.id === id) ?? [])
+/** The lessons of the path. */
+export const lessonsOf = (content: CourseContent, skillId: string) => read(content, skillId, 'lessons')
+/** Exercises for the reviews only. */
+const practiceOf = (content: CourseContent, skillId: string) => read(content, skillId, 'practice')
 
 export const key = (lessonId: string, stepId: string) => `${lessonId}/${stepId}`
 
@@ -66,13 +70,20 @@ function remainingSteps(lesson: Lesson, done: ReadonlySet<string>) {
   return lesson.steps.slice(from).filter((s) => !isExercise(s) || !done.has(key(lesson.id, s.id)))
 }
 
-/** Exercises of a skill, the ones answered longest ago first. */
+/** Every lesson was done, or the skill was passed at the assessment: other sentences than the ones of the lessons are fair. */
+function isLearnt(content: CourseContent, attempts: readonly Attempt[], skillId: string): boolean {
+  const done = taught(content, attempts)
+  return isPassed(content, attempts, skillId) || lessonsOf(content, skillId).every((l) => l.steps.every((s) => !isExercise(s) || done.has(key(l.id, s.id))))
+}
+
+/** Exercises of a skill, the ones answered longest ago first, so new sentences before known ones. `keep` chooses among the ones of the lessons. */
 export function review(content: CourseContent, attempts: readonly Attempt[], skillId: string, keep = (_key: string) => true, size = REVIEW_SIZE): Activity['steps'] {
   const last = new Map<string, number>()
   for (const a of attemptsOf(attempts, content.course.id)) last.set(key(a.lessonId, a.stepId), Date.parse(a.at))
-  return lessonsOf(content, skillId)
-    .flatMap((l) => l.steps.filter(isScored).map((s) => ({ lessonId: l.id, stepId: s.id })))
+  const exercises = (lessons: Lesson[]) => lessons.flatMap((l) => l.steps.filter(isScored).map((s) => ({ lessonId: l.id, stepId: s.id })))
+  return exercises(lessonsOf(content, skillId))
     .filter((s) => keep(key(s.lessonId, s.stepId)))
+    .concat(isLearnt(content, attempts, skillId) ? exercises(practiceOf(content, skillId)) : [])
     .toSorted((a, b) => (last.get(key(a.lessonId, a.stepId)) ?? 0) - (last.get(key(b.lessonId, b.stepId)) ?? 0))
     .slice(0, size)
 }
@@ -125,7 +136,7 @@ function teaching(content: CourseContent, attempts: readonly Attempt[]) {
   return { hasStarted, toTeach }
 }
 
-/** What comes back today, the oldest first: a few exercises already seen. */
+/** What comes back today, the oldest first: a few exercises already seen, or new sentences on a rule already learnt. */
 export function dueReviews(content: CourseContent, attempts: readonly Attempt[], today: string): Activity[] {
   const answered = new Set(attemptsOf(attempts, content.course.id).map((a) => key(a.lessonId, a.stepId)))
   const { toTeach } = teaching(content, attempts)

@@ -1,0 +1,63 @@
+schema: 1
+id: more-adverbs-with-auxiliaries
+title: "Always, never avec have, can, will"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: never-seen-the-sea
+    type: gap-choice
+    before: "She"
+    after: "seen the sea."
+    translation: "Elle n’a jamais vu la mer."
+    options:
+      - text: "hasn’t never"
+        feedback: "Never dit déjà non, une négation suffit : she has never seen."
+      - text: "has never"
+        correct: true
+        feedback: "Has, never, puis seen."
+      - text: "is never"
+        feedback: "« Elle a vu » se construit avec has : she has never seen."
+
+  - id: never-find-my-keys
+    type: gap-choice
+    before: "I"
+    after: "my keys."
+    translation: "Je ne trouve jamais mes clés."
+    options:
+      - text: "can’t never find"
+        feedback: "Never dit déjà non, une négation suffit : I can never find."
+      - text: "can find never"
+        feedback: "Never se place juste après can : I can never find."
+      - text: "can never find"
+        correct: true
+        feedback: "Can, never, puis find."
+
+  - id: always-help-you
+    type: gap-choice
+    before: "I"
+    after: "you."
+    translation: "Je vous aiderai toujours."
+    options:
+      - text: "will always help"
+        correct: true
+        feedback: "Will, always, puis help."
+      - text: "will help always"
+        feedback: "Always se place juste après will : I will always help you."
+      - text: "will always to help"
+        feedback: "Pas de to après will : I will always help you."
+
+  - id: always-lived-here
+    type: gap-choice
+    before: "They"
+    after: "in Leeds."
+    translation: "Ils ont toujours habité à Leeds."
+    options:
+      - text: "have lived always"
+        feedback: "Always se place juste après have : they have always lived."
+      - text: "are always lived"
+        feedback: "« Ils ont habité » se construit avec have : they have always lived."
+      - text: "have always lived"
+        correct: true
+        feedback: "Have, always, puis lived."

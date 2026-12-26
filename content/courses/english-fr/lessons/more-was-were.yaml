@@ -1,0 +1,63 @@
+schema: 1
+id: more-was-were
+title: "Was et were"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: cold-last-night
+    type: gap-choice
+    before: "It"
+    after: "cold last night."
+    translation: "Il faisait froid hier soir."
+    options:
+      - text: "were"
+        feedback: "Avec it, c’est was : it was cold."
+      - text: "was"
+        correct: true
+        feedback: "Le passé de is."
+      - text: "is"
+        feedback: "Is, c’est maintenant. Hier soir, c’est was."
+
+  - id: parents-not-home
+    type: gap-choice
+    before: "My parents"
+    after: "at home yesterday."
+    translation: "Mes parents n’étaient pas chez eux hier."
+    options:
+      - text: "wasn’t"
+        feedback: "Vos parents, c’est they : they weren’t."
+      - text: "didn’t be"
+        feedback: "Be se passe de did : they weren’t at home."
+      - text: "weren’t"
+        correct: true
+        feedback: "They, donc weren’t."
+
+  - id: where-were-you
+    type: gap-choice
+    before: "Where"
+    after: "yesterday?"
+    translation: "Où étiez-vous hier ?"
+    options:
+      - text: "were you"
+        correct: true
+        feedback: "Were passe devant you."
+      - text: "you were"
+        feedback: "Dans une question, were passe devant you : where were you?"
+      - text: "did you be"
+        feedback: "Be se passe de did : where were you?"
+
+  - id: london-last-week
+    type: gap-choice
+    before: "I"
+    after: "in London last week."
+    translation: "J’étais à Londres la semaine dernière."
+    options:
+      - text: "were"
+        feedback: "Avec I, c’est was : I was in London."
+      - text: "am"
+        feedback: "Am, c’est maintenant. La semaine dernière : I was."
+      - text: "was"
+        correct: true
+        feedback: "I was, le passé de I am."

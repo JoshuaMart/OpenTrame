@@ -29,6 +29,8 @@ const skill = z.strictObject({
   cefrj: z.array(integer).default([]),
   /** In the order they are taught. A lesson belongs to one skill. Empty: the skill is planned, and not shown. */
   lessons: z.array(id),
+  /** Lessons made of exercises only, kept for the reviews: never on the path, never « to do ». */
+  practice: z.array(id).default([]),
 })
 
 const courseBase = {

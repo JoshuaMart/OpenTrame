@@ -1,0 +1,63 @@
+schema: 1
+id: more-plurals
+title: "Pluriel des noms"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: four-people
+    type: gap-choice
+    before: "There are four"
+    after: "in the room."
+    translation: "Il y a quatre personnes dans la pièce."
+    options:
+      - text: "people"
+        correct: true
+        feedback: "Le pluriel courant de person."
+      - text: "peoples"
+        feedback: "People est déjà un pluriel : four people."
+      - text: "person"
+        feedback: "Quatre, donc un pluriel : four people."
+
+  - id: the-keys
+    type: gap-choice
+    before: "The"
+    after: "are on the table."
+    translation: "Les clés sont sur la table."
+    options:
+      - text: "keies"
+        feedback: "Une voyelle devant le y, et il ne change pas : keys."
+      - text: "key"
+        feedback: "Are annonce un pluriel : the keys are."
+      - text: "keys"
+        correct: true
+        feedback: "Key prend simplement un -s."
+
+  - id: two-cities
+    type: gap-choice
+    before: "We visited two"
+    after: "."
+    translation: "Nous avons visité deux villes."
+    options:
+      - text: "citys"
+        feedback: "Une consonne devant le y, et il devient -ies : cities."
+      - text: "cities"
+        correct: true
+        feedback: "Le y de city devient -ies."
+      - text: "city"
+        feedback: "Deux, donc un pluriel : two cities."
+
+  - id: those-men
+    type: gap-choice
+    before: "Those"
+    after: "are my colleagues."
+    translation: "Ces hommes sont mes collègues."
+    options:
+      - text: "men"
+        correct: true
+        feedback: "Man change de voyelle au pluriel, sans -s."
+      - text: "mans"
+        feedback: "Man ne prend pas de -s : son pluriel est men."
+      - text: "man"
+        feedback: "Those annonce un pluriel : those men."

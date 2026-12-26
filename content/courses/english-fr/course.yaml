@@ -63,12 +63,14 @@ skills:
     level: A1
     cefrj: [1, 3]
     lessons: [am-is-are]
+    practice: [more-be-present]
   - id: be-or-have
     title: Être ou avoir
     theme: present
     level: A1
     requires: [be-present]
     lessons: [be-or-have]
+    practice: [more-be-or-have]
   - id: there-is
     title: There is et there are
     theme: present
@@ -76,6 +78,7 @@ skills:
     requires: [be-present]
     cefrj: [146]
     lessons: [there-is-or-are]
+    practice: [more-there-is]
   - id: present-simple
     title: Présent simple
     theme: present
@@ -83,12 +86,14 @@ skills:
     requires: [be-present]
     cefrj: [59, 60]
     lessons: [work-or-works]
+    practice: [more-present-simple]
   - id: words-first
     title: Premiers adjectifs
     theme: words
     level: A1
     requires: [be-present]
     lessons: [good-big-new]
+    practice: [more-words-first]
   - id: introduce-yourself
     title: Se présenter, parler de soi
     theme: situations
@@ -102,12 +107,14 @@ skills:
     requires: [present-simple]
     cefrj: [61]
     lessons: [doing-it-now]
+    practice: [more-present-continuous]
   - id: negation-do
     title: Dire non au présent
     theme: questions
     level: A1
     requires: [present-simple]
     lessons: [dont-or-doesnt]
+    practice: [more-negation-do]
   - id: questions-do
     title: Questions avec do et does
     theme: questions
@@ -120,6 +127,7 @@ skills:
     level: A1
     requires: [questions-do]
     lessons: [yes-i-do]
+    practice: [more-short-answers]
   - id: question-words
     title: Mots interrogatifs
     theme: questions
@@ -127,29 +135,34 @@ skills:
     requires: [questions-do]
     cefrj: [235, 236, 239, 245, 246]
     lessons: [where-when-how]
+    practice: [more-question-words]
   - id: a-an-the
     title: A, an et the
     theme: nouns
     level: A1
     cefrj: [13, 14]
     lessons: [a-an-or-the]
+    practice: [more-a-an-the]
   - id: plurals
     title: Pluriel des noms
     theme: nouns
     level: A1
     lessons: [one-or-more]
+    practice: [more-plurals]
   - id: adjectives
     title: Place et forme de l’adjectif
     theme: nouns
     level: A1
     requires: [plurals]
     lessons: [a-red-car]
+    practice: [more-adjectives]
   - id: possessive-s
     title: Dire à qui c’est
     theme: nouns
     level: A1
     requires: [plurals]
     lessons: [emmas-brother]
+    practice: [more-possessive-s]
   - id: some-any
     title: Some et any
     theme: nouns
@@ -157,6 +170,7 @@ skills:
     requires: [plurals, negation-do, questions-do]
     cefrj: [15]
     lessons: [some-or-any]
+    practice: [more-some-any]
   - id: this-that
     title: This, that, these, those
     theme: pronouns
@@ -170,12 +184,14 @@ skills:
     level: A1
     cefrj: [6]
     lessons: [his-or-her]
+    practice: [more-possessives]
   - id: object-pronouns
     title: Me, le, la, les, lui
     theme: pronouns
     level: A1
     cefrj: [7]
     lessons: [call-me]
+    practice: [more-object-pronouns]
   - id: frequency-adverbs
     title: Always, often, never
     theme: adverbs
@@ -183,12 +199,14 @@ skills:
     requires: [present-simple]
     cefrj: [32, 35]
     lessons: [always-often-never]
+    practice: [more-frequency-adverbs]
   - id: time-prepositions
     title: In, on, at pour le temps
     theme: prepositions
     level: A1
     cefrj: [21]
     lessons: [in-on-at-time]
+    practice: [more-time-prepositions]
   - id: place-prepositions
     title: In, on, at pour le lieu
     theme: prepositions
@@ -202,12 +220,14 @@ skills:
     requires: [present-simple]
     cefrj: [123]
     lessons: [can-and-cant]
+    practice: [more-can]
   - id: imperative
     title: Impératif et let’s
     theme: patterns
     level: A1
     cefrj: [117, 120]
     lessons: [go-and-dont]
+    practice: [more-imperative]
   - id: want-to
     title: Want to et would like to
     theme: patterns
@@ -215,6 +235,7 @@ skills:
     requires: [present-simple]
     cefrj: [101]
     lessons: [would-like]
+    practice: [more-want-to]
   - id: basic-connectors
     title: And, but, so, because
     theme: linking
@@ -228,6 +249,7 @@ skills:
     requires: [be-present]
     cefrj: [64]
     lessons: [was-or-were]
+    practice: [more-was-were]
   - id: words-numbers
     title: Nombres
     theme: words
@@ -238,27 +260,32 @@ skills:
     theme: words
     level: A1
     lessons: [family-words]
+    practice: [more-words-family]
   - id: words-time
     title: Heure, jours et moments
     theme: words
     level: A1
     requires: [words-numbers]
     lessons: [time-and-days]
+    practice: [more-words-time]
   - id: words-work
     title: Travail
     theme: words
     level: A1
     lessons: [work-words]
+    practice: [more-words-work]
   - id: words-home
     title: Maison
     theme: words
     level: A1
     lessons: [home-words]
+    practice: [more-words-home]
   - id: words-body
     title: Corps et santé
     theme: words
     level: A1
     lessons: [body-words]
+    practice: [more-words-body]
   - id: words-food
     title: Nourriture et repas
     theme: words
@@ -274,11 +301,13 @@ skills:
     theme: words
     level: A1
     lessons: [town-words]
+    practice: [more-words-town]
   - id: words-clothes
     title: Vêtements et couleurs
     theme: words
     level: A1
     lessons: [clothes-and-colours]
+    practice: [more-words-clothes]
   - id: words-weather
     title: Météo et mois
     theme: words
@@ -356,6 +385,7 @@ skills:
     requires: [present-simple, was-were]
     cefrj: [65]
     lessons: [finished-past]
+    practice: [more-past-simple]
   - id: irregular-verbs
     title: Prétérit et participe des verbes irréguliers courants
     theme: past
@@ -382,6 +412,7 @@ skills:
     requires: [present-continuous]
     cefrj: [122]
     lessons: [plans-with-going-to]
+    practice: [more-going-to]
   - id: will
     title: Will
     theme: future
@@ -416,6 +447,7 @@ skills:
     requires: [can]
     cefrj: [250, 252]
     lessons: [ask-politely]
+    practice: [more-polite-requests]
   - id: cafe-restaurant
     title: Au café et au restaurant
     theme: situations
@@ -453,6 +485,7 @@ skills:
     level: A2
     requires: [frequency-adverbs, present-perfect, can, will]
     lessons: [with-two-verbs]
+    practice: [more-adverbs-with-auxiliaries]
   - id: degree-adverbs
     title: Very, too, enough
     theme: adverbs

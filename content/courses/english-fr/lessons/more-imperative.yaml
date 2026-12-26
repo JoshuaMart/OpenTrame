@@ -1,0 +1,63 @@
+schema: 1
+id: more-imperative
+title: "Impératif et let’s"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: open-the-door
+    type: gap-choice
+    before: ""
+    after: "the door, please."
+    translation: "Ouvrez la porte, s’il vous plaît."
+    options:
+      - text: "To open"
+        feedback: "Pas de to pour dire de faire quelque chose : open the door."
+      - text: "Open"
+        correct: true
+        feedback: "Le verbe tout seul."
+      - text: "Opening"
+        feedback: "Pas de -ing ici : open the door."
+
+  - id: dont-be-late
+    type: gap-choice
+    before: ""
+    after: "late!"
+    translation: "Ne soyez pas en retard !"
+    options:
+      - text: "Don’t be"
+        correct: true
+        feedback: "Même be prend don’t, dans ce cas."
+      - text: "Not be"
+        feedback: "Pour dire de ne pas faire, c’est don’t : don’t be late!"
+      - text: "Don’t are"
+        feedback: "Après don’t, be reste be : don’t be late!"
+
+  - id: lets-take-a-taxi
+    type: gap-choice
+    before: "It’s raining."
+    after: "a taxi."
+    translation: "Il pleut. Prenons un taxi."
+    options:
+      - text: "Let’s to take"
+        feedback: "Pas de to après let’s : let’s take a taxi."
+      - text: "Let’s taking"
+        feedback: "Pas de -ing après let’s : let’s take a taxi."
+      - text: "Let’s take"
+        correct: true
+        feedback: "Let’s, puis le verbe tout simple."
+
+  - id: please-close-it
+    type: gap-choice
+    before: "Please"
+    after: "the window."
+    translation: "Fermez la fenêtre, s’il vous plaît."
+    options:
+      - text: "closing"
+        feedback: "Pour dire de faire quelque chose, le verbe reste tout simple : close the window."
+      - text: "close"
+        correct: true
+        feedback: "Please, puis le verbe tout seul."
+      - text: "to close"
+        feedback: "Pas de to ici : please close the window."

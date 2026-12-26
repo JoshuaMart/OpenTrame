@@ -1,0 +1,63 @@
+schema: 1
+id: more-possessive-s
+title: "Dire à qui c’est"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sisters-car
+    type: gap-choice
+    before: "This is my"
+    after: "."
+    translation: "C’est la voiture de ma sœur."
+    options:
+      - text: "sister’s car"
+        correct: true
+        feedback: "La personne, ’s, puis la chose."
+      - text: "car’s sister"
+        feedback: "Là, c’est la sœur de la voiture ! La personne d’abord : my sister’s car."
+      - text: "sister car"
+        feedback: "Il manque ’s : my sister’s car."
+
+  - id: neighbours-dog
+    type: gap-choice
+    before: "This is my"
+    after: "dog."
+    translation: "C’est le chien de mes voisins."
+    options:
+      - text: "neighbours"
+        feedback: "Il manque l’apostrophe : my neighbours’ dog."
+      - text: "neighbours’"
+        correct: true
+        feedback: "Ils sont plusieurs, et le -s est déjà là : l’apostrophe suffit."
+      - text: "neighbour’s"
+        feedback: "Là, il n’y a qu’un voisin. Pour « mes voisins » : my neighbours’ dog."
+
+  - id: childrens-school
+    type: gap-choice
+    before: "The"
+    after: "school is near the park."
+    translation: "L’école des enfants est près du parc."
+    options:
+      - text: "childrens’"
+        feedback: "Children est déjà un pluriel sans -s, donc ’s : the children’s school."
+      - text: "children"
+        feedback: "Il manque ’s : the children’s school."
+      - text: "children’s"
+        correct: true
+        feedback: "Children n’a pas de -s, donc ’s."
+
+  - id: toms-dog
+    type: gap-choice
+    before: "It’s"
+    after: "."
+    translation: "C’est le chien de Tom."
+    options:
+      - text: "the Tom’s dog"
+        feedback: "Pas de the devant un prénom : Tom’s dog."
+      - text: "the dog Tom"
+        feedback: "Là, c’est un chien qui s’appelle Tom. Pour son maître : Tom’s dog."
+      - text: "Tom’s dog"
+        correct: true
+        feedback: "Tom, ’s, puis dog."

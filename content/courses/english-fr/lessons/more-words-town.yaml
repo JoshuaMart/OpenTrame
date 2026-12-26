@@ -1,0 +1,63 @@
+schema: 1
+id: more-words-town
+title: "Ville et transports"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: library-near-here
+    type: gap-choice
+    before: "Is there a"
+    after: "near here?"
+    translation: "Est-ce qu’il y a une bibliothèque près d’ici ?"
+    options:
+      - text: "library"
+        correct: true
+        feedback: "On y emprunte des livres."
+      - text: "bookshop"
+        feedback: "Bookshop, c’est la librairie : on y achète les livres. La bibliothèque : a library."
+      - text: "church"
+        feedback: "Church, c’est l’église. La bibliothèque : a library."
+
+  - id: to-work-on-foot
+    type: gap-choice
+    before: "I go to work"
+    after: "."
+    translation: "Je vais au travail à pied."
+    options:
+      - text: "with foot"
+        feedback: "« À pied », c’est on foot."
+      - text: "on foot"
+        correct: true
+        feedback: "On foot, l’exception : les transports prennent by."
+      - text: "at foot"
+        feedback: "« À » ne donne pas at ici : on foot."
+
+  - id: cross-the-bridge
+    type: gap-choice
+    before: "Cross the"
+    after: ", then turn left."
+    translation: "Traversez le pont, puis tournez à gauche."
+    options:
+      - text: "boat"
+        feedback: "Boat, c’est le bateau. Le pont : the bridge."
+      - text: "car park"
+        feedback: "Car park, c’est le parking. Le pont : the bridge."
+      - text: "bridge"
+        correct: true
+        feedback: "Bridge, comme dans Tower Bridge."
+
+  - id: your-ticket
+    type: gap-choice
+    before: "The train is here. Do you have your"
+    after: "?"
+    translation: "Le train est là. Vous avez votre billet ?"
+    options:
+      - text: "ticket"
+        correct: true
+        feedback: "Ticket, pour le train, le bus ou un concert."
+      - text: "plane"
+        feedback: "Plane, c’est l’avion. Le billet : your ticket."
+      - text: "bike"
+        feedback: "Bike, c’est le vélo. Le billet : your ticket."

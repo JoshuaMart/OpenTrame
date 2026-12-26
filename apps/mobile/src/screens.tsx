@@ -396,7 +396,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
         {gain && <p>Vous allez apprendre à {gain}.</p>}
         <p>{text}</p>
         <p className="muted">
-          {plural(others.length + 1, 'épisode')} et {plural(content.lessons.length, 'leçon')}. Ce que vous avez appris revient les jours suivants, jusqu’à ce que ce soit acquis.
+          {plural(others.length + 1, 'épisode')} et {plural(course.skills.flatMap((s) => s.lessons).length, 'leçon')}. Ce que vous avez appris revient les jours suivants, jusqu’à ce que ce soit acquis.
         </p>
         <div className="stack">
           <button type="button" className="primary" onClick={() => start()}>

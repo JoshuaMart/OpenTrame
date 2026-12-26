@@ -1,0 +1,63 @@
+schema: 1
+id: more-a-an-the
+title: "A, an et the"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: an-actor
+    type: gap-choice
+    before: "She’s"
+    after: "actor."
+    translation: "Elle est actrice."
+    options:
+      - text: "a"
+        feedback: "Actor commence par une voyelle : an actor."
+      - text: "an"
+        correct: true
+        feedback: "Un métier, donc un article, et actor commence par une voyelle."
+      - text: "the"
+        feedback: "The actor, ce serait une actrice précise. Pour un métier : an actor."
+
+  - id: have-an-idea
+    type: gap-choice
+    before: "I have"
+    after: "idea."
+    translation: "J’ai une idée."
+    options:
+      - text: "an"
+        correct: true
+        feedback: "Idea commence par une voyelle."
+      - text: "a"
+        feedback: "Idea commence par une voyelle : an idea."
+      - text: "the"
+        feedback: "Vous n’en avez pas encore parlé. « Une idée », c’est an idea."
+
+  - id: one-hour-long
+    type: gap-choice
+    before: "The film is"
+    after: "hour long."
+    translation: "Le film dure une heure."
+    options:
+      - text: "a"
+        feedback: "Le h de hour ne s’entend pas, le mot commence donc par une voyelle : an hour."
+      - text: "the"
+        feedback: "« Une heure », donc a ou an. Et le h ne s’entend pas : an hour."
+      - text: "an"
+        correct: true
+        feedback: "On n’entend pas le h, donc an."
+
+  - id: the-old-hotel
+    type: gap-choice
+    before: "There’s a hotel here."
+    after: "hotel is very old."
+    translation: "Il y a un hôtel ici. L’hôtel est très vieux."
+    options:
+      - text: "A"
+        feedback: "Vous venez d’en parler, l’autre sait lequel : the hotel."
+      - text: "The"
+        correct: true
+        feedback: "Vous venez de parler de cet hôtel, donc the."
+      - text: "An"
+        feedback: "An veut dire « un ». Vous parlez du même hôtel : the hotel."

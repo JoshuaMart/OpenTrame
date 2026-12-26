@@ -1,0 +1,63 @@
+schema: 1
+id: more-words-clothes
+title: "Vêtements et couleurs"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: take-your-coat
+    type: gap-choice
+    before: "It’s cold. Take your"
+    after: "."
+    translation: "Il fait froid. Prenez votre manteau."
+    options:
+      - text: "shirt"
+        feedback: "Shirt, c’est la chemise. Le manteau : your coat."
+      - text: "coat"
+        correct: true
+        feedback: "Coat, le manteau."
+      - text: "hat"
+        feedback: "Hat, c’est le chapeau. Le manteau : your coat."
+
+  - id: small-shoes
+    type: gap-choice
+    before: "My"
+    after: "are too small."
+    translation: "Mes chaussures sont trop petites."
+    options:
+      - text: "socks"
+        feedback: "Socks, ce sont les chaussettes. Les chaussures : my shoes."
+      - text: "trousers"
+        feedback: "Trousers, c’est le pantalon. Les chaussures : my shoes."
+      - text: "shoes"
+        correct: true
+        feedback: "Shoes, les chaussures."
+
+  - id: these-trousers
+    type: gap-choice
+    before: ""
+    after: "trousers are very nice."
+    translation: "Ce pantalon est très joli."
+    options:
+      - text: "These"
+        correct: true
+        feedback: "Trousers est un pluriel, donc these."
+      - text: "This"
+        feedback: "« Ce pantalon », oui, mais trousers est un pluriel : these trousers."
+      - text: "That"
+        feedback: "Trousers est un pluriel, that ne va pas : these trousers."
+
+  - id: white-snow
+    type: gap-choice
+    before: "The snow is"
+    after: "."
+    translation: "La neige est blanche."
+    options:
+      - text: "grey"
+        feedback: "Grey, c’est « gris ». Pour « blanc » : white."
+      - text: "white"
+        correct: true
+        feedback: "White, blanc."
+      - text: "yellow"
+        feedback: "Yellow, c’est « jaune ». Pour « blanc » : white."

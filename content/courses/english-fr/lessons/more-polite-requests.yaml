@@ -1,0 +1,63 @@
+schema: 1
+id: more-polite-requests
+title: "Could you et would you"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: open-the-window
+    type: gap-choice
+    before: "Could you"
+    after: "the window, please?"
+    translation: "Pourriez-vous ouvrir la fenêtre, s’il vous plaît ?"
+    options:
+      - text: "to open"
+        feedback: "Pas de to après could you : could you open?"
+      - text: "open"
+        correct: true
+        feedback: "Could you, puis le verbe tout simple."
+      - text: "opening"
+        feedback: "Pas de -ing après could you : could you open?"
+
+  - id: speak-slowly
+    type: gap-choice
+    before: ""
+    after: "speak more slowly, please?"
+    translation: "Pourriez-vous parler plus lentement, s’il vous plaît ?"
+    options:
+      - text: "You could"
+        feedback: "Dans une question, could passe devant : could you speak?"
+      - text: "Could I"
+        feedback: "Could I, c’est vous qui parleriez plus lentement. Pour l’autre : could you."
+      - text: "Could you"
+        correct: true
+        feedback: "Could devant you, et le verbe suit."
+
+  - id: use-the-phone
+    type: gap-choice
+    before: ""
+    after: "I use your phone, please?"
+    translation: "Est-ce que je pourrais utiliser votre téléphone, s’il vous plaît ?"
+    options:
+      - text: "Could"
+        correct: true
+        feedback: "Could I, pour demander la permission."
+      - text: "Would"
+        feedback: "Would you demande un service à l’autre. Pour votre permission à vous : could I."
+      - text: "Do"
+        feedback: "Do I use demanderait une habitude. Pour la permission : could I."
+
+  - id: wait-for-me
+    type: gap-choice
+    before: "Would you"
+    after: "for me, please?"
+    translation: "Voulez-vous bien m’attendre, s’il vous plaît ?"
+    options:
+      - text: "to wait"
+        feedback: "Pas de to après would you : would you wait?"
+      - text: "waiting"
+        feedback: "Pas de -ing après would you : would you wait?"
+      - text: "wait"
+        correct: true
+        feedback: "Would you, puis le verbe tout simple."

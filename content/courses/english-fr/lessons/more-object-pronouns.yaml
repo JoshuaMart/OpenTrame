@@ -1,0 +1,63 @@
+schema: 1
+id: more-object-pronouns
+title: "Me, le, la, les, lui"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: know-kenji
+    type: gap-choice
+    before: "That’s Kenji. Do you know"
+    after: "?"
+    translation: "C’est Kenji. Vous le connaissez ?"
+    options:
+      - text: "he"
+        feedback: "He fait l’action. Après un verbe, il devient him : do you know him?"
+      - text: "his"
+        feedback: "His, c’est « son ». Pour « le » : do you know him?"
+      - text: "him"
+        correct: true
+        feedback: "Kenji, c’est he, qui devient him après know."
+
+  - id: help-me
+    type: gap-choice
+    before: "Can you help"
+    after: ", please?"
+    translation: "Vous pouvez m’aider, s’il vous plaît ?"
+    options:
+      - text: "me"
+        correct: true
+        feedback: "Me, derrière le verbe."
+      - text: "I"
+        feedback: "I fait l’action. Après help, il devient me : can you help me?"
+      - text: "my"
+        feedback: "My, c’est « mon ». Ici : can you help me?"
+
+  - id: take-them
+    type: gap-choice
+    before: "I like these shoes. I’ll take"
+    after: "."
+    translation: "J’aime bien ces chaussures. Je les prends."
+    options:
+      - text: "it"
+        feedback: "Les chaussures sont un pluriel : I’ll take them."
+      - text: "them"
+        correct: true
+        feedback: "Shoes, c’est they, qui devient them."
+      - text: "they"
+        feedback: "Après un verbe, they devient them : I’ll take them."
+
+  - id: she-calls-us
+    type: gap-choice
+    before: "She"
+    after: "every day."
+    translation: "Elle nous appelle tous les jours."
+    options:
+      - text: "us calls"
+        feedback: "C’est l’ordre du français. En anglais, us passe derrière : she calls us."
+      - text: "calls we"
+        feedback: "Après un verbe, we devient us : she calls us."
+      - text: "calls us"
+        correct: true
+        feedback: "Le verbe d’abord, puis us."

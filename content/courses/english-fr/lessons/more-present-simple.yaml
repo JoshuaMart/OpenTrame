@@ -1,0 +1,63 @@
+schema: 1
+id: more-present-simple
+title: "Présent simple"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: father-bank
+    type: gap-choice
+    before: "My father"
+    after: "in a bank."
+    translation: "Mon père travaille dans une banque."
+    options:
+      - text: "work"
+        feedback: "Votre père, c’est he, et le verbe prend un -s : he works."
+      - text: "working"
+        feedback: "Working tout seul ne suffit pas. Pour son métier : he works."
+      - text: "works"
+        correct: true
+        feedback: "Votre père, c’est he, donc works."
+
+  - id: tea-in-the-morning
+    type: gap-choice
+    before: "We"
+    after: "tea in the morning."
+    translation: "Nous buvons du thé le matin."
+    options:
+      - text: "drink"
+        correct: true
+        feedback: "Avec we, le verbe ne change pas."
+      - text: "drinks"
+        feedback: "Le -s, c’est pour he, she et it. Avec we : we drink."
+      - text: "are drink"
+        feedback: "Are est de trop : we drink tea."
+
+  - id: two-languages
+    type: gap-choice
+    before: "My sister"
+    after: "two languages."
+    translation: "Ma sœur parle deux langues."
+    options:
+      - text: "speak"
+        feedback: "Votre sœur, c’est she, et le verbe prend un -s : she speaks."
+      - text: "speaks"
+        correct: true
+        feedback: "Votre sœur, c’est she, donc speaks."
+      - text: "is speak"
+        feedback: "Is est de trop : she speaks two languages."
+
+  - id: watches-tv
+    type: gap-choice
+    before: "She"
+    after: "TV in the evening."
+    translation: "Elle regarde la télé le soir."
+    options:
+      - text: "watchs"
+        feedback: "Après -ch, on ajoute -es : she watches."
+      - text: "watch"
+        feedback: "Avec she, le verbe change, et watch prend -es : she watches."
+      - text: "watches"
+        correct: true
+        feedback: "Watch prend -es, et cela s’entend."

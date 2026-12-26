@@ -1,0 +1,63 @@
+schema: 1
+id: more-be-present
+title: "Be au présent"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: parents-from-nantes
+    type: gap-choice
+    before: "My parents"
+    after: "from Nantes."
+    translation: "Mes parents sont de Nantes."
+    options:
+      - text: "is"
+        feedback: "Vos parents, c’est they, et they prend are : my parents are."
+      - text: "are"
+        correct: true
+        feedback: "Mes parents, c’est they, donc are."
+      - text: "am"
+        feedback: "Am ne va qu’avec I. Ici : my parents are."
+
+  - id: sister-teacher
+    type: gap-choice
+    before: "My sister"
+    after: "teacher."
+    translation: "Ma sœur est professeure."
+    options:
+      - text: "is a"
+        correct: true
+        feedback: "Is pour she, et a devant le métier."
+      - text: "is"
+        feedback: "Le français dit « est professeure », l’anglais ajoute a : she is a teacher."
+      - text: "are a"
+        feedback: "Une seule sœur, c’est she : my sister is a teacher."
+
+  - id: very-kind
+    type: gap-choice
+    before: "You"
+    after: "very kind."
+    translation: "Vous êtes très aimable."
+    options:
+      - text: "is"
+        feedback: "Is va avec he, she et it. Avec you : you are."
+      - text: "am"
+        feedback: "Am ne va qu’avec I. Avec you : you are."
+      - text: "are"
+        correct: true
+        feedback: "You prend toujours are."
+
+  - id: cold-today
+    type: gap-choice
+    before: "It"
+    after: "cold today."
+    translation: "Il fait froid aujourd’hui."
+    options:
+      - text: "makes"
+        feedback: "« Il fait froid » ne se dit pas avec make. Le temps prend be : it is cold."
+      - text: "is"
+        correct: true
+        feedback: "Pour le temps qu’il fait, c’est it is."
+      - text: "are"
+        feedback: "Avec it, c’est is : it is cold."

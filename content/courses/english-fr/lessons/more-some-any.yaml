@@ -1,0 +1,63 @@
+schema: 1
+id: more-some-any
+title: "Some et any"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: any-tomatoes
+    type: gap-choice
+    before: "Do we have"
+    after: "tomatoes?"
+    translation: "Est-ce que nous avons des tomates ?"
+    options:
+      - text: "any"
+        correct: true
+        feedback: "Vous demandez pour savoir, donc any."
+      - text: "of"
+        feedback: "« Des » ne se traduit pas par of : do we have any tomatoes?"
+      - text: "a"
+        feedback: "Tomatoes est un pluriel, a ne va pas : any tomatoes."
+
+  - id: bread-please
+    type: gap-choice
+    before: "I’d like"
+    after: "bread, please."
+    translation: "Je voudrais du pain, s’il vous plaît."
+    options:
+      - text: "any"
+        feedback: "Vous affirmez que vous en voulez : some bread."
+      - text: "some"
+        correct: true
+        feedback: "Vous en voulez, donc some."
+      - text: "of"
+        feedback: "« Du » ne se traduit pas par of : some bread."
+
+  - id: no-eggs
+    type: gap-choice
+    before: "We don’t have"
+    after: "eggs."
+    translation: "Nous n’avons pas d’œufs."
+    options:
+      - text: "some"
+        feedback: "La phrase dit non, donc any : we don’t have any eggs."
+      - text: "no"
+        feedback: "Don’t dit déjà non, un seul suffit : we don’t have any eggs."
+      - text: "any"
+        correct: true
+        feedback: "Don’t dit non, donc any."
+
+  - id: offer-tea
+    type: gap-choice
+    before: "Would you like"
+    after: "tea?"
+    translation: "Voulez-vous du thé ?"
+    options:
+      - text: "some"
+        correct: true
+        feedback: "Vous en proposez, donc some, en général."
+      - text: "of the"
+        feedback: "« Du » ne se traduit pas mot à mot : some tea."
+      - text: "a some"
+        feedback: "Some se passe de a : would you like some tea?"

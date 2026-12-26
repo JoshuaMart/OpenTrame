@@ -1,4 +1,4 @@
-import { attemptsOf, courseProgress, isPassed, key, review, type Activity, type CourseContent } from './course.ts'
+import { attemptsOf, courseProgress, isPassed, key, lessonsOf, review, type Activity, type CourseContent } from './course.ts'
 import { chaptersOf, chapterSteps, type Chapter } from './chapters.ts'
 import type { Attempt } from './attempt.ts'
 
@@ -56,7 +56,9 @@ export function checkpointOf(content: CourseContent, attempts: readonly Attempt[
   const mine = attemptsOf(attempts, content.course.id).filter((a) => taught.includes(a.skillId) && a.source !== 'placement')
   /** When the last exercise was done for the first time. A lesson done again later changes nothing. */
   const first = new Map<string, number>()
-  for (const a of mine) first.set(key(a.lessonId, a.stepId), Math.min(first.get(key(a.lessonId, a.stepId)) ?? Infinity, Date.parse(a.at)))
+  const onPath = new Set(own.flatMap((id) => lessonsOf(content, id).map((l) => l.id)))
+  /* A practice sentence met for the first time is a review, not a lesson: it must not open the checkpoint again. */
+  for (const a of mine) if (onPath.has(a.lessonId)) first.set(key(a.lessonId, a.stepId), Math.min(first.get(key(a.lessonId, a.stepId)) ?? Infinity, Date.parse(a.at)))
   const since = Math.max(...first.values())
   const reviewed = new Set(mine.filter((a) => a.source === 'review' && Date.parse(a.at) > since).map((a) => a.skillId))
   const left = taught.filter((id) => !reviewed.has(id))

@@ -1,0 +1,63 @@
+schema: 1
+id: more-time-prepositions
+title: "In, on, at pour le temps"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-june
+    type: gap-choice
+    before: "My birthday is"
+    after: "June."
+    translation: "Mon anniversaire est en juin."
+    options:
+      - text: "on"
+        feedback: "On, c’est pour un jour : on Monday. Un mois prend in : in June."
+      - text: "at"
+        feedback: "At, c’est pour une heure : at six. Un mois prend in : in June."
+      - text: "in"
+        correct: true
+        feedback: "Un mois, donc in."
+
+  - id: finish-at-six
+    type: gap-choice
+    before: "I finish work"
+    after: "six."
+    translation: "Je finis le travail à six heures."
+    options:
+      - text: "at"
+        correct: true
+        feedback: "Une heure précise, donc at."
+      - text: "in"
+        feedback: "In, c’est pour un mois ou une année. Pour une heure : at six."
+      - text: "on"
+        feedback: "On, c’est pour un jour. Pour une heure : at six."
+
+  - id: see-you-monday
+    type: gap-choice
+    before: "See you"
+    after: "Monday!"
+    translation: "À lundi !"
+    options:
+      - text: "at"
+        feedback: "« À » donne envie de dire at, mais un jour prend on : on Monday."
+      - text: "on"
+        correct: true
+        feedback: "Un jour, donc on."
+      - text: "in"
+        feedback: "In, c’est pour un mois ou une année. Un jour prend on : on Monday."
+
+  - id: at-night
+    type: gap-choice
+    before: "I can’t sleep"
+    after: "night."
+    translation: "Je n’arrive pas à dormir la nuit."
+    options:
+      - text: "on"
+        feedback: "On va avec un jour. « La nuit », c’est at night."
+      - text: "in"
+        feedback: "In the morning, oui, mais at night, sans the."
+      - text: "at"
+        correct: true
+        feedback: "At night, l’exception à retenir."

@@ -1,0 +1,63 @@
+schema: 1
+id: more-words-home
+title: "Maison"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: milk-in-the-fridge
+    type: gap-choice
+    before: "The milk is in the"
+    after: "."
+    translation: "Le lait est dans le frigo."
+    options:
+      - text: "window"
+        feedback: "Window, c’est la fenêtre. Pour le frigo : the fridge."
+      - text: "fridge"
+        correct: true
+        feedback: "Fridge, avec un d, comme bridge."
+      - text: "bedroom"
+        feedback: "Bedroom, c’est la chambre. Pour le frigo : the fridge."
+
+  - id: four-chairs
+    type: gap-choice
+    before: "There are four"
+    after: "around the table."
+    translation: "Il y a quatre chaises autour de la table."
+    options:
+      - text: "stairs"
+        feedback: "Stairs, c’est l’escalier. Les chaises : chairs."
+      - text: "keys"
+        feedback: "Keys, ce sont les clés. Les chaises : chairs."
+      - text: "chairs"
+        correct: true
+        feedback: "Une chaise, a chair."
+
+  - id: cooking-in-the-kitchen
+    type: gap-choice
+    before: "She’s in the"
+    after: ". She’s making dinner."
+    translation: "Elle est dans la cuisine. Elle prépare le dîner."
+    options:
+      - text: "kitchen"
+        correct: true
+        feedback: "Kitchen, la pièce."
+      - text: "bathroom"
+        feedback: "Bathroom, c’est la salle de bains. Pour la cuisine : the kitchen."
+      - text: "garden"
+        feedback: "Garden, c’est le jardin. Pour la cuisine : the kitchen."
+
+  - id: close-the-window
+    type: gap-choice
+    before: "It’s cold. Can you close the"
+    after: ", please?"
+    translation: "Il fait froid. Vous pouvez fermer la fenêtre, s’il vous plaît ?"
+    options:
+      - text: "key"
+        feedback: "Key, c’est la clé. La fenêtre : the window."
+      - text: "window"
+        correct: true
+        feedback: "Window, la fenêtre."
+      - text: "door"
+        feedback: "Door, c’est la porte. La fenêtre : the window."

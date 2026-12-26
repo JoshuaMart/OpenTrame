@@ -1,0 +1,63 @@
+schema: 1
+id: more-frequency-adverbs
+title: "Always, often, never"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: always-at-home
+    type: gap-choice
+    before: "We"
+    after: "at home on Sundays."
+    translation: "Nous mangeons toujours chez nous le dimanche."
+    options:
+      - text: "eat always"
+        feedback: "C’est l’ordre du français. Always passe devant eat : we always eat."
+      - text: "always eat"
+        correct: true
+        feedback: "Always, puis le verbe."
+      - text: "are always eat"
+        feedback: "Are est de trop : we always eat."
+
+  - id: bus-often-late
+    type: gap-choice
+    before: "The bus"
+    after: "late."
+    translation: "Le bus est souvent en retard."
+    options:
+      - text: "is often"
+        correct: true
+        feedback: "Avec be, often passe derrière."
+      - text: "often"
+        feedback: "Il manque is : the bus is often late."
+      - text: "has often"
+        feedback: "« En retard » se dit avec be : the bus is often late."
+
+  - id: never-coffee
+    type: gap-choice
+    before: "My sister"
+    after: "coffee."
+    translation: "Ma sœur ne boit jamais de café."
+    options:
+      - text: "drinks never"
+        feedback: "Never passe devant le verbe : she never drinks."
+      - text: "doesn’t never drink"
+        feedback: "Never dit déjà non, une négation suffit : she never drinks."
+      - text: "never drinks"
+        correct: true
+        feedback: "Never, puis drinks avec son -s."
+
+  - id: often-visit
+    type: gap-choice
+    before: "We"
+    after: "my parents on Sundays."
+    translation: "Nous rendons souvent visite à mes parents le dimanche."
+    options:
+      - text: "visit often"
+        feedback: "C’est l’ordre du français. Often passe devant visit : we often visit."
+      - text: "often visit"
+        correct: true
+        feedback: "Often, puis le verbe."
+      - text: "are often visit"
+        feedback: "Are est de trop : we often visit."

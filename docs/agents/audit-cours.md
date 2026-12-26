@@ -19,12 +19,13 @@ Lecteur visé : un adulte francophone qui débute ou reprend l’anglais, et un 
 | 7 | **Adjectifs de tous les jours** : *easy, difficult, busy, dirty, full, empty, wrong*. 17 sur les 43 cherchés sont absents | Constaté | **Fait** (D38) : 60 mots dans 5 notions, et un dialogue |
 | 8 | **Aucun exercice de parole** | Constaté | **Fait en partie** (D40) : 28 phrases à répéter en A1, 16 en A2. Voir [ci-dessous](#l-exercice-de-parole) |
 | 9 | ***Should***, puis *like + -ing*, le superlatif, *who / which / that* : prévus, sans leçon. 15 notions A2 dans ce cas | Constaté. L’ordre est supposé | **Fait** : *should*, *like + -ing*, *bored / boring*, *if / when* (`give-advice`, D41), le superlatif et *who / which / that* (`show-around`, D42), *mine / yours*, *somebody / anything*, *was / were + -ing* et *to / into / from* (`lost-property`, D43), puis les cinq dernières (`plan-a-party`, D44). Chaque notion A2 de la liste a une leçon |
-| 10 | **Peu d’exercices par règle.** Trois en général : les mêmes phrases reviennent en révision, et on peut les retenir sans comprendre | Constaté. L’effet est supposé | À faire, par de nouvelles leçons et non par des étapes ajoutées, voir [Ajouter à un cours suivi](./format-cours#ajouter-a-un-cours-suivi) |
+| 10 | **Peu d’exercices par règle.** Trois en général : les mêmes phrases reviennent en révision, et on peut les retenir sans comprendre | Constaté. L’effet est supposé | **Fait** (D45) : 132 phrases d’entraînement pour les 33 notions qui en avaient deux ou trois. Chacune en a maintenant six ou sept. L’effet reste à voir à l’usage |
 | 11 | **Pas de lecture d’un vrai texte** : message, affiche, courriel. Aucune question de compréhension écrite | Constaté | Type d’étape à concevoir |
 | 12 | **Pas d’écriture libre** | Constaté | Demande de corriger une réponse ouverte (O6). Hors de portée sans IA, sauf réponses très courtes |
 | 13 | **Urgences et formalités** : accident, police, adresse, courriel, mot de passe | Constaté | Une situation A2 |
 | 14 | ***I’d like*, *this / that* et la nourriture arrivent en A2**, car leur épisode est A2. On finit donc A1 sans savoir commander | Constaté | **Fait** (D37) : épisode `first-cafe`, cinquième du niveau A1 |
 | 15 | **B1 et B2 presque vides** : 2 notions prêtes sur 43, puis 0 sur 20 | Constaté | Après A2 (D24) |
+| 16 | ***Why*, *who* dans une question, *how often* et *its* n’ont pas de leçon** : `where-when-how` et `his-or-her` les laissent de côté | Constaté, en relisant les phrases d’entraînement | À écrire : une courte leçon A1 |
 
 Le niveau des notions n’a pas été revu : il demande un professeur.
 

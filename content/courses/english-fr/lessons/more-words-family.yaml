@@ -1,0 +1,63 @@
+schema: 1
+id: more-words-family
+title: "Famille"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: mothers-brother
+    type: gap-choice
+    before: "My mother’s brother is my"
+    after: "."
+    translation: "Le frère de ma mère est mon oncle."
+    options:
+      - text: "uncle"
+        correct: true
+        feedback: "Uncle, l’oncle. La tante, c’est aunt."
+      - text: "aunt"
+        feedback: "Aunt, c’est la tante. Le frère de votre mère : your uncle."
+      - text: "brother"
+        feedback: "Brother, c’est votre frère à vous. Celui de votre mère : your uncle."
+
+  - id: fathers-mother
+    type: gap-choice
+    before: "My father’s mother is my"
+    after: "."
+    translation: "La mère de mon père est ma grand-mère."
+    options:
+      - text: "wife"
+        feedback: "Wife, c’est l’épouse. La mère de votre père : your grandmother."
+      - text: "grandmother"
+        correct: true
+        feedback: "Grand, puis mother, comme en français."
+      - text: "daughter"
+        feedback: "Daughter, c’est la fille. La mère de votre père : your grandmother."
+
+  - id: son-at-school
+    type: gap-choice
+    before: "My sister’s"
+    after: "is ten. He’s at school."
+    translation: "Le fils de ma sœur a dix ans. Il est à l’école."
+    options:
+      - text: "daughter"
+        feedback: "He annonce un garçon. Daughter, c’est la fille : her son."
+      - text: "husband"
+        feedback: "Husband, c’est le mari. À dix ans, c’est plutôt son fils : her son."
+      - text: "son"
+        correct: true
+        feedback: "He, donc un fils : son."
+
+  - id: toms-children
+    type: gap-choice
+    before: "Tom and his"
+    after: "have two children."
+    translation: "Tom et sa femme ont deux enfants."
+    options:
+      - text: "sister"
+        feedback: "Sister, c’est la sœur. « Sa femme », c’est his wife."
+      - text: "wife"
+        correct: true
+        feedback: "Wife, l’épouse."
+      - text: "child"
+        feedback: "Child, c’est l’enfant. « Sa femme », c’est his wife."

@@ -36,9 +36,13 @@ try {
 
     const own = issues.filter((i) => i.level === 'error').length
     errors += own
-    const exercises = lessons.flatMap((l) => l.lesson.steps).filter(isExercise).length
-    const unread = lessons.filter((l) => !l.lesson.reviewers.length).length
-    console.log(`\n${own ? '✕' : '✓'} ${course?.title ?? name} : ${plural(lessons.length, 'leçon')}, ${plural(exercises, 'exercice')}, ${plural(unread, 'leçon')} non relue${unread > 1 ? 's' : ''}`)
+    const extra = new Set(course?.skills.flatMap((s) => s.practice))
+    const taught = lessons.filter((l) => !extra.has(l.lesson.id))
+    const count = (list: typeof lessons) => list.flatMap((l) => l.lesson.steps).filter(isExercise).length
+    const exercises = count(taught)
+    const unread = taught.filter((l) => !l.lesson.reviewers.length).length
+    console.log(`\n${own ? '✕' : '✓'} ${course?.title ?? name} : ${plural(taught.length, 'leçon')}, ${plural(exercises, 'exercice')}, ${plural(unread, 'leçon')} non relue${unread > 1 ? 's' : ''}`)
+    if (extra.size) console.log(`  et ${plural(count(lessons) - exercises, 'exercice')} d’entraînement, pour les révisions`)
     const planned = course?.skills.filter((s) => !s.lessons.length).length ?? 0
     if (planned) console.log(`  ${plural(planned, 'notion')} sans leçon pour l’instant, sur ${course!.skills.length}`)
     for (const i of issues) {

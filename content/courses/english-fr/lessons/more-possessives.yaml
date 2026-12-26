@@ -1,0 +1,63 @@
+schema: 1
+id: more-possessives
+title: "My, your, his, her"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: toms-wife
+    type: gap-choice
+    before: "Tom is here with"
+    after: "wife."
+    translation: "Tom est là avec sa femme."
+    options:
+      - text: "her"
+        feedback: "Her irait pour une femme. C’est la femme de Tom : his wife."
+      - text: "his"
+        correct: true
+        feedback: "C’est la femme de Tom, un homme, donc his."
+      - text: "him"
+        feedback: "Him, c’est « lui ». Pour « sa femme » : his wife."
+
+  - id: my-keys
+    type: gap-choice
+    before: "Where are"
+    after: "keys?"
+    translation: "Où sont mes clés ?"
+    options:
+      - text: "mine"
+        feedback: "Mine, c’est « les miennes », tout seul. Devant keys : my keys."
+      - text: "me"
+        feedback: "Me, c’est « moi ». Devant keys : my keys."
+      - text: "my"
+        correct: true
+        feedback: "My, pour une clé ou pour dix."
+
+  - id: our-flat
+    type: gap-choice
+    before: "We love"
+    after: "new flat."
+    translation: "Nous adorons notre nouvel appartement."
+    options:
+      - text: "our"
+        correct: true
+        feedback: "L’appartement est à vous, donc our."
+      - text: "us"
+        feedback: "Us, c’est « nous ». Pour « notre » : our flat."
+      - text: "ours"
+        feedback: "Ours, c’est « le nôtre », tout seul. Devant flat : our flat."
+
+  - id: neighbours-car
+    type: gap-choice
+    before: "My neighbours love"
+    after: "new car."
+    translation: "Mes voisins adorent leur nouvelle voiture."
+    options:
+      - text: "there"
+        feedback: "Cela sonne pareil, mais there veut dire « là ». « Leur », c’est their."
+      - text: "their"
+        correct: true
+        feedback: "La voiture est à eux, donc their."
+      - text: "them"
+        feedback: "Them, c’est « eux » ou « les ». Pour « leur » : their car."

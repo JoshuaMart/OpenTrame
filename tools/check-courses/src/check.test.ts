@@ -33,6 +33,8 @@ const cases: Case[] = [
   { name: 'lesson file missing', course: 'english-fr', path: 'course.yaml', edit: ['[past-and-now, still-true]', '[past-and-now, still-tru]'], expect: /lessons\/still-tru\.yaml n’existe pas/, at: 'still-tru' },
   { name: 'lesson in two skills', course: 'english-fr', path: 'course.yaml', edit: ['[since-or-for, how-long-ago]', '[since-or-for, how-long-ago, still-true]'], expect: /still-true est déjà dans une notion/, at: 'how-long-ago, still-true' },
   { name: 'lesson without skill', course: 'english-fr', path: 'course.yaml', edit: ['[past-and-now, still-true]', '[past-and-now]'], expect: /aucune notion/ },
+  { name: 'practice already in a skill', course: 'english-fr', path: 'course.yaml', edit: ['practice: [more-there-is]', 'practice: [more-there-is, am-is-are]'], expect: /am-is-are est déjà dans une notion/, at: 'more-there-is, am-is' },
+  { name: 'practice that is not an exercise', course: 'english-fr', path: 'course.yaml', edit: ['lessons: [past-and-now, still-true]', 'lessons: [past-and-now]\n    practice: [still-true]'], expect: /une leçon de practice n’a que des exercices notés/ },
   { name: 'unknown theme', course: 'english-fr', path: 'course.yaml', edit: ['title: Used to\n    theme: past', 'title: Used to\n    theme: passt'], expect: /le thème passt n’existe pas/, at: 'theme: passt' },
   { name: 'unknown requirement', course: 'english-fr', path: 'course.yaml', edit: ['requires: [used-to, to-or-ing]', 'requires: [use-to, to-or-ing]'], expect: /use-to n’existe pas/, at: '[use-to' },
   { name: 'requirement placed later', course: 'english-fr', path: 'course.yaml', edit: ['requires: [going-to, will]', 'requires: [going-to, wish]'], expect: /wish doit être placée avant/, at: '[going-to, wish]' },

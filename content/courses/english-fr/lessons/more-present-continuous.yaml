@@ -1,0 +1,63 @@
+schema: 1
+id: more-present-continuous
+title: "Dire ce qui se passe maintenant"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: watching-a-film
+    type: gap-choice
+    before: "My brother"
+    after: "a film at the moment."
+    translation: "Mon frère regarde un film en ce moment."
+    options:
+      - text: "watching"
+        feedback: "Il manque is : he is watching a film."
+      - text: "is watching"
+        correct: true
+        feedback: "At the moment : is, puis watching."
+      - text: "watches"
+        feedback: "He watches, c’est une habitude. At the moment demande is watching."
+
+  - id: are-you-listening
+    type: gap-choice
+    before: ""
+    after: "to me?"
+    translation: "Vous m’écoutez, là ?"
+    options:
+      - text: "Do you listen"
+        feedback: "Do you listen demande une habitude. Pour ce moment précis : are you listening?"
+      - text: "Are you listen"
+        feedback: "Il manque -ing : are you listening?"
+      - text: "Are you listening"
+        correct: true
+        feedback: "Là, maintenant : are, you, puis listening."
+
+  - id: having-dinner
+    type: gap-choice
+    before: "Can I call you later? We"
+    after: "dinner."
+    translation: "Je peux vous rappeler plus tard ? Nous sommes en train de dîner."
+    options:
+      - text: "are having"
+        correct: true
+        feedback: "En plein repas, donc are et having."
+      - text: "have"
+        feedback: "We have dinner, c’est une habitude. Là, vous êtes à table : we are having dinner."
+      - text: "are have"
+        feedback: "Il manque -ing : we are having dinner."
+
+  - id: not-raining
+    type: gap-choice
+    before: "We can go out. It"
+    after: "now."
+    translation: "On peut sortir. Il ne pleut pas en ce moment."
+    options:
+      - text: "doesn’t rain"
+        feedback: "Doesn’t rain parle de ce qui arrive d’habitude. Avec now : it isn’t raining."
+      - text: "isn’t raining"
+        correct: true
+        feedback: "Now, donc isn’t, puis raining."
+      - text: "not raining"
+        feedback: "Il manque is : it isn’t raining."

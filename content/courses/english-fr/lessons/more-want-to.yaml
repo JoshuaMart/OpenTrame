@@ -1,0 +1,63 @@
+schema: 1
+id: more-want-to
+title: "Want to et would like to"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: wants-to-learn
+    type: gap-choice
+    before: "She"
+    after: "to learn English."
+    translation: "Elle veut apprendre l’anglais."
+    options:
+      - text: "want"
+        feedback: "Avec she, le verbe prend un -s : she wants."
+      - text: "is want"
+        feedback: "Is est de trop : she wants to learn."
+      - text: "wants"
+        correct: true
+        feedback: "Avec she, want prend un -s, et to suit."
+
+  - id: book-a-table
+    type: gap-choice
+    before: "I’d like"
+    after: "a table for two, please."
+    translation: "Je voudrais réserver une table pour deux, s’il vous plaît."
+    options:
+      - text: "to book"
+        correct: true
+        feedback: "I’d like, puis to et le verbe."
+      - text: "book"
+        feedback: "Il manque to : I’d like to book."
+      - text: "booking"
+        feedback: "Après would like, c’est to : I’d like to book."
+
+  - id: some-cake
+    type: gap-choice
+    before: ""
+    after: "you like some cake?"
+    translation: "Voulez-vous du gâteau ?"
+    options:
+      - text: "Do"
+        feedback: "Do you like demande vos goûts. Pour en proposer : would you like."
+      - text: "Would"
+        correct: true
+        feedback: "Would you like, pour proposer."
+      - text: "Are"
+        feedback: "Like est un verbe, are ne va pas. Pour proposer : would you like."
+
+  - id: stay-at-home
+    type: gap-choice
+    before: "They want"
+    after: "at home."
+    translation: "Ils veulent rester chez eux."
+    options:
+      - text: "stay"
+        feedback: "Il manque to : they want to stay."
+      - text: "staying"
+        feedback: "Après want, c’est to : they want to stay."
+      - text: "to stay"
+        correct: true
+        feedback: "Want, puis to et le verbe."

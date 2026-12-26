@@ -1,0 +1,63 @@
+schema: 1
+id: more-past-simple
+title: "Prétérit"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: film-last-night
+    type: gap-choice
+    before: "We"
+    after: "a film last night."
+    translation: "Nous avons regardé un film hier soir."
+    options:
+      - text: "have watched"
+        feedback: "Last night dit quand, et c’est fini : prétérit, sans have. We watched."
+      - text: "watched"
+        correct: true
+        feedback: "Last night dit quand, donc le prétérit."
+      - text: "watch"
+        feedback: "Watch est au présent. Hier soir : we watched."
+
+  - id: went-to-leeds
+    type: gap-choice
+    before: "She"
+    after: "to Leeds last month."
+    translation: "Elle est allée à Leeds le mois dernier."
+    options:
+      - text: "goed"
+        feedback: "Go est irrégulier : she went."
+      - text: "has gone"
+        feedback: "Last month dit quand, et c’est fini : prétérit, sans has. She went."
+      - text: "went"
+        correct: true
+        feedback: "Go devient went."
+
+  - id: arrived-monday
+    type: gap-choice
+    before: "They"
+    after: "at the hotel on Monday."
+    translation: "Ils sont arrivés à l’hôtel lundi."
+    options:
+      - text: "arrived"
+        correct: true
+        feedback: "Lundi, c’est fini : arrive devient arrived."
+      - text: "are arrived"
+        feedback: "« Sont arrivés » ne se traduit pas mot à mot : they arrived."
+      - text: "have arrived"
+        feedback: "On Monday dit quand, et c’est fini : prétérit, sans have. They arrived."
+
+  - id: did-not-call
+    type: gap-choice
+    before: "He"
+    after: "yesterday."
+    translation: "Il n’a pas appelé hier."
+    options:
+      - text: "didn’t called"
+        feedback: "Didn’t s’occupe déjà du passé : he didn’t call."
+      - text: "didn’t call"
+        correct: true
+        feedback: "Didn’t, puis le verbe tout simple."
+      - text: "hasn’t called"
+        feedback: "Yesterday dit quand, et c’est fini : he didn’t call."

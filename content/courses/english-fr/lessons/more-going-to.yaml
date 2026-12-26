@@ -1,0 +1,63 @@
+schema: 1
+id: more-going-to
+title: "Be going to"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: cook-tonight
+    type: gap-choice
+    before: "I"
+    after: "dinner tonight."
+    translation: "Je vais préparer le dîner ce soir."
+    options:
+      - text: "am going cook"
+        feedback: "Il manque un petit to : I am going to cook."
+      - text: "go to cook"
+        feedback: "« Je vais préparer », pour un projet, c’est I am going to cook."
+      - text: "am going to cook"
+        correct: true
+        feedback: "Am, going to, et le verbe."
+
+  - id: plans-for-saturday
+    type: gap-choice
+    before: "What"
+    after: "on Saturday?"
+    translation: "Qu’est-ce que vous allez faire samedi ?"
+    options:
+      - text: "are you going to do"
+        correct: true
+        feedback: "Are devant you, puis going to do."
+      - text: "you are going to do"
+        feedback: "Dans une question, are passe devant you : what are you going to do?"
+      - text: "do you go to do"
+        feedback: "Pour un projet, c’est be going to : what are you going to do?"
+
+  - id: not-selling
+    type: gap-choice
+    before: "They"
+    after: "to sell their house."
+    translation: "Ils ne vont pas vendre leur maison."
+    options:
+      - text: "don’t going"
+        feedback: "Going to se construit avec be : they aren’t going to sell."
+      - text: "aren’t going"
+        correct: true
+        feedback: "Aren’t, puis going to."
+      - text: "not going"
+        feedback: "Il manque are : they aren’t going to sell."
+
+  - id: snow-tonight
+    type: gap-choice
+    before: "It"
+    after: "tonight."
+    translation: "Il va neiger ce soir."
+    options:
+      - text: "goes to snow"
+        feedback: "« Il va neiger » ne se dit pas it goes to snow. C’est it is going to snow."
+      - text: "is going snow"
+        feedback: "Il manque un petit to : it is going to snow."
+      - text: "is going to snow"
+        correct: true
+        feedback: "Is, going to, puis snow."

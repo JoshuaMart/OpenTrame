@@ -1,0 +1,63 @@
+schema: 1
+id: more-words-first
+title: "Premiers adjectifs"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: not-big
+    type: gap-choice
+    before: "My flat isn’t big. It’s very"
+    after: "."
+    translation: "Mon appartement n’est pas grand. Il est très petit."
+    options:
+      - text: "small"
+        correct: true
+        feedback: "Small, le contraire de big."
+      - text: "long"
+        feedback: "Long, c’est « long ». Pour « petit » : small."
+      - text: "new"
+        feedback: "New, c’est « nouveau » ou « neuf ». Pour « petit » : small."
+
+  - id: two-hour-film
+    type: gap-choice
+    before: "This film is very"
+    after: "."
+    translation: "Ce film est très long."
+    options:
+      - text: "big"
+        feedback: "Big, c’est « grand ». Un film qui dure est long : it’s very long."
+      - text: "long"
+        correct: true
+        feedback: "Le même mot en français, à la prononciation près."
+      - text: "small"
+        feedback: "Small, c’est « petit ». Ici, le film dure : very long."
+
+  - id: new-job
+    type: gap-choice
+    before: "I have a"
+    after: "job."
+    translation: "J’ai un nouveau travail."
+    options:
+      - text: "good"
+        feedback: "Good, c’est « bon ». Pour « nouveau » : a new job."
+      - text: "long"
+        feedback: "Long, c’est « long ». Pour « nouveau » : a new job."
+      - text: "new"
+        correct: true
+        feedback: "New, « nouveau », et il passe devant job."
+
+  - id: bad-idea
+    type: gap-choice
+    before: "It’s a"
+    after: "idea."
+    translation: "C’est une mauvaise idée."
+    options:
+      - text: "bad"
+        correct: true
+        feedback: "Bad, le contraire de good."
+      - text: "small"
+        feedback: "Small, c’est « petit ». Pour « mauvaise » : a bad idea."
+      - text: "good"
+        feedback: "Good, ce serait une bonne idée. Pour « mauvaise » : a bad idea."

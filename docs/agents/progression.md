@@ -58,6 +58,8 @@ Choisir un chapitre soi-même ne crée aucune réponse. On enregistre seulement 
 - Une notion `fragile` revient le lendemain : il lui faut une réussite un autre jour.
 - Pour une notion `mastered`, `ts-fsrs` (licence MIT) calcule la date, par **notion** et non par exercice. Une journée compte pour une révision, réussie si toutes ses réponses comptées sont justes.
 - La date sert à choisir l’exercice. Elle ne change pas l’état affiché : une notion acquise dont la révision est en retard reste acquise jusqu’à la réponse.
+- **Phrases d’entraînement** (P56) : les leçons de `practice` ne sont ni dans le parcours, ni dans l’évaluation, ni dans « à faire ». Elles s’ajoutent aux révisions quand toutes les leçons de la notion sont faites, ou qu’elle est réussie à l’évaluation (`isLearnt`). `review` prend l’exercice répondu il y a le plus longtemps : une phrase jamais vue passe donc en premier.
+- Une phrase d’entraînement vue pour la première fois ne compte pas comme une leçon dans `checkpointOf`. Sinon, une révision d’épisode déjà faite se rouvrirait à chaque nouvelle phrase.
 
 ## Chapitres
 

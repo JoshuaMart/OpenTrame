@@ -1,0 +1,63 @@
+schema: 1
+id: more-be-or-have
+title: "Être ou avoir"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: i-am-cold
+    type: gap-choice
+    before: "I"
+    after: "cold."
+    translation: "J’ai froid."
+    options:
+      - text: "have"
+        feedback: "« J’ai froid » donne envie de dire have, mais l’anglais dit « je suis froid » : I am cold."
+      - text: "am"
+        correct: true
+        feedback: "Le froid, la faim, la soif : tout cela prend be."
+      - text: "has"
+        feedback: "Has ne va pas avec I, et le froid prend be : I am cold."
+
+  - id: son-is-ten
+    type: gap-choice
+    before: "My son"
+    after: "ten."
+    translation: "Mon fils a dix ans."
+    options:
+      - text: "has"
+        feedback: "L’âge prend be, pas have : my son is ten."
+      - text: "are"
+        feedback: "Un seul fils, c’est he : my son is ten."
+      - text: "is"
+        correct: true
+        feedback: "L’âge se dit avec be."
+
+  - id: two-cats
+    type: gap-choice
+    before: "We"
+    after: "two cats."
+    translation: "Nous avons deux chats."
+    options:
+      - text: "have"
+        correct: true
+        feedback: "Ils sont à vous, donc have."
+      - text: "are"
+        feedback: "We are two cats : vous seriez des chats ! Dites we have two cats."
+      - text: "has"
+        feedback: "Has va avec he, she et it. Avec we : we have."
+
+  - id: you-are-right
+    type: gap-choice
+    before: "You"
+    after: "right."
+    translation: "Vous avez raison."
+    options:
+      - text: "have"
+        feedback: "« Avoir raison » se dit avec be : you are right."
+      - text: "are"
+        correct: true
+        feedback: "Avoir raison, avoir tort : be, comme pour la faim."
+      - text: "is"
+        feedback: "You prend toujours are : you are right."

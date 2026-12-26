@@ -1,0 +1,63 @@
+schema: 1
+id: more-words-work
+title: "Travail"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: meeting-at-nine
+    type: gap-choice
+    before: "We have a"
+    after: "at nine."
+    translation: "Nous avons une réunion à neuf heures."
+    options:
+      - text: "meeting"
+        correct: true
+        feedback: "Du verbe meet, « se retrouver »."
+      - text: "lunch break"
+        feedback: "Lunch break, c’est la pause déjeuner. « Une réunion » : a meeting."
+      - text: "colleague"
+        feedback: "Colleague, c’est une personne. « Une réunion » : a meeting."
+
+  - id: finish-work
+    type: gap-choice
+    before: "We"
+    after: "work late on Fridays."
+    translation: "Nous finissons le travail tard le vendredi."
+    options:
+      - text: "start"
+        feedback: "Start, c’est commencer. Pour « finir » : we finish work."
+      - text: "finish"
+        correct: true
+        feedback: "Finish, le contraire de start."
+      - text: "meet"
+        feedback: "Meet, c’est rencontrer. Pour « finir » : we finish work."
+
+  - id: send-a-message
+    type: gap-choice
+    before: "Can you"
+    after: "me a message?"
+    translation: "Vous pouvez m’envoyer un message ?"
+    options:
+      - text: "call"
+        feedback: "Call, c’est appeler. Pour « envoyer » : send me a message."
+      - text: "learn"
+        feedback: "Learn, c’est apprendre. Pour « envoyer » : send me a message."
+      - text: "send"
+        correct: true
+        feedback: "Send, envoyer."
+
+  - id: office-near-station
+    type: gap-choice
+    before: "My"
+    after: "is near the station."
+    translation: "Mon bureau est près de la gare."
+    options:
+      - text: "office"
+        correct: true
+        feedback: "Office, le lieu où l’on travaille."
+      - text: "meeting"
+        feedback: "Meeting, c’est la réunion. Pour « bureau » : my office."
+      - text: "boss"
+        feedback: "Boss, c’est le chef. Pour « bureau » : my office."

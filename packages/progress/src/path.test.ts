@@ -1,7 +1,7 @@
 import type { Course, Lesson, Level } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { chaptersOf, checkpointOf, checkpointSession, dueReviews, nextSession, stagesOf, type Attempt, type CourseContent } from './index.ts'
+import { chaptersOf, checkpointOf, checkpointSession, dueReviews, lessonActivity, nextSession, stagesOf, type Attempt, type CourseContent } from './index.ts'
 
 type Row = [id: string, level: Level | undefined, kind: 'rule' | 'talk', requires?: string[]]
 const course = (rows: Row[]): CourseContent => ({
@@ -85,4 +85,23 @@ test('a skill passed at the assessment is not asked again in the review', () => 
   const placed = did('r1 r2 t1', D1, { source: 'placement' })
   assert.equal(checkpointOf(content, placed, 't1'), null)
   assert.equal(mixed([...did('r1', D1, { source: 'placement' }), ...did('r2 t1', D1)], 't1'), 'r2 t1 r2 t1')
+})
+
+test('practice sentences come in reviews once the rule is learnt, the new ones first, and never on the path', () => {
+  const extra: CourseContent = {
+    course: { ...content.course, skills: content.course.skills.map((s) => (s.id === 'r1' ? { ...s, practice: ['p-r1'] } : s)) } as Course,
+    lessons: [...content.lessons, { id: 'p-r1', steps: ['y1', 'y2', 'y3'].map((id) => ({ id, type: 'gap-choice' })) } as Lesson],
+  }
+  const due = (attempts: Attempt[], day: string) => dueReviews(extra, attempts, day).filter((a) => a.skillId === 'r1').flatMap((a) => a.steps.map((s) => s.stepId))
+  const learnt = did('r1', D1)
+  assert.deepEqual(due(learnt, D2), ['y1', 'y2'])
+  assert.deepEqual(due(learnt.slice(0, 1), D2), ['x1'], 'half of the lesson: only what was seen')
+  assert.equal(nextSession(extra, learnt, D2).at(-1)!.skillId, 'r2', 'nothing more to do for r1')
+  assert.equal(lessonActivity(extra, learnt, 'l-r1')!.type, 'review')
+
+  /* The checkpoint was done. A new sentence, days later, does not open it again. */
+  const done = [...did('r1 r2 t1', D1), ...review('r1 r2 t1', D2)]
+  assert.equal(checkpointOf(extra, done, 't1')!.state, 'done')
+  const later: Attempt = { ...review('r1', '2026-12-09')[0]!, lessonId: 'p-r1', stepId: 'y1' }
+  assert.equal(checkpointOf(extra, [...done, later], 't1')!.state, 'done')
 })

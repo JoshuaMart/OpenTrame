@@ -1,0 +1,63 @@
+schema: 1
+id: more-question-words
+title: "Mots interrogatifs"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: when-birthday
+    type: gap-choice
+    before: ""
+    after: "is your birthday?"
+    translation: "C’est quand, votre anniversaire ?"
+    options:
+      - text: "Where"
+        feedback: "Where demande un lieu. Pour une date : when."
+      - text: "Who"
+        feedback: "Who demande une personne. Pour une date : when."
+      - text: "When"
+        correct: true
+        feedback: "When, pour une date ou un moment."
+
+  - id: where-are-my-keys
+    type: gap-choice
+    before: ""
+    after: "are my keys?"
+    translation: "Où sont mes clés ?"
+    options:
+      - text: "Where"
+        correct: true
+        feedback: "Where, pour demander un lieu."
+      - text: "When"
+        feedback: "When demande un moment. Pour un lieu : where."
+      - text: "How"
+        feedback: "How, c’est « comment ». Pour un lieu : where."
+
+  - id: how-many-people
+    type: gap-choice
+    before: ""
+    after: "people are there?"
+    translation: "Combien y a-t-il de personnes ?"
+    options:
+      - text: "How much"
+        feedback: "How much, c’est pour ce qui ne se compte pas, ou un prix. Des personnes se comptent : how many."
+      - text: "How many"
+        correct: true
+        feedback: "Des personnes, cela se compte."
+      - text: "How"
+        feedback: "Il manque many : how many people."
+
+  - id: price-of-the-shoes
+    type: gap-choice
+    before: ""
+    after: "are these shoes?"
+    translation: "Combien coûtent ces chaussures ?"
+    options:
+      - text: "How many"
+        feedback: "How many compte des choses. Pour un prix : how much."
+      - text: "What"
+        feedback: "« Combien », pour un prix, c’est how much."
+      - text: "How much"
+        correct: true
+        feedback: "Un prix, même pour plusieurs chaussures : how much."

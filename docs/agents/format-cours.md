@@ -115,6 +115,7 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 - `cefrj` cite des formes proches du CEFR-J Grammar Profile. Ses niveaux disent où une forme **apparaît**, pas quand elle est maîtrisée. Garder la citation en tête de liste : c’est la condition d’utilisation.
 - Les chapitres de l’application viennent de `requires` et des leçons avec un `dialogue`, voir [Chapitres](./progression#chapitres). Un `requires` oublié envoie la règle dans un épisode à part, à la fin de son niveau.
 - **`stages`** remplace `level` pour un cours sans niveaux du CECR, comme les échecs : une liste d’étapes (`id`, `title`, `text`), puis `stage` sur **chaque** notion. Les notions suivent l’ordre des étapes. `level` et `stages` ne vont pas ensemble. `text` dit ce que l’on sait faire, jamais un Elo.
+- **`practice`** est une liste de leçons faites d’exercices notés seulement, pour les [révisions](./progression#revisions). Le contrôle refuse une explication ou une phrase à voix haute. Chaque phrase se comprend seule, sans la leçon, et n’y figure pas déjà. Le titre est celui de la notion : il s’affiche au-dessus de l’exercice. Exemple : `english-fr/lessons/more-there-is.yaml`.
 - L’identifiant d’un thème ne change jamais non plus : les priorités y sont attachées.
 
 ## Règles non évidentes
@@ -129,7 +130,7 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 
 ## Ajouter à un cours suivi
 
-Une leçon est faite quand **tous** ses exercices le sont. Un exercice ajouté à une leçon déjà faite la remet donc « à faire ». Écrire une nouvelle leçon : les anciennes restent faites, et seule la nouvelle est à faire.
+Une leçon est faite quand **tous** ses exercices le sont. Un exercice ajouté à une leçon déjà faite la remet donc « à faire ». Écrire une nouvelle leçon : les anciennes restent faites, et seule la nouvelle est à faire. Pour varier les révisions d’une règle déjà enseignée, préférer `practice` : rien ne devient à faire.
 
 Elle passe alors avant la suite du parcours, même si son épisode était terminé. Pour une notion déjà acquise, l’état ne change pas.
 

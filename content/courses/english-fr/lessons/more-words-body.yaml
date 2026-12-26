@@ -1,0 +1,63 @@
+schema: 1
+id: more-words-body
+title: "Corps et santé"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: have-a-headache
+    type: gap-choice
+    before: "I have a"
+    after: "."
+    translation: "J’ai mal à la tête."
+    options:
+      - text: "headache"
+        correct: true
+        feedback: "Head, la tête, et ache, la douleur."
+      - text: "head"
+        feedback: "I have a head, c’est « j’ai une tête ». Pour la douleur : a headache."
+      - text: "cold"
+        feedback: "Cold, c’est un rhume. Pour la tête : a headache."
+
+  - id: foot-hurts
+    type: gap-choice
+    before: "I can’t walk. My"
+    after: "hurts."
+    translation: "Je ne peux pas marcher. J’ai mal au pied."
+    options:
+      - text: "tooth"
+        feedback: "Tooth, c’est la dent. Le pied : my foot."
+      - text: "throat"
+        feedback: "Throat, c’est la gorge. Le pied : my foot."
+      - text: "foot"
+        correct: true
+        feedback: "Foot, le pied, et feet pour les deux."
+
+  - id: bed-with-a-cold
+    type: gap-choice
+    before: "He’s in bed with a"
+    after: "."
+    translation: "Il est au lit avec un rhume."
+    options:
+      - text: "cough"
+        feedback: "Cough, c’est la toux. Un rhume : a cold."
+      - text: "cold"
+        correct: true
+        feedback: "A cold, un rhume."
+      - text: "headache"
+        feedback: "Headache, c’est le mal de tête. Un rhume : a cold."
+
+  - id: one-tablet
+    type: gap-choice
+    before: "Take one"
+    after: "in the morning."
+    translation: "Prenez un comprimé le matin."
+    options:
+      - text: "doctor"
+        feedback: "Doctor, c’est le médecin. Un comprimé : one tablet."
+      - text: "back"
+        feedback: "Back, c’est le dos. Un comprimé : one tablet."
+      - text: "tablet"
+        correct: true
+        feedback: "Tablet, un comprimé."

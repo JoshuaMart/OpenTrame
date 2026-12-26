@@ -1,0 +1,63 @@
+schema: 1
+id: more-short-answers
+title: "Réponses courtes"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: yes-he-does
+    type: gap-choice
+    before: "“Does he work here?” “Yes, he"
+    after: ".”"
+    translation: "« Il travaille ici ? — Oui. »"
+    options:
+      - text: "is"
+        feedback: "La question commence par does, la réponse le reprend : yes, he does."
+      - text: "does"
+        correct: true
+        feedback: "Does dans la question, does dans la réponse."
+      - text: "do"
+        feedback: "Avec he, do devient does : yes, he does."
+
+  - id: not-from-here
+    type: gap-choice
+    before: "“Are you from here?” “No,"
+    after: ".”"
+    translation: "« Vous êtes d’ici ? — Non. »"
+    options:
+      - text: "I don’t"
+        feedback: "La question commence par are, donc be dans la réponse : no, I’m not."
+      - text: "I not"
+        feedback: "Il manque am : no, I’m not."
+      - text: "I’m not"
+        correct: true
+        feedback: "Are you, I’m not."
+
+  - id: no-i-dont
+    type: gap-choice
+    before: "“Do you have a car?” “No,"
+    after: ".”"
+    translation: "« Vous avez une voiture ? — Non. »"
+    options:
+      - text: "I don’t"
+        correct: true
+        feedback: "Do dans la question, don’t dans la réponse."
+      - text: "I’m not"
+        feedback: "La question commence par do, pas par are : no, I don’t."
+      - text: "I not"
+        feedback: "Not a besoin de do : no, I don’t."
+
+  - id: yes-it-is
+    type: gap-choice
+    before: "“Is it far?” “Yes,"
+    after: ".”"
+    translation: "« C’est loin ? — Oui. »"
+    options:
+      - text: "it’s"
+        feedback: "À la fin d’une réponse courte, it et is restent séparés : yes, it is."
+      - text: "it is"
+        correct: true
+        feedback: "Séparés, parce que c’est la fin de la phrase."
+      - text: "it does"
+        feedback: "La question commence par is, la réponse le reprend : yes, it is."

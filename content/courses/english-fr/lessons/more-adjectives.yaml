@@ -1,0 +1,63 @@
+schema: 1
+id: more-adjectives
+title: "Place et forme de l’adjectif"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-garden
+    type: gap-choice
+    before: "We have a"
+    after: "."
+    translation: "Nous avons un petit jardin."
+    options:
+      - text: "garden small"
+        feedback: "L’adjectif passe devant : a small garden."
+      - text: "small garden"
+        correct: true
+        feedback: "Small devant, garden derrière."
+      - text: "small gardens"
+        feedback: "A annonce un seul jardin : a small garden."
+
+  - id: three-new-books
+    type: gap-choice
+    before: "I have three"
+    after: "."
+    translation: "J’ai trois nouveaux livres."
+    options:
+      - text: "news books"
+        feedback: "L’adjectif ne prend jamais de -s : three new books."
+      - text: "books new"
+        feedback: "L’adjectif passe devant : three new books."
+      - text: "new books"
+        correct: true
+        feedback: "Le -s va sur books, pas sur new."
+
+  - id: green-shoes
+    type: gap-choice
+    before: "Her shoes are"
+    after: "."
+    translation: "Ses chaussures sont vertes."
+    options:
+      - text: "green"
+        correct: true
+        feedback: "Même avec plusieurs chaussures, green ne change pas."
+      - text: "greens"
+        feedback: "L’adjectif ne prend pas de -s : her shoes are green."
+      - text: "the green"
+        feedback: "The est de trop : her shoes are green."
+
+  - id: quiet-room
+    type: gap-choice
+    before: "I’d like a"
+    after: ", please."
+    translation: "Je voudrais une chambre calme, s’il vous plaît."
+    options:
+      - text: "room quiet"
+        feedback: "L’adjectif passe devant : a quiet room."
+      - text: "quiet"
+        feedback: "Il manque le nom : a quiet room."
+      - text: "quiet room"
+        correct: true
+        feedback: "Quiet devant, room derrière."
