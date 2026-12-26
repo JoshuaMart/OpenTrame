@@ -75,7 +75,9 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 
 - L’anglais n’est pas installé au départ. `triggerModelDownload` l’a téléchargé en quelques secondes.
 - Avec `EXTRA_AUDIO_SOURCE`, le texte arrive dans `onPartialResults` et **`onResults` est vide** : garder le dernier texte reçu. Le son doit arriver à la vitesse d’une voix : envoyé d’un coup, la réponse était vide. Ces deux points ont été corrigés à la suite, sans être séparés.
-- **Ne pas laisser Android ouvrir le micro lui-même.** Quatre prises du mainteneur, aucune comprise : aucune voix détectée trois fois, un texte vide une fois. Cause exacte inconnue. L’essai enregistre donc lui-même, puis donne le son ; **ce chemin n’a pas encore été essayé avec une voix.**
+- **Ne pas laisser Android ouvrir le micro lui-même.** Quatre prises du mainteneur, aucune comprise. L’essai enregistre donc lui-même, puis donne le son.
+- **Ne pas croire `onEndOfSpeech`.** Le bruit du doigt sur le bouton passe pour une phrase, finie une demi-seconde plus tard : trois prises coupées après 0,8 s, avant que le mainteneur ait parlé. `Ending.java` décide, avec la règle de `takes.ts` : 1,5 s de silence après de la voix, ou 8 s sans voix. Les 300 premières millisecondes sont effacées.
+- La reconnaissance découpe une phrase à chaque pause. `whole()` recolle les morceaux. **Pas encore vu marcher avec une voix.**
 - Accepter une phrase si **une** des propositions convient : même la voix du téléphone donne « free », puis « three ».
 - Dans une classe exposée à la page, une méthode de même nom masque celle de l’activité : `cancel()` annulait la phrase qui démarrait, et l’écran restait sur « Le micro s’ouvre… ».
 

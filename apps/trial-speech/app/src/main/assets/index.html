@@ -91,7 +91,7 @@ let turn = null
 window.heard = (type, e) => {
   if (awaited[type]) { const done = awaited[type]; delete awaited[type]; done(e) }
   if (type === 'download') return downloading(e)
-  if (type === 'sound') { note(`  son : ${e.length} ms, niveau ${e.level}, crête ${e.peak}`); if (turn?.id === e.id) turn.peak = e.peak; return }
+  if (type === 'sound') { note(`  son : ${e.length} ms, niveau ${e.level}, crête ${e.peak}, fin « ${e.why} »`); if (turn?.id === e.id) turn.peak = e.peak; return }
   if (!turn || e.id !== turn.id) return
   turn.quiet = false
   if (type === 'results' || type === 'error') { const t = turn; turn = null; t.done({ type, ...e, ready: t.ready, peak: t.peak }) }
@@ -167,7 +167,7 @@ async function talk() {
   if (!s.allowed) { $('card').hidden = true; $('start').hidden = false; return }
   plain(item); show('open', 'Le micro s’ouvre…')
   const r = await ask((id) => native.listen(id, lang, copy), (type, e) => {
-    if (type === 'ready') show('record', 'À vous.')
+    if (type === 'ready') show('record', 'À vous. Prenez votre temps, l’écoute s’arrête toute seule.')
     if (type === 'level') $('level').firstElementChild.style.width = Math.max(0, Math.min(100, (e.db + 2) * 8)) + '%'
     if (type === 'end') show('think', 'Un instant…')
   })

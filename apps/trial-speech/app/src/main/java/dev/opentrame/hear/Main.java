@@ -41,6 +41,7 @@ public class Main extends Activity {
     FrameLayout page = new FrameLayout(this); page.setBackgroundColor(Color.rgb(32, 36, 68));
     page.setOnApplyWindowInsetsListener((v, i) -> { android.graphics.Insets x = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()); v.setPadding(x.left, x.top, x.right, x.bottom); return i; });
     web = new WebView(this); web.setBackgroundColor(Color.TRANSPARENT); page.addView(web); setContentView(page);
+    getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false);
     s.setTextZoom(Math.round(getResources().getConfiguration().fontScale * 100));
     web.addJavascriptInterface(new Bridge(), "Native");
@@ -95,7 +96,7 @@ public class Main extends Activity {
   /** One sentence. Its answers stop counting once it is over: a late one must not land on the next sentence. */
   class Session implements RecognitionListener {
     final String id; final long start = SystemClock.elapsedRealtime(); long ended; volatile boolean over; double level = -99;
-    ParcelFileDescriptor read; volatile boolean recording; boolean known; List<String> partial = List.of(); final Runnable late = () -> fail(-1);
+    ParcelFileDescriptor read; volatile boolean recording; boolean known; List<String> partial = List.of(); final List<List<String>> parts = new ArrayList<>(); final Runnable late = () -> fail(-1);
     Session(String id) { this.id = id; }
     long ms() { return SystemClock.elapsedRealtime() - start; }
     void limit(long ms) { main.removeCallbacks(late); main.postDelayed(late, ms); }
@@ -113,34 +114,37 @@ public class Main extends Activity {
         recognizer().setRecognitionListener(this); recognizer().startListening(i); limit(6000);
       } catch (IOException | RuntimeException e) { Log.w(TAG, "start", e); fail(-2); }
     }
-    /** The microphone, or a sound that already exists, sent to the recognizer. A second of silence at the end lets it conclude. */
+    /** The microphone, or a sound that already exists and arrives at the same pace, sent to the recognizer until the sentence is over. */
     void feed(ParcelFileDescriptor write, short[] sound) {
-      AudioRecord mic = null; ShortBuffer kept = ShortBuffer.allocate(RATE * 15);
+      AudioRecord mic = null; ShortBuffer kept = ShortBuffer.allocate(RATE * 16); String why = "bouton";
       try (OutputStream out = new ParcelFileDescriptor.AutoCloseOutputStream(write)) {
-        if (sound != null) {
-          Log.i(TAG, "file " + sound.length * 1000 / RATE + " ms, level " + Math.round(rms(sound, sound.length)));
-          /* At the pace of a voice: sent all at once, the recognizer answers with an empty text. */
-          int part = RATE / 20; short[] all = new short[RATE / 2 + sound.length + RATE]; System.arraycopy(sound, 0, all, RATE / 2, sound.length);
-          for (int i = 0; i < all.length && !over; i += part) { out.write(bytes(Arrays.copyOfRange(all, i, i + part), part)); SystemClock.sleep(50); }
-        }
-        else {
+        if (sound == null) {
           mic = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, RATE);
-          mic.startRecording(); short[] part = new short[RATE / 20]; boolean first = true;
-          while (recording && kept.remaining() >= part.length) {
-            int n = mic.read(part, 0, part.length); if (n <= 0) { Log.w(TAG, "microphone read " + n); break; }
-            kept.put(part, 0, n); out.write(bytes(part, n));
-            /* We hold the sound: no need to wait for the recognizer to say that it is ready. */
-            if (first) { first = false; main.post(() -> onReadyForSpeech(null)); }
-            double level = 20 * Math.log10(Math.max(1, rms(part, n))); main.post(() -> onRmsChanged((float) ((level - 36) / 3)));
-          }
-          recording = false; mic.stop();
+          mic.startRecording();
         }
-        if (sound == null) for (int i = 0; i < 20 && !over; i++) { out.write(new byte[RATE / 10]); SystemClock.sleep(50); }
+        short[] part = new short[RATE / 20]; Ending ending = new Ending();
+        for (int k = 0; recording && kept.remaining() >= part.length; k++) {
+          if (sound == null) { int n = mic.read(part, 0, part.length); if (n < part.length) { Log.w(TAG, "microphone read " + n); break; } }
+          else { for (int i = 0; i < part.length; i++) part[i] = k * part.length + i < sound.length ? sound[k * part.length + i] : (short) (Math.random() * 80 - 40); SystemClock.sleep(50); }
+          /* The finger that touched the button is still heard. */
+          if (k < 6) { out.write(new byte[part.length * 2]); continue; }
+          if (k == 6) main.post(() -> onReadyForSpeech(null));
+          kept.put(part); out.write(bytes(part, part.length));
+          double level = rms(part, part.length); main.post(() -> onRmsChanged((float) ((20 * Math.log10(Math.max(1, level)) - 36) / 3)));
+          String end = ending.push(level); if (end != null) { why = end; recording = false; }
+        }
+        recording = false; if (mic != null) mic.stop();
+        main.post(this::finished);
+        for (int i = 0; i < 20 && !over; i++) { out.write(new byte[RATE / 10]); SystemClock.sleep(50); }
       } catch (IOException | RuntimeException e) { Log.i(TAG, "sound no longer read: " + e.getMessage()); }
       finally {
-        if (mic != null) { mic.release(); short[] all = Arrays.copyOf(kept.array(), kept.position()); int peak = 0; for (short x : all) peak = Math.max(peak, Math.abs(x)); send("sound", "id", id, "length", all.length * 1000 / RATE, "level", Math.round(rms(all, all.length)), "peak", peak); main.post(() -> { if (session == this && all.length > 0) take = all; }); }
+        if (mic != null) mic.release();
+        short[] all = Arrays.copyOf(kept.array(), kept.position()); int peak = 0; for (short x : all) peak = Math.max(peak, Math.abs(x));
+        send("sound", "id", id, "length", all.length * 1000 / RATE, "level", Math.round(rms(all, all.length)), "peak", peak, "why", why);
+        if (sound == null) main.post(() -> { if (session == this && all.length > 0) take = all; });
       }
     }
+    void finished() { if (over) return; ended = ms(); limit(10000); send("end", "id", id, "ms", ended); }
     void close() {
       over = true; recording = false; main.removeCallbacks(late);
       if (read != null) try { read.close(); } catch (IOException e) { /* already closed */ }
@@ -151,24 +155,32 @@ public class Main extends Activity {
       send("error", "id", id, "code", code, "ms", ms());
     }
     @Override public void onReadyForSpeech(Bundle b) { if (over || known) return; known = true; limit(20000); send("ready", "id", id, "ms", ms()); }
-    @Override public void onBeginningOfSpeech() { if (!over) send("begin", "id", id, "ms", ms()); }
+    @Override public void onBeginningOfSpeech() { next(); if (!over) send("begin", "id", id, "ms", ms()); }
     @Override public void onRmsChanged(float db) { if (!over && Math.abs(db - level) > 1) { level = db; send("level", "id", id, "db", (double) db); } }
-    @Override public void onEndOfSpeech() { if (over) return; ended = ms(); recording = false; limit(10000); send("end", "id", id, "ms", ended); }
+    /* With our own sound, this is only the end of a part: a pause, or a noise. */
+    @Override public void onEndOfSpeech() { if (read == null) finished(); }
+    /** The recognizer cuts a sentence at each pause: the parts are put back together, with their other proposals. */
+    void next() { if (!blank(partial)) { parts.add(partial); partial = List.of(); } }
+    List<String> whole() {
+      next(); List<String> all = List.of("");
+      for (List<String> p : parts) { List<String> more = new ArrayList<>(); for (String a : all) for (String b : p) if (more.size() < 8) more.add((a + " " + b.strip()).strip()); all = more; }
+      return all;
+    }
     @Override public void onError(int code) {
       /* « Nothing recognized » after a sentence that did arrive: keep the sentence. */
-      if (!over && code >= 6 && code <= 7 && !blank(partial)) onResults(new Bundle()); else fail(code);
+      if (!over && code >= 6 && code <= 7 && !blank(whole())) onResults(new Bundle()); else fail(code);
     }
     @Override public void onResults(Bundle b) {
       if (over) return;
       close();
       List<String> texts = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
       /* With a sound of ours, the last answer is empty: the sentence came just before. */
-      boolean early = blank(texts); if (early) texts = partial;
+      boolean early = blank(texts); if (early) texts = whole();
       float[] scores = b.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES);
-      JSONArray sure = new JSONArray(), parts = new JSONArray();
+      JSONArray sure = new JSONArray(), words = new JSONArray();
       if (scores != null) for (float f : scores) sure.put(Math.round(f * 100) / 100.0 + "");
-      if (Build.VERSION.SDK_INT >= 34) { List<RecognitionPart> p = b.getParcelableArrayList(SpeechRecognizer.RECOGNITION_PARTS, RecognitionPart.class); if (p != null) for (RecognitionPart x : p) parts.put(x.getRawText() + ":" + x.getConfidenceLevel()); }
-      send("results", "id", id, "texts", new JSONArray(texts.stream().map(String::strip).toList()), "scores", sure, "parts", parts, "early", early, "ms", ms(), "wait", ended == 0 ? -1 : ms() - ended);
+      if (Build.VERSION.SDK_INT >= 34) { List<RecognitionPart> p = b.getParcelableArrayList(SpeechRecognizer.RECOGNITION_PARTS, RecognitionPart.class); if (p != null) for (RecognitionPart x : p) words.put(x.getRawText() + ":" + x.getConfidenceLevel()); }
+      send("results", "id", id, "texts", new JSONArray(texts.stream().map(String::strip).toList()), "scores", sure, "parts", words, "early", early, "ms", ms(), "wait", ended == 0 ? -1 : ms() - ended);
     }
     @Override public void onBufferReceived(byte[] b) {}
     @Override public void onPartialResults(Bundle b) {
@@ -206,6 +218,13 @@ public class Main extends Activity {
       at = from + size + (size & 1);
     }
     throw new IOException("not a 16-bit WAV file");
+  }
+
+  /** What a learner does: the finger on the button, a noise, a moment to read, then the sentence. */
+  static short[] staged(short[] voice) {
+    short[] all = new short[RATE * 3 / 2 + voice.length];
+    for (int i = 0; i < all.length; i++) { boolean noise = i < RATE / 10 || (i > RATE * 6 / 10 && i < RATE * 7 / 10); all[i] = (short) ((Math.random() * 2 - 1) * (noise ? 2500 : 40)); }
+    System.arraycopy(voice, 0, all, RATE * 3 / 2, voice.length); return all;
   }
 
   /* ---- The phone's voice: the order of voices.ts in OpenTrame ---- */
@@ -272,7 +291,7 @@ public class Main extends Activity {
         abandon(); quiet(); take = null; Session s = session = new Session(id); s.limit(15000);
         withVoice(() -> {
           File f = new File(getCacheDir(), "voice.wav");
-          files.put(id, () -> { try { short[] w = sound(f); if (!s.over) s.begin(lang, false, w); } catch (IOException | RuntimeException e) { Log.w(TAG, "wav", e); s.fail(-3); } finally { f.delete(); } });
+          files.put(id, () -> { try { if (!s.over) s.begin(lang, false, staged(sound(f))); } catch (IOException | RuntimeException e) { Log.w(TAG, "wav", e); s.fail(-3); } finally { f.delete(); } });
           if (!ready || tts.synthesizeToFile(text, new Bundle(), f, id) != TextToSpeech.SUCCESS) { files.remove(id); s.fail(-3); }
         });
       });
