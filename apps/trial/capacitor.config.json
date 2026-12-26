@@ -1,0 +1,10 @@
+{
+  "appId": "dev.opentrame.trial",
+  "appName": "OpenTrame essai",
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    }
+  }
+}

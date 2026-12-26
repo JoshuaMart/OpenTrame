@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "trial",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@opentrame/trial", "dev"],
+      "port": 5180
+    }
+  ]
+}
