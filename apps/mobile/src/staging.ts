@@ -1,5 +1,5 @@
 import { chapterOf, chaptersOf, type Chapter, type CourseContent } from '@opentrame/progress'
-import type { Lesson, Step, StepOf } from '@opentrame/schema'
+import type { Step, StepOf } from '@opentrame/schema'
 import { lookOf, type Bubble, type Look, type Place, type Staging } from '@opentrame/ui'
 import { STORIES } from './stories.ts'
 
@@ -35,17 +35,31 @@ export const byStory = (a: CourseContent, b: CourseContent) => {
 export const pitchOf = (content: CourseContent): { subject: string; gain: string | null; level: string | null } =>
   storyOf(content)?.pitch ?? { subject: content.course.title, gain: null, level: null }
 
-/** One exercise to try. A long dialogue is cut down to a single exchange. */
-export function demoOf(content: CourseContent): { chapter: Chapter; lesson: Lesson; step: Step } | null {
-  const demo = storyOf(content)?.demo
-  const lesson = content.lessons.find((l) => l.id === demo?.lesson)
-  const step = lesson?.steps.find((s) => s.id === demo?.step)
-  const skill = content.course.skills.find((s) => lesson && s.lessons.includes(lesson.id))
+const find = (content: CourseContent, lessonId: string, stepId: string) => {
+  const step = content.lessons.find((l) => l.id === lessonId)?.steps.find((s) => s.id === stepId)
+  const skill = content.course.skills.find((s) => s.lessons.includes(lessonId))
   const chapter = skill && chapterOf(content, skill.id)
-  if (!demo || !lesson || !step || !chapter) return null
-  if (step.type !== 'dialogue') return { chapter, lesson, step }
-  const start = step.lines.findIndex((l) => l.kind === 'said' && l.text === demo.from)
-  return start < 0 ? null : { chapter, lesson, step: { ...step, lines: step.lines.slice(start, start + 3) } }
+  return step && chapter ? { step, staging: stagingOf(content, chapter, lessonId, stepId) } : null
+}
+
+/** How the course is presented to someone new, with a real exercise as the picture. */
+export function tourOf(content: CourseContent): { title: string; text: string; step: Step; staging: Staging } | null {
+  const tour = storyOf(content)?.tour
+  const found = tour && find(content, tour.lesson, tour.step)
+  return found ? { title: glue(tour.title), text: glue(tour.text), ...found } : null
+}
+
+/** A wrong reply of a lesson, with its explanation. */
+export function mistakeOf(content: CourseContent) {
+  const mistake = storyOf(content)?.mistake
+  const found = mistake && find(content, mistake.lesson, mistake.step)
+  if (!found || found.step.type !== 'dialogue') return null
+  const { lines } = found.step
+  const at = lines.findIndex((l) => l.kind === 'reply' && l.options.some((o) => o.text === mistake.reply))
+  const reply = lines[at]
+  const said = lines[at - 1]
+  if (reply?.kind !== 'reply' || said?.kind !== 'said') return null
+  return { reply: mistake.reply, feedback: reply.options.find((o) => o.text === mistake.reply)!.feedback, speaker: said.speaker, staging: found.staging, lang: content.course.targetLanguage }
 }
 
 /** Who welcomes the learner in this course. */

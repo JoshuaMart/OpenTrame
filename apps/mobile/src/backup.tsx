@@ -25,7 +25,7 @@ export function Backup({ app }: { app: AppState }) {
   const count = app.attempts.length
   return (
     <main className="page">
-      <a className="link" href={app.followed.length ? '#settings' : '#'}>Retour</a>
+      <a className="link" href={app.followed.length ? '#settings' : '#welcome'}>Retour</a>
       <Title>Sauvegarde</Title>
       <p>Votre progression n’existe que sur ce téléphone. Avec une copie, vous la retrouvez si vous le perdez ou si vous en changez.</p>
       <p role="status" className="status">{message}</p>

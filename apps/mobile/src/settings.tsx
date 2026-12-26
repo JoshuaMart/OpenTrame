@@ -37,6 +37,7 @@ export function Settings({ app }: { app: AppState }) {
 
       <h2>À propos</h2>
       <p>OpenTrame est libre et gratuit. L’histoire et les leçons ont été écrites avec l’IA, et personne ne les a encore relues.</p>
+      <a className="link" href="#intro/1">Revoir la présentation</a>
       <a className="link" href={REPOSITORY} target="_blank" rel="noreferrer">Voir le projet</a>
 
       <dialog ref={dialog} aria-labelledby="reset-title" onCancel={(e) => busy && e.preventDefault()}>

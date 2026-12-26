@@ -1,5 +1,5 @@
 import { chaptersOf } from '@opentrame/progress'
-import { checkCourse, isExercise, published } from '@opentrame/schema'
+import { checkCourse, published } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -27,11 +27,13 @@ for (const [id, story] of Object.entries(STORIES))
       for (const line of d.lines) if (line.kind === 'said') assert.ok(story.cast[line.speaker] ?? story.cast[d.key], `no face for ${line.speaker} in ${d.key}`)
     for (const who of [story.intro.who, ...Object.values(story.episodes).map((e) => e.who)]) assert.ok(story.cast[who], `no face for ${who}`)
 
-    const demo = content.lessons.find((l) => l.id === story.demo.lesson)?.steps.find((step) => step.id === story.demo.step)
-    assert.ok(demo && isExercise(demo), 'an exercise to try')
-    if (demo.type === 'dialogue') {
-      const start = demo.lines.findIndex((l) => l.kind === 'said' && l.text === story.demo.from)
-      assert.deepEqual(demo.lines.slice(start, start + 3).map((l) => l.kind), ['said', 'reply', 'said'], 'the example is one full exchange')
+    const stepOf = (at: { lesson: string; step: string }) => content.lessons.find((l) => l.id === at.lesson)?.steps.find((step) => step.id === at.step)
+    const shown = stepOf(story.tour)
+    assert.ok(shown?.type === 'chess-line' || (shown?.type === 'dialogue' && shown.lines[0]?.kind === 'said' && shown.lines[1]?.kind === 'reply'), 'an exercise that can be shown')
+    if (story.mistake) {
+      const { reply } = story.mistake
+      const step = stepOf(story.mistake)
+      assert.ok(step?.type === 'dialogue' && step.lines.some((l) => l.kind === 'reply' && l.options.some((o) => o.text === reply && !o.correct)), `« ${reply} » is not a wrong reply`)
     }
 
     for (const [lesson, replies] of Object.entries(story.reactions)) {

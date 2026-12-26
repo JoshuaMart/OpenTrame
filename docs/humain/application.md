@@ -8,7 +8,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 |---|---|
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
 | Test rapide, « Je connais déjà », choix des priorités | Prononciation et écoute |
-| Premier lancement avec un exemple à essayer, accueil, épisodes, liste des cours | Autres réglages (rappels, taille du texte) |
+| Présentation en cinq écrans, accueil, épisodes, liste des cours | Autres réglages (rappels, taille du texte) |
 | Leçons d’anglais et d’échecs, dialogues à compléter | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
 | Notions acquises ou fragiles, révisions | |
@@ -29,7 +29,7 @@ pnpm run app:dev
 | **Épisodes** | Voir tous les épisodes, sa progression, et en choisir un autre |
 | **Épisode** | Voir ses leçons, en faire une, ou dire « Je connais déjà » |
 | **Cours** | Ajouter un cours, en arrêter un |
-| **Réglages** | Sauvegarder sa progression, ou la remettre à zéro |
+| **Réglages** | Sauvegarder sa progression, la remettre à zéro, ou revoir la présentation |
 | **Profs** | Découvrir les professeurs qui écrivent les cours. Absent de la première version |
 | **Exercice** | Répondre, comprendre son erreur, recommencer |
 | **Résultat du test** | Voir son niveau estimé et la correction de chaque réponse. On peut y revenir depuis l’accueil |

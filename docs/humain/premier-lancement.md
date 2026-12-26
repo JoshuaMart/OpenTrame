@@ -4,16 +4,19 @@
 
 ## Le déroulé
 
-1. **Comprendre et choisir**, sur un seul écran. Le titre dit ce que l’on apprend : « Apprenez l’anglais ou les échecs ». Chaque carte dit à quoi sert le cours et à qui il s’adresse.
-2. **Essayer un exemple** du cours choisi : répondre à Tom, ou trouver un mat en un coup. C’est un vrai exercice, avec sa correction. Rien n’est enregistré, et on peut passer.
+1. **Comprendre l’application, en cinq écrans.** Chacun montre une seule idée, avec une image tirée d’une vraie leçon :
+   - ce que l’on apprend, et que c’est gratuit et sans compte ;
+   - en anglais, on répond à des personnages ;
+   - aux échecs, on cherche le bon coup ;
+   - une erreur est expliquée, avec l’exemple de Tom et du chien ;
+   - on voit ce qui est acquis, fragile ou à voir.
+2. **Choisir un cours.** Deux bannières horizontales, visibles ensemble sans faire défiler. Chacune dit à quoi sert le cours et à qui il s’adresse.
 3. **Choisir son point de départ** (voir ci-dessous). L’écran dit ce que l’on va apprendre, en combien d’épisodes et de leçons.
 4. **Faire une première leçon.** Elle s’ouvre tout de suite.
 
-Il n’y a ni questionnaire ni visite guidée. Avec « Passer », trois touchers suffisent.
+On avance avec « Suivant » ou en glissant. « Passer » mène tout de suite au choix du cours. Il n’y a pas de questionnaire.
 
-Ces écrans disparaissent dès le premier cours choisi. Ils reviennent après une remise à zéro. Quelqu’un qui a déjà répondu, puis arrêté tous ses cours, retrouve seulement le choix, sans l’exemple.
-
-**Pourquoi ce changement ?** Les trois écrans précédents parlaient de l’histoire, sans jamais dire « anglais » ni « échecs ». On ne comprenait pas ce que propose l’application. Les sources sont dans la [recherche](/agents/recherche-ui-ux#premier-lancement).
+Ces écrans disparaissent dès le premier cours choisi. On peut les revoir depuis Réglages, avec « Revoir la présentation », sans rien effacer. Ils reviennent aussi après une remise à zéro.
 
 La même question revient à chaque cours ajouté : on peut débuter en échecs et avoir de bonnes bases en anglais.
 

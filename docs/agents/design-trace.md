@@ -92,7 +92,7 @@ La maquette les charge depuis Google Fonts. L’application doit les inclure pou
 
 | Cours suivis | Affichage |
 |---|---|
-| 0, sans aucune réponse | Promesse et choix du cours sur un écran, puis un exemple (`onboarding.tsx`). Les textes et l’exemple viennent de `pitch` et `demo` dans `stories.ts`, donc un nouveau cours s’ajoute sans toucher à l’écran. Rien n’est enregistré |
+| 0, sans aucune réponse | Présentation en cinq écrans, puis choix du cours en bannières (`onboarding.tsx`). Les textes et les images viennent de `pitch`, `tour` et `mistake` dans `stories.ts`, qui pointent vers de vrais exercices : un nouveau cours ajoute son écran sans toucher au code. Rien n’est enregistré |
 | 0 | « Que voulez-vous apprendre ? » et une carte par cours, avec son personnage |
 | 1 | La scène du chapitre en cours, le niveau ou l’Elo, et un lien discret « Ajouter un cours » |
 | 2 ou plus | La scène du cours actif en grand, les autres cours en une ligne |

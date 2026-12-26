@@ -38,15 +38,45 @@ body::before { inset: 0 0 auto; height: env(safe-area-inset-top); }
 .rows u { font-weight: 600; text-underline-offset: 4px; }
 .links { display: grid; justify-items: start; }
 
-.brand { font: 700 1.2rem var(--title); color: var(--accent); }
-.cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)); gap: 12px; }
-.card { height: 100%; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; padding-bottom: 14px; border-radius: 24px; overflow: hidden; background: var(--panel); color: inherit; text-decoration: none; }
-.card .stage { padding: 0 0 80%; margin-bottom: 6px; }
-.card .art { top: auto; bottom: 0; transform: none; }
-.card > :not(.stage) { margin-inline: 14px; }
+.cards { list-style: none; display: grid; gap: 14px; }
+.card { display: flex; flex-wrap: wrap; border-radius: 24px; overflow: hidden; background: var(--panel); color: inherit; text-decoration: none; }
+.card .stage { flex: 1 1 7rem; min-height: 150px; padding: 0; }
+.card .about { flex: 2 1 11rem; display: grid; align-content: center; justify-items: start; gap: 6px; padding: 16px; line-height: 1.35; }
+.card b { font: 700 1.6rem/1.1 var(--title); letter-spacing: -0.02em; }
 .card small { color: var(--muted); font-size: 0.94rem; }
-.card b { font: 700 1.5rem/1.1 var(--title); letter-spacing: -0.02em; }
-.card .go { min-height: 52px; margin-top: 6px; display: grid; place-items: center; border-radius: 16px; background: var(--accent); color: var(--on-accent); font: 600 1.15rem var(--title); }
+.card .go { min-height: 44px; margin-top: 4px; padding: 0 20px; display: grid; place-items: center; border-radius: 14px; background: var(--accent); color: var(--on-accent); font: 600 1.1rem var(--title); }
+:is(.card, .duo) .art { height: 100%; aspect-ratio: auto; }
+
+/* What the app is, one idea per screen: a picture, a title, a sentence. */
+.tour { min-height: 100svh; display: flex; flex-direction: column; }
+.shot { display: flex; flex-direction: column; min-height: 52svh; background: var(--panel); position: relative; }
+.shot > .stage { flex: 1; }
+/* With a large text, the reply needs its own room under the bubble. */
+.shot:has(.reply) > .stage { padding-bottom: max(62%, 14rem); }
+@media (max-height: 700px) {
+  .shot:has(.note) > .stage { padding-bottom: 48%; }
+  .shot:has(.note) .art { transform: translateY(14%); }
+  .tour .page { gap: 10px; padding-block: 14px 8px; }
+}
+.duo { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
+.duo > div { position: relative; display: grid; }
+.duo .stage { padding: 0; }
+.duo b { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); padding: 6px 16px 8px; border-radius: 14px; background: var(--night); font: 700 min(1.4rem, 7.5vw)/1.1 var(--title); }
+.on-table { flex: 1; display: grid; place-items: center; padding: calc(16px + env(safe-area-inset-top)) 20px 16px; background: #0f5c63; }
+.on-table > * { width: min(100%, 46svh); }
+.reply { position: absolute; right: 16px; bottom: 16px; max-width: 80%; margin: 0; padding: 10px 16px 12px; border-radius: 20px 20px 6px 20px; background: #ff8066; color: #1b1030; font-weight: 600; font-size: 1.15rem; line-height: 1.3; }
+.reply small { display: block; font-size: 0.88rem; }
+.note { padding: 14px 20px 16px; background: #28316a; }
+.note b { font-weight: 600; color: #ffb3a3; }
+.known { flex: 1; list-style: none; display: grid; align-content: center; gap: 12px; padding: calc(16px + env(safe-area-inset-top)) 20px 16px; }
+.known li { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 18px; background: var(--night); --line: var(--accent); }
+.known b { display: block; font: 600 1.25rem/1.2 var(--title); }
+.known small { color: var(--muted); font-size: 1rem; }
+.dots { display: flex; gap: 8px; }
+.dots i { width: 10px; height: 10px; border-radius: 5px; background: #7f8ad0; }
+.dots .on { width: 28px; background: var(--accent); }
+.onward { position: sticky; bottom: 0; margin-top: auto; display: flex; align-items: center; gap: 20px; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); background: var(--night); }
+.onward .primary { flex: 1; justify-content: center; }
 
 .posters { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: 12px; }
 .posters li { display: grid; }

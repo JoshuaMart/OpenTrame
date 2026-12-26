@@ -7,13 +7,13 @@ import { chapterSummary, Title } from './screens.tsx'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
 import { whenIs } from './words.ts'
 
-export function reportUrl(courseId: string, lessonId: string, stepId: string) {
+function reportUrl(courseId: string, lessonId: string, stepId: string) {
   const place = `${courseId} / ${lessonId} / ${stepId}`
   return `${REPOSITORY}/issues/new?${new URLSearchParams({ title: `Erreur dans ${place}`, body: `Exercice : ${place}\n\nCe qui ne va pas :\n` })}`
 }
 
 /** A small badge: the scene stays whole, and who wrote the lesson is one touch away. */
-export function About({ lesson, report }: { lesson: Lesson; report: string }) {
+function About({ lesson, report }: { lesson: Lesson; report: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
   return (
     <>

@@ -227,8 +227,8 @@ function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
   )
 }
 
-/** A course to discover: a face, what it is for, and for whom. The whole card can be touched. */
-export const CourseCards = ({ list, to }: { list: CourseContent[]; to: 'start' | 'try' }) => (
+/** A course to discover, as a banner: a face, what it is for, and for whom. The whole banner can be touched. */
+export const CourseCards = ({ list }: { list: CourseContent[] }) => (
   <ul className="cards">
     {list.map((content) => {
       const { course } = content
@@ -236,12 +236,14 @@ export const CourseCards = ({ list, to }: { list: CourseContent[]; to: 'start' |
       const { gain, level } = pitchOf(content)
       return (
         <li key={course.id}>
-          <a className="card" href={`#${to}/${course.id}`}>
-            <Stage small place={place} look={look} />
-            <b>{course.title}</b>
-            <span>{gain ? `Pour ${gain}.` : course.description}</span>
-            {level && <small>{level}</small>}
-            <span className="go">Choisir</span>
+          <a className="card" href={`#start/${course.id}`}>
+            <Stage place={place} look={look} />
+            <span className="about">
+              <b>{course.title}</b>
+              <span>{gain ? `Pour ${gain}.` : course.description}</span>
+              {level && <small>{level}</small>}
+              <span className="go">Choisir</span>
+            </span>
           </a>
         </li>
       )
@@ -284,7 +286,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
             </a>
           )}
         </div>
-        <a className="link" href={app.followed.length ? '#courses' : '#'}>Retour</a>
+        <a className="link" href={app.followed.length ? '#courses' : '#welcome'}>Retour</a>
         <h2>Ou choisissez un épisode</h2>
         <ul className="rows">
           {others.map((c) => (
@@ -404,7 +406,7 @@ export function Courses({ app }: { app: AppState }) {
       {fresh.length > 0 && (
         <>
           <h2>{app.followed.length + known.length ? 'Ajouter un cours' : 'Tous les cours'}</h2>
-          <CourseCards list={fresh} to="start" />
+          <CourseCards list={fresh} />
         </>
       )}
     </main>

@@ -7,7 +7,7 @@ import { Backup } from './backup.tsx'
 import { ChapterPage } from './chapter.tsx'
 import { Doing } from './doing.tsx'
 import { Focus } from './focus.tsx'
-import { Try } from './onboarding.tsx'
+import { Tour } from './onboarding.tsx'
 import { Placement } from './placement.tsx'
 import { RatingForm } from './rating.tsx'
 import { LastResult } from './result.tsx'
@@ -28,7 +28,9 @@ function App() {
   if (route.startsWith('focus/')) return <>{problem}<Focus key={route} id={route.slice(6)} app={app} /></>
   if (route.startsWith('rating/')) return <>{problem}<RatingForm key={route} id={route.slice(7)} app={app} /></>
   if (route === 'backup') return <>{problem}<Backup app={app} /></>
-  if (route.startsWith('try/')) return <>{problem}<Try key={route} id={route.slice(4)} app={app} /></>
+  if (route.startsWith('intro/')) return <>{problem}<Tour at={Number(route.slice(6))} app={app} /></>
+  /* Nothing to remember: someone who never answered nor chose a course is new. */
+  if (route === '' && !app.followed.length && !app.attempts.length) return <>{problem}<Tour at={1} app={app} /></>
   const tab = route === 'path' || route === 'courses' || route === 'settings' ? route : ''
   const Screen = { '': Home, path: Path, courses: Courses, settings: Settings }[tab]
   return (

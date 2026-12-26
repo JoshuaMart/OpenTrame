@@ -229,23 +229,28 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
   )
 }
 
-function ChessExplanation({ step, nextLabel, onNext }: StepProps<StepOf<'chess-explanation'>>) {
-  const { cells, checked } = useMemo(() => position(step.fen), [step.fen])
+/** A position to look at, with arrows. Nothing can be played. */
+export function ChessPosition({ fen, arrows }: { fen: string; arrows: readonly string[] }) {
+  const { cells, checked } = useMemo(() => position(fen), [fen])
   return (
-    <>
-      <Board
-        cells={cells}
-        turn={null}
-        targetsFrom={() => []}
-        onMove={() => {}}
-        checked={checked}
-        traces={(step.arrows ?? []).map((a) => ({ ...toBoardMove(a), animated: true }))}
-      />
-      <p className="lead">{step.text}</p>
-      <Next label={nextLabel} onNext={onNext} />
-    </>
+    <Board
+      cells={cells}
+      turn={null}
+      targetsFrom={() => []}
+      onMove={() => {}}
+      checked={checked}
+      traces={arrows.map((a) => ({ ...toBoardMove(a), animated: true }))}
+    />
   )
 }
+
+const ChessExplanation = ({ step, nextLabel, onNext }: StepProps<StepOf<'chess-explanation'>>) => (
+  <>
+    <ChessPosition fen={step.fen} arrows={step.arrows ?? []} />
+    <p className="lead">{step.text}</p>
+    <Next label={nextLabel} onNext={onNext} />
+  </>
+)
 
 const REPLY_MS = 1100
 

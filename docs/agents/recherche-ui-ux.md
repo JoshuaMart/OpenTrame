@@ -76,15 +76,15 @@ Recherche du 26 décembre 2026, après un premier essai jugé mauvais dès l’o
 
 ## Premier lancement
 
-Recherche du 26 décembre 2026, après la remarque du mainteneur : « on ne comprend même pas ce que propose l’application ». Elle fonde D29.
+Recherche du 26 décembre 2026, après la remarque du mainteneur : « on ne comprend même pas ce que propose l’application ». Elle a fondé D29, remplacé le même jour par D30.
 
 | Constat | Ce qu’on en fait | Appui |
 |---|---|---|
 | Dire la fonction principale en une phrase dès le premier écran, et vérifier qu’elle est comprise en cinq secondes [35] | Le titre nomme les matières. Une phrase dit comment on apprend | Fragile, conseil d’un éditeur |
 | Nommer un résultat concret plutôt qu’une promesse large [36] | « Vous débrouiller en voyage, au restaurant », au lieu de « Apprenez en vivant une histoire » | Fragile, exemples commentés sans mesure |
-| Des cartes à faire défiler n’aident pas et font paraître l’application plus difficile [26]. Pour les langues, le choix de la langue et du niveau est justifié [27] | Pas de cartes. Le premier écran sert à choisir | Moyen |
-| Laisser essayer une action sans risque, de façon courte et facultative [37] | Un vrai exercice, non enregistré, avec « Passer » | Moyen, règle d’Apple |
-| Duolingo mène à un exercice avant de proposer un compte [38] | Aucun compte. L’exemple vient au deuxième écran | Fragile, analyse d’un tiers |
+| Des cartes à faire défiler n’aident pas et font paraître l’application plus difficile [26]. Pour les langues, le choix de la langue et du niveau est justifié [27] | **Non suivi, choix du mainteneur** (D30) : cinq écrans avant le choix. On en limite l’effet : une idée par écran, de vraies images de leçons, « Passer » toujours visible | Moyen |
+| Laisser essayer une action sans risque, de façon courte et facultative [37] | Essayé puis retiré avec D30. La première leçon s’ouvre juste après le choix | Moyen, règle d’Apple |
+| Duolingo mène à un exercice avant de proposer un compte [38] | Aucun compte à créer | Fragile, analyse d’un tiers |
 
 **À vérifier avec une vraie personne :** montrer le premier écran cinq secondes, puis demander à quoi sert l’application.
 

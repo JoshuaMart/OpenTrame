@@ -1,58 +1,130 @@
-import { StepView } from '@opentrame/ui'
-import { useState } from 'react'
-import { contentOf, courses, go, type AppState } from './app.ts'
-import { About, reportUrl } from './doing.tsx'
-import { CourseCards, StartPoint, Title } from './screens.tsx'
-import { byStory, demoOf, pitchOf, stagingOf } from './staging.ts'
+import { ChessPosition, Stage, STATE_NAMES, StateMark } from '@opentrame/ui'
+import { useRef, type ReactNode } from 'react'
+import { courses, go, type AppState } from './app.ts'
+import { CourseCards, Title } from './screens.tsx'
+import { byStory, introOf, mistakeOf, pitchOf, tourOf } from './staging.ts'
 
-/** First screen: what the app teaches and how, then the only choice it needs. */
-export function Welcome({ app }: { app: AppState }) {
-  const list = courses.toSorted(byStory)
-  const known = app.attempts.length > 0
-  const subjects = new Intl.ListFormat('fr', { type: 'disjunction' }).format(list.map((c) => pitchOf(c).subject))
+const list = courses.toSorted(byStory)
+
+interface Slide {
+  title: string
+  text: string
+  picture: ReactNode
+}
+
+/** What a course looks like: one real exchange, or one real move. */
+function example(content: (typeof list)[number]): Slide[] {
+  const tour = tourOf(content)
+  if (!tour) return []
+  const { title, text, step, staging } = tour
+  if (step.type === 'chess-line') return [{ title, text, picture: <div className="on-table" inert><ChessPosition fen={step.fen} arrows={[step.moves[0]!.play]} /></div> }]
+  if (step.type !== 'dialogue') return []
+  const [said, reply] = step.lines
+  if (said?.kind !== 'said' || reply?.kind !== 'reply') return []
+  const lang = content.course.targetLanguage
+  return [{
+    title,
+    text,
+    picture: (
+      <>
+        <Stage place={staging.place} look={staging.lookOf(said.speaker)} bubble={{ name: said.speaker, text: said.text, lang }} />
+        <p className="reply"><small>Vous</small><span lang={lang}>{reply.options.find((o) => o.correct)!.text}</span></p>
+      </>
+    ),
+  }]
+}
+
+/** A mistake taken from a lesson, with the answer it gets. */
+function mistake(): Slide[] {
+  const found = list.flatMap((c) => mistakeOf(c) ?? [])[0]
+  if (!found) return []
+  return [{
+    title: 'On vous explique vos erreurs',
+    text: 'Vous savez pourquoi ce n’était pas ça, puis vous réessayez.',
+    picture: (
+      <>
+        <Stage place={found.staging.place} look={found.staging.lookOf(found.speaker)} mood="huh" bubble={{ name: found.speaker, text: found.staging.react(found.reply), lang: found.lang }} />
+        <div className="note">
+          <b><span aria-hidden="true">✕ </span><span lang={found.lang}>{found.reply}</span></b>
+          <p>{found.feedback}</p>
+        </div>
+      </>
+    ),
+  }]
+}
+
+const STATES = ['mastered', 'fragile', 'unseen'] as const
+const SLIDES: Slide[] = [
+  {
+    title: `Apprenez ${new Intl.ListFormat('fr').format(list.map((c) => pitchOf(c).subject))}`,
+    text: 'OpenTrame est une application gratuite, avec des leçons courtes à faire quand vous voulez. Il n’y a ni compte à créer, ni publicité.',
+    picture: (
+      <div className="duo">
+        {list.slice(0, 2).map((c) => {
+          const { place, look } = introOf(c)
+          return <div key={c.course.id}><Stage place={place} look={look} mood="grin" /><b>{c.course.title}</b></div>
+        })}
+      </div>
+    ),
+  },
+  ...list.flatMap(example),
+  ...mistake(),
+  {
+    title: 'Vous voyez ce que vous savez',
+    text: 'Ce qui est encore fragile revient les jours suivants, jusqu’à ce que ce soit acquis.',
+    picture: (
+      <ul className="known">
+        {STATES.map((state, i) => (
+          <li key={state}><StateMark state={state} /><span><b>{list[0]!.course.skills[i]!.title}</b><small>{STATE_NAMES[state]}{state === 'fragile' && ', à revoir demain'}</small></span></li>
+        ))}
+      </ul>
+    ),
+  },
+]
+
+/** What the app is, before any choice. Can be skipped, and seen again from the settings. */
+export function Tour({ at, app }: { at: number; app: AppState }) {
+  const slide = SLIDES[at - 1] ?? SLIDES[0]!
+  const now = SLIDES.indexOf(slide) + 1
+  const last = now === SLIDES.length
+  const end = app.followed.length ? 'settings' : 'welcome'
+  const from = useRef<{ x: number; y: number } | null>(null)
+  const next = () => go(last ? end : `intro/${now + 1}`)
   return (
-    <main className="page">
-      <p className="brand">OpenTrame</p>
-      <Title>{known ? 'Que voulez-vous apprendre\u00a0?' : `Apprenez ${subjects}`}</Title>
-      <p>
-        {known
-          ? 'Votre progression est toujours là. Reprenez un cours quand vous voulez.'
-          : 'Des leçons courtes, une histoire à suivre, et une explication chaque fois que vous vous trompez.'}
-      </p>
-      {!known && <h2>Par quoi commencer{'\u00a0'}?</h2>}
-      <CourseCards list={list} to={known ? 'start' : 'try'} />
-      <p className="muted">Gratuit, sans compte et sans publicité.</p>
-      <a className="link" href="#backup">Reprendre une sauvegarde</a>
+    <main
+      className="tour"
+      onTouchStart={(e) => { from.current = e.touches.length === 1 ? { x: e.touches[0]!.clientX, y: e.touches[0]!.clientY } : null }}
+      onTouchEnd={(e) => {
+        if (!from.current) return
+        const x = e.changedTouches[0]!.clientX - from.current.x
+        const y = e.changedTouches[0]!.clientY - from.current.y
+        if (Math.abs(x) < 60 || Math.abs(x) < 2 * Math.abs(y)) return
+        if (x < 0) next()
+        else if (now > 1) go(`intro/${now - 1}`)
+      }}
+    >
+      <div className="shot" key={now}>{slide.picture}</div>
+      <div className="page">
+        <p className="dots"><span className="hidden">Écran {now} sur {SLIDES.length}</span>{SLIDES.map((s) => <i key={s.title} aria-hidden="true" className={s === slide ? 'on' : undefined} />)}</p>
+        <Title key={now}>{slide.title}</Title>
+        <p>{slide.text}</p>
+      </div>
+      <div className="onward">
+        {!last && <a className="link" href={`#${end}`}>Passer</a>}
+        <button type="button" className="primary" onClick={next}>{!last ? 'Suivant' : app.followed.length ? 'Terminer' : 'Choisir un cours'}</button>
+      </div>
     </main>
   )
 }
 
-/** One real exercise of the course, to see how it works. Nothing is recorded. */
-export function Try({ id, app }: { id: string; app: AppState }) {
-  const [answered, setAnswered] = useState(false)
-  const content = contentOf(id)
-  const demo = content && demoOf(content)
-  if (!content || !demo) return <StartPoint id={id} app={app} />
-  const { chapter, lesson, step } = demo
+/** The only choice the app needs. */
+export function Welcome({ app }: { app: AppState }) {
   return (
-    <main className="page doing">
-      <div className="bar">
-        <a className="link" href="#">Retour</a>
-        <span className="where">
-          <a className="link" href={`#start/${id}`}>Passer</a>
-          <About lesson={lesson} report={reportUrl(id, lesson.id, step.id)} />
-        </span>
-      </div>
-      <Title>Un exemple, pour voir</Title>
-      <StepView
-        step={step}
-        lang={content.course.targetLanguage}
-        staging={stagingOf(content, chapter, lesson.id, step.id)}
-        nextLabel="Continuer"
-        onAnswer={() => setAnswered(true)}
-        onNext={() => go(`start/${id}`)}
-      />
-      {answered && <p className="muted">Tout le cours marche comme ça : vous essayez, puis on vous explique.</p>}
+    <main className="page">
+      <Title>Par quoi commencer{'\u00a0'}?</Title>
+      {app.attempts.length > 0 && <p>Votre progression est toujours là. Reprenez un cours quand vous voulez.</p>}
+      <CourseCards list={list} />
+      <a className="link" href="#backup">Reprendre une sauvegarde</a>
     </main>
   )
 }
