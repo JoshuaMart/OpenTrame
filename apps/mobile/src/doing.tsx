@@ -3,7 +3,7 @@ import type { Lesson } from '@opentrame/schema'
 import { Icon, Stage, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
 import { useRef, useState } from 'react'
 import { REPOSITORY, type AppState, type Session } from './app.ts'
-import { chapterFor, chapterSummary, nameOf, Steps, Title, usePlace } from './screens.tsx'
+import { chapterFor, chapterSummary, nameOf, stageName, Steps, Title, usePlace } from './screens.tsx'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
 import { plural, whenIs } from './words.ts'
 
@@ -112,7 +112,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
         {main.type === 'lesson' && <p className="place"><Steps steps={steps} />{plural(done, 'leçon faite', 'leçons faites')} sur {line.total} dans cet épisode</p>}
         {main.type === 'lesson' && <p className="lead">{lessons.find((l) => l.id === last)!.title}</p>}
         {results.length > 0 && <p>{plural(right, 'bonne réponse', 'bonnes réponses')} sur {results.length} du premier coup{parts.length > 1 && main.type === 'lesson' && ', révisions comprises'}.</p>}
-        {review?.stage && review.state === 'done' && <p className="lead">Vous avez fait toutes les leçons {chapter.level ? `de niveau ${chapter.level}` : 'du cours'}.</p>}
+        {review?.stage && review.state === 'done' && <p className="lead">Vous avez fait toutes les leçons {course.stages ? `de l’étape « ${stageName(content, chapter.level)} »` : chapter.level ? `de niveau ${chapter.level}` : 'du cours'}.</p>}
         {suite && <p className="lead"><b>À suivre…</b> {suite}</p>}
         <div className="stack">
           {goesOn ? (

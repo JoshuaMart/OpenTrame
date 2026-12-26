@@ -10,7 +10,9 @@ export interface Attempt {
   assisted: boolean
   /** New try after the explanation. */
   retry: boolean
-  source: 'lesson' | 'review' | 'placement'
+  source: 'lesson' | 'review' | 'placement' | 'problem'
+  /** Of the problem, when it was answered: the bank can change later. */
+  difficulty?: number | undefined
   /** ISO 8601 with the offset of the device: its first ten characters are the learner's own day. */
   at: string
 }

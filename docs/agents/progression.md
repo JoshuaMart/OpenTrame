@@ -47,7 +47,9 @@ Choisir un chapitre soi-même ne crée aucune réponse. On enregistre seulement 
 
 **Anglais :** les notions ne sont pas strictement ordonnées. Ne pas déduire qu’une notion est connue parce qu’une notion plus loin est réussie.
 
-**Échecs :** l’Elo saisi ne marque aucune notion comme réussie. Il fixera la difficulté des puzzles quand il y en aura.
+**Échecs :** l’Elo saisi ne marque aucune notion comme réussie. Il donne seulement un point de départ aux [problèmes](#problemes).
+
+**Étapes :** dans un cours avec `stages`, le point de départ conseillé n’est jamais avant l’étape de la dernière notion réussie. Sans cela, celui qui sait jouer repartirait des règles.
 
 ## Révisions
 
@@ -74,7 +76,8 @@ L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leç
 
 - Le niveau d’un chapitre est le **plus haut** `level` de ses notions. Un chapitre A2 peut donc contenir des leçons A1.
 - Les chapitres sont triés par niveau. À niveau égal, l’ordre du cours reste, les buts avant les autres.
-- Un cours sans `level` a une seule étape. Si sa mesure est `rating`, elle s’appelle « De 500 à 800 Elo », d’après `start` et `target`.
+- Un cours avec `stages`, comme les échecs, suit ses propres étapes : `Chapter.level` contient alors l’identifiant de l’étape.
+- Un cours sans `level` ni `stages` a une seule étape. Si sa mesure est `rating`, elle porte ses deux Elo, d’après `start` et `target`.
 - `planned` (`packages/schema`) compte les notions sans leçon, par niveau. Sous un quart de notions prêtes, l’étape est dite « En construction ».
 - Un test vérifie que, dans les cours présents, aucune notion ne passe avant une notion dont elle a besoin. Un `level` trop bas le fait échouer.
 
@@ -110,6 +113,7 @@ L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leç
 2. **une** leçon : la première qui a encore des exercices à faire, dans cet ordre : chapitre choisi (`chapter`), thèmes prioritaires (`focus`), puis les chapitres à partir de celui du point de départ (`start`). Quand les leçons d’un chapitre sont finies, sa [révision](#revisions-du-parcours) passe avant la leçon suivante, seule dans la séance ;
 3. sans leçon ni révision, un entraînement facultatif.
 
+- Sans point de départ choisi, un cours avec `stages` part de l’étape de la première leçon faite. Des leçons ajoutées avant ne renvoient donc personne au début : elles viennent à la fin.
 - Une notion ratée à l’évaluation passe par sa leçon, jamais par une révision.
 - Une erreur n’est pas reposée dans la foulée : la notion est `fragile` et revient le lendemain.
 - Dans un chapitre, l’ordre ne change pas, même si l’évaluation conseille une notion du milieu : un dialogue a besoin de ses règles.
@@ -123,6 +127,20 @@ Une notion jamais vue dont un thème choisi a besoin (`requires`) passe juste av
 L’interface affiche le contenu de la séance et la raison du choix, issus de cette règle.
 
 **Simulation** (26 décembre 2026, cours d’anglais, 30 jours, une séance par jour, 80 % de réussite la première fois puis 95 %) : 19 notions vues et 16 acquises. Avant les révisions du parcours : 22 et 18. Sans leçon garantie à chaque séance (P20) : 7 et 6. Ces taux sont supposés. Le cours entier demande environ 65 séances.
+
+## Problèmes
+
+**Décidé** (D34), règles proposées (P38). Code : `packages/progress/src/problems.ts`. Raisons : [recherche](./recherche-echecs#les-problemes).
+
+- Une réponse a `source: 'problem'` et la `difficulty` du problème. **Elle ne change jamais l’état d’une notion**, ni les révisions, ni l’avancement.
+- `problemLevel` estime la difficulté réussie une fois sur deux, depuis toutes les réponses. Rien n’est enregistré. **Ne jamais l’afficher :** ce n’est pas un Elo.
+- Départ à 350, ou l’Elo saisi moins 300 (300 au moins). Un problème réussi avec un indice compte pour moitié.
+- `nextProblem` choisit un problème à la fois : l’écart prévu, puis la notion vue il y a le plus longtemps dans la série. Après deux erreurs de suite, il descend de 400 points.
+- **L’étiquette dit ce qu’est le problème, pas ce que l’on voulait.** « Défi » : au-dessus de l’estimation. « Facile » : 250 points dessous. S’il n’y a pas de vrai défi disponible, aucun n’est annoncé.
+- Un problème facile déjà vu passe avant un nouveau trop dur.
+- Un problème raté, ou réussi avec un indice, revient le lendemain, puis quatre jours après. Deux par série au plus, jamais en premier ni en dernier.
+- « Plus facile » et « Plus difficile » changent le problème et décalent la série de 150 points. Ce n’est pas une réponse.
+- Trois erreurs dans les cinq derniers essais d’une notion : la fin de série propose sa leçon.
 
 ## Mesure affichée
 
@@ -147,7 +165,7 @@ Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, le
 
 - L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
 - Un fichier non reconnu ne change rien.
-- Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne.
+- Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne. La version 2 ajoute les réponses aux problèmes. La version 1 se lit toujours.
 
 ## Mémoire
 

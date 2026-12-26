@@ -82,8 +82,8 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
         {review && (
           <li className={`review ${review.state}`}>
             <div className="step">
-              <b>{review.stage ? stageReview(chapter.level) : 'Révision de l’épisode'}</b>
-              <small>{review.state === 'done' ? 'Faite' : review.state === 'ready' ? 'À faire' : review.stage ? `Après les leçons ${chapter.level ? 'du niveau' : 'du cours'}` : 'Après les leçons de l’épisode'}</small>
+              <b>{review.stage ? stageReview(content, chapter.level) : 'Révision de l’épisode'}</b>
+              <small>{review.state === 'done' ? 'Faite' : review.state === 'ready' ? 'À faire' : review.stage ? `Après les leçons ${course.stages ? 'de l’étape' : chapter.level ? 'du niveau' : 'du cours'}` : 'Après les leçons de l’épisode'}</small>
             </div>
             {review.state === 'ready' && (
               <div className="detail"><button type="button" className="primary" onClick={() => app.begin(content, checkpointSession(content, app.attempts, chapter.id))}>Réviser</button></div>

@@ -1,3 +1,6 @@
 export * from './check.ts'
 export * from './notation.ts'
+export * from './squares.ts'
 export * from './line.ts'
+export * from './facts.ts'
+export * from './punishment.ts'

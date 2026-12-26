@@ -90,6 +90,7 @@ Proposé (P36). Le plateau en bois du club (`packages/ui/src/Board.tsx`, `pieces
 | Pièce choisie | Case jaune et cadre sombre |
 | Coup possible | Point sombre, ou anneau autour d’une pièce à prendre |
 | Échec | Case rouge et double anneau |
+| Case touchée | Case jaune et anneau. Oubliée : anneau en pointillé. En trop : croix rouge sombre |
 
 - **Toute flèche a un bord sombre** : sans lui, le jaune disparaît sur les cases claires.
 - Une teinte seule ne suffit jamais : elle va avec une flèche, un cadre ou un anneau.

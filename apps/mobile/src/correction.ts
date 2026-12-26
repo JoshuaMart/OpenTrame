@@ -1,4 +1,4 @@
-import { frenchLine, judge, toBoardMove } from '@opentrame/chess'
+import { frenchLine, judge, squaresOf, toBoardMove } from '@opentrame/chess'
 import type { Step } from '@opentrame/schema'
 
 export interface Correction {
@@ -30,6 +30,10 @@ export function correctionOf(step: Step, answer: string): Correction | null {
     if (!line) return null
     const right = line.options.find((o) => o.correct)!
     return { question: line.prompt, given, expected: right.text, why: (line.options.find((o) => o.text === given) ?? right).feedback, foreign: true }
+  }
+  if (step.type === 'chess-squares') {
+    const expected = squaresOf(step).join(' ')
+    return { question: step.prompt, given, expected, why: given === expected ? step.success : step.hint, foreign: false }
   }
   if (step.type === 'chess-line') {
     const played = given?.split(' ') ?? []

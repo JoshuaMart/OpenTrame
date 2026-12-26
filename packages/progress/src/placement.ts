@@ -53,7 +53,10 @@ export function nextQuestion(content: CourseContent, answers: readonly Placement
 
 export interface PlacementResult {
   skills: { id: string; verdict: Verdict }[]
-  /** First failed skill, or else the first one that was not tested. Null if everything is passed. */
+  /**
+   * First failed skill, or else the first one that was not tested. Null if everything is passed.
+   * In a course with stages, not before the stage of the last passed skill: someone who finds forks can move the pieces.
+   */
   start: string | null
 }
 
@@ -63,5 +66,8 @@ export function placementResult({ course }: CourseContent, answers: readonly Pla
     /* Stopped after one right answer: not enough to say anything. */
     return { id: s.id, verdict: v === 'started' ? ('untested' as const) : v }
   })
-  return { skills, start: (skills.find((s) => s.verdict === 'failed') ?? skills.find((s) => s.verdict === 'untested'))?.id ?? null }
+  const passed = course.skills.findLast((s) => skills.some((v) => v.id === s.id && v.verdict === 'passed'))?.stage
+  const early = new Set(course.stages && passed ? course.stages.slice(0, course.stages.findIndex((s) => s.id === passed)).map((s) => s.id) : [])
+  const later = skills.filter((s) => !early.has(course.skills.find((k) => k.id === s.id)!.stage ?? ''))
+  return { skills, start: (skills.find((s) => s.verdict === 'failed') ?? later.find((s) => s.verdict === 'untested'))?.id ?? null }
 }

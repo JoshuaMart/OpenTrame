@@ -1,6 +1,7 @@
 import type { Issue, Lesson, ParsedFile, StepOf } from '@opentrame/schema'
 import { Chess } from 'chess.js'
 import { frenchLine, frenchSan, playUci, toUci } from './notation.ts'
+import { squaresOf } from './squares.ts'
 
 type Report = ParsedFile<Lesson>['issue']
 type Line = StepOf<'chess-line'>
@@ -62,6 +63,47 @@ function open(fen: string): Chess | string {
   }
 }
 
+/** Every legal move that applies a rule. `safe` has no rule: the engine decides. */
+export function movesFor(game: Chess, goal: Exclude<Line['goal'], 'mate' | 'material' | 'safe'>): string[] {
+  return game
+    .moves({ verbose: true })
+    .filter((m) => {
+      if (goal === 'capture') return m.isCapture() || m.isEnPassant()
+      if (goal === 'castle') return m.isKingsideCastle() || m.isQueensideCastle()
+      if (goal === 'promote') return m.promotion === 'q'
+      if (goal === 'en-passant') return m.isEnPassant()
+      return /[+#]$/.test(m.san)
+    })
+    .map(toUci)
+}
+
+/** A safe move is close to the best one. Between the two limits, nobody could say if it is right. */
+const SAFE = 80
+
+async function checkRule(step: Line, game: Chess, path: (string | number)[], report: Report, analyse: Analyse): Promise<Issue[]> {
+  const move = step.moves[0]!
+  const given = [move.play, ...move.also]
+  const name = (uci: string) => frenchLine(step.fen, [uci])
+  const legal = game.moves({ verbose: true }).map(toUci)
+  const unknown = given.filter((m) => !legal.includes(m))
+  if (unknown.length) return [report([...path, 'also'], `coup impossible ici : ${unknown.join(', ')}`)]
+  let right: string[]
+  if (step.goal === 'safe') {
+    /* Beyond five points, more or less changes nothing: the game is won, or lost. */
+    const all = (await analyse(step.fen, legal.length)).map((c) => ({ ...c, score: Math.max(-500, Math.min(500, c.score)) }))
+    const best = all[0]!.score
+    const doubtful = all.filter((c) => best - c.score > SAFE && best - c.score < MIN_GAP).map((c) => c.move)
+    if (doubtful.length) return [report([...path, 'play'], `ni sûr ni vraiment mauvais : ${doubtful.map(name).join(', ')}. Changer la position`)]
+    right = all.filter((c) => best - c.score <= SAFE).map((c) => c.move)
+  } else right = movesFor(game, step.goal as 'check')
+  const missing = right.filter((m) => !given.includes(m))
+  const extra = given.filter((m) => !right.includes(m))
+  const issues: Issue[] = []
+  if (missing.length) issues.push(report([...path, 'also'], `ces coups sont justes aussi : ${missing.map((m) => `${name(m)} (${m})`).join(', ')}`))
+  if (extra.length) issues.push(report([...path, 'also'], `ces coups ne sont pas justes : ${extra.map(name).join(', ')}`))
+  return issues
+}
+
 async function checkLine(step: Line, base: (string | number)[], report: Report, analyse: Analyse): Promise<Issue[]> {
   const issues: Issue[] = []
   const game = open(step.fen)
@@ -87,6 +129,8 @@ async function checkLine(step: Line, base: (string | number)[], report: Report, 
       }),
     )
 
+    for (const uci of move.also) if (seen.has(uci)) issues.push(report([...path, 'mistakes'], `${uci} est aussi dans also`))
+    if (step.goal !== 'mate' && step.goal !== 'material') return [...issues, ...(await checkRule(step, game, path, report, analyse))]
     if (!legal.has(move.play)) return [...issues, report([...path, 'play'], `${move.play} est un coup impossible ici`)]
     const name = (uci: string) => frenchLine(fen, [uci])
     if (step.goal === 'mate') {
@@ -119,6 +163,12 @@ export async function checkChess(lesson: Lesson, report: Report, analyse: Analys
   for (const [i, step] of lesson.steps.entries()) {
     const base = ['steps', i]
     if (step.type === 'chess-line') issues.push(...(await checkLine(step, base, report, analyse)))
+    if (step.type === 'chess-squares') {
+      const game = open(step.fen)
+      if (typeof game === 'string') issues.push(report([...base, 'fen'], `position impossible (${game})`))
+      else if (step.square && !game.get(step.square as Parameters<Chess['get']>[0])) issues.push(report([...base, 'square'], `il n’y a pas de pièce en ${step.square}`))
+      else if (!squaresOf(step).length) issues.push(report([...base, 'ask'], 'il n’y a aucune case à toucher'))
+    }
     if (step.type === 'chess-explanation') {
       const game = open(step.fen)
       if (typeof game === 'string') issues.push(report([...base, 'fen'], `position impossible (${game})`))
@@ -146,7 +196,7 @@ export async function chessFacts(step: Line, analyse: Analyse): Promise<string[]
     out.push(`Coup ${i + 1}, solution ${frenchLine(fen, [move.play])}`)
     for (const m of game.moves({ verbose: true })) {
       const uci = toUci(m)
-      if (uci === move.play) continue
+      if (uci === move.play || move.also.includes(uci)) continue
       const start = material(game, player)
       game.move(m)
       let fact = game.isCheckmate() ? 'mat' : game.isDraw() ? 'partie nulle' : ''

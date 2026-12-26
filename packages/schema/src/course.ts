@@ -9,6 +9,7 @@ const flag = z.enum(['true', 'false'], 'écrire true ou false').transform((v) =>
 const integer = z.string().regex(/^\d+$/, 'écrire un nombre entier').transform(Number)
 const version = z.literal('1', 'la version du format est 1').transform(() => 1 as const)
 const colour = z.string().regex(/^#[0-9a-f]{6}$/i, 'écrire une couleur comme "#5c1a49", entre guillemets')
+const square = z.string().regex(/^[a-h][1-8]$/, 'écrire une case, comme e4')
 const uci = z.string().regex(/^[a-h][1-8][a-h][1-8][qrbn]?$/, 'écrire un coup avec ses deux cases, comme e3e8')
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const
@@ -20,6 +21,8 @@ const skill = z.strictObject({
   title: text,
   theme: id,
   level: z.enum(LEVELS, 'écrire A1, A2, B1 ou B2').optional(),
+  /** In a course with `stages`, the one this skill belongs to. */
+  stage: id.optional(),
   /** Skills to know before this one. */
   requires: z.array(id).default([]),
   /** Close items of the CEFR-J Grammar Profile. A reference for the level, not a proof. */
@@ -40,6 +43,8 @@ const courseBase = {
   goal: text,
   colors: z.strictObject({ background: colour, line: colour, text: colour, lineOnWhite: colour }),
   themes: z.array(z.strictObject({ id, title: text })).min(1),
+  /** For a subject without a scale such as A1 to B2. In order. `text` says what one can do at the end. */
+  stages: z.array(z.strictObject({ id, title: text, text })).min(2).optional(),
   /** The order is the order of the course. */
   skills: z.array(skill).min(1),
 }
@@ -142,18 +147,42 @@ const chessExplanation = z.strictObject({
   arrows: z.array(uci).optional(),
 })
 
+/** What a single move has to do, when a rule is learnt. Several moves can be right: the check compares them with the rules. */
+export const RULES = ['capture', 'check', 'castle', 'promote', 'en-passant', 'safe'] as const
+
+/** Squares to touch. The answer is computed from the position, never written. */
+const chessSquares = z
+  .strictObject({
+    id,
+    type: z.literal('chess-squares'),
+    prompt: text,
+    fen: text,
+    /** `reach`: where the piece on `square` can go. `defenders`: the pieces that protect it. `hanging`: attacked pieces of `side` that nothing protects. */
+    ask: z.enum(['reach', 'defenders', 'hanging']),
+    square: square.optional(),
+    side: z.enum(['w', 'b']).optional(),
+    hint: text,
+    success: text,
+  })
+  .superRefine((step, ctx) => {
+    if (step.ask === 'hanging' ? !step.side || step.square : !step.square || step.side)
+      ctx.addIssue({ code: 'custom', path: ['ask'], message: step.ask === 'hanging' ? 'hanging demande side, et pas square' : `${step.ask} demande square, et pas side` })
+  })
+
 const chessLine = z
   .strictObject({
     id,
     type: z.literal('chess-line'),
     prompt: text,
     fen: text,
-    goal: z.enum(['mate', 'material']),
+    goal: z.enum(['mate', 'material', ...RULES]),
     hints: z.array(text).max(2),
     moves: z
       .array(
         z.strictObject({
           play: uci,
+          /** Other right moves, for a rule. */
+          also: z.array(uci).default([]),
           mistakes: z.array(z.strictObject({ moves: z.array(uci).min(1), feedback: text })).default([]),
           /** Shown after any other wrong move, so it must be true for all of them. */
           fallback: text,
@@ -166,7 +195,10 @@ const chessLine = z
     success: text,
   })
   .superRefine((step, ctx) => {
+    const rule = step.goal !== 'mate' && step.goal !== 'material'
+    if (rule && step.moves.length > 1) ctx.addIssue({ code: 'custom', path: ['moves'], message: `${step.goal} se joue en un seul coup` })
     step.moves.forEach((move, i) => {
+      if (!rule && move.also.length) ctx.addIssue({ code: 'custom', path: ['moves', i, 'also'], message: `also ne sert pas avec ${step.goal}` })
       const last = i === step.moves.length - 1
       if (!last && !move.reply)
         ctx.addIssue({ code: 'custom', path: ['moves', i], message: 'il manque reply, la réponse de l’adversaire' })
@@ -177,7 +209,7 @@ const chessLine = z
     })
   })
 
-export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, chessExplanation, chessLine])
+export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, chessExplanation, chessSquares, chessLine])
 
 export const lessonSchema = z
   .strictObject({
@@ -203,5 +235,5 @@ export type Lesson = z.output<typeof lessonSchema>
 export type Step = z.output<typeof stepSchema>
 export type StepOf<T extends Step['type']> = Extract<Step, { type: T }>
 
-const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'chess-line']
+const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'chess-squares', 'chess-line']
 export const isExercise = (step: Step) => EXERCISES.includes(step.type)

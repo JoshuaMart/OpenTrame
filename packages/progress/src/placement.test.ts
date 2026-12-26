@@ -117,6 +117,6 @@ test('importing keeps what is on the device', () => {
   assert.deepEqual(merged.profile, { followed: ['d', 'c'], active: 'd', starts: { c: 'b' }, ratings: [], focus: {}, chapter: {} })
 })
 test('any other file is refused', () => {
-  for (const text of ['', 'bonjour', '{}', '[]', '{"format":"opentrame-progress","version":2,"attempts":[],"profile":{}}', writeBackup([{ at: 'hier' } as Attempt], profile)])
+  for (const text of ['', 'bonjour', '{}', '[]', '{"format":"opentrame-progress","version":3,"attempts":[],"profile":{"followed":[],"active":null,"starts":{}}}', writeBackup([{ at: 'hier' } as Attempt], profile)])
     assert.equal(readBackup(text), null)
 })

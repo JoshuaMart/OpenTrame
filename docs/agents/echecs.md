@@ -35,18 +35,48 @@ Exemple complet : `content/courses/chess-fr/lessons/back-rank.yaml`.
 
 - L’élève joue le camp qui a le trait dans la FEN.
 - Dans l’application, la réponse adverse n’est dessinée que si elle mate ou gagne du matériel à coup sûr (`punishment`, sans moteur).
-- `goal` vaut `mate` ou `material`. Il décide du contrôle appliqué.
+- `goal` décide du contrôle appliqué :
+
+| `goal` | Un coup est juste s’il… |
+|---|---|
+| `mate`, `material` | est le seul bon coup, voir [Contrôles](#controles) |
+| `capture`, `check`, `castle`, `promote`, `en-passant` | applique cette règle |
+| `safe` | garde la partie : à 0,8 pion au plus du meilleur coup |
+
+- Avec une règle ou `safe`, plusieurs coups peuvent convenir. `play` en donne un, `also` donne **tous les autres**. Le contrôle refuse un oubli. L’exercice n’a alors qu’un coup.
 - **Chaque coup a ses propres explications.** Une explication vraie au premier coup est souvent fausse au deuxième.
 - `fallback` s’affiche après tout mauvais coup sans explication propre. Il doit être vrai pour tous. Une phrase sur la position **avant** le coup convient presque toujours.
+
+## Cases à toucher
+
+```yaml
+- id: king-squares
+  type: chess-squares
+  prompt: Votre roi ne peut pas aller sur une case attaquée. Touchez toutes les cases où il peut aller.
+  fen: 4k3/8/8/8/8/3r4/8/4K3 w - - 0 1
+  ask: reach
+  square: e1
+  hint: La tour noire garde toute la colonne d.
+  success: En d1 et en d2, la tour pourrait prendre votre roi.
+```
+
+| `ask` | Cases attendues | Avec |
+|---|---|---|
+| `reach` | Où peut aller la pièce de `square` | `square` |
+| `defenders` | Les pièces qui protègent celle de `square` | `square` |
+| `hanging` | Les pièces de `side` attaquées et sans protection | `side` |
+
+**La réponse n’est jamais écrite dans le cours :** `squaresOf` la calcule depuis les règles, dans l’application et dans le contrôle.
 
 ## Contrôles
 
 1. La position est valide et tous les coups cités sont légaux.
 2. `mate` : recherche complète, sans moteur. Le mat est forcé contre toute défense, et aucun autre coup ne mate aussi vite.
 3. `material` : Stockfish place la solution en tête, avec au moins 1,5 pion d’avance sur le deuxième coup, et l’élève gagne du matériel.
-4. **La vérité des textes n’est pas contrôlée.** Lancer `pnpm run courses:facts <leçon>` et comparer chaque phrase aux faits avant de l’écrire.
+4. Règles et `safe` : `play` et `also` donnent exactement les coups justes. Pour `safe`, un coup entre 0,8 et 1,5 pion du meilleur est douteux, et la position est refusée. Au-delà de cinq pions d’écart, plus rien ne compte : la partie est gagnée ou perdue.
+5. **La vérité des textes n’est pas contrôlée.** Lancer `pnpm run courses:facts <leçon>` et comparer chaque phrase aux faits avant de l’écrire.
 
-Le point 4 vient d’une erreur réelle : trois maquettes disaient que la dame était prise « sans rien en échange » en e5, e6 et e7. Les Blancs pouvaient reprendre, et en e5 c’était un échange de dames.
+Le point 5 vient d’une erreur réelle : trois maquettes disaient que la dame était prise « sans rien en échange » en e5, e6 et e7. Les Blancs pouvaient reprendre, et en e5 c’était un échange de dames.
 
 Le point 3 évite un exercice injuste : si un camp gagne déjà largement, plusieurs coups se valent. Choisir des positions équilibrées. Trois positions sur six ont été remplacées pour cette raison.
 
@@ -55,6 +85,9 @@ Erreurs trouvées à la relecture, à éviter :
 - « Vous avez une pièce de plus » après une prise : compter les pièces des deux camps, l’élève pouvait partir avec une pièce de moins.
 - « Une pièce clouée ne peut pas bouger » : vrai pour un cavalier. Une dame, une tour ou un fou peut glisser le long du clouage.
 - Un schéma d’explication qui montre déjà le mat de l’exercice suivant.
+- Une règle vraie dans la position, écrite comme une règle générale (« celui qui doit jouer cède la place »).
+- « Votre fou garde f7 » dans un `fallback` : l’élève vient peut-être de bouger ce fou. Écrire « gardait ».
+- « À droite du plateau » : le plateau est retourné quand on joue les Noirs. Nommer la colonne.
 
 ## Puzzles Lichess
 
@@ -69,6 +102,17 @@ Source : [database.lichess.org](https://database.lichess.org/#puzzles), licence 
 - Noter l’origine en commentaire dans la leçon : `# Position : Lichess, puzzle 2ybBI, licence CC0`.
 - Une solution de Lichess peut continuer après le gain. Couper la ligne au coup qui prend la pièce.
 - Ces puzzles n’ont pas d’explication. Il faut l’écrire et la faire relire.
+
+## Banque de problèmes
+
+`content/problems/chess-fr.json`, 792 problèmes de Lichess (CC0), pour les séries (D34). **Fichier produit par `pnpm run courses:problems` : ne pas le modifier à la main.** Forme : `packages/schema/src/problem.ts`.
+
+- Chaque problème appartient à une notion du cours, et ne sort qu’une fois cette notion vue.
+- 14 problèmes par notion et par tranche de 100 points, de 400 à 1 200, quand Lichess en a assez. Il en manque sous 600 pour les pièces en prise, et sous 700 pour les clouages.
+- `-end` dans l’identifiant : seul le dernier coup d’un problème plus long est gardé. Sa difficulté de 300 est **supposée** (`guessed`), car Lichess n’a rien sous 399.
+- **Les phrases ne sont pas dans le fichier.** `packages/chess/src/facts.ts` les construit depuis la position : pièce non protégée, fourchette, clouage, couloir. Si le fait n’est pas prouvé par les règles, `successFact` renvoie `null` et le problème est écarté.
+- Une erreur dans `facts.ts` rend fausses des dizaines d’explications. Ajouter un cas dans `facts.test.ts` avant de changer une phrase.
+- La commande lit les 26 premiers Mo, partage les contrôles entre plusieurs fils, et prend environ deux minutes.
 
 ## Bibliothèques
 

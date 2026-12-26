@@ -27,7 +27,7 @@ export function Progress({ app }: { app: AppState }) {
   const reviews = dueReviews(content, app.attempts, app.day)
 
   /* A skill failed at the quick test and never taught gets a lesson, not a review. */
-  const met = new Set(app.attempts.filter((a) => a.courseId === course.id && (a.source !== 'placement' || a.correct)).map((a) => a.skillId))
+  const met = new Set(app.attempts.filter((a) => a.courseId === course.id && a.source !== 'problem' && (a.source !== 'placement' || a.correct)).map((a) => a.skillId))
   const days = new Map<string, string[]>()
   for (const skill of course.skills) {
     const { due } = progress.get(skill.id)!

@@ -1,4 +1,4 @@
-import { isExercise, type Course, type Lesson, type Level } from '@opentrame/schema'
+import { isExercise, type Course, type Lesson, type Level, type Problem } from '@opentrame/schema'
 import { dayNumber, dayOf, type Attempt } from './attempt.ts'
 import { chapterOf, chaptersOf, type Chapter } from './chapters.ts'
 import { checkpointSession } from './path.ts'
@@ -10,6 +10,8 @@ export interface CourseContent {
   lessons: Lesson[]
   /** Skills that have no lesson yet, by level. They are not in `course`. */
   planned?: Partial<Record<Level, number>>
+  /** Positions to solve alone, next to the lessons. */
+  problems?: readonly Problem[]
 }
 
 const REVIEW_SIZE = 3
@@ -42,7 +44,8 @@ export interface Activity {
   reason: Reason
 }
 
-export const attemptsOf = (attempts: readonly Attempt[], courseId: string) => attempts.filter((a) => a.courseId === courseId)
+/** Answers that count for the skills. Problems have their own calculation: they never make a skill mastered, nor fragile. */
+export const attemptsOf = (attempts: readonly Attempt[], courseId: string) => attempts.filter((a) => a.courseId === courseId && a.source !== 'problem')
 
 export function courseProgress({ course }: CourseContent, attempts: readonly Attempt[]): Map<string, SkillProgress> {
   const own = attemptsOf(attempts, course.id)
@@ -162,7 +165,10 @@ export function nextSession(content: CourseContent, attempts: readonly Attempt[]
   })
   /* The rest follows the chapters, from the one of the start. Inside it, the order stays: a dialogue needs its rules. */
   const chapters = chaptersOf(content)
-  const from = Math.max(0, chapters.findIndex((c) => start !== undefined && c.skills.includes(start)))
+  /* No start chosen: from the stage of the first lesson done. Lessons added before it later must not send the learner back to the rules. */
+  const first = start === undefined && course.stages ? attemptsOf(attempts, course.id).toSorted((a, b) => Date.parse(a.at) - Date.parse(b.at))[0] : undefined
+  const begun = first && chapterOf(content, first.skillId)?.level
+  const from = Math.max(0, chapters.findIndex((c) => (begun ? c.level === begun : start !== undefined && c.skills.includes(start))))
   const now = chapter === undefined ? undefined : chapterOf(content, chapter)
   const current = now?.skills ?? []
   /** The lessons of a chapter, then its review. */

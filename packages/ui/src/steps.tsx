@@ -1,4 +1,4 @@
-import { judge, position, toBoardMove, type BoardMove, type Outcome } from '@opentrame/chess'
+import { judge, position, squaresOf, toBoardMove, type BoardMove, type Outcome } from '@opentrame/chess'
 import type { Step, StepOf } from '@opentrame/schema'
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { Board, MoveMark, type BoardTrace } from './Board.tsx'
@@ -231,11 +231,12 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
 }
 
 /** A position to look at, with arrows. Nothing can be played. */
-export function ChessPosition({ fen, arrows }: { fen: string; arrows: readonly string[] }) {
+export function ChessPosition({ fen, arrows, side = 'w' }: { fen: string; arrows: readonly string[]; side?: 'w' | 'b' }) {
   const { cells, checked } = useMemo(() => position(fen), [fen])
   return (
     <Board
       cells={cells}
+      side={side}
       turn={null}
       targetsFrom={() => []}
       onMove={() => {}}
@@ -253,6 +254,59 @@ const ChessExplanation = ({ step, nextLabel, onNext }: StepProps<StepOf<'chess-e
     <Next label={nextLabel} onNext={onNext} />
   </>
 )
+
+const EMPTY: ReadonlySet<string> = new Set()
+
+/** Squares to touch, then one check: the rules give the answer. */
+function ChessSquares({ step, nextLabel, exam, staging, onAnswer, onNext }: StepProps<StepOf<'chess-squares'>>) {
+  const right = useMemo(() => squaresOf(step), [step])
+  const { cells, checked } = useMemo(() => position(step.fen), [step.fen])
+  const [marks, setMarks] = useState<ReadonlySet<string>>(EMPTY)
+  const [verdict, setVerdict] = useState<'right' | 'wrong' | null>(null)
+  const [tries, setTries] = useState(0)
+  const missed = right.filter((s) => !marks.has(s))
+  const extra = [...marks].filter((s) => !(right as string[]).includes(s)).toSorted()
+  const answer = () => {
+    const correct = !missed.length && !extra.length
+    onAnswer({ answer: [...right.filter((s) => marks.has(s)), ...extra].join(' '), correct, assisted: false, retry: tries > 0 })
+    if (exam) return onNext()
+    setTries(tries + 1)
+    setVerdict(correct ? 'right' : 'wrong')
+  }
+  const wrong = verdict === 'wrong'
+  return (
+    <>
+      <p>{step.prompt}</p>
+      <Board
+        cells={cells}
+        turn={null}
+        targetsFrom={() => []}
+        onMove={() => {}}
+        checked={checked}
+        marks={marks as ReadonlySet<never>}
+        missed={wrong ? missed : []}
+        extra={wrong ? (extra as never[]) : []}
+        onMark={verdict ? undefined : (s) => setMarks((all) => new Set(all.has(s) ? [...all].filter((o) => o !== s) : [...all, s]))}
+      />
+      {verdict ? (
+        <Verdict
+          key={tries}
+          staging={staging}
+          mark={wrong ? '✕' : '✓'}
+          title={wrong ? 'Pas tout à fait' : 'C’est ça'}
+          action={wrong ? <Next label="Réessayer" onNext={() => { setMarks(EMPTY); setVerdict(null) }} /> : <Next label={nextLabel} onNext={onNext} />}
+        >
+          {wrong ? `${[missed.length && `${missed.length > 1 ? 'Oubliées' : 'Oubliée'} : ${missed.join(', ')}.`, extra.length && `En trop : ${extra.join(', ')}.`].filter(Boolean).join(' ')} ${step.hint}` : step.success}
+        </Verdict>
+      ) : (
+        <>
+          <p className="muted" role="status">{marks.size ? `${marks.size} ${marks.size > 1 ? 'cases touchées' : 'case touchée'}` : 'Touchez une case pour la choisir. Touchez-la encore pour l’enlever.'}</p>
+          <button type="button" className="primary" disabled={!marks.size} onClick={answer}>Vérifier</button>
+        </>
+      )}
+    </>
+  )
+}
 
 const REPLY_MS = 1100
 
@@ -394,6 +448,7 @@ const VIEWS: { [T in Step['type']]: ComponentType<StepProps<StepOf<T>>> } = {
   'gap-choice': GapChoice,
   dialogue: Dialogue,
   'chess-explanation': ChessExplanation,
+  'chess-squares': ChessSquares,
   'chess-line': ChessLine,
 }
 

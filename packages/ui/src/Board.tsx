@@ -22,6 +22,12 @@ interface Props {
   lastMove?: BoardMove | null
   checked?: Square | null
   traces?: BoardTrace[]
+  /** Squares touched by the learner. With `onMark`, touching marks instead of playing. */
+  marks?: ReadonlySet<Square>
+  onMark?: ((square: Square) => void) | undefined
+  /** After the answer: squares forgotten, and squares that were wrong. */
+  missed?: readonly Square[]
+  extra?: readonly Square[]
   /** Side at the bottom. */
   side?: Color
 }
@@ -37,6 +43,7 @@ interface SquareProps {
   target: boolean
   last: boolean
   checked: boolean
+  mark: 'marked' | 'missed' | 'extra' | null
   focusable: boolean
 }
 
@@ -49,6 +56,7 @@ const BoardSquare = memo(function BoardSquare(p: SquareProps) {
     p.checked && 'en échec',
     p.last && 'dernier coup',
     p.target && 'coup possible',
+    p.mark && { marked: 'choisie', missed: 'oubliée', extra: 'en trop' }[p.mark],
   ]
   const classes = [
     'square',
@@ -58,6 +66,7 @@ const BoardSquare = memo(function BoardSquare(p: SquareProps) {
     p.target && (p.cell ? 'capture' : 'target'),
     p.last && 'last',
     p.checked && 'checked',
+    p.mark,
   ]
   return (
     <button
@@ -66,7 +75,7 @@ const BoardSquare = memo(function BoardSquare(p: SquareProps) {
       data-index={p.index}
       tabIndex={p.focusable ? 0 : -1}
       aria-label={label.filter(Boolean).join(', ')}
-      aria-pressed={p.selected}
+      aria-pressed={p.selected || p.mark === 'marked'}
     >
       {p.showRank && <i className="rank">{name[1]}</i>}
       {p.showFile && <i className="file">{name[0]}</i>}
@@ -75,7 +84,7 @@ const BoardSquare = memo(function BoardSquare(p: SquareProps) {
   )
 })
 
-export function Board({ cells, turn, targetsFrom, onMove, lastMove, checked, traces = [], side = 'w' }: Props) {
+export function Board({ cells, turn, targetsFrom, onMove, lastMove, checked, traces = [], side = 'w', marks, onMark, missed = [], extra = [] }: Props) {
   const board = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState<Square | null>(null)
   const [focus, setFocus] = useState(indexOf(side === 'w' ? 'e2' : 'e7'))
@@ -100,6 +109,7 @@ export function Board({ cells, turn, targetsFrom, onMove, lastMove, checked, tra
   const tap = (index: number) => {
     const square = SQUARES[index]!
     setFocus(index)
+    if (onMark) return onMark(square)
     if (selected && tryMove(selected, square)) return
     setSelected(isOwn(square) && square !== selected ? square : null)
   }
@@ -182,7 +192,7 @@ export function Board({ cells, turn, targetsFrom, onMove, lastMove, checked, tra
         ref={board}
         className="board"
         role="group"
-        aria-label="Échiquier. Touchez une pièce, puis sa case d’arrivée."
+        aria-label={onMark ? 'Échiquier. Touchez les cases demandées.' : 'Échiquier. Touchez une pièce, puis sa case d’arrivée.'}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -210,6 +220,7 @@ export function Board({ cells, turn, targetsFrom, onMove, lastMove, checked, tra
               target={targets.includes(square)}
               last={square === lastMove?.from || square === lastMove?.to}
               checked={square === checked}
+              mark={missed.includes(square) ? 'missed' : extra.includes(square) ? 'extra' : marks?.has(square) ? 'marked' : null}
               focusable={index === focus}
             />
           )

@@ -23,7 +23,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D15 | 2026-12-26 | Essayer Capacitor avec une petite application avant de construire le reste | P12 reste proposé : l’essai sur téléphone décide |
 | D16 | 2026-12-26 | Application mobile avec React, Vite et Capacitor | [Essai](./choix-mobile#resultats-sur-telephone) concluant sur le téléphone du mainteneur. Remplace P12 |
 | D17 | 2026-12-26 | Format des cours : fichiers YAML dans le dépôt, valeurs lues comme du texte, explications propres à chaque coup aux échecs, champ `ai: true` | Validé après l’écriture de sept leçons. Remplace P5, P15, P16 et P17 |
-| D18 | 2026-12-26 | Cours d’échecs de départ limité à 500–800 Elo | Trois notions ne mènent pas à 1800. L’objectif du projet reste 1800. Remplace P18 |
+| D18 | 2026-12-26 | **Remplacé par D33.** Cours d’échecs de départ limité à 500–800 Elo | Trois notions ne mènent pas à 1800. L’objectif du projet reste 1800. Remplace P18 |
 | D19 | 2026-12-26 | Code sous AGPL-3.0 (`AGPL-3.0-only`) | Une version modifiée proposée en ligne reste libre. Répond à O1 |
 | D20 | 2026-12-26 | Cours, dans `content/`, sous CC BY-SA 4.0 | Réutilisables si l’auteur est cité et le partage conservé. Répond à O2 |
 | D21 | 2026-12-26 | Elo saisi à la main, avec son site et sa cadence | L’application n’invente aucun chiffre. Répond à O4 |
@@ -38,6 +38,8 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D30 | 2026-12-26 | La présentation explique l’application en plusieurs écrans avant de demander un cours. Le choix se fait avec deux bannières horizontales, visibles ensemble | Demande du mainteneur, qui a jugé D29 « nul ». Le nombre d’écrans (cinq), leur contenu et « Revoir la présentation » dans Réglages sont des choix de l’agent |
 | D31 | 2026-12-26 | Chaque leçon a un niveau, et le parcours suit ces niveaux, avec des révisions | Idée du mainteneur, qui a validé la proposition : étapes A1, A2, B1, une étape « 500 à 800 Elo » aux échecs, une révision par épisode et une par étape, un seul chemin. Il a accepté d’afficher les niveaux avant la relecture d’un professeur, comme estimation. Les règles de calcul sont en P34 |
 | D32 | 2026-12-26 | Style « Grand décor » : la scène remplit le haut de l’écran, et le lieu colore l’application. Newsreader et Figtree, icônes Phosphor, réglages réorganisés. Le fond bleu nuit de D26 ne sert plus que sans lieu | Choisi parmi trois, essayés sur les vrais écrans. L’interface était jugée « cheap » et « grossière », avec des icônes « bof » et des réglages « vraiment bof ». Personnages, parcours et leçons de D26 à D31 restent |
+| D33 | 2026-12-26 | Le cours d’échecs va de 0 à 800, en quatre étapes, à partir des règles. Remplace D18 | Idée du mainteneur, qui a validé le plan après une recherche. L’objectif du projet reste 1800. Contenu des étapes en P37 |
+| D34 | 2026-12-26 | Problèmes d’échecs facultatifs, adaptés au niveau, en plus des leçons et des révisions | Même demande : des problèmes qui font progresser sans frustrer. Règles d’une série en P38 |
 
 ## Proposé
 
@@ -79,11 +81,11 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P34 | Niveau d’un épisode : celui de sa notion la plus haute. La révision d’étape remplace celle du dernier épisode. Rien n’est enregistré, tout vient des réponses. Voir [étapes](./progression#etapes-par-niveau) et [révisions](./progression#revisions-du-parcours) | Découper les épisodes pour ne garder qu’un niveau dans chacun : les dialogues perdraient leurs règles. Un champ dans la progression : à migrer et à sauvegarder |
 | P35 | Icône de l’application et écran de démarrage : une bulle avec un trait qui monte. Voir [design](./design-trace#icone-de-l-application-et-demarrage) | L’icône par défaut de Capacitor, qui était encore là |
 | P36 | Échiquier en bois, comme celui du club, avec des pièces pleines et des flèches jaunes. Voir [design](./design-trace#echiquier) | Le plateau bleu pâle à flèches violettes, qui ne ressemblait plus au reste. Un plateau coloré selon le lieu : les cases changeraient d’une leçon à l’autre |
-| P37 | Cours d’échecs de 0 à 800, en quatre étapes. Changerait D18. Voir [recherche](./recherche-echecs#le-parcours) | Garder 500 à 800 : le cours suppose que l’on sait déjà jouer |
-| P38 | Séries de six problèmes facultatives, environ trois réussites sur quatre, un seul « Défi » au-dessus du niveau. Voir [problèmes](./recherche-echecs#les-problemes) | Tout un peu au-dessus du niveau : deux échecs sur trois dans la simulation |
-| P39 | Explications des problèmes construites depuis des faits vérifiés par le code | Des centaines d’explications à écrire, ou l’IA |
+| P37 | Contenu des quatre étapes d’échecs (D33) : 15 notions, 32 leçons. Une étape a un nom, pas un Elo. Voir [parcours](./recherche-echecs#le-parcours) | Nommer les étapes « 0 à 400 », « 400 à 600 » : rien ne le mesure |
+| P38 | Règles des problèmes (D34) : séries de six, environ trois réussites sur quatre, un seul « Défi » au-dessus du niveau. Voir [problèmes](./recherche-echecs#les-problemes) | Tout un peu au-dessus du niveau : deux échecs sur trois dans la simulation |
+| P39 | Explications des problèmes construites depuis des faits vérifiés par le code. Voir [banque](./echecs#banque-de-problemes) | Des centaines d’explications à écrire, ou l’IA |
 
-P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 et D32. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. P37 à P39 viennent d’une recherche demandée par le mainteneur, sans code. Ils restent « Proposé » jusqu’à son essai sur téléphone.
+P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 à D34. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 
 ## Ouvert
 

@@ -1,6 +1,6 @@
 # Format des cours
 
-**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (soixante-quatre depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
+**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (quatre-vingt-six depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
 
 ## Où sont les choses
 
@@ -20,7 +20,8 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 | `pnpm run courses:check` | Contrôle tous les cours, avec le fichier et la ligne de chaque erreur |
 | `pnpm run courses:facts back-rank` | Liste la meilleure réponse à chaque mauvais coup d’une leçon d’échecs |
 | `pnpm run courses:puzzles fork 12 900 14` | Propose des positions de Lichess, voir [Échecs](./echecs#puzzles-lichess) |
-| `pnpm run check` | Types, tests et cours. **À lancer avant tout commit** |
+| `pnpm run courses:problems` | Refait la banque de problèmes, voir [Échecs](./echecs#banque-de-problemes). `--check` la contrôle |
+| `pnpm run check` | Types, tests, cours et problèmes. **À lancer avant tout commit** |
 
 ## Types d’étapes
 
@@ -31,6 +32,7 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 | `dialogue` | Conversation, avec des répliques à choisir | Oui |
 | `chess-explanation` | Texte, position et flèches | Non |
 | `chess-line` | Suite de coups à trouver, voir [Échecs](./echecs#etape-d-echecs) | Oui |
+| `chess-squares` | Cases à toucher sur l’échiquier, voir [Échecs](./echecs#cases-a-toucher) | Oui |
 
 `timeline` et `tense` sont facultatifs et vont ensemble. Ils dessinent la frise. Elle ne convient qu’à une **période** : ne pas l’utiliser pour un moment ponctuel comme *yesterday*.
 
@@ -53,6 +55,7 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 - `level` est une estimation de l’auteur. L’application l’affiche et s’en sert pour ordonner le parcours (D31) : elle dit que c’est une estimation, et qu’aucun professeur ne l’a vérifiée. Un niveau trop bas place la leçon trop tôt.
 - `cefrj` cite des formes proches du CEFR-J Grammar Profile. Ses niveaux disent où une forme **apparaît**, pas quand elle est maîtrisée. Garder la citation en tête de liste : c’est la condition d’utilisation.
 - Les chapitres de l’application viennent de `requires` et des leçons avec un `dialogue`, voir [Chapitres](./progression#chapitres). Un `requires` oublié envoie la règle dans un épisode à part, à la fin de son niveau.
+- **`stages`** remplace `level` pour un cours sans niveaux du CECR, comme les échecs : une liste d’étapes (`id`, `title`, `text`), puis `stage` sur **chaque** notion. Les notions suivent l’ordre des étapes. `level` et `stages` ne vont pas ensemble. `text` dit ce que l’on sait faire, jamais un Elo.
 - L’identifiant d’un thème ne change jamais non plus : les priorités y sont attachées.
 
 ## Règles non évidentes
