@@ -1,0 +1,91 @@
+schema: 1
+id: bought-took-came
+title: "Buy, bought : les verbes à part"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-forms
+    type: explanation
+    text: "Au passé, beaucoup de verbes courants ne prennent pas -ed. Vous avez déjà vu go, went et
+      have, had. Il n’y a pas de règle : on les apprend par deux, à voix haute."
+    examples:
+      - text: My brother went to the market.
+        translation: Mon frère est allé au marché.
+      - text: We had a good weekend.
+        translation: Nous avons passé un bon week-end.
+
+  - id: common-pasts
+    type: words
+    text: "Dites chaque paire à voix haute : le verbe, puis son passé."
+    words:
+      - text: buy, bought
+        translation: acheter
+      - text: take, took
+        translation: prendre
+      - text: come, came
+        translation: venir
+      - text: make, made
+        translation: faire, fabriquer
+      - text: say, said
+        translation: dire
+        note: Said se prononce « sèd ».
+      - text: leave, left
+        translation: partir
+      - text: think, thought
+        translation: penser
+      - text: find, found
+        translation: trouver
+
+  - id: bought-a-phone
+    type: gap-choice
+    before: I
+    after: a new phone last week.
+    translation: J’ai acheté un nouveau téléphone la semaine dernière.
+    options:
+      - text: buyed
+        feedback: Buy ne prend pas -ed. Son passé, c’est bought.
+      - text: bought
+        correct: true
+        feedback: Buy, bought.
+      - text: have bought
+        feedback: "Last week dit quand c’est arrivé, donc pas de have : I bought."
+
+  - id: took-a-taxi
+    type: gap-choice
+    before: We
+    after: a taxi last night.
+    translation: Nous avons pris un taxi hier soir.
+    options:
+      - text: took
+        correct: true
+        feedback: Take, took.
+      - text: taked
+        feedback: Take ne prend pas -ed. Son passé, c’est took.
+      - text: take
+        feedback: "Take est au présent. Hier soir, last night, demande le passé : took."
+
+  - id: back-to-the-verb
+    type: explanation
+    text: Après did ou didn’t, on reprend le verbe tout simple. Did porte déjà le passé, une fois
+      suffit.
+    examples:
+      - text: Did you find your keys?
+        translation: Vous avez trouvé vos clés ?
+      - text: She didn’t come.
+        translation: Elle n’est pas venue.
+
+  - id: did-not-take
+    type: gap-choice
+    before: I didn’t
+    after: the bus this morning.
+    translation: Je n’ai pas pris le bus ce matin.
+    options:
+      - text: took
+        feedback: "Didn’t est déjà au passé. Le verbe reste tout simple : I didn’t take."
+      - text: taken
+        feedback: Taken va avec have. Après didn’t, dites take.
+      - text: take
+        correct: true
+        feedback: Didn’t dit le passé, take ne bouge pas.

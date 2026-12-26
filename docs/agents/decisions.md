@@ -89,6 +89,8 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P40 | Extension Android maison pour la voix, choix automatique d’une voix britannique puis américaine, jamais de voix en ligne. Voir [la voix](./choix-mobile#la-voix) | `@capacitor-community/text-to-speech` : il présente comme disponibles des voix non téléchargées, et ne répond pas après un arrêt |
 | P41 | Étape `words` : une liste de mots, puis des questions construites par l’application. Voir [Mots](./format-cours#mots) | Écrire chaque question en `gap-choice` : trois fois plus de texte à relire. Un état par mot : le calcul des révisions se fait par notion |
 | P42 | Quatre situations A1 (famille, journée, logement, pharmacie), pour se servir des bases et des mots | Sans elles, les bases iraient dans des épisodes A2, qui en ont besoin, ou dans des épisodes sans dialogue |
+| P46 | Neuf autres leçons d’anglais, choisies par l’[audit](./audit-cours) : nombres et prix, verbes, ville, vêtements, météo, verbes irréguliers (deux), noms que l’on ne compte pas, *I work* ou *I’m working* | Commencer par *should* ou le superlatif : ils ne bloquent aucune autre leçon |
+| P47 | Une notion d’échecs de plus, « Enfilades et attaques à la découverte », dans « Gagner du matériel ». Précise P37 : 16 notions, 33 leçons | Deux notions et deux épisodes, pour deux idées proches |
 
 P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 à D34. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 

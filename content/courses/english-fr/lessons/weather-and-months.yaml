@@ -1,0 +1,89 @@
+schema: 1
+id: weather-and-months
+title: La météo et les mois
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: weather
+    type: words
+    text: Au Royaume-Uni et en Irlande, on parle beaucoup du temps qu’il fait.
+    words:
+      - text: sun
+        translation: le soleil
+      - text: rain
+        translation: la pluie
+      - text: snow
+        translation: la neige
+      - text: wind
+        translation: le vent
+      - text: cloud
+        translation: le nuage
+      - text: hot
+        translation: chaud
+      - text: cold
+        translation: froid
+        note: Avec un petit mot devant, a cold, c’est un rhume.
+
+  - id: months
+    type: words
+    text: "Comme les jours, les mois prennent une majuscule. September, October, November et
+      December se devinent : voici les autres."
+    words:
+      - text: January
+        translation: janvier
+      - text: February
+        translation: février
+      - text: March
+        translation: mars
+      - text: April
+        translation: avril
+      - text: May
+        translation: mai
+      - text: June
+        translation: juin
+      - text: July
+        translation: juillet
+      - text: August
+        translation: août
+
+  - id: it-is-cold
+    type: explanation
+    text: "« Il fait froid » devient it’s cold : c’est be, pas « faire ». Pour une date, les
+      Britanniques disent on the third of May, et les Américains plutôt on May third. Le nombre
+      finit souvent par -th : the tenth."
+    examples:
+      - text: It’s raining.
+        translation: Il pleut.
+      - text: My birthday is on the tenth of June.
+        translation: Mon anniversaire est le 10 juin.
+
+  - id: it-is-hot
+    type: gap-choice
+    before: It
+    after: very hot in July.
+    translation: Il fait très chaud en juillet.
+    options:
+      - text: makes
+        feedback: "« Il fait » ne se traduit pas mot à mot. Pour le temps qu’il fait, c’est be : it is
+          very hot."
+      - text: has
+        feedback: "Pour la chaleur, c’est be, comme pour I’m hot : it is very hot."
+      - text: is
+        correct: true
+        feedback: Le temps qu’il fait se dit avec be.
+
+  - id: on-the-date
+    type: gap-choice
+    before: We’re leaving
+    after: the third of August.
+    translation: Nous partons le 3 août.
+    options:
+      - text: on
+        correct: true
+        feedback: "Une date, c’est un jour précis : on."
+      - text: in
+        feedback: In va avec le mois tout seul, in August. Avec le jour, c’est on the third of August.
+      - text: at
+        feedback: At, c’est pour l’heure. Avec une date, dites on the third of August.

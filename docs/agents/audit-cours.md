@@ -1,0 +1,68 @@
+# Audit des cours
+
+Fait le 26 décembre 2026 par un agent, à la demande du mainteneur : « identifier les creux et ajouter ce qu’il manque. Notamment les exercices d’écoute ». Les 108 leçons présentes ont été lues (76 d’anglais, 32 d’échecs) : textes, exemples, dialogues, questions et réponses proposées. **Les explications de chaque mauvaise réponse et les indices n’ont pas été relus.** Aucun professeur ni aucun joueur n’a participé.
+
+Lecteur visé : un adulte francophone qui débute ou reprend l’anglais, et un joueur de 0 à 800.
+
+## Creux, par utilité
+
+« Constaté » : visible dans les fichiers. « Supposé » : avis de l’agent, sans mesure.
+
+| N° | Creux | Appui | Réponse |
+|---|---|---|---|
+| 1 | **Aucun exercice d’écoute en anglais.** Le bouton « Écouter » lit, mais rien ne demande de comprendre | Constaté | **En cours** |
+| 2 | **Nombres incomplets et prix absents.** 14, 16, 17, 19, 60, 70 et les nombres comme 75 manquaient, alors que des dialogues demandent un prix | Constaté | **Fait :** `more-numbers` |
+| 3 | **Vocabulaire courant absent.** Des verbes comme *write* ou *put*, dix mois sur douze, le métro, l’avion, la plupart des vêtements. 93 mots en listes | Constaté | **Fait en partie :** 5 notions touchées, 84 entrées. Reste le n° 7 |
+| 4 | **Notion utilisée avant sa leçon.** Le present perfect demande les participes (*been*, *seen*), et `irregular-verbs` était vide | Constaté | **Fait :** `bought-took-came`, `done-seen-been` |
+| 5 | **Même problème pour *much / many*** : `countable-nouns`, sa notion préalable, était vide. *Informations* et *advices* sont des fautes fréquentes de francophones | Constaté, puis supposé | **Fait :** `can-you-count-it` |
+| 6 | **Rien sur *I work* ou *I’m working*.** Les deux temps ont une leçon, mais rien ne les oppose | Constaté | **Fait :** `usually-or-now` |
+| 7 | **Adjectifs de tous les jours** : *easy, difficult, busy, dirty, full, empty, wrong*. 17 sur les 43 cherchés sont absents | Constaté | À écrire, en premier |
+| 8 | **Aucun exercice de parole** | Constaté | Voir [ci-dessous](#l-exercice-de-parole) |
+| 9 | ***Should***, puis *like + -ing*, le superlatif, *who / which / that* : prévus, sans leçon. 15 notions A2 dans ce cas | Constaté. L’ordre est supposé | À écrire. *Should* a besoin d’une situation (conseiller un ami), sinon il part dans un épisode à part |
+| 10 | **Peu d’exercices par règle.** Trois en général : les mêmes phrases reviennent en révision, et on peut les retenir sans comprendre | Constaté. L’effet est supposé | À faire, par de nouvelles leçons et non par des étapes ajoutées, voir [Ajouter à un cours suivi](./format-cours#ajouter-a-un-cours-suivi) |
+| 11 | **Pas de lecture d’un vrai texte** : message, affiche, courriel. Aucune question de compréhension écrite | Constaté | Type d’étape à concevoir |
+| 12 | **Pas d’écriture libre** | Constaté | Demande de corriger une réponse ouverte (O6). Hors de portée sans IA, sauf réponses très courtes |
+| 13 | **Urgences et formalités** : accident, police, adresse, courriel, mot de passe | Constaté | Une situation A2 |
+| 14 | ***I’d like*, *this / that* et la nourriture arrivent en A2**, car leur épisode est A2. On finit donc A1 sans savoir commander | Constaté | Choix à soumettre : un premier café en A1 |
+| 15 | **B1 et B2 presque vides** : 2 notions prêtes sur 43, puis 0 sur 20 | Constaté | Après A2 (D24) |
+
+Le niveau des notions n’a pas été revu : il demande un professeur.
+
+### Marches trop hautes
+
+- L’épisode 1 demande d’épeler son nom sans avoir appris les lettres. La leçon d’écoute de cet épisode les expliquera.
+- *What do you do?* et *Do you have any pets?* viennent avant les leçons sur *do* et *any*. L’élève n’a qu’à les reconnaître, et une explication précède la première. Rien changé.
+- La gare de King’s Cross vendait un billet pour Cambridge, puis le train partait pour York. La suite racontée relie maintenant les deux voyages.
+
+## Échecs
+
+Le parcours est cohérent jusqu’à 800, et chaque règle précède son usage. Creux trouvés :
+
+| N° | Creux | Appui | Réponse |
+|---|---|---|---|
+| 1 | **Enfilade et attaque à la découverte absentes**, alors que clouage et fourchette y sont | Constaté. Leur utilité avant 800 est supposée | **Fait :** `skewer-and-discovery`, 3 exercices |
+| 2 | **Mater avec dame et roi depuis le milieu du plateau.** `lone-king` ne montre que la fin, à un ou deux coups | Constaté | À écrire. Presque tous les coups gagnent : ni `mate` ni `safe` ne convient, il faut un nouvel objectif |
+| 3 | **Autres parties nulles** : répétition, cinquante coups, matériel insuffisant | Constaté | À écrire. Se dit en une explication, mais aucun exercice actuel ne le vérifie |
+| 4 | **Peu d’exercices pour « Supprimer un défenseur »** (4) et « Roi et pion » (4) | Constaté | Les problèmes compensent en partie |
+| 5 | **Pas de partie à jouer, ni à analyser** | Constaté | Hors du cours, voir [Recherche échecs](./recherche-echecs#ordre-suivi) |
+
+La notion « Enfilades et attaques à la découverte » n’a pas de [problèmes](./echecs#banque-de-problemes) dans la banque : il faudrait la refaire avec le réseau.
+
+## L’exercice de parole
+
+Non construit. Deux formes, de la plus simple à la plus risquée :
+
+1. **Répéter et se réécouter.** Le modèle, puis sa propre voix, l’un après l’autre. Il faut l’autorisation du micro et un enregistrement gardé seulement le temps de l’exercice. Rien n’est noté : la réponse serait `assisted`.
+2. **Dire une réponse, et vérifier les mots reconnus.** Il faut la reconnaissance vocale d’Android, donc une extension maison (voir [Contre ce choix](./choix-mobile#contre-ce-choix)).
+
+Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
+
+- la reconnaissance marche **sans réseau** et sans envoyer la voix à un serveur ;
+- elle comprend un accent français, sinon une bonne phrase est refusée. Une phrase non reconnue ne doit jamais compter comme une faute ;
+- 20 démarrages et arrêts, un refus d’autorisation, un lieu bruyant.
+
+Elle dirait si l’on est **compris**, pas si l’on prononce bien. L’application ne devrait pas promettre plus.
+
+## Comment refaire cet audit
+
+Le vocabulaire a été cherché dans tous les textes anglais du cours, à partir d’une liste d’environ 315 mots courants écrite par l’agent. **Ce n’est pas une liste officielle.**

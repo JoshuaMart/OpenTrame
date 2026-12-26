@@ -1,0 +1,91 @@
+schema: 1
+id: done-seen-been
+title: "La troisième forme : done, seen, been"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: third-form
+    type: explanation
+    text: "Après have, il faut une troisième forme, le participe passé. Souvent, c’est la même que
+      la deuxième : buy, bought, bought. Pour quelques verbes très courants, elle change
+      encore."
+    examples:
+      - text: I have bought the tickets.
+        translation: J’ai acheté les billets.
+      - text: I have seen this film.
+        translation: J’ai vu ce film.
+
+  - id: three-forms
+    type: words
+    text: Toujours à voix haute, par trois cette fois.
+    words:
+      - text: be, was, been
+        translation: être
+      - text: do, did, done
+        translation: faire
+      - text: see, saw, seen
+        translation: voir
+      - text: eat, ate, eaten
+        translation: manger
+      - text: take, took, taken
+        translation: prendre
+      - text: give, gave, given
+        translation: donner
+      - text: write, wrote, written
+        translation: écrire
+      - text: know, knew, known
+        translation: savoir, connaître
+
+  - id: seen-the-sea
+    type: gap-choice
+    before: They have never
+    after: the sea.
+    translation: Ils n’ont jamais vu la mer.
+    options:
+      - text: saw
+        feedback: "Saw s’emploie tout seul : they saw. Après have, c’est seen."
+      - text: seen
+        correct: true
+        feedback: "See, saw, seen : après have, la troisième forme."
+      - text: see
+        feedback: "Après have, le verbe change de forme : see, saw, seen."
+
+  - id: given-the-number
+    type: gap-choice
+    before: He has
+    after: me his number.
+    translation: Il m’a donné son numéro.
+    options:
+      - text: given
+        correct: true
+        feedback: "Give, gave, given : après has, la troisième forme."
+      - text: gave
+        feedback: "Gave s’emploie tout seul : he gave me. Après has, c’est given."
+      - text: give
+        feedback: "Après has, le verbe change de forme : give, gave, given."
+
+  - id: been-or-gone
+    type: explanation
+    text: Go en a deux. Gone, la personne est partie, et n’est pas revenue. Been, elle y est allée,
+      puis elle est rentrée.
+    examples:
+      - text: Paul has gone to London.
+        translation: Paul est parti à Londres. Il y est encore.
+      - text: Paul has been to London.
+        translation: Paul est déjà allé à Londres. Il est revenu.
+
+  - id: been-to-spain
+    type: gap-choice
+    before: My parents have
+    after: to Spain three times.
+    translation: Mes parents sont allés trois fois en Espagne.
+    options:
+      - text: went
+        feedback: "Went s’emploie tout seul : they went. Après have, dites been."
+      - text: were
+        feedback: "Were s’emploie tout seul : they were. Après have, dites been."
+      - text: been
+        correct: true
+        feedback: "Ils y sont allés, et ils en sont revenus : been."

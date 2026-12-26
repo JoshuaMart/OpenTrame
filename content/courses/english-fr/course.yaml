@@ -226,7 +226,7 @@ skills:
     title: Nombres
     theme: words
     level: A1
-    lessons: [numbers]
+    lessons: [numbers, more-numbers]
   - id: words-family
     title: Famille
     theme: words
@@ -258,6 +258,26 @@ skills:
     theme: words
     level: A1
     lessons: [food-words]
+  - id: words-verbs
+    title: Verbes de tous les jours
+    theme: words
+    level: A1
+    lessons: [everyday-verbs]
+  - id: words-town
+    title: Ville et transports
+    theme: words
+    level: A1
+    lessons: [town-words]
+  - id: words-clothes
+    title: Vêtements et couleurs
+    theme: words
+    level: A1
+    lessons: [clothes-and-colours]
+  - id: words-weather
+    title: Météo et mois
+    theme: words
+    level: A1
+    lessons: [weather-and-months]
   - id: family-photos
     title: Présenter sa famille
     theme: situations
@@ -268,7 +288,7 @@ skills:
     title: Raconter sa journée
     theme: situations
     level: A1
-    requires: [words-time, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors]
+    requires: [words-time, words-verbs, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors]
     lessons: [talk-about-your-day]
   - id: find-a-flat
     title: Visiter un logement
@@ -286,7 +306,7 @@ skills:
     title: Demander son chemin, prendre le train
     theme: situations
     level: A1
-    requires: [questions-do, question-words, place-prepositions, time-prepositions, imperative]
+    requires: [words-town, questions-do, question-words, place-prepositions, time-prepositions, imperative]
     lessons: [ask-the-way, at-the-station, on-the-train]
 
   # A2
@@ -295,7 +315,7 @@ skills:
     theme: present
     level: A2
     requires: [present-simple, present-continuous]
-    lessons: []
+    lessons: [usually-or-now]
   - id: past-simple
     title: Prétérit
     theme: past
@@ -308,7 +328,7 @@ skills:
     theme: past
     level: A2
     requires: [past-simple]
-    lessons: []
+    lessons: [bought-took-came, done-seen-been]
   - id: past-questions
     title: Questions et négations avec did
     theme: past
@@ -393,7 +413,7 @@ skills:
     theme: nouns
     level: A2
     requires: [plurals]
-    lessons: []
+    lessons: [can-you-count-it]
   - id: much-many
     title: Much, many, a lot of
     theme: nouns
@@ -451,13 +471,13 @@ skills:
     title: Faire des achats
     theme: situations
     level: A2
-    requires: [this-that, much-many, comparatives]
+    requires: [words-clothes, this-that, much-many, comparatives]
     lessons: [at-the-clothes-shop, at-the-market, compare-and-choose, take-it-back]
   - id: weekend-and-plans
     title: Raconter son week-end, ses projets
     theme: situations
     level: A2
-    requires: [past-simple, past-questions, going-to, will]
+    requires: [words-weather, past-simple, past-questions, going-to, will]
     lessons: [talk-about-the-weekend, ask-about-a-trip, talk-about-plans, make-plans-together]
   - id: superlatives
     title: Superlatif
