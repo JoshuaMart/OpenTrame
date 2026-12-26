@@ -19,6 +19,11 @@ test('real mistakes are found, at the right word', () => {
 })
 test('a sentence said badly on purpose is well judged when the mistake is heard', () => {
   const item = { good: 'I live here.', wrong: 'I leave here.' }
-  assert.equal(judge(item, 'I leave here'), true); assert.equal(judge(item, 'I live here'), false); assert.equal(judge(item, ''), false)
-  assert.equal(judge({ good: 'I live here.' }, 'I live here'), true); assert.equal(judge({ good: 'I live here.' }, 'I leave here'), false)
+  assert.equal(judge(item, ['I leave here']), true); assert.equal(judge(item, ['I live here']), false); assert.equal(judge(item, ['']), false)
+  assert.equal(judge({ good: 'I live here.' }, ['I live here']), true); assert.equal(judge({ good: 'I live here.' }, ['I leave here']), false)
+})
+test('one right proposal is enough', () => {
+  const item = { good: 'We have three children.' }
+  assert.equal(judge(item, ['We have free children', 'We have three children']), true); assert.equal(judge(item, ['We have free children']), false)
+  assert.equal(judge({ ...item, wrong: 'We have tree children.' }, ['We have tree children', 'We have three children']), false); assert.equal(judge(item, []), false)
 })

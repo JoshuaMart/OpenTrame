@@ -63,7 +63,7 @@
 </details>
 
 <script type="module">
-import { compare, judge } from './match.js'
+import { compare, judge, understood } from './match.js'
 const ITEMS = [
   { good: 'I’d like a tea, please.', fr: 'Je voudrais un thé, s’il vous plaît.' },
   { good: 'Which platform is it?', fr: 'C’est quel quai ?' },
@@ -92,6 +92,7 @@ window.heard = (type, e) => {
   if (awaited[type]) { const done = awaited[type]; delete awaited[type]; done(e) }
   if (type === 'download') return downloading(e)
   if (!turn || e.id !== turn.id) return
+  turn.quiet = false
   if (type === 'results' || type === 'error') { const t = turn; turn = null; t.done({ type, ...e, ready: t.ready }) }
   else { if (type === 'ready') turn.ready = e.ms; turn.on?.(type, e) }
 }
@@ -99,7 +100,14 @@ let serial = 0
 /** Resolves with the results or the error. `begin` starts the recognition with the new identifier. */
 function ask(begin, on) {
   turn?.done({ type: 'left' })
-  return new Promise((done) => { turn = { id: `${++serial}`, done, on }; begin(turn.id) })
+  return new Promise((done) => {
+    const id = `${++serial}`
+    /* The phone has its own limits. These are for when it says nothing at all: the screen must never stay stuck. */
+    const lost = () => { if (turn?.id === id) { native.cancel(); window.heard('error', { id, code: -1 }) } }
+    const limits = [setTimeout(() => turn?.quiet && lost(), 16000), setTimeout(lost, 40000)]
+    turn = { id, on, quiet: true, done: (r) => { limits.forEach(clearTimeout); done(r) } }
+    begin(id)
+  })
 }
 
 /* ---- The language ---- */
@@ -151,7 +159,7 @@ function marks(item, heard) {
   if (item.wrong || compare(item.good, heard).same) return
   $('en').replaceChildren(...compare(item.good, heard).said.flatMap(({ word, heard: ok }) => { const w = document.createElement('span'); w.textContent = word; if (!ok) w.className = 'miss'; return [w, ' '] }))
 }
-const line = (r) => r.type === 'error' ? `erreur ${r.code} ${ERRORS[r.code] ?? ''}` : `« ${r.texts.join(' | ')} » sûreté ${r.scores.join(' ') || '?'} mots ${r.parts.join(' ') || '?'}`
+const line = (r) => r.type === 'error' ? `erreur ${r.code} ${ERRORS[r.code] ?? ''}` : `« ${r.texts.join(' | ')} » sûreté ${r.scores.join(' ') || '?'} mots ${r.parts.join(' ') || '?'}${r.early ? ' (texte reçu avant la fin)' : ''}`
 async function talk() {
   if (turn) { show('think', 'Un instant…'); return native.finish() }
   const item = ITEMS[at], copy = $('copy').checked, s = state()
@@ -164,7 +172,7 @@ async function talk() {
   })
   if (r.type === 'left') return
   tries++
-  const heard = r.texts?.[0] ?? '', right = r.type === 'results' && judge(item, heard)
+  const texts = r.texts ?? [], heard = texts.find((t) => understood(item, [t])) ?? texts[0] ?? '', right = judge(item, texts)
   note(`${at + 1}${item.wrong ? ' (exprès : ' + item.wrong + ')' : ''} essai ${tries}, ${copy ? 'enregistré' : 'direct'}, réseau ${s.network ? 'oui' : 'non'}, avion ${s.plane ? 'oui' : 'non'}, prêt ${r.ready ?? '?'} ms, réponse ${r.wait ?? '?'} ms : ${line(r)} → ${right ? 'juste' : 'faux'}`)
   if (r.type === 'error') return show('idle', r.code === 6 || r.code === 7 ? 'Le téléphone n’a rien compris. Réessayez, ou passez.' : `La reconnaissance n’a pas marché : ${ERRORS[r.code] ?? r.code}.`)
   answers[at] ??= { heard, right }
@@ -201,12 +209,14 @@ $('self').onclick = () => control(async () => {
   note(`contrôle avec la voix du téléphone, réseau ${state().network ? 'oui' : 'non'}`)
   for (const item of ITEMS) {
     const r = await ask((id) => native.listenToVoice(id, lang, item.wrong ?? item.good)); if (r.type === 'left') return note('contrôle interrompu')
-    const right = r.type === 'results' && judge(item, r.texts[0] ?? '')
+    const right = judge(item, r.texts ?? [])
     if (right) item.wrong ? caught++ : good++
     note(`  ${item.wrong ?? item.good} : ${line(r)} → ${right ? 'juste' : 'faux'}`)
   }
   note(`contrôle fini : ${good}/8 comprises, ${caught}/4 erreurs remarquées`)
 })
+/* adb shell am start -n dev.opentrame.hear/.Main --ez self true */
+const remote = () => { if (state().self && lang) $('self').click() }
 $('cycles').onclick = () => control(async () => {
   if (!state().allowed) return note('autorisez d’abord le micro')
   const times = []
@@ -221,6 +231,6 @@ $('cycles').onclick = () => control(async () => {
 /* The app went away: nothing goes on listening. */
 window.leave = () => { const t = turn; turn = null; t?.done({ type: 'left' }); if (!$('card').hidden && busy) { tries = 0; plain(ITEMS[at]); show('idle', 'L’écoute s’est arrêtée.') } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('how').hidden) network() })
-if (native) look(); else $('phone').textContent = 'Cet essai ne marche que sur un téléphone Android.'
+if (native) look().then(remote); else $('phone').textContent = 'Cet essai ne marche que sur un téléphone Android.'
 </script>
 </html>

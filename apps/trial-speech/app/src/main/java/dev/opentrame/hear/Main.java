@@ -88,14 +88,14 @@ public class Main extends Activity {
       .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
       .putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang).putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
       .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName())
-      .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5).putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
+      .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5).putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
       .putExtra(RecognizerIntent.EXTRA_REQUEST_WORD_CONFIDENCE, true);
   }
 
   /** One sentence. Its answers stop counting once it is over: a late one must not land on the next sentence. */
   class Session implements RecognitionListener {
-    final String id; final long start = SystemClock.elapsedRealtime(); long ended; boolean over; double level = -99;
-    ParcelFileDescriptor read; volatile boolean recording; final Runnable late = () -> fail(-1);
+    final String id; final long start = SystemClock.elapsedRealtime(); long ended; volatile boolean over; double level = -99;
+    ParcelFileDescriptor read; volatile boolean recording; List<String> partial = List.of(); final Runnable late = () -> fail(-1);
     Session(String id) { this.id = id; }
     long ms() { return SystemClock.elapsedRealtime() - start; }
     void limit(long ms) { main.removeCallbacks(late); main.postDelayed(late, ms); }
@@ -117,13 +117,19 @@ public class Main extends Activity {
     void feed(ParcelFileDescriptor write, short[] sound) {
       AudioRecord mic = null; ShortBuffer kept = ShortBuffer.allocate(RATE * 15);
       try (OutputStream out = new ParcelFileDescriptor.AutoCloseOutputStream(write)) {
-        if (sound != null) out.write(bytes(sound, sound.length));
+        if (sound != null) {
+          double sum = 0; for (short x : sound) sum += x * (double) x;
+          Log.i(TAG, "file " + sound.length * 1000 / RATE + " ms, level " + Math.round(Math.sqrt(sum / Math.max(1, sound.length))));
+          /* At the pace of a voice: sent all at once, the recognizer answers with an empty text. */
+          int part = RATE / 20; short[] all = new short[RATE / 2 + sound.length + RATE]; System.arraycopy(sound, 0, all, RATE / 2, sound.length);
+          for (int i = 0; i < all.length && !over; i += part) { out.write(bytes(Arrays.copyOfRange(all, i, i + part), part)); SystemClock.sleep(50); }
+        }
         else {
           mic = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, RATE);
           mic.startRecording(); short[] part = new short[RATE / 20];
           while (recording && kept.remaining() >= part.length) { int n = mic.read(part, 0, part.length); if (n <= 0) break; kept.put(part, 0, n); out.write(bytes(part, n)); }
         }
-        if (recording || !over) out.write(new byte[RATE * 2]);
+        if (sound == null && !over) out.write(new byte[RATE * 2]);
       } catch (IOException | RuntimeException e) { Log.i(TAG, "sound no longer read: " + e.getMessage()); }
       finally {
         if (mic != null) { mic.release(); short[] all = Arrays.copyOf(kept.array(), kept.position()); main.post(() -> { if (session == this && all.length > 0) take = all; }); }
@@ -146,18 +152,26 @@ public class Main extends Activity {
     @Override public void onResults(Bundle b) {
       if (over) return;
       close();
-      List<String> texts = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION); float[] scores = b.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES);
+      List<String> texts = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+      /* With a sound of ours, the last answer is empty: the sentence came just before. */
+      boolean early = blank(texts); if (early) texts = partial;
+      float[] scores = b.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES);
       JSONArray sure = new JSONArray(), parts = new JSONArray();
       if (scores != null) for (float f : scores) sure.put(Math.round(f * 100) / 100.0 + "");
       if (Build.VERSION.SDK_INT >= 34) { List<RecognitionPart> p = b.getParcelableArrayList(SpeechRecognizer.RECOGNITION_PARTS, RecognitionPart.class); if (p != null) for (RecognitionPart x : p) parts.put(x.getRawText() + ":" + x.getConfidenceLevel()); }
-      send("results", "id", id, "texts", new JSONArray(texts == null ? List.of() : texts), "scores", sure, "parts", parts, "ms", ms(), "wait", ended == 0 ? -1 : ms() - ended);
+      send("results", "id", id, "texts", new JSONArray(texts.stream().map(String::strip).toList()), "scores", sure, "parts", parts, "early", early, "ms", ms(), "wait", ended == 0 ? -1 : ms() - ended);
     }
     @Override public void onBufferReceived(byte[] b) {}
-    @Override public void onPartialResults(Bundle b) {}
+    @Override public void onPartialResults(Bundle b) {
+      List<String> t = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+      if (!over && !blank(t)) partial = t;
+    }
+    boolean blank(List<String> t) { return t == null || t.isEmpty() || t.get(0).isBlank(); }
     @Override public void onEvent(int type, Bundle b) {}
   }
   static byte[] bytes(short[] s, int n) { ByteBuffer b = ByteBuffer.allocate(n * 2).order(ByteOrder.LITTLE_ENDIAN); b.asShortBuffer().put(s, 0, n); return b.array(); }
-  void cancel() { if (session != null && !session.over) { session.close(); if (recognizer != null) recognizer.cancel(); } }
+  /** Not « cancel »: inside Bridge, that name is the page's own method, which only posts. It once cancelled the sentence that was starting. */
+  void abandon() { if (session != null && !session.over) { session.close(); if (recognizer != null) recognizer.cancel(); } }
   void quiet() { if (player != null) { player.release(); player = null; } if (Boolean.TRUE.equals(ready)) tts.stop(); }
 
   /** A WAV file of the phone's voice, brought to the rate of the recognizer. */
@@ -215,7 +229,7 @@ public class Main extends Activity {
     @JavascriptInterface public String state() throws JSONException {
       ConnectivityManager net = getSystemService(ConnectivityManager.class);
       return new JSONObject().put("available", available()).put("allowed", allowed()).put("network", net.getActiveNetwork() != null)
-        .put("plane", Settings.Global.getInt(getContentResolver(), Settings.Global.AIRPLANE_MODE_ON, 0) == 1).put("android", Build.VERSION.SDK_INT).put("phone", Build.MODEL).toString();
+        .put("plane", Settings.Global.getInt(getContentResolver(), Settings.Global.AIRPLANE_MODE_ON, 0) == 1).put("android", Build.VERSION.SDK_INT).put("phone", Build.MODEL).put("self", getIntent().getBooleanExtra("self", false)).toString();
     }
     @JavascriptInterface public void permit() { main.post(() -> { if (allowed()) send("permit", "ok", true); else { asking = true; requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, 1); } }); }
     @JavascriptInterface public void support() {
@@ -240,12 +254,12 @@ public class Main extends Activity {
     }
     /** `copy`: we record, and give the sound to the recognizer. Otherwise it opens the microphone itself. */
     @JavascriptInterface public void listen(String id, String lang, boolean copy) {
-      main.post(() -> { cancel(); quiet(); take = null; session = new Session(id); if (allowed()) session.begin(lang, copy, null); else session.fail(9); });
+      main.post(() -> { abandon(); quiet(); take = null; session = new Session(id); if (allowed()) session.begin(lang, copy, null); else session.fail(9); });
     }
     /** The phone's voice says the sentence into a file, without a sound, and the recognizer listens to that file. */
     @JavascriptInterface public void listenToVoice(String id, String lang, String text) {
       main.post(() -> {
-        cancel(); quiet(); take = null; Session s = session = new Session(id); s.limit(15000);
+        abandon(); quiet(); take = null; Session s = session = new Session(id); s.limit(15000);
         withVoice(() -> {
           File f = new File(getCacheDir(), "voice.wav");
           files.put(id, () -> { try { short[] w = sound(f); if (!s.over) s.begin(lang, false, w); } catch (IOException | RuntimeException e) { Log.w(TAG, "wav", e); s.fail(-3); } finally { f.delete(); } });
@@ -254,8 +268,8 @@ public class Main extends Activity {
       });
     }
     @JavascriptInterface public void finish() { main.post(() -> { if (session == null || session.over) return; session.recording = false; session.limit(10000); if (session.read == null && recognizer != null) recognizer.stopListening(); }); }
-    @JavascriptInterface public void cancel() { main.post(Main.this::cancel); }
-    @JavascriptInterface public void forget() { main.post(() -> { cancel(); quiet(); take = null; }); }
+    @JavascriptInterface public void cancel() { main.post(Main.this::abandon); }
+    @JavascriptInterface public void forget() { main.post(() -> { abandon(); quiet(); take = null; }); }
     @JavascriptInterface public boolean hasTake() { return take != null; }
     @JavascriptInterface public void mine() {
       main.post(() -> {
@@ -271,6 +285,6 @@ public class Main extends Activity {
   }
 
   /* The permission window pauses the app too: the page is waiting for its answer. */
-  @Override protected void onPause() { super.onPause(); if (asking) return; cancel(); quiet(); web.evaluateJavascript("window.leave && leave()", null); }
-  @Override protected void onDestroy() { cancel(); quiet(); drop(); if (tts != null) tts.shutdown(); web.destroy(); web = null; super.onDestroy(); }
+  @Override protected void onPause() { super.onPause(); if (asking) return; abandon(); quiet(); web.evaluateJavascript("window.leave && leave()", null); }
+  @Override protected void onDestroy() { abandon(); quiet(); drop(); if (tts != null) tts.shutdown(); web.destroy(); web = null; super.onDestroy(); }
 }

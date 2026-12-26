@@ -44,5 +44,7 @@ export function compare(expected, heard) {
   return { said, extra, same: !extra.length && said.every((w) => w.heard) }
 }
 
-/** `wrong`: said badly on purpose. Then the recognition is right when it hears something else than the good sentence. Hearing nothing is never right. */
-export const judge = (item, heard) => words(heard).length > 0 && compare(item.good, heard).same !== Boolean(item.wrong)
+/** `texts`: what the phone proposes, best first. One right proposal is enough: even a native voice gets « free, three » for « three ». */
+export const understood = (item, texts) => texts.some((t) => compare(item.good, t).same)
+/** `wrong`: said badly on purpose. Then the recognition is right when it does not propose the good sentence. Hearing nothing is never right. */
+export const judge = (item, texts) => texts.some((t) => words(t).length) && understood(item, texts) !== Boolean(item.wrong)

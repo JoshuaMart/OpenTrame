@@ -62,7 +62,7 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 - elle comprend un accent français, sinon une bonne phrase est refusée. Une phrase non reconnue ne doit jamais compter comme une faute ;
 - 20 démarrages et arrêts, un refus d’autorisation, un lieu bruyant.
 
-**L’essai est prêt, pas encore fait** : `apps/trial-speech`, une application séparée, « Essai reconnaissance ». Elle n’utilise que `createOnDeviceSpeechRecognizer` (Android 13 et plus dans l’essai), jamais la version en ligne. À supprimer une fois les mesures notées ici.
+**L’essai est commencé** (contrôle fait, voix du mainteneur et mode avion pas encore) : `apps/trial-speech`, une application séparée, « Essai reconnaissance ». Elle n’utilise que `createOnDeviceSpeechRecognizer` (Android 13 et plus dans l’essai), jamais la version en ligne. À supprimer une fois les mesures notées ici.
 
 - Douze phrases : huit normales, puis quatre avec une erreur faite exprès (*leave* pour *live*, *angry* pour *hungry*, *tree* pour *three*, *work* pour *works*). La reconnaissance peut deviner le bon mot : c’est ce que mesurent ces quatre-là.
 - « Contrôle sans parler » donne à la reconnaissance la voix du téléphone, dans un fichier, sans bruit. S’il échoue, le problème n’est pas l’accent.
@@ -70,6 +70,15 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 - L’application n’a pas l’accès à Internet, mais la reconnaissance tourne dans une autre, qui l’a. La documentation d’Android ne promet pas que le son reste sur le téléphone : **seul un essai en mode avion, Wi-Fi coupé, montre qu’elle s’en passe.**
 - « 9:30 » vaut *half past nine*, et *tee* vaut *tea* : voir `match.js` et son test.
 - `createOnDeviceSpeechRecognizer` est annoncé comme déprécié pour une version future d’Android. À revoir avant de l’utiliser dans les leçons.
+
+**Contrôle du 26 décembre 2026**, Galaxy S23 Ultra, Android 17, avec réseau, voix du téléphone donnée par un fichier : 8 phrases comprises sur 8, et 3 erreurs remarquées sur 4. *Tree* est entendu *three* : la reconnaissance devine, elle ne dira donc rien d’un *th* raté. À retenir pour les leçons :
+
+- L’anglais n’est pas installé au départ. `triggerModelDownload` l’a téléchargé en quelques secondes.
+- Avec `EXTRA_AUDIO_SOURCE`, le texte arrive dans `onPartialResults` et **`onResults` est vide** : garder le dernier texte reçu. Le son doit arriver à la vitesse d’une voix : envoyé d’un coup, la réponse était vide. Ces deux points ont été corrigés à la suite, sans être séparés.
+- Accepter une phrase si **une** des propositions convient : même la voix du téléphone donne « free », puis « three ».
+- Dans une classe exposée à la page, une méthode de même nom masque celle de l’activité : `cancel()` annulait la phrase qui démarrait, et l’écran restait sur « Le micro s’ouvre… ».
+
+Relancer ce contrôle sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
 
 Construire : `cd apps/trial-speech && ./gradlew assembleDebug`, avec `ANDROID_HOME`. Tester la comparaison : `node --test apps/trial-speech/test/*.mjs`.
 
