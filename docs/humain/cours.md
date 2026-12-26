@@ -51,6 +51,7 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, chemin et train | Questions, *in / on / at*, impératif, puis quatre dialogues | 8 | 21 |
 | **Anglais**, hôtel et aéroport | *There is*, *can*, *have to*, puis quatre dialogues | 6 | 14 |
 | **Anglais**, café et restaurant | *Some / any*, *would like*, *could you*, puis cinq dialogues | 6 | 14 |
+| **Anglais**, achats | *This / that*, *much / many*, comparatif, puis quatre dialogues | 7 | 16 |
 | **Échecs**, de 500 à 800 Elo | Pièces en prise, mats simples, fourchettes, mat du couloir, clouages | 10 | 28 |
 
 ## Vérifier un cours

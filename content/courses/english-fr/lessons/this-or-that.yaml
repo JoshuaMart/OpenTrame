@@ -1,0 +1,85 @@
+schema: 1
+id: this-or-that
+title: Montrer un objet, près ou loin
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: near-far
+    type: explanation
+    text: This montre une chose proche, et that une chose plus éloignée. Au pluriel, this devient these, et that devient those.
+    examples:
+      - text: This bag is nice.
+        translation: Ce sac est joli.
+      - text: Those houses are old.
+        translation: Ces maisons, là-bas, sont vieilles.
+
+  - id: hold-a-jacket
+    type: gap-choice
+    context: Vous tenez une veste dans les mains.
+    before: I like
+    after: jacket.
+    translation: J’aime bien cette veste.
+    options:
+      - text: these
+        feedback: "These va avec un pluriel. Jacket est au singulier : this."
+      - text: this
+        correct: true
+        feedback: "La veste est toute proche, et jacket est au singulier : this."
+      - text: those
+        feedback: "Those montre plusieurs choses éloignées. Vous tenez une seule veste : this."
+
+  - id: shoes-over-there
+    type: gap-choice
+    context: Vous montrez des chaussures, à l’autre bout du magasin.
+    before: I like
+    after: shoes.
+    translation: J’aime bien ces chaussures, là-bas.
+    options:
+      - text: those
+        correct: true
+        feedback: "Shoes est un pluriel, et les chaussures sont loin : those."
+      - text: that
+        feedback: "Les chaussures sont loin, mais shoes est un pluriel : that devient those."
+      - text: this
+        feedback: This montre une seule chose, toute proche. Ici, on dit those.
+
+  - id: one-ones
+    type: explanation
+    text: Pour ne pas répéter un nom qu’on peut compter, on le remplace par one, ou par ones au pluriel. This one veut dire « celui-ci » ou « celle-ci ».
+    examples:
+      - text: This one is nice.
+        translation: Celui-ci est joli.
+      - text: I like the red ones.
+        translation: J’aime bien les rouges.
+
+  - id: that-bag
+    type: gap-choice
+    context: Vous montrez un sac derrière la vendeuse.
+    before: How much is
+    after: "?"
+    translation: Combien coûte celui-là ?
+    options:
+      - text: the that one
+        feedback: On ne met pas the devant that.
+      - text: that ones
+        feedback: "Vous montrez un seul sac : one, sans -s."
+      - text: that one
+        correct: true
+        feedback: That one montre un seul objet, plus éloigné.
+
+  - id: blue-shoes
+    type: gap-choice
+    context: Vous essayez des chaussures.
+    before: The blue
+    after: are too small.
+    translation: Les bleues sont trop petites.
+    options:
+      - text: one
+        feedback: "One remplace un singulier. Ici, on parle de chaussures : ones."
+      - text: ones
+        correct: true
+        feedback: Ones remplace shoes, un pluriel.
+      - text: them
+        feedback: Them ne s’emploie pas après un adjectif. Pour ne pas répéter shoes, on dit ones.

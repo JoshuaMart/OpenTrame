@@ -1,0 +1,72 @@
+schema: 1
+id: take-it-back
+title: Rapporter un article
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: return-words
+    type: explanation
+    text: Receipt veut dire « ticket de caisse », et refund « remboursement ». Pour un appareil, work veut dire « marcher », « fonctionner ».
+    examples:
+      - text: Does this lamp work?
+        translation: Cette lampe marche ?
+      - text: Keep your receipt.
+        translation: Gardez votre ticket de caisse.
+
+  - id: broken-charger
+    type: dialogue
+    context: Vous rapportez un chargeur de téléphone dans un magasin, à Londres. Il ne marche pas.
+    lines:
+      - speaker: Vendeuse
+        text: Hello. How can I help?
+        translation: Bonjour. Je peux vous aider ?
+      - prompt: Montrez le chargeur, et dites qu’il ne marche pas.
+        options:
+          - text: Hello. This charger doesn’t walk.
+            feedback: Walk veut dire « marcher à pied ». Pour un appareil, on dit work.
+          - text: Hello. This charger don’t work.
+            feedback: "This charger correspond à it : don’t devient doesn’t."
+          - text: Hello. This charger doesn’t work.
+            correct: true
+            feedback: "Work veut dire « fonctionner », et this charger correspond à it : doesn’t."
+      - speaker: Vendeuse
+        text: Oh, I’m sorry. Do you have the receipt?
+        translation: Oh, je suis désolée. Vous avez le ticket de caisse ?
+      - prompt: Dites oui, et tendez le ticket.
+        options:
+          - text: Yes, here it is.
+            correct: true
+            feedback: Here it is veut dire « le voici ». It se place avant is.
+          - text: Yes, here is it.
+            feedback: "It se place avant is : here it is."
+          - text: Yes, there is it.
+            feedback: "En tendant un objet, on dit here, et it se place avant is : here it is."
+      - speaker: Vendeuse
+        text: Thank you. We have a better charger, if you like.
+        translation: Merci. Nous avons un meilleur chargeur, si vous voulez.
+      - prompt: Demandez s’il est plus cher.
+        options:
+          - text: Does it more expensive?
+            feedback: "Expensive est un adjectif : la question se fait avec be, is it."
+          - text: Is it more expensive?
+            correct: true
+            feedback: La question commence par is, et more se place devant expensive.
+          - text: Is it more expensive than?
+            feedback: "Than introduit ce qu’on compare. Ici, il n’y a rien après : on s’arrête à expensive."
+      - speaker: Vendeuse
+        text: Yes, it’s £5 more. Or I can give you a refund.
+        translation: Oui, il coûte 5 livres de plus. Ou je peux vous rembourser.
+      - prompt: Choisissez le remboursement.
+        options:
+          - text: I’d like refund, please.
+            feedback: "Il manque l’article : a refund."
+          - text: I’d like to refund, please.
+            feedback: "To refund veut dire « rembourser » : c’est le magasin qui rembourse. Vous demandez a refund."
+          - text: I’d like a refund, please.
+            correct: true
+            feedback: A refund veut dire « un remboursement ».
+      - speaker: Vendeuse
+        text: No problem. Here’s your money. Have a good day!
+        translation: Pas de problème. Voici votre argent. Bonne journée !

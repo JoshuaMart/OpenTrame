@@ -1,0 +1,72 @@
+schema: 1
+id: at-the-clothes-shop
+title: Dans un magasin de vêtements
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: clothes-words
+    type: explanation
+    text: Size veut dire « taille ». Jumper veut dire « pull », et aux États-Unis, on dit sweater. It fits veut dire « c’est la bonne taille ». Au moment d’acheter, on dit I’ll take, « je prends ».
+    examples:
+      - text: What size are you?
+        translation: Quelle taille faites-vous ?
+      - text: I’ll take these shoes.
+        translation: Je prends ces chaussures.
+
+  - id: another-size
+    type: dialogue
+    context: Vous essayez un pull dans un magasin, à Leeds. Il est trop petit.
+    lines:
+      - speaker: Vendeuse
+        text: Hi. Is the jumper OK?
+        translation: Bonjour. Le pull vous va ?
+      - prompt: Dites qu’il est trop petit, et demandez une taille au-dessus.
+        options:
+          - text: No, he’s too small. Do you have a bigger one?
+            feedback: "Un pull est un objet : on utilise it, pas he."
+          - text: No, it’s too small. Do you have a more big one?
+            feedback: "Big est un adjectif court : bigger."
+          - text: No, it’s too small. Do you have a bigger one?
+            correct: true
+            feedback: Bigger veut dire « plus grand », et one remplace jumper.
+      - speaker: Vendeuse
+        text: Let me check. Yes, we have it in blue or in grey.
+        translation: Je vais voir. Oui, nous l’avons en bleu ou en gris.
+      - prompt: Choisissez le bleu.
+        options:
+          - text: The blue one, please.
+            correct: true
+            feedback: One remplace jumper, et l’adjectif se place devant.
+          - text: The one blue, please.
+            feedback: "L’adjectif se place devant one : the blue one."
+          - text: The blue ones, please.
+            feedback: "Vous voulez un seul pull : one, sans -s."
+      - speaker: Vendeuse
+        text: Here you are. Would you like to try it on?
+        translation: Voilà. Vous voulez l’essayer ?
+      - prompt: "Vous l’essayez : c’est la bonne taille. Dites-le, et demandez le prix."
+        options:
+          - text: It fits. How many is it?
+            feedback: How many sert à compter des choses. Pour un prix, on dit how much.
+          - text: It fits. How much is it?
+            correct: true
+            feedback: How much is it demande un prix.
+          - text: It fits. How much does it?
+            feedback: "Il manque le verbe cost : how much does it cost? On dit aussi how much is it?"
+      - speaker: Vendeuse
+        text: It’s £35.
+        translation: Il est à 35 livres.
+      - prompt: Dites que vous le prenez.
+        options:
+          - text: OK, I take it.
+            feedback: Pour une décision prise sur le moment, on n’utilise pas le présent simple. On dit I’ll take it.
+          - text: OK, I’ll take him.
+            feedback: "Un pull est un objet : on utilise it, pas him."
+          - text: OK, I’ll take it.
+            correct: true
+            feedback: I’ll take it veut dire « je le prends ».
+      - speaker: Vendeuse
+        text: Great. You can pay here.
+        translation: Parfait. Vous pouvez payer ici.

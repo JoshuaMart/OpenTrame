@@ -1,0 +1,72 @@
+schema: 1
+id: compare-and-choose
+title: Hésiter entre deux articles
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: compare-words
+    type: explanation
+    text: Light veut dire « léger », et strong « solide ». Which one veut dire « lequel » ou « laquelle ».
+    examples:
+      - text: My suitcase is light but strong.
+        translation: Ma valise est légère mais solide.
+      - text: Which one do you want?
+        translation: Lequel voulez-vous ?
+
+  - id: two-backpacks
+    type: dialogue
+    context: Vous cherchez un sac à dos dans un magasin, à Dublin. Vous en avez trouvé deux.
+    lines:
+      - speaker: Vendeur
+        text: They’re both good. The grey one is €60, and the green one is €45.
+        translation: Ils sont bien tous les deux. Le gris est à 60 euros, et le vert à 45.
+      - prompt: Demandez lequel est le plus léger.
+        options:
+          - text: Which one is more light?
+            feedback: "Light est un adjectif court : lighter."
+          - text: Which one is lighter?
+            correct: true
+            feedback: Entre deux objets, « le plus léger » se dit lighter.
+          - text: Which one is lighter than?
+            feedback: "Than introduit ce qu’on compare. Ici, il n’y a rien après : on s’arrête à lighter."
+      - speaker: Vendeur
+        text: The grey one. But the green one is bigger.
+        translation: Le gris. Mais le vert est plus grand.
+      - prompt: Dites que le gris est plus cher que le vert.
+        options:
+          - text: Yes, and the grey one is more expensive than the green one.
+            correct: true
+            feedback: More se place devant un adjectif long, et « que » se dit than.
+          - text: Yes, and the grey one is expensiver than the green one.
+            feedback: "Expensive est un adjectif long : more expensive."
+          - text: Yes, and the grey one is more expensive that the green one.
+            feedback: Pour comparer, « que » se dit than, pas that.
+      - speaker: Vendeur
+        text: That’s true, but the grey one is stronger.
+        translation: C’est vrai, mais le gris est plus solide.
+      - prompt: Dites que vous préférez le vert, parce qu’il est moins cher.
+        options:
+          - text: I prefer the green one. He’s cheaper.
+            feedback: "Un sac est un objet : on utilise it, pas he."
+          - text: I prefer the green one. It’s more cheap.
+            feedback: "Cheap est un adjectif court : cheaper."
+          - text: I prefer the green one. It’s cheaper.
+            correct: true
+            feedback: Cheaper veut dire « moins cher ».
+      - speaker: Vendeur
+        text: No problem. Would you like to try it on?
+        translation: Pas de problème. Vous voulez l’essayer ?
+      - prompt: Dites que ce n’est pas la peine, et que vous le prenez.
+        options:
+          - text: No, thanks. I take it.
+            feedback: Pour une décision prise sur le moment, on dit I’ll take it.
+          - text: No, thanks. I’ll take it.
+            correct: true
+            feedback: I’ll take it veut dire « je le prends ».
+          - text: No, thanks. I’ll take one it.
+            feedback: "One et it ne vont pas ensemble. Le sac est déjà connu : on dit it."
+      - speaker: Vendeur
+        text: Great. That’s €45, please.
+        translation: Parfait. Cela fait 45 euros, s’il vous plaît.

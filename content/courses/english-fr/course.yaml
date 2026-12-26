@@ -3,7 +3,7 @@ id: english-fr
 title: Anglais
 locale: fr
 targetLanguage: en
-description: Se présenter, voyager, commander au restaurant, parler du passé et utiliser les adverbes
+description: Se présenter, voyager, commander au restaurant, faire des achats, parler du passé et utiliser les adverbes
 goal: Se débrouiller au quotidien
 metric: skills
 colors:
@@ -154,7 +154,7 @@ skills:
     level: A1
     requires: [plurals]
     cefrj: [8, 9, 11, 12]
-    lessons: []
+    lessons: [this-or-that]
   - id: possessives
     title: My, your, his, her
     theme: pronouns
@@ -337,7 +337,7 @@ skills:
     level: A2
     requires: [countable-nouns]
     cefrj: [18]
-    lessons: []
+    lessons: [much-or-many]
   - id: possessive-pronouns
     title: Mine, yours, hers
     theme: pronouns
@@ -383,7 +383,13 @@ skills:
     level: A2
     requires: [adjectives]
     cefrj: [38, 39]
-    lessons: []
+    lessons: [cheaper-or-more]
+  - id: shopping
+    title: Faire des achats
+    theme: situations
+    level: A2
+    requires: [this-that, much-many, comparatives]
+    lessons: [at-the-clothes-shop, at-the-market, compare-and-choose, take-it-back]
   - id: superlatives
     title: Superlatif
     theme: comparison

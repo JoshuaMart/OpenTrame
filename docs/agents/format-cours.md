@@ -1,6 +1,6 @@
 # Format des cours
 
-**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (cinquante depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
+**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (cinquante-sept depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
 
 ## Où sont les choses
 

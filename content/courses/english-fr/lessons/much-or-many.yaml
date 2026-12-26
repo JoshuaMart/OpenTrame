@@ -1,0 +1,81 @@
+schema: 1
+id: much-or-many
+title: Beaucoup, combien
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: count-or-not
+    type: explanation
+    text: Many va avec un nom pluriel, qu’on peut compter. Much va avec un nom qu’on ne compte pas à l’unité, comme time ou milk. On les emploie surtout dans les négations et les questions. Dans une phrase affirmative, on dit plutôt a lot of, dans les deux cas.
+    examples:
+      - text: We have a lot of bags.
+        translation: Nous avons beaucoup de sacs.
+      - text: We don’t have much time.
+        translation: Nous n’avons pas beaucoup de temps.
+
+  - id: not-much-money
+    type: gap-choice
+    before: I don’t have
+    after: money.
+    translation: Je n’ai pas beaucoup d’argent.
+    options:
+      - text: many
+        feedback: "Many va avec un pluriel. On ne dit pas « one money, two moneys » : much."
+      - text: much
+        correct: true
+        feedback: "Money ne se compte pas en anglais : much."
+      - text: a lot
+        feedback: "Devant un nom, il manque of : a lot of money."
+
+  - id: not-many-shops
+    type: gap-choice
+    before: There aren’t
+    after: shops here.
+    translation: Il n’y a pas beaucoup de magasins ici.
+    options:
+      - text: many
+        correct: true
+        feedback: "Shops est un pluriel : many."
+      - text: much
+        feedback: "Shops est un pluriel, on peut les compter : many."
+      - text: many of
+        feedback: « Beaucoup de magasins » se dit many shops, sans of.
+
+  - id: how-many-much
+    type: explanation
+    text: « Combien de » se dit how many devant un pluriel, et how much devant un nom qu’on ne compte pas. How much sert aussi à demander un prix. Le verbe be s’accorde alors avec ce qu’on achète.
+    examples:
+      - text: How much milk do you want?
+        translation: Combien de lait voulez-vous ?
+      - text: How much is the bag?
+        translation: Combien coûte le sac ?
+
+  - id: bottles
+    type: gap-choice
+    before: ""
+    after: bottles do you need?
+    translation: De combien de bouteilles avez-vous besoin ?
+    options:
+      - text: How much
+        feedback: "Bottles est un pluriel, on peut les compter : how many."
+      - text: How many of
+        feedback: How many se place juste devant bottles, sans of.
+      - text: How many
+        correct: true
+        feedback: "Bottles est un pluriel : how many."
+
+  - id: price-of-shoes
+    type: gap-choice
+    before: How much
+    after: the shoes?
+    translation: Combien coûtent les chaussures ?
+    options:
+      - text: is
+        feedback: "The shoes est un pluriel : is devient are."
+      - text: are
+        correct: true
+        feedback: "The shoes est un pluriel : are."
+      - text: do
+        feedback: "Do demande un autre verbe : how much do the shoes cost? Ici, on utilise are."
