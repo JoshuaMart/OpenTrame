@@ -13,6 +13,8 @@ const uci = z.string().regex(/^[a-h][1-8][a-h][1-8][qrbn]?$/, 'écrire un coup a
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const
 
+export type Level = (typeof LEVELS)[number]
+
 const skill = z.strictObject({
   id,
   title: text,

@@ -1,6 +1,6 @@
 import { isExercise } from '@opentrame/schema'
-import { dayOf, type Attempt } from './attempt.ts'
-import { attemptsOf, courseProgress, isPassed, key, lessonsOf, taught, type CourseContent } from './course.ts'
+import type { Attempt } from './attempt.ts'
+import { courseProgress, isPassed, key, lessonsOf, taught, type CourseContent } from './course.ts'
 import type { SkillState } from './state.ts'
 
 /** A few lessons with one aim. Nothing is stored: chapters follow from the course. */
@@ -64,14 +64,4 @@ export function chapterSteps(content: CourseContent, attempts: readonly Attempt[
       state: passed || l.steps.every((s) => !isExercise(s) || done.has(key(l.id, s.id))) ? progress.get(skillId)!.state : ('unseen' as const),
     }))
   })
-}
-
-/** Mastered lessons of a chapter at the end of each day with answers in it. */
-export function chapterHistory(content: CourseContent, attempts: readonly Attempt[], chapter: Chapter): { day: string; mastered: number }[] {
-  const own = attemptsOf(attempts, content.course.id).filter((a) => chapter.skills.includes(a.skillId))
-  const days = [...new Set(own.map((a) => dayOf(a.at)))].sort()
-  return days.map((day) => ({
-    day,
-    mastered: chapterSteps(content, own.filter((a) => dayOf(a.at) <= day), chapter).filter((s) => s.state === 'mastered').length,
-  }))
 }

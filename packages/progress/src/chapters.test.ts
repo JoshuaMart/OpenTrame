@@ -1,7 +1,7 @@
 import type { Course, Lesson } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { chapterHistory, chaptersOf, chapterSteps, lessonActivity, nextSession, type Attempt, type CourseContent } from './index.ts'
+import { chaptersOf, chapterSteps, lessonActivity, nextSession, type Attempt, type CourseContent } from './index.ts'
 
 /* Rules r1 to r4, then two aims with a dialogue. s1 needs r2, which needs r1. s2 needs r2 and r3. Nothing needs r4. */
 const kinds = { r1: 'gap-choice', r2: 'gap-choice', r3: 'gap-choice', r4: 'gap-choice', s1: 'dialogue', s2: 'dialogue' }
@@ -52,7 +52,6 @@ test('a lesson done moves its chapter, before it is mastered', () => {
   assert.deepEqual(states([...did('r1', D1), ...did('r1', D2)]), ['mastered', 'unseen', 'unseen'])
   assert.deepEqual(states(did('r1', D1, { source: 'placement' })), ['fragile', 'unseen', 'unseen'], 'passed at the assessment')
   assert.deepEqual(states(did('r1', D1, { source: 'placement', correct: false })), ['unseen', 'unseen', 'unseen'])
-  assert.deepEqual(chapterHistory(content, [...did('r1', D1), ...did('r1', D2), ...did('r4', '2026-12-03')], s1!), [{ day: D1, mastered: 0 }, { day: D2, mastered: 1 }])
 })
 test('a skill passed at the assessment is reviewed, and its lesson stays optional', () => {
   const passed = did('r1', D1, { source: 'placement' })
