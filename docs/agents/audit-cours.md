@@ -62,7 +62,7 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 - elle comprend un accent français, sinon une bonne phrase est refusée. Une phrase non reconnue ne doit jamais compter comme une faute ;
 - 20 démarrages et arrêts, un refus d’autorisation, un lieu bruyant.
 
-**L’essai est commencé** (contrôle fait, voix du mainteneur et mode avion pas encore) : `apps/trial-speech`, une application séparée, « Essai reconnaissance ». Elle n’utilise que `createOnDeviceSpeechRecognizer` (Android 13 et plus dans l’essai), jamais la version en ligne. À supprimer une fois les mesures notées ici.
+**L’essai est fait, et la réponse est non** (voir plus bas) : `apps/trial-speech`, une application séparée, « Essai reconnaissance ». Elle n’utilise que `createOnDeviceSpeechRecognizer` (Android 13 et plus dans l’essai), jamais la version en ligne. À supprimer une fois les mesures notées ici.
 
 - Douze phrases : huit normales, puis quatre avec une erreur faite exprès (*leave* pour *live*, *angry* pour *hungry*, *tree* pour *three*, *work* pour *works*). La reconnaissance peut deviner le bon mot : c’est ce que mesurent ces quatre-là.
 - « Contrôle sans parler » donne à la reconnaissance la voix du téléphone, dans un fichier, sans bruit. S’il échoue, le problème n’est pas l’accent.
@@ -77,11 +77,32 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 - Avec `EXTRA_AUDIO_SOURCE`, le texte arrive dans `onPartialResults` et **`onResults` est vide** : garder le dernier texte reçu. Le son doit arriver à la vitesse d’une voix : envoyé d’un coup, la réponse était vide. Ces deux points ont été corrigés à la suite, sans être séparés.
 - **Ne pas laisser Android ouvrir le micro lui-même.** Quatre prises du mainteneur, aucune comprise. L’essai enregistre donc lui-même, puis donne le son.
 - **Ne pas croire `onEndOfSpeech`.** Le bruit du doigt sur le bouton passe pour une phrase, finie une demi-seconde plus tard : trois prises coupées après 0,8 s, avant que le mainteneur ait parlé. `Ending.java` décide, avec la règle de `takes.ts` : 1,5 s de silence après de la voix, ou 8 s sans voix. Les 300 premières millisecondes sont effacées.
-- La reconnaissance découpe une phrase à chaque pause. `whole()` recolle les morceaux. **Pas encore vu marcher avec une voix.**
+- La reconnaissance découpe une phrase à chaque pause. `whole()` recolle les morceaux.
 - Accepter une phrase si **une** des propositions convient : même la voix du téléphone donne « free », puis « three ».
 - Dans une classe exposée à la page, une méthode de même nom masque celle de l’activité : `cancel()` annulait la phrase qui démarrait, et l’écran restait sur « Le micro s’ouvre… ».
 
-Relancer ce contrôle sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
+**Voix du mainteneur, même jour, avec réseau : 3 phrases normales comprises sur 8.** Le micro et la fin de phrase marchent (prises de 2,5 à 4,9 s). *Works* devient « walks », *hungry* « angry », *train* « twin », *three children* « free freedom ». Pour les erreurs faites exprès, *leave* reste compris comme *live*, et le 3 sur 4 affiché flatte l’outil : *tree children* a donné « We have », ce qui n’est pas une erreur trouvée. Avis du mainteneur : l’outil trouve mal les erreurs et entend des mots faux, alors qu’il faut corriger la prononciation. Le mode avion n’a pas été essayé.
+
+**Conclusion : ne pas noter la prononciation avec une reconnaissance de mots.** Elle cherche le mot le plus probable, pas le son prononcé, et ne dit pas quel son a manqué. Elle peut encore servir plus tard à vérifier qu’une réponse libre est comprise.
+
+### Corriger les sons
+
+**Ouvert.** Recherche du 26 décembre 2026. Une autre famille d’outils connaît la phrase attendue, aligne l’enregistrement dessus et note **chaque son**.
+
+| Outil | Ce qu’il fait | Pour OpenTrame |
+|---|---|---|
+| Duolingo | Selon un de ses articles, vu seulement en extrait et aujourd’hui retiré : la reconnaissance du téléphone, puis une comparaison de texte. Aucune note par son trouvée dans une source officielle | Même limite que notre essai |
+| ELSA | Note par son, modèle privé entraîné sur des accents non natifs | Fermé |
+| [Azure](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-pronunciation-assessment) | Note par son, et le son entendu à la place, en anglais américain | Payant, service de Microsoft : contraire à « la voix reste dans le téléphone » |
+| [OpenPronounce](https://github.com/Halleck45/OpenPronounce) | Note par son, AGPL-3.0, sans réseau | Python, 2,4 Go de modèles, mesuré sur des locuteurs du mandarin |
+| [buddy-pronunciation-onnx](https://huggingface.co/asingingbird/buddy-pronunciation-onnx) | Reconnaît les sons de l’anglais, Apache-2.0 | 357 Mo, exécutable par ONNX Runtime. Précision annoncée par l’auteur, sans le nombre d’enregistrements |
+
+- **Le risque est la fausse alerte.** L’auteur d’OpenPronounce écrit que son modèle se trompe sur [environ un son sur dix](https://github.com/Halleck45/OpenPronounce/blob/main/docs/limits.md) chez un natif. Noter tous les sons d’une phrase donnerait donc souvent une fausse erreur.
+- Piste à mesurer : **un seul son par phrase**, choisi par l’auteur, avec l’erreur française attendue (*th* → s, z, t ou d ; *h* oublié ; *live* / *leave* ; -s ou -ed final). On compare deux sons au lieu de quarante, et l’outil se tait quand il hésite.
+- Aucune mesure trouvée pour des francophones et ces sons. Il faut la faire : d’abord sur ordinateur, avec des voix de synthèse anglaises et une voix française qui lit l’anglais, puis avec de vraies voix.
+- Seuil proposé avant toute leçon : moins d’une fausse alerte sur vingt phrases bien dites.
+
+Relancer le contrôle de l’essai sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
 
 Construire : `cd apps/trial-speech && ./gradlew assembleDebug`, avec `ANDROID_HOME`. Tester la comparaison : `node --test apps/trial-speech/test/*.mjs`.
 
