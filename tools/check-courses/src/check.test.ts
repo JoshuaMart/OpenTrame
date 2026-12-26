@@ -1,0 +1,86 @@
+import type { SourceFile } from '@opentrame/schema'
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+import { after, test } from 'node:test'
+import { checkAll, readCourse } from './check.ts'
+import { startEngine } from './engine.ts'
+
+/* Each test breaks one thing in a real course, and expects exactly that error, at the right line. */
+const engine = startEngine()
+after(engine.stop)
+const load = (id: string) => readCourse(join(import.meta.dirname, '../../../content/courses', id))
+const originals = { 'english-fr': await load('english-fr'), 'chess-fr': await load('chess-fr') }
+
+type Edit = [from: string, to: string]
+interface Case {
+  name: string
+  course: keyof typeof originals
+  path: string
+  edit: Edit
+  expect: RegExp
+  /** Text of the line that must be reported. */
+  at?: string
+}
+
+const cases: Case[] = [
+  { name: 'unknown key', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['    translation: J’ai vu Paul hier.\n    options', '    translaton: J’ai vu Paul hier.\n    options'], expect: /clé inconnue/, at: 'translaton' },
+  { name: 'missing key', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['title: Un moment terminé\n', ''], expect: /cette clé est obligatoire/ },
+  { name: 'two correct options', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['      - text: have seen\n', '      - text: have seen\n        correct: true\n'], expect: /une seule option correcte, il y en a 2/ },
+  { name: 'missing feedback', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['        feedback: « See » est au présent. Hier est passé, il faut le prétérit.\n', ''], expect: /obligatoire/, at: 'text: see' },
+  { name: 'timeline without tense', course: 'english-fr', path: 'lessons/still-true.yaml', edit: ['        tense: present\n', ''], expect: /a besoin de tense/, at: 'text: live' },
+  { name: 'colon without quotes', course: 'english-fr', path: 'lessons/still-true.yaml', edit: ['context: "On vous demande où vous habitez. Vous répondez :"', 'context: On vous demande où vous habitez. Vous répondez :'], expect: /deux-points/, at: 'Vous répondez :' },
+  { name: 'text cut by #', course: 'english-fr', path: 'lessons/since-or-for.yaml', edit: ['Lundi est le point de départ. On utilise since.', 'Lundi est le point de départ. Exercice #1.'], expect: /coupé au signe #/, at: 'Exercice #1' },
+  { name: 'lesson file missing', course: 'english-fr', path: 'course.yaml', edit: ['[past-and-now, still-true]', '[past-and-now, still-tru]'], expect: /lessons\/still-tru\.yaml n’existe pas/, at: 'still-tru' },
+  { name: 'lesson in two skills', course: 'english-fr', path: 'course.yaml', edit: ['[since-or-for, how-long-ago]', '[since-or-for, how-long-ago, still-true]'], expect: /still-true est déjà dans une notion/, at: 'how-long-ago, still-true' },
+  { name: 'lesson without skill', course: 'english-fr', path: 'course.yaml', edit: ['[past-and-now, still-true]', '[past-and-now]'], expect: /aucune notion/ },
+  { name: 'duplicate step', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['id: left-last-year', 'id: saw-yesterday'], expect: /existe déjà dans la leçon/ },
+  { name: 'renamed lesson', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['id: finished-past', 'id: other'], expect: /le nom du fichier/, at: 'id: other' },
+  { name: 'nobody wrote it', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['ai: true\n', ''], expect: /il faut un auteur/ },
+  { name: 'weak contrast', course: 'english-fr', path: 'course.yaml', edit: ['line: "#ffb0cf"', 'line: "#8a3a70"'], expect: /contraste trop faible sur le fond/, at: 'line:' },
+  { name: 'colour without quotes', course: 'english-fr', path: 'course.yaml', edit: ['background: "#5c1a49"', 'background: #5c1a49'], expect: /couleur|coupé/ },
+  { name: 'impossible position', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['6k1/5ppp/8/8/8/8/r4PPP/4R1K1', '6k1/5ppp/8/8/8/8/r4PPP/4R3'], expect: /position impossible/, at: 'fen: 6k1/5ppp/8/8/8/8/r4PPP/4R3' },
+  { name: 'illegal solution', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['      - play: e3e8', '      - play: e3h8'], expect: /e3h8 est un coup impossible/, at: 'play: e3h8' },
+  { name: 'illegal mistake', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['e3f4, e3h6]', 'e3f4, e3h7]'], expect: /e3h7 est un coup impossible/ },
+  { name: 'solution listed as a mistake', course: 'chess-fr', path: 'lessons/free-piece.yaml', edit: ['moves: [d1d5]', 'moves: [d1h5]'], expect: /d1h5 est la solution/ },
+  { name: 'not a mate', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['      - play: e3e8', '      - play: e3e5'], expect: /De5 ne force pas le mat en 2/ },
+  { name: 'several mates', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['6k1/5ppp/8/8/8/8/r4PPP/4R1K1', '6k1/5ppp/8/8/8/3R4/r4PPP/4R1K1'], expect: /d’autres coups matent aussi : Td8#/ },
+  { name: 'better move available', course: 'chess-fr', path: 'lessons/free-piece.yaml', edit: ['      - play: d1g4', '      - play: b3f7'], expect: /le moteur préfère Dxg4 à Fxf7\+/ },
+  { name: 'missing reply', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['        reply: d8e8\n        after: La tour noire a quitté d8. En e8, aucune pièce noire ne la protège.\n', ''], expect: /il manque reply/ },
+]
+
+for (const [id, files] of Object.entries(originals))
+  test(`${id} has no error`, async () => assert.deepEqual((await checkAll(id, files, engine.analyse)).issues, []))
+
+for (const c of cases)
+  test(c.name, async () => {
+    const [from, to] = c.edit
+    const files: SourceFile[] = originals[c.course].map((f) => {
+      if (f.path !== c.path) return f
+      assert.ok(f.source.includes(from), `the lesson no longer contains: ${from}`)
+      return { ...f, source: f.source.replace(from, to) }
+    })
+    const { issues } = await checkAll(c.course, files, engine.analyse)
+    const found = issues.find((i) => i.level === 'error' && c.expect.test(i.message))
+    assert.ok(found, `expected ${c.expect}, got ${JSON.stringify(issues, null, 1)}`)
+    if (c.at) assert.equal(found.file, `${c.course}/${c.path}`)
+    if (c.at) assert.ok(files.find((f) => f.path === c.path)!.source.split('\n')[found.line! - 1]!.includes(c.at), `line ${found.line}`)
+  })
+
+test('a skill needs two exercises, but it is not an error', async () => {
+  const files = originals['english-fr'].map((f) => {
+    if (f.path !== 'lessons/past-and-now.yaml') return f
+    return { ...f, source: f.source.slice(0, f.source.indexOf('  - id: first-time')) }
+  })
+    .map((f) => (f.path === 'course.yaml' ? { ...f, source: f.source.replace('[past-and-now, still-true]', '[past-and-now]') } : f))
+    .filter((f) => f.path !== 'lessons/still-true.yaml')
+  const { issues } = await checkAll('english-fr', files, engine.analyse)
+  assert.deepEqual(issues.map((i) => [i.level, i.line]), [['warning', originals['english-fr'][0]!.source.split('\n').findIndex((l) => l.includes('id: present-perfect')) + 1]])
+})
+
+test('words that YAML usually changes stay words', async () => {
+  const files = originals['english-fr'].map((f) => ({ ...f, source: f.source.replace('- text: saw\n', '- text: no\n') }))
+  const { lessons, issues } = await checkAll('english-fr', files, engine.analyse)
+  assert.deepEqual(issues, [])
+  const step = lessons.find((l) => l.lesson.id === 'finished-past')!.lesson.steps[1]!
+  assert.ok(step.type === 'gap-choice' && step.options[0]!.text === 'no')
+})

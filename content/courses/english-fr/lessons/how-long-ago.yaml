@@ -1,0 +1,47 @@
+schema: 1
+id: how-long-ago
+title: Dire « il y a » avec ago
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: after-the-duration
+    type: explanation
+    text: >-
+      Ago se place après la durée, à l’inverse de « il y a ».
+      Il donne un moment terminé, donc le verbe est au prétérit.
+    examples:
+      - text: I met her two years ago.
+        translation: Je l’ai rencontrée il y a deux ans.
+
+  - id: moved-three-years-ago
+    type: gap-choice
+    before: I moved to Lyon three years
+    after: .
+    translation: J’ai emménagé à Lyon il y a trois ans.
+    options:
+      - text: since
+        feedback: « Since » se place avant un point de départ, comme « since 2023 ». Ici, il faut ago.
+      - text: ago
+        correct: true
+        feedback: « Three years ago » veut dire il y a trois ans, en partant de maintenant.
+      - text: before
+        feedback: >-
+          « Three years before » veut dire trois ans plus tôt, par rapport à un autre moment du passé.
+          Ici, on compte à partir de maintenant.
+
+  - id: arrived-ten-minutes-ago
+    type: gap-choice
+    before: We
+    after: ten minutes ago.
+    translation: Nous sommes arrivés il y a dix minutes.
+    options:
+      - text: arrived
+        correct: true
+        feedback: « Ten minutes ago » est un moment terminé, même très proche. On utilise le prétérit.
+      - text: have arrived
+        feedback: >-
+          « Ten minutes ago » dit exactement quand. Avec un moment terminé, on n’utilise pas have.
+      - text: arrive
+        feedback: « Arrive » est au présent. Il y a dix minutes est passé, il faut le prétérit.

@@ -1,0 +1,80 @@
+schema: 1
+id: back-rank
+title: Le roi enfermé
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: closed-in
+    type: chess-explanation
+    fen: 6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1
+    arrows: [a1a8]
+    text: >-
+      Le roi noir ne peut pas quitter la 8e rangée : ses trois pions lui barrent la route.
+      Une tour qui arrive sur la 8e rangée le mate,
+      si aucune pièce ne peut la prendre ni se placer entre elle et le roi.
+
+  - id: open-door
+    type: chess-line
+    prompt: Les Blancs jouent et matent en un coup.
+    fen: 6k1/5ppp/8/8/8/8/r4PPP/4R1K1 w - - 0 1
+    goal: mate
+    hints:
+      - Les pions f7, g7 et h7 empêchent le roi noir de quitter la 8e rangée.
+      - Aucune pièce noire ne garde la case e8.
+    moves:
+      - play: e1e8
+        mistakes:
+          - moves: [e1a1]
+            feedback: La tour noire prend en a1, et c’est vous qui êtes mat.
+          - moves: [e1e2, e1e3, e1e4, e1e5, e1e6, e1e7]
+            feedback: >-
+              Votre tour a quitté votre première rangée. Les Noirs peuvent jouer Ta1+ :
+              votre tour revient en e1, ils la prennent, et c’est mat.
+          - moves: [h2h3, h2h4, g2g3, g2g4]
+            feedback: >-
+              Vous avez ouvert une sortie à votre roi, mais vous pouviez mater tout de suite avec la tour.
+        fallback: >-
+          Le roi noir est bloqué par ses pions. Votre tour e1 pouvait aller sur la 8e rangée.
+    success: >-
+      La tour attaque toute la 8e rangée, et les pions f7, g7 et h7 empêchent le roi de sortir.
+
+  - id: lure-the-guard
+    type: chess-line
+    prompt: Les Blancs jouent et matent en deux coups.
+    fen: 3r2k1/ppq2ppp/8/3n4/2p5/2P1QN2/PP3PPP/4R1K1 w - - 0 1
+    goal: mate
+    hints:
+      - Le roi noir est enfermé derrière ses pions. Quelle pièce noire garde la case e8 ?
+      - Forcez la tour d8 à partir, en jouant sur la case e8.
+    moves:
+      - play: e3e8
+        mistakes:
+          - moves: [e3a7]
+            feedback: >-
+              Vous gagnez un pion, mais la tour d8 garde toujours la 8e rangée.
+              Il y a mieux, un mat en deux coups.
+          - moves: [e3e5]
+            feedback: Les Noirs peuvent échanger les dames en e5. Il y a mieux, un mat en deux coups.
+          - moves: [e3e6]
+            feedback: >-
+              Le pion f7 prend la dame. Votre tour peut reprendre,
+              mais vous avez donné une dame contre un pion.
+          - moves: [e3e7]
+            feedback: Le cavalier d5 peut prendre la dame, et la tour d8 garde toujours la 8e rangée.
+          - moves: [e3b6, e3c5, e3d3, e3f4, e3h6]
+            feedback: Les Noirs peuvent prendre votre dame sans rien donner en échange.
+          - moves: [f3g5, f3d4, f3h4, f3d2, e1d1, h2h3, h2h4, g2g3, a2a3, b2b3]
+            feedback: >-
+              Le cavalier d5 attaquait votre dame. Il peut maintenant la prendre en e3,
+              et vous perdez la dame contre un cavalier.
+        fallback: >-
+          Avant votre coup, seule la tour d8 gardait la case e8. Cherchez un coup qui l’oblige à partir.
+        reply: d8e8
+        after: La tour noire a quitté d8. En e8, aucune pièce noire ne la protège.
+      - play: e1e8
+        fallback: La tour noire venait d’arriver en e8. Depuis e1, votre tour pouvait la prendre.
+    success: >-
+      Vous avez donné la dame pour attirer la tour, seule gardienne de la case e8.
+      Le roi est bloqué par ses propres pions.

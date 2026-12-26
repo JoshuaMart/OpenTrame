@@ -1,0 +1,64 @@
+schema: 1
+id: still-true
+title: Dire depuis combien de temps
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: french-present
+    type: explanation
+    text: >-
+      Pour dire depuis quand ou depuis combien de temps une situation dure,
+      l’anglais utilise le present perfect, alors que le français utilise le présent.
+    examples:
+      - text: I have known Paul since 2015.
+        translation: Je connais Paul depuis 2015.
+
+  - id: lyon-since-2019
+    type: gap-choice
+    context: "On vous demande où vous habitez. Vous répondez :"
+    before: I
+    after: in Lyon since 2019.
+    translation: J’habite à Lyon depuis 2019.
+    timeline:
+      from: 2019
+    options:
+      - text: live
+        tense: present
+        feedback: >-
+          En français, on dit « j’habite à Lyon depuis 2019 », au présent.
+          En anglais, pour dire depuis quand une situation dure, on utilise have et le participe passé.
+      - text: have lived
+        correct: true
+        tense: perfect
+        feedback: « Have lived » relie 2019 à aujourd’hui. Vous y habitez toujours.
+      - text: lived
+        tense: past
+        feedback: >-
+          « I lived in Lyon » décrit une période terminée. Or « since 2019 » va de 2019 à maintenant,
+          et « j’habite » montre que vous y êtes toujours.
+
+  - id: worked-for-ten-years
+    type: gap-choice
+    context: "Vous parlez d’une collègue, qui travaille toujours avec vous :"
+    before: She
+    after: here for ten years.
+    translation: Elle travaille ici depuis dix ans.
+    timeline:
+      from: il y a dix ans
+    options:
+      - text: works
+        tense: present
+        feedback: >-
+          « She works here » est correct sans durée. Mais pour dire depuis combien de temps,
+          l’anglais utilise has et le participe passé.
+      - text: worked
+        tense: past
+        feedback: >-
+          « She worked here for ten years » est correct, mais veut dire qu’elle n’y travaille plus.
+          Ici, elle travaille toujours là.
+      - text: has worked
+        correct: true
+        tense: perfect
+        feedback: « Has worked » relie le début, il y a dix ans, à aujourd’hui. Elle est toujours là.

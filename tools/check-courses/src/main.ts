@@ -1,0 +1,55 @@
+import { chessFacts } from '@opentrame/chess'
+import { isExercise } from '@opentrame/schema'
+import { readdir } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { checkAll, readCourse } from './check.ts'
+import { startEngine } from './engine.ts'
+
+/* node main.ts [--facts <lesson-id>] */
+const root = resolve(import.meta.dirname, '../../..')
+const factsAt = process.argv.indexOf('--facts')
+const factsFor = factsAt > 0 ? process.argv[factsAt + 1] : undefined
+if (factsAt > 0 && !factsFor) {
+  console.error('Indiquer la leçon : pnpm run courses:facts mat-du-couloir')
+  process.exit(2)
+}
+
+const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`
+const engine = startEngine()
+let errors = 0
+let shown = false
+try {
+  const folders = (await readdir(join(root, 'content/courses'), { withFileTypes: true })).filter((e) => e.isDirectory())
+  for (const { name } of folders) {
+    const path = `content/courses/${name}`
+    const { course, lessons, issues } = await checkAll(path, await readCourse(join(root, path)), engine.analyse)
+
+    if (factsFor) {
+      const lesson = lessons.find((l) => l.lesson.id === factsFor)?.lesson
+      for (const step of lesson?.steps ?? []) {
+        if (step.type !== 'chess-line') continue
+        shown = true
+        console.log(`\n${step.id} : ${step.prompt}\n${(await chessFacts(step, engine.analyse)).join('\n')}`)
+      }
+      continue
+    }
+
+    const own = issues.filter((i) => i.level === 'error').length
+    errors += own
+    const exercises = lessons.flatMap((l) => l.lesson.steps).filter(isExercise).length
+    const unread = lessons.filter((l) => !l.lesson.reviewers.length).length
+    console.log(`\n${own ? '✕' : '✓'} ${course?.title ?? name} : ${plural(lessons.length, 'leçon')}, ${plural(exercises, 'exercice')}, ${plural(unread, 'leçon')} non relue${unread > 1 ? 's' : ''}`)
+    for (const i of issues) {
+      console.log(`  ${i.level === 'error' ? 'Erreur' : 'À noter'}  ${i.file}${i.line ? `:${i.line}` : ''}`)
+      console.log(`          ${i.place ? `${i.place} : ` : ''}${i.message}`)
+    }
+  }
+  if (factsFor && !shown) {
+    console.error(`Aucun exercice d’échecs dans une leçon « ${factsFor} ».`)
+    errors++
+  }
+} finally {
+  engine.stop()
+}
+if (!factsFor) console.log(errors ? `\n${plural(errors, 'erreur')} à corriger.` : '\nAucune erreur. Les explications restent à faire relire.')
+process.exitCode = errors ? 1 : 0

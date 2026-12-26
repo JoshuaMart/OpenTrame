@@ -1,0 +1,13 @@
+{
+  "name": "@opentrame/check-courses",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "dependencies": {
+    "@opentrame/chess": "workspace:*",
+    "@opentrame/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "stockfish": "^19.0.2"
+  }
+}

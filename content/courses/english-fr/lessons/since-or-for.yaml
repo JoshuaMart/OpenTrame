@@ -1,0 +1,49 @@
+schema: 1
+id: since-or-for
+title: Since ou for ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: start-or-duration
+    type: explanation
+    text: >-
+      Le français dit « depuis » dans les deux cas. L’anglais choisit.
+      Since donne le point de départ, for donne la durée.
+    examples:
+      - text: I have known her since 2019.
+        translation: Je la connais depuis 2019.
+      - text: I have known her for five years.
+        translation: Je la connais depuis cinq ans.
+
+  - id: since-monday
+    type: gap-choice
+    before: He has been ill
+    after: Monday.
+    translation: Il est malade depuis lundi.
+    options:
+      - text: since
+        correct: true
+        feedback: Lundi est le point de départ. On utilise since.
+      - text: for
+        feedback: « For » est suivi d’une durée, comme « for three days ». Lundi est un point de départ.
+      - text: during
+        feedback: >-
+          « During » veut dire pendant, comme « during the night ». Pour un point de départ, on utilise since.
+
+  - id: for-ten-years
+    type: gap-choice
+    before: They have been married
+    after: ten years.
+    translation: Ils sont mariés depuis dix ans.
+    options:
+      - text: since
+        feedback: « Since » est suivi d’un point de départ, comme « since 2016 ». Dix ans est une durée.
+      - text: during
+        feedback: >-
+          « During » répond à la question « quand ? », comme « during the summer ».
+          Pour dire combien de temps, on utilise for.
+      - text: for
+        correct: true
+        feedback: Dix ans est une durée. On utilise for.

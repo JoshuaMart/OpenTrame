@@ -1,0 +1,30 @@
+schema: 1
+id: chess-fr
+title: Échecs
+locale: fr
+description: Les premières tactiques, de 500 à 800 Elo
+goal: 800 Elo
+metric: rating
+rating:
+  start: 500
+  target: 800
+colors:
+  background: "#0b4f5e"
+  line: "#8fe3e6"
+  text: "#ffffff"
+  lineOnWhite: "#0b4f5e"
+
+# L’ordre des notions est l’ordre du parcours. L’ordre des leçons aussi.
+skills:
+  - id: hanging-pieces
+    title: Pièces en prise
+    category: Tactique
+    lessons: [free-piece]
+  - id: forks
+    title: Fourchettes
+    category: Tactique
+    lessons: [two-targets]
+  - id: back-rank-mate
+    title: Mat du couloir
+    category: Tactique
+    lessons: [back-rank]

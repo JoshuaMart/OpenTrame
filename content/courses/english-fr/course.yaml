@@ -1,0 +1,28 @@
+schema: 1
+id: english-fr
+title: Anglais
+locale: fr
+targetLanguage: en
+description: Parler du passé sans hésiter, avec le prétérit, le present perfect, since, for et ago
+goal: Parler du passé
+metric: skills
+colors:
+  background: "#5c1a49"
+  line: "#ffb0cf"
+  text: "#ffffff"
+  lineOnWhite: "#b81f69"
+
+# L’ordre des notions est l’ordre du parcours. L’ordre des leçons aussi.
+skills:
+  - id: past-simple
+    title: Prétérit
+    category: Conjugaison
+    lessons: [finished-past]
+  - id: present-perfect
+    title: Present perfect
+    category: Conjugaison
+    lessons: [past-and-now, still-true]
+  - id: since-for-ago
+    title: Since, for, ago
+    category: Grammaire
+    lessons: [since-or-for, how-long-ago]

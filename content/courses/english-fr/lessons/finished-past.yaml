@@ -1,0 +1,67 @@
+schema: 1
+id: finished-past
+title: Un moment terminé
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: when-it-happened
+    type: explanation
+    text: >-
+      Quand la phrase dit à quel moment passé l’action a eu lieu, l’anglais utilise le prétérit.
+      Le français dit « j’ai perdu », avec avoir. C’est le piège : en anglais, on n’utilise pas have ici.
+    examples:
+      - text: I lost my keys yesterday.
+        translation: J’ai perdu mes clés hier.
+      - text: We moved in 2019.
+        translation: Nous avons déménagé en 2019.
+
+  - id: saw-yesterday
+    type: gap-choice
+    before: I
+    after: Paul yesterday.
+    translation: J’ai vu Paul hier.
+    options:
+      - text: saw
+        correct: true
+        feedback: « Yesterday » est un moment terminé. On utilise le prétérit de see, qui est saw.
+      - text: have seen
+        feedback: >-
+          C’est le calque de « j’ai vu ». Mais « yesterday » est un moment terminé :
+          l’anglais utilise le prétérit, sans have.
+      - text: see
+        feedback: « See » est au présent. Hier est passé, il faut le prétérit.
+
+  - id: left-last-year
+    type: gap-choice
+    before: She
+    after: her job last year.
+    translation: Elle a quitté son travail l’année dernière.
+    options:
+      - text: has left
+        feedback: >-
+          « Last year » est une année terminée. L’anglais utilise alors le prétérit, sans has.
+      - text: left
+        correct: true
+        feedback: « Last year » est une année terminée. Le prétérit de leave est left.
+      - text: leaves
+        feedback: « Leaves » est au présent. L’année dernière est passée, il faut le prétérit.
+
+  - id: did-not-go
+    type: gap-choice
+    before: I
+    after: go out last night.
+    translation: Je ne suis pas sorti hier soir.
+    options:
+      - text: haven’t
+        feedback: >-
+          Après haven’t, il faudrait un participe passé, et non go.
+          De plus, « last night » est terminé : la négation se fait avec didn’t.
+      - text: don’t
+        feedback: « Don’t » est au présent. Pour hier soir, il faut didn’t.
+      - text: didn’t
+        correct: true
+        feedback: >-
+          Au prétérit, la négation se fait avec didn’t, sauf avec be (wasn’t, weren’t)
+          et les modaux comme could (couldn’t). Le verbe qui suit didn’t reste à sa forme de base, go.

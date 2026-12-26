@@ -1,0 +1,161 @@
+import { z } from 'zod'
+
+z.config(z.locales.fr())
+
+/* Files are read with every value as text (see parse.ts), so numbers and booleans are converted here. */
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'un identifiant contient des minuscules, des chiffres et des tirets simples')
+const text = z.string().trim().min(1, 'ce texte est vide')
+const flag = z.enum(['true', 'false'], 'écrire true ou false').transform((v) => v === 'true')
+const integer = z.string().regex(/^\d+$/, 'écrire un nombre entier').transform(Number)
+const version = z.literal('1', 'la version du format est 1').transform(() => 1 as const)
+const colour = z.string().regex(/^#[0-9a-f]{6}$/i, 'écrire une couleur comme "#5c1a49", entre guillemets')
+const uci = z.string().regex(/^[a-h][1-8][a-h][1-8][qrbn]?$/, 'écrire un coup avec ses deux cases, comme e3e8')
+
+const skill = z.strictObject({
+  id,
+  title: text,
+  category: text,
+  /** In the order they are taught. A lesson belongs to one skill. */
+  lessons: z.array(id),
+})
+
+const courseBase = {
+  schema: version,
+  id,
+  title: text,
+  /** Language of the interface and explanations. */
+  locale: z.string().regex(/^[a-z]{2}$/, 'écrire un code de langue, comme fr'),
+  /** Language being learnt, for pronunciation and screen readers. */
+  targetLanguage: z.string().regex(/^[a-z]{2}$/, 'écrire un code de langue, comme en').optional(),
+  description: text,
+  goal: text,
+  colors: z.strictObject({ background: colour, line: colour, text: colour, lineOnWhite: colour }),
+  /** The order is the order of the course. */
+  skills: z.array(skill).min(1),
+}
+
+export const courseSchema = z.discriminatedUnion('metric', [
+  z.strictObject({ ...courseBase, metric: z.literal('skills') }),
+  z.strictObject({
+    ...courseBase,
+    metric: z.literal('rating'),
+    rating: z
+      .strictObject({ start: integer, target: integer })
+      .refine((r) => r.start < r.target, 'target doit être plus grand que start'),
+  }),
+])
+
+const explanation = z.strictObject({
+  id,
+  type: z.literal('explanation'),
+  text,
+  examples: z.array(z.strictObject({ text, translation: text })).optional(),
+})
+
+export const TENSES = ['present', 'perfect', 'past'] as const
+
+const gapChoice = z
+  .strictObject({
+    id,
+    type: z.literal('gap-choice'),
+    context: text.optional(),
+    before: z.string(),
+    after: z.string(),
+    translation: text,
+    timeline: z.strictObject({ from: text }).optional(),
+    options: z
+      .array(
+        z.strictObject({
+          text,
+          correct: flag.default(false),
+          tense: z.enum(TENSES).optional(),
+          feedback: text,
+        }),
+      )
+      .min(2),
+  })
+  .superRefine((step, ctx) => {
+    const correct = step.options.filter((o) => o.correct).length
+    if (correct !== 1) ctx.addIssue({ code: 'custom', path: ['options'], message: `il faut une seule option correcte, il y en a ${correct}` })
+    step.options.forEach((option, i) => {
+      if (step.timeline && !option.tense)
+        ctx.addIssue({ code: 'custom', path: ['options', i], message: 'avec timeline, chaque option a besoin de tense' })
+      if (!step.timeline && option.tense)
+        ctx.addIssue({ code: 'custom', path: ['options', i, 'tense'], message: 'tense ne sert qu’avec timeline' })
+      if (step.options.findIndex((o) => o.text === option.text) !== i)
+        ctx.addIssue({ code: 'custom', path: ['options', i, 'text'], message: 'cette option existe déjà' })
+    })
+  })
+
+const chessExplanation = z.strictObject({
+  id,
+  type: z.literal('chess-explanation'),
+  text,
+  fen: text,
+  /** Moves drawn on the board. */
+  arrows: z.array(uci).optional(),
+})
+
+const chessLine = z
+  .strictObject({
+    id,
+    type: z.literal('chess-line'),
+    prompt: text,
+    fen: text,
+    goal: z.enum(['mate', 'material']),
+    hints: z.array(text).max(2),
+    moves: z
+      .array(
+        z.strictObject({
+          play: uci,
+          mistakes: z.array(z.strictObject({ moves: z.array(uci).min(1), feedback: text })).default([]),
+          /** Shown after any other wrong move, so it must be true for all of them. */
+          fallback: text,
+          reply: uci.optional(),
+          /** Shown after the reply. */
+          after: text.optional(),
+        }),
+      )
+      .min(1),
+    success: text,
+  })
+  .superRefine((step, ctx) => {
+    step.moves.forEach((move, i) => {
+      const last = i === step.moves.length - 1
+      if (!last && !move.reply)
+        ctx.addIssue({ code: 'custom', path: ['moves', i], message: 'il manque reply, la réponse de l’adversaire' })
+      if (last && move.reply)
+        ctx.addIssue({ code: 'custom', path: ['moves', i, 'reply'], message: 'le dernier coup est celui de l’élève : pas de reply' })
+      if (move.after && !move.reply)
+        ctx.addIssue({ code: 'custom', path: ['moves', i, 'after'], message: 'after se place après une réponse de l’adversaire' })
+    })
+  })
+
+export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, chessExplanation, chessLine])
+
+export const lessonSchema = z
+  .strictObject({
+    schema: version,
+    id,
+    title: text,
+    authors: z.array(id),
+    /** Written with AI. Shown to the learner. */
+    ai: flag.default(false),
+    /** Empty: « non relue ». Only people who really approved the lesson. */
+    reviewers: z.array(id),
+    steps: z.array(stepSchema).min(1),
+  })
+  .superRefine((lesson, ctx) => {
+    if (!lesson.authors.length && !lesson.ai)
+      ctx.addIssue({ code: 'custom', path: ['authors'], message: 'il faut un auteur, ou ai: true' })
+    const author = lesson.reviewers.findIndex((r) => lesson.authors.includes(r))
+    if (author >= 0) ctx.addIssue({ code: 'custom', path: ['reviewers', author], message: 'un auteur ne relit pas sa propre leçon' })
+  })
+
+export type Course = z.output<typeof courseSchema>
+export type Lesson = z.output<typeof lessonSchema>
+export type Step = z.output<typeof stepSchema>
+export type StepOf<T extends Step['type']> = Extract<Step, { type: T }>
+
+const EXERCISES: readonly Step['type'][] = ['gap-choice', 'chess-line']
+export const isExercise = (step: Step) => EXERCISES.includes(step.type)
