@@ -9,6 +9,7 @@ import { Doing } from './doing.tsx'
 import { Focus } from './focus.tsx'
 import { Tour } from './onboarding.tsx'
 import { Placement } from './placement.tsx'
+import { Problems } from './problems.tsx'
 import { RatingForm } from './rating.tsx'
 import { LastResult } from './result.tsx'
 import { Progress } from './progress.tsx'
@@ -28,6 +29,7 @@ function App() {
   if (route.startsWith('chapter/')) return <div className="with-tabs">{problem}<ChapterPage key={route} route={route.slice(8)} app={app} /><Tabs route="" /></div>
   if (route.startsWith('focus/')) return <>{problem}<Focus key={route} route={route.slice(6)} app={app} /></>
   if (route.startsWith('rating/')) return <>{problem}<RatingForm key={route} id={route.slice(7)} app={app} /></>
+  if (route.startsWith('problems/')) return <>{problem}<Problems key={route} id={route.slice(9)} app={app} /></>
   if (route === 'backup') return <>{problem}<Backup app={app} /></>
   if (route.startsWith('intro/')) return <>{problem}<Tour at={Number(route.slice(6))} app={app} /></>
   /* Nothing to remember: someone who never answered nor chose a course is new. */

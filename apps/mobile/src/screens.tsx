@@ -2,11 +2,12 @@ import {
   canAssess, chapterOf, chaptersOf, chapterSteps, checkpointOf, checkpointSession, courseProgress, dayNumber, dayOf, masteredHistory, ratingHistory, ratingOnLine, stagesOf,
   type Activity, type Chapter, type ChapterStep, type CourseContent,
 } from '@opentrame/progress'
-import { isExercise } from '@opentrame/schema'
+import { isExercise, type Level } from '@opentrame/schema'
 import { Icon, Portrait, ProgressLine, Stage, tintOf, type IconName, type Place } from '@opentrame/ui'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { contentOf, courses, go, type AppState } from './app.ts'
 import { Welcome } from './onboarding.tsx'
+import { ProblemsRow } from './problems.tsx'
 import { episodeOf, introOf, nextOf, pitchOf, sceneIn } from './staging.ts'
 import { explain, LEVEL_NAMES, plural, shortDate } from './words.ts'
 
@@ -126,8 +127,8 @@ export function CourseLine({ content, app }: { content: CourseContent; app: AppS
 
 /** « Niveau A1 », or what the course aims at when it has no levels. */
 export const stageName = ({ course }: CourseContent, level: Chapter['level']) =>
-  level ? `Niveau ${level}` : course.metric === 'rating' ? `De ${course.rating.start} à ${course.rating.target} Elo` : null
-export const stageReview = (level: Chapter['level']) => (level ? `Révision du niveau ${level}` : 'Révision du cours')
+  course.stages ? course.stages.find((s) => s.id === level)?.title ?? null : level ? `Niveau ${level}` : course.metric === 'rating' ? `De ${course.rating.start} à ${course.rating.target} Elo` : null
+export const stageReview = ({ course }: CourseContent, level: Chapter['level']) => (course.stages ? 'Révision de l’étape' : level ? `Révision du niveau ${level}` : 'Révision du cours')
 export const LevelMark = ({ content, skillId }: { content: CourseContent; skillId: string }) => {
   const level = content.course.skills.find((s) => s.id === skillId)?.level
   return level ? <span className="level"><span className="hidden">Niveau </span>{level}</span> : null
@@ -141,7 +142,7 @@ export const chapterFor = (content: CourseContent, { reason, skillId }: Activity
 export function nameOf(content: CourseContent, part: Activity): string {
   const { reason } = part
   const chapter = chapterFor(content, part)
-  if (reason.kind === 'checkpoint') return reason.stage ? stageReview(chapter.level) : `Révision de l’épisode ${episodeOf(content, chapter).number}`
+  if (reason.kind === 'checkpoint') return reason.stage ? stageReview(content, chapter.level) : `Révision de l’épisode ${episodeOf(content, chapter).number}`
   if (part.type === 'lesson') return lessonTitle(content, part.steps[0]!.lessonId)
   return reason.kind === 'due' ? 'Révision du jour' : 'Un peu d’entraînement'
 }
@@ -205,7 +206,7 @@ const DRAFT = 0.25
 /** What a level still misses. The end of its lessons is not the end of the level. */
 function missing({ course, planned }: CourseContent, level: Chapter['level']) {
   const ready = course.skills.filter((s) => s.level === level).length
-  const total = ready + ((level && planned?.[level]) || 0)
+  const total = ready + ((level && planned?.[level as Level]) || 0)
   return { ready, total, draft: ready / total < DRAFT }
 }
 
@@ -238,7 +239,8 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
   /* A review is never an obstacle: the next lessons can come first, and it stays in the path. */
   const at = all.findIndex((c) => c.chapter.id === chapter.id)
   const after = mixed ? [...all.slice(at + 1), ...all.slice(0, at)].find((c) => c.next) : undefined
-  const levels = stages.flatMap((s) => (s.level ? [{ level: s.level, ...missing(content, s.level) }] : []))
+  const about = (level: Chapter['level']) => course.stages?.find((s) => s.id === level)?.text ?? (level && LEVEL_NAMES[level as Level])
+  const levels = stages.flatMap((s) => (s.level && !course.stages ? [{ level: s.level, ...missing(content, s.level) }] : []))
   return (
     <main className="page home" key={course.id}>
       <div className="top">
@@ -268,6 +270,7 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
           </div>
         </section>
       )}
+      <ProblemsRow content={content} app={app} />
       <h2>Votre parcours</h2>
       <p>{plural(done, 'leçon faite', 'leçons faites')} sur {total}.{levels.length > 0 && ' Les niveaux sont une estimation.'}</p>
       {stages.map((s) => (
@@ -276,8 +279,8 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
             <h3>
               {stageName(content, s.level)}
               <small>
-                {s.level && `${LEVEL_NAMES[s.level]}, `}{s.done === s.total ? 'toutes les leçons sont faites' : s.done ? `${s.done} sur ${plural(s.total, 'leçon')}` : plural(s.total, 'leçon')}
-                {s.level && missing(content, s.level).draft && '. En construction'}
+                {about(s.level) && `${about(s.level)}${course.stages ? '. ' : ', '}`}{s.done === s.total ? 'toutes les leçons sont faites' : s.done ? `${s.done} sur ${plural(s.total, 'leçon')}` : plural(s.total, 'leçon')}
+                {s.level && !course.stages && missing(content, s.level).draft && '. En construction'}
               </small>
             </h3>
           )}
@@ -302,12 +305,12 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
                 </li>
               )
               if (!review) return [row]
-              const about = (
+              const label = (
                 <>
                   <span className="face"><Icon name={review.state === 'done' ? 'check' : 'review'} /></span>
                   <span>
                     {hereToo && <em>Vous êtes ici</em>}
-                    <b>{review.stage ? stageReview(s.level) : 'Révision'}</b>
+                    <b>{review.stage ? stageReview(content, s.level) : 'Révision'}</b>
                     {review.state !== 'later' && <small>{review.state === 'done' ? 'Faite' : 'À faire'}</small>}
                   </span>
                 </>
@@ -316,9 +319,9 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
                 row,
                 <li key={`${c.chapter.id}/review`} className={`review ${hereToo ? 'here' : review.state === 'done' ? 'finished' : ''}`}>
                   {review.state === 'ready' ? (
-                    <button type="button" aria-current={hereToo ? 'step' : undefined} onClick={() => app.begin(content, checkpointSession(content, app.attempts, c.chapter.id))}>{about}</button>
+                    <button type="button" aria-current={hereToo ? 'step' : undefined} onClick={() => app.begin(content, checkpointSession(content, app.attempts, c.chapter.id))}>{label}</button>
                   ) : (
-                    <p>{about}</p>
+                    <p>{label}</p>
                   )}
                 </li>,
               ]
@@ -329,7 +332,7 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
       {course.themes.length > 1 && <a className="secondary quiet" href={`#focus/${course.id}`}><Icon name="focus" />Travailler un thème en priorité</a>}
       {(levels.length > 0 || course.metric === 'rating') && (
         <details className="pause">
-          <summary><Icon name="info" />Que veut dire ce niveau ?<Icon name="down" /></summary>
+          <summary><Icon name="info" />{course.stages ? 'Que veut dire cet objectif ?' : 'Que veut dire ce niveau ?'}<Icon name="down" /></summary>
           {levels.length > 0 ? (
             <>
               <p>L’auteur du cours a choisi le niveau de chaque leçon. Aucun professeur n’a encore vérifié ces choix.</p>
@@ -338,7 +341,7 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
               <ul>{levels.map((l) => <li key={l.level}>{l.level} : {plural(l.ready, 'notion prête', 'notions prêtes')} sur {l.total}</li>)}</ul>
             </>
           ) : (
-            <p>Le cours est écrit pour les joueurs de cet Elo. Le finir ne garantit pas de l’atteindre.</p>
+            <p>Les étapes suivent l’ordre du cours. L’objectif de {course.goal} est un repère : finir le cours ne garantit pas de l’atteindre. Il faut aussi jouer de vraies parties.</p>
           )}
         </details>
       )}
