@@ -29,6 +29,8 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D21 | 2026-12-26 | Elo saisi à la main, avec son site et sa cadence | L’application n’invente aucun chiffre. Répond à O4 |
 | D22 | 2026-12-26 | Liste des notions d’anglais de A1 à B2 avant les tests de niveau | Un test sans leçons ne mènerait à rien. Remplace P23 |
 | D23 | 2026-12-26 | L’apprenant choisit ses difficultés par thème. Elles passent après les révisions du jour, avant le reste | Première des trois sources de P22. Les deux autres restent proposées |
+| D24 | 2026-12-26 | Leçons d’anglais par situations (vie courante, voyage), avec les notions dont elles ont besoin. A1 et A2 d’abord | Choix du mainteneur. Une règle s’apprend mieux quand elle sert tout de suite |
+| D25 | 2026-12-26 | Étape `dialogue` : répliques à choisir, sans IA | Première brique des situations. L’écoute pourra s’y ajouter |
 
 ## Proposé
 
@@ -57,6 +59,8 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P21 | Deux tests de niveau en anglais, court (20 questions) et complet (60), selon le CECRL. Voir [Niveau et lacunes](./niveau-et-lacunes) | Dix questions : bon niveau un peu plus d’une fois sur deux |
 | P22 | (Première source décidée, voir D23) Lacunes trouvées par trois sources : ce que dit l’apprenant, le test complet, les erreurs répétées | Le test seul : il ne voit pas tout |
 | P23 | Carte des notions d’anglais avant les tests. **Décidé, voir D22** | Écrire les questions d’abord |
+| P24 | Métiers en deux temps : lots écrits par la communauté, puis dialogues créés par l’IA. Voir [IA](/humain/ia#les-dialogues-sur-son-metier) | L’IA seule : rien pour ceux qui ne paient pas |
+| P25 | Un contenu créé par l’IA pour un utilisateur ne rend jamais une notion acquise, et n’explique aucune règle de grammaire | Lui faire confiance : une réponse attendue peut être fausse |
 
 ## Ouvert
 

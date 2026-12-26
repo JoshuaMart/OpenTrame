@@ -1,0 +1,66 @@
+schema: 1
+id: would-like
+title: Je veux, je voudrais
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: polite-want
+    type: explanation
+    text: Would like veut dire « voudrais ». C’est plus poli que want, « veux ». On le fait suivre d’un nom, ou de to et d’un verbe. À l’oral, I would devient souvent I’d.
+    examples:
+      - text: I would like a sandwich, please.
+        translation: Je voudrais un sandwich, s’il vous plaît.
+      - text: I’d like to see the menu.
+        translation: Je voudrais voir la carte.
+
+  - id: like-a-tea
+    type: gap-choice
+    before: I
+    after: a tea, please.
+    translation: Je voudrais un thé, s’il vous plaît.
+    options:
+      - text: like
+        feedback: I like veut dire « j’aime ». Pour demander quelque chose, on dit I would like.
+      - text: would like
+        correct: true
+        feedback: Would like est la façon polie de demander quelque chose.
+      - text: would want
+        feedback: Cela ressemble à « je voudrais », mais would want ne sert pas à commander. On dit would like.
+
+  - id: like-to-sit
+    type: gap-choice
+    before: We would like
+    after: outside.
+    translation: Nous voudrions nous asseoir dehors.
+    options:
+      - text: to sit
+        correct: true
+        feedback: Après would like, on met to et le verbe.
+      - text: sit
+        feedback: Il manque to entre would like et le verbe.
+      - text: sitting
+        feedback: "La forme en -ing s’emploie après like seul : « I like sitting outside ». Après would like, on met to et le verbe."
+
+  - id: question
+    type: explanation
+    text: Dans une question, would passe avant la personne. C’est aussi la façon polie de proposer quelque chose.
+    examples:
+      - text: Would you like a dessert?
+        translation: Voulez-vous un dessert ?
+
+  - id: what-drink
+    type: gap-choice
+    context: Vous servez un invité.
+    before: What
+    after: to drink?
+    translation: Que voulez-vous boire ?
+    options:
+      - text: do you like
+        feedback: Do you like demande ce que la personne aime en général. Pour proposer, on dit would you like.
+      - text: you would like
+        feedback: Dans une question, would passe avant you.
+      - text: would you like
+        correct: true
+        feedback: Would passe avant you, et la question sert à proposer.

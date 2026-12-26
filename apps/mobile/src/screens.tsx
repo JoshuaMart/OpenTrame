@@ -114,7 +114,7 @@ function StartButton({ content, app }: { content: CourseContent; app: AppState }
   return (
     <>
       <p className="why">
-        <b>Pourquoi cet exercice ?</b> {explain(activity.reason, app.day)}
+        <b>Pourquoi cet exercice ?</b> {explain(activity.reason, app.day, (id) => content.course.skills.find((s) => s.id === id)?.title ?? '')}
       </p>
       <button type="button" className="primary" onClick={() => app.begin(content, activity)}>
         <span>{skill.title}</span>
@@ -241,7 +241,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
             )}
             <button type="button" className="secondary" onClick={() => setChoosing(true)}>Choisir où commencer</button>
           </div>
-          <FocusLink course={course}>Je sais déjà ce qui me pose problème</FocusLink>
+          <FocusLink course={course}>Je sais déjà ce que je veux travailler</FocusLink>
         </>
       )}
     </main>
@@ -266,7 +266,7 @@ export function Path({ app }: { app: AppState }) {
           </select>
         </label>
       )}
-      <FocusLink course={course}>Choisir mes difficultés</FocusLink>
+      <FocusLink course={course}>Choisir mes priorités</FocusLink>
       <p>Touchez une notion pour la travailler maintenant.</p>
       <ul className="rows skills">
         {course.skills.map((s) => {

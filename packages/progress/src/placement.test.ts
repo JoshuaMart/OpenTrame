@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { MAX_QUESTIONS, mergeBackup, nextActivity, nextQuestion, placementResult, readBackup, writeBackup, type Attempt, type CourseContent, type PlacementAnswer } from './index.ts'
 
 const make = (ids: string[], exercises = 3): CourseContent => ({
-  course: { id: 'c', skills: ids.map((id) => ({ id, lessons: [`l-${id}`] })) } as Course,
+  course: { id: 'c', skills: ids.map((id) => ({ id, requires: [] as string[], lessons: [`l-${id}`] })) } as Course,
   lessons: ids.map((id) => ({ id: `l-${id}`, steps: [{ id: 'text', type: 'explanation' }, ...Array.from({ length: exercises }, (_, i) => ({ id: `x${i}`, type: 'gap-choice' }))] }) as Lesson),
 })
 /** Answers every question as a learner who knows `known`. */
@@ -79,6 +79,16 @@ test('a theme found hard comes first, but after the reviews of the day', () => {
   const hardDone = ['b', 'c'].flatMap((id) => ['x0', 'x1', 'x2'].map((stepId): Attempt => ({ ...begun[0]!, id: id + stepId, skillId: id, lessonId: `l-${id}`, stepId })))
   assert.deepEqual(kindOf([...begun, ...hardDone], '2026-12-01', ['y']), ['a', 'unfinished'])
   assert.deepEqual(kindOf([], '2026-12-01', ['gone']), ['a', 'start'])
+})
+test('a skill needed by a chosen theme comes just before it', () => {
+  const extra = { a: ['x', []], b: ['x', ['a']], c: ['y', ['b']] } as Record<string, [string, string[]]>
+  const course: CourseContent = { ...small, course: { ...small.course, skills: small.course.skills.map((s) => ({ ...s, theme: extra[s.id]![0], requires: extra[s.id]![1] })) } }
+  const first = nextActivity(course, [], '2026-12-01', undefined, ['y'])!
+  assert.deepEqual([first.skillId, first.reason], ['b', { kind: 'prepares', skillId: 'c' }], 'b, but not a, which b needs')
+  const [one] = toAttempts([{ skillId: 'b', lessonId: 'l-b', stepId: 'x0', correct: true }])
+  const done = ['x0', 'x1', 'x2'].map((stepId): Attempt => ({ ...one!, id: stepId, stepId, source: 'lesson' }))
+  const then = nextActivity(course, done, '2026-12-01', undefined, ['y'])!
+  assert.deepEqual([then.skillId, then.reason.kind], ['c', 'focus'])
 })
 test('the next day too, a missed skill starts with its lesson', () => {
   const next = nextActivity(small, toAttempts(run(small, []).answers), '2026-12-02')!

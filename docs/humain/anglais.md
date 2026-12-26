@@ -9,7 +9,7 @@
 | **Grammaire** | *since* ou *for* | Exercices et explications | Explication reformulée |
 | **Conjugaison** | present perfect ou prétérit | Exercices et frise du temps | Exercices sur ses propres erreurs |
 | **Prononciation** | les finales en *-ed* | Écouter et comparer | Retour sur sa voix |
-| **Situations** | entretien, restaurant | Dialogue écrit à compléter | Conversation libre |
+| **Situations** | restaurant, hôtel, entretien | [Dialogue à compléter](#les-situations) | Conversation libre |
 
 ## La frise du temps
 
@@ -23,7 +23,24 @@ Elle ne sert qu’aux temps verbaux. **À choisir :** une aide visuelle pour la 
 
 ## Les notions
 
-La [liste complète](./notions-anglais) va de A1 à B2. Les leçons commencent par le passé et les adverbes. On peut indiquer les thèmes qui posent problème : ils passent en premier.
+La [liste complète](./notions-anglais) va de A1 à B2. Les leçons commencent par le passé et les adverbes. On peut choisir ses thèmes prioritaires : ils passent en premier.
+
+## Les situations
+
+**Décidé :** la vie courante et le voyage amènent la grammaire dont ils ont besoin. On commence par les niveaux A1 et A2.
+
+| Lot | Situation | Notions | État |
+|---|---|---|---|
+| 1 | Se présenter, parler de soi | *be*, être ou avoir, présent simple | À écrire |
+| 2 | Au café, au restaurant | *would like*, *some / any*, *could you* | **Prêt** |
+| 3 | Demander son chemin, prendre le train | questions, *in / on / at*, impératif | À écrire |
+| 4 | À l’hôtel, à l’aéroport | *there is*, *can*, *have to* | À écrire |
+| 5 | Faire des achats | *much / many*, *this / that*, comparatif | À écrire |
+| 6 | Raconter son week-end, ses projets | questions au passé, *going to*, *will* | À écrire |
+
+Dans un **dialogue à compléter**, le serveur parle en anglais et on choisit sa réponse. Chaque mauvaise réponse a son explication : « addition » se dit *bill*, *plate* est une assiette. Les traductions s’affichent si on les demande.
+
+Pour les dialogues sur son métier, voir [IA](./ia#les-dialogues-sur-son-metier).
 
 ## Premier parcours
 

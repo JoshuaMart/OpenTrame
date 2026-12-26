@@ -1,6 +1,6 @@
 # Niveau et lacunes (anglais)
 
-**Les deux tests et les erreurs répétées sont proposés, pas codés** (P21, P22). La liste des notions et le choix des difficultés sont faits (D22, D23). Le test actuel (`placement.ts`) cherche seulement un point de départ dans un cours, voir [Progression](./progression#evaluation-de-depart).
+**Les deux tests et les erreurs répétées sont proposés, pas codés** (P21, P22). La liste des notions et le choix des priorités sont faits (D22, D23). Le test actuel (`placement.ts`) cherche seulement un point de départ dans un cours, voir [Progression](./progression#evaluation-de-depart).
 
 ## Trois tests, trois questions
 

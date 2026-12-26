@@ -1,0 +1,78 @@
+schema: 1
+id: mistake-and-bill
+title: Une erreur, puis l’addition
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: useful-words
+    type: explanation
+    text: Bill veut dire « addition » au restaurant. Aux États-Unis, on dit plutôt check. Commander se dit order.
+    examples:
+      - text: Excuse me, I think there’s a mistake on the bill.
+        translation: Excusez-moi, je crois qu’il y a une erreur dans l’addition.
+
+  - id: wrong-dish
+    type: dialogue
+    context: Vous avez commandé le poulet. La serveuse apporte du poisson.
+    lines:
+      - speaker: Serveuse
+        text: Here’s your fish.
+        translation: Voici votre poisson.
+      - prompt: Dites que vous avez commandé le poulet.
+        options:
+          - text: Sorry, I commanded the chicken.
+            feedback: Command veut dire « donner un ordre ». Au restaurant, commander se dit order.
+          - text: Sorry, I ordered the chicken.
+            correct: true
+            feedback: "Vous avez déjà commandé : au prétérit, order prend -ed. Sorry rend la remarque polie."
+          - text: Sorry, I order the chicken.
+            feedback: "Vous avez déjà commandé : au prétérit, order prend -ed."
+      - speaker: Serveuse
+        text: Oh, I’m so sorry! I’ll change it right away.
+        translation: Oh, je suis vraiment désolée ! Je le change tout de suite.
+      - prompt: Dites que ce n’est pas grave.
+        options:
+          - text: No problem, thank you.
+            correct: true
+            feedback: No problem répond simplement à des excuses.
+          - text: It’s not grave, thank you.
+            feedback: "Grave est un faux ami : le nom veut dire « tombe », et l’adjectif décrit une situation très sérieuse. Ici, on dit no problem."
+          - text: You’re welcome.
+            feedback: You’re welcome répond à un merci. Ici, la serveuse s’excuse.
+      - speaker: Serveuse
+        text: Here’s your chicken. Enjoy your meal!
+        translation: Voici votre poulet. Bon appétit !
+
+  - id: ask-for-the-bill
+    type: dialogue
+    context: Quelques minutes plus tard, la serveuse revient.
+    lines:
+      - speaker: Serveuse
+        text: Is everything all right with your meal?
+        translation: Tout se passe bien ?
+      - prompt: Dites que c’est délicieux.
+        options:
+          - text: Yes, it’s delicious, thank you.
+            correct: true
+            feedback: It’s delicious parle du plat.
+          - text: Yes, I’m delicious, thank you.
+            feedback: I’m delicious parlerait de vous ! Pour le plat, on dit it’s.
+          - text: Yes, he’s delicious, thank you.
+            feedback: Un plat n’est ni he ni she. On utilise it.
+      - speaker: Serveuse
+        text: Would you like anything else?
+        translation: Voulez-vous autre chose ?
+      - prompt: Demandez l’addition.
+        options:
+          - text: No, thank you. Could we have the addition, please?
+            feedback: En anglais, addition désigne le calcul, ou un ajout. Au restaurant, on dit bill.
+          - text: No, thank you. Could we have the bill, please?
+            correct: true
+            feedback: Could we have the bill est la formule habituelle.
+          - text: No, thank you. Could we have the ticket, please?
+            feedback: Ticket est un billet, pour le train ou un spectacle. Au restaurant, on dit bill.
+      - speaker: Serveuse
+        text: Of course. I’ll bring it right away.
+        translation: Bien sûr. Je l’apporte tout de suite.

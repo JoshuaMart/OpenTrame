@@ -7,9 +7,9 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Prêt | Pas encore |
 |---|---|
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
-| Test rapide, « Je connais déjà », choix des difficultés | Prononciation et dialogues |
+| Test rapide, « Je connais déjà », choix des priorités | Prononciation et écoute |
 | Accueil, parcours et catalogue | Réglages |
-| Leçons d’anglais et d’échecs, avec explications | Ce que l’application a retenu |
+| Leçons d’anglais et d’échecs, dialogues à compléter | Ce que l’application a retenu |
 | Notions acquises ou fragiles, révisions | |
 | Elo saisi à la main, avec sa ligne | |
 | Progression sur le téléphone, avec une copie dans un fichier | |

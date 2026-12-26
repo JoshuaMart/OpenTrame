@@ -95,6 +95,42 @@ const gapChoice = z
     })
   })
 
+/** A line is said by someone else (`speaker`, `text`, `translation`), or is a reply to choose (`prompt`, `options`). */
+const dialogueLine = z
+  .strictObject({
+    speaker: text.optional(),
+    text: text.optional(),
+    translation: text.optional(),
+    /** What the learner wants to say, in the language of the interface. */
+    prompt: text.optional(),
+    options: z.array(z.strictObject({ text, correct: flag.default(false), feedback: text })).min(2).optional(),
+  })
+  .transform((line, ctx) => {
+    const issue = (path: string[], message: string) => ctx.addIssue({ code: 'custom', path, message })
+    if (line.options || line.prompt) {
+      for (const key of ['speaker', 'text', 'translation'] as const) if (line[key]) issue([key], `une réponse à choisir n’a pas de ${key}`)
+      if (!line.prompt) issue([], 'il manque prompt, ce que l’élève veut dire')
+      if (!line.options) issue([], 'il manque options, les réponses proposées')
+      const options = line.options ?? []
+      const correct = options.filter((o) => o.correct).length
+      if (line.options && correct !== 1) issue(['options'], `il faut une seule option correcte, il y en a ${correct}`)
+      options.forEach((o, i) => {
+        if (options.findIndex((other) => other.text === o.text) !== i) ctx.addIssue({ code: 'custom', path: ['options', i, 'text'], message: 'cette option existe déjà' })
+      })
+      return { kind: 'reply' as const, prompt: line.prompt ?? '', options }
+    }
+    for (const key of ['speaker', 'text', 'translation'] as const) if (!line[key]) issue([], `il manque ${key}`)
+    return { kind: 'said' as const, speaker: line.speaker ?? '', text: line.text ?? '', translation: line.translation ?? '' }
+  })
+
+const dialogue = z.strictObject({
+  id,
+  type: z.literal('dialogue'),
+  /** Where the learner is, and what is happening. */
+  context: text,
+  lines: z.array(dialogueLine).refine((lines) => lines.some((l) => l.kind === 'reply'), 'il faut au moins une réponse à choisir'),
+})
+
 const chessExplanation = z.strictObject({
   id,
   type: z.literal('chess-explanation'),
@@ -139,7 +175,7 @@ const chessLine = z
     })
   })
 
-export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, chessExplanation, chessLine])
+export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, chessExplanation, chessLine])
 
 export const lessonSchema = z
   .strictObject({
@@ -165,5 +201,5 @@ export type Lesson = z.output<typeof lessonSchema>
 export type Step = z.output<typeof stepSchema>
 export type StepOf<T extends Step['type']> = Extract<Step, { type: T }>
 
-const EXERCISES: readonly Step['type'][] = ['gap-choice', 'chess-line']
+const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'chess-line']
 export const isExercise = (step: Step) => EXERCISES.includes(step.type)

@@ -1,6 +1,6 @@
 # Niveau et lacunes
 
-**Le choix des difficultés est prêt. Les tests sont proposés, pas encore développés.** Connaître son niveau d’anglais, de A1 à C1, et surtout savoir quoi travailler.
+**Le choix des priorités est prêt. Les tests sont proposés, pas encore développés.** Connaître son niveau d’anglais, de A1 à C1, et surtout savoir quoi travailler.
 
 ## Deux tests au choix
 
@@ -22,7 +22,7 @@ Les deux tests portent sur la grammaire et le vocabulaire. Ils ne disent rien de
 
 Trois façons, qui se complètent :
 
-1. **Vous le dites.** « J’ai du mal avec les adverbes » : ce thème passe en premier, après les révisions du jour. **Déjà possible**, avec « Choisir mes difficultés » dans le parcours.
+1. **Vous le dites.** « J’ai du mal avec les adverbes » : ce thème passe en premier, après les révisions du jour. **Déjà possible**, avec « Choisir mes priorités » dans le parcours.
 2. **Le test complet le montre.** Exemple : 1 bonne réponse sur 4 sur la place des adverbes.
 3. **Vos erreurs le révèlent.** La même confusion qui revient dans plusieurs leçons est signalée.
 

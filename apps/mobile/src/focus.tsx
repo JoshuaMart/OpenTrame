@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
 import { Home, theme, Title } from './screens.tsx'
 
-/** The learner says what is hard. Only themes with lessons are offered: a promise without a lesson would be useless. */
+/** The learner says what is hard or needed first. Only themes with lessons are offered: a promise without a lesson would be useless. */
 export function Focus({ id, app }: { id: string; app: AppState }) {
   const content = contentOf(id)
   const [chosen, setChosen] = useState(() => app.profile.focus[id] ?? [])
@@ -11,7 +11,7 @@ export function Focus({ id, app }: { id: string; app: AppState }) {
   return (
     <main className="page" style={theme(course)}>
       <a className="link" href="#">Retour</a>
-      <Title>Mes difficultés</Title>
+      <Title>Mes priorités</Title>
       <p>Les thèmes cochés passent en premier, après les révisions du jour. Vous pouvez changer d’avis à tout moment.</p>
       <form
         className="stack"
@@ -22,7 +22,7 @@ export function Focus({ id, app }: { id: string; app: AppState }) {
         }}
       >
         <fieldset className="stack">
-          <legend>Qu’est-ce qui vous pose problème ?</legend>
+          <legend>Que voulez-vous travailler en premier ?</legend>
           {course.themes.map((t) => (
             <label className="check" key={t.id}>
               <input

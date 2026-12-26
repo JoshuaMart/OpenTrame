@@ -23,7 +23,7 @@ function whenWas(day: string, today: string): string {
 }
 
 /** Why this exercise. The sentence only says what the calculation really used. */
-export function explain(reason: Reason, today: string): string {
+export function explain(reason: Reason, today: string, titleOf: (skillId: string) => string): string {
   switch (reason.kind) {
     case 'due':
       return `Vous l’avez travaillée ${whenWas(reason.lastDay, today)}. La revoir aide à la retenir.`
@@ -38,7 +38,9 @@ export function explain(reason: Reason, today: string): string {
     case 'start':
       return 'C’est votre point de départ.'
     case 'focus':
-      return 'Vous avez indiqué ce thème comme une difficulté.'
+      return 'Vous avez choisi de travailler ce thème en premier.'
+    case 'prepares':
+      return `Cette notion prépare « ${titleOf(reason.skillId)} », que vous voulez travailler.`
     case 'next':
       return 'C’est la notion suivante de votre parcours.'
     case 'practice':

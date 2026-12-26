@@ -1,0 +1,104 @@
+schema: 1
+id: at-the-restaurant
+title: Au restaurant
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: menu-words
+    type: explanation
+    text: "Sur la carte, starter veut dire « entrée » et main course « plat principal ». Un plat se dit dish. Attention : aux États-Unis, entree désigne le plat principal."
+    examples:
+      - text: The dish of the day is fish.
+        translation: Le plat du jour est du poisson.
+      - text: Are you ready to order?
+        translation: Avez-vous choisi ?
+
+  - id: table-for-two
+    type: dialogue
+    context: Vous arrivez au restaurant avec un ami, sans réservation.
+    lines:
+      - speaker: Serveur
+        text: Good evening. Do you have a reservation?
+        translation: Bonsoir. Avez-vous une réservation ?
+      - prompt: Répondez que non, et demandez une table pour deux.
+        options:
+          - text: No, we don’t. We are two.
+            feedback: C’est une traduction mot à mot de « nous sommes deux ». On demande plutôt a table for two.
+          - text: No, we don’t. Could we have a table for two, please?
+            correct: true
+            feedback: Could we have sert à demander poliment quelque chose.
+          - text: No, we don’t. Could we to have a table for two, please?
+            feedback: Après could we, le verbe n’a pas de to.
+      - speaker: Serveur
+        text: Of course. Would you like to sit inside or outside?
+        translation: Bien sûr. Voulez-vous vous asseoir à l’intérieur ou dehors ?
+      - prompt: Vous préférez dehors.
+        options:
+          - text: Outside, please.
+            correct: true
+            feedback: Une réponse courte suffit, avec please.
+          - text: Inside, please.
+            feedback: Inside veut dire « à l’intérieur ».
+          - text: At the exterior, please.
+            feedback: C’est une traduction mot à mot de « à l’extérieur ». On dit outside.
+      - speaker: Serveur
+        text: Follow me, please. Here are your menus.
+        translation: Suivez-moi, s’il vous plaît. Voici vos cartes.
+      - prompt: Demandez s’il y a des plats végétariens.
+        options:
+          - text: Do you have any vegetarian plates?
+            feedback: Plate veut dire « assiette ». Un plat se dit dish.
+          - text: Do you have any vegetarians dishes?
+            feedback: "Vegetarian est ici un adjectif : il ne prend pas de s au pluriel."
+          - text: Do you have any vegetarian dishes?
+            correct: true
+            feedback: Any sert ici à savoir s’il y en a, et « plats » se dit dishes.
+      - speaker: Serveur
+        text: Yes, we have three. They’re on page two.
+        translation: Oui, nous en avons trois. Ils sont à la page deux.
+
+  - id: order-meal
+    type: dialogue
+    context: Le serveur revient prendre la commande.
+    lines:
+      - speaker: Serveur
+        text: Are you ready to order?
+        translation: Avez-vous choisi ?
+      - prompt: Commandez la soupe en entrée.
+        options:
+          - text: I’ll have the soup as a starter, please.
+            correct: true
+            feedback: I’ll have est très courant pour commander au restaurant.
+          - text: I take the soup as a starter, please.
+            feedback: « Je prends » ne se traduit pas ici par I take. Pour commander, on dit I’ll have.
+          - text: I’ll have the soup as an entrance, please.
+            feedback: Entrance désigne l’entrée d’un bâtiment. Sur une carte, « entrée » se dit starter.
+      - speaker: Serveur
+        text: And for your main course?
+        translation: Et comme plat principal ?
+      - prompt: Demandez le poulet, sans frites.
+        options:
+          - text: The kitchen without chips, please.
+            feedback: Kitchen veut dire « cuisine ». Le poulet se dit chicken.
+          - text: The chicken without chips, please.
+            correct: true
+            feedback: Chicken est le poulet. Au Royaume-Uni, les frites se disent chips, ou fries quand elles sont fines. Aux États-Unis, on dit fries.
+          - text: The chicken not chips, please.
+            feedback: « Sans » se dit without.
+      - speaker: Serveur
+        text: Certainly. Would you like some wine?
+        translation: Certainement. Voulez-vous du vin ?
+      - prompt: Refusez le vin, et demandez de l’eau.
+        options:
+          - text: No, thank you. Can you have some water, please?
+            feedback: "You désigne le serveur. C’est vous qui voulez de l’eau : can I."
+          - text: No, thank you. Can I have any water, please?
+            feedback: "Vous demandez à recevoir de l’eau : on utilise some. Any servirait à savoir s’il y en a."
+          - text: No, thank you. Can I have some water, please?
+            correct: true
+            feedback: "Can I have some sert à demander de l’eau. On vous demandera souvent « Still, sparkling or tap? » : plate, gazeuse ou du robinet."
+      - speaker: Serveur
+        text: Of course. I’ll be right back.
+        translation: Bien sûr. Je reviens tout de suite.

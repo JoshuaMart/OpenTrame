@@ -1,0 +1,68 @@
+schema: 1
+id: some-or-any
+title: Some ou any ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: some-any
+    type: explanation
+    text: Devant un nom pluriel ou un nom qu’on ne compte pas, some et any traduisent souvent « du », « de la » ou « des ». Some va avec les phrases affirmatives. Any va avec les négations et la plupart des questions.
+    examples:
+      - text: We have some bread.
+        translation: Nous avons du pain.
+      - text: We don’t have any butter.
+        translation: Nous n’avons pas de beurre.
+      - text: Do you have any fruit?
+        translation: Avez-vous des fruits ?
+
+  - id: no-milk
+    type: gap-choice
+    before: There isn’t
+    after: milk.
+    translation: Il n’y a pas de lait.
+    options:
+      - text: some
+        feedback: Some va avec les phrases affirmatives. Après une négation comme isn’t, on utilise any.
+      - text: any
+        correct: true
+        feedback: "La phrase est négative : any."
+      - text: no
+        feedback: Isn’t est déjà négatif. On dit « there isn’t any milk » ou « there is no milk ».
+
+  - id: need-sugar
+    type: gap-choice
+    before: We need
+    after: sugar.
+    translation: Il nous faut du sucre.
+    options:
+      - text: some
+        correct: true
+        feedback: "La phrase est affirmative : some."
+      - text: any
+        feedback: Any va avec les négations et la plupart des questions. Ici, la phrase est affirmative.
+      - text: of the
+        feedback: « Du » ne se traduit pas mot à mot. Pour une quantité non précisée, on utilise some.
+
+  - id: asking
+    type: explanation
+    text: Dans une question, on utilise en général some pour demander à recevoir quelque chose, ou pour en proposer. Pour savoir s’il y en a, on utilise any.
+    examples:
+      - text: Would you like some cake?
+        translation: Voulez-vous du gâteau ?
+
+  - id: ask-water
+    type: gap-choice
+    context: Vous êtes au restaurant.
+    before: Can I have
+    after: water, please?
+    translation: Je peux avoir de l’eau, s’il vous plaît ?
+    options:
+      - text: any
+        feedback: "C’est bien une question, mais vous demandez à recevoir de l’eau : on utilise some."
+      - text: of
+        feedback: « De l’ » ne se traduit pas par of. Pour une quantité non précisée, on utilise some.
+      - text: some
+        correct: true
+        feedback: "Vous demandez à recevoir de l’eau : on utilise some."

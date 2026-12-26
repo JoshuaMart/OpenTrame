@@ -1,0 +1,63 @@
+schema: 1
+id: ask-politely
+title: Demander poliment
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: could-you
+    type: explanation
+    text: Pour demander à quelqu’un de faire quelque chose, on dit could you ou would you, puis le verbe sans to. Can you est correct aussi, un peu plus familier.
+    examples:
+      - text: Could you help me, please?
+        translation: Pourriez-vous m’aider, s’il vous plaît ?
+
+  - id: bring-menu
+    type: gap-choice
+    before: Could you
+    after: us the menu, please?
+    translation: Pourriez-vous nous apporter la carte, s’il vous plaît ?
+    options:
+      - text: to bring
+        feedback: Après could you, le verbe n’a pas de to.
+      - text: bringing
+        feedback: Après could you, on utilise le verbe seul, sans -ing.
+      - text: bring
+        correct: true
+        feedback: Après could you, on utilise le verbe seul.
+
+  - id: close-window
+    type: gap-choice
+    before: Excuse me,
+    after: the window, please?
+    translation: Excusez-moi, pourriez-vous fermer la fenêtre, s’il vous plaît ?
+    options:
+      - text: could you close
+        correct: true
+        feedback: Could passe avant you, et le verbe reste seul.
+      - text: you could close
+        feedback: Dans une question, could passe avant you.
+      - text: do you close
+        feedback: Do you close demande si la personne le fait d’habitude. Pour demander un service, on dit could you.
+
+  - id: could-i
+    type: explanation
+    text: "Pour demander à avoir ou à faire quelque chose soi-même, on dit could I ou can I. Si vous êtes plusieurs : could we ou can we."
+    examples:
+      - text: Can I sit here?
+        translation: Je peux m’asseoir ici ?
+
+  - id: have-a-fork
+    type: gap-choice
+    before: Could
+    after: have a fork, please?
+    translation: Pourrais-je avoir une fourchette, s’il vous plaît ?
+    options:
+      - text: you
+        feedback: "You désigne l’autre personne. C’est vous qui voulez la fourchette : could I."
+      - text: I
+        correct: true
+        feedback: "C’est vous qui voulez la fourchette : could I."
+      - text: me
+        feedback: Me ne peut pas être le sujet. On dit could I.

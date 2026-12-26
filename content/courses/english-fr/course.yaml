@@ -3,8 +3,8 @@ id: english-fr
 title: Anglais
 locale: fr
 targetLanguage: en
-description: Parler du passé et bien utiliser les adverbes
-goal: Passé et adverbes
+description: Commander au restaurant, parler du passé et bien utiliser les adverbes
+goal: Se débrouiller au quotidien
 metric: skills
 colors:
   background: "#5c1a49"
@@ -13,6 +13,8 @@ colors:
   lineOnWhite: "#b81f69"
 
 themes:
+  - id: situations
+    title: Vie courante et voyage
   - id: present
     title: Présent
   - id: past
@@ -139,7 +141,7 @@ skills:
     level: A1
     requires: [plurals, negation-do, questions-do]
     cefrj: [15]
-    lessons: []
+    lessons: [some-or-any]
   - id: this-that
     title: This, that, these, those
     theme: pronouns
@@ -197,7 +199,7 @@ skills:
     level: A1
     requires: [present-simple]
     cefrj: [101]
-    lessons: []
+    lessons: [would-like]
   - id: basic-connectors
     title: And, but, so, because
     theme: linking
@@ -292,7 +294,13 @@ skills:
     level: A2
     requires: [can]
     cefrj: [250, 252]
-    lessons: []
+    lessons: [ask-politely]
+  - id: cafe-restaurant
+    title: Au café et au restaurant
+    theme: situations
+    level: A2
+    requires: [want-to, some-any, polite-requests]
+    lessons: [at-the-cafe, at-the-restaurant, mistake-and-bill]
   - id: zero-article
     title: Quand ne pas mettre the
     theme: nouns

@@ -1,6 +1,6 @@
 # Format des cours
 
-**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (dix-sept depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
+**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (vingt-trois depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
 
 ## Où sont les choses
 
@@ -27,10 +27,21 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 |---|---|---|
 | `explanation` | Texte, avec exemples traduits | Non |
 | `gap-choice` | Mot manquant à choisir | Oui |
+| `dialogue` | Conversation, avec des répliques à choisir | Oui |
 | `chess-explanation` | Texte, position et flèches | Non |
 | `chess-line` | Suite de coups à trouver, voir [Échecs](./echecs#etape-d-echecs) | Oui |
 
 `timeline` et `tense` sont facultatifs et vont ensemble. Ils dessinent la frise. Elle ne convient qu’à une **période** : ne pas l’utiliser pour un moment ponctuel comme *yesterday*.
+
+### Dialogue
+
+Exemple à copier : `english-fr/lessons/at-the-cafe.yaml`. Chaque ligne est soit une réplique entendue (`speaker`, `text`, `translation`), soit une réponse à choisir (`prompt`, `options`).
+
+- `prompt` dit **ce que l’élève veut exprimer**, en français, sans traduire la réponse mot à mot.
+- **Un dialogue est un seul exercice**, comme une suite de coups aux échecs : une erreur dans une réplique compte pour tout le dialogue.
+- La réplique suivante doit rester logique après la bonne réponse seulement : une mauvaise réponse est reprise, le dialogue ne bifurque pas.
+- Relire la scène comme une pièce de théâtre : dans un premier essai, le client trouvait son plat délicieux avant de l’avoir goûté. Faire deux dialogues si du temps passe.
+- Une notion de situation a besoin de deux dialogues pour être évaluée.
 
 ## Notions et thèmes
 
@@ -40,7 +51,7 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 - `requires` ne cite que des notions placées **avant**, d’un niveau égal ou inférieur. Le contrôle le vérifie, il n’y a donc jamais de boucle. L’application ne bloque pas une notion pour autant.
 - `level` est une estimation de l’auteur. Ne pas l’afficher dans l’application avant la relecture d’un professeur.
 - `cefrj` cite des formes proches du CEFR-J Grammar Profile. Ses niveaux disent où une forme **apparaît**, pas quand elle est maîtrisée. Garder la citation en tête de liste : c’est la condition d’utilisation.
-- L’identifiant d’un thème ne change jamais non plus : les difficultés choisies y sont attachées.
+- L’identifiant d’un thème ne change jamais non plus : les priorités y sont attachées.
 
 ## Règles non évidentes
 
@@ -71,6 +82,6 @@ Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichi
 
 ## Non couvert
 
-- Prononciation, dialogues à compléter et réponse écrite libre (O6). La notion « finales en *-ed* » attend un type d’exercice.
+- Prononciation, écoute et réponse écrite libre (O6). La notion « finales en *-ed* » attend un type d’exercice.
 - Profils des auteurs et des relecteurs : `authors` et `reviewers` contiennent des identifiants qui ne pointent encore vers rien.
 - Mats en plus de deux coups.

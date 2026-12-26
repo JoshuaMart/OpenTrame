@@ -121,6 +121,100 @@ function GapChoice({ step, lang, nextLabel, exam, onAnswer, onNext }: StepProps<
   )
 }
 
+function Dialogue({ step, lang, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf<'dialogue'>>) {
+  const { lines } = step
+  const nextReply = (from: number) => lines.findIndex((l, i) => i >= from && l.kind === 'reply')
+  const [at, setAt] = useState(() => nextReply(0))
+  const [chosen, setChosen] = useState<string | null>(null)
+  const [tried, setTried] = useState<string[]>([])
+  const [translated, setTranslated] = useState(false)
+  /** One mistake anywhere is the answer that counts, as in a line of moves. */
+  const failed = useRef(false)
+  const prompt = useRef<HTMLParagraphElement>(null)
+  const first = useRef(true)
+  useEffect(() => {
+    /* The button that was pressed is gone: move to what has just been said. */
+    if (!first.current) {
+      prompt.current?.focus({ preventScroll: true })
+      prompt.current?.parentElement?.scrollIntoView({ block: 'nearest' })
+    }
+    first.current = false
+  }, [at])
+
+  const line = lines[at]
+  if (line?.kind !== 'reply') return null
+  const option = line.options.find((o) => o.text === chosen)
+  const isLast = nextReply(at + 1) < 0
+  const said = (l: (typeof lines)[number]) => (l.kind === 'reply' ? l.options.find((o) => o.correct)!.text : l.text)
+  const shown = lines.slice(0, option?.correct ? (isLast ? lines.length : at + 1) : at)
+  const advance = () => {
+    setAt(nextReply(at + 1))
+    setChosen(null)
+    setTried([])
+  }
+
+  return (
+    <>
+      <p>{step.context}</p>
+      <ol className="dialogue">
+        {shown.map((l, i) => (
+          <li key={i} className={l.kind === 'reply' ? 'mine' : undefined}>
+            <small>{l.kind === 'reply' ? 'Vous' : l.speaker}</small>
+            <b lang={lang}>{said(l)}</b>
+            {translated && l.kind === 'said' && <span>{l.translation}</span>}
+          </li>
+        ))}
+      </ol>
+      {shown.length > 0 && (
+        <button type="button" className="link" aria-pressed={translated} onClick={() => setTranslated(!translated)}>
+          {translated ? 'Masquer les traductions' : 'Afficher les traductions'}
+        </button>
+      )}
+      {option ? (
+        <>
+          <Verdict key={`${at}${option.text}`} mark={option.correct ? '✓' : '✕'} title={option.correct ? 'C’est juste' : 'Pas tout à fait'}>
+            {!option.correct && <>{'«\u00a0'}<span lang={lang}>{option.text}</span>{'\u00a0»'}<br /></>}
+            {option.feedback}
+          </Verdict>
+          {!option.correct ? (
+            <button type="button" className="primary" onClick={() => setChosen(null)}>Réessayer</button>
+          ) : isLast ? (
+            <Next label={nextLabel} onNext={onNext} />
+          ) : (
+            <Next label="Suite du dialogue" onNext={advance} />
+          )}
+        </>
+      ) : (
+        <div>
+          <p className="prompt" ref={prompt} tabIndex={-1}><b>À vous.</b> {line.prompt}</p>
+          <div className="choices long" lang={lang}>
+            {line.options.map((o) => (
+              <button
+                key={o.text}
+                type="button"
+                className="secondary"
+                disabled={tried.includes(o.text)}
+                onClick={() => {
+                  if (!o.correct || isLast) {
+                    onAnswer({ answer: o.text, correct: o.correct, assisted: false, retry: failed.current })
+                    if (exam) return onNext()
+                  }
+                  if (exam) return advance()
+                  if (!o.correct) failed.current = true
+                  setTried([...tried, o.text])
+                  setChosen(o.text)
+                }}
+              >
+                {o.text}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+
 function ChessExplanation({ step, nextLabel, onNext }: StepProps<StepOf<'chess-explanation'>>) {
   const { cells, checked } = useMemo(() => position(step.fen), [step.fen])
   return (
@@ -279,6 +373,7 @@ function ChessLine({ step, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf
 const VIEWS: { [T in Step['type']]: ComponentType<StepProps<StepOf<T>>> } = {
   explanation: Explanation,
   'gap-choice': GapChoice,
+  dialogue: Dialogue,
   'chess-explanation': ChessExplanation,
   'chess-line': ChessLine,
 }

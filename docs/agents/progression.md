@@ -65,7 +65,9 @@ Dans cet ordre (`nextActivity`) :
 4. la première notion `unseen` à partir du point de départ, puis les notions sautées ;
 5. sinon, un entraînement facultatif.
 
-**Difficultés choisies** (D23) : `focus`, une liste de thèmes par cours. Les étapes 2 à 4 se font d’abord sur ces thèmes, puis sur les autres. Une révision due reste toujours première : sinon, ce qui est déjà appris s’oublierait.
+**Priorités** (D23, « Mes priorités » dans l’application) : `focus`, une liste de thèmes par cours. Une difficulté ou un besoin, comme un voyage. Les étapes 2 à 4 se font d’abord sur ces thèmes, puis sur les autres. Une révision due reste toujours première : sinon, ce qui est déjà appris s’oublierait.
+
+Une notion jamais vue dont un thème choisi a besoin (`requires`) passe juste avant lui, avec la raison `prepares`. **Un seul niveau :** en remontant tous les prérequis, un thème entraînerait la moitié du cours.
 
 L’interface affiche la raison du choix, issue de cette règle.
 
@@ -88,7 +90,7 @@ La même mesure sert au grand tracé **et** à la petite ligne des autres cours.
 
 ## Sauvegarde
 
-Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis, les difficultés choisies et les Elo saisis.
+Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis, les priorités et les Elo saisis.
 
 - L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
 - Un fichier non reconnu ne change rien.

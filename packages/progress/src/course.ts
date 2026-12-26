@@ -19,6 +19,7 @@ export type Reason =
   | { kind: 'fragile' }
   | { kind: 'start' }
   | { kind: 'focus' }
+  | { kind: 'prepares'; skillId: string }
   | { kind: 'next' }
   | { kind: 'practice'; due: string }
 
@@ -79,12 +80,13 @@ export function activityFor(content: CourseContent, attempts: readonly Attempt[]
 
 /**
  * The next thing to do, and why. `start` is the skill chosen by the learner: earlier skills come last.
- * `focus` lists the themes the learner finds hard: after the reviews of the day, they come before the rest.
+ * `focus` lists the themes chosen by the learner: after the reviews of the day, they come before the rest.
+ * A new skill they need comes just before them. One level only, or a theme would bring half of the course.
  */
 export function nextActivity(content: CourseContent, attempts: readonly Attempt[], today: string, start?: string, focus: readonly string[] = []): Activity | null {
   const { course } = content
   const progress = courseProgress(content, attempts)
-  const skills = course.skills.filter((s) => lessonsOf(content, s.id).length > 0).map((s) => ({ id: s.id, hard: focus.includes(s.theme), ...progress.get(s.id)! }))
+  const skills = course.skills.filter((s) => lessonsOf(content, s.id).length > 0).map((s) => ({ id: s.id, hard: focus.includes(s.theme), requires: s.requires, ...progress.get(s.id)! }))
   const from = Math.max(0, skills.findIndex((s) => s.id === start))
   const ordered = [...skills.slice(from), ...skills.slice(0, from)]
   const oldest = (a: SkillProgress, b: SkillProgress) => dayNumber(a.lastDay!) - dayNumber(b.lastDay!)
@@ -102,8 +104,14 @@ export function nextActivity(content: CourseContent, attempts: readonly Attempt[
 
   const seen = ordered.filter((s) => s.state !== 'unseen')
   const passed = (id: string) => attemptsOf(attempts, course.id).some((a) => a.skillId === id && a.source === 'placement')
-  const hard = skills.filter((s) => s.hard)
-  for (const group of [hard, ordered.filter((s) => !s.hard)]) {
+  /* For each skill needed by a chosen theme, the first skill that needs it. */
+  const prepares = new Map<string, string>()
+  const chosen = skills.filter((s) => s.hard).flatMap((s) => {
+    const needed = skills.filter((o) => !o.hard && o.state === 'unseen' && s.requires.includes(o.id) && !prepares.has(o.id))
+    for (const o of needed) prepares.set(o.id, s.id)
+    return [...needed, s]
+  })
+  for (const group of [chosen, ordered.filter((s) => !chosen.includes(s))]) {
     const met = group.filter((s) => s.state !== 'unseen')
     /* A skill passed at the assessment has no lesson started: its lessons stay optional. */
     for (const s of met.filter((s) => lessonsOf(content, s.id).some(hasStarted))) {
@@ -117,7 +125,10 @@ export function nextActivity(content: CourseContent, attempts: readonly Attempt[
     if (weak) return activityFor(content, attempts, weak.id, { kind: lessonsOf(content, weak.id).some(hasStarted) ? 'fragile' : 'placed' })
 
     const unseen = group.find((s) => s.state === 'unseen')
-    if (unseen) return activityFor(content, attempts, unseen.id, { kind: unseen.hard ? 'focus' : seen.length ? 'next' : 'start' })
+    if (unseen) {
+      const target = prepares.get(unseen.id)
+      return activityFor(content, attempts, unseen.id, target ? { kind: 'prepares', skillId: target } : { kind: unseen.hard ? 'focus' : seen.length ? 'next' : 'start' })
+    }
   }
 
   const soonest = seen.toSorted((a, b) => dayNumber(a.due!) - dayNumber(b.due!))[0]
