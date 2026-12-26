@@ -1,15 +1,15 @@
 # Design et tracé
 
-**Décidé** (D26) : direction « L’histoire », <a href="/maquette/histoire.html" target="_blank" rel="noreferrer">maquette</a>. Les traits de la maquette D (D10) restent pour la progression, les temps et les coups.
+**Décidé** (D26, D32) : direction « L’histoire », style « Grand décor ». La <a href="/maquette/histoire.html" target="_blank" rel="noreferrer">maquette</a> ne montre que l’idée de départ : le code fait foi. Les traits de la maquette D (D10) restent pour la progression, les temps et les coups.
 
 ## Scènes
 
-Code : `packages/ui/src/story.tsx` (dessins) et `apps/mobile/src/stories.ts` (textes). `staging.ts` relie les deux aux cours.
+Code : `people.tsx` (personnages), `places.tsx` (lieux) et `story.tsx` (la scène) dans `packages/ui/src`. Les textes sont dans `apps/mobile/src/stories.ts`. `staging.ts` relie les deux aux cours.
 
 | Élément | Règle |
 |---|---|
-| Lieu (`Place`) | Un fond, un décor derrière, un décor devant. Aucun fichier d’image |
-| Personnage (`Look`) | Assemblé : peau, cheveux, haut, lunettes, barbe. `lookOf(nom)` en donne un, toujours le même, à un cours sans histoire |
+| Lieu (`Place`) | Un fond, un décor derrière, un décor devant. Aucun fichier d’image. Plus c’est loin, plus c’est pâle : le visage reste ce que l’on voit en premier |
+| Personnage (`Look`) | Assemblé : peau, cheveux, haut, lunettes, barbe. La lumière vient d’en haut à gauche : chaque forme a une couleur et une ombre à droite. La couleur du haut choisit le vêtement, et le blanc est un uniforme. `lookOf(nom)` en donne un, toujours le même, à un cours sans histoire |
 | Humeur (`Mood`) | `talk` : il parle. `grin` : juste. `huh` : faux. `smile` : il attend |
 | Bulle | Du vrai texte, jamais dans le dessin. Elle pousse le personnage vers le bas |
 
@@ -51,18 +51,23 @@ Le script intégré à la maquette contient un objet `Trace`. S’en servir comm
 
 ## Couleurs
 
-| Rôle | Valeur |
-|---|---|
-| Fond | `#1b2350` |
-| Panneau, bouton secondaire | `#323c78` |
-| Texte | `#ffffff` |
-| Texte secondaire | `#cbd1f2` |
-| Action principale, traits | `#ffc93c`, texte `#1b1030` |
-| Réplique à choisir, erreur | `#ff8066`, texte `#1b1030` |
-| Juste | `#5fd6a0`, texte `#1b1030` |
-| Coups sur l’échiquier | `#4a3fd0`, l’échiquier reste clair |
+Toutes les valeurs communes sont au début de `packages/ui/src/style.css`. Ne pas écrire une couleur, une taille de texte ou un arrondi ailleurs : ajouter ou réutiliser une valeur.
 
-Les couleurs des lieux sont dans `story.tsx`.
+| Variable | Rôle |
+|---|---|
+| `--place` | Couleur du lieu. `usePlace` (`screens.tsx`) la change, `tintOf` (`places.tsx`) la donne. Sans lieu : `#45508c`, un bleu nuit |
+| `--ground`, `--surface`, `--raised`, `--bar` | Fond, panneau, bouton secondaire, barre d’onglets. Calculés depuis `--place`, toujours sombres |
+| `--ink`, `--muted`, `--hint` | Texte, texte secondaire, repère au-dessus d’un titre |
+| `--accent` | Jaune : avancer, et les traits |
+| `--say` | Corail : réplique à choisir |
+| `--good`, `--bad` et leurs fonds | Juste et faux, toujours avec un signe et un mot |
+| `--move` | Coups sur l’échiquier, qui reste clair |
+
+- « Progression », « Cours » et « Réglages » gardent la couleur du dernier lieu vu.
+- Un lieu clair ou orange a une couleur plus profonde dans `DEEP` (`places.tsx`).
+- **Nouveau lieu :** vérifier le contraste du texte, 4,5:1 au moins, sur les quatre fonds. Le cas le plus juste aujourd’hui est l’aéroport, avec 4,9:1 pour le jaune sur `--raised`.
+- Un titre ne commence que là où la scène a fini de se fondre dans le fond. L’en-tête d’« Apprendre » a un voile presque opaque.
+- Une WebView trop ancienne pour `color-mix` garde le bleu nuit partout.
 
 **L’application n’utilise plus les couleurs des cours** depuis D26 : le lieu et les personnages distinguent les cours. Elles restent dans le format. Chaque cours fournit quatre couleurs, définies dans le [format des cours](./format-cours#le-cours) :
 
@@ -75,15 +80,35 @@ Un composant partagé lit ces valeurs. Il ne contient aucune couleur de matière
 
 ## Typographie
 
-- Titres : Familjen Grotesk, 600 ou 700.
-- Texte et phrases à étudier : Wix Madefor Text.
+| Usage | Police | Graisse |
+|---|---|---|
+| Titres, phrases à étudier, grands chiffres | Newsreader, avec taille optique | 500 |
+| Tout le reste | Figtree | 400, 500 pour une étiquette, 600 pour un nom ou un bouton |
 
-La maquette les charge depuis Google Fonts. L’application doit les inclure pour marcher hors ligne. Vérifier leur licence à ce moment.
+- **Sept tailles**, de `--t-xs` (13 px) à `--t-3xl` (44 px). Elles suivent la taille de texte du téléphone.
+- **Espacements** `--s-1` à `--s-8`, et **trois arrondis** `--r-s`, `--r-m`, `--r-l`. Les boutons ont le leur, `--r-b`.
+- Pas de 700. Avant D32, presque tout était en gras, et rien ne ressortait.
+
+Les deux polices sont dans l’application (`@fontsource-variable`), sous licence SIL Open Font 1.1.
+
+## Icônes
+
+[Phosphor](https://phosphoricons.com), licence MIT. Les tracés utilisés sont copiés dans `packages/ui/src/icons.ts`, avec la licence à côté (`icons.LICENSE`).
+
+- `<Icon name="…" />`, toujours décorative : le mot à côté dit ce qu’elle fait.
+- « fill » pour une chose, « bold » pour une flèche ou un signe.
+- Pas de caractère comme ✓ ou ↻ à la place d’une icône : son dessin dépend du téléphone.
+
+## Icône de l’application et démarrage
+
+Proposé (P35) : une bulle jaune, avec un trait qui monte. Dessin vectoriel dans `android/app/src/main/res/drawable`, en couleur et en une seule couleur pour les icônes à thème. L’écran de démarrage montre le même dessin sur le bleu nuit (`values/colors.xml`), la couleur de la première page. Changer ce bleu demande de changer aussi `backgroundColor` dans `capacitor.config.json`.
 
 ## Interaction
 
 - Une action principale par écran.
-- Zones à toucher de 44 px au moins, 48 px de préférence.
+- Zones à toucher de 48 px au moins, sauf les cases de l’échiquier (autour de 44 px).
+- Dans une leçon, les réponses et l’action sont en bas. La correction a son panneau, vert ou rouge, avec un signe et un titre.
+- Un lien souligné est réservé à un choix secondaire. Pour aller ailleurs : une ligne avec un chevron, ou « Retour » en haut.
 - « Juste » et « faux » ont un signe et un mot, pas seulement une couleur.
 - Tracé animé en 0,9 s, seulement quand il explique quelque chose. Aucune animation si l’appareil demande de les réduire.
 - Le tracé est décoratif pour un lecteur d’écran : l’élément parent porte une phrase équivalente, par exemple « Anglais : 6 acquises, 3 fragiles, 3 à voir ».
@@ -107,4 +132,4 @@ Un cours jamais commencé n’affiche ni date ni progression passée.
 
 ## Non vérifié
 
-L’application a été testée dans Chrome, à 360 et 384 px, et avec un texte à 200 %. Pas encore sur téléphone avec ce design. Il n’y a qu’un thème, foncé.
+Testé dans Chrome, à 360 et 384 px, et avec un texte à 200 % : aucun débordement, aucun mot coupé. **Pas encore sur téléphone** avec ce style, ni l’icône ni l’écran de démarrage. Il n’y a qu’un thème, foncé.

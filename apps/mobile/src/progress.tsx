@@ -1,5 +1,5 @@
 import { canAssess, courseProgress, dayOf, dueReviews, estimateLevel, lastTest, stagesOf, type CourseContent } from '@opentrame/progress'
-import { MiniLine, STATE_NAMES, StateMark } from '@opentrame/ui'
+import { Icon, MiniLine, STATE_NAMES, StateMark } from '@opentrame/ui'
 import type { AppState } from './app.ts'
 import { Welcome } from './onboarding.tsx'
 import { CourseHeader, CourseLine, exercisesIn, stageName, summary, Title } from './screens.tsx'
@@ -11,7 +11,7 @@ const MEANING = {
   fragile: 'Déjà vu, mais pas encore sûr',
   unseen: 'Pas encore commencé',
 } as const
-const COUNTED = { mastered: ['notion acquise', 'notions acquises'], fragile: ['notion fragile', 'notions fragiles'], unseen: ['notion à voir', 'notions à voir'] } as const
+const COUNTED = { mastered: ['acquise', 'acquises'], fragile: ['fragile', 'fragiles'], unseen: ['à voir', 'à voir'] } as const
 
 /** The first ones, then how many are left. */
 const listed = (titles: string[]) => (titles.length > 5 ? `${titles.slice(0, 4).join(', ')} et ${titles.length - 4} autres` : titles.join(', '))
@@ -41,12 +41,13 @@ export function Progress({ app }: { app: AppState }) {
     <main className="page">
       <CourseHeader content={content} />
       <Title>Ce que vous savez</Title>
-      <p className="muted">Une notion se travaille dans une ou plusieurs leçons, puis en révision.</p>
+      <p className="muted">{plural(progress.size, 'notion')} dans ce cours. Chacune se travaille en leçon, puis en révision.</p>
       <ul className="counts">
         {(['mastered', 'fragile', 'unseen'] as const).map((state) => (
           <li key={state}>
+            <b>{count(state)}</b>
             <span className="tint"><StateMark state={state} /></span>
-            <p><b>{plural(count(state), COUNTED[state][0], COUNTED[state][1])}</b><small>{MEANING[state]}</small></p>
+            <p><strong>{COUNTED[state][count(state) > 1 ? 1 : 0]}</strong><small>{MEANING[state]}</small></p>
           </li>
         ))}
       </ul>
@@ -66,6 +67,7 @@ export function Progress({ app }: { app: AppState }) {
         <button type="button" className="primary" onClick={() => app.begin(content, reviews)}>
           <span>Réviser</span>
           <small>{plural(exercisesIn(content, reviews), 'question')}</small>
+          <Icon name="go" />
         </button>
       )}
 
@@ -79,7 +81,7 @@ export function Progress({ app }: { app: AppState }) {
                 <b>{s.rating ? s.title : 'Mon Elo'}</b>
                 <small>{s.rating ? `${s.reached ? 'Objectif atteint' : `Objectif : ${course.goal}`}. ${sourceOf(s.rating)}, ${shortDate(dayOf(s.rating.at))}` : `Objectif du cours : ${course.goal}`}</small>
               </span>
-              <u>{s.rating ? 'Changer' : 'Saisir'}</u>
+              <Icon name={s.rating ? 'next' : 'edit'} />
             </a>
           </li>
         )}
@@ -138,15 +140,15 @@ function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
               <b>{estimate ? `Niveau estimé\u00a0: ${estimate}` : 'Mon dernier test'}</b>
               <small>{plural(test.filter((a) => a.correct).length, 'réponse juste', 'réponses justes')} sur {test.length}, {shortDate(dayOf(test[0]!.at))}</small>
             </span>
-            <u>Voir</u>
+            <Icon name="next" />
           </a>
         </li>
       )}
       {possible && (
         <li>
           <a href={`#test/${course.id}`}>
-            <span><b>Test rapide</b><small>Dix questions au plus pour vous situer</small></span>
-            <u>{test.length ? 'Refaire' : 'Tester'}</u>
+            <span><b>{test.length ? 'Refaire le test rapide' : 'Test rapide'}</b><small>Dix questions au plus pour vous situer</small></span>
+            <Icon name="next" />
           </a>
         </li>
       )}

@@ -1,9 +1,10 @@
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem'
 import { Capacitor } from '@capacitor/core'
 import { Share } from '@capacitor/share'
+import { Icon } from '@opentrame/ui'
 import { useState } from 'react'
 import { type AppState } from './app.ts'
-import { Title } from './screens.tsx'
+import { Back, Title } from './screens.tsx'
 import { plural } from './words.ts'
 
 async function send(name: string, text: string) {
@@ -25,7 +26,7 @@ export function Backup({ app }: { app: AppState }) {
   const count = app.attempts.length
   return (
     <main className="page">
-      <a className="link" href={app.followed.length ? '#settings' : '#welcome'}>Retour</a>
+      <Back to={app.followed.length ? 'settings' : 'welcome'} />
       <Title>Sauvegarde</Title>
       <p>Votre progression n’existe que sur ce téléphone. Avec une copie, vous la retrouvez si vous le perdez ou si vous en changez.</p>
       <p role="status" className="status">{message}</p>
@@ -44,12 +45,12 @@ export function Backup({ app }: { app: AppState }) {
           }
         }}
       >
-        Enregistrer un fichier
+        <Icon name="save" />Enregistrer un fichier
       </button>
       <h2>Reprendre une copie</h2>
       <p>Les réponses du fichier s’ajoutent à celles du téléphone. Rien n’est effacé.</p>
       <label className="secondary picker">
-        Choisir un fichier
+        <Icon name="restore" />Choisir un fichier
         <input
           type="file"
           accept=".json,application/json"

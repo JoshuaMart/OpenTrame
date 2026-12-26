@@ -37,6 +37,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D29 | 2026-12-26 | **Remplacé par D30.** Premier lancement refait : un écran qui dit ce que l’on apprend et fait choisir le cours, puis un vrai exercice à essayer. Remplace les trois écrans de D27 | Demande du mainteneur : « on ne comprend même pas ce que propose l’application ». Le déroulé et les textes sont des choix de l’agent, d’après la [recherche](./recherche-ui-ux#premier-lancement) |
 | D30 | 2026-12-26 | La présentation explique l’application en plusieurs écrans avant de demander un cours. Le choix se fait avec deux bannières horizontales, visibles ensemble | Demande du mainteneur, qui a jugé D29 « nul ». Le nombre d’écrans (cinq), leur contenu et « Revoir la présentation » dans Réglages sont des choix de l’agent |
 | D31 | 2026-12-26 | Chaque leçon a un niveau, et le parcours suit ces niveaux, avec des révisions | Idée du mainteneur, qui a validé la proposition : étapes A1, A2, B1, une étape « 500 à 800 Elo » aux échecs, une révision par épisode et une par étape, un seul chemin. Il a accepté d’afficher les niveaux avant la relecture d’un professeur, comme estimation. Les règles de calcul sont en P34 |
+| D32 | 2026-12-26 | Style « Grand décor » : la scène remplit le haut de l’écran, et le lieu colore l’application. Newsreader et Figtree, icônes Phosphor, réglages réorganisés. Le fond bleu nuit de D26 ne sert plus que sans lieu | Choisi parmi trois, essayés sur les vrais écrans. L’interface était jugée « cheap » et « grossière », avec des icônes « bof » et des réglages « vraiment bof ». Personnages, parcours et leçons de D26 à D31 restent |
 
 ## Proposé
 
@@ -76,8 +77,9 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P32 | Le test rapide estime le plus haut niveau tenu : 70 % de réussite, deux questions au moins. Voir [Niveau estimé](./progression#niveau-estime) | Attendre la relecture d’un professeur, comme prévu avant D26 |
 | P33 | Quatre onglets, un rôle chacun : « Apprendre » (où j’en suis, que faire), « Progression » (ce que je sais), « Cours », « Réglages ». Les leçons se comptent dans le premier, les notions dans le deuxième. Voir [recherche](./recherche-ui-ux#menus-et-progression) | « Accueil » et « Épisodes » : la progression était cachée en bas de page, et trois comptes se mélangeaient |
 | P34 | Niveau d’un épisode : celui de sa notion la plus haute. La révision d’étape remplace celle du dernier épisode. Rien n’est enregistré, tout vient des réponses. Voir [étapes](./progression#etapes-par-niveau) et [révisions](./progression#revisions-du-parcours) | Découper les épisodes pour ne garder qu’un niveau dans chacun : les dialogues perdraient leurs règles. Un champ dans la progression : à migrer et à sauvegarder |
+| P35 | Icône de l’application et écran de démarrage : une bulle avec un trait qui monte. Voir [design](./design-trace#icone-de-l-application-et-demarrage) | L’icône par défaut de Capacitor, qui était encore là |
 
-P26 à P34 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26 et D31. Ils restent « Proposé » jusqu’à son essai sur téléphone.
+P26 à P35 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 et D32. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 
 ## Ouvert
 

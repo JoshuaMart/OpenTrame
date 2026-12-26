@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night blue of the app before any scene, called "ground" in packages/ui/src/style.css. -->
+    <color name="night">#212545</color>
+    <color name="ic_launcher_background">#6d3557</color>
+    <color name="colorPrimary">@color/night</color>
+    <color name="colorPrimaryDark">@color/night</color>
+    <color name="colorAccent">#ffce5a</color>
+</resources>

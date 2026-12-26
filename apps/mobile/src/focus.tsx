@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
-import { Home, Title } from './screens.tsx'
+import { Back, Home, Title } from './screens.tsx'
 
 /** The learner says what is hard or needed first. Only themes with lessons are offered: a promise without a lesson would be useless. */
-export function Focus({ id, app }: { id: string; app: AppState }) {
+/** Address: `<course>`, then the screen to go back to when it is not the learning one. */
+export function Focus({ route, app }: { route: string; app: AppState }) {
+  const [id = '', from = ''] = route.split('/')
   const content = contentOf(id)
   const [chosen, setChosen] = useState(() => app.profile.focus[id] ?? [])
   if (!content) return <Home app={app} />
   const { course } = content
   return (
     <main className="page">
-      <a className="link" href="#">Retour</a>
+      <Back to={from} />
       <Title>Mes priorités</Title>
       <p>Cochez ce que vous voulez travailler d’abord. Seules les révisions du jour passeront avant.</p>
       <form
@@ -18,7 +20,7 @@ export function Focus({ id, app }: { id: string; app: AppState }) {
         onSubmit={(e) => {
           e.preventDefault()
           app.setFocus(id, chosen)
-          go('')
+          go(from)
         }}
       >
         <fieldset className="stack">

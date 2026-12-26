@@ -28,4 +28,6 @@ Les niveaux de la liste de notions d’anglais s’appuient sur *The CEFR-J Gram
 | Partie | Licence |
 |---|---|
 | Cours, dans `content/` | [CC BY-SA 4.0](content/LICENSE) |
+| Icônes [Phosphor](https://phosphoricons.com), dans `packages/ui/src/icons.ts` | [MIT](packages/ui/src/icons.LICENSE) |
+| Polices [Newsreader](https://github.com/productiontype/Newsreader) et [Figtree](https://github.com/erikdkennedy/figtree), ajoutées à la compilation | SIL Open Font 1.1 |
 | Tout le reste | [AGPL-3.0](LICENSE) |

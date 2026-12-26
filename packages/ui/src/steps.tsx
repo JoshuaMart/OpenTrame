@@ -2,6 +2,7 @@ import { judge, position, toBoardMove, type BoardMove, type Outcome } from '@ope
 import type { Step, StepOf } from '@opentrame/schema'
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { Board, type BoardTrace } from './Board.tsx'
+import { Icon } from './Icon.tsx'
 import { GapSentence } from './Lines.tsx'
 import { PLAIN, Portrait, Stage, type Mood, type Staging } from './story.tsx'
 
@@ -27,20 +28,23 @@ export interface StepProps<T extends Step = Step> {
 }
 
 /** Moves the screen reader and the scroll to the result. */
-function Verdict({ mark, title, staging, children }: { mark?: '✓' | '✕'; title: string; staging?: Staging | undefined; children: ReactNode }) {
+function Verdict({ mark, title, staging, action, children }: { mark?: '✓' | '✕'; title: string; staging?: Staging | undefined; action: ReactNode; children: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     ref.current?.focus({ preventScroll: true })
-    ref.current?.parentElement?.scrollIntoView({ block: 'nearest' })
+    ref.current?.closest('.verdict-box')?.scrollIntoView({ block: 'nearest' })
   }, [])
   return (
-    <div className="verdict-box">
-      {staging && <Portrait look={staging.lead} mood={mark === '✕' ? 'huh' : 'grin'} />}
-      <h2 ref={ref} tabIndex={-1}>
-        {mark && `${mark} `}
-        {title}
-      </h2>
+    <div className={`verdict-box ${mark === '✕' ? 'wrong' : 'right'}`}>
+      <div className="verdict">
+        <h2 ref={ref} tabIndex={-1}>
+          {mark && <span className="sign-mark"><Icon name={mark === '✕' ? 'cross' : 'check'} /></span>}
+          {title}
+        </h2>
+        {staging && <Portrait look={staging.lead} mood={mark === '✕' ? 'huh' : 'grin'} />}
+      </div>
       <p>{children}</p>
+      {action}
     </div>
   )
 }
@@ -56,7 +60,7 @@ function Explanation({ step, lang, nextLabel, staging, onNext }: StepProps<StepO
     <>
       <div className="says">
         {staging && <Portrait look={staging.lead} mood="talk" />}
-        <p className="lead">{step.text}</p>
+        <p>{step.text}</p>
       </div>
       {step.examples && (
         <ul className="examples">
@@ -92,18 +96,15 @@ function GapChoice({ step, lang, nextLabel, exam, staging, onAnswer, onNext }: S
         <p className="muted">{step.translation}</p>
       </GapSentence>
       {option ? (
-        <>
-          <Verdict key={option.text} staging={staging} mark={option.correct ? '✓' : '✕'} title={option.correct ? 'C’est ça' : 'Pas tout à fait'}>
-            {option.feedback}
-          </Verdict>
-          {option.correct ? (
-            <Next label={nextLabel} onNext={onNext} />
-          ) : (
-            <button type="button" className="primary" onClick={() => setChosen(null)}>
-              Réessayer
-            </button>
-          )}
-        </>
+        <Verdict
+          key={option.text}
+          staging={staging}
+          mark={option.correct ? '✓' : '✕'}
+          title={option.correct ? 'C’est ça' : 'Pas tout à fait'}
+          action={option.correct ? <Next label={nextLabel} onNext={onNext} /> : <Next label="Réessayer" onNext={() => setChosen(null)} />}
+        >
+          {option.feedback}
+        </Verdict>
       ) : (
         <div className="choices" lang={lang}>
           {step.options.map((o) => (
@@ -169,22 +170,36 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
   return (
     <>
       <Stage place={staging.place} look={staging.lookOf(speaker)} mood={mood} bubble={words ? { name: speaker, text: words, lang } : null} />
+      {shown.length > 0 && (
+        <details className="transcript">
+          <summary>Relire et traduire<Icon name="down" /></summary>
+          <ol>
+            {shown.map((l, i) => (
+              <li key={i} className={l.kind === 'reply' ? 'mine' : undefined}>
+                <small>{l.kind === 'reply' ? 'Vous' : l.speaker}</small>
+                <b lang={lang}>{l.kind === 'reply' ? l.options.find((o) => o.correct)!.text : l.text}</b>
+                {l.kind === 'said' && <span>{l.translation}</span>}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
       {option ? (
-        <>
-          <Verdict key={`${at}${option.text}`} mark={option.correct ? '✓' : '✕'} title={option.correct ? 'C’est ça' : 'Pas tout à fait'}>
-            {'«\u00a0'}<b lang={lang}>{option.text}</b>{'\u00a0»'}<br />
-            {option.feedback}
-          </Verdict>
-          {!option.correct ? (
-            <button type="button" className="primary" onClick={() => setChosen(null)}>Le dire autrement</button>
-          ) : isLast ? (
-            <Next label={nextLabel} onNext={onNext} />
-          ) : (
-            <Next label="Continuer la conversation" onNext={advance} />
-          )}
-        </>
+        <Verdict
+          key={`${at}${option.text}`}
+          mark={option.correct ? '✓' : '✕'}
+          title={option.correct ? 'C’est ça' : 'Pas tout à fait'}
+          action={
+            !option.correct ? <Next label="Le dire autrement" onNext={() => setChosen(null)} />
+            : isLast ? <Next label={nextLabel} onNext={onNext} />
+            : <Next label="Continuer la conversation" onNext={advance} />
+          }
+        >
+          {'«\u00a0'}<b lang={lang}>{option.text}</b>{'\u00a0»'}<br />
+          {option.feedback}
+        </Verdict>
       ) : (
-        <div>
+        <div className="turn">
           {at === nextReply(0) && <p className="context">{step.context}</p>}
           <p className="prompt" ref={prompt} tabIndex={-1}><b>À vous.</b> {line.prompt}</p>
           <div className="choices long" lang={lang}>
@@ -210,20 +225,6 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
             ))}
           </div>
         </div>
-      )}
-      {shown.length > 0 && (
-        <details className="transcript">
-          <summary>Relire et traduire</summary>
-          <ol>
-            {shown.map((l, i) => (
-              <li key={i} className={l.kind === 'reply' ? 'mine' : undefined}>
-                <small>{l.kind === 'reply' ? 'Vous' : l.speaker}</small>
-                <b lang={lang}>{l.kind === 'reply' ? l.options.find((o) => o.correct)!.text : l.text}</b>
-                {l.kind === 'said' && <span>{l.translation}</span>}
-              </li>
-            ))}
-          </ol>
-        </details>
       )}
     </>
   )
@@ -300,6 +301,14 @@ function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepPro
     setSolved(true)
   }
 
+  const back = () => {
+    const before = played.slice(0, -1)
+    setPlayed(before)
+    /* Back to the explanation of the previous reply, if there was one. */
+    const previous = step.moves[before.length / 2 - 1]
+    setOutcome(previous ? { kind: 'right', move: previous.play, reply: previous.reply ?? null, after: previous.after ?? null, finished: false } : null)
+  }
+
   const last = played.at(-1)
   const traces: BoardTrace[] = wrong
     ? [{ ...toBoardMove(wrong.move), animated: true }, ...(wrong.punishment ? [{ ...wrong.punishment, hollow: true }] : [])]
@@ -328,22 +337,23 @@ function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepPro
           {traces.some((t) => t.hollow) && <span><i className="hollow" />{names.other}{wrong ? ', s’ils répondent' : ''}</span>}
         </p>
       )}
+      {notation && <p className="notation">{notation}</p>}
       {wrong ? (
-        <Verdict key={`${played.length}${wrong.move}`} staging={staging} mark="✕" title="Il y a mieux">
+        <Verdict key={`${played.length}${wrong.move}`} staging={staging} mark="✕" title="Il y a mieux" action={<Next label="Reprendre le coup" onNext={back} />}>
           {wrong.feedback}
         </Verdict>
       ) : solved ? (
-        <Verdict staging={staging} mark="✓" title={failed.current && !outcome ? 'La solution' : 'Bien vu'}>
+        <Verdict staging={staging} mark="✓" title={failed.current && !outcome ? 'La solution' : 'Bien vu'} action={<Next label={nextLabel} onNext={onNext} />}>
           {step.success}
         </Verdict>
       ) : (
-        <div role="status">
+        <div role="status" className="hints">
           {waiting ? (
             <p>{exam ? 'L’adversaire répond.' : 'Bon coup. L’adversaire répond.'}</p>
           ) : outcome?.kind === 'right' ? (
             <p>{(!exam && outcome.after) || 'À vous de jouer.'}</p>
           ) : hints === 0 ? (
-            <p>Touchez une pièce, puis sa case d’arrivée.</p>
+            <p className="muted">Touchez une pièce, puis sa case d’arrivée.</p>
           ) : (
             step.hints.slice(0, hints).map((h, i) => (
               <p key={h}>
@@ -353,32 +363,17 @@ function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepPro
           )}
         </div>
       )}
-      {notation && <p className="notation">{notation}</p>}
-      {wrong ? (
-        <button
-          type="button"
-          className="primary"
-          onClick={() => {
-            const before = played.slice(0, -1)
-            setPlayed(before)
-            /* Back to the explanation of the previous reply, if there was one. */
-            const previous = step.moves[before.length / 2 - 1]
-            setOutcome(previous ? { kind: 'right', move: previous.play, reply: previous.reply ?? null, after: previous.after ?? null, finished: false } : null)
-          }}
-        >
-          Reprendre le coup
-        </button>
-      ) : solved ? (
-        <Next label={nextLabel} onNext={onNext} />
-      ) : exam ? null : (
+      {!wrong && !solved && !exam && (
         <div className="row">
           {played.length === 0 && hints < step.hints.length && (
             <button type="button" className="secondary" onClick={() => setHints(hints + 1)}>
+              <Icon name="hint" />
               {hints ? 'Autre indice' : 'Indice'}
             </button>
           )}
           {!waiting && (
             <button type="button" className="secondary" onClick={showSolution}>
+              <Icon name="show" />
               Solution
             </button>
           )}

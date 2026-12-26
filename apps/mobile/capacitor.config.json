@@ -2,7 +2,7 @@
   "appId": "dev.opentrame.app",
   "appName": "OpenTrame",
   "webDir": "dist",
-  "backgroundColor": "#1b2350",
+  "backgroundColor": "#212545",
   "plugins": {
     "SystemBars": { "style": "DARK" }
   }

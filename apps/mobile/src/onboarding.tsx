@@ -1,7 +1,7 @@
-import { ChessPosition, Stage, STATE_NAMES, StateMark } from '@opentrame/ui'
+import { ChessPosition, Icon, Stage, STATE_NAMES, StateMark, type Place } from '@opentrame/ui'
 import { useRef, type ReactNode } from 'react'
 import { courses, go, type AppState } from './app.ts'
-import { CourseCards, Title } from './screens.tsx'
+import { CourseCards, Title, usePlace } from './screens.tsx'
 import { byStory, introOf, mistakeOf, pitchOf, tourOf } from './staging.ts'
 
 const list = courses.toSorted(byStory)
@@ -9,6 +9,8 @@ const list = courses.toSorted(byStory)
 interface Slide {
   title: string
   text: string
+  /** Its colour goes with the picture. */
+  place: Place | null
   picture: ReactNode
 }
 
@@ -17,7 +19,7 @@ function example(content: (typeof list)[number]): Slide[] {
   const tour = tourOf(content)
   if (!tour) return []
   const { title, text, step, staging } = tour
-  if (step.type === 'chess-line') return [{ title, text, picture: <div className="on-table" inert><ChessPosition fen={step.fen} arrows={[step.moves[0]!.play]} /></div> }]
+  if (step.type === 'chess-line') return [{ title, text, place: staging.place, picture: <div className="on-table" inert><ChessPosition fen={step.fen} arrows={[step.moves[0]!.play]} /></div> }]
   if (step.type !== 'dialogue') return []
   const [said, reply] = step.lines
   if (said?.kind !== 'said' || reply?.kind !== 'reply') return []
@@ -25,6 +27,7 @@ function example(content: (typeof list)[number]): Slide[] {
   return [{
     title,
     text,
+    place: staging.place,
     picture: (
       <>
         <Stage place={staging.place} look={staging.lookOf(said.speaker)} bubble={{ name: said.speaker, text: said.text, lang }} />
@@ -41,11 +44,12 @@ function mistake(): Slide[] {
   return [{
     title: 'On vous explique vos erreurs',
     text: 'Vous savez pourquoi ce n’était pas ça, puis vous réessayez.',
+    place: found.staging.place,
     picture: (
       <>
         <Stage place={found.staging.place} look={found.staging.lookOf(found.speaker)} mood="huh" bubble={{ name: found.speaker, text: found.staging.react(found.reply), lang: found.lang }} />
         <div className="note">
-          <b><span aria-hidden="true">✕ </span><span lang={found.lang}>{found.reply}</span></b>
+          <b><span className="sign-mark"><Icon name="cross" /></span><span lang={found.lang}>{found.reply}</span></b>
           <p>{found.feedback}</p>
         </div>
       </>
@@ -58,6 +62,7 @@ const SLIDES: Slide[] = [
   {
     title: `Apprenez ${new Intl.ListFormat('fr').format(list.map((c) => pitchOf(c).subject))}`,
     text: 'OpenTrame est une application gratuite, avec des leçons courtes à faire quand vous voulez. Il n’y a ni compte à créer, ni publicité.',
+    place: null,
     picture: (
       <div className="duo">
         {list.slice(0, 2).map((c) => {
@@ -72,6 +77,7 @@ const SLIDES: Slide[] = [
   {
     title: 'Vous voyez ce que vous savez',
     text: 'Ce qui est encore fragile revient les jours suivants, jusqu’à ce que ce soit acquis.',
+    place: null,
     picture: (
       <ul className="known">
         {STATES.map((state, i) => (
@@ -85,6 +91,7 @@ const SLIDES: Slide[] = [
 /** What the app is, before any choice. Can be skipped, and seen again from the settings. */
 export function Tour({ at, app }: { at: number; app: AppState }) {
   const slide = SLIDES[at - 1] ?? SLIDES[0]!
+  usePlace(slide.place)
   const now = SLIDES.indexOf(slide) + 1
   const last = now === SLIDES.length
   const end = app.followed.length ? 'settings' : 'welcome'
@@ -119,12 +126,13 @@ export function Tour({ at, app }: { at: number; app: AppState }) {
 
 /** The only choice the app needs. */
 export function Welcome({ app }: { app: AppState }) {
+  usePlace(null)
   return (
     <main className="page">
       <Title>Par quoi commencer{'\u00a0'}?</Title>
       {app.attempts.length > 0 && <p>Votre progression est toujours là. Reprenez un cours quand vous voulez.</p>}
       <CourseCards list={list} />
-      <a className="link" href="#backup">Reprendre une sauvegarde</a>
+      <a className="secondary quiet" href="#backup"><Icon name="restore" />Reprendre une sauvegarde</a>
     </main>
   )
 }

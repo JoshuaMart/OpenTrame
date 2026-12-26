@@ -1,5 +1,5 @@
-import '@fontsource-variable/familjen-grotesk/wght.css'
-import '@fontsource-variable/wix-madefor-text/wght.css'
+import '@fontsource-variable/figtree/wght.css'
+import '@fontsource-variable/newsreader/opsz.css'
 import '@opentrame/ui/style.css'
 import { createRoot } from 'react-dom/client'
 import { useApp, useRoute } from './app.ts'
@@ -26,7 +26,7 @@ function App() {
   if (route.startsWith('test/')) return <>{problem}<Placement key={route} route={route.slice(5)} app={app} /></>
   if (route.startsWith('result/')) return <>{problem}<LastResult key={route} id={route.slice(7)} app={app} /></>
   if (route.startsWith('chapter/')) return <div className="with-tabs">{problem}<ChapterPage key={route} route={route.slice(8)} app={app} /><Tabs route="" /></div>
-  if (route.startsWith('focus/')) return <>{problem}<Focus key={route} id={route.slice(6)} app={app} /></>
+  if (route.startsWith('focus/')) return <>{problem}<Focus key={route} route={route.slice(6)} app={app} /></>
   if (route.startsWith('rating/')) return <>{problem}<RatingForm key={route} id={route.slice(7)} app={app} /></>
   if (route === 'backup') return <>{problem}<Backup app={app} /></>
   if (route.startsWith('intro/')) return <>{problem}<Tour at={Number(route.slice(6))} app={app} /></>

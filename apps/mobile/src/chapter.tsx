@@ -2,7 +2,7 @@ import { canAssess, chapterOf, chaptersOf, checkpointOf, checkpointSession, cour
 import { Stage } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, type AppState } from './app.ts'
-import { chapterSummary, Home, LevelMark, stageName, stageReview, Steps, Title } from './screens.tsx'
+import { Back, chapterSummary, Home, LevelMark, stageName, stageReview, Steps, Title, usePlace } from './screens.tsx'
 import { episodeOf } from './staging.ts'
 import { plural, whenIs } from './words.ts'
 
@@ -22,6 +22,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
   const chapter = content && chapterOf(content, skillId)
   const { steps, next, done } = content && chapter ? chapterSummary(content, app, chapter) : { steps: [], next: undefined, done: 0 }
   const [open, setOpen] = useState(next)
+  usePlace(content && chapter ? episodeOf(content, chapter).place : null)
   if (!content || !chapter) return <Home app={app} />
   const { course } = content
   const episode = episodeOf(content, chapter)
@@ -39,7 +40,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
     <main>
       <Stage small place={episode.place} look={episode.look} bubble={episode.bubble} />
       <div className="page">
-      <a className="link" href="#">Tout le parcours</a>
+      <Back to="">Tout le parcours</Back>
       <p className="ep">{stageName(content, chapter.level) ?? course.title} · Épisode {episode.number} sur {chaptersOf(content).length}</p>
       <Title>{episode.title}</Title>
       {episode.title !== chapter.title && <p className="lead">{chapter.title}</p>}

@@ -3,8 +3,8 @@ import {
   type Activity, type Chapter, type ChapterStep, type CourseContent,
 } from '@opentrame/progress'
 import { isExercise } from '@opentrame/schema'
-import { Portrait, ProgressLine, Stage } from '@opentrame/ui'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Icon, Portrait, ProgressLine, Stage, tintOf, type IconName, type Place } from '@opentrame/ui'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { contentOf, courses, go, type AppState } from './app.ts'
 import { Welcome } from './onboarding.tsx'
 import { episodeOf, introOf, nextOf, pitchOf, sceneIn } from './staging.ts'
@@ -19,18 +19,30 @@ export function Title({ children }: { children: ReactNode }) {
   return <h1 ref={ref} tabIndex={-1}>{children}</h1>
 }
 
+/** The place of the scene colours the whole app, until another scene is shown. Null: back to the night blue. */
+export function usePlace(place: Place | null) {
+  useLayoutEffect(() => {
+    if (place) document.documentElement.style.setProperty('--place', tintOf(place))
+    else document.documentElement.style.removeProperty('--place')
+  }, [place])
+}
+
 /** One role per tab: what to do, what is known, what can be learnt, how the app behaves. */
-const TABS = [
-  ['', 'Apprendre', 'M5 19c6 0 2-7 7-7s1-7 7-7M5 19h.01M19 5h.01'],
-  ['progress', 'Progression', 'M5 20v-6M12 20V9M19 20V4'],
-  ['courses', 'Cours', 'M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'],
-  ['settings', 'Réglages', 'M4 7h9M19 7h1M4 17h1M11 17h9M16 4v6M8 14v6'],
-] as const
+const TABS: readonly [string, string, IconName][] = [
+  ['', 'Apprendre', 'learn'],
+  ['progress', 'Progression', 'progress'],
+  ['courses', 'Cours', 'courses'],
+  ['settings', 'Réglages', 'settings'],
+]
+/** Back to a known place, always at the same spot. */
+export const Back = ({ to, children = 'Retour' }: { to: string; children?: ReactNode }) => (
+  <a className="back" href={`#${to}`}><Icon name="back" />{children}</a>
+)
 export const Tabs = ({ route }: { route: string }) => (
   <nav className="tabs" aria-label="Navigation">
     {TABS.map(([to, name, icon]) => (
       <a key={to} href={`#${to}`} aria-current={route === to ? 'page' : undefined}>
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={icon} /></svg>
+        <span className="spot"><Icon name={icon} /></span>
         {name}
       </a>
     ))}
@@ -42,7 +54,7 @@ export const CourseHeader = ({ content }: { content: CourseContent }) => (
   <p className="course">
     <Portrait look={introOf(content).look} />
     <b>{content.course.title}</b>
-    <a className="link" href="#courses">Changer<span className="hidden"> de cours</span></a>
+    <a className="chip" href="#courses">Changer<span className="hidden"> de cours</span><Icon name="swap" /></a>
   </p>
 )
 
@@ -173,7 +185,7 @@ function programme(content: CourseContent, app: AppState, parts: Activity[]): st
 /** Lessons of an episode: done, the one to do now, and the others. */
 export const Steps = ({ steps, now }: { steps: ChapterStep[]; now?: string | undefined }) => (
   <span className="segments" aria-hidden="true">
-    {steps.map((s) => <i key={s.lessonId} className={s.lessonId === now ? 'now' : s.state !== 'unseen' ? 'done' : undefined} />)}
+    {steps.map((s) => <i key={s.lessonId} className={s.lessonId === now ? 'current' : s.state !== 'unseen' ? 'done' : undefined} />)}
   </span>
 )
 
@@ -201,6 +213,10 @@ function missing({ course, planned }: CourseContent, level: Chapter['level']) {
 export function Home({ app }: { app: AppState }) {
   const content = app.active
   if (!content) return <Welcome app={app} />
+  return <Path content={content} app={app} />
+}
+
+function Path({ content, app }: { content: CourseContent; app: AppState }) {
   const { course } = content
   const parts = app.next(content)
   const main = parts.at(-1)
@@ -214,6 +230,7 @@ export function Home({ app }: { app: AppState }) {
   const chapter = main ? chapterFor(content, main) : all[0]!.chapter
   const stage = stages.find((s) => s.chapters.some((c) => c.chapter.id === chapter.id))!
   const { episode, scene, text } = waiting(content, app, chapter)
+  usePlace(scene.place)
   const { steps } = chapterSummary(content, app, chapter)
   const lessonId = main?.type === 'lesson' ? main.steps[0]!.lessonId : undefined
   const mixed = main?.reason.kind === 'checkpoint'
@@ -223,11 +240,13 @@ export function Home({ app }: { app: AppState }) {
   const after = mixed ? [...all.slice(at + 1), ...all.slice(0, at)].find((c) => c.next) : undefined
   const levels = stages.flatMap((s) => (s.level ? [{ level: s.level, ...missing(content, s.level) }] : []))
   return (
-    <main className="page" key={course.id}>
-      <CourseHeader content={content} />
-      <div className="overall">
-        <p><b>{stageName(content, stage.level) ?? 'Tout le cours'}</b><span>{plural(stage.done, 'leçon faite', 'leçons faites')} sur {stage.total}</span></p>
-        <progress max={stage.total} value={stage.done} aria-label="Leçons faites" />
+    <main className="page home" key={course.id}>
+      <div className="top">
+        <CourseHeader content={content} />
+        <div className="overall">
+          <p><b>{stageName(content, stage.level) ?? 'Tout le cours'}</b><span>{plural(stage.done, 'leçon faite', 'leçons faites')} sur {stage.total}</span></p>
+          <progress max={stage.total} value={stage.done} aria-label="Leçons faites" />
+        </div>
       </div>
       {main && (
         <section className="now">
@@ -236,13 +255,14 @@ export function Home({ app }: { app: AppState }) {
             <p className="ep">Épisode {episode.number} sur {all.length} · {episode.title}</p>
             <Title key={main.steps[0]!.lessonId}>{nameOf(content, main)}</Title>
             {lessonId && (
-              <p className="place"><Steps steps={steps} now={lessonId} />Leçon {steps.findIndex((s) => s.lessonId === lessonId) + 1} sur {steps.length} <LevelMark content={content} skillId={main.skillId} /></p>
+              <p className="place"><Steps steps={steps} now={lessonId} /><span>Leçon {steps.findIndex((s) => s.lessonId === lessonId) + 1} sur {steps.length}</span></p>
             )}
             {lessonId && text && <p>{text}</p>}
             {details && <p className="muted">{details}</p>}
             <button type="button" className="primary" onClick={() => app.begin(content, parts)}>
               <span>{lessonId ? (done || main.reason.kind === 'unfinished' ? 'Continuer' : 'Commencer') : mixed || main.reason.kind === 'due' ? 'Réviser' : 'S’entraîner'}</span>
               <small>{plural(exercisesIn(content, parts), 'exercice')}</small>
+              <Icon name="go" />
             </button>
             {after && <button type="button" className="link" onClick={() => app.follow(course.id, { chapter: after.chapter.id })}>Plus tard, passer à l’épisode {after.episode.number}</button>}
           </div>
@@ -270,20 +290,21 @@ export function Home({ app }: { app: AppState }) {
               const row = (
                 <li key={c.chapter.id} className={here ? 'here' : finished ? 'finished' : undefined}>
                   <a href={`#chapter/${course.id}/${c.chapter.id}`} aria-current={here ? 'step' : undefined}>
-                    <span className="face"><Portrait look={c.episode.look} />{finished && <i aria-hidden="true">✓</i>}</span>
+                    <span className="face"><Portrait look={c.episode.look} />{finished && <i><Icon name="check" /></i>}</span>
                     <span>
                       {here && <em>Vous êtes ici</em>}
                       <b>{c.episode.number}. {c.episode.title}</b>
                       {c.episode.title !== c.chapter.title && <span>{c.chapter.title}</span>}
                       <small>{finished ? 'Terminé' : c.done ? `${c.done} sur ${plural(c.line.total, 'leçon')}` : plural(c.line.total, 'leçon')}</small>
                     </span>
+                    <Icon name="next" />
                   </a>
                 </li>
               )
               if (!review) return [row]
               const about = (
                 <>
-                  <span className="face" aria-hidden="true">{review.state === 'done' ? '✓' : '↻'}</span>
+                  <span className="face"><Icon name={review.state === 'done' ? 'check' : 'review'} /></span>
                   <span>
                     {hereToo && <em>Vous êtes ici</em>}
                     <b>{review.stage ? stageReview(s.level) : 'Révision'}</b>
@@ -305,10 +326,10 @@ export function Home({ app }: { app: AppState }) {
           </ol>
         </section>
       ))}
-      {course.themes.length > 1 && <a className="link" href={`#focus/${course.id}`}>Travailler un thème en priorité</a>}
+      {course.themes.length > 1 && <a className="secondary quiet" href={`#focus/${course.id}`}><Icon name="focus" />Travailler un thème en priorité</a>}
       {(levels.length > 0 || course.metric === 'rating') && (
         <details className="pause">
-          <summary>Que veut dire ce niveau ?</summary>
+          <summary><Icon name="info" />Que veut dire ce niveau ?<Icon name="down" /></summary>
           {levels.length > 0 ? (
             <>
               <p>L’auteur du cours a choisi le niveau de chaque leçon. Aucun professeur n’a encore vérifié ces choix.</p>
@@ -340,7 +361,7 @@ export const CourseCards = ({ list }: { list: CourseContent[] }) => (
               <b>{course.title}</b>
               <span>{gain ? `Pour ${gain}.` : course.description}</span>
               {level && <small>{level}</small>}
-              <span className="go">Choisir</span>
+              <span className="go">Choisir<Icon name="go" /></span>
             </span>
           </a>
         </li>
@@ -352,6 +373,7 @@ export const CourseCards = ({ list }: { list: CourseContent[] }) => (
 /** One touch starts the story. Other choices stay below, for those who have a need or some knowledge. */
 export function StartPoint({ id, app }: { id: string; app: AppState }) {
   const content = contentOf(id)
+  usePlace(content ? introOf(content).place : null)
   if (!content) return <Home app={app} />
   const { course } = content
   const [first, ...others] = chaptersOf(content)
@@ -366,6 +388,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
     <main>
       <Stage {...scene} />
       <div className="page">
+        <Back to={app.followed.length ? 'courses' : 'welcome'} />
         <Title>{course.title}</Title>
         {gain && <p>Vous allez apprendre à {gain}.</p>}
         <p>{text}</p>
@@ -384,7 +407,6 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
             </a>
           )}
         </div>
-        <a className="link" href={app.followed.length ? '#courses' : '#welcome'}>Retour</a>
         <h2>Ou choisissez un épisode</h2>
         <ul className="rows">
           {others.map((c) => (
@@ -392,7 +414,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
               <button type="button" onClick={() => start(c)}>
                 <Portrait look={episodeOf(content, c).look} />
                 <span><b>{c.title}</b><small>{c.level && `${stageName(content, c.level)}, `}{plural(chapterSteps(content, [], c).length, 'leçon')}</small></span>
-                <u>Choisir</u>
+                <Icon name="next" />
               </button>
             </li>
           ))}
@@ -423,7 +445,7 @@ export function Courses({ app }: { app: AppState }) {
           <button type="button" onClick={() => open(c)}>
             <Portrait look={introOf(c).look} />
             <span><b>{c.course.title}</b><small>{where(c)}</small></span>
-            <u>{word(c)}</u>
+            <span className="hidden">{word(c)}</span><Icon name="next" />
           </button>
         </li>
       ))}
@@ -445,7 +467,7 @@ export function Courses({ app }: { app: AppState }) {
       )}
       {app.followed.length > 0 && (
         <details className="pause">
-          <summary>Mettre un cours en pause</summary>
+          <summary><Icon name="pause" />Mettre un cours en pause<Icon name="down" /></summary>
           <p>Il quitte vos cours, mais votre progression reste. Vous le reprendrez quand vous voudrez.</p>
           {app.followed.map((c) => (
             <button key={c.course.id} type="button" className="secondary" onClick={() => { app.stop(c.course.id); setMessage(`${c.course.title} est en pause. Votre progression est gardée.`) }}>

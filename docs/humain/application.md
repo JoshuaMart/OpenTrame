@@ -29,7 +29,7 @@ pnpm run app:dev
 | **Progression** | Voir ce que l’on sait, ce qui revient et quand, son niveau |
 | **Épisode** | Voir ses leçons, en faire une, ou dire « Je connais déjà » |
 | **Cours** | Changer de cours, en ajouter un, en mettre un en pause |
-| **Réglages** | Sauvegarder sa progression, la remettre à zéro, ou revoir la présentation |
+| **Réglages** | Sauvegarder sa progression, choisir ses thèmes prioritaires, revoir la présentation, ou tout remettre à zéro |
 | **Profs** | Découvrir les professeurs qui écrivent les cours. Absent de la première version |
 | **Exercice** | Répondre, comprendre son erreur, recommencer |
 | **Résultat du test** | Voir son niveau estimé et la correction de chaque réponse. On peut y revenir depuis « Progression » |

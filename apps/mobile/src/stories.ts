@@ -59,7 +59,7 @@ const english: Story = {
     Grace: { skin: 4, hair: 'curly', colour: 'black', shirt: YELLOW },
     Sarah: { skin: 0, hair: 'bob', colour: 'brown', shirt: VIOLET, glasses: true },
     Liam: { skin: 0, hair: 'short', colour: 'red', shirt: GREEN, beard: true },
-    'first-day/sign-up': { skin: 2, hair: 'bun', colour: 'black', shirt: WHITE, glasses: true },
+    'first-day/sign-up': { skin: 2, hair: 'bun', colour: 'black', shirt: BLUE, glasses: true },
     'ask-the-way/find-museum': { skin: 0, hair: 'bun', colour: 'grey', shirt: VIOLET },
     'ask-the-way/which-bus': { skin: 3, hair: 'curly', colour: 'brown', shirt: BLUE },
     'at-the-station/buy-ticket': { skin: 1, hair: 'bald', colour: 'grey', shirt: WHITE, glasses: true },

@@ -1,9 +1,9 @@
 import { checkpointOf, courseProgress } from '@opentrame/progress'
 import type { Lesson } from '@opentrame/schema'
-import { Stage, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
+import { Icon, Stage, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
 import { useRef, useState } from 'react'
 import { REPOSITORY, type AppState, type Session } from './app.ts'
-import { chapterFor, chapterSummary, nameOf, Steps, Title } from './screens.tsx'
+import { chapterFor, chapterSummary, nameOf, Steps, Title, usePlace } from './screens.tsx'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
 import { plural, whenIs } from './words.ts'
 
@@ -40,6 +40,8 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   const place = places[at]
   const lesson = lessons.find((l) => l.id === place?.lessonId)
   const step = lesson?.steps.find((s) => s.id === place?.stepId)
+  const scene = lesson && step ? stagingOf(content, chapterFor(content, place!.part), lesson.id, step.id) : episodeOf(content, chapterFor(content, parts.at(-1)!))
+  usePlace(scene.place)
   if (!place || !lesson || !step) return <Finished session={session} app={app} results={Object.values(results)} />
 
   const id = `${lesson.id}/${step.id}`
@@ -50,7 +52,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   return (
     <main className="page doing">
       <div className="bar">
-        <a className="link" href={`#${session.from}`}>Quitter</a>
+        <a className="back" href={`#${session.from}`}><Icon name="close" />Quitter</a>
         <span className="where">
           <span className="hidden">Étape </span>{at + 1} sur {places.length}
           <About key={lesson.id} lesson={lesson} report={reportUrl(course.id, lesson.id, step.id)} />
@@ -118,6 +120,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
               <button type="button" className="primary" onClick={() => app.begin(content, next)}>
                 <span>{suite && following.type === 'lesson' ? 'La suite' : 'Continuer'}</span>
                 <small>{nameOf(content, following)}</small>
+                <Icon name="go" />
               </button>
               <a className="secondary" href="#">C’est tout pour aujourd’hui</a>
             </>
@@ -135,7 +138,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
           ))}
         </ul>
         {skills.some((s) => s.state === 'fragile') && <p className="muted">« Fragile », c’est normal au début. Trois réussites de suite, sur deux jours, et ce sera acquis.</p>}
-        <a className="link" href="#progress">Voir toute ma progression</a>
+        <a className="secondary quiet" href="#progress"><Icon name="progress" />Voir toute ma progression</a>
       </div>
     </main>
   )

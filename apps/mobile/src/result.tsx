@@ -1,8 +1,8 @@
 import { chapterOf, estimateLevel, lastTest, lessonActivity, placementResult, type Attempt, type CourseContent } from '@opentrame/progress'
-import { Stage } from '@opentrame/ui'
+import { Icon, Stage } from '@opentrame/ui'
 import { contentOf, go, type AppState } from './app.ts'
 import { correctionOf } from './correction.ts'
-import { Home, Title } from './screens.tsx'
+import { Home, Title, usePlace } from './screens.tsx'
 import { cheerOf, episodeOf, introOf, measureOf } from './staging.ts'
 import { plural } from './words.ts'
 
@@ -46,8 +46,9 @@ function Answers({ content, app, test }: { content: CourseContent; app: AppState
         <li key={a.id}>
           <details>
             <summary>
-              <i className={a.correct ? 'right' : 'wrong'}><span aria-hidden="true">{a.correct ? '✓' : '✕'}</span><span className="hidden">{a.correct ? 'Juste' : 'Faux'}</span></i>
+              <i className={a.correct ? 'right' : 'wrong'}><Icon name={a.correct ? 'check' : 'cross'} /><span className="hidden">{a.correct ? 'Juste' : 'Faux'}</span></i>
               <span lang={c.sentence && lang(c.foreign)}>{c.sentence ?? c.question}</span>
+              <Icon name="down" />
             </summary>
             <dl>
               {c.sentence && <><dt>En français</dt><dd>{c.question}</dd></>}
@@ -77,6 +78,7 @@ export function Result({ content, app, test }: { content: CourseContent; app: Ap
   const chapter = start ? chapterOf(content, start) : undefined
   const intro = introOf(content)
   const ratio = right / test.length
+  usePlace(intro.place)
   return (
     <main>
       <Stage place={intro.place} look={intro.look} mood={ratio < 0.4 ? 'smile' : 'grin'} bubble={cheerOf(content, 'cheers', ratio)} />

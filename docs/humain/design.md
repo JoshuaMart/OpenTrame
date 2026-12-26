@@ -1,8 +1,8 @@
 # Design
 
-**Décidé :** la direction retenue est « L’histoire ». Elle remplace l’ambiance de la maquette D, « Tracé », jugée froide et confuse à l’essai.
+**Décidé :** la direction est « L’histoire », dans le style « Grand décor ». Des personnages, des lieux, et une couleur qui change avec le lieu.
 
-<a href="/maquette/histoire.html" target="_blank" rel="noreferrer">Ouvrir la maquette</a>, puis choisir « L’histoire ». Les résultats affichés sont des exemples.
+La <a href="/maquette/histoire.html" target="_blank" rel="noreferrer">maquette de « L’histoire »</a> montre l’idée de départ. L’application a depuis de nouveaux dessins, une autre police et d’autres couleurs.
 
 ## L’idée
 
@@ -25,9 +25,20 @@ Elle est calculée à partir du cours. Un contributeur n’a donc rien à dessin
 ## L’ambiance
 
 - Chaleureuse, drôle et adulte.
-- Un fond bleu nuit partout, et des scènes très colorées.
+- La scène occupe le haut de l’écran « Apprendre », d’un bord à l’autre.
+- Le lieu colore toute l’application : vert au café, bleu à la gare, prune dans la rue. Le fond reste toujours sombre. Sans lieu, il est bleu nuit.
 - Jaune pour avancer, corail pour parler.
-- Chaque lieu a sa couleur : on reconnaît le café, la gare ou le club.
+- Des titres comme dans un livre, et des textes simples. Le gras est rare.
+- Des icônes pleines, d’une seule famille.
+
+## Les réglages
+
+Dans l’ordre d’importance :
+
+1. **La progression :** elle n’existe que sur ce téléphone, donc la sauvegarde vient en premier.
+2. **Apprentissage :** les thèmes prioritaires.
+3. **À propos :** la présentation, le projet et la note sur l’IA.
+4. **Remettre à zéro :** en dernier et discret, avec une confirmation.
 
 ## Les règles à respecter
 
@@ -38,6 +49,7 @@ Elle est calculée à partir du cours. Un contributeur n’a donc rien à dessin
 5. L’explication de l’erreur tout de suite.
 6. Glisser n’est jamais obligatoire.
 7. Des phrases courtes.
+8. Dans une leçon, les réponses et le bouton sont en bas, près du pouce.
 
 Les sources et le détail sont dans la [recherche UI/UX](/agents/recherche-ui-ux).
 

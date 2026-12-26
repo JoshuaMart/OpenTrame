@@ -1,9 +1,9 @@
 import { chapterOf, MAX_QUESTIONS, nextQuestion, PASS, placementResult, type PlacementAnswer } from '@opentrame/progress'
-import { Stage, StepView } from '@opentrame/ui'
+import { Icon, Stage, StepView } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
 import { Result } from './result.tsx'
-import { Home, Title } from './screens.tsx'
+import { Back, Home, Title, usePlace } from './screens.tsx'
 import { introOf, stagingOf } from './staging.ts'
 
 /** Address: `<course>` for the whole assessment, `<course>/<skill>` for « Je connais déjà ». */
@@ -13,6 +13,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
   const [begun, setBegun] = useState(only !== undefined)
   const [stopped, setStopped] = useState(false)
   const [answers, setAnswers] = useState<PlacementAnswer[]>([])
+  usePlace(content ? introOf(content).place : null)
   if (!content) return <Home app={app} />
   const { course, lessons } = content
   const skill = course.skills.find((s) => s.id === only)
@@ -26,11 +27,12 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
       <main>
         <Stage small place={intro.place} look={intro.look} bubble={null} />
         <div className="page">
+          <Back to={back} />
           <Title>Test rapide</Title>
           <p>{MAX_QUESTIONS} questions au plus. À la fin, vous aurez {course.skills.some((s) => s.level) && 'une idée de votre niveau, '}vos réponses corrigées et l’épisode où commencer.</p>
           <p>Si vous ne savez pas, dites-le. En devinant, vous risquez de commencer trop loin.</p>
           <button type="button" className="primary" onClick={() => setBegun(true)}>Commencer</button>
-          <a className="link" href={`#${back}`}>Retour</a>
+
         </div>
       </main>
     )
@@ -45,7 +47,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
     return (
       <main className="page doing">
         <div className="bar">
-          <button type="button" className="link" onClick={() => (answers.length ? setStopped(true) : go(back))}>Arrêter</button>
+          <button type="button" className="back" onClick={() => (answers.length ? setStopped(true) : go(back))}><Icon name="close" />Arrêter</button>
           <span>{only ? `Question ${answers.length + 1} sur ${PASS}` : `Question ${answers.length + 1}`}</span>
         </div>
         <Title key={answers.length}>{skill?.title ?? 'Test rapide'}</Title>
@@ -59,7 +61,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
           onAnswer={(a) => save(a.answer, a.correct)}
           onNext={() => {}}
         />
-        <button type="button" className="secondary" onClick={() => save('unknown', false)}>Je ne sais pas</button>
+        <button type="button" className="secondary quiet" onClick={() => save('unknown', false)}>Je ne sais pas</button>
       </main>
     )
   }
