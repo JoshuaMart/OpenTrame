@@ -1,0 +1,79 @@
+schema: 1
+id: clean-and-quiet
+title: Décrire un logement
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: opposites
+    type: words
+    text: Ces mots vont par deux, avec leur contraire.
+    words:
+      - text: clean
+        translation: propre
+      - text: dirty
+        translation: sale
+      - text: quiet
+        translation: calme
+      - text: noisy
+        translation: bruyant
+      - text: full
+        translation: plein
+      - text: empty
+        translation: vide
+
+  - id: before-renting
+    type: words
+    text: De quoi se décider, ou partir en courant.
+    words:
+      - text: bright
+        translation: lumineux
+      - text: dark
+        translation: sombre
+      - text: comfortable
+        translation: confortable
+      - text: broken
+        translation: cassé
+        note: Se dit aussi d’un appareil en panne.
+      - text: cheap
+        translation: pas cher
+      - text: expensive
+        translation: cher
+
+  - id: clean-bedroom
+    type: gap-choice
+    before: The bedroom is small, but it’s
+    after: .
+    translation: La chambre est petite, mais elle est propre.
+    options:
+      - text: proper
+        feedback: "Proper ressemble à « propre », mais veut dire « correct, comme il faut ». Pour « pas sale » : clean."
+      - text: own
+        feedback: "Own, c’est l’autre « propre » : my own bedroom, « ma propre chambre ». Pour « pas sale » : clean."
+      - text: clean
+        correct: true
+        feedback: Clean, le contraire de dirty.
+
+  - id: a-bit
+    type: explanation
+    text: Pour critiquer sans fâcher personne, glissez a bit, « un peu », devant l’adjectif.
+    examples:
+      - text: The street is a bit noisy.
+        translation: La rue est un peu bruyante.
+      - text: It’s a bit expensive.
+        translation: C’est un peu cher.
+
+  - id: bit-dark
+    type: gap-choice
+    before: The kitchen is
+    after: .
+    translation: La cuisine est un peu sombre.
+    options:
+      - text: dark a bit
+        feedback: "Comme « un peu », a bit passe devant : a bit dark."
+      - text: a bit dark
+        correct: true
+        feedback: A bit, puis l’adjectif.
+      - text: a bit of dark
+        feedback: "Pas de of devant un adjectif : a bit dark."

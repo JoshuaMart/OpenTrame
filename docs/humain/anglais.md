@@ -53,13 +53,13 @@ Pour les dialogues sur son métier, voir [IA](./ia#les-dialogues-sur-son-metier)
 
 ## Le vocabulaire
 
-Onze thèmes : nombres, famille, heure et jours, verbes courants, travail, maison, corps et santé, ville et transports, nourriture, vêtements et couleurs, météo et mois. Chaque thème sert dans une situation juste après.
+Seize thèmes : nombres, famille, heure et jours, verbes courants, travail, maison, corps et santé, ville et transports, nourriture, vêtements et couleurs, météo et mois, puis cinq thèmes d’adjectifs : les plus simples, les gens, les lieux, l’humeur, donner son avis. Chaque thème sert dans une situation juste après.
 
 1. On découvre une liste de quatre à huit mots, chacun avec son bouton « Écouter ».
 2. On répond à une question par mot, dans les deux sens. Certains mots s’entendent sans s’afficher.
 3. Un mot raté est expliqué, puis revient à la fin.
 
-Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’un début :** un niveau A1 demande plusieurs centaines de mots. Les adjectifs de tous les jours manquent encore.
+Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’un début :** un niveau A1 demande plusieurs centaines de mots.
 
 ## L’écoute
 

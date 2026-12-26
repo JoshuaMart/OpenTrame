@@ -1,0 +1,80 @@
+schema: 1
+id: how-you-feel
+title: Dire comment on se sent
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: moods
+    type: words
+    text: Les bons jours, et les autres.
+    words:
+      - text: happy
+        translation: heureux, content
+      - text: sad
+        translation: triste
+      - text: tired
+        translation: fatigué
+      - text: angry
+        translation: en colère
+      - text: worried
+        translation: inquiet
+      - text: surprised
+        translation: surpris
+
+  - id: right-now
+    type: words
+    text: Et pour dire où l’on en est.
+    words:
+      - text: busy
+        translation: occupé
+        note: Le u se prononce comme un i.
+      - text: free
+        translation: libre
+        note: Free veut aussi dire « gratuit ».
+      - text: ready
+        translation: prêt
+      - text: sure
+        translation: sûr
+      - text: alone
+        translation: seul
+      - text: better
+        translation: mieux
+
+  - id: feel-and-look
+    type: explanation
+    text: I feel, c’est « je me sens », et you look, « vous avez l’air ». L’adjectif vient après, et le « me » du français disparaît.
+    examples:
+      - text: I feel sad today.
+        translation: Je me sens triste aujourd’hui.
+      - text: You look happy!
+        translation: Vous avez l’air de bonne humeur !
+
+  - id: feel-better
+    type: gap-choice
+    before: I
+    after:  this morning.
+    translation: Je me sens mieux ce matin.
+    options:
+      - text: feel me better
+        feedback: "Le « me » de « je me sens » ne se traduit pas : I feel better."
+      - text: feel better
+        correct: true
+        feedback: I feel, puis better.
+      - text: am feel better
+        feedback: "Feel est déjà le verbe, am est de trop : I feel better."
+
+  - id: looks-worried
+    type: gap-choice
+    before: She
+    after: worried.
+    translation: Elle a l’air inquiète.
+    options:
+      - text: has the look
+        feedback: "« A l’air » tient en un mot : she looks worried."
+      - text: looks like
+        feedback: "Like va avec une personne ou une chose : she looks like her mother. Devant un adjectif : she looks worried."
+      - text: looks
+        correct: true
+        feedback: Looks, puis l’adjectif.

@@ -1,0 +1,82 @@
+schema: 1
+id: tall-and-funny
+title: Décrire quelqu’un
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: looks
+    type: words
+    text: D’abord, ce que l’on voit.
+    words:
+      - text: tall
+        translation: grand
+        note: Pour la taille d’une personne, d’un arbre ou d’un immeuble.
+      - text: short
+        translation: petit
+        note: Pour une personne. Pour un film ou une route, short veut dire « court ».
+      - text: young
+        translation: jeune
+      - text: old
+        translation: vieux
+      - text: beautiful
+        translation: beau, belle
+        note: Pour un homme, on dit plutôt handsome.
+      - text: strong
+        translation: fort
+
+  - id: character
+    type: words
+    text: Et ce que l’on découvre après.
+    words:
+      - text: polite
+        translation: poli
+      - text: funny
+        translation: drôle
+      - text: friendly
+        translation: sympathique
+      - text: shy
+        translation: timide
+      - text: clever
+        translation: intelligent
+        note: Aux États-Unis, on dit plutôt smart.
+      - text: lazy
+        translation: paresseux
+
+  - id: big-brother
+    type: explanation
+    text: "« Grand » se traduit de plusieurs façons. Pour la taille de quelqu’un, c’est tall. Mais « mon grand frère », c’est my big brother, même s’il vous arrive à l’épaule."
+    examples:
+      - text: My big brother is short.
+        translation: Mon grand frère est petit.
+      - text: The tall man is my uncle.
+        translation: Le grand monsieur, c’est mon oncle.
+
+  - id: tall-son
+    type: gap-choice
+    before: Her son is ten, and he’s very
+    after: .
+    translation: Son fils a dix ans, et il est très grand.
+    options:
+      - text: large
+        feedback: "Large parle de volume, pas de la taille de quelqu’un. Ici : he’s very tall."
+      - text: tall
+        correct: true
+        feedback: Tall, pour la taille d’une personne.
+      - text: high
+        feedback: "High, c’est pour une montagne ou une étagère. Pour une personne : he’s very tall."
+
+  - id: friendly-neighbour
+    type: gap-choice
+    before: We have a very
+    after: .
+    translation: Nous avons une voisine très sympathique.
+    options:
+      - text: friendly neighbour
+        correct: true
+        feedback: "Friendly finit en -ly, mais c’est bien un adjectif : il passe devant neighbour."
+      - text: neighbour friendly
+        feedback: "C’est l’ordre du français. L’adjectif passe devant : a very friendly neighbour."
+      - text: friend neighbour
+        feedback: "Friend, c’est « ami ». Pour « sympathique », ajoutez -ly : a very friendly neighbour."

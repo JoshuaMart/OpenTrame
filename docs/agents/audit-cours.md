@@ -12,11 +12,11 @@ Lecteur visé : un adulte francophone qui débute ou reprend l’anglais, et un 
 |---|---|---|---|
 | 1 | **Aucun exercice d’écoute en anglais.** Le bouton « Écouter » lit, mais rien ne demande de comprendre | Constaté | **Fait :** 47 écoutes dans 11 leçons, une par épisode de situation, et des mots à l’oreille |
 | 2 | **Nombres incomplets et prix absents.** 14, 16, 17, 19, 60, 70 et les nombres comme 75 manquaient, alors que des dialogues demandent un prix | Constaté | **Fait :** `more-numbers` |
-| 3 | **Vocabulaire courant absent.** Des verbes comme *write* ou *put*, dix mois sur douze, le métro, l’avion, la plupart des vêtements. 93 mots en listes | Constaté | **Fait en partie :** 5 notions touchées, 84 entrées. Reste le n° 7 |
+| 3 | **Vocabulaire courant absent.** Des verbes comme *write* ou *put*, dix mois sur douze, le métro, l’avion, la plupart des vêtements. 93 mots en listes | Constaté | **Fait en partie :** 5 notions touchées, 84 entrées. La suite au n° 7 |
 | 4 | **Notion utilisée avant sa leçon.** Le present perfect demande les participes (*been*, *seen*), et `irregular-verbs` était vide | Constaté | **Fait :** `bought-took-came`, `done-seen-been` |
 | 5 | **Même problème pour *much / many*** : `countable-nouns`, sa notion préalable, était vide. *Informations* et *advices* sont des fautes fréquentes de francophones | Constaté, puis supposé | **Fait :** `can-you-count-it` |
 | 6 | **Rien sur *I work* ou *I’m working*.** Les deux temps ont une leçon, mais rien ne les oppose | Constaté | **Fait :** `usually-or-now` |
-| 7 | **Adjectifs de tous les jours** : *easy, difficult, busy, dirty, full, empty, wrong*. 17 sur les 43 cherchés sont absents | Constaté | À écrire, en premier |
+| 7 | **Adjectifs de tous les jours** : *easy, difficult, busy, dirty, full, empty, wrong*. 17 sur les 43 cherchés sont absents | Constaté | **Fait** (D38) : 60 mots dans 5 notions, et un dialogue |
 | 8 | **Aucun exercice de parole** | Constaté | Voir [ci-dessous](#l-exercice-de-parole) |
 | 9 | ***Should***, puis *like + -ing*, le superlatif, *who / which / that* : prévus, sans leçon. 15 notions A2 dans ce cas | Constaté. L’ordre est supposé | À écrire. *Should* a besoin d’une situation (conseiller un ami), sinon il part dans un épisode à part |
 | 10 | **Peu d’exercices par règle.** Trois en général : les mêmes phrases reviennent en révision, et on peut les retenir sans comprendre | Constaté. L’effet est supposé | À faire, par de nouvelles leçons et non par des étapes ajoutées, voir [Ajouter à un cours suivi](./format-cours#ajouter-a-un-cours-suivi) |

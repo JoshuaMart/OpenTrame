@@ -1,0 +1,39 @@
+schema: 1
+id: what-you-think
+title: Dire ce que l’on en pense
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: opinions
+    type: words
+    text: Au lit, il reste les films et les séries. Voici de quoi en parler.
+    words:
+      - text: interesting
+        translation: intéressant
+      - text: boring
+        translation: ennuyeux
+      - text: important
+        translation: important
+      - text: favourite
+        translation: préféré
+        note: Aux États-Unis, on écrit favorite.
+      - text: open
+        translation: ouvert
+      - text: closed
+        translation: fermé
+
+  - id: boring-film
+    type: gap-choice
+    before: This film is very
+    after: .
+    translation: Ce film est très ennuyeux.
+    options:
+      - text: bored
+        feedback: "Bored, c’est la personne qui s’ennuie. Le film, lui, est boring."
+      - text: annoying
+        feedback: "Annoying ressemble à « ennuyeux », mais veut dire « agaçant ». Pour un film qui endort : boring."
+      - text: boring
+        correct: true
+        feedback: Boring, pour ce qui ennuie.

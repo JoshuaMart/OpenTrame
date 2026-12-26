@@ -83,11 +83,17 @@ skills:
     requires: [be-present]
     cefrj: [59, 60]
     lessons: [work-or-works]
+  - id: words-first
+    title: Premiers adjectifs
+    theme: words
+    level: A1
+    requires: [be-present]
+    lessons: [good-big-new]
   - id: introduce-yourself
     title: Se présenter, parler de soi
     theme: situations
     level: A1
-    requires: [be-present, be-or-have, present-simple]
+    requires: [be-present, be-or-have, words-first, present-simple]
     lessons: [first-meeting, talk-about-family, waiting-room, first-day]
   - id: present-continuous
     title: Dire ce qui se passe maintenant
@@ -278,11 +284,32 @@ skills:
     theme: words
     level: A1
     lessons: [weather-and-months]
+  - id: words-people
+    title: Décrire les gens
+    theme: words
+    level: A1
+    requires: [adjectives]
+    lessons: [tall-and-funny]
+  - id: words-places
+    title: Décrire un lieu
+    theme: words
+    level: A1
+    lessons: [clean-and-quiet]
+  - id: words-feelings
+    title: Humeur et forme
+    theme: words
+    level: A1
+    lessons: [how-you-feel, what-you-think]
+  - id: words-opinions
+    title: Donner son avis, trouver le bon
+    theme: words
+    level: A1
+    lessons: [right-or-wrong]
   - id: family-photos
     title: Présenter sa famille
     theme: situations
     level: A1
-    requires: [words-family, possessives, possessive-s, words-numbers, plurals, adjectives]
+    requires: [words-family, possessives, possessive-s, words-numbers, plurals, adjectives, words-people]
     lessons: [kenjis-family, show-family-photos]
   - id: daily-life
     title: Raconter sa journée
@@ -294,7 +321,7 @@ skills:
     title: Visiter un logement
     theme: situations
     level: A1
-    requires: [words-home, a-an-the, there-is, object-pronouns, can]
+    requires: [words-home, a-an-the, there-is, words-places, object-pronouns, can]
     lessons: [flat-by-phone, visit-a-flat]
   - id: first-cafe
     title: Commander dans un café
@@ -306,13 +333,13 @@ skills:
     title: Dire ce qui ne va pas
     theme: situations
     level: A1
-    requires: [words-body, was-were, can]
-    lessons: [queue-at-the-chemists, at-the-chemists]
+    requires: [words-body, was-were, there-is, some-any, words-places, words-feelings, can]
+    lessons: [queue-at-the-chemists, at-the-chemists, emma-is-worried]
   - id: getting-around
     title: Demander son chemin, prendre le train
     theme: situations
     level: A1
-    requires: [words-town, questions-do, question-words, place-prepositions, time-prepositions, imperative]
+    requires: [words-town, questions-do, question-words, words-opinions, place-prepositions, time-prepositions, imperative]
     lessons: [ask-the-way, at-the-station, station-announcements, on-the-train]
 
   # A2

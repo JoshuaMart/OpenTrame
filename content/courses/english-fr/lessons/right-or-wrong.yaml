@@ -1,0 +1,82 @@
+schema: 1
+id: right-or-wrong
+title: Le bon train, ou le mauvais
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: easy-or-not
+    type: words
+    text: Des mots pour donner son avis.
+    words:
+      - text: easy
+        translation: facile
+      - text: difficult
+        translation: difficile
+      - text: right
+        translation: bon, juste
+        note: C’est aussi « la droite ».
+      - text: wrong
+        translation: mauvais, faux
+        note: Le w ne s’entend pas.
+      - text: same
+        translation: même
+        note: Presque toujours avec the, the same.
+      - text: different
+        translation: différent
+
+  - id: on-the-way
+    type: words
+    text: Et pour la route.
+    words:
+      - text: fast
+        translation: rapide
+      - text: slow
+        translation: lent
+      - text: safe
+        translation: sans danger
+      - text: dangerous
+        translation: dangereux
+      - text: next
+        translation: prochain
+      - text: last
+        translation: dernier
+
+  - id: the-right-one
+    type: explanation
+    text: "« Le bon quai », celui qu’il vous faut, c’est the right platform. Si vous vous trompez, c’est the wrong platform. Good et bad parlent de qualité."
+    examples:
+      - text: This is the right platform.
+        translation: C’est le bon quai.
+      - text: This is the wrong bus.
+        translation: Ce n’est pas le bon bus.
+
+  - id: wrong-key
+    type: gap-choice
+    context: La porte ne s’ouvre pas.
+    before: This is the
+    after: key.
+    translation: Ce n’est pas la bonne clé.
+    options:
+      - text: bad
+        feedback: "A bad key serait une clé de mauvaise qualité. Celle-ci va sur une autre porte : the wrong key."
+      - text: wrong
+        correct: true
+        feedback: Wrong, celle qu’il ne vous faut pas.
+      - text: false
+        feedback: "False, c’est « faux », pour une réponse ou une information. Pour une clé : the wrong key."
+
+  - id: same-train
+    type: gap-choice
+    before: We’re on the
+    after: train.
+    translation: Nous sommes dans le même train.
+    options:
+      - text: even
+        feedback: "Even, c’est « même » au sens de « même moi, j’ai compris ». Pour « le même » : the same train."
+      - text: similar
+        feedback: "Similar, c’est « semblable » : deux trains qui se ressemblent. Ici, il n’y en a qu’un : the same train."
+      - text: same
+        correct: true
+        feedback: "Un seul et même train : same."

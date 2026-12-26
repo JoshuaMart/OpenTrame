@@ -1,0 +1,38 @@
+schema: 1
+id: good-big-new
+title: Bon, grand, nouveau
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: first-ones
+    type: words
+    text: Six petits mots qui servent partout.
+    words:
+      - text: good
+        translation: bon
+      - text: bad
+        translation: mauvais
+      - text: big
+        translation: grand, gros
+      - text: small
+        translation: petit
+      - text: new
+        translation: nouveau
+      - text: long
+        translation: long
+
+  - id: good-or-well
+    type: gap-choice
+    before: This coffee is very
+    after: .
+    translation: Ce café est très bon.
+    options:
+      - text: well
+        feedback: "Well, c’est « bien » : you speak well. Pour « bon » : this coffee is good."
+      - text: good
+        correct: true
+        feedback: Un bon café, donc good.
+      - text: new
+        feedback: "New, c’est « nouveau ». Pour « bon » : good."

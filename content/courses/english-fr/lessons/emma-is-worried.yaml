@@ -1,0 +1,63 @@
+schema: 1
+id: emma-is-worried
+title: Donner de ses nouvelles
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: emma-asks
+    type: dialogue
+    context: Le lendemain, le téléphone sonne.
+    lines:
+      - speaker: Emma
+        text: Hi, it’s Emma! How do you feel today?
+        translation: Bonjour, c’est Emma ! Comment vous sentez-vous aujourd’hui ?
+      - prompt: Dites que vous vous sentez mieux, malgré la fatigue.
+        options:
+          - text: I feel me better, but I’m tired.
+            feedback: "Pas de « me » après feel : I feel better."
+          - text: I feel better, but I’m worried.
+            feedback: "Worried, c’est « inquiet ». Pour la fatigue : I’m tired."
+          - text: I feel better, but I’m tired.
+            correct: true
+            feedback: I feel better pour la bonne nouvelle, I’m tired pour le reste.
+      - speaker: Emma
+        text: Good! I was a bit worried. Are you in bed?
+        translation: Tant mieux ! J’étais un peu inquiète. Vous êtes au lit ?
+      - prompt: Dites que oui, mais qu’elle ne doit pas s’inquiéter.
+        options:
+          - text: Yes, I am, but don’t worry.
+            correct: true
+            feedback: Are you, I am, puis don’t worry pour la rassurer.
+          - text: Yes, I do, but don’t worry.
+            feedback: "Emma demande are you. On reprend be : yes, I am."
+          - text: Yes, I’m, but don’t worry.
+            feedback: "À la fin d’une réponse courte, I et am restent séparés : yes, I am."
+      - speaker: Emma
+        text: OK. Is there any food in your fridge?
+        translation: D’accord. Il y a de quoi manger dans votre frigo ?
+      - prompt: Dites que non, qu’il est vide.
+        options:
+          - text: No, it’s dirty.
+            feedback: "Dirty, c’est « sale ». Pour « vide » : it’s empty."
+          - text: No, it’s empty.
+            correct: true
+            feedback: Empty, le contraire de full.
+          - text: No, he’s empty.
+            feedback: "Un frigo n’est pas une personne, donc it : it’s empty."
+      - speaker: Emma
+        text: Oh no! I’m in Manchester tomorrow. Are you busy in the evening?
+        translation: Oh non ! Je suis à Manchester demain. Vous avez quelque chose de prévu le soir ?
+      - prompt: Dites que non, que vous êtes libre.
+        options:
+          - text: No, I’m free.
+            correct: true
+            feedback: Free, « libre », le contraire de busy.
+          - text: No, I’m empty.
+            feedback: "Empty, c’est votre frigo. Vous, vous êtes libre : I’m free."
+          - text: No, I’m ready.
+            feedback: "Ready, c’est « prêt ». Pour « libre » : I’m free."
+      - speaker: Emma
+        text: Great! I can make some soup.
+        translation: Super ! Je peux faire de la soupe.
