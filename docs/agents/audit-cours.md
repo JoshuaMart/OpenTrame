@@ -128,6 +128,18 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 
 **Conclusion : ne pas mettre ce modèle dans les leçons en l’état.** À essayer avec les mêmes phrases : le modèle d’origine de Facebook (`wav2vec2-xlsr-53-espeak-cv-ft`), puis OpenAI.
 
+**Services payants comparés dans leurs documentations, 26 décembre 2026.** Le mainteneur préfère essayer OpenAI avant un deuxième modèle libre. Aucun service général ne publie de fiabilité par son.
+
+| Modèle | Écoute une phrase enregistrée ? | Avis |
+|---|---|---|
+| [GPT-Live](https://developers.openai.com/api/docs/guides/live) | Non documenté : conversation en direct, 0,05 $ la minute active. Pour la prononciation, [le guide](https://developers.openai.com/api/docs/guides/live-delegation?delegation-mode=client) envoie un extrait à GPT-6.3 Astra | Pour une future conversation orale, pas pour cet exercice |
+| [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) | Oui, API Responses. Seul modèle d’OpenAI pour cet usage | À tester en premier |
+| [gpt-audio-1.5](https://developers.openai.com/api/docs/models/gpt-audio-1.5) | Oui, API Chat Completions. Sortie JSON garantie non annoncée | Plus ancien ; en réserve |
+| [Voxtral Small](https://docs.mistral.ai/studio/audio/audio-in-chat) (Mistral) | Oui, avec une question. 0,004 $ la minute, plus 0,3 $ par million de jetons en sortie. Date de juillet 2025 | À tester à côté : presque gratuit |
+| Autres Voxtral | Transcription ou synthèse seulement | Même limite que la reconnaissance du téléphone |
+
+OpenAI n’entraîne pas ses modèles avec les données de l’API par défaut, et garde des journaux [jusqu’à 30 jours](https://developers.openai.com/api/docs/guides/your-data). Règles de Mistral pour l’API : page non lue.
+
 Relancer le contrôle de l’essai sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
 
 Construire : `cd apps/trial-speech && ./gradlew assembleDebug`, avec `ANDROID_HOME`. Tester la comparaison : `node --test apps/trial-speech/test/*.mjs`.
