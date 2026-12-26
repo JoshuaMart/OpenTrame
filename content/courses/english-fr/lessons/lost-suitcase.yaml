@@ -1,0 +1,70 @@
+schema: 1
+id: lost-suitcase
+title: Une valise perdue
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: describe-it
+    type: explanation
+    text: Pour décrire un objet, on utilise it, même si le mot est féminin en français. Fill in a form veut dire « remplir un formulaire ».
+    examples:
+      - text: This is my bag. It’s small and red.
+        translation: Voici mon sac. Il est petit et rouge.
+
+  - id: luggage-desk
+    type: dialogue
+    context: Vous arrivez de Manchester à Dublin, mais pas votre valise. Vous allez au comptoir des bagages.
+    lines:
+      - speaker: Employée
+        text: Hello. Can I help you?
+        translation: Bonjour. Je peux vous aider ?
+      - prompt: Dites que votre valise n’est pas là.
+        options:
+          - text: Yes, my suitcase isn’t here.
+            correct: true
+            feedback: La forme négative de is est isn’t.
+          - text: Yes, my suitcase doesn’t be here.
+            feedback: "Avec be, on n’utilise pas doesn’t : my suitcase isn’t here."
+          - text: Yes, my suitcase no is here.
+            feedback: No ne s’emploie pas devant is. On dit isn’t.
+      - speaker: Employée
+        text: Oh dear, I’m sorry. What does it look like?
+        translation: Oh là là, je suis désolée. Comment est-elle ?
+      - prompt: Dites qu’elle est grande et bleue.
+        options:
+          - text: She’s big and blue.
+            feedback: "Une valise est un objet : on utilise it, pas she."
+          - text: It’s big and blue.
+            correct: true
+            feedback: "Une valise est un objet : it, puis be pour décrire."
+          - text: It has big and blue.
+            feedback: "Big et blue sont des adjectifs : on utilise be, it’s."
+      - speaker: Employée
+        text: Thank you. Can you fill in this form, please?
+        translation: Merci. Vous pouvez remplir ce formulaire, s’il vous plaît ?
+      - prompt: Acceptez, et demandez un stylo.
+        options:
+          - text: Yes, of course. Can I have pen, please?
+            feedback: "Il manque l’article : a pen."
+          - text: Yes, of course. Can I have a pencil, please?
+            feedback: Pencil veut dire « crayon ». Un stylo se dit pen.
+          - text: Yes, of course. Can I have a pen, please?
+            correct: true
+            feedback: Can I have sert à demander quelque chose, et pen veut dire « stylo ».
+      - speaker: Employée
+        text: Here you are. Your suitcase is still in Manchester. We can bring it to your hotel tomorrow.
+        translation: Voilà. Votre valise est encore à Manchester. Nous pouvons l’apporter à votre hôtel demain.
+      - prompt: Demandez si vous devez téléphoner.
+        options:
+          - text: Great! Do I have to call you?
+            correct: true
+            feedback: Do I have to demande si c’est obligatoire.
+          - text: Great! Do I must call you?
+            feedback: Must veut aussi dire « devoir », mais ne s’emploie pas avec do. On dit do I have to.
+          - text: Great! Do I have to call to you?
+            feedback: "Call s’emploie sans to devant la personne : call you."
+      - speaker: Employée
+        text: No, you don’t have to. We’ll call you.
+        translation: Non, ce n’est pas la peine. C’est nous qui vous appellerons.

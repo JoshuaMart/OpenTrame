@@ -1,0 +1,83 @@
+schema: 1
+id: have-to-or-not
+title: Obligé ou pas ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: have-to
+    type: explanation
+    text: Have to, suivi d’un verbe, veut dire « devoir », quand une règle ou une situation oblige à faire quelque chose. Avec he, she et it, on dit has to.
+    examples:
+      - text: I have to work tomorrow.
+        translation: Je dois travailler demain.
+      - text: She has to wait.
+        translation: Elle doit attendre.
+
+  - id: show-passport
+    type: gap-choice
+    before: He
+    after: show his passport.
+    translation: Il doit montrer son passeport.
+    options:
+      - text: has
+        feedback: "Il manque to : has to show."
+      - text: has to
+        correct: true
+        feedback: Avec he, have to devient has to.
+      - text: have to
+        feedback: Avec he, have to devient has to.
+
+  - id: leave-early
+    type: gap-choice
+    before: We have
+    after: early.
+    translation: Nous devons partir tôt.
+    options:
+      - text: leave
+        feedback: "Il manque to : have to leave."
+      - text: leaving
+        feedback: Après have to, on utilise le verbe seul, sans -ing.
+      - text: to leave
+        correct: true
+        feedback: « Devoir partir » se dit have to leave.
+
+  - id: not-obliged
+    type: explanation
+    text: "Les questions et les négations se font avec do, ou does avec he, she et it. Attention : don’t have to veut dire qu’on n’est pas obligé. Pour une interdiction, on peut dire can’t."
+    examples:
+      - text: Do we have to book?
+        translation: Est-ce qu’on doit réserver ?
+      - text: You don’t have to pay today.
+        translation: Ce n’est pas obligatoire de payer aujourd’hui.
+      - text: You can’t smoke here.
+        translation: On ne peut pas fumer ici.
+
+  - id: no-need-to-wait
+    type: gap-choice
+    before: You
+    after: wait. Your room is ready.
+    translation: Ce n’est pas la peine d’attendre. Votre chambre est prête.
+    options:
+      - text: don’t have to
+        correct: true
+        feedback: Don’t have to veut dire qu’on n’est pas obligé.
+      - text: can’t
+        feedback: "You can’t wait voudrait dire que c’est interdit ou impossible. Ici, vous avez le choix : don’t have to."
+      - text: don’t have
+        feedback: "Il manque to : don’t have to wait."
+
+  - id: sign-here
+    type: gap-choice
+    before: ""
+    after: sign here?
+    translation: Est-ce que je dois signer ici ?
+    options:
+      - text: Do I have
+        feedback: "Il manque to : do I have to sign?"
+      - text: Am I have to
+        feedback: Am et have to ne vont pas ensemble. La question se fait avec do.
+      - text: Do I have to
+        correct: true
+        feedback: La question se fait avec do, et have to ne change pas.

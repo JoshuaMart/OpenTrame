@@ -1,0 +1,65 @@
+schema: 1
+id: can-and-cant
+title: Pouvoir et savoir faire
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: can-never-changes
+    type: explanation
+    text: Can veut dire « pouvoir », et aussi « savoir faire ». Il ne prend jamais de -s, et le verbe qui suit n’a ni to ni -s. La forme négative est can’t.
+    examples:
+      - text: She can swim.
+        translation: Elle sait nager.
+      - text: I can’t open the window.
+        translation: Je n’arrive pas à ouvrir la fenêtre.
+
+  - id: three-languages
+    type: gap-choice
+    before: My sister
+    after: three languages.
+    translation: Ma sœur sait parler trois langues.
+    options:
+      - text: can speaks
+        feedback: Après can, le verbe ne prend pas de -s.
+      - text: can speak
+        correct: true
+        feedback: Can ne change pas, et le verbe reste seul.
+      - text: can to speak
+        feedback: Après can, le verbe n’a pas de to.
+
+  - id: find-our-room
+    type: gap-choice
+    before: We
+    after: find our room.
+    translation: Nous n’arrivons pas à trouver notre chambre.
+    options:
+      - text: don’t can
+        feedback: Can ne s’emploie pas avec don’t. Sa forme négative est can’t.
+      - text: not can
+        feedback: "Not se place après can : cannot, et plus souvent can’t."
+      - text: can’t
+        correct: true
+        feedback: Can’t est la forme négative de can.
+
+  - id: can-questions
+    type: explanation
+    text: Dans une question, can passe avant la personne. Can I sert souvent à demander la permission, et can you à demander un service.
+    examples:
+      - text: Can you call a taxi, please?
+        translation: Vous pouvez appeler un taxi, s’il vous plaît ?
+
+  - id: leave-my-bag
+    type: gap-choice
+    before: ""
+    after: my bag here?
+    translation: Je peux laisser mon sac ici ?
+    options:
+      - text: Can I leave
+        correct: true
+        feedback: Can passe avant I, et le verbe reste seul.
+      - text: Do I can leave
+        feedback: Can ne s’emploie pas avec do. Il se place directement avant I.
+      - text: Can I to leave
+        feedback: Après can I, le verbe n’a pas de to.

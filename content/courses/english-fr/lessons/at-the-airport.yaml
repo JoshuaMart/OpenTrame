@@ -1,0 +1,72 @@
+schema: 1
+id: at-the-airport
+title: À l’aéroport
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: airport-words
+    type: explanation
+    text: "Boarding pass veut dire « carte d’embarquement » et gate « porte d’embarquement ». Suitcase veut dire « valise ». Luggage veut dire « bagages » : il ne prend jamais de -s, et le verbe reste au singulier."
+    examples:
+      - text: Your gate is on the right.
+        translation: Votre porte est à droite.
+      - text: My luggage is heavy.
+        translation: Mes bagages sont lourds.
+
+  - id: check-in-desk
+    type: dialogue
+    context: Vous êtes au comptoir d’enregistrement, à l’aéroport de Manchester.
+    lines:
+      - speaker: Agent
+        text: Good morning. Can I see your passport, please?
+        translation: Bonjour. Je peux voir votre passeport, s’il vous plaît ?
+      - prompt: Tendez votre passeport.
+        options:
+          - text: Here is.
+            feedback: "Il manque le sujet : here it is. On dit aussi here you are."
+          - text: There is.
+            feedback: There is veut dire « il y a ». En donnant quelque chose, on dit here you are.
+          - text: Here you are.
+            correct: true
+            feedback: On dit here you are en donnant quelque chose à quelqu’un.
+      - speaker: Agent
+        text: Thank you. How many bags do you have?
+        translation: Merci. Combien de bagages avez-vous ?
+      - prompt: "Répondez : une valise et un sac à dos."
+        options:
+          - text: One suitcase and one backpack.
+            correct: true
+            feedback: Suitcase veut dire « valise », et backpack « sac à dos ».
+          - text: One suitcase and one sack.
+            feedback: Sack désigne un grand sac en toile ou en papier, pour des pommes de terre par exemple. Un sac à dos se dit backpack, ou rucksack au Royaume-Uni.
+          - text: One valise and one backpack.
+            feedback: Valise ne s’emploie presque plus en anglais. On dit suitcase.
+      - speaker: Agent
+        text: You have to check in the suitcase. You can keep the backpack with you.
+        translation: Vous devez enregistrer la valise. Vous pouvez garder le sac à dos avec vous.
+      - prompt: Demandez quelle est la porte d’embarquement.
+        options:
+          - text: Which door is it?
+            feedback: Door désigne la porte d’une pièce, d’une maison ou d’une voiture. Pour l’embarquement, on dit gate.
+          - text: Which gate is it?
+            correct: true
+            feedback: Gate veut dire « porte d’embarquement ».
+          - text: Which gate it is?
+            feedback: "Dans une question, is passe devant it : which gate is it?"
+      - speaker: Agent
+        text: Gate 22. You have to be there by eleven.
+        translation: Porte 22. Vous devez y être à onze heures au plus tard.
+      - prompt: Demandez s’il y a un café près de la porte.
+        options:
+          - text: Is there a coffee near the gate?
+            feedback: Coffee désigne surtout la boisson. L’endroit se dit café ou coffee shop.
+          - text: Are there a café near the gate?
+            feedback: "A café est un singulier : is there."
+          - text: Is there a café near the gate?
+            correct: true
+            feedback: Is there demande s’il y a quelque chose, et café désigne l’endroit.
+      - speaker: Agent
+        text: Yes, there are two. Have a good flight!
+        translation: Oui, il y en a deux. Bon vol !

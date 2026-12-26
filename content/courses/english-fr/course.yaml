@@ -3,7 +3,7 @@ id: english-fr
 title: Anglais
 locale: fr
 targetLanguage: en
-description: Se présenter, prendre le train, commander au restaurant, parler du passé et utiliser les adverbes
+description: Se présenter, voyager, commander au restaurant, parler du passé et utiliser les adverbes
 goal: Se débrouiller au quotidien
 metric: skills
 colors:
@@ -73,7 +73,7 @@ skills:
     level: A1
     requires: [be-present]
     cefrj: [146]
-    lessons: []
+    lessons: [there-is-or-are]
   - id: present-simple
     title: Présent simple
     theme: present
@@ -192,7 +192,7 @@ skills:
     level: A1
     requires: [present-simple]
     cefrj: [123]
-    lessons: []
+    lessons: [can-and-cant]
   - id: imperative
     title: Impératif et let’s
     theme: patterns
@@ -292,7 +292,13 @@ skills:
     level: A2
     requires: [present-simple, negation-do]
     cefrj: [127]
-    lessons: []
+    lessons: [have-to-or-not]
+  - id: hotel-airport
+    title: À l’hôtel, à l’aéroport
+    theme: situations
+    level: A2
+    requires: [there-is, can, have-to]
+    lessons: [at-the-hotel, at-the-airport, lost-suitcase]
   - id: should
     title: Should
     theme: modals

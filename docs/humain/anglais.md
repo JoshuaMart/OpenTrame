@@ -34,7 +34,7 @@ La [liste complète](./notions-anglais) va de A1 à B2. Les leçons commencent p
 | 1 | Se présenter, parler de soi | *be*, être ou avoir, présent simple | **Prêt** |
 | 2 | Au café, au restaurant | *would like*, *some / any*, *could you* | **Prêt** |
 | 3 | Demander son chemin, prendre le train | questions, *in / on / at*, impératif | **Prêt** |
-| 4 | À l’hôtel, à l’aéroport | *there is*, *can*, *have to* | À écrire |
+| 4 | À l’hôtel, à l’aéroport | *there is*, *can*, *have to* | **Prêt** |
 | 5 | Faire des achats | *much / many*, *this / that*, comparatif | À écrire |
 | 6 | Raconter son week-end, ses projets | questions au passé, *going to*, *will* | À écrire |
 

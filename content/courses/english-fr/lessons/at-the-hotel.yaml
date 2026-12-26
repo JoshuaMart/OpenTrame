@@ -1,0 +1,116 @@
+schema: 1
+id: at-the-hotel
+title: À l’hôtel
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: hotel-words
+    type: explanation
+    text: Booking veut dire « réservation ». On dit aussi reservation. Lift veut dire « ascenseur », et aux États-Unis, on dit elevator. Towel veut dire « serviette de toilette ».
+    examples:
+      - text: Your booking is for two nights.
+        translation: Votre réservation est pour deux nuits.
+      - text: The lift is on the left.
+        translation: L’ascenseur est à gauche.
+
+  - id: check-in
+    type: dialogue
+    context: Vous arrivez à votre hôtel, à Bristol. La chambre est au nom de Martin.
+    lines:
+      - speaker: Réceptionniste
+        text: Good evening, and welcome. How can I help?
+        translation: Bonsoir, et bienvenue. Je peux vous aider ?
+      - prompt: Dites que vous avez une réservation au nom de Martin.
+        options:
+          - text: Hello, I have a book. The name is Martin.
+            feedback: Book tout seul veut dire « livre ». Une réservation se dit booking.
+          - text: Hello, I’m a booking. The name is Martin.
+            feedback: I’m veut dire « je suis ». Pour dire que vous avez une réservation, on dit I have.
+          - text: Hello, I have a booking. The name is Martin.
+            correct: true
+            feedback: Booking veut dire « réservation ».
+      - speaker: Réceptionniste
+        text: Thank you. Two nights, is that right?
+        translation: Merci. Deux nuits, c’est bien ça ?
+      - prompt: Confirmez, et demandez l’heure du petit déjeuner.
+        options:
+          - text: Yes, that’s right. What time is breakfast?
+            correct: true
+            feedback: What time demande l’heure, et breakfast s’emploie ici sans article.
+          - text: Yes, that’s right. What hour is breakfast?
+            feedback: C’est une traduction mot à mot. Pour demander l’heure, on dit what time.
+          - text: Yes, that’s right. What time is lunch?
+            feedback: Lunch veut dire « déjeuner ». Le petit déjeuner se dit breakfast.
+      - speaker: Réceptionniste
+        text: From seven to ten. You’re in room twelve, on the first floor.
+        translation: De sept à dix heures. Vous êtes chambre douze, au premier étage.
+      - prompt: Demandez s’il y a un ascenseur.
+        options:
+          - text: Is it a lift?
+            feedback: Is it a lift demande « est-ce que c’est un ascenseur ? ». Pour « il y a », on dit is there.
+          - text: Is there a lift?
+            correct: true
+            feedback: Is there demande s’il y a quelque chose.
+          - text: Are there a lift?
+            feedback: "A lift est un singulier : is there."
+      - speaker: Réceptionniste
+        text: Yes, it’s just behind you.
+        translation: Oui, il est juste derrière vous.
+      - prompt: Demandez si vous devez payer maintenant.
+        options:
+          - text: Do I have to pay now?
+            correct: true
+            feedback: Do I have to demande si c’est obligatoire.
+          - text: Do I must pay now?
+            feedback: Must veut aussi dire « devoir », mais ne s’emploie pas avec do. On dit do I have to.
+          - text: Do I have pay now?
+            feedback: "Il manque to : do I have to pay?"
+      - speaker: Réceptionniste
+        text: No, you can pay when you leave. Here’s your key. Enjoy your stay!
+        translation: Non, vous pouvez payer en partant. Voici votre clé. Bon séjour !
+
+  - id: call-reception
+    type: dialogue
+    context: Dans votre chambre, il n’y a pas d’eau chaude. Vous appelez la réception.
+    lines:
+      - speaker: Réceptionniste
+        text: Reception, good evening.
+        translation: Réception, bonsoir.
+      - prompt: Dites qu’il n’y a pas d’eau chaude.
+        options:
+          - text: Hello, it has no hot water.
+            feedback: C’est une traduction mot à mot de « il y a ». Ici, on dit there’s no hot water.
+          - text: Hello, there’s no hot water.
+            correct: true
+            feedback: There’s no veut dire « il n’y a pas de ».
+          - text: Hello, there’s no water hot.
+            feedback: "L’adjectif se place avant le nom : hot water."
+      - speaker: Réceptionniste
+        text: Oh, I’m sorry about that. Which room are you in?
+        translation: Oh, j’en suis désolé. Dans quelle chambre êtes-vous ?
+      - prompt: "Répondez : la chambre 12."
+        options:
+          - text: I’m in room twelve.
+            correct: true
+            feedback: Devant un numéro de chambre, on ne met pas the.
+          - text: I’m in the room twelve.
+            feedback: Devant un numéro de chambre, on ne met pas the.
+          - text: I’m in room twenty.
+            feedback: Twenty veut dire « vingt ». Douze se dit twelve.
+      - speaker: Réceptionniste
+        text: OK, I can send someone in ten minutes. Do you need anything else?
+        translation: D’accord, je peux envoyer quelqu’un dans dix minutes. Vous avez besoin d’autre chose ?
+      - prompt: Demandez deux serviettes de toilette.
+        options:
+          - text: Yes, can you have two towels, please?
+            feedback: "You désigne le réceptionniste. C’est vous qui voulez les serviettes : can I."
+          - text: Yes, can I have two towels, please?
+            correct: true
+            feedback: Can I have sert à demander quelque chose.
+          - text: Yes, can I to have two towels, please?
+            feedback: Après can I, le verbe n’a pas de to.
+      - speaker: Réceptionniste
+        text: Of course. We’ll bring them up.
+        translation: Bien sûr. On vous les monte.

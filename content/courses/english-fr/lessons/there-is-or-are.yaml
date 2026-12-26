@@ -1,0 +1,69 @@
+schema: 1
+id: there-is-or-are
+title: Dire « il y a »
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: singular-plural
+    type: explanation
+    text: « Il y a » se dit there is devant un singulier, et there are devant un pluriel. À l’oral, there is devient souvent there’s.
+    examples:
+      - text: There is a garden.
+        translation: Il y a un jardin.
+      - text: There are three beds.
+        translation: Il y a trois lits.
+
+  - id: two-restaurants
+    type: gap-choice
+    before: ""
+    after: two restaurants near the hotel.
+    translation: Il y a deux restaurants près de l’hôtel.
+    options:
+      - text: They are
+        feedback: They are veut dire « ils sont ». « Il y a » se dit there are devant un pluriel.
+      - text: There are
+        correct: true
+        feedback: "Two restaurants est un pluriel : there are."
+      - text: There is
+        feedback: There is va devant un singulier. Avec two restaurants, on dit there are.
+
+  - id: shower-problem
+    type: gap-choice
+    before: ""
+    after: a problem with the shower.
+    translation: Il y a un problème avec la douche.
+    options:
+      - text: There is
+        correct: true
+        feedback: "A problem est un singulier : there is."
+      - text: It has
+        feedback: C’est une traduction mot à mot. « Il y a » se dit there is ou there are.
+      - text: It is
+        feedback: It is veut dire « c’est ». « Il y a » se dit there is ou there are.
+
+  - id: ask-there
+    type: explanation
+    text: Pour poser une question, on dit is there ou are there. À la forme négative, on dit there isn’t ou there aren’t, ou encore there’s no.
+    examples:
+      - text: Are there any shops near here?
+        translation: Il y a des magasins près d’ici ?
+      - text: There isn’t a bath.
+        translation: Il n’y a pas de baignoire.
+      - text: There’s no lift.
+        translation: Il n’y a pas d’ascenseur.
+
+  - id: is-there-car-park
+    type: gap-choice
+    before: Excuse me,
+    after: a car park?
+    translation: Excusez-moi, il y a un parking ?
+    options:
+      - text: are there
+        feedback: "A car park est un singulier : is there."
+      - text: is it
+        feedback: Is it veut dire « est-ce que c’est ». Pour « il y a », on dit is there.
+      - text: is there
+        correct: true
+        feedback: "A car park est un singulier : is there."

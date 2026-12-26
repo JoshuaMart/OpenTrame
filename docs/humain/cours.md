@@ -49,6 +49,7 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, les adverbes | Fréquence, manière, place, *very / too / enough*, *still / already / yet* | 9 | 27 |
 | **Anglais**, se présenter | *Be*, être ou avoir, présent simple, puis quatre dialogues | 6 | 13 |
 | **Anglais**, chemin et train | Questions, *in / on / at*, impératif, puis quatre dialogues | 8 | 21 |
+| **Anglais**, hôtel et aéroport | *There is*, *can*, *have to*, puis quatre dialogues | 6 | 14 |
 | **Anglais**, café et restaurant | *Some / any*, *would like*, *could you*, puis cinq dialogues | 6 | 14 |
 | **Échecs**, de 500 à 800 Elo | Pièces en prise, fourchettes, mat du couloir | 3 | 6 |
 
