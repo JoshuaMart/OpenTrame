@@ -39,6 +39,8 @@ try {
     const exercises = lessons.flatMap((l) => l.lesson.steps).filter(isExercise).length
     const unread = lessons.filter((l) => !l.lesson.reviewers.length).length
     console.log(`\n${own ? '✕' : '✓'} ${course?.title ?? name} : ${plural(lessons.length, 'leçon')}, ${plural(exercises, 'exercice')}, ${plural(unread, 'leçon')} non relue${unread > 1 ? 's' : ''}`)
+    const planned = course?.skills.filter((s) => !s.lessons.length).length ?? 0
+    if (planned) console.log(`  ${plural(planned, 'notion')} sans leçon pour l’instant, sur ${course!.skills.length}`)
     for (const i of issues) {
       console.log(`  ${i.level === 'error' ? 'Erreur' : 'À noter'}  ${i.file}${i.line ? `:${i.line}` : ''}`)
       console.log(`          ${i.place ? `${i.place} : ` : ''}${i.message}`)

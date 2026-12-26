@@ -29,6 +29,12 @@ export function contrast(a: string, b: string): number {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
 }
 
+/** The course as learners see it: planned skills and empty themes are left out. */
+export function published(course: Course): Course {
+  const skills = course.skills.filter((s) => s.lessons.length)
+  return { ...course, skills, themes: course.themes.filter((t) => skills.some((s) => s.theme === t.id)) }
+}
+
 /** Checks everything that does not depend on a subject. */
 export function checkCourse(folder: string, files: readonly SourceFile[]): CheckedCourse {
   const issues: Issue[] = []
@@ -41,10 +47,23 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
   const course = parsed.data
   if (course) {
     if (course.id !== folder.split('/').at(-1)) issues.push(parsed.issue(['id'], 'l’identifiant doit être le nom du dossier'))
+    course.themes.forEach((t, i) => {
+      if (course.themes.findIndex((other) => other.id === t.id) !== i) issues.push(parsed.issue(['themes', i, 'id'], 'cet identifiant existe déjà'))
+      if (!course.skills.some((s) => s.theme === t.id)) issues.push(parsed.issue(['themes', i], 'aucune notion dans ce thème', 'warning'))
+    })
     const all = course.skills.flatMap((s) => s.lessons)
     let before = 0
     course.skills.forEach((s, i) => {
       if (course.skills.findIndex((other) => other.id === s.id) !== i) issues.push(parsed.issue(['skills', i, 'id'], 'cet identifiant existe déjà'))
+      if (!course.themes.some((t) => t.id === s.theme)) issues.push(parsed.issue(['skills', i, 'theme'], `le thème ${s.theme} n’existe pas`))
+      /* An earlier skill only: so there is no loop, and the course can be followed in order. */
+      s.requires.forEach((r, j) => {
+        const other = course.skills.findIndex((o) => o.id === r)
+        const where = ['skills', i, 'requires', j]
+        if (other < 0) issues.push(parsed.issue(where, `la notion ${r} n’existe pas`))
+        else if (other >= i) issues.push(parsed.issue(where, `la notion ${r} doit être placée avant`))
+        else if (s.level && (course.skills[other]!.level ?? 'A1') > s.level) issues.push(parsed.issue(where, `la notion ${r} est d’un niveau plus élevé`))
+      })
       s.lessons.forEach((l, j) => {
         const where = ['skills', i, 'lessons', j]
         if (!files.some((f) => f.path === `lessons/${l}.yaml`)) issues.push(parsed.issue(where, `le fichier lessons/${l}.yaml n’existe pas`))
@@ -89,8 +108,7 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
     course.skills.forEach((s, i) => {
       const own = lessons.filter((l) => s.lessons.includes(l.lesson.id))
       const exercises = own.flatMap((l) => l.lesson.steps).filter(isExercise).length
-      if (!own.length) issues.push(parsed.issue(['skills', i], 'aucune leçon pour cette notion', 'warning'))
-      else if (exercises < MIN_EXERCISES)
+      if (own.length && exercises < MIN_EXERCISES)
         issues.push(parsed.issue(['skills', i], `il faut ${MIN_EXERCISES} exercices pour évaluer cette notion, il y en a ${exercises}`, 'warning'))
     })
   return { course, lessons, issues }

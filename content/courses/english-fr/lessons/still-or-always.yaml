@@ -1,0 +1,46 @@
+schema: 1
+id: still-or-always
+title: Les deux sens de « toujours »
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-meanings
+    type: explanation
+    text: « Toujours » a deux traductions principales. Always veut dire « tout le temps » ou « à chaque fois ». Still veut dire « encore maintenant ».
+    examples:
+      - text: She always helps me.
+        translation: Elle m’aide toujours, à chaque fois.
+      - text: She still helps me.
+        translation: Elle m’aide toujours, encore maintenant.
+
+  - id: still-lives
+    type: gap-choice
+    context: Paul n’a pas déménagé.
+    before: He
+    after: in Lille.
+    translation: Il habite toujours à Lille.
+    options:
+      - text: always lives
+        feedback: "Always voudrait dire « tout le temps ». Ici, la situation continue : il faut still."
+      - text: lives still
+        feedback: Still est le bon mot, mais il se place avant le verbe, comme often.
+      - text: still lives
+        correct: true
+        feedback: Still dit que la situation continue aujourd’hui.
+
+  - id: always-smiles
+    type: gap-choice
+    context: Vous parlez d’une voisine. C’est ainsi à chaque rencontre.
+    before: She
+    after: when she sees me.
+    translation: Elle sourit toujours quand elle me voit.
+    options:
+      - text: still smiles
+        feedback: "Still smiles voudrait dire qu’elle continue de sourire, comme avant. Ici, c’est à chaque fois : always."
+      - text: always smiles
+        correct: true
+        feedback: Always veut dire « à chaque fois ».
+      - text: smiles always
+        feedback: Always est le bon mot, mais il se place avant le verbe.

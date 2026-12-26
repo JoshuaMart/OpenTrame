@@ -1,0 +1,58 @@
+schema: 1
+id: with-two-verbs
+title: Avec have, can ou will
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: between
+    type: explanation
+    text: Quand le verbe a un auxiliaire, comme have, can ou will, l’adverbe se place en général entre les deux.
+    examples:
+      - text: I have never seen snow.
+        translation: Je n’ai jamais vu la neige.
+      - text: You can always ask.
+        translation: Vous pouvez toujours demander.
+
+  - id: never-been
+    type: gap-choice
+    before: We
+    after: Scotland.
+    translation: Nous ne sommes jamais allés en Écosse.
+    options:
+      - text: haven’t never been to
+        feedback: Never est déjà négatif. En anglais standard, on dit have never, sans not.
+      - text: have never been to
+        correct: true
+        feedback: Never se place entre have et been.
+      - text: have been never to
+        feedback: Never se place entre have et been, pas après les deux.
+
+  - id: always-call
+    type: gap-choice
+    before: You
+    after: me.
+    translation: Vous pouvez toujours m’appeler.
+    options:
+      - text: can always call
+        correct: true
+        feedback: Always se place entre can et call.
+      - text: can call always
+        feedback: Cet ordre sépare call de me. Always se place juste après can.
+      - text: can always to call
+        feedback: La place d’always est juste, mais le verbe qui suit can n’a pas de to.
+
+  - id: never-forget
+    type: gap-choice
+    before: I
+    after: this day.
+    translation: Je n’oublierai jamais ce jour.
+    options:
+      - text: will forget never
+        feedback: Never se place entre will et forget, pas après les deux.
+      - text: will never forget
+        correct: true
+        feedback: Never se place entre will et forget.
+      - text: won’t never forget
+        feedback: Never est déjà négatif. En anglais standard, on dit will never, sans not.

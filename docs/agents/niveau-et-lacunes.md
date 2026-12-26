@@ -1,6 +1,6 @@
 # Niveau et lacunes (anglais)
 
-**Proposé** (P21, P22, P23). **Rien de cette page n’est codé.** Le test actuel (`placement.ts`) cherche seulement un point de départ dans un cours, voir [Progression](./progression#evaluation-de-depart).
+**Les deux tests et les erreurs répétées sont proposés, pas codés** (P21, P22). La liste des notions et le choix des difficultés sont faits (D22, D23). Le test actuel (`placement.ts`) cherche seulement un point de départ dans un cours, voir [Progression](./progression#evaluation-de-depart).
 
 ## Trois tests, trois questions
 
@@ -44,7 +44,7 @@ Repère : EF SET présente son [test de 20 questions](https://www.efset.org/quic
 | **Test complet** | 1 sur 4 sur la place des adverbes | Couvre tout | Peu de questions par thème |
 | **Erreurs répétées** | *I like very much coffee*, trois fois | S’affine avec le temps | Il faut des réponses |
 
-- Un thème déclaré passe en premier : quelques questions le vérifient, puis ses leçons arrivent dans le parcours.
+- **Fait :** un thème déclaré passe en premier, voir [Prochain exercice](./progression#prochain-exercice). Rien ne vérifie encore que c’est une vraie difficulté : « Je connais déjà » permet d’avancer vite.
 - Dans le test complet, **au moins 4 questions par thème**, en plusieurs fois si besoin. Avec 2 questions à 3 choix, le hasard suffit une fois sur neuf.
 - Trois résultats : « solide », « à travailler », « pas assez de réponses ». Le troisième est normal, ne pas le cacher.
 - **Erreurs répétées :** chaque mauvaise réponse d’un exercice nomme la confusion (`mistake: adverb-position`). La même confusion dans plusieurs leçons devient une lacune. Le format des cours est à étendre pour cela.
@@ -52,8 +52,8 @@ Repère : EF SET présente son [test de 20 questions](https://www.efset.org/quic
 
 ## Ordre de travail
 
-1. **Carte des notions** de A1 à B2 : thème, niveau, prérequis. Exemple de thème : adverbes (fréquence, manière, place dans la phrase, degré).
-2. Choix des thèmes par l’apprenant, et premières leçons sur les adverbes.
+1. **Fait.** Liste des notions de A1 à B2 : `content/courses/english-fr/course.yaml`, affichée dans [Notions d’anglais](/humain/notions-anglais).
+2. **Fait.** Choix des thèmes par l’apprenant, et premières leçons sur les adverbes.
 3. Banque de questions, avec le niveau de chacune. Viser au moins 200 pour le test complet.
 4. Test court, puis test complet.
 5. Difficulté corrigée avec de vraies réponses, si des utilisateurs acceptent de les partager. À décider à ce moment.

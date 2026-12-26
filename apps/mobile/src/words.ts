@@ -37,6 +37,8 @@ export function explain(reason: Reason, today: string): string {
       return 'Vous avez fait une erreur sur cette notion, ou elle manque encore d’exercices.'
     case 'start':
       return 'C’est votre point de départ.'
+    case 'focus':
+      return 'Vous avez indiqué ce thème comme une difficulté.'
     case 'next':
       return 'C’est la notion suivante de votre parcours.'
     case 'practice':

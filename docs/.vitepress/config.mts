@@ -17,6 +17,7 @@ const humain = [
       { text: 'Niveau et lacunes', link: '/humain/niveau' },
       { text: 'Cours', link: '/humain/cours' },
       { text: 'Anglais', link: '/humain/anglais' },
+      { text: 'Notions d’anglais', link: '/humain/notions-anglais' },
       { text: 'Échecs', link: '/humain/echecs' },
       { text: 'Progression et révisions', link: '/humain/progression' },
       { text: 'IA', link: '/humain/ia' },

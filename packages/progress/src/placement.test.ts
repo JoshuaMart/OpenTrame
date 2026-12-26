@@ -31,6 +31,11 @@ test('the start is the first skill that is not passed', () => {
   assert.equal(run(small, ['a', 'c']).result.start, 'b')
   assert.equal(run(small, ['a', 'b', 'c']).result.start, null)
 })
+test('in a long course, a failed skill is advised before one that was not tested', () => {
+  const { result } = run(make([...'abcdefghi']), [...'abcdefgi'])
+  assert.equal(result.skills.some((s, i) => i < 7 && s.verdict === 'untested'), true)
+  assert.equal(result.start, 'h')
+})
 test('it goes further after a success, and back after a mistake', () => {
   const big = make([...'abcdefghi'])
   assert.equal(nextQuestion(big, [])!.skillId, 'e')
@@ -58,6 +63,23 @@ test('a passed skill is not asked again the same day, and comes back tomorrow', 
   const tomorrow = nextActivity(small, attempts, '2026-12-02')!
   assert.deepEqual([tomorrow.type, tomorrow.reason.kind], ['review', 'due'])
 })
+test('a theme found hard comes first, but after the reviews of the day', () => {
+  const themes = { a: 'x', b: 'y', c: 'y' } as Record<string, string>
+  const course: CourseContent = { ...small, course: { ...small.course, skills: small.course.skills.map((s) => ({ ...s, theme: themes[s.id]! })) } }
+  const kindOf = (attempts: Attempt[], day: string, focus?: string[]) => {
+    const next = nextActivity(course, attempts, day, 'a', focus)!
+    return [next.skillId, next.reason.kind]
+  }
+  assert.deepEqual(kindOf([], '2026-12-01'), ['a', 'start'])
+  assert.deepEqual(kindOf([], '2026-12-01', ['y']), ['b', 'focus'])
+  const begun = toAttempts([{ skillId: 'a', lessonId: 'l-a', stepId: 'x0', correct: true }]).map((a) => ({ ...a, source: 'lesson' as const }))
+  assert.deepEqual(kindOf(begun, '2026-12-01'), ['a', 'unfinished'])
+  assert.deepEqual(kindOf(begun, '2026-12-01', ['y']), ['b', 'focus'])
+  assert.deepEqual(kindOf(begun, '2026-12-02', ['y']), ['a', 'due'])
+  const hardDone = ['b', 'c'].flatMap((id) => ['x0', 'x1', 'x2'].map((stepId): Attempt => ({ ...begun[0]!, id: id + stepId, skillId: id, lessonId: `l-${id}`, stepId })))
+  assert.deepEqual(kindOf([...begun, ...hardDone], '2026-12-01', ['y']), ['a', 'unfinished'])
+  assert.deepEqual(kindOf([], '2026-12-01', ['gone']), ['a', 'start'])
+})
 test('the next day too, a missed skill starts with its lesson', () => {
   const next = nextActivity(small, toAttempts(run(small, []).answers), '2026-12-02')!
   assert.deepEqual([next.type, next.steps[0]!.stepId], ['lesson', 'text'])
@@ -71,17 +93,17 @@ test('the second lesson of a skill is not called unfinished', () => {
   assert.equal(nextActivity(two, done.slice(1), '2026-12-01')!.reason.kind, 'unfinished')
 })
 
-const profile = { followed: ['c'], active: 'c', starts: { c: 'a' }, ratings: [] }
+const profile = { followed: ['c'], active: 'c', starts: { c: 'a' }, ratings: [], focus: {} }
 test('a backup can be read again, and imported twice without effect', () => {
   const attempts = toAttempts(run(small, ['a']).answers)
   const file = readBackup(writeBackup(attempts, profile))!
   assert.deepEqual(file.attempts.map((a) => a.id), attempts.map((a) => a.id))
-  assert.equal(mergeBackup({ attempts: [], profile: { followed: [], active: null, starts: {}, ratings: [] } }, file).added.length, attempts.length)
+  assert.equal(mergeBackup({ attempts: [], profile: { followed: [], active: null, starts: {}, ratings: [], focus: {} } }, file).added.length, attempts.length)
   assert.equal(mergeBackup({ attempts, profile }, file).added.length, 0)
 })
 test('importing keeps what is on the device', () => {
-  const merged = mergeBackup({ attempts: [], profile: { followed: ['d'], active: 'd', starts: { c: 'b' }, ratings: [] } }, { attempts: [], profile })
-  assert.deepEqual(merged.profile, { followed: ['d', 'c'], active: 'd', starts: { c: 'b' }, ratings: [] })
+  const merged = mergeBackup({ attempts: [], profile: { followed: ['d'], active: 'd', starts: { c: 'b' }, ratings: [], focus: {} } }, { attempts: [], profile })
+  assert.deepEqual(merged.profile, { followed: ['d', 'c'], active: 'd', starts: { c: 'b' }, ratings: [], focus: {} })
 })
 test('any other file is refused', () => {
   for (const text of ['', 'bonjour', '{}', '[]', '{"format":"opentrame-progress","version":2,"attempts":[],"profile":{}}', writeBackup([{ at: 'hier' } as Attempt], profile)])

@@ -19,6 +19,12 @@ export function Title({ children }: { children: ReactNode }) {
   return <h1 ref={ref} tabIndex={-1}>{children}</h1>
 }
 
+export const themeOf = (course: Course, skill: Course['skills'][number]) => course.themes.find((t) => t.id === skill.theme)?.title
+
+/** With a single theme, there is nothing to choose. */
+const FocusLink = ({ course, children }: { course: Course; children: ReactNode }) =>
+  course.themes.length > 1 && <a className="link" href={`#focus/${course.id}`}>{children}</a>
+
 const TABS = [['', 'Accueil'], ['path', 'Parcours'], ['catalogue', 'Catalogue']] as const
 export const Tabs = ({ route }: { route: string }) => (
   <nav className="tabs" aria-label="Navigation">
@@ -220,7 +226,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
             {course.skills.map((s) => (
               <button type="button" className="secondary" key={s.id} onClick={() => start(s.id)}>
                 <span>{s.title}</span>
-                <small>{s.category}</small>
+                <small>{themeOf(course, s)}</small>
               </button>
             ))}
           </div>
@@ -235,6 +241,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
             )}
             <button type="button" className="secondary" onClick={() => setChoosing(true)}>Choisir où commencer</button>
           </div>
+          <FocusLink course={course}>Je sais déjà ce qui me pose problème</FocusLink>
         </>
       )}
     </main>
@@ -259,6 +266,7 @@ export function Path({ app }: { app: AppState }) {
           </select>
         </label>
       )}
+      <FocusLink course={course}>Choisir mes difficultés</FocusLink>
       <p>Touchez une notion pour la travailler maintenant.</p>
       <ul className="rows skills">
         {course.skills.map((s) => {
@@ -271,7 +279,8 @@ export function Path({ app }: { app: AppState }) {
                 <span>
                   <b>{s.title}</b>
                   <small>
-                    {s.category}
+                    {themeOf(course, s)}
+                    {app.profile.focus[course.id]?.includes(s.theme) && ', prioritaire'}
                     {p.due && `. À revoir ${whenIs(p.due, app.day)}`}
                   </small>
                 </span>

@@ -6,8 +6,8 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 
 | Prêt | Pas encore |
 |---|---|
-| Choisir un cours et son point de départ | [Niveau d’anglais et lacunes](./niveau) |
-| Test rapide, « Je connais déjà » | Prononciation et dialogues |
+| Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
+| Test rapide, « Je connais déjà », choix des difficultés | Prononciation et dialogues |
 | Accueil, parcours et catalogue | Réglages |
 | Leçons d’anglais et d’échecs, avec explications | Ce que l’application a retenu |
 | Notions acquises ou fragiles, révisions | |

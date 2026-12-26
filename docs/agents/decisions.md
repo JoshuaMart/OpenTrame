@@ -27,6 +27,8 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D19 | 2026-12-26 | Code sous AGPL-3.0 (`AGPL-3.0-only`) | Une version modifiée proposée en ligne reste libre. Répond à O1 |
 | D20 | 2026-12-26 | Cours, dans `content/`, sous CC BY-SA 4.0 | Réutilisables si l’auteur est cité et le partage conservé. Répond à O2 |
 | D21 | 2026-12-26 | Elo saisi à la main, avec son site et sa cadence | L’application n’invente aucun chiffre. Répond à O4 |
+| D22 | 2026-12-26 | Liste des notions d’anglais de A1 à B2 avant les tests de niveau | Un test sans leçons ne mènerait à rien. Remplace P23 |
+| D23 | 2026-12-26 | L’apprenant choisit ses difficultés par thème. Elles passent après les révisions du jour, avant le reste | Première des trois sources de P22. Les deux autres restent proposées |
 
 ## Proposé
 
@@ -53,8 +55,8 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P19 | Une notion fragile revient le lendemain, une notion acquise à la date de `ts-fsrs` | Laisser `ts-fsrs` seul : une notion fragile attendrait plusieurs jours pour rien |
 | P20 | Après trois réussites de suite le même jour, passer à la notion suivante | Refaire la même notion sans pouvoir l’acquérir avant le lendemain |
 | P21 | Deux tests de niveau en anglais, court (20 questions) et complet (60), selon le CECRL. Voir [Niveau et lacunes](./niveau-et-lacunes) | Dix questions : bon niveau un peu plus d’une fois sur deux |
-| P22 | Lacunes trouvées par trois sources : ce que dit l’apprenant, le test complet, les erreurs répétées | Le test seul : il ne voit pas tout |
-| P23 | Carte des notions d’anglais de A1 à B2 avant d’écrire les tests | Écrire les questions d’abord : elles ne mèneraient à aucune leçon |
+| P22 | (Première source décidée, voir D23) Lacunes trouvées par trois sources : ce que dit l’apprenant, le test complet, les erreurs répétées | Le test seul : il ne voit pas tout |
+| P23 | Carte des notions d’anglais avant les tests. **Décidé, voir D22** | Écrire les questions d’abord |
 
 ## Ouvert
 

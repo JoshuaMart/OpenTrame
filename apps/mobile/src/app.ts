@@ -55,6 +55,8 @@ export interface AppState {
   begin: (content: CourseContent, activity: Activity) => void
   next: (content: CourseContent) => Activity | null
   choose: (content: CourseContent, skillId: string) => Activity | null
+  /** Themes found hard. Also follows the course. */
+  setFocus: (courseId: string, themes: string[]) => void
   rate: (rating: Omit<Rating, 'id' | 'at'>) => void
   unrate: (id: string) => void
   backup: () => string
@@ -135,12 +137,19 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
       setSession((s) => ({ id: (s?.id ?? 0) + 1, content, activity }))
       go('do')
     },
-    next: (content) => nextActivity(content, attempts, day, profile.starts[content.course.id]),
+    next: (content) => nextActivity(content, attempts, day, profile.starts[content.course.id], profile.focus[content.course.id]),
     choose: (content, skillId) => {
       const seen = courseProgress(content, attempts).get(skillId)
       const reason: Reason = seen?.lastDay ? { kind: 'due', lastDay: seen.lastDay } : { kind: 'start' }
       return activityFor(content, attempts, skillId, reason)
     },
+    setFocus: (id, themes) =>
+      change({
+        ...profile,
+        followed: profile.followed.includes(id) ? profile.followed : [...profile.followed, id],
+        active: id,
+        focus: { ...profile.focus, [id]: themes },
+      }),
     rate: (r) => change({ ...profile, ratings: addRating(profile.ratings, { ...r, id: crypto.randomUUID(), at: localIso(new Date()) }) }),
     unrate: (id) => change({ ...profile, ratings: profile.ratings.filter((r) => r.id !== id) }),
     backup: () => writeBackup(attempts, profile),

@@ -1,0 +1,58 @@
+schema: 1
+id: hard-or-hardly
+title: Hard ou hardly ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: same-form
+    type: explanation
+    text: "Hard, fast et late sont à la fois adjectifs et adverbes, sans -ly. Hardly et lately existent, mais ont un autre sens : « à peine » et « ces derniers temps »."
+    examples:
+      - text: He works hard.
+        translation: Il travaille dur.
+      - text: I can hardly hear you.
+        translation: Je vous entends à peine.
+
+  - id: works-hard
+    type: gap-choice
+    before: She works
+    after: to pay for her studies.
+    translation: Elle travaille dur pour payer ses études.
+    options:
+      - text: hardly
+        feedback: Hardly veut dire « à peine », presque le contraire. Pour « dur », l’adverbe est hard.
+      - text: hard
+        correct: true
+        feedback: Hard est aussi un adverbe, sans -ly.
+      - text: strongly
+        feedback: Strongly veut dire « fortement », comme dans « strongly recommend ». Pour un travail, on dit work hard.
+
+  - id: arrived-late
+    type: gap-choice
+    before: The train arrived
+    after: "."
+    translation: Le train est arrivé en retard.
+    options:
+      - text: late
+        correct: true
+        feedback: Late est aussi un adverbe, sans -ly.
+      - text: lately
+        feedback: Lately veut dire « ces derniers temps ». Pour « en retard », l’adverbe est late.
+      - text: in late
+        feedback: « En » ne se traduit pas ici. Late suffit.
+
+  - id: hardly-know
+    type: gap-choice
+    before: I
+    after: him.
+    translation: Je le connais à peine.
+    options:
+      - text: know hardly
+        feedback: Hardly est le bon mot, mais il se place avant le verbe.
+      - text: hard know
+        feedback: Hard veut dire « dur ». Pour « à peine », on utilise hardly.
+      - text: hardly know
+        correct: true
+        feedback: Hardly veut dire « à peine » et se place avant le verbe.

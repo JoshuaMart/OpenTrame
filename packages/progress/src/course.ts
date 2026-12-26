@@ -18,6 +18,7 @@ export type Reason =
   | { kind: 'placed' }
   | { kind: 'fragile' }
   | { kind: 'start' }
+  | { kind: 'focus' }
   | { kind: 'next' }
   | { kind: 'practice'; due: string }
 
@@ -78,11 +79,12 @@ export function activityFor(content: CourseContent, attempts: readonly Attempt[]
 
 /**
  * The next thing to do, and why. `start` is the skill chosen by the learner: earlier skills come last.
+ * `focus` lists the themes the learner finds hard: after the reviews of the day, they come before the rest.
  */
-export function nextActivity(content: CourseContent, attempts: readonly Attempt[], today: string, start?: string): Activity | null {
+export function nextActivity(content: CourseContent, attempts: readonly Attempt[], today: string, start?: string, focus: readonly string[] = []): Activity | null {
   const { course } = content
   const progress = courseProgress(content, attempts)
-  const skills = course.skills.filter((s) => lessonsOf(content, s.id).length > 0).map((s) => ({ id: s.id, ...progress.get(s.id)! }))
+  const skills = course.skills.filter((s) => lessonsOf(content, s.id).length > 0).map((s) => ({ id: s.id, hard: focus.includes(s.theme), ...progress.get(s.id)! }))
   const from = Math.max(0, skills.findIndex((s) => s.id === start))
   const ordered = [...skills.slice(from), ...skills.slice(0, from)]
   const oldest = (a: SkillProgress, b: SkillProgress) => dayNumber(a.lastDay!) - dayNumber(b.lastDay!)
@@ -99,22 +101,24 @@ export function nextActivity(content: CourseContent, attempts: readonly Attempt[
   }
 
   const seen = ordered.filter((s) => s.state !== 'unseen')
-  /* A skill passed at the assessment has no lesson started: its lessons stay optional. */
-  for (const s of seen.filter((s) => lessonsOf(content, s.id).some(hasStarted))) {
-    const activity = activityFor(content, attempts, s.id, { kind: 'unfinished' })
-    if (activity?.type !== 'lesson') continue
-    const lesson = lessonsOf(content, s.id).find((l) => l.id === activity.steps[0]!.lessonId)!
-    return hasStarted(lesson) ? activity : { ...activity, reason: { kind: 'nextLesson' } }
-  }
-  /* Three right answers today are enough: the rest of the way is another day. */
-  const passed = (id: string) => attemptsOf(attempts, course.id).filter((a) => a.skillId === id && a.source === 'placement').length > 0
-  const weak = seen
-    .filter((s) => s.state === 'fragile' && s.streak < (passed(s.id) ? PASS : STREAK_TODAY))
-    .toSorted(oldest)[0]
-  if (weak) return activityFor(content, attempts, weak.id, { kind: lessonsOf(content, weak.id).some(hasStarted) ? 'fragile' : 'placed' })
+  const passed = (id: string) => attemptsOf(attempts, course.id).some((a) => a.skillId === id && a.source === 'placement')
+  const hard = skills.filter((s) => s.hard)
+  for (const group of [hard, ordered.filter((s) => !s.hard)]) {
+    const met = group.filter((s) => s.state !== 'unseen')
+    /* A skill passed at the assessment has no lesson started: its lessons stay optional. */
+    for (const s of met.filter((s) => lessonsOf(content, s.id).some(hasStarted))) {
+      const activity = activityFor(content, attempts, s.id, { kind: 'unfinished' })
+      if (activity?.type !== 'lesson') continue
+      const lesson = lessonsOf(content, s.id).find((l) => l.id === activity.steps[0]!.lessonId)!
+      return hasStarted(lesson) ? activity : { ...activity, reason: { kind: 'nextLesson' } }
+    }
+    /* Three right answers today are enough: the rest of the way is another day. */
+    const weak = met.filter((s) => s.state === 'fragile' && s.streak < (passed(s.id) ? PASS : STREAK_TODAY)).toSorted(oldest)[0]
+    if (weak) return activityFor(content, attempts, weak.id, { kind: lessonsOf(content, weak.id).some(hasStarted) ? 'fragile' : 'placed' })
 
-  const unseen = ordered.find((s) => s.state === 'unseen')
-  if (unseen) return activityFor(content, attempts, unseen.id, { kind: seen.length ? 'next' : 'start' })
+    const unseen = group.find((s) => s.state === 'unseen')
+    if (unseen) return activityFor(content, attempts, unseen.id, { kind: unseen.hard ? 'focus' : seen.length ? 'next' : 'start' })
+  }
 
   const soonest = seen.toSorted((a, b) => dayNumber(a.due!) - dayNumber(b.due!))[0]
   return soonest ? activityFor(content, attempts, soonest.id, { kind: 'practice', due: soonest.due! }) : null

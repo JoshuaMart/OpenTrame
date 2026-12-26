@@ -1,0 +1,65 @@
+schema: 1
+id: always-often-never
+title: Où placer often et never
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: before-the-verb
+    type: explanation
+    text: "En anglais, always, usually, often et never se placent en général avant le verbe. Le français les met après : « je mange souvent »."
+    examples:
+      - text: I often eat at home.
+        translation: Je mange souvent à la maison.
+      - text: We never watch TV.
+        translation: Nous ne regardons jamais la télé.
+
+  - id: often-drink
+    type: gap-choice
+    before: I
+    after: tea in the morning.
+    translation: Je bois souvent du thé le matin.
+    options:
+      - text: drink often
+        feedback: "Cet ordre suit le français : « je bois souvent ». En anglais, often se place avant le verbe."
+      - text: often drink
+        correct: true
+        feedback: Often se place avant le verbe drink.
+      - text: am often drink
+        feedback: "Am et drink ne vont pas ensemble. Pour une habitude, le présent simple suffit : I often drink."
+
+  - id: never-eats
+    type: gap-choice
+    before: She
+    after: meat.
+    translation: Elle ne mange jamais de viande.
+    options:
+      - text: never eats
+        correct: true
+        feedback: Never se place avant le verbe, et suffit à rendre la phrase négative.
+      - text: doesn’t never eat
+        feedback: Never est déjà négatif. En anglais standard, on n’ajoute pas doesn’t.
+      - text: eats never
+        feedback: "Cet ordre suit le français : « elle ne mange jamais ». En anglais, never se place avant le verbe."
+
+  - id: after-be
+    type: explanation
+    text: "Avec be, c’est l’inverse : l’adverbe se place en général après am, is, are, was ou were."
+    examples:
+      - text: She is often tired.
+        translation: Elle est souvent fatiguée.
+
+  - id: always-late
+    type: gap-choice
+    before: He
+    after: late.
+    translation: Il est toujours en retard.
+    options:
+      - text: is all the time
+        feedback: "All the time veut dire « tout le temps », mais se place à la fin : « He is late all the time »."
+      - text: is ever
+        feedback: Ever s’emploie surtout dans les questions, comme « Are you ever late? ». Pour dire « toujours », on utilise always.
+      - text: is always
+        correct: true
+        feedback: Avec be, always se place après le verbe.

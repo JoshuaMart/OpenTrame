@@ -1,0 +1,72 @@
+schema: 1
+id: not-before-the-object
+title: Le verbe et son complément
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: keep-together
+    type: explanation
+    text: En anglais, on ne sépare pas, en général, le verbe de son complément direct. L’adverbe se place avant le verbe ou après le complément, mais pas entre les deux.
+    examples:
+      - text: I like coffee very much.
+        translation: J’aime beaucoup le café.
+      - text: She often reads the newspaper.
+        translation: Elle lit souvent le journal.
+
+  - id: like-song
+    type: gap-choice
+    before: I
+    after: "."
+    translation: J’aime beaucoup cette chanson.
+    options:
+      - text: like very much this song
+        feedback: Cet ordre suit le français. En anglais, very much ne se place pas entre like et this song.
+      - text: like this song very much
+        correct: true
+        feedback: Like et this song restent ensemble. Very much vient après.
+      - text: very like this song
+        feedback: Very ne s’emploie pas seul devant un verbe. On dit « really like », ou very much à la fin.
+
+  - id: speaks-spanish
+    type: gap-choice
+    before: He
+    after: "."
+    translation: Il parle bien espagnol.
+    options:
+      - text: speaks Spanish well
+        correct: true
+        feedback: Speaks et Spanish restent ensemble. Well vient après.
+      - text: speaks well Spanish
+        feedback: Well sépare speaks de Spanish. Il se place après le complément.
+      - text: well speaks Spanish
+        feedback: Contrairement à often, well ne se place pas avant le verbe ici. Il vient après le complément.
+
+  - id: bought-bike
+    type: gap-choice
+    before: I
+    after: "."
+    translation: J’ai acheté hier un vélo.
+    options:
+      - text: bought yesterday a bike
+        feedback: Yesterday sépare bought de a bike. Il se place à la fin, ou au tout début de la phrase.
+      - text: have bought a bike yesterday
+        feedback: "L’ordre est juste, mais yesterday est un moment terminé : il faut le prétérit, bought."
+      - text: bought a bike yesterday
+        correct: true
+        feedback: Bought et a bike restent ensemble. Yesterday vient après.
+
+  - id: exercises-every-day
+    type: gap-choice
+    before: She
+    after: "."
+    translation: Elle fait tous les jours ses exercices.
+    options:
+      - text: does every day her exercises
+        feedback: Every day sépare does de her exercises. Il se place à la fin, ou au tout début de la phrase.
+      - text: does her exercises every day
+        correct: true
+        feedback: Does et her exercises restent ensemble. Every day vient après.
+      - text: every day does her exercises
+        feedback: Contrairement à often, every day ne se place pas entre le sujet et le verbe. Il va à la fin, ou au tout début de la phrase.

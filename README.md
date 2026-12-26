@@ -19,6 +19,10 @@ Documentation :
 pnpm run docs:dev
 ```
 
+## Sources
+
+Les niveaux de la liste de notions d’anglais s’appuient sur *The CEFR-J Grammar Profile Version 20180315*, compiled by Yukio Tono, Tokyo University of Foreign Studies, retrieved from http://www.cefr-j.org/download.html on 26/12/2026.
+
 ## Licences
 
 | Partie | Licence |

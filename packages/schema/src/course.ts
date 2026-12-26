@@ -11,11 +11,18 @@ const version = z.literal('1', 'la version du format est 1').transform(() => 1 a
 const colour = z.string().regex(/^#[0-9a-f]{6}$/i, 'écrire une couleur comme "#5c1a49", entre guillemets')
 const uci = z.string().regex(/^[a-h][1-8][a-h][1-8][qrbn]?$/, 'écrire un coup avec ses deux cases, comme e3e8')
 
+export const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const
+
 const skill = z.strictObject({
   id,
   title: text,
-  category: text,
-  /** In the order they are taught. A lesson belongs to one skill. */
+  theme: id,
+  level: z.enum(LEVELS, 'écrire A1, A2, B1 ou B2').optional(),
+  /** Skills to know before this one. */
+  requires: z.array(id).default([]),
+  /** Close items of the CEFR-J Grammar Profile. A reference for the level, not a proof. */
+  cefrj: z.array(integer).default([]),
+  /** In the order they are taught. A lesson belongs to one skill. Empty: the skill is planned, and not shown. */
   lessons: z.array(id),
 })
 
@@ -30,6 +37,7 @@ const courseBase = {
   description: text,
   goal: text,
   colors: z.strictObject({ background: colour, line: colour, text: colour, lineOnWhite: colour }),
+  themes: z.array(z.strictObject({ id, title: text })).min(1),
   /** The order is the order of the course. */
   skills: z.array(skill).min(1),
 }

@@ -14,17 +14,21 @@ colors:
   text: "#ffffff"
   lineOnWhite: "#0b4f5e"
 
+themes:
+  - id: tactics
+    title: Tactique
+
 # L’ordre des notions est l’ordre du parcours. L’ordre des leçons aussi.
 skills:
   - id: hanging-pieces
     title: Pièces en prise
-    category: Tactique
+    theme: tactics
     lessons: [free-piece]
   - id: forks
     title: Fourchettes
-    category: Tactique
+    theme: tactics
     lessons: [two-targets]
   - id: back-rank-mate
     title: Mat du couloir
-    category: Tactique
+    theme: tactics
     lessons: [back-rank]

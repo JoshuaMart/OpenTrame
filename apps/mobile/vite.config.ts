@@ -1,4 +1,4 @@
-import { checkCourse } from '@opentrame/schema'
+import { checkCourse, published } from '@opentrame/schema'
 import react from '@vitejs/plugin-react'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -26,7 +26,7 @@ function courses(): Plugin {
           const { course, lessons, issues } = checkCourse(name, files)
           const errors = issues.filter((i) => i.level === 'error')
           if (errors.length || !course) this.error(errors.map((e) => `${e.file}:${e.line ?? 1} ${e.place ?? ''} ${e.message}`).join('\n'))
-          return { course, lessons: lessons.map((l) => l.lesson) }
+          return { course: published(course), lessons: lessons.map((l) => l.lesson) }
         })
       return `export default ${JSON.stringify(all)}`
     },

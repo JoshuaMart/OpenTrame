@@ -1,0 +1,67 @@
+schema: 1
+id: very-or-too
+title: Très ou trop ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: limit
+    type: explanation
+    text: "Very veut dire « très ». Too veut dire « trop » : une limite est dépassée."
+    examples:
+      - text: The box is very heavy, but I can carry it.
+        translation: Le carton est très lourd, mais je peux le porter.
+      - text: The box is too heavy. I can’t carry it.
+        translation: Le carton est trop lourd. Je ne peux pas le porter.
+
+  - id: coffee-hot
+    type: gap-choice
+    before: I can’t drink this coffee. It’s
+    after: hot.
+    translation: Je ne peux pas boire ce café. Il est trop chaud.
+    options:
+      - text: very
+        feedback: Very hot veut dire « très chaud ». Ici, le café est trop chaud pour être bu.
+      - text: too much
+        feedback: "Devant un adjectif, too s’emploie seul : too hot."
+      - text: too
+        correct: true
+        feedback: "Too indique que la limite est dépassée : on ne peut pas le boire."
+
+  - id: brother-happy
+    type: gap-choice
+    before: My brother is
+    after: happy. He has a new job.
+    translation: Mon frère est très content. Il a un nouveau travail.
+    options:
+      - text: very
+        correct: true
+        feedback: "Very renforce happy : « très content »."
+      - text: too
+        feedback: Too happy voudrait dire « trop content ». Ici, aucune limite n’est dépassée.
+      - text: much
+        feedback: Much ne se place pas devant un adjectif simple comme happy. On utilise very.
+
+  - id: before-a-noun
+    type: explanation
+    text: Devant un nom, « trop de » se dit too much si on ne peut pas compter, et too many si on peut compter.
+    examples:
+      - text: I have too much work.
+        translation: J’ai trop de travail.
+      - text: There are too many cars.
+        translation: Il y a trop de voitures.
+
+  - id: noise
+    type: gap-choice
+    before: There is
+    after: noise here.
+    translation: Il y a trop de bruit ici.
+    options:
+      - text: too
+        feedback: "Too s’emploie seul devant un adjectif. Noise est un nom : il faut ajouter much."
+      - text: too much
+        correct: true
+        feedback: "Noise est ici un nom qu’on ne compte pas : too much."
+      - text: too many
+        feedback: Too many va avec un nom au pluriel, comme cars. Ici, noise est au singulier et ne se compte pas.

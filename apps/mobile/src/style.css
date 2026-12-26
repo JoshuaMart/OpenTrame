@@ -66,3 +66,9 @@ main { max-width: 560px; margin: 0 auto; }
 .picker:focus-within { outline: 3px solid #b81f69; outline-offset: 2px; }
 .primary:disabled { background: #e4dfe7; border-color: #e4dfe7; color: #594e60; cursor: default; }
 .choice [aria-invalid="true"] { border-color: #b3261e; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0 0 10px; font-weight: 600; }
+.check { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border: 2px solid var(--ink); border-radius: 14px; cursor: pointer; }
+.check:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.check input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--accent); }
+.check small { display: block; }

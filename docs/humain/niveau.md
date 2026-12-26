@@ -1,6 +1,6 @@
 # Niveau et lacunes
 
-**Proposé, pas encore développé.** Connaître son niveau d’anglais, de A1 à C1, et surtout savoir quoi travailler.
+**Le choix des difficultés est prêt. Les tests sont proposés, pas encore développés.** Connaître son niveau d’anglais, de A1 à C1, et surtout savoir quoi travailler.
 
 ## Deux tests au choix
 
@@ -22,7 +22,7 @@ Les deux tests portent sur la grammaire et le vocabulaire. Ils ne disent rien de
 
 Trois façons, qui se complètent :
 
-1. **Vous le dites.** « J’ai du mal avec les adverbes » : ce thème passe en premier.
+1. **Vous le dites.** « J’ai du mal avec les adverbes » : ce thème passe en premier, après les révisions du jour. **Déjà possible**, avec « Choisir mes difficultés » dans le parcours.
 2. **Le test complet le montre.** Exemple : 1 bonne réponse sur 4 sur la place des adverbes.
 3. **Vos erreurs le révèlent.** La même confusion qui revient dans plusieurs leçons est signalée.
 
@@ -30,4 +30,4 @@ L’application dit toujours d’où vient une lacune. S’il manque des répons
 
 ## Ce qu’il faut d’abord
 
-Le cours ne contient que trois notions, toutes sur le passé. Avant les tests, il faut la liste des notions de A1 à B2, puis des questions relues par un professeur. Sinon, le test trouverait des lacunes sans leçon pour les combler.
+La [liste des notions](./notions-anglais) de A1 à B2 existe, mais peu ont des leçons. Il en faut davantage, puis des questions relues par un professeur. Sinon, le test trouverait des lacunes sans leçon pour les combler.

@@ -53,7 +53,7 @@ export function nextQuestion(content: CourseContent, answers: readonly Placement
 
 export interface PlacementResult {
   skills: { id: string; verdict: Verdict }[]
-  /** First skill of the course that is not passed. Null if everything is. */
+  /** First failed skill, or else the first one that was not tested. Null if everything is passed. */
   start: string | null
 }
 
@@ -63,5 +63,5 @@ export function placementResult({ course }: CourseContent, answers: readonly Pla
     /* Stopped after one right answer: not enough to say anything. */
     return { id: s.id, verdict: v === 'started' ? ('untested' as const) : v }
   })
-  return { skills, start: skills.find((s) => s.verdict !== 'passed')?.id ?? null }
+  return { skills, start: (skills.find((s) => s.verdict === 'failed') ?? skills.find((s) => s.verdict === 'untested'))?.id ?? null }
 }

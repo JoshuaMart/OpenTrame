@@ -1,0 +1,58 @@
+schema: 1
+id: good-enough
+title: La place d’enough
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: after-adjective
+    type: explanation
+    text: Enough veut dire « assez », quand la quantité ou le degré suffit. Il se place après un adjectif ou un adverbe, mais avant un nom.
+    examples:
+      - text: This room is big enough.
+        translation: Cette pièce est assez grande.
+      - text: We have enough time.
+        translation: Nous avons assez de temps.
+
+  - id: old-enough
+    type: gap-choice
+    before: She is
+    after: to vote.
+    translation: Elle est assez âgée pour voter.
+    options:
+      - text: old enough
+        correct: true
+        feedback: Enough se place après l’adjectif old.
+      - text: enough old
+        feedback: Cet ordre suit le français. Enough se place après l’adjectif.
+      - text: quite old
+        feedback: Quite old veut dire « plutôt âgée », ou « très âgée » en anglais américain. Pour dire que l’âge suffit, on utilise enough.
+
+  - id: enough-chairs
+    type: gap-choice
+    before: There are
+    after: for everyone.
+    translation: Il y a assez de chaises pour tout le monde.
+    options:
+      - text: enough of chairs
+        feedback: « De » ne se traduit pas ici. Enough se place directement devant chairs.
+      - text: chairs enough
+        feedback: "En anglais courant, enough se place avant un nom : enough chairs."
+      - text: enough chairs
+        correct: true
+        feedback: "Chairs est un nom : enough se place avant."
+
+  - id: clearly-enough
+    type: gap-choice
+    before: You don’t speak
+    after: "."
+    translation: Vous ne parlez pas assez clairement.
+    options:
+      - text: enough clearly
+        feedback: Cet ordre suit le français. Enough se place après l’adverbe clearly.
+      - text: clearly enough
+        correct: true
+        feedback: "Clearly est un adverbe : enough se place après."
+      - text: too clearly
+        feedback: "Too clearly veut dire « trop clairement » : c’est l’idée contraire."

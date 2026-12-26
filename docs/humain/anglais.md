@@ -21,6 +21,10 @@ Une ligne montre ce que dit le verbe choisi, par exemple avec *since 2019* :
 
 Elle ne sert qu’aux temps verbaux. **À choisir :** une aide visuelle pour la prononciation et les situations.
 
+## Les notions
+
+La [liste complète](./notions-anglais) va de A1 à B2. Les leçons commencent par le passé et les adverbes. On peut indiquer les thèmes qui posent problème : ils passent en premier.
+
 ## Premier parcours
 
 **Proposé :** « Parler du passé sans hésiter ». Il couvre le prétérit, le present perfect, *since*, *for* et *ago*, puis les finales en *-ed*. C’est un piège fréquent pour les francophones, et la maquette en contient déjà un exemple.

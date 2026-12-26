@@ -18,6 +18,8 @@ La même question revient à chaque cours ajouté : on peut débuter en échecs 
 | **Faire un test rapide** | Quelques bases, sans savoir où l’on en est | Dix questions au plus, puis un point de départ conseillé |
 | **Choisir où commencer** | On sait ce que l’on veut travailler | On choisit une notion dans le parcours |
 
+En anglais, on peut aussi indiquer les thèmes qui posent problème. Ils passent en premier.
+
 Aucun choix n’est définitif : on peut refaire le test ou changer de notion plus tard.
 
 ## Le test rapide

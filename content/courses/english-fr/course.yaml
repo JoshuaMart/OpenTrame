@@ -3,8 +3,8 @@ id: english-fr
 title: Anglais
 locale: fr
 targetLanguage: en
-description: Parler du passé sans hésiter, avec le prétérit, le present perfect, since, for et ago
-goal: Parler du passé
+description: Parler du passé et bien utiliser les adverbes
+goal: Passé et adverbes
 metric: skills
 colors:
   background: "#5c1a49"
@@ -12,17 +12,839 @@ colors:
   text: "#ffffff"
   lineOnWhite: "#b81f69"
 
+themes:
+  - id: present
+    title: Présent
+  - id: past
+    title: Temps du passé
+  - id: future
+    title: Futur
+  - id: modals
+    title: Verbes modaux
+  - id: questions
+    title: Questions et négation
+  - id: nouns
+    title: Noms, articles et adjectifs
+  - id: pronouns
+    title: Pronoms et possessifs
+  - id: adverbs
+    title: Adverbes
+  - id: comparison
+    title: Comparaison
+  - id: prepositions
+    title: Prépositions
+  - id: patterns
+    title: Constructions du verbe
+  - id: linking
+    title: Relier des phrases
+  - id: conditionals
+    title: Conditions et hypothèses
+  - id: passive
+    title: Passif
+
 # L’ordre des notions est l’ordre du parcours. L’ordre des leçons aussi.
+# lessons: [] est une notion prévue. L’application ne la montre pas.
+#
+# level est notre estimation, écrite avec l’IA et relue par aucun professeur.
+# cefrj donne les numéros des formes proches dans le CEFR-J Grammar Profile, comme repère :
+#   The CEFR-J Grammar Profile Version 20180315. Compiled by Yukio Tono,
+#   Tokyo University of Foreign Studies.
+#   Retrieved from http://www.cefr-j.org/download.html on 26/12/2026.
 skills:
+
+  # A1
+  - id: be-present
+    title: Be au présent
+    theme: present
+    level: A1
+    cefrj: [1, 3]
+    lessons: []
+  - id: be-or-have
+    title: Être ou avoir, I’m 20, I’ve got a car
+    theme: present
+    level: A1
+    requires: [be-present]
+    lessons: []
+  - id: there-is
+    title: There is et there are
+    theme: present
+    level: A1
+    requires: [be-present]
+    cefrj: [146]
+    lessons: []
+  - id: present-simple
+    title: Présent simple
+    theme: present
+    level: A1
+    requires: [be-present]
+    cefrj: [59, 60]
+    lessons: []
+  - id: present-continuous
+    title: Présent en be + -ing
+    theme: present
+    level: A1
+    requires: [present-simple]
+    cefrj: [61]
+    lessons: []
+  - id: negation-do
+    title: Négation avec don’t et doesn’t
+    theme: questions
+    level: A1
+    requires: [present-simple]
+    lessons: []
+  - id: questions-do
+    title: Questions avec do et does
+    theme: questions
+    level: A1
+    requires: [present-simple]
+    lessons: []
+  - id: short-answers
+    title: Réponses courtes
+    theme: questions
+    level: A1
+    requires: [questions-do]
+    lessons: []
+  - id: question-words
+    title: Mots interrogatifs
+    theme: questions
+    level: A1
+    requires: [questions-do]
+    cefrj: [235, 236, 239, 245, 246]
+    lessons: []
+  - id: a-an-the
+    title: A, an et the
+    theme: nouns
+    level: A1
+    cefrj: [13, 14]
+    lessons: []
+  - id: plurals
+    title: Pluriel des noms
+    theme: nouns
+    level: A1
+    lessons: []
+  - id: adjectives
+    title: L’adjectif, avant le nom et sans accord
+    theme: nouns
+    level: A1
+    requires: [plurals]
+    lessons: []
+  - id: possessive-s
+    title: Possession avec ’s
+    theme: nouns
+    level: A1
+    lessons: []
+  - id: some-any
+    title: Some et any
+    theme: nouns
+    level: A1
+    requires: [plurals, negation-do, questions-do]
+    cefrj: [15]
+    lessons: []
+  - id: this-that
+    title: This, that, these, those
+    theme: pronouns
+    level: A1
+    requires: [plurals]
+    cefrj: [8, 9, 11, 12]
+    lessons: []
+  - id: possessives
+    title: My, your, his, her
+    theme: pronouns
+    level: A1
+    cefrj: [6]
+    lessons: []
+  - id: object-pronouns
+    title: Me, him, her, them
+    theme: pronouns
+    level: A1
+    cefrj: [7]
+    lessons: []
+  - id: frequency-adverbs
+    title: Always, often, never
+    theme: adverbs
+    level: A1
+    requires: [present-simple]
+    cefrj: [32, 35]
+    lessons: [always-often-never]
+  - id: time-prepositions
+    title: In, on, at pour le temps
+    theme: prepositions
+    level: A1
+    cefrj: [21]
+    lessons: []
+  - id: place-prepositions
+    title: In, on, at pour le lieu
+    theme: prepositions
+    level: A1
+    cefrj: [21]
+    lessons: []
+  - id: can
+    title: Can et can’t
+    theme: modals
+    level: A1
+    requires: [present-simple]
+    cefrj: [123]
+    lessons: []
+  - id: imperative
+    title: Impératif et let’s
+    theme: patterns
+    level: A1
+    cefrj: [117, 120]
+    lessons: []
+  - id: want-to
+    title: Want to et would like to
+    theme: patterns
+    level: A1
+    requires: [present-simple]
+    cefrj: [101]
+    lessons: []
+  - id: basic-connectors
+    title: And, but, so, because
+    theme: linking
+    level: A1
+    cefrj: [150, 161]
+    lessons: []
+  - id: was-were
+    title: Was et were
+    theme: past
+    level: A1
+    requires: [be-present]
+    cefrj: [64]
+    lessons: []
+
+  # A2
+  - id: simple-or-continuous
+    title: Présent simple ou be + -ing
+    theme: present
+    level: A2
+    requires: [present-simple, present-continuous]
+    lessons: []
   - id: past-simple
     title: Prétérit
-    category: Conjugaison
+    theme: past
+    level: A2
+    requires: [present-simple, was-were]
+    cefrj: [65]
     lessons: [finished-past]
+  - id: irregular-verbs
+    title: Prétérit et participe des verbes irréguliers courants
+    theme: past
+    level: A2
+    requires: [past-simple]
+    lessons: []
+  - id: past-questions
+    title: Questions et négations avec did
+    theme: past
+    level: A2
+    requires: [past-simple, questions-do, negation-do]
+    lessons: []
+  - id: past-continuous
+    title: Was et were + -ing
+    theme: past
+    level: A2
+    requires: [past-simple, was-were, present-continuous]
+    cefrj: [66]
+    lessons: []
   - id: present-perfect
     title: Present perfect
-    category: Conjugaison
+    theme: past
+    level: A2
+    requires: [past-simple, irregular-verbs]
+    cefrj: [62]
     lessons: [past-and-now, still-true]
+  - id: going-to
+    title: Be going to
+    theme: future
+    level: A2
+    requires: [present-continuous]
+    cefrj: [122]
+    lessons: []
+  - id: will
+    title: Will
+    theme: future
+    level: A2
+    requires: [present-simple]
+    cefrj: [141]
+    lessons: []
+  - id: present-for-future
+    title: Présent en be + -ing pour un projet
+    theme: future
+    level: A2
+    requires: [present-continuous]
+    lessons: []
+  - id: have-to
+    title: Have to et don’t have to
+    theme: modals
+    level: A2
+    requires: [present-simple, negation-do]
+    cefrj: [127]
+    lessons: []
+  - id: should
+    title: Should
+    theme: modals
+    level: A2
+    requires: [can]
+    cefrj: [139]
+    lessons: []
+  - id: polite-requests
+    title: Could you et would you
+    theme: modals
+    level: A2
+    requires: [can]
+    cefrj: [250, 252]
+    lessons: []
+  - id: zero-article
+    title: Quand ne pas mettre the
+    theme: nouns
+    level: A2
+    requires: [a-an-the, plurals]
+    lessons: []
+  - id: countable-nouns
+    title: Noms dénombrables ou non
+    theme: nouns
+    level: A2
+    requires: [plurals]
+    lessons: []
+  - id: much-many
+    title: Much, many, a lot of
+    theme: nouns
+    level: A2
+    requires: [countable-nouns]
+    cefrj: [18]
+    lessons: []
+  - id: possessive-pronouns
+    title: Mine, yours, hers
+    theme: pronouns
+    level: A2
+    requires: [possessives]
+    cefrj: [22]
+    lessons: []
+  - id: somebody-anything
+    title: Somebody, anything, nobody
+    theme: pronouns
+    level: A2
+    requires: [some-any]
+    cefrj: [24]
+    lessons: []
+  - id: manner-adverbs
+    title: Adverbes de manière
+    theme: adverbs
+    level: A2
+    requires: [adjectives]
+    lessons: [quick-or-quickly, hard-or-hardly]
+  - id: adverb-and-object
+    title: Place de l’adverbe et du complément
+    theme: adverbs
+    level: A2
+    requires: [frequency-adverbs]
+    lessons: [not-before-the-object]
+  - id: adverbs-with-auxiliaries
+    title: Always, never avec have, can, will
+    theme: adverbs
+    level: A2
+    requires: [frequency-adverbs, present-perfect, can, will]
+    lessons: [with-two-verbs]
+  - id: degree-adverbs
+    title: Very, too, enough
+    theme: adverbs
+    level: A2
+    requires: [adjectives]
+    cefrj: [33, 43]
+    lessons: [very-or-too, good-enough]
+  - id: comparatives
+    title: Comparatif
+    theme: comparison
+    level: A2
+    requires: [adjectives]
+    cefrj: [38, 39]
+    lessons: []
+  - id: superlatives
+    title: Superlatif
+    theme: comparison
+    level: A2
+    requires: [comparatives]
+    cefrj: [40, 41]
+    lessons: []
+  - id: movement-prepositions
+    title: To, into, from
+    theme: prepositions
+    level: A2
+    requires: [place-prepositions]
+    cefrj: [21]
+    lessons: []
+  - id: like-ing
+    title: Like, love, enjoy + -ing
+    theme: patterns
+    level: A2
+    requires: [present-simple]
+    cefrj: [112]
+    lessons: []
+  - id: two-objects
+    title: Give me the book, explain it to me
+    theme: patterns
+    level: A2
+    requires: [object-pronouns]
+    cefrj: [197, 198]
+    lessons: []
+  - id: bored-boring
+    title: Bored ou boring
+    theme: nouns
+    level: A2
+    requires: [adjectives]
+    lessons: []
+  - id: purpose-to
+    title: To pour exprimer le but
+    theme: patterns
+    level: A2
+    requires: [want-to]
+    cefrj: [88]
+    lessons: []
+  - id: phrasal-verbs
+    title: Verbes à particule les plus courants
+    theme: patterns
+    level: A2
+    requires: [present-simple]
+    cefrj: [55]
+    lessons: []
+  - id: relative-pronouns
+    title: Who, which, that
+    theme: linking
+    level: A2
+    requires: [basic-connectors]
+    cefrj: [172, 173, 174]
+    lessons: []
+  - id: zero-conditional
+    title: If et when au présent
+    theme: conditionals
+    level: A2
+    requires: [present-simple]
+    cefrj: [155, 156]
+    lessons: []
+
+  # B1
+  - id: present-perfect-or-past
+    title: Present perfect ou prétérit
+    theme: past
+    level: B1
+    requires: [present-perfect, past-simple]
+    lessons: []
+  - id: stative-verbs
+    title: Know, want, believe sans -ing
+    theme: present
+    level: B1
+    requires: [simple-or-continuous]
+    lessons: []
   - id: since-for-ago
     title: Since, for, ago
-    category: Grammaire
+    theme: past
+    level: B1
+    requires: [present-perfect]
     lessons: [since-or-for, how-long-ago]
+  - id: present-perfect-continuous
+    title: Have been + -ing
+    theme: past
+    level: B1
+    requires: [present-perfect, present-continuous]
+    cefrj: [63]
+    lessons: []
+  - id: past-perfect
+    title: Had + participe passé
+    theme: past
+    level: B1
+    requires: [present-perfect]
+    cefrj: [67]
+    lessons: []
+  - id: used-to
+    title: Used to
+    theme: past
+    level: B1
+    requires: [past-simple]
+    cefrj: [140]
+    lessons: []
+  - id: going-to-or-will
+    title: Be going to ou will
+    theme: future
+    level: B1
+    requires: [going-to, will]
+    lessons: []
+  - id: time-clauses
+    title: When et as soon as pour le futur
+    theme: future
+    level: B1
+    requires: [will]
+    cefrj: [158]
+    lessons: []
+  - id: could-past
+    title: Could et was able to
+    theme: modals
+    level: B1
+    requires: [can, past-simple]
+    cefrj: [121, 124]
+    lessons: []
+  - id: must
+    title: Must et mustn’t
+    theme: modals
+    level: B1
+    requires: [have-to]
+    cefrj: [135]
+    lessons: []
+  - id: might-may
+    title: Might et may
+    theme: modals
+    level: B1
+    requires: [can]
+    cefrj: [129, 132]
+    lessons: []
+  - id: present-deduction
+    title: Must be et can’t be
+    theme: modals
+    level: B1
+    requires: [must, might-may]
+    lessons: []
+  - id: subject-questions
+    title: Who called? Questions sans do ni did
+    theme: questions
+    level: B1
+    requires: [past-questions]
+    cefrj: [237]
+    lessons: []
+  - id: tag-questions
+    title: Isn’t it, don’t you
+    theme: questions
+    level: B1
+    requires: [short-answers, past-questions, can]
+    cefrj: [193]
+    lessons: []
+  - id: so-do-i
+    title: So do I, neither do I
+    theme: questions
+    level: B1
+    requires: [short-answers]
+    cefrj: [232, 233]
+    lessons: []
+  - id: indirect-questions
+    title: Questions indirectes
+    theme: questions
+    level: B1
+    requires: [question-words]
+    cefrj: [202, 203]
+    lessons: []
+  - id: few-little
+    title: Few, a few, little, a little
+    theme: nouns
+    level: B1
+    requires: [much-many]
+    cefrj: [19, 20]
+    lessons: []
+  - id: reflexive-pronouns
+    title: Myself, yourself
+    theme: pronouns
+    level: B1
+    requires: [object-pronouns]
+    cefrj: [23]
+    lessons: []
+  - id: each-other
+    title: Each other
+    theme: pronouns
+    level: B1
+    requires: [reflexive-pronouns]
+    cefrj: [27]
+    lessons: []
+  - id: still-already-yet
+    title: Still, already, yet
+    theme: adverbs
+    level: B1
+    requires: [present-perfect]
+    lessons: [still-or-always, already-or-yet]
+  - id: probably-not
+    title: Probably et definitely avec une négation
+    theme: adverbs
+    level: B1
+    requires: [frequency-adverbs, will]
+    lessons: []
+  - id: opinion-adverbs
+    title: Fortunately, clearly, apparently
+    theme: adverbs
+    level: B1
+    requires: [manner-adverbs]
+    cefrj: [34]
+    lessons: []
+  - id: false-friend-adverbs
+    title: Actually, eventually
+    theme: adverbs
+    level: B1
+    requires: [manner-adverbs]
+    lessons: []
+  - id: so-such
+    title: So et such
+    theme: adverbs
+    level: B1
+    requires: [degree-adverbs]
+    cefrj: [45, 46]
+    lessons: []
+  - id: as-as
+    title: As … as
+    theme: comparison
+    level: B1
+    requires: [comparatives]
+    cefrj: [37]
+    lessons: []
+  - id: as-or-like
+    title: As ou like
+    theme: comparison
+    level: B1
+    requires: [comparatives]
+    lessons: []
+  - id: stronger-comparatives
+    title: Much better, a bit older
+    theme: comparison
+    level: B1
+    requires: [comparatives]
+    cefrj: [51]
+    lessons: []
+  - id: for-during-while
+    title: For, during, while
+    theme: prepositions
+    level: B1
+    requires: [time-prepositions, past-continuous]
+    lessons: []
+  - id: dependent-prepositions
+    title: Verbe ou adjectif + préposition
+    theme: prepositions
+    level: B1
+    requires: [place-prepositions]
+    lessons: []
+  - id: to-or-ing
+    title: To ou -ing après un verbe
+    theme: patterns
+    level: B1
+    requires: [like-ing, want-to]
+    cefrj: [101, 112]
+    lessons: []
+  - id: preposition-ing
+    title: Without speaking, préposition + -ing
+    theme: patterns
+    level: B1
+    requires: [like-ing]
+    cefrj: [110]
+    lessons: []
+  - id: want-someone-to
+    title: Vouloir ou demander que quelqu’un fasse
+    theme: patterns
+    level: B1
+    requires: [want-to, object-pronouns]
+    cefrj: [103, 209]
+    lessons: []
+  - id: make-let
+    title: Make et let
+    theme: patterns
+    level: B1
+    requires: [object-pronouns]
+    cefrj: [206]
+    lessons: []
+  - id: particle-position
+    title: Turn it off, où placer la particule
+    theme: patterns
+    level: B1
+    requires: [phrasal-verbs, object-pronouns]
+    cefrj: [56]
+    lessons: []
+  - id: relative-omitted
+    title: Quand supprimer who, which, that
+    theme: linking
+    level: B1
+    requires: [relative-pronouns]
+    cefrj: [179]
+    lessons: []
+  - id: what-whose-where
+    title: What, whose, where pour relier
+    theme: linking
+    level: B1
+    requires: [relative-pronouns]
+    cefrj: [180, 183, 185]
+    lessons: []
+  - id: final-preposition
+    title: The person I talked to, préposition à la fin
+    theme: linking
+    level: B1
+    requires: [relative-omitted]
+    cefrj: [189]
+    lessons: []
+  - id: although-however
+    title: Although, however, despite
+    theme: linking
+    level: B1
+    requires: [basic-connectors]
+    lessons: []
+  - id: reported-speech
+    title: Discours indirect
+    theme: linking
+    level: B1
+    requires: [past-perfect]
+    cefrj: [200, 201]
+    lessons: []
+  - id: reported-questions
+    title: He asked where I was, told me to wait
+    theme: linking
+    level: B1
+    requires: [reported-speech, indirect-questions, want-someone-to]
+    cefrj: [203]
+    lessons: []
+  - id: first-conditional
+    title: If + présent, will
+    theme: conditionals
+    level: B1
+    requires: [zero-conditional, will]
+    cefrj: [156]
+    lessons: []
+  - id: second-conditional
+    title: If + prétérit, would
+    theme: conditionals
+    level: B1
+    requires: [first-conditional, past-simple]
+    cefrj: [215]
+    lessons: []
+  - id: simple-passive
+    title: Passif au présent et au prétérit
+    theme: passive
+    level: B1
+    requires: [was-were, irregular-verbs]
+    cefrj: [73, 76]
+    lessons: []
+
+  # B2
+  - id: past-perfect-continuous
+    title: Had been + -ing
+    theme: past
+    level: B2
+    requires: [past-perfect, present-perfect-continuous]
+    cefrj: [68]
+    lessons: []
+  - id: be-used-to
+    title: Be used to et get used to
+    theme: past
+    level: B2
+    requires: [used-to, to-or-ing]
+    lessons: []
+  - id: future-continuous
+    title: Will be + -ing
+    theme: future
+    level: B2
+    requires: [will, present-continuous]
+    cefrj: [70]
+    lessons: []
+  - id: future-perfect
+    title: Will have + participe passé
+    theme: future
+    level: B2
+    requires: [will, present-perfect]
+    cefrj: [71]
+    lessons: []
+  - id: past-deduction
+    title: Must have, might have, can’t have
+    theme: modals
+    level: B2
+    requires: [present-deduction, present-perfect]
+    cefrj: [145]
+    lessons: []
+  - id: should-have
+    title: Should have et could have
+    theme: modals
+    level: B2
+    requires: [should, present-perfect]
+    cefrj: [145]
+    lessons: []
+  - id: emphatic-do
+    title: Do pour insister
+    theme: questions
+    level: B2
+    requires: [past-questions]
+    cefrj: [53]
+    lessons: []
+  - id: the-institutions
+    title: The avec les lieux et les institutions
+    theme: nouns
+    level: B2
+    requires: [zero-article]
+    lessons: []
+  - id: rarely-hardly
+    title: Hardly ever, hardly any, seldom
+    theme: adverbs
+    level: B2
+    requires: [frequency-adverbs, manner-adverbs]
+    cefrj: [36]
+    lessons: []
+  - id: the-more-the-more
+    title: The more, the better
+    theme: comparison
+    level: B2
+    requires: [comparatives]
+    cefrj: [50]
+    lessons: []
+  - id: suggest-insist
+    title: Suggest, insist, deny
+    theme: patterns
+    level: B2
+    requires: [to-or-ing]
+    cefrj: [217]
+    lessons: []
+  - id: have-something-done
+    title: Have something done
+    theme: patterns
+    level: B2
+    requires: [irregular-verbs, make-let]
+    cefrj: [207]
+    lessons: []
+  - id: non-defining-relatives
+    title: Relatives entre virgules
+    theme: linking
+    level: B2
+    requires: [relative-pronouns]
+    cefrj: [181]
+    lessons: []
+  - id: participle-clauses
+    title: Propositions en -ing ou participe passé
+    theme: linking
+    level: B2
+    requires: [relative-pronouns]
+    cefrj: [213, 214]
+    lessons: []
+  - id: formal-connectors
+    title: Whereas et therefore
+    theme: linking
+    level: B2
+    requires: [although-however]
+    lessons: []
+  - id: third-conditional
+    title: If + had, would have
+    theme: conditionals
+    level: B2
+    requires: [second-conditional, past-perfect]
+    cefrj: [216]
+    lessons: []
+  - id: unless-as-long-as
+    title: Unless, as long as
+    theme: conditionals
+    level: B2
+    requires: [first-conditional]
+    lessons: []
+  - id: mixed-conditionals
+    title: Conditions mêlant passé et présent
+    theme: conditionals
+    level: B2
+    requires: [third-conditional]
+    lessons: []
+  - id: wish
+    title: I wish et if only
+    theme: conditionals
+    level: B2
+    requires: [second-conditional, past-perfect]
+    cefrj: [218, 219, 222, 223]
+    lessons: []
+  - id: passive-other-forms
+    title: Passif avec modaux et present perfect
+    theme: passive
+    level: B2
+    requires: [simple-passive, present-perfect]
+    cefrj: [75, 79, 82]
+    lessons: []

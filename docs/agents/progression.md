@@ -40,7 +40,7 @@ Code : `packages/progress/src/placement.ts`. Sert au premier lancement d’un co
 - Les réponses, avec `source: 'placement'`, comptent comme les autres. La même règle donne `fragile`, puis `mastered` après une réussite un autre jour. **Aucun cas particulier dans le calcul de l’état.**
 - **Une question d’évaluation n’enseigne rien.** Elle ne marque pas l’exercice comme fait : une notion ratée commence par sa leçon et son explication.
 - « Je ne sais pas » est une réponse fausse, enregistrée avec `answer: 'unknown'`. Une notion jamais posée reste `unseen`.
-- Point de départ conseillé : la première notion du parcours qui n’est pas réussie.
+- Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester.
 - Arrêter en cours de route garde les réponses déjà données. Une seule bonne réponse ne permet pas de conclure.
 
 Choisir une notion soi-même ne crée aucune réponse. On enregistre seulement le point de départ, et les notions sautées restent `unseen`. Le prochain exercice part de ce point, puis revient aux notions sautées à la fin.
@@ -65,6 +65,8 @@ Dans cet ordre (`nextActivity`) :
 4. la première notion `unseen` à partir du point de départ, puis les notions sautées ;
 5. sinon, un entraînement facultatif.
 
+**Difficultés choisies** (D23) : `focus`, une liste de thèmes par cours. Les étapes 2 à 4 se font d’abord sur ces thèmes, puis sur les autres. Une révision due reste toujours première : sinon, ce qui est déjà appris s’oublierait.
+
 L’interface affiche la raison du choix, issue de cette règle.
 
 ## Mesure affichée
@@ -86,7 +88,7 @@ La même mesure sert au grand tracé **et** à la petite ligne des autres cours.
 
 ## Sauvegarde
 
-Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis et les Elo saisis.
+Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis, les difficultés choisies et les Elo saisis.
 
 - L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
 - Un fichier non reconnu ne change rien.

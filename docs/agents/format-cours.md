@@ -1,6 +1,6 @@
 # Format des cours
 
-**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons, écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
+**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (dix-sept depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
 
 ## Où sont les choses
 
@@ -32,6 +32,16 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 
 `timeline` et `tense` sont facultatifs et vont ensemble. Ils dessinent la frise. Elle ne convient qu’à une **période** : ne pas l’utiliser pour un moment ponctuel comme *yesterday*.
 
+## Notions et thèmes
+
+Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`, et si besoin `level` (A1 à B2), `requires` et `cefrj`.
+
+- **`lessons: []` est une notion prévue.** Elle sert de plan aux auteurs. `published` la retire de l’application à la compilation : elle ne compte ni dans la progression, ni dans l’objectif.
+- `requires` ne cite que des notions placées **avant**, d’un niveau égal ou inférieur. Le contrôle le vérifie, il n’y a donc jamais de boucle. L’application ne bloque pas une notion pour autant.
+- `level` est une estimation de l’auteur. Ne pas l’afficher dans l’application avant la relecture d’un professeur.
+- `cefrj` cite des formes proches du CEFR-J Grammar Profile. Ses niveaux disent où une forme **apparaît**, pas quand elle est maîtrisée. Garder la citation en tête de liste : c’est la condition d’utilisation.
+- L’identifiant d’un thème ne change jamais non plus : les difficultés choisies y sont attachées.
+
 ## Règles non évidentes
 
 - **Un identifiant publié ne change jamais** : la progression y est attachée. Rien ne le contrôle encore. À ajouter avant la première publication.
@@ -57,7 +67,7 @@ Le tester en cassant un vrai cours, dans `tools/check-courses/src/check.test.ts`
 
 ## Relire avec une IA
 
-Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichiers et la question, sans donner son propre avis. Le 26 décembre 2026, deux relectures ont trouvé 6 règles ou phrases fausses que les contrôles ne pouvaient pas voir, dont « garder la 8e rangée » quand une seule case était gardée.
+Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichiers et la question, sans donner son propre avis. Le 26 décembre 2026, deux relectures ont trouvé 6 règles ou phrases fausses que les contrôles ne pouvaient pas voir, dont « garder la 8e rangée » quand une seule case était gardée. Pour les adverbes, la relecture a surtout trouvé des **options refusées à tort** : une réponse qu’un anglophone accepterait aussi. Le demander explicitement. Vérifier aussi que le titre de la leçon ne donne pas la réponse.
 
 ## Non couvert
 
