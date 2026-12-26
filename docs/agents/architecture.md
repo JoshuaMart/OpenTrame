@@ -57,6 +57,8 @@ Les types sont inscrits dans un registre. Le code partagé ne contient pas de `i
 
 Ne pas utiliser `localStorage` ni IndexedDB pour la progression : le système peut vider le stockage d’une WebView.
 
+**Remise à zéro** (D27) : `RESET` dans `migrations.ts` vide les tables et garde leur version, puis `storage.ts` vérifie qu’il ne reste rien. Une nouvelle table doit y être ajoutée : un test le contrôle.
+
 Sans compte, la seule copie est le [fichier de sauvegarde](./progression#sauvegarde).
 
 ## IA, plus tard

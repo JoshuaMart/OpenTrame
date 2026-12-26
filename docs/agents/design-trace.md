@@ -90,6 +90,7 @@ La maquette les charge depuis Google Fonts. L’application doit les inclure pou
 
 | Cours suivis | Affichage |
 |---|---|
+| 0, sans aucune réponse | Trois écrans de découverte (`onboarding.tsx`), puis la ligne suivante. Rien n’est enregistré pour savoir s’ils ont été vus |
 | 0 | « Que voulez-vous apprendre ? » et une carte par cours, avec son personnage |
 | 1 | La scène du chapitre en cours, le niveau ou l’Elo, et un lien discret « Ajouter un cours » |
 | 2 ou plus | La scène du cours actif en grand, les autres cours en une ligne |

@@ -4,11 +4,14 @@
 
 ## Le déroulé
 
-1. **Choisir un cours**, un seul pour commencer. Dans chaque carte, quelqu’un vous parle déjà.
-2. **Choisir son point de départ** (voir ci-dessous).
-3. **Faire une première leçon.** Elle s’ouvre tout de suite.
+1. **Découvrir en trois écrans** : une histoire, une question à essayer, à votre rythme. « Passer » mène tout de suite au choix du cours.
+2. **Choisir un cours**, un seul pour commencer. Dans chaque carte, quelqu’un vous parle déjà.
+3. **Choisir son point de départ** (voir ci-dessous).
+4. **Faire une première leçon.** Elle s’ouvre tout de suite.
 
-Deux touchers suffisent pour un débutant. Il n’y a ni visite guidée ni questionnaire : on apprend l’application en s’en servant.
+Il n’y a pas de questionnaire, et rien à retenir : le deuxième écran fait répondre à Tom, qui réagit. Avec « Passer », trois touchers suffisent.
+
+Ces écrans disparaissent dès le premier cours choisi. Ils reviennent après une remise à zéro.
 
 La même question revient à chaque cours ajouté : on peut débuter en échecs et avoir de bonnes bases en anglais.
 

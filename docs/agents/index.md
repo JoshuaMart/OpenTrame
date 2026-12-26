@@ -4,7 +4,7 @@ Cette section s’adresse aux agents qui écrivent le code. Elle contient ce qui
 
 ## État du projet
 
-**Au 26 décembre 2026 : première application mobile (`apps/mobile`) installée sur le téléphone du mainteneur. Son parcours et son design ont été refaits (P26 à P32, D26). La version « L’histoire » est testée dans Chrome seulement.** Manquent : tests de niveau et erreurs répétées (P21, P22), leçons pour la plupart des notions d’anglais, réglages, mémoire. Mettre cette ligne à jour à chaque étape franchie.
+**Au 26 décembre 2026 : première application mobile (`apps/mobile`) installée sur le téléphone du mainteneur. Son parcours et son design ont été refaits (P26 à P32, D26, D27). La version « L’histoire » est testée dans Chrome seulement.** Manquent : tests de niveau et erreurs répétées (P21, P22), leçons pour la plupart des notions d’anglais, réglages, mémoire. Mettre cette ligne à jour à chaque étape franchie.
 
 ## Avant de coder
 
@@ -47,7 +47,7 @@ Quand du code existe pour un format ou un calcul, **le code devient la référen
 
 - Toute fonction d’apprentissage marche sans IA et sans réseau.
 - Aucun nom de matière dans la navigation ni dans le code partagé.
-- Arrêter un cours ne supprime aucune donnée.
+- Arrêter un cours ne supprime aucune donnée. Seule la remise à zéro efface, après confirmation.
 - Une réponse fausse affiche une explication, jamais seulement « faux ».
 - Pas de coffre, de gemme, de classement ni de série quotidienne.
 - Un contenu non relu ou généré par IA est signalé comme tel.

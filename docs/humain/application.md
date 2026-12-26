@@ -8,7 +8,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 |---|---|
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
 | Test rapide, « Je connais déjà », choix des priorités | Prononciation et écoute |
-| Accueil, épisodes, liste des cours | Réglages |
+| Écrans de découverte, accueil, épisodes, liste des cours | Autres réglages (rappels, taille du texte) |
 | Leçons d’anglais et d’échecs, dialogues à compléter | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
 | Notions acquises ou fragiles, révisions | |
@@ -28,7 +28,8 @@ pnpm run app:dev
 | **Accueil** | Retrouver la scène en cours et lancer la séance |
 | **Épisodes** | Voir tous les épisodes, sa progression, et en choisir un autre |
 | **Épisode** | Voir ses leçons, en faire une, ou dire « Je connais déjà » |
-| **Cours** | Ajouter un cours, en arrêter un, sauvegarder sa progression |
+| **Cours** | Ajouter un cours, en arrêter un |
+| **Réglages** | Sauvegarder sa progression, ou la remettre à zéro |
 | **Profs** | Découvrir les professeurs qui écrivent les cours. Absent de la première version |
 | **Exercice** | Répondre, comprendre son erreur, recommencer |
 | **Résultat du test** | Voir son niveau estimé et la correction de chaque réponse. On peut y revenir depuis l’accueil |
@@ -73,6 +74,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui de 
 ## Règles importantes
 
 - Arrêter un cours ne supprime jamais la progression.
+- Seul « Remettre à zéro », dans Réglages, efface tout. Une confirmation dit ce qui sera perdu et propose d’abord une copie. L’application recommence ensuite comme à la première ouverture.
 - La barre du bas ne contient aucune matière, pour accueillir n’importe quel cours.
 - Un cours jamais commencé a son propre affichage, sans fausse progression.
 

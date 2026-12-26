@@ -32,6 +32,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D24 | 2026-12-26 | Leçons d’anglais par situations (vie courante, voyage), avec les notions dont elles ont besoin. A1 et A2 d’abord | Choix du mainteneur. Une règle s’apprend mieux quand elle sert tout de suite |
 | D25 | 2026-12-26 | Étape `dialogue` : répliques à choisir, sans IA | Première brique des situations. L’écoute pourra s’y ajouter |
 | D26 | 2026-12-26 | Design et parcours : maquette « L’histoire ». Personnages, scènes, suite à découvrir. Niveau estimé et correction à la fin du test rapide | Choisie parmi trois. L’essai sur téléphone était jugé « confus et froid », sans « envie de revenir », et le test ne montrait ni le niveau ni les erreurs |
+| D27 | 2026-12-26 | Écrans de découverte au premier lancement, et onglet « Réglages » avec une remise à zéro confirmée | Demande du mainteneur, aussi pour ses essais. Remplace P29. Le nombre d’écrans (trois, dont un à essayer) est un choix de l’agent |
 
 ## Proposé
 
@@ -65,7 +66,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P26 | Parcours découpé en [chapitres](./progression#chapitres), calculés depuis `requires` et les dialogues | Une liste de 35 notions. Un champ `chapters` dans le format : à écrire et à tenir à jour |
 | P27 | Une [séance](./progression#prochaine-seance) mêle au plus quatre révisions et une leçon. Remplace P20 | Les révisions d’abord, seules : à une séance par jour, la simulation donnait 7 notions vues en 30 jours, contre 22 |
 | P28 | L’accueil montre le chapitre en cours, « Épisodes » montre l’objectif complet | Une ligne vers les 35 notions : une leçon ne la faisait pas bouger |
-| P29 | Première ouverture sans visite guidée ni questionnaire : un cours, un départ, une leçon. Voir [sources](./recherche-ui-ux#parcours-utilisateur) | Trois écrans de présentation |
+| P29 | **Remplacé par D27.** Première ouverture sans visite guidée ni questionnaire : un cours, un départ, une leçon. Voir [sources](./recherche-ui-ux#parcours-utilisateur) | Trois écrans de présentation |
 | P30 | Le dernier choix de l’apprenant, chapitre ou thèmes prioritaires, passe en premier. Précise D23 | Un ordre fixe : le chapitre que l’on vient de choisir attendrait |
 | P31 | L’histoire est dans l’application (`apps/mobile/src/stories.ts`), pas dans les cours | L’ajouter au format : à décider avant l’éditeur, pour que la communauté puisse en écrire |
 | P32 | Le test rapide estime le plus haut niveau tenu : 70 % de réussite, deux questions au moins. Voir [Niveau estimé](./progression#niveau-estime) | Attendre la relecture d’un professeur, comme prévu avant D26 |
