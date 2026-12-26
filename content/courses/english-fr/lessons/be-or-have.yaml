@@ -1,0 +1,67 @@
+schema: 1
+id: be-or-have
+title: Être ou avoir ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: feelings
+    type: explanation
+    text: Pour l’âge, la faim, la soif, le froid ou la peur, le français utilise « avoir ». L’anglais utilise be.
+    examples:
+      - text: I am hungry.
+        translation: J’ai faim.
+      - text: She is ten.
+        translation: Elle a dix ans.
+
+  - id: thirty
+    type: gap-choice
+    before: I
+    after: thirty.
+    translation: J’ai trente ans.
+    options:
+      - text: have
+        feedback: "C’est la tournure du français. En anglais, l’âge se dit avec be : I am thirty."
+      - text: have got
+        feedback: "Have got sert à dire ce que l’on possède. L’âge se dit avec be : I am thirty."
+      - text: am
+        correct: true
+        feedback: En anglais, l’âge se dit avec be.
+
+  - id: children-thirsty
+    type: gap-choice
+    before: The children
+    after: thirsty.
+    translation: Les enfants ont soif.
+    options:
+      - text: are
+        correct: true
+        feedback: "Thirsty est un adjectif, comme hungry : on utilise be."
+      - text: have
+        feedback: "Thirsty est un adjectif : on utilise be, pas have."
+      - text: is
+        feedback: "Be est le bon verbe, mais the children correspond à they : are."
+
+  - id: possess
+    type: explanation
+    text: Pour ce que l’on possède et pour sa famille, on utilise have, ou has avec he, she et it. On entend aussi I’ve got, surtout au Royaume-Uni.
+    examples:
+      - text: I have a car.
+        translation: J’ai une voiture.
+      - text: She has two brothers.
+        translation: Elle a deux frères.
+
+  - id: has-daughter
+    type: gap-choice
+    before: My neighbour
+    after: a daughter.
+    translation: Mon voisin a une fille.
+    options:
+      - text: have
+        feedback: "My neighbour correspond à he ou she : have devient has."
+      - text: has
+        correct: true
+        feedback: Pour la famille, on utilise have, qui devient has avec he ou she.
+      - text: is
+        feedback: Is voudrait dire que votre voisin est la fille de quelqu’un. Pour la famille, on utilise has.

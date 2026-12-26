@@ -1,0 +1,67 @@
+schema: 1
+id: am-is-are
+title: Am, is ou are ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: three-forms
+    type: explanation
+    text: "« Être » se dit be. Au présent, on dit I am, he, she ou it is, et you, we ou they are. À l’oral, on raccourcit souvent : I’m, she’s, they’re."
+    examples:
+      - text: I am Belgian.
+        translation: Je suis belge.
+      - text: They are in Paris.
+        translation: Ils sont à Paris.
+
+  - id: brother-tall
+    type: gap-choice
+    before: My brother
+    after: very tall.
+    translation: Mon frère est très grand.
+    options:
+      - text: are
+        feedback: "Are va avec you, we et they. My brother correspond à he : is."
+      - text: is
+        correct: true
+        feedback: "My brother correspond à he : is."
+      - text: am
+        feedback: Am va seulement avec I.
+
+  - id: paul-and-i
+    type: gap-choice
+    before: Paul and I
+    after: from Lyon.
+    translation: Paul et moi sommes de Lyon.
+    options:
+      - text: am
+        feedback: "Am va avec I tout seul. Paul and I correspond à we : are."
+      - text: is
+        feedback: "Is va avec he, she ou it. Paul and I correspond à we : are."
+      - text: are
+        correct: true
+        feedback: "Paul and I correspond à we : are."
+
+  - id: job
+    type: explanation
+    text: Pour dire son métier, on met a devant le nom, ou an devant une voyelle prononcée. Le français n’en met pas.
+    examples:
+      - text: She is a doctor.
+        translation: Elle est médecin.
+      - text: He is an actor.
+        translation: Il est acteur.
+
+  - id: engineer
+    type: gap-choice
+    before: I’m
+    after: "."
+    translation: Je suis ingénieur.
+    options:
+      - text: an engineer
+        correct: true
+        feedback: "Engineer commence par une voyelle : an."
+      - text: engineer
+        feedback: Devant un métier, il faut a ou an.
+      - text: a engineer
+        feedback: Il faut bien un article, mais devant une voyelle prononcée, a devient an.

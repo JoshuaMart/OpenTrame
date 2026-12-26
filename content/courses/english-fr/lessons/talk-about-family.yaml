@@ -1,0 +1,72 @@
+schema: 1
+id: talk-about-family
+title: Parler de sa famille
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: false-friend
+    type: explanation
+    text: Attention à deux mots. En anglais, parents désigne le père et la mère. Pour la famille en général, on dit relatives.
+    examples:
+      - text: My parents live in Lille.
+        translation: Mes parents habitent à Lille.
+      - text: I have relatives in Canada.
+        translation: J’ai de la famille au Canada.
+
+  - id: new-neighbour
+    type: dialogue
+    context: Vous venez d’emménager à Manchester. Tom, votre voisin, vous parle dans l’escalier.
+    lines:
+      - speaker: Tom
+        text: Hi, I’m Tom, from flat six. I’m here with my wife and children. What about you?
+        translation: Bonjour, je suis Tom, de l’appartement six. Je suis ici avec ma femme et mes enfants. Et vous ?
+      - prompt: Dites que vous habitez avec votre sœur.
+        options:
+          - text: I live with my sister.
+            correct: true
+            feedback: "Avec I, le verbe ne change pas : I live."
+          - text: I lives with my sister.
+            feedback: Le -s va avec he, she et it. Avec I, on dit I live.
+          - text: I’m live with my sister.
+            feedback: "I’m et live ne vont pas ensemble. Le présent simple suffit : I live."
+      - speaker: Tom
+        text: Oh, nice! Is she your little sister?
+        translation: Oh, sympa ! C’est votre petite sœur ?
+      - prompt: Dites que oui, elle a vingt-cinq ans.
+        options:
+          - text: Yes, she has twenty-five years.
+            feedback: "C’est une traduction mot à mot. En anglais, l’âge se dit avec be : she’s twenty-five."
+          - text: Yes, she’s twenty-five.
+            correct: true
+            feedback: L’âge se dit avec be. On peut aussi dire she’s twenty-five years old.
+          - text: Yes, she’s twenty-five years.
+            feedback: On dit twenty-five tout seul, ou twenty-five years old, mais pas years sans old.
+      - speaker: Tom
+        text: And what does she do?
+        translation: Et que fait-elle dans la vie ?
+      - prompt: Dites qu’elle travaille dans une banque.
+        options:
+          - text: She work in a bank.
+            feedback: "Avec she, le verbe prend -s : she works."
+          - text: She works in bank.
+            feedback: "Il manque l’article : in a bank."
+          - text: She works in a bank.
+            correct: true
+            feedback: Avec she, le verbe prend -s.
+      - speaker: Tom
+        text: Great. Do you have any pets?
+        translation: Super. Avez-vous des animaux ?
+      - prompt: Dites que vous avez un chien, et qu’il est très gentil.
+        options:
+          - text: Yes, I have a dog. He’s very friendly.
+            correct: true
+            feedback: Have pour ce que l’on a, be pour décrire. Pour un animal de compagnie, on dit souvent he ou she.
+          - text: Yes, I’m a dog. He’s very friendly.
+            feedback: I’m a dog veut dire « je suis un chien » ! On dit I have a dog.
+          - text: Yes, I have a dog. He has very friendly.
+            feedback: "Friendly est un adjectif : on utilise be, he’s very friendly."
+      - speaker: Tom
+        text: My children will love him!
+        translation: Mes enfants vont l’adorer !

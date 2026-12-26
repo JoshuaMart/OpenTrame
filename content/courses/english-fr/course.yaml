@@ -3,7 +3,7 @@ id: english-fr
 title: Anglais
 locale: fr
 targetLanguage: en
-description: Commander au restaurant, parler du passé et bien utiliser les adverbes
+description: Se présenter, commander au restaurant, parler du passé et utiliser les adverbes
 goal: Se débrouiller au quotidien
 metric: skills
 colors:
@@ -60,13 +60,13 @@ skills:
     theme: present
     level: A1
     cefrj: [1, 3]
-    lessons: []
+    lessons: [am-is-are]
   - id: be-or-have
-    title: Être ou avoir, I’m 20, I’ve got a car
+    title: Être ou avoir
     theme: present
     level: A1
     requires: [be-present]
-    lessons: []
+    lessons: [be-or-have]
   - id: there-is
     title: There is et there are
     theme: present
@@ -80,7 +80,13 @@ skills:
     level: A1
     requires: [be-present]
     cefrj: [59, 60]
-    lessons: []
+    lessons: [work-or-works]
+  - id: introduce-yourself
+    title: Se présenter, parler de soi
+    theme: situations
+    level: A1
+    requires: [be-present, be-or-have, present-simple]
+    lessons: [first-meeting, talk-about-family, first-day]
   - id: present-continuous
     title: Présent en be + -ing
     theme: present

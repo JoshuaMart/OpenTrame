@@ -31,7 +31,7 @@ La [liste complète](./notions-anglais) va de A1 à B2. Les leçons commencent p
 
 | Lot | Situation | Notions | État |
 |---|---|---|---|
-| 1 | Se présenter, parler de soi | *be*, être ou avoir, présent simple | À écrire |
+| 1 | Se présenter, parler de soi | *be*, être ou avoir, présent simple | **Prêt** |
 | 2 | Au café, au restaurant | *would like*, *some / any*, *could you* | **Prêt** |
 | 3 | Demander son chemin, prendre le train | questions, *in / on / at*, impératif | À écrire |
 | 4 | À l’hôtel, à l’aéroport | *there is*, *can*, *have to* | À écrire |

@@ -1,0 +1,65 @@
+schema: 1
+id: work-or-works
+title: Work ou works ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: third-person
+    type: explanation
+    text: Le présent simple sert à parler de sa vie et de ses habitudes. Avec I, you, we et they, le verbe ne change pas. Avec he, she et it, il prend -s.
+    examples:
+      - text: I live in Nantes.
+        translation: J’habite à Nantes.
+      - text: He lives in Nantes.
+        translation: Il habite à Nantes.
+
+  - id: mother-works
+    type: gap-choice
+    before: My mother
+    after: in a hospital.
+    translation: Ma mère travaille dans un hôpital.
+    options:
+      - text: work
+        feedback: "My mother correspond à she : le verbe prend -s."
+      - text: is work
+        feedback: "Is et work ne vont pas ensemble. Le présent simple suffit : works."
+      - text: works
+        correct: true
+        feedback: "My mother correspond à she : le verbe prend -s."
+
+  - id: parents-live
+    type: gap-choice
+    before: My parents
+    after: near the sea.
+    translation: Mes parents habitent près de la mer.
+    options:
+      - text: live
+        correct: true
+        feedback: "My parents correspond à they : le verbe ne change pas."
+      - text: lives
+        feedback: Le -s d’un verbe n’est pas un pluriel. Il va avec he, she et it, pas avec they.
+      - text: are live
+        feedback: "Are et live ne vont pas ensemble. Le présent simple suffit : live."
+
+  - id: spelling
+    type: explanation
+    text: "Après -s, -sh, -ch, -x, et souvent après -o, on ajoute -es : watch devient watches, do devient does. Après une consonne, -y devient -ies : study devient studies."
+    examples:
+      - text: She studies law.
+        translation: Elle étudie le droit.
+
+  - id: son-goes
+    type: gap-choice
+    before: My son
+    after: to school by bus.
+    translation: Mon fils va à l’école en bus.
+    options:
+      - text: gos
+        feedback: "Il faut bien une terminaison, mais go prend -es : goes."
+      - text: goes
+        correct: true
+        feedback: My son correspond à he, et go prend -es.
+      - text: go
+        feedback: "My son correspond à he : go devient goes."

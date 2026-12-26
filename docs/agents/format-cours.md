@@ -1,6 +1,6 @@
 # Format des cours
 
-**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (vingt-trois depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
+**Décidé** (D17), version 1. Éprouvé le 26 décembre 2026 avec huit leçons (vingt-neuf depuis), écrites par IA, corrigées après une relecture par IA, et relues par aucune personne. **Le code est la référence :** `packages/schema/src/course.ts`.
 
 ## Où sont les choses
 
@@ -40,7 +40,7 @@ Exemple à copier : `english-fr/lessons/at-the-cafe.yaml`. Chaque ligne est soit
 - `prompt` dit **ce que l’élève veut exprimer**, en français, sans traduire la réponse mot à mot.
 - **Un dialogue est un seul exercice**, comme une suite de coups aux échecs : une erreur dans une réplique compte pour tout le dialogue.
 - La réplique suivante doit rester logique après la bonne réponse seulement : une mauvaise réponse est reprise, le dialogue ne bifurque pas.
-- Relire la scène comme une pièce de théâtre : dans un premier essai, le client trouvait son plat délicieux avant de l’avoir goûté. Faire deux dialogues si du temps passe.
+- Relire la scène comme une pièce de théâtre : dans un premier essai, le client trouvait son plat délicieux avant de l’avoir goûté. Faire deux dialogues si du temps passe. Dans un autre, un voisin inconnu demandait « vous vivez seul ? » dans l’escalier. Se demander si la question serait posée dans la vraie vie.
 - Une notion de situation a besoin de deux dialogues pour être évaluée.
 
 ## Notions et thèmes
@@ -78,7 +78,7 @@ Le tester en cassant un vrai cours, dans `tools/check-courses/src/check.test.ts`
 
 ## Relire avec une IA
 
-Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichiers et la question, sans donner son propre avis. Le 26 décembre 2026, deux relectures ont trouvé 6 règles ou phrases fausses que les contrôles ne pouvaient pas voir, dont « garder la 8e rangée » quand une seule case était gardée. Pour les adverbes, la relecture a surtout trouvé des **options refusées à tort** : une réponse qu’un anglophone accepterait aussi. Le demander explicitement. Vérifier aussi que le titre de la leçon ne donne pas la réponse.
+Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichiers et la question, sans donner son propre avis. Le 26 décembre 2026, deux relectures ont trouvé 6 règles ou phrases fausses que les contrôles ne pouvaient pas voir, dont « garder la 8e rangée » quand une seule case était gardée. Pour les adverbes, la relecture a surtout trouvé des **options refusées à tort** : une réponse qu’un anglophone accepterait aussi. Le demander explicitement. Vérifier aussi que le titre de la leçon, ou celui de la notion, ne donne pas la réponse : « Je connais déjà » affiche le second.
 
 ## Non couvert
 
