@@ -2,7 +2,7 @@
 
 **Objectif de départ :** consolider son anglais, avec une meilleure maîtrise de la grammaire, de la conjugaison et de la prononciation, et s’entraîner à des situations précises. Les leçons sont écrites pour des francophones.
 
-## Les six volets
+## Les sept volets
 
 | Volet | Exemple | Sans IA | Avec IA, plus tard |
 |---|---|---|---|
@@ -10,6 +10,7 @@
 | **Conjugaison** | present perfect ou prétérit | Exercices et frise du temps | Exercices sur ses propres erreurs |
 | **Vocabulaire** | la famille, la maison, le corps | [Listes à écouter et questions](#le-vocabulaire) | Mots de son métier |
 | **Écoute** | une annonce, un message, un prix | [Écouter, puis répondre](#l-ecoute) | Conversation libre |
+| **Lecture** | un message, une affiche, un courriel | [Lire, puis répondre](#la-lecture) | Textes sur ses centres d’intérêt |
 | **Prononciation** | les finales en *-ed* | Écouter et comparer | Retour sur sa voix |
 | **Situations** | restaurant, hôtel, entretien | [Dialogue à compléter](#les-situations) | Conversation libre |
 
@@ -79,6 +80,16 @@ L’application ne dit pas si l’on prononce bien, ni si l’on serait compris.
 La voix est la même pour tout le monde, et souvent américaine. Elle ne remplace pas de vraies conversations.
 
 Ce qui manque encore est classé dans l’[audit des cours](/agents/audit-cours).
+
+## La lecture
+
+**Proposé.** Neuf situations commencent par deux textes courts, écrits pour le cours : un message, une carte de café, une petite annonce, une notice, un courriel.
+
+1. On lit le texte, puis on répond à deux ou trois questions, en français.
+2. Après chaque réponse, la phrase utile est surlignée. En cas d’erreur, on relit et on réessaie.
+3. La traduction n’arrive qu’à la fin, sous chaque ligne.
+
+Pas besoin de comprendre tous les mots : dans la vraie vie non plus.
 
 ## Premier parcours
 

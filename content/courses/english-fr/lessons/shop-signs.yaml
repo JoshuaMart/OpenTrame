@@ -1,0 +1,90 @@
+schema: 1
+id: shop-signs
+title: "Lire les affiches d’un magasin"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sale-words
+    type: explanation
+    text: "Sale, ce sont les soldes, et half price, la moitié du prix. À la caisse, on vous donne a receipt, le ticket. Gardez-le."
+    examples:
+      - text: "It’s half price in the sale."
+        translation: "C’est à moitié prix pendant les soldes."
+
+  - id: sale-poster
+    type: reading
+    context: "Une affiche rouge est collée sur la vitrine."
+    form: sign
+    title:
+      text: "SALE"
+      translation: "SOLDES"
+    lines:
+      - text: "All jumpers are half price this week."
+        translation: "Tous les pulls sont à moitié prix cette semaine."
+      - text: "Shirts are cheaper too: £15."
+        translation: "Les chemises sont moins chères aussi : 15 £."
+      - text: "Shoes are not in the sale."
+        translation: "Les chaussures ne sont pas en solde."
+      - text: "We’re open until 8 tonight."
+        translation: "Nous sommes ouverts jusqu’à 20 h ce soir."
+    questions:
+      - question: "Un pull coûtait 70 livres. Combien coûte-t-il cette semaine ?"
+        line: 1
+        options:
+          - text: "15 livres"
+            feedback: "C’est le prix des chemises, shirts. Cherchez jumpers."
+          - text: "35 livres"
+            correct: true
+            feedback: "Half price : la moitié de 70."
+          - text: "70 livres"
+            feedback: "Les pulls sont en solde. Cherchez jumpers."
+      - question: "Qu’est-ce qui n’est pas en solde ?"
+        line: 3
+        options:
+          - text: "Les pulls"
+            feedback: "Ils sont à moitié prix. Cherchez not."
+          - text: "Les chemises"
+            feedback: "Elles sont moins chères : cheaper. Cherchez not."
+          - text: "Les chaussures"
+            correct: true
+            feedback: "Shoes are not in the sale."
+
+  - id: at-the-till
+    type: reading
+    context: "À la caisse, une affiche plus petite."
+    form: sign
+    title:
+      text: "CHANGED YOUR MIND?"
+      translation: "VOUS AVEZ CHANGÉ D’AVIS ?"
+    lines:
+      - text: "You have 28 days to bring your clothes back."
+        translation: "Vous avez 28 jours pour rapporter vos vêtements."
+      - text: "We need to see your receipt."
+        translation: "Nous avons besoin de voir votre ticket."
+      - text: "You can’t bring back socks or hats."
+        translation: "Vous ne pouvez pas rapporter les chaussettes ni les chapeaux."
+      - text: "Sale clothes: you can change them, but we can’t give you your money back."
+        translation: "Vêtements soldés : vous pouvez les échanger, mais nous ne pouvons pas vous rembourser."
+    questions:
+      - question: "Que faut-il apporter avec le vêtement ?"
+        line: 2
+        options:
+          - text: "Une pièce d’identité"
+            feedback: "Personne ne la demande. Cherchez we need."
+          - text: "Le ticket de caisse"
+            correct: true
+            feedback: "Your receipt, votre ticket."
+          - text: "Un sac du magasin"
+            feedback: "L’affiche n’en parle pas. Cherchez we need."
+      - question: "Votre pull soldé est trop grand. Que pouvez-vous obtenir ?"
+        line: 4
+        options:
+          - text: "Un autre pull"
+            correct: true
+            feedback: "You can change them : un échange, mais pas d’argent."
+          - text: "Votre argent"
+            feedback: "Pour les soldes, non : we can’t give you your money back. Mais il reste une solution."
+          - text: "Rien du tout"
+            feedback: "C’est le cas des chaussettes et des chapeaux. Cherchez sale clothes."

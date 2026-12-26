@@ -1,0 +1,58 @@
+schema: 1
+id: its-or-it-is
+title: "Its, sans apostrophe"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: its-for-things
+    type: explanation
+    text: "His et her vont avec une personne. Pour une chose, une ville ou un animal, « son, sa, ses » se dit its. Pour un animal que vous connaissez, his et her se disent aussi. Et it’s, avec une apostrophe, veut dire it is."
+    examples:
+      - text: "The flat is small, but I like its kitchen."
+        translation: "L’appartement est petit, mais j’aime bien sa cuisine."
+      - text: "It’s a big kitchen."
+        translation: "C’est une grande cuisine."
+
+  - id: hotel-garden
+    type: gap-choice
+    before: "The hotel has a café in"
+    after: "garden."
+    translation: "L’hôtel a un café dans son jardin."
+    options:
+      - text: "his"
+        feedback: "His irait pour un homme. Un hôtel, c’est it : its garden."
+      - text: "its"
+        correct: true
+        feedback: "Un hôtel, c’est it, donc its."
+      - text: "it’s"
+        feedback: "It’s veut dire it is. Pour « son », sans apostrophe : its garden."
+
+  - id: small-town
+    type: gap-choice
+    before: ""
+    after: "a small town, but I like it."
+    translation: "C’est une petite ville, mais je l’aime bien."
+    options:
+      - text: "It’s"
+        correct: true
+        feedback: "« C’est », it is, donc avec l’apostrophe."
+      - text: "Its"
+        feedback: "Its, c’est « son » ou « sa ». Pour « c’est » : it’s a small town."
+      - text: "Is"
+        feedback: "Il manque le sujet : it’s a small town."
+
+  - id: company-name
+    type: gap-choice
+    before: "The company has a new name, but I like"
+    after: "old name."
+    translation: "L’entreprise a un nouveau nom, mais j’aime bien son ancien nom."
+    options:
+      - text: "it’s"
+        feedback: "It’s veut dire it is. Pour « son », sans apostrophe : its old name."
+      - text: "her"
+        feedback: "Her irait pour une femme. Une entreprise, c’est it : its old name."
+      - text: "its"
+        correct: true
+        feedback: "Une entreprise, c’est it, donc its."

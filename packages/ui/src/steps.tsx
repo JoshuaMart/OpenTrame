@@ -5,6 +5,7 @@ import { Board, MoveMark, type BoardTrace } from './Board.tsx'
 import { Icon } from './Icon.tsx'
 import { fullSentence, GapSentence } from './Lines.tsx'
 import { Listen, SpeechContext, usePlay } from './Speech.tsx'
+import { Reading } from './Reading.tsx'
 import { Speaking } from './Speaking.tsx'
 import { PLAIN, Portrait, Stage, type Mood, type Staging } from './story.tsx'
 
@@ -32,7 +33,7 @@ export interface StepProps<T extends Step = Step> {
 }
 
 /** Moves the screen reader and the scroll to the result. */
-function Verdict({ mark, title, staging, action, children }: { mark?: '✓' | '✕'; title: string; staging?: Staging | undefined; action: ReactNode; children: ReactNode }) {
+export function Verdict({ mark, title, staging, action, children }: { mark?: '✓' | '✕'; title: string; staging?: Staging | undefined; action: ReactNode; children: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     ref.current?.focus({ preventScroll: true })
@@ -53,7 +54,7 @@ function Verdict({ mark, title, staging, action, children }: { mark?: '✓' | '�
   )
 }
 
-const Next = ({ label, onNext }: { label: string; onNext: () => void }) => (
+export const Next = ({ label, onNext }: { label: string; onNext: () => void }) => (
   <button type="button" className="primary" onClick={onNext}>
     {label}
   </button>
@@ -657,6 +658,7 @@ const VIEWS: { [T in Step['type']]: ComponentType<StepProps<StepOf<T>>> } = {
   words: Words,
   listening: Listening,
   speaking: Speaking,
+  reading: Reading,
   'chess-explanation': ChessExplanation,
   'chess-squares': ChessSquares,
   'chess-line': ChessLine,

@@ -10,6 +10,7 @@ import { HELD, heldOf, plural, shortDate, sourceOf, whenIs, type Held } from './
 const KINDS: readonly { name: string; types: readonly Step['type'][] }[] = [
   { name: 'Mots', types: ['words'] },
   { name: 'Écoutes', types: ['listening'] },
+  { name: 'Lectures', types: ['reading'] },
   { name: 'À voix haute', types: ['speaking'] },
   { name: 'Conversations', types: ['dialogue'] },
   { name: 'Phrases', types: ['gap-choice'] },

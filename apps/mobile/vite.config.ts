@@ -8,7 +8,7 @@ const root = join(import.meta.dirname, '../../content/courses')
 const ID = 'virtual:courses'
 
 /** French spaces around these marks must not end or start a line. The courses keep ordinary spaces, easier to type. */
-const glue = (text: string) => text.replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0')
+const glue = (text: string) => text.replace(/ (?=[?!:;»])|(?<=\d) (?=£)/g, '\u00a0').replace(/« /g, '«\u00a0')
 
 /** Turns the YAML courses into data at build time. An invalid course stops the build. */
 function courses(): Plugin {

@@ -1,0 +1,92 @@
+schema: 1
+id: chemists-notices
+title: "Lire une notice"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: notice-words
+    type: explanation
+    text: "Tablets, ce sont des comprimés, et closed veut dire « fermé ». Sur une boîte, on vous parle avec le verbe tout seul : take, « prenez », don’t take, « ne prenez pas »."
+    examples:
+      - text: "Take one tablet in the morning."
+        translation: "Prenez un comprimé le matin."
+      - text: "We’re closed on Sundays."
+        translation: "Nous sommes fermés le dimanche."
+
+  - id: opening-hours
+    type: reading
+    context: "Vous arrivez devant la pharmacie. Les horaires sont sur la porte."
+    form: sign
+    title:
+      text: "CHEMIST’S"
+      translation: "PHARMACIE"
+    lines:
+      - text: "Monday to Friday: 9 to 6"
+        translation: "Du lundi au vendredi : de 9 h à 18 h"
+      - text: "Saturday: 9 to 1"
+        translation: "Samedi : de 9 h à 13 h"
+      - text: "Sunday: closed"
+        translation: "Dimanche : fermé"
+      - text: "Ill at night? Call 111."
+        translation: "Malade la nuit ? Appelez le 111."
+    questions:
+      - question: "Un samedi, à 15 heures, pouvez-vous entrer ?"
+        line: 2
+        options:
+          - text: "Non, c’est fermé depuis 13 heures"
+            correct: true
+            feedback: "Saturday, 9 to 1 : de 9 h à 13 h."
+          - text: "Oui, jusqu’à 18 heures"
+            feedback: "18 heures, c’est du lundi au vendredi. Cherchez Saturday."
+          - text: "Non, c’est fermé tout le week-end"
+            feedback: "Le dimanche, oui. Le samedi matin, c’est ouvert : cherchez Saturday."
+      - question: "À quoi sert le 111 ?"
+        line: 4
+        options:
+          - text: "À commander des comprimés"
+            feedback: "Relisez la question juste avant le numéro : ill at night?"
+          - text: "À demander de l’aide quand on est malade la nuit"
+            correct: true
+            feedback: "Ill at night, malade la nuit. C’est un vrai numéro en Angleterre, en Écosse et au pays de Galles. Pour une urgence vitale, c’est le 999."
+          - text: "À connaître les horaires"
+            feedback: "Les horaires sont déjà sur la porte. Relisez la question juste avant le numéro."
+
+  - id: on-the-box
+    type: reading
+    context: "Dans la vitrine, vous voyez une boîte de médicaments."
+    form: sign
+    title:
+      text: "FOR COLDS AND HEADACHES"
+      translation: "CONTRE LE RHUME ET LE MAL DE TÊTE"
+    lines:
+      - text: "Take two tablets in the morning and two in the evening."
+        translation: "Prenez deux comprimés le matin et deux le soir."
+      - text: "Drink a lot of water."
+        translation: "Buvez beaucoup d’eau."
+      - text: "Not for children"
+        translation: "Ne pas donner aux enfants"
+      - text: "Feeling tired? Don’t drive."
+        translation: "Un coup de fatigue ? Ne conduisez pas."
+    questions:
+      - question: "Combien de comprimés prend-on dans la journée ?"
+        line: 1
+        options:
+          - text: "Deux"
+            feedback: "Deux le matin, oui. Et le soir ?"
+          - text: "Trois"
+            feedback: "Comptez ceux du matin, puis ceux du soir."
+          - text: "Quatre"
+            correct: true
+            feedback: "Two in the morning and two in the evening."
+      - question: "Qui ne doit pas en prendre ?"
+        line: 3
+        options:
+          - text: "Les gens qui travaillent"
+            feedback: "La boîte ne parle pas de travail. Cherchez not for."
+          - text: "Les enfants"
+            correct: true
+            feedback: "Not for children."
+          - text: "Les gens fatigués"
+            feedback: "Ils peuvent en prendre, mais pas conduire. Cherchez not for."

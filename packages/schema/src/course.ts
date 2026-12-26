@@ -181,6 +181,50 @@ const listening = z
     })
   })
 
+/** Something written that the learner could meet, then questions on it. Numbers and prices are welcome: nobody reads them aloud. */
+const reading = z
+  .strictObject({
+    id,
+    type: z.literal('reading'),
+    /** Where the learner finds it. */
+    context: text,
+    form: z.enum(['message', 'email', 'sign'], 'écrire message, email ou sign'),
+    /** Who wrote a message or an e-mail. */
+    from: text.optional(),
+    /** The subject of an e-mail, the big letters of a notice. */
+    title: z.strictObject({ text, translation: text }).optional(),
+    lines: z.array(z.strictObject({ text, translation: text })).min(2, 'il faut au moins deux lignes à lire').max(8, 'huit lignes au plus : au-delà, faire un deuxième texte'),
+    questions: z
+      .array(
+        z.strictObject({
+          question: text,
+          /** The line that answers, from 1. It is marked after each answer. */
+          line: integer,
+          options: z.array(z.strictObject({ text, correct: flag.default(false), feedback: text })).min(3, 'il faut au moins trois réponses'),
+        }),
+      )
+      .min(1)
+      .max(3, 'trois questions au plus : au-delà, faire un deuxième texte'),
+  })
+  .superRefine(({ form, from, title, lines, questions }, ctx) => {
+    const issue = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message })
+    if (form !== 'sign' && !from) issue([], 'il manque from, la personne qui écrit')
+    if (form === 'sign' && from) issue(['from'], 'une affiche n’a pas de from')
+    if (form !== 'message' && !title) issue([], 'il manque title, l’objet du courriel ou le titre de l’affiche')
+    /* An answer is saved by its text: two questions cannot share one. */
+    const all = questions.flatMap((q) => q.options.map((o) => o.text))
+    let before = 0
+    questions.forEach((q, i) => {
+      const correct = q.options.filter((o) => o.correct).length
+      if (correct !== 1) issue(['questions', i, 'options'], `il faut une seule option correcte, il y en a ${correct}`)
+      if (q.line < 1 || q.line > lines.length) issue(['questions', i, 'line'], `le texte a ${lines.length} lignes`)
+      q.options.forEach((o, j) => {
+        if (all.indexOf(o.text) !== before + j) issue(['questions', i, 'options', j, 'text'], 'cette option existe déjà dans ce texte')
+      })
+      before += q.options.length
+    })
+  })
+
 /** A sentence to hear, then to say. Nothing is judged: the learner compares the two. */
 const speaking = z.strictObject({
   id,
@@ -263,7 +307,7 @@ const chessLine = z
     })
   })
 
-export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, listening, speaking, chessExplanation, chessSquares, chessLine])
+export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, listening, speaking, reading, chessExplanation, chessSquares, chessLine])
 
 export const lessonSchema = z
   .strictObject({
@@ -289,9 +333,9 @@ export type Lesson = z.output<typeof lessonSchema>
 export type Step = z.output<typeof stepSchema>
 export type StepOf<T extends Step['type']> = Extract<Step, { type: T }>
 
-const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'listening', 'speaking', 'chess-squares', 'chess-line']
+const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'listening', 'speaking', 'reading', 'chess-squares', 'chess-line']
 export const isExercise = (step: Step) => EXERCISES.includes(step.type)
 /** Has a right answer. A review made of sentences to repeat would never end: nothing in it counts. */
 export const isScored = (step: Step) => isExercise(step) && step.type !== 'speaking'
-/** Can be asked in an assessment, which has no voice. */
-export const isAssessable = (step: Step) => isScored(step) && step.type !== 'listening'
+/** Can be asked in an assessment, which has no voice, and only ten short questions. */
+export const isAssessable = (step: Step) => isScored(step) && step.type !== 'listening' && step.type !== 'reading'

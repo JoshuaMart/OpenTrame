@@ -1,0 +1,86 @@
+schema: 1
+id: text-messages
+title: "Lire des messages"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: short-and-quick
+    type: explanation
+    text: "Un message va droit au but. Pas besoin de tout comprendre : cherchez d’abord qui, quand et où."
+    examples:
+      - text: "See you tonight!"
+        translation: "À ce soir !"
+
+  - id: emma-at-lunch
+    type: reading
+    context: "Votre téléphone vibre. C’est Emma."
+    form: message
+    from: "Emma"
+    lines:
+      - text: "Hi! Are you at work?"
+        translation: "Bonjour ! Vous êtes au travail ?"
+      - text: "I’m having lunch with my sister."
+        translation: "Je déjeune avec ma sœur."
+      - text: "We’re talking about you!"
+        translation: "Nous parlons de vous !"
+      - text: "I finish work at seven. Call me tonight!"
+        translation: "Je finis le travail à sept heures. Appelez-moi ce soir !"
+    questions:
+      - question: "Que fait Emma en ce moment ?"
+        line: 2
+        options:
+          - text: "Elle déjeune"
+            correct: true
+            feedback: "I’m having lunch : elle est à table, avec sa sœur."
+          - text: "Elle travaille"
+            feedback: "Elle travaille plus tard. Relisez ce qu’elle fait là, avec I’m et -ing."
+          - text: "Elle vous attend"
+            feedback: "Elle parle de vous, mais elle ne vous attend pas. Cherchez I’m et -ing."
+      - question: "Quand pouvez-vous l’appeler ?"
+        line: 4
+        options:
+          - text: "Tout de suite"
+            feedback: "Elle vous dit quand : cherchez une heure, et un moment de la journée."
+          - text: "Après sept heures"
+            correct: true
+            feedback: "I finish work at seven, puis tonight, ce soir."
+          - text: "Demain matin"
+            feedback: "Il n’y a pas de tomorrow dans ce message. Cherchez une heure."
+
+  - id: dog-in-the-kitchen
+    type: reading
+    context: "Un autre message arrive. Il est de Tom, votre voisin."
+    form: message
+    from: "Tom"
+    lines:
+      - text: "Hi, it’s Tom."
+        translation: "Bonjour, c’est Tom."
+      - text: "Your dog is in my kitchen!"
+        translation: "Votre chien est dans ma cuisine !"
+      - text: "He’s fine. He’s playing with my children."
+        translation: "Il va bien. Il joue avec mes enfants."
+      - text: "I’m at home all day."
+        translation: "Je suis chez moi toute la journée."
+    questions:
+      - question: "Où est votre chien ?"
+        line: 2
+        options:
+          - text: "Dans la rue"
+            feedback: "Tom dit où il l’a trouvé, avec in my."
+          - text: "Chez le vétérinaire"
+            feedback: "Le chien va bien : he’s fine. Cherchez un lieu, après in my."
+          - text: "Chez Tom"
+            correct: true
+            feedback: "In my kitchen, dans la cuisine de Tom."
+      - question: "Que fait-il ?"
+        line: 3
+        options:
+          - text: "Il dort"
+            feedback: "Cherchez he’s et un verbe en -ing."
+          - text: "Il joue avec les enfants"
+            correct: true
+            feedback: "He’s playing with my children."
+          - text: "Il mange"
+            feedback: "Pas encore ! Cherchez he’s et un verbe en -ing."

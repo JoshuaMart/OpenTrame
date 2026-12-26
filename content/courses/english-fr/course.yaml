@@ -134,7 +134,7 @@ skills:
     level: A1
     requires: [questions-do]
     cefrj: [235, 236, 239, 245, 246]
-    lessons: [where-when-how]
+    lessons: [where-when-how, who-and-why]
     practice: [more-question-words]
   - id: a-an-the
     title: A, an et the
@@ -183,7 +183,7 @@ skills:
     theme: pronouns
     level: A1
     cefrj: [6]
-    lessons: [his-or-her]
+    lessons: [his-or-her, its-or-it-is]
     practice: [more-possessives]
   - id: object-pronouns
     title: Me, le, la, les, lui
@@ -345,31 +345,31 @@ skills:
     theme: situations
     level: A1
     requires: [words-time, words-verbs, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors]
-    lessons: [voice-messages, talk-about-your-day, say-your-day]
+    lessons: [text-messages, voice-messages, talk-about-your-day, say-your-day]
   - id: find-a-flat
     title: Visiter un logement
     theme: situations
     level: A1
     requires: [words-home, a-an-the, there-is, words-places, object-pronouns, can]
-    lessons: [flat-by-phone, visit-a-flat, ask-about-the-flat]
+    lessons: [flat-adverts, flat-by-phone, visit-a-flat, ask-about-the-flat]
   - id: first-cafe
     title: Commander dans un café
     theme: situations
     level: A1
     requires: [words-food, want-to, there-is, can, some-any, this-that]
-    lessons: [order-a-tea, busy-cafe, that-cake, order-aloud]
+    lessons: [the-menu, order-a-tea, busy-cafe, that-cake, order-aloud]
   - id: feeling-ill
     title: Dire ce qui ne va pas
     theme: situations
     level: A1
     requires: [words-body, was-were, there-is, some-any, words-places, words-feelings, can]
-    lessons: [queue-at-the-chemists, at-the-chemists, emma-is-worried, say-what-is-wrong]
+    lessons: [chemists-notices, queue-at-the-chemists, at-the-chemists, emma-is-worried, say-what-is-wrong]
   - id: getting-around
     title: Demander son chemin, prendre le train
     theme: situations
     level: A1
     requires: [words-town, questions-do, question-words, words-opinions, place-prepositions, time-prepositions, imperative]
-    lessons: [ask-the-way, at-the-station, station-announcements, on-the-train, ask-on-the-road]
+    lessons: [signs-in-town, ask-the-way, at-the-station, station-announcements, on-the-train, ask-on-the-road]
 
   # A2
   - id: simple-or-continuous
@@ -432,7 +432,7 @@ skills:
     theme: situations
     level: A2
     requires: [there-is, can, have-to]
-    lessons: [at-the-hotel, at-the-airport, boarding-announcements, lost-suitcase]
+    lessons: [travel-emails, at-the-hotel, at-the-airport, boarding-announcements, lost-suitcase]
   - id: should
     title: Should
     theme: modals
@@ -505,13 +505,13 @@ skills:
     theme: situations
     level: A2
     requires: [words-clothes, this-that, much-many, comparatives]
-    lessons: [at-the-clothes-shop, at-the-market, in-the-big-shop, compare-and-choose, take-it-back]
+    lessons: [shop-signs, at-the-clothes-shop, at-the-market, in-the-big-shop, compare-and-choose, take-it-back]
   - id: weekend-and-plans
     title: Raconter son week-end, ses projets
     theme: situations
     level: A2
     requires: [words-weather, past-simple, past-questions, going-to, will]
-    lessons: [talk-about-the-weekend, ask-about-a-trip, office-lunch, talk-about-plans, make-plans-together]
+    lessons: [monday-emails, talk-about-the-weekend, ask-about-a-trip, office-lunch, talk-about-plans, make-plans-together]
   - id: like-ing
     title: Dire ce qu’on aime faire
     theme: patterns
@@ -591,7 +591,7 @@ skills:
     theme: situations
     level: A2
     requires: [possessive-pronouns, somebody-anything, past-continuous, movement-prepositions]
-    lessons: [bag-on-the-bus, follow-the-bag, liam-has-it, say-what-you-lost]
+    lessons: [lost-and-found, bag-on-the-bus, follow-the-bag, liam-has-it, say-what-you-lost]
   - id: present-for-future
     title: Ce qui est déjà prévu
     theme: future

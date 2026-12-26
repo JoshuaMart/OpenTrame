@@ -1,0 +1,90 @@
+schema: 1
+id: lost-and-found
+title: "Lire un avis de recherche"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: lost-words
+    type: explanation
+    text: "Sur une affiche, lost veut dire « perdu », et found, « trouvé ». Ce sont les participes de lose et find. Et maybe, c’est « peut-être »."
+    examples:
+      - text: "Lost: one black glove."
+        translation: "Perdu : un gant noir."
+
+  - id: black-umbrella
+    type: reading
+    context: "À l’arrêt de bus, une feuille est accrochée au poteau."
+    form: sign
+    title:
+      text: "LOST"
+      translation: "PERDU"
+    lines:
+      - text: "I lost my umbrella here on Friday. It’s black."
+        translation: "J’ai perdu mon parapluie ici vendredi. Il est noir."
+      - text: "I was reading, and the bus came."
+        translation: "Je lisais, et le bus est arrivé."
+      - text: "Maybe I left it here, or maybe somebody took it."
+        translation: "Je l’ai peut-être laissé ici, ou quelqu’un l’a peut-être pris."
+      - text: "Have you seen it? Please call Liam: 07700 900123."
+        translation: "Vous l’avez vu ? Appelez Liam, s’il vous plaît : 07700 900123."
+    questions:
+      - question: "Que faisait Liam quand le bus est arrivé ?"
+        line: 2
+        options:
+          - text: "Il lisait"
+            correct: true
+            feedback: "I was reading, il était en train de lire."
+          - text: "Il dormait"
+            feedback: "Cherchez was et un verbe en -ing."
+          - text: "Il parlait à quelqu’un"
+            feedback: "Somebody est plus loin, et pour autre chose. Cherchez was et un verbe en -ing."
+      - question: "Liam sait-il qui a son parapluie ?"
+        line: 3
+        options:
+          - text: "Oui, il a vu quelqu’un le prendre"
+            feedback: "Il ne dit pas qu’il a vu quelqu’un. Relisez la ligne avec somebody."
+          - text: "Oui, c’est vous"
+            feedback: "Il vous demande de l’aide, c’est tout. Relisez la ligne avec maybe."
+          - text: "Non, il l’a peut-être oublié"
+            correct: true
+            feedback: "Maybe I left it here : il ne sait pas."
+
+  - id: office-rules
+    type: reading
+    context: "La feuille donne aussi le site du bureau des objets trouvés. Vous l’ouvrez."
+    form: sign
+    title:
+      text: "LOST PROPERTY OFFICE"
+      translation: "BUREAU DES OBJETS TROUVÉS"
+    lines:
+      - text: "Open from 9 to 7, Monday to Saturday"
+        translation: "Ouvert de 9 h à 19 h, du lundi au samedi"
+      - text: "Tell us where you were, and when."
+        translation: "Dites-nous où vous étiez, et quand."
+      - text: "We keep everything for one month."
+        translation: "Nous gardons tout pendant un mois."
+      - text: "If nobody comes, we give it to a charity shop."
+        translation: "Si personne ne vient, nous le donnons à une boutique solidaire."
+    questions:
+      - question: "Nous sommes lundi, et votre journée finit à six heures. Pouvez-vous y aller ce soir ?"
+        line: 1
+        options:
+          - text: "Non, c’est fermé le lundi"
+            feedback: "Monday to Saturday : le lundi compte. Regardez l’heure."
+          - text: "Oui, jusqu’à sept heures"
+            correct: true
+            feedback: "From 9 to 7, et Monday to Saturday."
+          - text: "Non, il ferme à six heures"
+            feedback: "Relisez la première ligne, après from."
+      - question: "Que devient un sac que personne ne réclame ?"
+        line: 4
+        options:
+          - text: "Il reste là pour toujours"
+            feedback: "Un mois, pas plus : for one month. Et ensuite ?"
+          - text: "Il part à la poubelle"
+            feedback: "Personne ne parle de poubelle. Cherchez nobody."
+          - text: "Il est donné à une boutique"
+            correct: true
+            feedback: "We give it to a charity shop, au profit d’une association."

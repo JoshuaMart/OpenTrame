@@ -16,7 +16,7 @@ Le **test rapide** déjà présent est différent : il cherche surtout par où c
 
 D’après notre simulation, 10 questions donnent le bon niveau environ 6 fois sur 10, et 60 questions plus de 8 fois sur 10. C’est une estimation dans de bonnes conditions, pas une promesse.
 
-Les deux tests portent sur la grammaire et le vocabulaire. Ils ne disent rien de l’écoute ni de l’oral.
+Les deux tests portent sur la grammaire et le vocabulaire. Ils ne disent rien de l’écoute, de la lecture ni de l’oral.
 
 ## Trouver ses lacunes
 

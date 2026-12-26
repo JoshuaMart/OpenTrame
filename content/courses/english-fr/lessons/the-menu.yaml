@@ -1,0 +1,92 @@
+schema: 1
+id: the-menu
+title: "Lire la carte"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: menu-words
+    type: explanation
+    text: "Sur une carte, il n’y a presque pas de phrases. From 8 to 11, c’est « de 8 h à 11 h », et of the day, « du jour ». Order, c’est « commander »."
+    examples:
+      - text: "the soup of the day"
+        translation: "la soupe du jour"
+
+  - id: breakfast-menu
+    type: reading
+    context: "Il y a un petit café au coin de votre rue. La carte est sur la porte."
+    form: sign
+    title:
+      text: "TODAY"
+      translation: "AUJOURD’HUI"
+    lines:
+      - text: "Breakfast: from 8 to 11"
+        translation: "Petit déjeuner : de 8 h à 11 h"
+      - text: "Tea or coffee: £2.50"
+        translation: "Thé ou café : 2,50 £"
+      - text: "Cheese or chicken sandwich: £4.50"
+        translation: "Sandwich au fromage ou au poulet : 4,50 £"
+      - text: "Orange juice: £3"
+        translation: "Jus d’orange : 3 £"
+      - text: "Soup of the day: from 12"
+        translation: "Soupe du jour : à partir de midi"
+    questions:
+      - question: "Vous prenez un thé et un sandwich au fromage. Combien payez-vous ?"
+        line: 3
+        options:
+          - text: "4,50 £"
+            feedback: "C’est le sandwich seul. Ajoutez le thé, une ligne plus haut."
+          - text: "7 £"
+            correct: true
+            feedback: "4,50 £ pour le sandwich, et 2,50 £ pour le thé."
+          - text: "7,50 £"
+            feedback: "Ce serait avec un jus d’orange. Un thé coûte £2.50."
+      - question: "Il est neuf heures. Que ne pouvez-vous pas commander ?"
+        line: 5
+        options:
+          - text: "Un café"
+            feedback: "Le café est servi au petit déjeuner. Cherchez ce qui commence plus tard."
+          - text: "Un jus d’orange"
+            feedback: "Le jus aussi est servi dès le matin. Cherchez ce qui commence plus tard."
+          - text: "La soupe"
+            correct: true
+            feedback: "From 12 : pas avant midi."
+
+  - id: on-the-counter
+    type: reading
+    context: "À travers la vitre, vous voyez un petit panneau sur le comptoir."
+    form: sign
+    title:
+      text: "WELCOME!"
+      translation: "BIENVENUE !"
+    lines:
+      - text: "Please order here."
+        translation: "Commandez ici, s’il vous plaît."
+      - text: "We bring your food to your table."
+        translation: "Nous apportons votre repas à votre table."
+      - text: "Sorry, we don’t take cards."
+        translation: "Désolés, nous ne prenons pas la carte."
+      - text: "Dogs are welcome!"
+        translation: "Les chiens sont les bienvenus !"
+    questions:
+      - question: "Où faut-il commander ?"
+        line: 1
+        options:
+          - text: "Au comptoir"
+            correct: true
+            feedback: "Order here, et le panneau est sur le comptoir."
+          - text: "À votre table"
+            feedback: "À la table, on vous apporte le repas : we bring your food. Cherchez order."
+          - text: "Sur votre téléphone"
+            feedback: "Le panneau ne parle pas de téléphone. Cherchez order."
+      - question: "Que devez-vous avoir sur vous ?"
+        line: 3
+        options:
+          - text: "Une carte bancaire"
+            feedback: "Relisez bien : we don’t take cards."
+          - text: "Des pièces ou des billets"
+            correct: true
+            feedback: "We don’t take cards : il faut payer en espèces."
+          - text: "Une réservation"
+            feedback: "Le panneau ne demande pas de réserver. Relisez la ligne qui commence par sorry."

@@ -1,0 +1,109 @@
+schema: 1
+id: who-and-why
+title: "Qui, pourquoi, tous les combien ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: who-why
+    type: explanation
+    text: "Who, c’est « qui », et why, « pourquoi ». Ils passent en premier, comme where et when. Pour répondre à why, dites because."
+    examples:
+      - text: "Who is that man?"
+        translation: "Qui est cet homme ?"
+      - text: "Why do you work on Sundays?"
+        translation: "Pourquoi travaillez-vous le dimanche ?"
+
+  - id: that-woman
+    type: gap-choice
+    before: ""
+    after: "is that woman?"
+    translation: "Qui est cette femme ?"
+    options:
+      - text: "Where"
+        feedback: "Where demande un lieu. Pour une personne : who is that woman?"
+      - text: "Who"
+        correct: true
+        feedback: "Une personne, donc who."
+      - text: "How"
+        feedback: "How, c’est « comment ». Pour une personne : who is that woman?"
+
+  - id: so-early
+    type: gap-choice
+    before: ""
+    after: "do you get up so early?"
+    translation: "Pourquoi vous levez-vous si tôt ?"
+    options:
+      - text: "Because"
+        feedback: "Because sert à répondre. Pour poser la question : why do you get up?"
+      - text: "Who"
+        feedback: "Who demande une personne. Pour la raison : why do you get up?"
+      - text: "Why"
+        correct: true
+        feedback: "Why, pour demander la raison."
+
+  - id: walk-to-work
+    type: gap-choice
+    before: "Why"
+    after: "to work?"
+    translation: "Pourquoi allez-vous au travail à pied ?"
+    options:
+      - text: "do you walk"
+        correct: true
+        feedback: "Why, puis la question habituelle, avec do."
+      - text: "you walk"
+        feedback: "Why ne remplace pas do : why do you walk to work?"
+      - text: "are you walk"
+        feedback: "Walk est un verbe, il prend do : why do you walk to work?"
+
+  - id: who-does-it
+    type: explanation
+    text: "Quand who fait l’action, pas de do, et le verbe prend un -s. Et pour « tous les combien », c’est how often. On répond avec every day, once a week, « une fois par semaine », ou twice a week, « deux fois »."
+    examples:
+      - text: "Who lives here?"
+        translation: "Qui habite ici ?"
+      - text: "How often do you cook? Twice a week."
+        translation: "Vous cuisinez tous les combien ? Deux fois par semaine."
+
+  - id: knows-the-answer
+    type: gap-choice
+    before: "Who"
+    after: "the answer?"
+    translation: "Qui connaît la réponse ?"
+    options:
+      - text: "do know"
+        feedback: "Who fait l’action, donc pas de do : who knows the answer?"
+      - text: "know"
+        feedback: "Il manque le -s : who knows the answer?"
+      - text: "knows"
+        correct: true
+        feedback: "Who fait l’action, et le verbe prend un -s."
+
+  - id: see-your-parents
+    type: gap-choice
+    before: "How often"
+    after: "your parents?"
+    translation: "Vous voyez vos parents tous les combien ?"
+    options:
+      - text: "you see"
+        feedback: "Il manque do : how often do you see your parents?"
+      - text: "do you see"
+        correct: true
+        feedback: "How often, puis la question habituelle."
+      - text: "are you see"
+        feedback: "See est un verbe, il prend do : how often do you see your parents?"
+
+  - id: swim-twice
+    type: gap-choice
+    before: "I swim"
+    after: "a week."
+    translation: "Je nage deux fois par semaine."
+    options:
+      - text: "twice"
+        correct: true
+        feedback: "Once, une fois, et twice, deux fois."
+      - text: "two"
+        feedback: "Two compte des choses. Pour « deux fois » : twice a week."
+      - text: "second"
+        feedback: "Second, c’est « deuxième ». Pour « deux fois » : twice a week."

@@ -51,6 +51,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D43 | 2026-12-26 | Suite de l’A2 : une partie des neuf notions restantes, avant d’installer | Choix du mainteneur. Détail en P54 |
 | D44 | 2026-12-26 | Dernier lot A2 : les cinq notions restantes, autour d’une fête à préparer | Accord du mainteneur. Détail en P55 |
 | D45 | 2026-12-26 | De nouvelles phrases pour les 33 notions d’anglais qui n’ont que deux ou trois exercices | Accord du mainteneur : les mêmes phrases reviennent en révision. Détail en P56 |
+| D46 | 2026-12-26 | Lire de vrais textes (message, affiche, courriel), et une leçon A1 sur *why*, *who*, *how often* et *its* | Accord du mainteneur. Détail en P57 |
 
 ## Proposé
 
@@ -112,6 +113,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P54 | Épisode `lost-property`, après `show-around` : *mine / yours*, *somebody / anything*, *was / were + -ing*, *to / into / from*, autour du sac vert laissé dans le bus. Une leçon de quatre ou cinq exercices par règle, puis deux dialogues, une écoute et quatre phrases à voix haute | Les neuf notions d’un coup : un épisode trop long, et *give me the book* ou *to* pour le but n’y servent pas |
 | P55 | Épisode `plan-a-party`, après `lost-property` : *I’m meeting Sarah at six*, l’absence de *the*, *give it to me*, *to* pour le but, *turn it off*, autour de l’anniversaire de Grace. Cinq exercices par règle, six pour les verbes à particule | Deux petits lots : *give* et *to* pour le but n’ont pas assez à dire seuls, et une fête à préparer se sert des cinq |
 | P56 | Ces phrases vont dans `practice`, une liste à part sur la notion : quatre par notion, servies **en révision seulement**, une fois la règle apprise. Voir [Révisions](./progression#revisions) | 33 leçons de plus dans le parcours : elles passeraient avant la suite pour qui a déjà fini l’épisode, et feraient répéter une règle le jour même plutôt que plus tard. Des exercices ajoutés aux leçons : une leçon finie redeviendrait à faire |
+| P57 | Étape `reading` : un court texte, une à trois questions en français, la phrase qui répond surlignée après chaque réponse, la traduction à la fin. Une leçon par situation, en tête de ses leçons, pour neuf situations A1 et A2. Voir [Lecture](./format-cours#lecture) | De vrais documents recopiés : droits d’auteur, et trop difficiles en A1. Des questions en anglais : elles testeraient la question autant que le texte. La traduction dès le début : on lirait le français |
 
 P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 à D34. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 

@@ -49,19 +49,19 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, le passé | Prétérit, present perfect, *since / for / ago*, verbes irréguliers | 7 | 20 |
 | **Anglais**, les adverbes | Fréquence, manière, place, *very / too / enough*, *still / already / yet* | 9 | 27 |
 | **Anglais**, se présenter | *Be*, être ou avoir, présent simple, premiers adjectifs, puis une écoute et quatre dialogues, et quatre phrases à voix haute | 9 | 24 |
-| **Anglais**, famille | Nombres, famille, *his / her*, *’s*, pluriel, adjectifs, décrire les gens, puis une écoute et un dialogue, et quatre phrases à voix haute | 11 | 36 |
-| **Anglais**, journée | Heure, travail, verbes courants, *don’t*, réponses courtes, *be + -ing*, *because / so*, puis une écoute et un dialogue, et quatre phrases à voix haute | 10 | 32 |
-| **Anglais**, logement | Maison, décrire un lieu, *a / an / the*, *me / him / them*, puis une écoute et un dialogue, et quatre phrases à voix haute | 7 | 22 |
-| **Anglais**, pharmacie | Corps et santé, humeur, *was / were*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 8 | 22 |
-| **Anglais**, premier café | Nourriture et boissons, *would like*, *some / any*, *this / that*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 9 | 26 |
-| **Anglais**, chemin et train | Ville, *right / wrong*, questions, *in / on / at*, impératif, puis une écoute et quatre dialogues, et quatre phrases à voix haute | 12 | 37 |
-| **Anglais**, hôtel et aéroport | *There is*, *can*, *have to*, puis une écoute et quatre dialogues | 7 | 18 |
+| **Anglais**, famille | Nombres, famille, *his / her / its*, *’s*, pluriel, adjectifs, décrire les gens, puis une écoute et un dialogue, et quatre phrases à voix haute | 12 | 39 |
+| **Anglais**, journée | Heure, travail, verbes courants, *don’t*, réponses courtes, *be + -ing*, *because / so*, puis une lecture, une écoute et un dialogue, et quatre phrases à voix haute | 11 | 34 |
+| **Anglais**, logement | Maison, décrire un lieu, *a / an / the*, *me / him / them*, puis une lecture, une écoute et un dialogue, et quatre phrases à voix haute | 8 | 24 |
+| **Anglais**, pharmacie | Corps et santé, humeur, *was / were*, puis une lecture, une écoute et deux dialogues, et quatre phrases à voix haute | 9 | 24 |
+| **Anglais**, premier café | Nourriture et boissons, *would like*, *some / any*, *this / that*, puis une lecture, une écoute et deux dialogues, et quatre phrases à voix haute | 10 | 28 |
+| **Anglais**, chemin et train | Ville, *right / wrong*, questions, *who / why*, *in / on / at*, impératif, puis une lecture, une écoute et quatre dialogues, et quatre phrases à voix haute | 14 | 45 |
+| **Anglais**, hôtel et aéroport | *There is*, *can*, *have to*, puis une lecture, une écoute et quatre dialogues | 8 | 20 |
 | **Anglais**, café et restaurant | *Could you*, puis une écoute et cinq dialogues | 5 | 12 |
-| **Anglais**, achats | Vêtements et couleurs, *much / many*, comparatif, puis une écoute et quatre dialogues | 9 | 24 |
-| **Anglais**, week-end et projets | Météo et mois, questions au passé, *going to*, *will*, puis une écoute et quatre dialogues | 9 | 23 |
+| **Anglais**, achats | Vêtements et couleurs, *much / many*, comparatif, puis une lecture, une écoute et quatre dialogues | 10 | 26 |
+| **Anglais**, week-end et projets | Météo et mois, questions au passé, *going to*, *will*, puis une lecture, une écoute et quatre dialogues | 10 | 25 |
 | **Anglais**, conseiller un ami | *Should*, *like + -ing*, *bored / boring*, *if* et *when*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 9 | 33 |
 | **Anglais**, faire visiter sa ville | *The oldest*, *the best*, *who / which / that*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 8 | 27 |
-| **Anglais**, retrouver un objet perdu | *Mine / yours*, *somebody / anything*, *was / were + -ing*, *to / into / from*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 8 | 29 |
+| **Anglais**, retrouver un objet perdu | *Mine / yours*, *somebody / anything*, *was / were + -ing*, *to / into / from*, puis une lecture, une écoute et deux dialogues, et quatre phrases à voix haute | 9 | 31 |
 | **Anglais**, préparer une fête | Projets prévus, quand se passer de *the*, *give it to me*, *to* pour dire « pour », *turn it off*, puis une écoute et trois dialogues, et quatre phrases à voix haute | 9 | 37 |
 | **Anglais**, les deux présents | *I work* ou *I’m working* | 1 | 4 |
 | **Échecs**, première partie | Déplacements, échec, mat et pat, roque, promotion, prise en passant | 8 | 18 |

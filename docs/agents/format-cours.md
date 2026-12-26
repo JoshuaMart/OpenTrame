@@ -32,6 +32,7 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 | `dialogue` | Conversation, avec des répliques à choisir | Oui |
 | `words` | Mots d’un thème : une liste à écouter, puis une question par mot | Oui |
 | `listening` | Phrase à entendre, puis une question sur ce qu’on a compris | Oui |
+| `reading` | Message, courriel ou affiche, puis des questions sur ce qu’on a compris | Oui |
 | `chess-explanation` | Texte, position et flèches | Non |
 | `chess-line` | Suite de coups à trouver, voir [Échecs](./echecs#etape-d-echecs) | Oui |
 | `chess-squares` | Cases à toucher sur l’échiquier, voir [Échecs](./echecs#cases-a-toucher) | Oui |
@@ -105,6 +106,39 @@ Exemple à copier : `english-fr/lessons/home-words.yaml`. Une étape `words` con
 - Reprendre une phrase déjà rencontrée dans l’épisode, courte, sans chiffre.
 - Jamais dans une révision ni une évaluation (`isScored`, `isAssessable`). Une notion a donc besoin d’autres exercices.
 
+### Lecture
+
+**Proposé** (P57). Code : `packages/ui/src/Reading.tsx`. Exemple à copier : `english-fr/lessons/the-menu.yaml`.
+
+```yaml
+- id: on-the-counter
+  type: reading
+  context: À travers la vitre, vous voyez un petit panneau sur le comptoir.
+  form: sign
+  title:
+    text: WELCOME!
+    translation: BIENVENUE !
+  lines:
+    - text: Please order here.
+      translation: Commandez ici, s’il vous plaît.
+    - text: Sorry, we don’t take cards.
+      translation: Désolés, nous ne prenons pas la carte.
+  questions:
+    - question: Que devez-vous avoir sur vous ?
+      line: 2
+      options: # trois au moins, une seule correcte, avec feedback
+```
+
+- `form` : `message` (`from` obligatoire, avec un visage dans `stories.ts`), `email` (`from` et `title`) ou `sign` (`title`, pas de `from`).
+- De deux à huit lignes, d’une à trois questions. Une ligne est une phrase ou une information, traduite.
+- `line` est la ligne qui répond, à partir de 1. L’application la surligne après chaque réponse. **Le contrôle vérifie qu’elle existe, pas qu’elle répond.**
+- L’explication d’une mauvaise réponse dit où regarder, sans donner la réponse : on relit, puis on réessaie.
+- Deux questions d’un même texte n’ont aucune réponse en commun : une réponse est enregistrée par son texte.
+- Une erreur à n’importe quelle question fait compter l’exercice comme raté, comme dans un dialogue.
+- Les chiffres et les prix sont permis : aucune voix ne lit ce texte.
+- Écrire le texte. Ne pas copier un document réel, ni nommer une vraie entreprise.
+- Revient en révision, mais jamais dans une évaluation (`isAssessable`) : trop long pour un test de dix questions.
+
 ## Notions et thèmes
 
 Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`, et si besoin `level` (A1 à B2), `requires` et `cefrj`.
@@ -144,7 +178,7 @@ Elle passe alors avant la suite du parcours, même si son épisode était termin
 - Garder les nuances : « en général », « au Royaume-Uni », « presque ». Un texte plus vivant ne doit pas devenir faux.
 - Éviter le « on » français près du *on* anglais, et un masculin qui suppose le genre de l’apprenant.
 - **Ne jamais récrire le texte d’une option pour le style** : les réponses enregistrées et les réactions de `stories.ts` la retrouvent par ce texte.
-- Les espaces devant « ? », « : » et dans les guillemets restent ordinaires dans le YAML. La compilation de l’application les rend insécables.
+- Les espaces devant « ? », « : », dans les guillemets et dans « 4,50 £ » restent ordinaires dans le YAML. La compilation de l’application les rend insécables.
 
 Après une réécriture, comparer chaque texte avec l’ancien. Le 26 décembre 2026, sur 842 textes, cette comparaison par une IA a trouvé une trentaine de défauts que les contrôles ne voyaient pas, dont une bonne réponse commentée « Presque ».
 

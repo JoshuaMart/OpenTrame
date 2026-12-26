@@ -1,0 +1,92 @@
+schema: 1
+id: flat-adverts
+title: "Lire une petite annonce"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: advert-words
+    type: explanation
+    text: "To rent, c’est « à louer », et pets, ce sont les animaux de la maison. £900 a month se lit « nine hundred pounds a month » : 900 livres par mois."
+    examples:
+      - text: "Flat to rent, no pets."
+        translation: "Appartement à louer, animaux interdits."
+
+  - id: no-pets
+    type: reading
+    context: "Vous cherchez un appartement à Manchester, pour vous et votre chien. Voici une première annonce."
+    form: sign
+    title:
+      text: "FLAT TO RENT"
+      translation: "APPARTEMENT À LOUER"
+    lines:
+      - text: "Two bedrooms and a big garden"
+        translation: "Deux chambres et un grand jardin"
+      - text: "The street is very quiet."
+        translation: "La rue est très calme."
+      - text: "£900 a month"
+        translation: "900 livres par mois"
+      - text: "Sorry, no pets."
+        translation: "Désolé, pas d’animaux."
+    questions:
+      - question: "Comment est la rue ?"
+        line: 2
+        options:
+          - text: "Bruyante"
+            feedback: "Bruyante, ce serait noisy. Relisez la ligne de la rue, the street."
+          - text: "Calme"
+            correct: true
+            feedback: "Quiet, calme."
+          - text: "Très longue"
+            feedback: "Longue, ce serait long. Relisez la ligne de la rue, the street."
+      - question: "Pourquoi cet appartement ne vous convient-il pas ?"
+        line: 4
+        options:
+          - text: "Il est trop petit"
+            feedback: "Il a deux chambres et un grand jardin. Pensez à votre chien."
+          - text: "Il n’a pas de jardin"
+            feedback: "Il en a un, et un grand : a big garden. Pensez à votre chien."
+          - text: "Les animaux sont interdits"
+            correct: true
+            feedback: "No pets : votre chien n’est pas le bienvenu."
+
+  - id: free-now
+    type: reading
+    context: "Une deuxième annonce, juste en dessous."
+    form: sign
+    title:
+      text: "FLAT IN MANCHESTER"
+      translation: "APPARTEMENT À MANCHESTER"
+    lines:
+      - text: "One bedroom, near the park"
+        translation: "Une chambre, près du parc"
+      - text: "The kitchen is small, but it’s new."
+        translation: "La cuisine est petite, mais elle est neuve."
+      - text: "£700 a month"
+        translation: "700 livres par mois"
+      - text: "The flat is free now."
+        translation: "L’appartement est libre maintenant."
+      - text: "Call me in the evening, from six to eight."
+        translation: "Appelez-moi le soir, de six heures à huit heures."
+    questions:
+      - question: "Quand pouvez-vous y habiter ?"
+        line: 4
+        options:
+          - text: "Dès maintenant"
+            correct: true
+            feedback: "Free now : il est libre tout de suite."
+          - text: "Le mois prochain"
+            feedback: "A month, c’est pour le prix. Cherchez free, « libre »."
+          - text: "Dans six mois"
+            feedback: "Six, ici, c’est une heure. Cherchez free, « libre »."
+      - question: "Quand faut-il téléphoner ?"
+        line: 5
+        options:
+          - text: "Le matin"
+            feedback: "Le matin, ce serait in the morning. Relisez la dernière ligne."
+          - text: "À midi"
+            feedback: "Relisez la dernière ligne : elle donne un moment de la journée, puis le début et la fin."
+          - text: "Entre six et huit heures du soir"
+            correct: true
+            feedback: "In the evening, le soir, et from six to eight."

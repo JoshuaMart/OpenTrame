@@ -1,0 +1,103 @@
+schema: 1
+id: monday-emails
+title: "Lire des nouvelles"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: news-words
+    type: explanation
+    text: "Dans un récit de vacances, presque tout est au passé. Repérez les mots qui disent quand : on Friday, yesterday, next week."
+    examples:
+      - text: "We arrived last night."
+        translation: "Nous sommes arrivés hier soir."
+
+  - id: hello-from-rome
+    type: reading
+    context: "Lundi matin, au bureau. Votre voisine Grace vous a écrit d’Italie."
+    form: email
+    from: "Grace"
+    title:
+      text: "Hello from Italy!"
+      translation: "Bonjour d’Italie !"
+    lines:
+      - text: "We arrived on Friday, and it was very hot."
+        translation: "Nous sommes arrivés vendredi, et il faisait très chaud."
+      - text: "Yesterday we walked for six hours!"
+        translation: "Hier, nous avons marché pendant six heures !"
+      - text: "The children were tired, but they loved the ice cream."
+        translation: "Les enfants étaient fatigués, mais ils ont adoré les glaces."
+      - text: "We’re going to come home on Wednesday."
+        translation: "Nous allons rentrer mercredi."
+      - text: "Did you give my plants some water?"
+        translation: "Avez-vous donné de l’eau à mes plantes ?"
+    questions:
+      - question: "Qu’ont-ils fait hier ?"
+        line: 2
+        options:
+          - text: "Ils ont pris l’avion"
+            feedback: "Ils sont arrivés vendredi. Cherchez yesterday."
+          - text: "Ils ont beaucoup marché"
+            correct: true
+            feedback: "Yesterday we walked, et pendant six heures."
+          - text: "Ils sont restés à l’hôtel"
+            feedback: "Grace ne parle pas de l’hôtel. Cherchez yesterday."
+      - question: "Quand Grace rentre-t-elle ?"
+        line: 4
+        options:
+          - text: "Vendredi"
+            feedback: "Vendredi, elle est arrivée en Italie. Cherchez going to."
+          - text: "Aujourd’hui"
+            feedback: "Pas encore. Cherchez going to, pour la suite."
+          - text: "Mercredi"
+            correct: true
+            feedback: "We’re going to come home on Wednesday."
+      - question: "Quel service vous a-t-elle demandé ?"
+        line: 5
+        options:
+          - text: "D’arroser ses plantes"
+            correct: true
+            feedback: "My plants, some water : j’espère que vous y avez pensé."
+          - text: "De garder ses enfants"
+            feedback: "Ils sont avec elle, en Italie. Relisez la dernière ligne."
+          - text: "D’acheter des glaces"
+            feedback: "Les glaces, ce sont les enfants qui les mangent. Relisez la dernière ligne."
+
+  - id: music-in-the-park
+    type: reading
+    context: "Dans l’ascenseur, une affiche annonce une sortie."
+    form: sign
+    title:
+      text: "MUSIC IN THE PARK"
+      translation: "MUSIQUE AU PARC"
+    lines:
+      - text: "This Sunday, at 3 p.m."
+        translation: "Ce dimanche, à 15 h"
+      - text: "It’s free, but you have to bring a chair."
+        translation: "C’est gratuit, mais vous devez apporter une chaise."
+      - text: "There will be hot food and drinks."
+        translation: "Il y aura des plats chauds et des boissons."
+      - text: "Rain? We’ll play in the school."
+        translation: "De la pluie ? Nous jouerons dans l’école."
+    questions:
+      - question: "Que devez-vous apporter ?"
+        line: 2
+        options:
+          - text: "De l’argent pour le billet"
+            feedback: "C’est gratuit : it’s free. Cherchez bring."
+          - text: "Une chaise"
+            correct: true
+            feedback: "You have to bring a chair."
+          - text: "Un pique-nique"
+            feedback: "Il y aura à manger sur place. Cherchez bring."
+      - question: "Que se passera-t-il s’il pleut ?"
+        line: 4
+        options:
+          - text: "Il n’y aura pas de musique"
+            feedback: "We’ll play : la musique a bien lieu. Cherchez rain."
+          - text: "Ce sera un autre jour"
+            feedback: "Le jour ne change pas. Cherchez rain."
+          - text: "Ce sera dans l’école"
+            correct: true
+            feedback: "We’ll play in the school."

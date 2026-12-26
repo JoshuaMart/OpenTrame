@@ -12,6 +12,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Leçons d’anglais et d’échecs, dialogues à compléter, vocabulaire | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
 | Bouton pour écouter les phrases anglaises, exercices d’écoute, phrases à répéter | |
+| Messages, affiches et courriels à lire, avec des questions | |
 | Notions acquises, à confirmer ou à retravailler, révisions | |
 | Elo saisi à la main, avec sa ligne | |
 | [Problèmes d’échecs](./echecs#les-problemes) adaptés au niveau | |
@@ -79,7 +80,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 | **Réglages** | Comment régler l’application ? | |
 
 - **On ne mélange pas les deux comptes.** Une leçon faite le reste. Une notion acquise peut redevenir à retravailler.
-- **« Progression » ne montre que ce que l’on a déjà vu.** Le reste est dans « Apprendre ». En haut, le niveau en cours, avec les mots, les écoutes, les phrases dites, les conversations et les phrases déjà travaillés. Puis ce qu’il faut revoir, et le détail par situation.
+- **« Progression » ne montre que ce que l’on a déjà vu.** Le reste est dans « Apprendre ». En haut, le niveau en cours, avec les mots, les écoutes, les lectures, les phrases dites, les conversations et les phrases déjà travaillés. Puis ce qu’il faut revoir, et le détail par situation.
 - **« Apprendre » garde une seule action principale**, visible sans défiler. Au-dessus, le cours entier. En dessous, le parcours.
 - **On change de cours à un seul endroit :** l’onglet « Cours ». « Changer », en haut de l’écran, y mène.
 - **La même position partout :** « Épisode 2 sur 8, leçon 4 sur 8 », sur l’écran, pendant la leçon et à la fin.
@@ -118,7 +119,7 @@ Dans les leçons d’anglais, un bouton « Écouter » lit la phrase avec la voi
 
 ### Les exercices d’écoute
 
-**Proposé.** Onze leçons, une par situation : les messages sur votre répondeur, les annonces de la gare, la table d’à côté au café.
+**Proposé.** Une leçon par situation : les messages sur votre répondeur, les annonces de la gare, la table d’à côté au café.
 
 1. On lit la question, puis on touche « Écouter ». On peut réécouter autant qu’on veut.
 2. On choisit ce que l’on a compris : un quai, un prix, une heure, ou quoi répondre.

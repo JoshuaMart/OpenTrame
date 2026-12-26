@@ -1,0 +1,94 @@
+schema: 1
+id: travel-emails
+title: "Lire une confirmation"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: booking-words
+    type: explanation
+    text: "Un courriel de réservation se lit comme une liste : cherchez les heures, les prix, et have to. Before, c’est « avant », et check in, « s’enregistrer », à l’hôtel comme à l’aéroport."
+    examples:
+      - text: "You can check in from three."
+        translation: "Vous pouvez vous enregistrer à partir de trois heures."
+
+  - id: hotel-booking
+    type: reading
+    context: "Dans le train, vous relisez le courriel de votre hôtel à York."
+    form: email
+    from: "York House Hotel"
+    title:
+      text: "Your booking"
+      translation: "Votre réservation"
+    lines:
+      - text: "Dear Camille Martin,"
+        translation: "Bonjour Camille Martin,"
+      - text: "Thank you for your booking: one room, two nights."
+        translation: "Merci pour votre réservation : une chambre, deux nuits."
+      - text: "You can check in from 3 p.m., and you have to be here before 10 p.m."
+        translation: "Vous pouvez vous enregistrer à partir de 15 h, et vous devez être là avant 22 h."
+      - text: "Breakfast is free. The car park is £10 a day."
+        translation: "Le petit déjeuner est gratuit. Le parking coûte 10 £ par jour."
+      - text: "You don’t have to pay before you arrive."
+        translation: "Vous n’avez pas à payer avant votre arrivée."
+    questions:
+      - question: "Votre train a du retard. Quand devez-vous arriver, au plus tard ?"
+        line: 3
+        options:
+          - text: "À 15 heures"
+            feedback: "C’est l’heure à partir de laquelle la chambre est prête. Relisez la fin de cette ligne."
+          - text: "Avant 22 heures"
+            correct: true
+            feedback: "You have to be here before 10 p.m."
+          - text: "Quand vous voulez"
+            feedback: "Il y a une limite. Cherchez have to et before."
+      - question: "Que devez-vous payer avant d’arriver ?"
+        line: 5
+        options:
+          - text: "La première nuit"
+            feedback: "Relisez la dernière ligne, avec don’t have to."
+          - text: "Le parking"
+            feedback: "Il est payant, mais pas forcément d’avance. Relisez la dernière ligne."
+          - text: "Rien du tout"
+            correct: true
+            feedback: "You don’t have to pay : rien ne vous y oblige."
+
+  - id: flight-tomorrow
+    type: reading
+    context: "Votre deuxième soir à York, un autre courriel arrivera. Il parlera de votre vol pour Dublin."
+    form: email
+    from: "Dublin Air"
+    title:
+      text: "Your flight tomorrow"
+      translation: "Votre vol de demain"
+    lines:
+      - text: "Your flight to Dublin leaves tomorrow at 11.30 a.m."
+        translation: "Votre vol pour Dublin part demain à 11 h 30."
+      - text: "You have to be at the airport two hours before the flight."
+        translation: "Vous devez être à l’aéroport deux heures avant le vol."
+      - text: "You can take one small bag on the plane."
+        translation: "Vous pouvez prendre un petit sac dans l’avion."
+      - text: "You have to check in big suitcases."
+        translation: "Vous devez enregistrer les grosses valises."
+    questions:
+      - question: "À quelle heure devez-vous être à l’aéroport ?"
+        line: 2
+        options:
+          - text: "À 11 h 30"
+            feedback: "À cette heure-là, l’avion part. Cherchez have to."
+          - text: "À 10 h 30"
+            feedback: "Ce serait une heure avant. Relisez la ligne avec have to."
+          - text: "À 9 h 30"
+            correct: true
+            feedback: "Two hours before, deux heures avant le vol."
+      - question: "Que pouvez-vous garder avec vous dans l’avion ?"
+        line: 3
+        options:
+          - text: "Un petit sac"
+            correct: true
+            feedback: "One small bag, un petit sac."
+          - text: "Votre grosse valise"
+            feedback: "Elle doit être enregistrée. Cherchez on the plane."
+          - text: "Deux petits sacs"
+            feedback: "Comptez bien : one."

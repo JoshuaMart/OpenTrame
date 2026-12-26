@@ -1,0 +1,92 @@
+schema: 1
+id: signs-in-town
+title: "Lire les panneaux"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sign-words
+    type: explanation
+    text: "Sur un panneau, no suffit pour interdire. Et free a deux sens : « libre », et « gratuit »."
+    examples:
+      - text: "No photos"
+        translation: "Photos interdites"
+      - text: "The museum is free."
+        translation: "Le musée est gratuit."
+
+  - id: city-museum
+    type: reading
+    context: "Vous préparez votre visite d’Édimbourg. Voici l’affiche du musée."
+    form: sign
+    title:
+      text: "CITY MUSEUM"
+      translation: "MUSÉE DE LA VILLE"
+    lines:
+      - text: "Open every day from 10 to 5"
+        translation: "Ouvert tous les jours de 10 h à 17 h"
+      - text: "Free for children, £6 for adults"
+        translation: "Gratuit pour les enfants, 6 £ pour les adultes"
+      - text: "No photos, please."
+        translation: "Pas de photos, s’il vous plaît."
+      - text: "There’s a café on the first floor."
+        translation: "Il y a un café au premier étage."
+    questions:
+      - question: "Combien paie un enfant ?"
+        line: 2
+        options:
+          - text: "Rien"
+            correct: true
+            feedback: "Free, ici, c’est « gratuit »."
+          - text: "6 livres"
+            feedback: "C’est le prix pour les adultes. Et pour les enfants ?"
+          - text: "3 livres"
+            feedback: "Il n’y a pas de demi-tarif. Cherchez children."
+      - question: "Qu’est-ce qui est interdit ?"
+        line: 3
+        options:
+          - text: "Manger"
+            feedback: "Il y a même un café. Cherchez une ligne qui commence par no."
+          - text: "Venir le dimanche"
+            feedback: "C’est ouvert every day, tous les jours. Cherchez une ligne qui commence par no."
+          - text: "Prendre des photos"
+            correct: true
+            feedback: "No photos : c’est interdit, mais poliment."
+
+  - id: closed-bus-stop
+    type: reading
+    context: "À l’arrêt de bus, une feuille est collée sur la vitre."
+    form: sign
+    title:
+      text: "BUS STOP CLOSED"
+      translation: "ARRÊT DE BUS FERMÉ"
+    lines:
+      - text: "This stop is closed today."
+        translation: "Cet arrêt est fermé aujourd’hui."
+      - text: "Go to the next stop, in Bridge Street."
+        translation: "Allez à l’arrêt suivant, dans Bridge Street."
+      - text: "It’s five minutes on foot."
+        translation: "C’est à cinq minutes à pied."
+      - text: "We’re sorry!"
+        translation: "Nous sommes désolés !"
+    questions:
+      - question: "Que devez-vous faire ?"
+        line: 2
+        options:
+          - text: "Attendre cinq minutes"
+            feedback: "Cinq minutes, c’est pour marcher. Cherchez go to."
+          - text: "Aller à l’arrêt suivant"
+            correct: true
+            feedback: "Go to the next stop."
+          - text: "Prendre un taxi"
+            feedback: "La feuille propose plus simple. Cherchez go to."
+      - question: "Quand cet arrêt est-il fermé ?"
+        line: 1
+        options:
+          - text: "Tous les jours"
+            feedback: "Tous les jours, ce serait every day. Relisez la première ligne."
+          - text: "Demain"
+            feedback: "Demain, ce serait tomorrow. Relisez la première ligne."
+          - text: "Aujourd’hui"
+            correct: true
+            feedback: "Closed today, fermé aujourd’hui."
