@@ -7,10 +7,12 @@ import { Backup } from './backup.tsx'
 import { ChapterPage } from './chapter.tsx'
 import { Doing } from './doing.tsx'
 import { Focus } from './focus.tsx'
+import { Onboarding } from './onboarding.tsx'
 import { Placement } from './placement.tsx'
 import { RatingForm } from './rating.tsx'
 import { LastResult } from './result.tsx'
-import { Courses, Home, Path, StartPoint, Tabs } from './screens.tsx'
+import { Courses, Home, Path, StartPoint, Tabs, Welcome } from './screens.tsx'
+import { Settings } from './settings.tsx'
 import './style.css'
 
 function App() {
@@ -26,8 +28,11 @@ function App() {
   if (route.startsWith('focus/')) return <>{problem}<Focus key={route} id={route.slice(6)} app={app} /></>
   if (route.startsWith('rating/')) return <>{problem}<RatingForm key={route} id={route.slice(7)} app={app} /></>
   if (route === 'backup') return <>{problem}<Backup app={app} /></>
-  const tab = route === 'path' || route === 'courses' ? route : ''
-  const Screen = { '': Home, path: Path, courses: Courses }[tab]
+  if (route === 'welcome' && !app.followed.length) return <>{problem}<Welcome app={app} /></>
+  const tab = route === 'path' || route === 'courses' || route === 'settings' ? route : ''
+  /* Nothing to remember: someone who never answered nor chose a course is new. */
+  if (tab === '' && !app.followed.length && !app.attempts.length) return <>{problem}<Onboarding /></>
+  const Screen = { '': Home, path: Path, courses: Courses, settings: Settings }[tab]
   return (
     <div className="with-tabs">
       {problem}

@@ -1,15 +1,17 @@
 import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite'
 import { Capacitor } from '@capacitor/core'
 import type { Attempt, Profile } from '@opentrame/progress'
-import { scriptsFrom } from './migrations.ts'
+import { RESET, scriptsFrom } from './migrations.ts'
 
 export const NEW_PROFILE: Profile = { followed: [], active: null, starts: {}, ratings: [], focus: {}, chapter: {} }
 
 export interface Storage {
   load: () => Promise<{ attempts: Attempt[]; profile: Profile }>
-  /** Attempts are only ever added. */
+  /** Attempts are only ever added, until the learner erases everything. */
   addAttempts: (attempts: Attempt[]) => Promise<void>
   saveProfile: (profile: Profile) => Promise<void>
+  /** Erases everything, and fails if something is left. */
+  reset: () => Promise<void>
 }
 
 const DATABASE = 'opentrame'
@@ -42,6 +44,11 @@ async function openSqlite(): Promise<Storage> {
     async saveProfile(p) {
       await db.run("INSERT INTO setting (key, value) VALUES ('profile', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value;", [JSON.stringify(p)])
     },
+    async reset() {
+      await db.execute(RESET, true)
+      const left = (await db.query('SELECT (SELECT COUNT(*) FROM attempt) + (SELECT COUNT(*) FROM setting) AS n;')).values?.[0]?.n
+      if (Number(left) !== 0) throw new Error(`Reset left ${left} rows`)
+    },
   }
 }
 
@@ -52,6 +59,10 @@ function openBrowser(): Storage {
     load: async () => ({ attempts: read<Attempt[]>('attempts', []), profile: { ...NEW_PROFILE, ...read<Partial<Profile>>('profile', {}) } }),
     addAttempts: async (all) => localStorage.setItem('attempts', JSON.stringify([...read<Attempt[]>('attempts', []), ...all])),
     saveProfile: async (p) => localStorage.setItem('profile', JSON.stringify(p)),
+    reset: async () => {
+      localStorage.removeItem('attempts')
+      localStorage.removeItem('profile')
+    },
   }
 }
 

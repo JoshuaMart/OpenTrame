@@ -7,6 +7,7 @@ import courses from 'virtual:courses'
 import { NEW_PROFILE, openStorage, type Storage } from './storage.ts'
 
 export { courses }
+export const REPOSITORY = 'https://github.com/JoshuaMart/OpenTrame'
 export const contentOf = (id: string) => courses.find((c) => c.course.id === id)
 
 /* The address keeps the screen, so the back button of Android works. */
@@ -63,6 +64,8 @@ export interface AppState {
   backup: () => string
   /** Number of answers added, or null if the file cannot be used. */
   restore: (text: string) => Promise<number | null>
+  /** Erases every answer and choice on this device. */
+  reset: () => Promise<void>
 }
 export interface Session {
   id: number
@@ -168,6 +171,12 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
       setAttempts([...attempts, ...merged.added])
       setProfile(merged.profile)
       return merged.added.length
+    },
+    reset: async () => {
+      await storage.reset()
+      setSession(null)
+      setAttempts([])
+      setProfile(NEW_PROFILE)
     },
   }
 }

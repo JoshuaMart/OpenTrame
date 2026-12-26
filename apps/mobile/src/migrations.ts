@@ -12,5 +12,9 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
  * One statement per line: the plugin cuts at `;` + line break, and Android silently
  * runs only the first statement of each piece.
  */
+const script = (statements: readonly string[]) => statements.map((s) => `${s};`).join('\n')
 export const scriptsFrom = (version: number): string[] =>
-  MIGRATIONS.slice(version).map((statements, i) => [...statements, `PRAGMA user_version = ${version + i + 1}`].map((s) => `${s};`).join('\n'))
+  MIGRATIONS.slice(version).map((statements, i) => script([...statements, `PRAGMA user_version = ${version + i + 1}`]))
+
+/** Only when the learner asks for it. The tables and their version stay. */
+export const RESET = script(['DELETE FROM attempt', 'DELETE FROM setting'])

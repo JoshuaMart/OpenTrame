@@ -1,12 +1,10 @@
 import { chapterOf, courseProgress } from '@opentrame/progress'
 import { Stage, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
 import { useState } from 'react'
-import { go, type AppState, type Session } from './app.ts'
+import { go, REPOSITORY, type AppState, type Session } from './app.ts'
 import { chapterSummary, Title } from './screens.tsx'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
 import { whenIs } from './words.ts'
-
-const REPOSITORY = 'https://github.com/JoshuaMart/OpenTrame'
 
 function reportUrl(courseId: string, lessonId: string, stepId: string) {
   const place = `${courseId} / ${lessonId} / ${stepId}`

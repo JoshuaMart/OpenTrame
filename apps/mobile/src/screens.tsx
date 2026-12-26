@@ -22,7 +22,7 @@ export function Title({ children }: { children: ReactNode }) {
 const FocusLink = ({ course, children }: { course: Course; children: ReactNode }) =>
   course.themes.length > 1 && <a className="link" href={`#focus/${course.id}`}>{children}</a>
 
-const TABS = [['', 'Accueil'], ['path', 'Épisodes'], ['courses', 'Cours']] as const
+const TABS = [['', 'Accueil'], ['path', 'Épisodes'], ['courses', 'Cours'], ['settings', 'Réglages']] as const
 export const Tabs = ({ route }: { route: string }) => (
   <nav className="tabs" aria-label="Navigation">
     {TABS.map(([to, name]) => (
@@ -246,7 +246,7 @@ const CourseCards = ({ list }: { list: CourseContent[] }) => (
   </ul>
 )
 
-function Welcome({ app }: { app: AppState }) {
+export function Welcome({ app }: { app: AppState }) {
   return (
     <main className="page">
       <p className="brand">OpenTrame</p>
@@ -288,7 +288,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
             </a>
           )}
         </div>
-        <a className="link" href={app.followed.length ? '#courses' : '#'}>Retour</a>
+        <a className="link" href={app.followed.length ? '#courses' : '#welcome'}>Retour</a>
         <h2>Ou selon votre besoin</h2>
         <ul className="rows">
           {others.map((c) => (
@@ -411,8 +411,6 @@ export function Courses({ app }: { app: AppState }) {
           <CourseCards list={fresh} />
         </>
       )}
-      <h2>Ma progression</h2>
-      <a className="link" href="#backup">Sauvegarder ou reprendre une copie</a>
     </main>
   )
 }

@@ -16,11 +16,11 @@ body::before { inset: 0 0 auto; height: env(safe-area-inset-top); }
 
 .tabs {
   position: fixed; inset: auto 0 0; z-index: 10;
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--night); border-top: 1px solid var(--rule);
 }
-.tabs a { position: relative; display: grid; place-items: center; min-height: 60px; color: inherit; font-weight: 600; font-size: min(1.0625rem, 5vw); text-decoration: none; }
+.tabs a { position: relative; display: grid; place-items: center; min-height: 60px; color: inherit; font-weight: 600; font-size: min(1.0625rem, 4.4vw); text-decoration: none; }
 .tabs [aria-current]::after { content: ''; position: absolute; left: 24%; right: 24%; bottom: 8px; height: 6px; border-radius: 3px; background: var(--accent); }
 
 .stack { display: grid; gap: 10px; }
@@ -29,8 +29,8 @@ body::before { inset: 0 0 auto; height: env(safe-area-inset-top); }
 .small { min-height: 48px; padding: 6px 14px; font-size: 1rem; flex: none; }
 .rows { list-style: none; }
 .rows li { border-bottom: 1px solid var(--rule); }
-.rows li:not(:has(> button:first-child, > a:first-child)), .rows li > :is(button, a):first-child { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 0; text-align: start; }
-.rows li > span:first-child, .rows :is(button, a) > span:not(.tint):not(:last-child) { flex: 1; }
+.rows li:not(:has(> button:first-child, > a:first-child)), .rows li > :is(button, a):first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 0; text-align: start; }
+.rows li > span:first-child, .rows :is(button, a) > span:not(.tint):not(:last-child) { flex: 1 1 8rem; }
 .rows .portrait { width: 52px; height: 52px; }
 .rows a:first-child { color: inherit; text-decoration: none; }
 .rows b { display: block; font: 600 1.2rem/1.2 var(--title); }
@@ -109,6 +109,14 @@ body::before { inset: 0 0 auto; height: env(safe-area-inset-top); }
 .states { list-style: none; display: grid; gap: 10px; }
 .states li { display: flex; gap: 14px; align-items: baseline; }
 .states b { display: block; font: 600 1.2rem/1.3 var(--title); }
+/* Erasing is never the easiest button to touch. */
+.danger { min-height: 54px; padding: 8px 20px; border: 2px solid #ff8066; border-radius: 18px; color: #ffb3a3; font: 600 1.15rem/1.2 var(--title); }
+.danger:disabled { border-color: var(--rule); color: var(--muted); cursor: default; }
+dialog { width: min(100% - 32px, 480px); max-height: calc(100% - 48px); overflow: auto; padding: 22px 20px; border: 0; border-radius: 24px; background: #28316a; color: inherit; }
+dialog[open] { display: grid; gap: 12px; }
+dialog h2 { margin: 0; }
+dialog > :is(.primary, .secondary) { justify-content: center; }
+dialog::backdrop { background: rgb(10 13 32 / 0.75); }
 .problem { margin: 0; padding: calc(14px + env(safe-area-inset-top)) 20px 14px; background: #ffe9f1; color: #7a0f3c; font-weight: 600; }
 .picker { position: relative; cursor: pointer; }
 .picker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
