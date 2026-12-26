@@ -4,9 +4,11 @@
 
 ## Le déroulé
 
-1. **Choisir un cours**, un seul pour commencer.
+1. **Choisir un cours**, un seul pour commencer. Chaque cours a sa carte, à ses couleurs.
 2. **Choisir son point de départ** (voir ci-dessous).
-3. **Faire un premier exercice.** L’accueil apparaît ensuite.
+3. **Faire une première leçon.** Elle s’ouvre tout de suite.
+
+Deux touchers suffisent pour un débutant. Il n’y a ni visite guidée ni questionnaire : on apprend l’application en s’en servant.
 
 La même question revient à chaque cours ajouté : on peut débuter en échecs et avoir de bonnes bases en anglais.
 
@@ -14,13 +16,13 @@ La même question revient à chaque cours ajouté : on peut débuter en échecs 
 
 | Choix | Pour qui | Ce qui se passe |
 |---|---|---|
-| **Je débute** | Aucune base | On commence à la première notion |
-| **Faire un test rapide** | Quelques bases, sans savoir où l’on en est | Dix questions au plus, puis un point de départ conseillé |
-| **Choisir où commencer** | On sait ce que l’on veut travailler | On choisit une notion dans le parcours |
+| **Depuis le début** | Aucune base | On commence au premier chapitre |
+| **J’ai déjà des bases** | Quelques bases, sans savoir où l’on en est | Un test de dix questions au plus, puis un chapitre conseillé |
+| **Selon votre besoin** | Un voyage, un repas, une difficulté précise | On choisit un [chapitre](./application#les-chapitres), qui commence tout de suite |
 
-En anglais, on peut aussi choisir ses thèmes prioritaires, comme le voyage ou les adverbes. Ils passent en premier.
+En anglais, on peut aussi choisir des thèmes prioritaires, comme les adverbes, depuis « Parcours ». Le dernier choix fait, chapitre ou thèmes, passe en premier.
 
-Aucun choix n’est définitif : on peut refaire le test ou changer de notion plus tard.
+Aucun choix n’est définitif : on peut refaire le test ou changer de chapitre plus tard.
 
 ## Le test rapide
 
@@ -28,7 +30,7 @@ Aucun choix n’est définitif : on peut refaire le test ou changer de notion pl
 - **Adaptée :** plus difficile après une bonne réponse, plus facile après une erreur.
 - **Honnête :** un bouton « Je ne sais pas » évite de deviner.
 - **Sans correction en cours de route :** l’explication d’une question donnerait la réponse de la suivante.
-- **Utile :** le résultat montre les notions réussies et celles à travailler, pas une note.
+- **Utile :** le résultat donne d’abord un chapitre où commencer, puis les notions réussies et celles à travailler. Pas de note.
 
 Il ne dit pas « vous êtes B1 » : dix questions ne suffisent pas. Voir [Niveau et lacunes](./niveau).
 
@@ -46,4 +48,4 @@ Elle est **fragile**, pas encore acquise. Une seule réussite un autre jour suff
 
 ## « Je connais déjà »
 
-Ce bouton est présent sur chaque notion du parcours. Il pose deux questions et applique la même règle. On peut ainsi avancer vite sans repasser le test.
+Ce bouton est présent sur chaque leçon à voir, dans son chapitre. Il pose deux questions et applique la même règle. On peut ainsi avancer vite sans repasser le test.

@@ -55,12 +55,19 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P17 | Champ `ai: true` sur une leçon écrite avec l’IA, sans auteur obligatoire. **Décidé, voir D17** | Inscrire le mainteneur comme auteur |
 | P18 | Cours d’échecs de départ limité à 500–800 Elo. **Décidé, voir D18** | Annoncer 1800 avec trois notions |
 | P19 | Une notion fragile revient le lendemain, une notion acquise à la date de `ts-fsrs` | Laisser `ts-fsrs` seul : une notion fragile attendrait plusieurs jours pour rien |
-| P20 | Après trois réussites de suite le même jour, passer à la notion suivante | Refaire la même notion sans pouvoir l’acquérir avant le lendemain |
+| P20 | Après trois réussites de suite le même jour, passer à la notion suivante. **Remplacé par P27** | Refaire la même notion sans pouvoir l’acquérir avant le lendemain |
 | P21 | Deux tests de niveau en anglais, court (20 questions) et complet (60), selon le CECRL. Voir [Niveau et lacunes](./niveau-et-lacunes) | Dix questions : bon niveau un peu plus d’une fois sur deux |
 | P22 | (Première source décidée, voir D23) Lacunes trouvées par trois sources : ce que dit l’apprenant, le test complet, les erreurs répétées | Le test seul : il ne voit pas tout |
 | P23 | Carte des notions d’anglais avant les tests. **Décidé, voir D22** | Écrire les questions d’abord |
 | P24 | Métiers en deux temps : lots écrits par la communauté, puis dialogues créés par l’IA. Voir [IA](/humain/ia#les-dialogues-sur-son-metier) | L’IA seule : rien pour ceux qui ne paient pas |
 | P25 | Un contenu créé par l’IA pour un utilisateur ne rend jamais une notion acquise, et n’explique aucune règle de grammaire | Lui faire confiance : une réponse attendue peut être fausse |
+| P26 | Parcours découpé en [chapitres](./progression#chapitres), calculés depuis `requires` et les dialogues | Une liste de 35 notions. Un champ `chapters` dans le format : à écrire et à tenir à jour |
+| P27 | Une [séance](./progression#prochaine-seance) mêle au plus quatre révisions et une leçon. Remplace P20 | Les révisions d’abord, seules : à une séance par jour, la simulation donnait 7 notions vues en 30 jours, contre 22 |
+| P28 | L’accueil montre le chapitre en cours, « Parcours » montre l’objectif complet | Une ligne vers les 35 notions : une leçon ne la faisait pas bouger |
+| P29 | Première ouverture sans visite guidée ni questionnaire : un cours, un départ, une leçon. Voir [sources](./recherche-ui-ux#parcours-utilisateur) | Trois écrans de présentation |
+| P30 | Le dernier choix de l’apprenant, chapitre ou thèmes prioritaires, passe en premier. Précise D23 | Un ordre fixe : le chapitre que l’on vient de choisir attendrait |
+
+P26 à P30 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions »). Ils restent « Proposé » jusqu’à son essai sur téléphone.
 
 ## Ouvert
 

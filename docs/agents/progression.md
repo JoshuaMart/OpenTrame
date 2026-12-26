@@ -1,6 +1,6 @@
 # Modèle de progression
 
-**Proposé** (P9, P10, P13, P14, P19, P20). **Le code est la référence :** `packages/progress`.
+**Proposé** (P9, P10, P13, P14, P19, P26, P27). **Le code est la référence :** `packages/progress`.
 
 ## Principe
 
@@ -43,7 +43,7 @@ Code : `packages/progress/src/placement.ts`. Sert au premier lancement d’un co
 - Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester. **Le cours d’anglais en a 35 avec des leçons (26 décembre 2026) :** la plupart restent « Pas évaluée ». À revoir avec le test court (P21).
 - Arrêter en cours de route garde les réponses déjà données. Une seule bonne réponse ne permet pas de conclure.
 
-Choisir une notion soi-même ne crée aucune réponse. On enregistre seulement le point de départ, et les notions sautées restent `unseen`. Le prochain exercice part de ce point, puis revient aux notions sautées à la fin.
+Choisir un chapitre soi-même ne crée aucune réponse. On enregistre seulement le choix, et les chapitres sautés restent `unseen`. La séance part de ce point, puis revient aux chapitres sautés à la fin.
 
 **Anglais :** les notions ne sont pas strictement ordonnées. Ne pas déduire qu’une notion est connue parce qu’une notion plus loin est réussie.
 
@@ -55,21 +55,40 @@ Choisir une notion soi-même ne crée aucune réponse. On enregistre seulement l
 - Pour une notion `mastered`, `ts-fsrs` (licence MIT) calcule la date, par **notion** et non par exercice. Une journée compte pour une révision, réussie si toutes ses réponses comptées sont justes.
 - La date sert à choisir l’exercice. Elle ne change pas l’état affiché : une notion acquise dont la révision est en retard reste acquise jusqu’à la réponse.
 
-## Prochain exercice
+## Chapitres
 
-Dans cet ordre (`nextActivity`) :
+**Proposé** (P26). Code : `packages/progress/src/chapters.ts`. Rien n’est enregistré : les chapitres sont recalculés depuis le cours.
 
-1. une révision due, la plus ancienne d’abord, ou la leçon si la notion n’a été que ratée à l’évaluation ;
-2. la suite d’une notion commencée : leçon non finie, reprise au premier exercice sans réponse, ou leçon suivante ;
-3. une notion fragile avec moins de 3 réussites de suite, ou 2 après une évaluation ;
-4. la première notion `unseen` à partir du point de départ, puis les notions sautées ;
-5. sinon, un entraînement facultatif.
+- Une notion dont une leçon contient un `dialogue` est un **but**. Son chapitre contient les notions de `requires`, en remontant toute la chaîne, puis elle-même.
+- Une notion n’est que dans un chapitre : le premier qui en a besoin.
+- Les autres notions sont groupées par thème (`main: false`, « Pour aller plus loin »).
+- Un cours sans dialogue a un chapitre par notion.
 
-**Priorités** (D23, « Mes priorités » dans l’application) : `focus`, une liste de thèmes par cours. Une difficulté ou un besoin, comme un voyage. Les étapes 2 à 4 se font d’abord sur ces thèmes, puis sur les autres. Une révision due reste toujours première : sinon, ce qui est déjà appris s’oublierait.
+**Conséquence pour les cours :** ajouter un `dialogue` à une leçon de règle, ou changer `requires`, déplace des notions d’un chapitre à l’autre. Aucune progression n’est perdue.
+
+L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leçon reste `unseen` tant que tous ses exercices n’ont pas été faits, puis prend l’état de sa notion. Une notion réussie à l’évaluation compte comme faite.
+
+## Prochaine séance
+
+**Proposé** (P27). `nextSession` renvoie une liste d’activités :
+
+1. les révisions dues, les plus anciennes d’abord : 2 notions au plus, 2 exercices chacune ;
+2. **une** leçon : la première qui a encore des exercices à faire, dans cet ordre : chapitre choisi (`chapter`), thèmes prioritaires (`focus`), puis les chapitres à partir de celui du point de départ (`start`) ;
+3. sans leçon ni révision, un entraînement facultatif.
+
+- Une notion ratée à l’évaluation passe par sa leçon, jamais par une révision.
+- Une erreur n’est pas reposée dans la foulée : la notion est `fragile` et revient le lendemain.
+- Dans un chapitre, l’ordre ne change pas, même si l’évaluation conseille une notion du milieu : un dialogue a besoin de ses règles.
+
+**Priorités** (D23, « Mes priorités » dans l’application) : `focus`, une liste de thèmes par cours. Une difficulté ou un besoin, comme un voyage.
+
+**Le dernier choix gagne** (P30). Commencer un chapitre l’enregistre dans `chapter`, et il passe avant les thèmes. Enregistrer des thèmes efface `chapter`.
 
 Une notion jamais vue dont un thème choisi a besoin (`requires`) passe juste avant lui, avec la raison `prepares`. **Un seul niveau :** en remontant tous les prérequis, un thème entraînerait la moitié du cours.
 
-L’interface affiche la raison du choix, issue de cette règle.
+L’interface affiche le contenu de la séance et la raison du choix, issus de cette règle.
+
+**Simulation** (26 décembre 2026, cours d’anglais, 30 jours, une séance par jour, 80 % de réussite la première fois puis 95 %) : 22 notions vues et 18 acquises, contre 7 et 6 avec l’ancienne règle. Ces taux sont supposés. Un peu plus de la moitié des exercices restent déjà faits : une règle a souvent trois exercices.
 
 ## Mesure affichée
 
@@ -86,11 +105,11 @@ L’interface affiche la raison du choix, issue de cette règle.
 - Sans Elo saisi, le cours compte ses notions.
 - L’Elo ne change ni les notions ni le prochain exercice.
 
-La même mesure sert au grand tracé **et** à la petite ligne des autres cours. La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
+La même mesure sert au tracé de « Parcours » **et** à la petite ligne d’un cours. Le tracé de l’accueil et de la fin de séance suit le chapitre en cours, en leçons (P28). La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
 
 ## Sauvegarde
 
-Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis, les priorités et les Elo saisis.
+Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis, les priorités, le chapitre choisi et les Elo saisis.
 
 - L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
 - Un fichier non reconnu ne change rien.

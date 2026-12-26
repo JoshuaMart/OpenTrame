@@ -11,7 +11,7 @@
 body { margin: 0; overflow-wrap: break-word; background: #fff; color: var(--ink); font: 1.0625rem/1.45 var(--text); -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
 h1, h2, h3 { font-family: var(--title); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
-h1 { font-size: min(2.05rem, 13vw); text-wrap: balance; }
+h1 { font-size: min(2.05rem, 13vw); text-wrap: pretty; }
 h2 { font-size: 1.5rem; margin-top: 0.75rem; }
 h3 { font-size: 1.15rem; }
 h1:focus, h2:focus { outline: none; }
@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .primary { background: var(--accent); color: #fff; }
 .secondary { color: var(--accent); }
-.primary small { font: 500 1rem/1.25 var(--text); text-align: end; }
+.primary small, .secondary small { font: 500 1rem/1.25 var(--text); text-align: end; }
 .choices { display: grid; gap: 10px; }
 .secondary:disabled { opacity: 0.45; text-decoration: line-through; cursor: default; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }

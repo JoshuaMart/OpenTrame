@@ -59,6 +59,21 @@ J'ai regardé des captures d'Adaptive Learner et de LibreLingo (le projet d'orig
 
 La liste proposée est conservée : rien dans la recherche ne justifie de la changer. J'ai seulement ajouté, dans l'accueil, un panneau « ce que l'app a retenu de vous » (règle 11).
 
+## Parcours utilisateur
+
+Recherche du 26 décembre 2026, après un premier essai jugé mauvais dès l’ouverture par le mainteneur. Elle fonde P26 à P30.
+
+| Constat | Ce qu’on en fait | Appui |
+|---|---|---|
+| Une présentation au lancement n’aide pas : 91 % de tâches réussies avec, 94 % sans (70 personnes, écart non significatif). Les tâches paraissent même plus difficiles [26]. NN/g conseille de s’en passer et de poser seulement les questions utiles [27] | Pas de visite guidée. Deux touchers avant la première leçon | Moyen |
+| L’attrait visuel se juge en 50 ms [28] et influence la facilité perçue [29] | Couleurs et tracé dès le premier écran, au lieu d’une liste blanche | Moyen, étudié sur des sites web, lu en extrait |
+| Duolingo est passé à un chemin unique, en petites unités, avec les révisions dedans, car des élèves ne savaient pas s’ils l’utilisaient bien [30]. Le principal reproche a été la perte du choix [31] | Un chemin par défaut, et n’importe quel chapitre reste accessible | Moyen, paroles de l’éditeur et réactions d’utilisateurs |
+| Un but proche motive mieux au début, le but final ensuite : 57 % de réussite avec les deux, contre 39 % et 34 % [32] | L’accueil montre le chapitre, « Parcours » le but final | Moyen, hors apprentissage des langues |
+| Mélanger les notions aide souvent en grammaire, mais pas toujours [33] | Quelques révisions, puis une seule leçon nouvelle | Fragile, lu en extrait |
+| Moins de dix choix par écran de personnalisation [34] | Neuf choix au départ en anglais, dont un seul mis en avant | Fragile, page qui n’est plus tenue à jour |
+
+**Pas mesuré :** aucun débutant n’a essayé ce parcours.
+
 ## Limites
 
 - Aucune étude indépendante trouvée sur l'ergonomie des échiquiers sur téléphone, ni sur les éditeurs de cours pour non-techniciens. Les règles 13 et 14 s'appuient sur des produits existants.
@@ -92,6 +107,15 @@ La liste proposée est conservée : rien dans la recherche ne justifie de la cha
 23. GOV.UK, [langage clair](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/)
 24. NN/g, [Liquid Glass](https://nngroup.com/articles/liquid-glass), octobre 2025 (critique d'experts, sans mesure)
 25. [Adaptive Learner](https://github.com/astrapi69/adaptive-learner)
+26. NN/g, [Mobile tutorials](https://www.nngroup.com/articles/mobile-tutorials/), 2020 (quatre applications iOS seulement)
+27. NN/g, [Mobile-app onboarding](https://www.nngroup.com/articles/mobile-app-onboarding/), 2020
+28. Lindgaard et al., [50 millisecondes pour une première impression](https://tandfonline.com/doi/abs/10.1080/01449290500330448), 2006 (extrait)
+29. Lindgaard et al., [attrait, confiance et facilité perçue](https://doi.org/10.1145/1959022.1959023), 2011 (extrait)
+30. Duolingo, [nouvel écran d’accueil](https://blog.duolingo.com/new-duolingo-home-screen-design/), 2022
+31. NBC News, [réactions à la refonte de Duolingo](https://www.nbcnews.com/tech/tech-news/duolingos-update-redesign-luis-von-ahn-interview-rcna44655), 2022
+32. Stanford GSB, [petites étapes puis grand but](https://www.gsb.stanford.edu/insights/focus-small-steps-first-then-shift-larger-goal), 2017
+33. Pan et al., [pratique mêlée et conjugaison](https://sc-pan.github.io/pdf/PLPR_2019.pdf), 2019 (extrait)
+34. Material Design 1, [Onboarding](https://m1.material.io/growth-communications/onboarding.html)
 
 **Vue seulement en extrait dans les résultats de recherche** (page non lue) :
 

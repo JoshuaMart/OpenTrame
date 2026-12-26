@@ -52,6 +52,7 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 - `requires` ne cite que des notions placées **avant**, d’un niveau égal ou inférieur. Le contrôle le vérifie, il n’y a donc jamais de boucle. L’application ne bloque pas une notion pour autant.
 - `level` est une estimation de l’auteur. Ne pas l’afficher dans l’application avant la relecture d’un professeur.
 - `cefrj` cite des formes proches du CEFR-J Grammar Profile. Ses niveaux disent où une forme **apparaît**, pas quand elle est maîtrisée. Garder la citation en tête de liste : c’est la condition d’utilisation.
+- Les chapitres de l’application viennent de `requires` et des leçons avec un `dialogue`, voir [Chapitres](./progression#chapitres). Un `requires` oublié envoie la règle dans « Pour aller plus loin ».
 - L’identifiant d’un thème ne change jamais non plus : les priorités y sont attachées.
 
 ## Règles non évidentes

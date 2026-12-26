@@ -4,7 +4,7 @@ Cette section s’adresse aux agents qui écrivent le code. Elle contient ce qui
 
 ## État du projet
 
-**Au 26 décembre 2026 : première application mobile (`apps/mobile`) testée dans Chrome et installée sur le téléphone du mainteneur.** Manquent : tests de niveau et erreurs répétées (P21, P22), leçons pour la plupart des notions d’anglais, réglages, mémoire. Mettre cette ligne à jour à chaque étape franchie.
+**Au 26 décembre 2026 : première application mobile (`apps/mobile`) installée sur le téléphone du mainteneur. Son parcours a été refait ensuite (P26 à P30), testé dans Chrome seulement.** Manquent : tests de niveau et erreurs répétées (P21, P22), leçons pour la plupart des notions d’anglais, réglages, mémoire. Mettre cette ligne à jour à chaque étape franchie.
 
 ## Avant de coder
 
@@ -62,6 +62,8 @@ Quand du code existe pour un format ou un calcul, **le code devient la référen
 |---|---|
 | Cours | `course` |
 | Notion | `skill` |
+| Chapitre | `chapter` |
+| Séance | `session` |
 | Leçon | `lesson` |
 | Étape | `step` |
 | Acquis, fragile, à voir | `mastered`, `fragile`, `unseen` |

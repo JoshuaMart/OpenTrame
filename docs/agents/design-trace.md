@@ -9,8 +9,8 @@ Référence visuelle : <a href="/maquette/d-trace.html" target="_blank" rel="nor
 | Trait | Sens |
 |---|---|
 | Plein | Acquis, ou coup joué |
-| Tireté | Fragile, un tiret par notion |
-| Fin, avec anneaux | À voir, un anneau par notion |
+| Tireté | Fragile, un tiret par notion, ou par leçon dans un chapitre |
+| Fin, avec anneaux | À voir, un anneau par notion ou par leçon. Sans anneau au-delà de 15 : ils se touchent |
 | Creux | Réponse adverse aux échecs |
 
 Ne pas réutiliser un trait pour un autre sens. Le tireté veut déjà dire « fragile », donc pas « prévu » ou « facultatif ». La légende reste visible à l’accueil.
@@ -67,9 +67,9 @@ La maquette les charge depuis Google Fonts. L’application doit les inclure pou
 
 | Cours suivis | Affichage |
 |---|---|
-| 0 | « Que voulez-vous apprendre ? » et accès au catalogue |
-| 1 | Le cours seul, et un lien discret « Ajouter un cours » |
-| 2 ou plus | Le cours actif en grand, les autres en une ligne |
+| 0 | « Que voulez-vous apprendre ? » et une carte par cours, à ses couleurs |
+| 1 | Le chapitre en cours, une ligne vers tout le parcours, et un lien discret « Ajouter un cours » |
+| 2 ou plus | Le chapitre du cours actif en grand, les autres cours en une ligne |
 
 Un cours jamais commencé n’affiche ni date ni progression passée.
 

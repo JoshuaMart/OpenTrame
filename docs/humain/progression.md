@@ -14,7 +14,7 @@ Une notion acquise peut redevenir fragile si on se trompe en la révisant. C’e
 
 ## Quand une notion est-elle acquise ?
 
-**Proposé :** après trois réussites de suite, réparties sur au moins deux jours. Après une [évaluation](./premier-lancement#l-evaluation) réussie, une seule suffit, un autre jour. Ce seuil est une hypothèse, à ajuster après les premières semaines d’utilisation.
+**Proposé :** après trois réussites de suite, réparties sur au moins deux jours. Après un [test rapide](./premier-lancement#le-test-rapide) réussi, une seule suffit, un autre jour. Ce seuil est une hypothèse, à ajuster après les premières semaines d’utilisation.
 
 ## Les révisions
 
@@ -22,16 +22,14 @@ Revoir une notion après un délai aide à la retenir. L’application choisit l
 
 ## Le prochain exercice
 
-**Proposé**, dans cet ordre :
+**Proposé.** Une séance contient :
 
-1. Une révision prévue aujourd’hui.
-2. Une leçon commencée et non finie.
-3. Une notion fragile, tant qu’il manque des réussites aujourd’hui.
-4. La notion suivante du parcours.
+1. Quatre questions à revoir au plus, si des révisions sont prévues.
+2. Une leçon : la suite du chapitre en cours, puis des thèmes prioritaires, puis du parcours.
 
-Après trois réussites de suite, on passe à la suite : la même notion revient le lendemain.
+Les révisions ne remplissent jamais toute la séance : on apprend toujours quelque chose de nouveau. Une notion ratée n’est pas reposée aussitôt. Elle revient le lendemain.
 
-On peut toujours choisir une autre notion.
+On peut toujours choisir une autre leçon ou un autre chapitre.
 
 ## La gamification
 
