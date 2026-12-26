@@ -26,25 +26,25 @@ function whenWas(day: string, today: string): string {
 export function explain(reason: Reason, today: string, titleOf: (skillId: string) => string): string {
   switch (reason.kind) {
     case 'due':
-      return `Vous l’avez travaillée ${whenWas(reason.lastDay, today)}. La revoir aide à la retenir.`
+      return `La dernière fois, c’était ${whenWas(reason.lastDay, today)}.`
     case 'unfinished':
-      return 'Vous avez commencé cette leçon sans la finir.'
+      return 'Vous l’aviez commencée, il reste à la finir.'
     case 'nextLesson':
-      return 'C’est la leçon suivante de cette notion.'
+      return 'C’est la suite de la leçon précédente.'
     case 'placed':
-      return 'Votre test montre que cette notion est à travailler.'
+      return 'Le test a montré que c’était à travailler.'
     case 'fragile':
-      return 'Vous avez fait une erreur sur cette notion aujourd’hui.'
+      return 'Vous avez fait une erreur là-dessus aujourd’hui.'
     case 'start':
       return 'C’est votre point de départ.'
     case 'focus':
-      return 'Vous avez choisi de travailler ce thème en premier.'
+      return 'C’est un thème que vous avez mis en priorité.'
     case 'prepares':
-      return `Cette notion prépare « ${titleOf(reason.skillId)} », que vous voulez travailler.`
+      return `Vous en aurez besoin pour « ${titleOf(reason.skillId)} ».`
     case 'next':
-      return 'C’est la suite de votre parcours.'
+      return 'C’est la leçon suivante.'
     case 'practice':
-      return `Rien à revoir avant ${whenIs(reason.due, today)}. Vous pouvez vous entraîner si vous le souhaitez.`
+      return `Vous n’avez rien à revoir avant ${whenIs(reason.due, today)}, mais rien ne vous empêche de jouer.`
     case 'chosen':
       return 'Vous avez choisi cette leçon.'
   }

@@ -19,7 +19,7 @@ export function RatingForm({ id, app }: { id: string; app: AppState }) {
     <main className="page">
       <a className="link" href="#">Retour</a>
       <Title>Mon Elo</Title>
-      <p>Recopiez l’Elo affiché par le site où vous jouez. OpenTrame ne le calcule pas et ne se connecte à aucun site.</p>
+      <p>Recopiez l’Elo que vous voyez là où vous jouez. OpenTrame ne va pas le chercher tout seul.</p>
       <form
         className="stack"
         noValidate
@@ -50,7 +50,7 @@ export function RatingForm({ id, app }: { id: string; app: AppState }) {
         </label>
         <button type="submit" className="primary">Enregistrer</button>
       </form>
-      <p className="muted">L’Elo change d’un site et d’une cadence à l’autre. La ligne ne relie que des Elo de même origine.</p>
+      <p className="muted">Un Elo Lichess et un Elo Chess.com ne se comparent pas. La ligne relie donc seulement ceux du même site et de la même cadence.</p>
       {own.length > 0 && (
         <>
           <h2>Elo déjà saisis</h2>

@@ -33,6 +33,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D25 | 2026-12-26 | Étape `dialogue` : répliques à choisir, sans IA | Première brique des situations. L’écoute pourra s’y ajouter |
 | D26 | 2026-12-26 | Design et parcours : maquette « L’histoire ». Personnages, scènes, suite à découvrir. Niveau estimé et correction à la fin du test rapide | Choisie parmi trois. L’essai sur téléphone était jugé « confus et froid », sans « envie de revenir », et le test ne montrait ni le niveau ni les erreurs |
 | D27 | 2026-12-26 | Écrans de découverte au premier lancement, et onglet « Réglages » avec une remise à zéro confirmée | Demande du mainteneur, aussi pour ses essais. Remplace P29. Le nombre d’écrans (trois, dont un à essayer) est un choix de l’agent |
+| D28 | 2026-12-26 | Textes de l’interface, de l’histoire et des leçons réécrits en suivant le guide [humanizer](https://github.com/blader/humanizer). La mention « écrite avec l’IA » devient un badge « IA » | Demande du mainteneur : textes « vraiment mauvais », et une mention qui cassait l’immersion. Le ton exact et le contenu de la fenêtre du badge sont des choix de l’agent |
 
 ## Proposé
 

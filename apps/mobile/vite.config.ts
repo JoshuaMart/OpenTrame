@@ -7,6 +7,9 @@ import { defineConfig, type Plugin } from 'vite'
 const root = join(import.meta.dirname, '../../content/courses')
 const ID = 'virtual:courses'
 
+/** French spaces around these marks must not end or start a line. The courses keep ordinary spaces, easier to type. */
+const glue = (text: string) => text.replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0')
+
 /** Turns the YAML courses into data at build time. An invalid course stops the build. */
 function courses(): Plugin {
   return {
@@ -28,7 +31,7 @@ function courses(): Plugin {
           if (errors.length || !course) this.error(errors.map((e) => `${e.file}:${e.line ?? 1} ${e.place ?? ''} ${e.message}`).join('\n'))
           return { course: published(course), lessons: lessons.map((l) => l.lesson) }
         })
-      return `export default ${JSON.stringify(all)}`
+      return `export default ${JSON.stringify(all, (_, v: unknown) => (typeof v === 'string' ? glue(v) : v))}`
     },
   }
 }

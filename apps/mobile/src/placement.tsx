@@ -27,8 +27,8 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
         <Stage small place={intro.place} look={intro.look} bubble={null} />
         <div className="page">
           <Title>Test rapide</Title>
-          <p>{MAX_QUESTIONS} questions au plus. À la fin, vous verrez {course.skills.some((s) => s.level) && 'une estimation de votre niveau, '}la correction de chaque réponse et par où commencer.</p>
-          <p>Si vous ne savez pas, dites-le plutôt que de deviner.</p>
+          <p>{MAX_QUESTIONS} questions au plus. À la fin, vous aurez {course.skills.some((s) => s.level) && 'une idée de votre niveau, '}vos réponses corrigées et l’épisode où commencer.</p>
+          <p>Si vous ne savez pas, dites-le. En devinant, vous risquez de commencer trop loin.</p>
           <button type="button" className="primary" onClick={() => setBegun(true)}>Commencer</button>
           <a className="link" href={`#${back}`}>Retour</a>
         </div>
@@ -71,10 +71,10 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
         <Title>{skill?.title ?? ''}</Title>
         <p className="lead">
           {own.verdict === 'passed'
-            ? 'Réussi. Une bonne réponse un autre jour, et cette notion sera acquise.'
+            ? 'C’est réussi. Encore une bonne réponse un autre jour, et ce sera acquis.'
             : own.verdict === 'failed'
-              ? 'Pas encore. Une leçon vous aidera à la revoir.'
-              : 'Pas assez de réponses pour conclure.'}
+              ? 'Pas encore. La leçon va vous aider.'
+              : 'Il manque des réponses pour le dire.'}
         </p>
         <a className="primary" href={`#${back}`}>Revenir à l’épisode</a>
       </main>

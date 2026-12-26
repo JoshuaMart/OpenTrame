@@ -12,7 +12,7 @@ export function Focus({ id, app }: { id: string; app: AppState }) {
     <main className="page">
       <a className="link" href="#path">Retour</a>
       <Title>Mes priorités</Title>
-      <p>Les thèmes cochés passent en premier, après les révisions du jour. Vous pouvez changer d’avis à tout moment.</p>
+      <p>Cochez ce que vous voulez travailler d’abord. Seules les révisions du jour passeront avant.</p>
       <form
         className="stack"
         onSubmit={(e) => {
@@ -39,7 +39,7 @@ export function Focus({ id, app }: { id: string; app: AppState }) {
         </fieldset>
         <button type="submit" className="primary">Enregistrer</button>
       </form>
-      <p className="muted">Seuls les thèmes qui ont déjà des leçons sont proposés.</p>
+      <p className="muted">Il n’y a ici que les thèmes qui ont déjà des leçons.</p>
     </main>
   )
 }

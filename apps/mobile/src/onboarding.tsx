@@ -7,10 +7,10 @@ import { STORIES } from './stories.ts'
 const face = (course: string, name: string): Look => STORIES[course]!.cast[name]!
 
 const TOM = { place: 'stairs' as const, look: face('english-fr', 'Tom') }
-/** One line to try. What Tom answers and what is explained come from the lesson « Parler de sa famille ». */
+/** One line to try. The question and Tom’s answers come from the lesson « Parler de sa famille ». */
 const REPLIES = [
-  { text: 'Yes, I’m a dog.', right: false, answer: 'You’re… a dog?', why: 'I’m a dog veut dire « je suis un chien ». Pour dire que l’on a un animal, c’est I have.' },
-  { text: 'Yes, I have a dog.', right: true, answer: 'My children will love him!', why: 'I have a dog : « j’ai un chien ». Tom a tout compris.' },
+  { text: 'Yes, I’m a dog.', right: false, answer: 'You’re… a dog?', why: 'Vous venez de dire que vous êtes un chien. Pour dire que vous en avez un\u00a0: I have a dog.' },
+  { text: 'Yes, I have a dog.', right: true, answer: 'My children will love him!', why: 'Tom a compris que vous aviez un chien, et il est ravi.' },
 ]
 
 function Screen({ place, look, mood, bubble, at, next, children }: {
@@ -45,7 +45,7 @@ export function Onboarding() {
     return (
       <Screen key={1} at={1} place="party" look={face('english-fr', 'Emma')} mood="grin" bubble={{ name: 'Emma', text: 'Hi! You’re new here, right?', lang: 'en' }} next={() => setAt(2)}>
         <Title>Apprenez en vivant une histoire</Title>
-        <p>Des personnages vous parlent. À vous de leur répondre pour découvrir la suite.</p>
+        <p>Emma, Tom et les autres vous parlent. Vous leur répondez, et l’histoire avance.</p>
       </Screen>
     )
   if (at === 2)
@@ -58,7 +58,7 @@ export function Onboarding() {
         bubble={{ name: 'Tom', text: chosen?.answer ?? 'Do you have any pets?', lang: 'en' }}
         next={chosen ? () => setAt(3) : null}
       >
-        <Title key={chosen?.text ?? ''}>{chosen ? (chosen.right ? 'Bien répondu' : 'On se trompe, on comprend') : 'Essayez tout de suite'}</Title>
+        <Title key={chosen?.text ?? ''}>{chosen ? (chosen.right ? 'C’est ça\u00a0!' : 'Presque\u00a0!') : 'À vous de répondre'}</Title>
         {chosen ? (
           <>
             <p>{chosen.why}</p>
@@ -66,7 +66,7 @@ export function Onboarding() {
           </>
         ) : (
           <>
-            <p>Votre voisin vous demande si vous avez un animal. Dites que vous avez un chien.</p>
+            <p>Tom, votre voisin, veut savoir si vous avez un animal. Dites-lui que vous avez un chien.</p>
             <div className="choices long" lang="en">
               {REPLIES.map((r) => <button key={r.text} type="button" className="secondary" onClick={() => setChosen(r)}>{r.text}</button>)}
             </div>
@@ -75,10 +75,10 @@ export function Onboarding() {
       </Screen>
     )
   return (
-    <Screen key={3} at={3} place="club" look={face('chess-fr', 'Marcel')} mood="smile" bubble={{ name: 'Marcel', text: 'Revenez quand vous voulez. Je garde votre place.' }} next={() => go('welcome')}>
+    <Screen key={3} at={3} place="club" look={face('chess-fr', 'Marcel')} mood="smile" bubble={{ name: 'Marcel', text: 'Revenez quand vous voulez, je garde votre place.' }} next={() => go('welcome')}>
       <Title>À votre rythme</Title>
-      <p>Quelques minutes suffisent. Rien n’est perdu si vous revenez dans un mois.</p>
-      <p>Pas de compte, pas de publicité. Vos réponses restent sur ce téléphone.</p>
+      <p>Venez cinq minutes ou une heure, demain ou dans un mois. L’histoire reprendra là où vous l’avez laissée.</p>
+      <p>Il n’y a ni compte ni publicité, et vos réponses restent sur ce téléphone.</p>
     </Screen>
   )
 }

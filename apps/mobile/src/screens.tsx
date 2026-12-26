@@ -218,7 +218,7 @@ function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
       <a href={test.length ? `#result/${course.id}` : `#test/${course.id}`}>
         <span>
           <b>{estimate ? `Niveau estimé\u00a0: ${estimate}` : test.length ? 'Mon dernier test' : 'Quel est mon niveau\u00a0?'}</b>
-          <small>{test.length ? `${plural(test.filter((a) => a.correct).length, 'réponse juste', 'réponses justes')} sur ${test.length}, ${shortDate(dayOf(test[0]!.at))}` : 'Un test rapide, 10 questions au plus'}</small>
+          <small>{test.length ? `${plural(test.filter((a) => a.correct).length, 'réponse juste', 'réponses justes')} sur ${test.length}, ${shortDate(dayOf(test[0]!.at))}` : 'Dix questions au plus pour vous situer'}</small>
         </span>
         <u>{test.length ? 'Voir' : 'Tester'}</u>
       </a>
@@ -251,7 +251,7 @@ export function Welcome({ app }: { app: AppState }) {
     <main className="page">
       <p className="brand">OpenTrame</p>
       <Title>Que voulez-vous apprendre{'\u00a0'}?</Title>
-      <p>{app.attempts.length ? 'Votre progression est gardée. Reprenez un cours quand vous voulez.' : 'Apprenez en vivant une histoire. Gratuit et sans compte.'}</p>
+      <p>{app.attempts.length ? 'Votre progression est toujours là. Reprenez un cours quand vous voulez.' : 'Vous pourrez en ajouter un autre plus tard.'}</p>
       <CourseCards list={courses} />
       <a className="link" href="#backup">Reprendre une sauvegarde</a>
     </main>
@@ -289,7 +289,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
           )}
         </div>
         <a className="link" href={app.followed.length ? '#courses' : '#welcome'}>Retour</a>
-        <h2>Ou selon votre besoin</h2>
+        <h2>Ou commencez ailleurs</h2>
         <ul className="rows">
           {others.map((c) => (
             <li key={c.id}>
@@ -301,7 +301,7 @@ export function StartPoint({ id, app }: { id: string; app: AppState }) {
             </li>
           ))}
         </ul>
-        <p className="muted">Vous pourrez changer à tout moment.</p>
+        <p className="muted">Vous pourrez changer d’épisode quand vous voulez.</p>
       </div>
     </main>
   )
@@ -387,7 +387,7 @@ export function Courses({ app }: { app: AppState }) {
               </li>
             ))}
           </ul>
-          <p className="muted">Arrêter un cours ne supprime rien.</p>
+          <p className="muted">Si vous arrêtez un cours, votre progression reste.</p>
         </>
       )}
       {known.length > 0 && (

@@ -27,7 +27,7 @@ export function Backup({ app }: { app: AppState }) {
     <main className="page">
       <a className="link" href={app.followed.length ? '#settings' : '#welcome'}>Retour</a>
       <Title>Sauvegarde</Title>
-      <p>Votre progression reste sur ce téléphone. Gardez-en une copie pour changer d’appareil, ou en cas de perte.</p>
+      <p>Votre progression n’existe que sur ce téléphone. Avec une copie, vous la retrouvez si vous le perdez ou si vous en changez.</p>
       <p role="status" className="status">{message}</p>
       <h2>Créer une copie</h2>
       <p>{count ? `${plural(count, 'réponse')} à sauvegarder.` : 'Aucune réponse à sauvegarder pour l’instant.'}</p>

@@ -93,7 +93,7 @@ function GapChoice({ step, lang, nextLabel, exam, staging, onAnswer, onNext }: S
       </GapSentence>
       {option ? (
         <>
-          <Verdict key={option.text} staging={staging} mark={option.correct ? '✓' : '✕'} title={option.correct ? 'C’est juste' : 'Pas tout à fait'}>
+          <Verdict key={option.text} staging={staging} mark={option.correct ? '✓' : '✕'} title={option.correct ? 'C’est ça' : 'Pas tout à fait'}>
             {option.feedback}
           </Verdict>
           {option.correct ? (
@@ -171,7 +171,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
       <Stage place={staging.place} look={staging.lookOf(speaker)} mood={mood} bubble={words ? { name: speaker, text: words, lang } : null} />
       {option ? (
         <>
-          <Verdict key={`${at}${option.text}`} mark={option.correct ? '✓' : '✕'} title={option.correct ? 'C’est juste' : 'Pas tout à fait'}>
+          <Verdict key={`${at}${option.text}`} mark={option.correct ? '✓' : '✕'} title={option.correct ? 'C’est ça' : 'Pas tout à fait'}>
             {'«\u00a0'}<b lang={lang}>{option.text}</b>{'\u00a0»'}<br />
             {option.feedback}
           </Verdict>
@@ -324,11 +324,11 @@ function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepPro
         </p>
       )}
       {wrong ? (
-        <Verdict key={`${played.length}${wrong.move}`} staging={staging} mark="✕" title="Ce n’est pas le bon coup">
+        <Verdict key={`${played.length}${wrong.move}`} staging={staging} mark="✕" title="Il y a mieux">
           {wrong.feedback}
         </Verdict>
       ) : solved ? (
-        <Verdict staging={staging} mark="✓" title={failed.current && !outcome ? 'La solution' : 'C’est trouvé'}>
+        <Verdict staging={staging} mark="✓" title={failed.current && !outcome ? 'La solution' : 'Bien vu'}>
           {step.success}
         </Verdict>
       ) : (

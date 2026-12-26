@@ -15,7 +15,7 @@ export interface Episode extends Scene {
 }
 
 /** French puts a space before these marks. It must not start a line. */
-const glue = (text: string) => text.replace(/ (?=[?!:;»])/g, '\u00a0')
+const glue = (text: string) => text.replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0')
 
 const storyOf = ({ course }: CourseContent) => STORIES[course.id]
 const castOf = (content: CourseContent, name: string, scene = '') => {

@@ -33,10 +33,10 @@ export function Settings({ app }: { app: AppState }) {
       <button type="button" className="danger" disabled={empty} onClick={() => { setFailed(false); dialog.current?.showModal() }}>
         Remettre à zéro
       </button>
-      <p className="muted">{empty ? 'Il n’y a rien à effacer pour l’instant.' : 'Efface tout, et recommence comme à la première ouverture. Une confirmation sera demandée.'}</p>
+      <p className="muted">{empty ? 'Il n’y a rien à effacer pour l’instant.' : 'Vous repartirez de la toute première ouverture. On vous demandera de confirmer.'}</p>
 
       <h2>À propos</h2>
-      <p>OpenTrame est libre et gratuit. L’histoire et les leçons ont été écrites avec l’IA. Elles n’ont pas encore été relues par une personne.</p>
+      <p>OpenTrame est libre et gratuit. L’histoire et les leçons ont été écrites avec l’IA, et personne ne les a encore relues.</p>
       <a className="link" href={REPOSITORY} target="_blank" rel="noreferrer">Voir le projet</a>
 
       <dialog ref={dialog} aria-labelledby="reset-title" onCancel={(e) => busy && e.preventDefault()}>
