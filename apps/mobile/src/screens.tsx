@@ -1,12 +1,13 @@
 import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
-import { attemptsOf, canAssess, courseProgress, dayNumber, dayOf, masteredHistory, ratingHistory, ratingOnLine, skillProgress, type CourseContent } from '@opentrame/progress'
+import {
+  canAssess, chapterHistory, chapterOf, chaptersOf, chapterSteps, courseProgress, dayNumber, dayOf, masteredHistory, ratingHistory, ratingOnLine,
+  type Activity, type Chapter, type CourseContent,
+} from '@opentrame/progress'
 import { isExercise, type Course } from '@opentrame/schema'
-import { Legend, MiniLine, ProgressLine, STATE_NAMES, StateMark, StepView } from '@opentrame/ui'
+import { Legend, MiniLine, ProgressLine } from '@opentrame/ui'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { contentOf, courses, go, type AppState, type Session } from './app.ts'
-import { explain, plural, shortDate, sourceOf, whenIs } from './words.ts'
-
-const REPOSITORY = 'https://github.com/JoshuaMart/OpenTrame'
+import { contentOf, courses, go, type AppState } from './app.ts'
+import { explain, plural, shortDate, sourceOf } from './words.ts'
 
 export const theme = ({ colors: c }: Course) =>
   ({ '--background': c.background, '--on-background': c.line, '--text-on-background': c.text, '--accent': c.lineOnWhite }) as CSSProperties
@@ -20,13 +21,11 @@ export function Title({ children }: { children: ReactNode }) {
   return <h1 ref={ref} tabIndex={-1}>{children}</h1>
 }
 
-export const themeOf = (course: Course, skill: Course['skills'][number]) => course.themes.find((t) => t.id === skill.theme)?.title
-
 /** With a single theme, there is nothing to choose. */
 const FocusLink = ({ course, children }: { course: Course; children: ReactNode }) =>
   course.themes.length > 1 && <a className="link" href={`#focus/${course.id}`}>{children}</a>
 
-const TABS = [['', 'Accueil'], ['path', 'Parcours'], ['catalogue', 'Catalogue']] as const
+const TABS = [['', 'Accueil'], ['path', 'Parcours'], ['courses', 'Cours']] as const
 export const Tabs = ({ route }: { route: string }) => (
   <nav className="tabs" aria-label="Navigation">
     {TABS.map(([to, name]) => (
@@ -37,7 +36,7 @@ export const Tabs = ({ route }: { route: string }) => (
   </nav>
 )
 
-/** Everything a screen says about a course, from the answers and from the ratings typed by the learner. */
+/** How far a course is, from the answers and from the ratings typed by the learner. */
 function summary(content: CourseContent, app: AppState) {
   const { course } = content
   const progress = [...courseProgress(content, app.attempts).values()]
@@ -47,8 +46,8 @@ function summary(content: CourseContent, app: AppState) {
     mastered > 0
       ? `${plural(mastered, 'notion acquise', 'notions acquises')} sur ${total}`
       : fragile > 0
-        ? plural(fragile, 'notion en cours', 'notions en cours')
-        : 'Prêt à commencer'
+        ? `${plural(fragile, 'notion commencée', 'notions commencées')} sur ${total}`
+        : plural(total, 'notion')
   const base = { skills, started: fragile + mastered > 0 }
   const rating = course.metric === 'rating' ? ratingHistory(app.profile.ratings, course.id).at(-1) : undefined
   /* The large line and the small one use the same measure. */
@@ -59,18 +58,34 @@ function summary(content: CourseContent, app: AppState) {
       rating,
       reached: rating.value >= target,
       title: `${rating.value} Elo`,
-      spoken: `${rating.value} Elo, objectif ${target}`,
       line: { mastered: ratingOnLine(rating.value, course.rating), fragile: 0, unseen: 0, total: target - start },
     }
   }
-  return {
-    ...base,
-    rating: undefined,
-    reached: false,
-    title: skills,
-    spoken: `${plural(mastered, 'acquise')}, ${plural(fragile, 'fragile')}, ${unseen} à voir`,
-    line: { mastered, fragile, unseen, total },
-  }
+  return { ...base, rating: undefined, reached: false, title: skills, line: { mastered, fragile, unseen, total } }
+}
+
+interface LineData { mastered: number; fragile: number; unseen: number; total: number }
+
+/** The line from the first day to the goal. `days` gives the value at the end of each day with answers. `unseen` leaves out what the goal itself stands for. */
+function Line({ days, line, goal, today, unseen = line.unseen }: { days: { day: string; value: number }[]; line: LineData; goal: string; today: string; unseen?: number }) {
+  const [first] = days
+  const span = first ? dayNumber(today) - dayNumber(first.day) : 0
+  const history =
+    !first || span <= 0
+      ? first ? [{ time: 1, value: line.mastered }] : []
+      : [
+          ...days.map((d) => ({ time: (dayNumber(d.day) - dayNumber(first.day)) / span, value: d.value })).filter((d) => d.time < 1),
+          { time: 1, value: line.mastered },
+        ]
+  return (
+    <ProgressLine
+      history={history}
+      remaining={[...Array<'fragile'>(line.fragile).fill('fragile'), ...Array<'unseen'>(unseen).fill('unseen')]}
+      total={line.total}
+      from={first ? shortDate(first.day) : null}
+      goal={goal}
+    />
+  )
 }
 
 function CourseLine({ content, app }: { content: CourseContent; app: AppState }) {
@@ -83,46 +98,23 @@ function CourseLine({ content, app }: { content: CourseContent; app: AppState })
         : masteredHistory(content, app.attempts).map((d) => ({ day: d.day, value: d.mastered })),
     [content, course, rating, app.attempts, app.profile.ratings],
   )
-  const [first] = days
-  const span = first ? dayNumber(app.day) - dayNumber(first.day) : 0
-  const history =
-    !first || span <= 0
-      ? first ? [{ time: 1, value: line.mastered }] : []
-      : [
-          ...days.map((d) => ({ time: (dayNumber(d.day) - dayNumber(first.day)) / span, value: d.value })).filter((d) => d.time < 1),
-          { time: 1, value: line.mastered },
-        ]
-  return (
-    <ProgressLine
-      history={history}
-      remaining={[...Array<'fragile'>(line.fragile).fill('fragile'), ...Array<'unseen'>(line.unseen).fill('unseen')]}
-      total={line.total}
-      from={first ? shortDate(first.day) : null}
-      /* A level such as an Elo is not shown at the end of a line that counts skills. */
-      goal={course.metric === 'rating' && !rating ? plural(line.total, 'notion') : course.goal}
-    />
-  )
+  /* A level such as an Elo is not shown at the end of a line that counts skills. */
+  return <Line days={days} line={line} today={app.day} goal={course.metric === 'rating' && !rating ? plural(line.total, 'notion') : course.goal} />
 }
 
-function StartButton({ content, app }: { content: CourseContent; app: AppState }) {
-  const activity = app.next(content)
-  if (!activity) return null
-  const skill = content.course.skills.find((s) => s.id === activity.skillId)!
-  const exercises = activity.steps.filter(({ lessonId, stepId }) => {
-    const step = content.lessons.find((l) => l.id === lessonId)?.steps.find((s) => s.id === stepId)
-    return step && isExercise(step)
-  }).length
-  return (
-    <>
-      <p className="why">
-        <b>Pourquoi cet exercice ?</b> {explain(activity.reason, app.day, (id) => content.course.skills.find((s) => s.id === id)?.title ?? '')}
-      </p>
-      <button type="button" className="primary" onClick={() => app.begin(content, activity)}>
-        <span>{skill.title}</span>
-        <small>{plural(exercises, 'exercice')}</small>
-      </button>
-    </>
-  )
+const lessonTitle = ({ lessons }: CourseContent, id: string) => lessons.find((l) => l.id === id)!.title
+
+export function chapterSummary(content: CourseContent, app: AppState, chapter: Chapter) {
+  const steps = chapterSteps(content, app.attempts, chapter)
+  const n = (state: string) => steps.filter((s) => s.state === state).length
+  const line: LineData = { mastered: n('mastered'), fragile: n('fragile'), unseen: n('unseen'), total: steps.length }
+  const done = line.total - line.unseen
+  return {
+    steps,
+    line,
+    done,
+    status: done === 0 ? plural(line.total, 'leçon') : done === line.total ? '✓ Toutes les leçons sont faites' : `${plural(done, 'leçon faite', 'leçons faites')} sur ${line.total}`,
+  }
 }
 
 /** The clock and battery turn light while the coloured header is on screen. */
@@ -136,29 +128,101 @@ function LightStatusBar() {
   return null
 }
 
+/** The coloured header: one chapter and its line, up to its last lesson. A near goal shows each lesson done. */
+export function ChapterHero({ content, app, chapter, title = chapter.title, children }: {
+  content: CourseContent
+  app: AppState
+  chapter: Chapter
+  title?: string
+  children?: ReactNode
+}) {
+  const { line, steps, status } = chapterSummary(content, app, chapter)
+  const days = useMemo(
+    () => chapterHistory(content, app.attempts, chapter).map((d) => ({ day: d.day, value: d.mastered })),
+    [content, app.attempts, chapter],
+  )
+  return (
+    <section className="hero" style={theme(content.course)} key={chapter.id}>
+      <LightStatusBar />
+      <p className="course-name">{content.course.title}{title !== chapter.title && ` · ${chapter.title}`}</p>
+      <Title key={title}>{title}</Title>
+      <p>{status}</p>
+      {/* The last lesson is the goal: it has no ring of its own. */}
+      <Line days={days} line={line} unseen={Math.max(0, line.unseen - 1)} goal={lessonTitle(content, steps.at(-1)!.lessonId)} today={app.day} />
+      <Legend />
+      {children}
+    </section>
+  )
+}
+
+export const exercisesIn = (content: CourseContent, parts: Activity[]) =>
+  parts.flatMap((p) => p.steps).filter(({ lessonId, stepId }) => {
+    const step = content.lessons.find((l) => l.id === lessonId)?.steps.find((s) => s.id === stepId)
+    return step && isExercise(step)
+  }).length
+
+/** What the session contains, then why. */
+function Programme({ content, app, parts }: { content: CourseContent; app: AppState; parts: Activity[] }) {
+  const main = parts.at(-1)!
+  const reviews = parts.filter((p) => p.reason.kind === 'due')
+  const count = plural(exercisesIn(content, reviews), 'question')
+  const titleOf = (id: string) => content.course.skills.find((s) => s.id === id)?.title ?? ''
+  return (
+    <p className="why">
+      <b>Au programme{'\u00a0'}:</b>{' '}
+      {main.reason.kind === 'due' ? (
+        <>{count} à revoir. {explain(main.reason, app.day, titleOf)}</>
+      ) : (
+        <>{reviews.length > 0 && `${count} à revoir, puis `}«{'\u00a0'}{lessonTitle(content, main.steps[0]!.lessonId)}{'\u00a0'}». {explain(main.reason, app.day, titleOf)}</>
+      )}
+    </p>
+  )
+}
+
 export function Home({ app }: { app: AppState }) {
-  if (!app.active) return <Welcome app={app} />
-  const { course } = app.active
-  const s = summary(app.active, app)
-  const others = app.followed.filter((c) => c !== app.active)
+  const content = app.active
+  if (!content) return <Welcome app={app} />
+  const { course } = content
+  const parts = app.next(content)
+  const main = parts.at(-1)
+  const chapter = chapterOf(content, main?.skillId ?? course.skills[0]!.id)!
+  const s = summary(content, app)
+  const others = app.followed.filter((c) => c !== content)
   return (
     <main>
-      <section className="hero" style={theme(course)} key={course.id}>
-        <LightStatusBar />
-        <p className="course-name">{course.title}</p>
-        <Title>{s.title}</Title>
-        {s.rating && <p>{sourceOf(s.rating)}, le {shortDate(dayOf(s.rating.at))}</p>}
-        <p>{s.reached ? `Objectif de ${course.goal} atteint` : `Objectif\u00a0: ${course.goal}`}</p>
-        <a className="graph" href="#path" aria-label={`${course.title} : ${s.spoken}. Ouvrir le parcours`}>
-          <CourseLine content={app.active} app={app} />
-        </a>
-        {s.rating ? <p>Leçons{'\u00a0'}: {s.skills.toLowerCase()}</p> : <Legend />}
-        {course.metric === 'rating' && (
-          <a className="link" href={`#rating/${course.id}`}>{s.rating ? 'Mettre à jour mon Elo' : 'Saisir mon Elo'}</a>
+      <ChapterHero key={course.id} content={content} app={app} chapter={chapter}>
+        {main && (
+          <>
+            <Programme content={content} app={app} parts={parts} />
+            <button type="button" className="primary" onClick={() => app.begin(content, parts)}>
+              <span>{main.type === 'lesson' ? (s.started ? 'Continuer' : 'Commencer') : main.reason.kind === 'due' ? 'Réviser' : 'S’entraîner'}</span>
+              <small>{plural(exercisesIn(content, parts), 'exercice')}</small>
+            </button>
+          </>
         )}
-        <StartButton content={app.active} app={app} />
-      </section>
-      <div className="page">
+      </ChapterHero>
+      <div className="page" style={theme(course)}>
+        <ul className="rows">
+          <li>
+            <a href="#path">
+              <span><b>Tout le parcours</b><small>{s.skills}</small></span>
+              {!s.rating && <span className="tint"><MiniLine {...s.line} /></span>}
+              <u>Voir</u>
+            </a>
+          </li>
+          {course.metric === 'rating' && (
+            <li>
+              <a href={`#rating/${course.id}`}>
+                <span>
+                  <b>{s.rating ? s.title : 'Mon Elo'}</b>
+                  <small>{s.rating ? `${s.reached ? 'Objectif atteint' : `Objectif : ${course.goal}`}. ${sourceOf(s.rating)}, ${shortDate(dayOf(s.rating.at))}` : 'Pour suivre votre niveau'}</small>
+                </span>
+                {s.rating && <span className="tint"><MiniLine {...s.line} /></span>}
+                <u>{s.rating ? 'Changer' : 'Saisir'}</u>
+              </a>
+            </li>
+          )}
+        </ul>
         {others.length > 0 && (
           <>
             <h2>{others.length > 1 ? 'Vos autres cours' : 'Votre autre cours'}</h2>
@@ -167,13 +231,13 @@ export function Home({ app }: { app: AppState }) {
                 const o = summary(c, app)
                 return (
                   <li key={c.course.id}>
-                    <button type="button" style={theme(c.course)} onClick={() => app.show(c.course.id)}>
+                    <button type="button" style={theme(c.course)} onClick={() => { app.show(c.course.id); scrollTo(0, 0) }}>
                       <span>
                         <b>{c.course.title}</b>
                         <small>{o.title}</small>
                       </span>
                       <span className="tint"><MiniLine {...o.line} /></span>
-                      <u>Afficher</u>
+                      <u>Ouvrir</u>
                     </button>
                   </li>
                 )
@@ -181,91 +245,114 @@ export function Home({ app }: { app: AppState }) {
             </ul>
           </>
         )}
-        <div className="links">
-          {courses.length > app.followed.length && <a className="link" href="#catalogue">Ajouter un cours</a>}
-          <a className="link" href="#backup">Sauvegarder ma progression</a>
-        </div>
+        {app.followed.length === 1 && courses.length > 1 && <a className="link" href="#courses">Ajouter un cours</a>}
       </div>
     </main>
   )
 }
 
-const CourseChoice = ({ list, label }: { list: CourseContent[]; label: string }) => (
-  <ul className="rows">
-    {list.map(({ course }) => (
-      <li key={course.id}>
-        <span>
-          <b>{course.title}</b>
-          <small>{course.description}</small>
-        </span>
-        <a className="secondary small" href={`#start/${course.id}`} aria-label={`${label} : ${course.title}`}>
-          {label}
-        </a>
-      </li>
-    ))}
+/** A course to discover, in its own colours. The whole card can be touched. */
+const CourseCards = ({ list }: { list: CourseContent[] }) => (
+  <ul className="cards">
+    {list.map((content) => {
+      const { course } = content
+      const chapters = chaptersOf(content).length
+      return (
+        <li key={course.id}>
+          <a className="card" href={`#start/${course.id}`} style={theme(course)}>
+            <b>{course.title}</b>
+            <span>{course.description}</span>
+            <ProgressLine history={[]} remaining={Array<'unseen'>(chapters).fill('unseen')} total={chapters} from={null} goal={null} height={92} />
+            <span className="go">Choisir</span>
+          </a>
+        </li>
+      )
+    })}
   </ul>
 )
 
 function Welcome({ app }: { app: AppState }) {
   return (
     <main className="page">
-      <Title>Que voulez-vous apprendre ?</Title>
-      <p>{app.attempts.length ? 'Votre progression est gardée. Reprenez un cours quand vous voulez.' : 'Choisissez un cours pour commencer. Vous pourrez en ajouter d’autres.'}</p>
-      <CourseChoice list={courses} label="Choisir" />
+      <p className="brand">OpenTrame</p>
+      <Title>Que voulez-vous apprendre{'\u00a0'}?</Title>
+      <p>{app.attempts.length ? 'Votre progression est gardée. Reprenez un cours quand vous voulez.' : 'Gratuit et sans compte. Vous pourrez ajouter un autre cours plus tard.'}</p>
+      <CourseCards list={courses} />
       <a className="link" href="#backup">Reprendre une sauvegarde</a>
     </main>
   )
 }
 
+/** One touch starts the first lesson. Other choices stay below, for those who have a need or some knowledge. */
 export function StartPoint({ id, app }: { id: string; app: AppState }) {
   const content = contentOf(id)
-  const [choosing, setChoosing] = useState(false)
   if (!content) return <Home app={app} />
   const { course } = content
-  const start = (skillId: string) => {
-    app.follow(id, skillId)
-    const activity = app.choose(content, skillId)
-    if (activity) app.begin(content, activity)
-    else go('')
+  const [first, ...others] = chaptersOf(content)
+  const start = (chapter?: Chapter) => {
+    const choices = chapter ? { start: chapter.skills[0]!, chapter: chapter.id } : { start: first!.skills[0]! }
+    app.follow(id, choices)
+    app.begin(content, app.next(content, choices))
   }
   return (
-    <main className="page" style={theme(course)}>
-      <a className="link" href="#">Retour</a>
-      <Title>{course.title}</Title>
-      {choosing ? (
-        <>
-          <p>Touchez la notion que vous voulez travailler en premier. Les précédentes viendront à la fin.</p>
-          <div className="stack">
-            {course.skills.map((s) => (
-              <button type="button" className="secondary" key={s.id} onClick={() => start(s.id)}>
-                <span>{s.title}</span>
-                <small>{themeOf(course, s)}</small>
+    <main>
+      <section className="hero" style={theme(course)}>
+        <LightStatusBar />
+        <a className="link" href={app.followed.length ? '#courses' : '#'}>Retour</a>
+        <p className="course-name">{course.title}</p>
+        <Title>Par où commencer{'\u00a0'}?</Title>
+        <button type="button" className="primary" onClick={() => start()}>
+          <span>Depuis le début</span>
+          <small>{first!.title}</small>
+        </button>
+        {course.skills.some((s) => canAssess(content, s.id)) && (
+          <a className="secondary" href={`#test/${id}`}>
+            <span>J’ai déjà des bases</span>
+            <small>Test rapide</small>
+          </a>
+        )}
+      </section>
+      <div className="page" style={theme(course)}>
+        <h2>Ou selon votre besoin</h2>
+        <ul className="rows">
+          {others.map((c) => (
+            <li key={c.id}>
+              <button type="button" onClick={() => start(c)}>
+                <span><b>{c.title}</b><small>{plural(chapterSteps(content, [], c).length, 'leçon')}</small></span>
+                <u>Choisir</u>
               </button>
-            ))}
-          </div>
-        </>
-      ) : (
-        <>
-          <p>{course.description}. Par où voulez-vous commencer ?</p>
-          <div className="stack">
-            <button type="button" className="primary" onClick={() => start(course.skills[0]!.id)}>Je débute</button>
-            {course.skills.some((s) => canAssess(content, s.id)) && (
-              <button type="button" className="secondary" onClick={() => { app.follow(id); go(`test/${id}`) }}>Faire un test rapide</button>
-            )}
-            <button type="button" className="secondary" onClick={() => setChoosing(true)}>Choisir où commencer</button>
-          </div>
-          <FocusLink course={course}>Je sais déjà ce que je veux travailler</FocusLink>
-        </>
-      )}
+            </li>
+          ))}
+        </ul>
+        <p className="muted">Vous pourrez changer à tout moment.</p>
+      </div>
     </main>
   )
 }
 
 export function Path({ app }: { app: AppState }) {
-  if (!app.active) return <Welcome app={app} />
-  const { course } = app.active
-  const progress = courseProgress(app.active, app.attempts)
   const content = app.active
+  if (!content) return <Welcome app={app} />
+  const { course } = content
+  const s = summary(content, app)
+  const chapters = chaptersOf(content)
+  const now = app.next(content).at(-1)
+  const list = (all: Chapter[]) => (
+    <ul className="rows">
+      {all.map((c) => {
+        const { line, status } = chapterSummary(content, app, c)
+        return (
+          <li key={c.id}>
+            <a href={`#chapter/${course.id}/${c.id}`}>
+              <span><b>{c.title}</b><small>{now && c.skills.includes(now.skillId) && 'En ce moment. '}{status}</small></span>
+              <span className="tint"><MiniLine {...line} /></span>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
+  const more = chapters.filter((c) => !c.main)
   return (
     <main className="page" style={theme(course)}>
       <Title>{app.followed.length > 1 ? 'Parcours' : course.title}</Title>
@@ -279,47 +366,29 @@ export function Path({ app }: { app: AppState }) {
           </select>
         </label>
       )}
-      <FocusLink course={course}>Choisir mes priorités</FocusLink>
-      <p>Touchez une notion pour la travailler maintenant.</p>
-      <ul className="rows skills">
-        {course.skills.map((s) => {
-          const p = progress.get(s.id)!
-          const activity = app.choose(content, s.id)
-          return (
-            <li key={s.id}>
-              <button type="button" disabled={!activity} onClick={() => activity && app.begin(content, activity)}>
-                <span className="tint"><StateMark state={p.state} /></span>
-                <span>
-                  <b>{s.title}</b>
-                  <small>
-                    {themeOf(course, s)}
-                    {app.profile.focus[course.id]?.includes(s.theme) && ', prioritaire'}
-                    {p.due && `. À revoir ${whenIs(p.due, app.day)}`}
-                  </small>
-                </span>
-                <span>{STATE_NAMES[p.state]}</span>
-              </button>
-              {p.state !== 'mastered' && p.streak < 2 && canAssess(content, s.id) && (
-                <a className="link known" href={`#test/${course.id}/${s.id}`} aria-label={`Je connais déjà : ${s.title}`}>Je connais déjà</a>
-              )}
-            </li>
-          )
-        })}
-      </ul>
-      {course.skills.some((s) => canAssess(content, s.id)) && <a className="link" href={`#test/${course.id}`}>Refaire un test rapide</a>}
+      <p className="lead">{s.rating ? `${s.title}, ${sourceOf(s.rating)}` : s.skills}</p>
+      <CourseLine content={content} app={app} />
+      <Legend />
+      {list(chapters.filter((c) => c.main))}
+      {more.length > 0 && <h2>Pour aller plus loin</h2>}
+      {more.length > 0 && list(more)}
+      <div className="links">
+        <FocusLink course={course}>Choisir mes priorités</FocusLink>
+        {course.skills.some((k) => canAssess(content, k.id)) && <a className="link" href={`#test/${course.id}`}>{s.started ? 'Refaire un test rapide' : 'Faire un test rapide'}</a>}
+        {course.metric === 'rating' && <a className="link" href={`#rating/${course.id}`}>{s.rating ? 'Mettre à jour mon Elo' : 'Saisir mon Elo'}</a>}
+      </div>
     </main>
   )
 }
 
-export function Catalogue({ app }: { app: AppState }) {
+export function Courses({ app }: { app: AppState }) {
   const [message, setMessage] = useState('')
   const rest = courses.filter((c) => !app.followed.includes(c))
   const known = rest.filter((c) => summary(c, app).started)
   const fresh = rest.filter((c) => !known.includes(c))
   return (
     <main className="page">
-      <Title>Catalogue</Title>
-      <p>Arrêter un cours ne supprime rien : vous le retrouvez là où vous l’avez laissé.</p>
+      <Title>Cours</Title>
       <p role="status" className="status">{message}</p>
       {app.followed.length > 0 && (
         <>
@@ -334,6 +403,7 @@ export function Catalogue({ app }: { app: AppState }) {
               </li>
             ))}
           </ul>
+          <p className="muted">Arrêter un cours ne supprime rien.</p>
         </>
       )}
       {known.length > 0 && (
@@ -353,94 +423,12 @@ export function Catalogue({ app }: { app: AppState }) {
       )}
       {fresh.length > 0 && (
         <>
-          <h2>{app.followed.length + known.length ? 'Autres cours' : 'Tous les cours'}</h2>
-          <CourseChoice list={fresh} label="Choisir" />
+          <h2>{app.followed.length + known.length ? 'Ajouter un cours' : 'Tous les cours'}</h2>
+          <CourseCards list={fresh} />
         </>
       )}
-    </main>
-  )
-}
-
-function reportUrl(courseId: string, lessonId: string, stepId: string) {
-  const place = `${courseId} / ${lessonId} / ${stepId}`
-  return `${REPOSITORY}/issues/new?${new URLSearchParams({ title: `Erreur dans ${place}`, body: `Exercice : ${place}\n\nCe qui ne va pas :\n` })}`
-}
-
-export function Doing({ session, app }: { session: Session; app: AppState }) {
-  const { content, activity } = session
-  const { course, lessons } = content
-  const [at, setAt] = useState(0)
-  /** Result of the first try of each exercise. */
-  const [results, setResults] = useState<Record<string, boolean>>({})
-  const place = activity.steps[at]
-  const lesson = lessons.find((l) => l.id === place?.lessonId)
-  const step = lesson?.steps.find((s) => s.id === place?.stepId)
-  if (!place || !lesson || !step) return <Finished session={session} app={app} results={Object.values(results)} />
-
-  const last = at === activity.steps.length - 1
-  return (
-    <main className="page doing" style={theme(course)}>
-      <div className="bar">
-        <a className="link" href="#">Quitter</a>
-        <span>Étape {at + 1} sur {activity.steps.length}</span>
-      </div>
-      <Title key={at}>{lesson.title}</Title>
-      <StepView
-        key={`${lesson.id}/${step.id}`}
-        step={step}
-        lang={course.targetLanguage}
-        nextLabel={last ? 'Terminer' : 'Continuer'}
-        onNext={() => setAt(at + 1)}
-        onAnswer={(a) => {
-          const own = results[step.id]
-          if (own === undefined) setResults({ ...results, [step.id]: a.correct && !a.assisted })
-          app.record({
-            ...a,
-            courseId: course.id,
-            skillId: activity.skillId,
-            lessonId: lesson.id,
-            stepId: step.id,
-            source: activity.type,
-          })
-        }}
-      />
-      <footer>
-        {(lesson.ai || !lesson.reviewers.length) && (
-          <p className="muted">{lesson.ai ? 'Leçon écrite avec l’IA' : 'Leçon'}{lesson.reviewers.length ? '.' : ', pas encore relue par une personne.'}</p>
-        )}
-        <a className="link" href={reportUrl(course.id, lesson.id, step.id)} target="_blank" rel="noreferrer">Signaler une erreur</a>
-      </footer>
-    </main>
-  )
-}
-
-function Finished({ session, app, results }: { session: Session; app: AppState; results: boolean[] }) {
-  const { content, activity } = session
-  const { course } = content
-  const skill = course.skills.find((s) => s.id === activity.skillId)!
-  const p = skillProgress(attemptsOf(app.attempts, course.id).filter((a) => a.skillId === skill.id))
-  const right = results.filter(Boolean).length
-  const other = app.followed.find((c) => c.course.id !== course.id)
-  return (
-    <main className="page" style={theme(course)}>
-      <Title>Séance terminée</Title>
-      {results.length > 0 && <p className="lead">{right} sur {results.length} du premier coup, sans aide.</p>}
-      <div className="state">
-        <span className="tint"><StateMark state={p.state} /></span>
-        <p>
-          <b>{skill.title} : {STATE_NAMES[p.state]}</b>
-          {p.state === 'fragile' && ' Il faut trois réussites de suite, sur deux jours différents, pour l’acquérir.'}
-          {p.due && ` À revoir ${whenIs(p.due, app.day)}.`}
-        </p>
-      </div>
-      <div className="stack">
-        <a className="primary" href="#">Revenir à l’accueil</a>
-        {other && (
-          <button type="button" className="secondary" onClick={() => { app.show(other.course.id); go('') }}>
-            Passer à l’autre cours : {other.course.title}
-          </button>
-        )}
-      </div>
+      <h2>Ma progression</h2>
+      <a className="link" href="#backup">Sauvegarder ou reprendre une copie</a>
     </main>
   )
 }

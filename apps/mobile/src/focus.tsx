@@ -10,7 +10,7 @@ export function Focus({ id, app }: { id: string; app: AppState }) {
   const { course } = content
   return (
     <main className="page" style={theme(course)}>
-      <a className="link" href="#">Retour</a>
+      <a className="link" href="#path">Retour</a>
       <Title>Mes priorités</Title>
       <p>Les thèmes cochés passent en premier, après les révisions du jour. Vous pouvez changer d’avis à tout moment.</p>
       <form

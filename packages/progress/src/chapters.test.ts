@@ -40,6 +40,7 @@ test('the chapter chosen last comes before the themes, and the course goes on af
 })
 test('the course starts in the advised chapter, and earlier chapters come last', () => {
   assert.deepEqual(ids([], D1, { start: 'r3' }), ['lesson r3'])
+  assert.deepEqual(ids([], D1, { start: 's2' }), ['lesson r3'], 'an aim is never started before what it needs')
   assert.deepEqual(ids([...did('r3', D1), ...did('s2', D1), ...did('r4', D1)], D1, { start: 'r3' }), ['lesson r1'])
 })
 test('a lesson done moves its chapter, before it is mastered', () => {

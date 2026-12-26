@@ -1,10 +1,9 @@
-import { MAX_QUESTIONS, nextQuestion, PASS, placementResult, type PlacementAnswer, type Verdict } from '@opentrame/progress'
+import { chapterOf, MAX_QUESTIONS, nextQuestion, PASS, placementResult, type PlacementAnswer } from '@opentrame/progress'
 import { StepView } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
 import { Home, theme, Title } from './screens.tsx'
-
-const VERDICTS: Record<Verdict, string> = { passed: '✓ Réussie', failed: 'À travailler', untested: 'Pas évaluée' }
+import { plural } from './words.ts'
 
 /** Address: `<course>` for the whole assessment, `<course>/<skill>` for « Je connais déjà ». */
 export function Placement({ route, app }: { route: string; app: AppState }) {
@@ -16,11 +15,13 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
   if (!content) return <Home app={app} />
   const { course, lessons } = content
   const skill = course.skills.find((s) => s.id === only)
+  /* The course is followed at the end only: leaving the test must not skip the choice of a start. */
+  const back = only ? `chapter/${courseId}/${only}` : app.followed.includes(content) ? 'path' : `start/${courseId}`
 
   if (!begun)
     return (
       <main className="page" style={theme(course)}>
-        <a className="link" href="#">Retour</a>
+        <a className="link" href={`#${back}`}>Retour</a>
         <Title>Test rapide</Title>
         <p>
           {MAX_QUESTIONS} questions au plus, sur les notions du cours. Il sert seulement à savoir par où commencer : il ne mesure pas
@@ -41,7 +42,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
     return (
       <main className="page doing" style={theme(course)}>
         <div className="bar">
-          <button type="button" className="link" onClick={() => (answers.length ? setStopped(true) : go(only ? 'path' : ''))}>Arrêter</button>
+          <button type="button" className="link" onClick={() => (answers.length ? setStopped(true) : go(back))}>Arrêter</button>
           <span>{only ? `Question ${answers.length + 1} sur ${PASS}` : `Question ${answers.length + 1}`}</span>
         </div>
         <Title key={answers.length}>{skill?.title ?? 'Test rapide'}</Title>
@@ -60,12 +61,11 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
   }
 
   const result = placementResult(content, answers)
-  const start = course.skills.find((s) => s.id === result.start)
   const own = result.skills.find((s) => s.id === only)
-  return (
-    <main className="page" style={theme(course)}>
-      <Title>{only ? (skill?.title ?? '') : 'Résultat du test'}</Title>
-      {own ? (
+  if (own)
+    return (
+      <main className="page" style={theme(course)}>
+        <Title>{skill?.title ?? ''}</Title>
         <p className="lead">
           {own.verdict === 'passed'
             ? 'Réussi. Une bonne réponse un autre jour, et cette notion sera acquise.'
@@ -73,30 +73,38 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
               ? 'Pas encore. Une leçon vous aidera à la revoir.'
               : 'Pas assez de réponses pour conclure.'}
         </p>
+        <a className="primary" href={`#${back}`}>Revenir au chapitre</a>
+      </main>
+    )
+
+  const start = result.start ?? undefined
+  const chapter = start && chapterOf(content, start)
+  const titles = (verdict: string) => result.skills.filter((r) => r.verdict === verdict).map((r) => course.skills.find((s) => s.id === r.id)!.title)
+  const [passed, failed, untested] = [titles('passed'), titles('failed'), titles('untested')]
+  return (
+    <main className="page" style={theme(course)}>
+      {/* The advice first: the detail is only there to explain it. */}
+      <Title>{chapter ? 'Voici par où commencer' : 'Tout est réussi'}</Title>
+      {chapter ? (
+        <p className="lead"><b>{chapter.title}</b></p>
       ) : (
-        <>
-          <ul className="results">
-            {result.skills.map((r) => (
-              <li key={r.id}>
-                <b>{course.skills.find((s) => s.id === r.id)!.title}</b>
-                <span>{VERDICTS[r.verdict]}</span>
-              </li>
-            ))}
-          </ul>
-          {result.skills.some((r) => r.verdict === 'passed') && <p>Une notion réussie sera acquise après une bonne réponse un autre jour.</p>}
-          {start && <p>Nous vous conseillons de commencer par <b>{start.title}</b>. Vous pourrez en choisir une autre dans le parcours.</p>}
-        </>
+        <p className="lead">Une bonne réponse un autre jour, et ces notions seront acquises.</p>
       )}
       <button
         type="button"
         className="primary"
         onClick={() => {
-          if (!only && start) app.follow(courseId, start.id)
-          go(only ? 'path' : '')
+          app.follow(courseId, start ? { start } : {})
+          const parts = app.next(content, { start, focus: app.profile.focus[courseId] })
+          if (chapter && parts.length) app.begin(content, parts)
+          else go('')
         }}
       >
-        {only ? 'Revenir au parcours' : 'Continuer'}
+        {chapter ? 'Commencer' : 'Continuer'}
       </button>
+      {passed.length > 0 && <><h2>✓ Réussi</h2><p>{passed.join(', ')}.</p></>}
+      {failed.length > 0 && <><h2>À travailler</h2><p>{failed.join(', ')}.</p></>}
+      {untested.length > 0 && <p className="muted">{plural(untested.length, 'autre notion n’a pas été évaluée', 'autres notions n’ont pas été évaluées')}. Vous pouvez choisir un autre chapitre dans le parcours.</p>}
     </main>
   )
 }

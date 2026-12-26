@@ -80,7 +80,7 @@ export function progressTrace(
   const isNew = history.length < 2
   const today = isNew ? 26 : width / 2
   const x = (time: number) => 6 + (today - 6) * time
-  const y = (count: number) => height - 32 - (count / total) * (height - 70)
+  const y = (count: number) => height - 32 - (count / total) * (height - 46)
   const points: Point[] = isNew ? [[today, y(history[0]?.value ?? 0)]] : history.map((h): Point => [x(h.time), y(h.value)])
   const now = points.length - 1
   const mastered = history.at(-1)?.value ?? 0

@@ -4,8 +4,22 @@
     {
       "name": "trial",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@opentrame/trial", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "@opentrame/trial",
+        "dev"
+      ],
       "port": 5180
+    },
+    {
+      "name": "mobile",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@opentrame/mobile",
+        "dev"
+      ],
+      "port": 5190
     }
   ]
 }

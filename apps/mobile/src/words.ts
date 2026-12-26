@@ -34,7 +34,7 @@ export function explain(reason: Reason, today: string, titleOf: (skillId: string
     case 'placed':
       return 'Votre test montre que cette notion est à travailler.'
     case 'fragile':
-      return 'Vous avez fait une erreur sur cette notion, ou elle manque encore d’exercices.'
+      return 'Vous avez fait une erreur sur cette notion aujourd’hui.'
     case 'start':
       return 'C’est votre point de départ.'
     case 'focus':
@@ -42,8 +42,10 @@ export function explain(reason: Reason, today: string, titleOf: (skillId: string
     case 'prepares':
       return `Cette notion prépare « ${titleOf(reason.skillId)} », que vous voulez travailler.`
     case 'next':
-      return 'C’est la notion suivante de votre parcours.'
+      return 'C’est la suite de votre parcours.'
     case 'practice':
       return `Rien à revoir avant ${whenIs(reason.due, today)}. Vous pouvez vous entraîner si vous le souhaitez.`
+    case 'chosen':
+      return 'Vous avez choisi cette leçon.'
   }
 }

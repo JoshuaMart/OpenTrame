@@ -1,6 +1,6 @@
 import {
-  activityFor, addRating, courseProgress, dayOf, localIso, mergeBackup, nextActivity, readBackup, writeBackup,
-  type Activity, type Attempt, type CourseContent, type Profile, type Rating, type Reason,
+  addRating, dayOf, localIso, mergeBackup, nextSession, readBackup, writeBackup,
+  type Activity, type Attempt, type Choices, type CourseContent, type Profile, type Rating,
 } from '@opentrame/progress'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import courses from 'virtual:courses'
@@ -50,11 +50,12 @@ export interface AppState {
   problem: string | null
   record: (a: Omit<Attempt, 'id' | 'at'>) => void
   show: (courseId: string) => void
-  follow: (courseId: string, start?: string) => void
+  /** `chapter` is a skill of the chapter to do now. */
+  follow: (courseId: string, choices?: Pick<Choices, 'start' | 'chapter'>) => void
   stop: (courseId: string) => void
-  begin: (content: CourseContent, activity: Activity) => void
-  next: (content: CourseContent) => Activity | null
-  choose: (content: CourseContent, skillId: string) => Activity | null
+  begin: (content: CourseContent, parts: Activity[]) => void
+  /** The next session. `choices` replace the saved ones, for a choice that was just made. */
+  next: (content: CourseContent, choices?: Choices) => Activity[]
   /** Themes found hard. Also follows the course. */
   setFocus: (courseId: string, themes: string[]) => void
   rate: (rating: Omit<Rating, 'id' | 'at'>) => void
@@ -66,7 +67,10 @@ export interface AppState {
 export interface Session {
   id: number
   content: CourseContent
-  activity: Activity
+  /** Reviews, then a lesson. */
+  parts: Activity[]
+  /** Screen to go back to. */
+  from: string
 }
 
 export function useApp(): AppState | { loading: true; problem: string | null } {
@@ -122,26 +126,26 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
   return {
     day, attempts, profile, followed, active, session, problem, record,
     show: (id) => change({ ...profile, active: id }),
-    follow: (id, start) =>
+    follow: (id, { start, chapter } = {}) =>
       change({
         ...profile,
         followed: profile.followed.includes(id) ? profile.followed : [...profile.followed, id],
         active: id,
         starts: start ? { ...profile.starts, [id]: start } : profile.starts,
+        chapter: chapter ? { ...profile.chapter, [id]: chapter } : profile.chapter,
       }),
     stop: (id) => {
       const rest = profile.followed.filter((f) => f !== id)
       change({ ...profile, followed: rest, active: profile.active === id ? (rest[0] ?? null) : profile.active })
     },
-    begin: (content, activity) => {
-      setSession((s) => ({ id: (s?.id ?? 0) + 1, content, activity }))
+    begin: (content, parts) => {
+      const route = location.hash.slice(1)
+      setSession((s) => ({ id: (s?.id ?? 0) + 1, content, parts, from: route === 'do' ? (s?.from ?? '') : route.startsWith('chapter/') ? route : '' }))
       go('do')
     },
-    next: (content) => nextActivity(content, attempts, day, profile.starts[content.course.id], profile.focus[content.course.id]),
-    choose: (content, skillId) => {
-      const seen = courseProgress(content, attempts).get(skillId)
-      const reason: Reason = seen?.lastDay ? { kind: 'due', lastDay: seen.lastDay } : { kind: 'start' }
-      return activityFor(content, attempts, skillId, reason)
+    next: (content, choices) => {
+      const { id } = content.course
+      return nextSession(content, attempts, day, choices ?? { start: profile.starts[id], focus: profile.focus[id], chapter: profile.chapter[id] })
     },
     setFocus: (id, themes) =>
       change({
@@ -149,6 +153,8 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
         followed: profile.followed.includes(id) ? profile.followed : [...profile.followed, id],
         active: id,
         focus: { ...profile.focus, [id]: themes },
+        /* The last choice wins: these themes now come before the chapter chosen earlier. */
+        chapter: themes.length ? Object.fromEntries(Object.entries(profile.chapter).filter(([course]) => course !== id)) : profile.chapter,
       }),
     rate: (r) => change({ ...profile, ratings: addRating(profile.ratings, { ...r, id: crypto.randomUUID(), at: localIso(new Date()) }) }),
     unrate: (id) => change({ ...profile, ratings: profile.ratings.filter((r) => r.id !== id) }),

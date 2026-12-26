@@ -14,23 +14,26 @@ function useWidth() {
   return [ref, width] as const
 }
 
-const HEIGHT = 210
+/** Beyond this, the rings touch each other and say nothing. */
+const MAX_RINGS = 15
 
 /** Progress line of a course. The sentence for screen readers is given by the parent. */
-export function ProgressLine({ history, remaining, total, from, goal }: {
+export function ProgressLine({ history, remaining, total, from, goal, height = 170 }: {
   history: HistoryPoint[]
   remaining: ('fragile' | 'unseen')[]
   total: number
   /** Label of the first day. */
   from: string | null
-  goal: string
+  goal: string | null
+  height?: number
 }) {
   const [ref, width] = useWidth()
-  const t = width > 0 ? progressTrace(history, remaining, total, width, HEIGHT) : null
+  const t = width > 0 ? progressTrace(history, remaining, total, width, height) : null
   return (
     <div ref={ref} aria-hidden="true">
+      {goal && <p className="goal-name">{goal}</p>}
       {t && (
-        <svg className="trace" width={width} height={HEIGHT}>
+        <svg className="trace" width={width} height={height}>
           <path className="thin" d={t.unseen} />
           {t.fragile.map((d) => (
             <path key={d} className="dash" pathLength={1} d={d} />
@@ -39,14 +42,13 @@ export function ProgressLine({ history, remaining, total, from, goal }: {
           {t.masteredDots.map(([x, y]) => (
             <circle key={x} className="dot" cx={x} cy={y} r="3.5" />
           ))}
-          {t.unseenDots.map(([x, y]) => (
+          {t.unseenDots.length <= MAX_RINGS && t.unseenDots.map(([x, y]) => (
             <circle key={x} className="ring" cx={x} cy={y} r="5" />
           ))}
           <circle className="node" cx={t.here[0]} cy={t.here[1]} r="10" />
           <circle className="goal" cx={t.goal[0]} cy={t.goal[1]} r="9" />
-          {!t.isNew && from && <text x="6" y={HEIGHT - 4}>{from}</text>}
-          <text x={t.isNew ? 0 : t.here[0]} y={HEIGHT - 4} textAnchor={t.isNew ? 'start' : 'middle'}>aujourd’hui</text>
-          <text className="strong" x={width - 2} y={t.goal[1] - 18} textAnchor="end">{goal}</text>
+          {!t.isNew && from && <text x="6" y={height - 4}>{from}</text>}
+          <text x={t.isNew ? 0 : t.here[0]} y={height - 4} textAnchor={t.isNew ? 'start' : 'middle'}>aujourd’hui</text>
         </svg>
       )}
     </div>

@@ -101,7 +101,7 @@ export function lessonActivity(content: CourseContent, attempts: readonly Attemp
 }
 
 export interface Choices {
-  /** Skill advised by the assessment, or the first one. The chapters before it come last. */
+  /** Skill advised by the assessment, or the first one. Its chapter comes first, and the ones before it last. */
   start?: string | undefined
   /** Themes chosen by the learner: they come before the course. */
   focus?: readonly string[] | undefined
@@ -143,13 +143,11 @@ export function nextSession(content: CourseContent, attempts: readonly Attempt[]
     for (const o of needed) prepares.set(o.id, s.id)
     return [...needed, s]
   })
-  /* The rest follows the chapters, from the one where the learner starts. */
+  /* The rest follows the chapters, from the one of the start. Inside it, the order stays: a dialogue needs its rules. */
   const chapters = chaptersOf(content).map((c) => c.skills)
   const from = Math.max(0, chapters.findIndex((c) => start !== undefined && c.includes(start)))
-  const [first = [], ...others] = [...chapters.slice(from), ...chapters.slice(0, from)]
-  const at = Math.max(0, first.indexOf(start ?? ''))
   const current = chapter === undefined ? [] : (chapterOf(content, chapter)?.skills ?? [])
-  const path = [...first.slice(at), ...first.slice(0, at), ...others.flat()]
+  const path = [...chapters.slice(from), ...chapters.slice(0, from)].flat()
   const order = [...new Set([...current, ...chosen.map((s) => s.id), ...path])]
 
   for (const id of order) {

@@ -11,7 +11,7 @@
 body { margin: 0; overflow-wrap: break-word; background: #fff; color: var(--ink); font: 1.0625rem/1.45 var(--text); -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
 h1, h2, h3 { font-family: var(--title); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
-h1 { font-size: 2.05rem; }
+h1 { font-size: min(2.05rem, 13vw); text-wrap: balance; }
 h2 { font-size: 1.5rem; margin-top: 0.75rem; }
 h3 { font-size: 1.15rem; }
 h1:focus, h2:focus { outline: none; }
@@ -23,12 +23,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .link { align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-align: start; }
 .primary, .secondary {
   min-height: 54px; padding: 8px 20px; border-radius: 14px; border: 2px solid var(--accent);
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 14px;
   font: 600 1.15rem/1.2 var(--title); text-decoration: none; text-align: start;
 }
 .primary { background: var(--accent); color: #fff; }
 .secondary { color: var(--accent); }
-.primary small { font: 500 1rem var(--text); white-space: nowrap; }
+.primary small { font: 500 1rem/1.25 var(--text); text-align: end; }
 .choices { display: grid; gap: 10px; }
 .secondary:disabled { opacity: 0.45; text-decoration: line-through; cursor: default; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -62,8 +62,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .trace.mark, .trace.mini { flex: none; }
 .trace .node { stroke-width: 5; }
 .trace .goal { fill: currentColor; stroke: none; }
-.trace text { font: 500 0.94rem var(--text); fill: var(--on-ground, var(--ink)); }
+.trace text { font: 500 min(0.94rem, 4.6vw) var(--text); fill: var(--on-ground, var(--ink)); }
 .trace .strong { font-weight: 700; font-size: 1.06rem; }
+.goal-name { text-align: end; font: 700 1.06rem/1.25 var(--text); }
 .over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .zone { position: relative; margin: 0 -20px; padding: 0 28px; }
 .sentence { font-size: 2.1rem; line-height: 1.62; font-weight: 600; letter-spacing: -0.01em; }
