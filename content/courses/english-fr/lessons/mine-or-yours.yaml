@@ -1,0 +1,95 @@
+schema: 1
+id: mine-or-yours
+title: "À moi, à vous"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: one-word
+    type: explanation
+    text: "« Le mien », « la mienne », « à moi » : un seul mot suffit, mine. Pour les autres, c’est yours, his, hers, ours et theirs. Le nom disparaît, et the aussi."
+    examples:
+      - text: "This bag is mine."
+        translation: "Ce sac est à moi."
+      - text: "Is this coat yours?"
+        translation: "Ce manteau est à vous ?"
+
+  - id: not-my-phone
+    type: gap-choice
+    before: "This phone isn’t"
+    after: "."
+    translation: "Ce téléphone n’est pas à moi."
+    options:
+      - text: "my"
+        feedback: "My attend un nom : my phone. Tout seul, c’est mine."
+      - text: "at me"
+        feedback: "« À moi » ne se traduit pas mot à mot : this phone isn’t mine."
+      - text: "mine"
+        correct: true
+        feedback: "Mine, tout seul, sans the."
+
+  - id: bigger-flat
+    type: gap-choice
+    before: "My flat is small."
+    after: "is bigger."
+    translation: "Mon appartement est petit. Le vôtre est plus grand."
+    options:
+      - text: "Yours"
+        correct: true
+        feedback: "Yours remplace your flat."
+      - text: "The yours"
+        feedback: "« Le vôtre » a un article, yours n’en veut pas : yours is bigger."
+      - text: "Your"
+        feedback: "Your attend un nom : your flat. Tout seul, c’est yours."
+
+  - id: new-house
+    type: gap-choice
+    before: "Their house is old, and"
+    after: "is new."
+    translation: "Leur maison est vieille, et la nôtre est neuve."
+    options:
+      - text: "our"
+        feedback: "Our attend un nom : our house. Tout seul, c’est ours."
+      - text: "ours"
+        correct: true
+        feedback: "Ours remplace our house."
+      - text: "us"
+        feedback: "Us, c’est « nous ». Pour « la nôtre » : ours."
+
+  - id: whose
+    type: explanation
+    text: "Pour demander à qui est une chose, commencez par whose. On répond avec mine, yours, ou un prénom suivi de ’s."
+    examples:
+      - text: "Whose keys are these?"
+        translation: "À qui sont ces clés ?"
+      - text: "They’re Emma’s."
+        translation: "Elles sont à Emma."
+
+  - id: whose-bag
+    type: gap-choice
+    before: ""
+    after: "bag is this?"
+    translation: "À qui est ce sac ?"
+    options:
+      - text: "Who’s"
+        feedback: "Who’s et whose sonnent pareil, mais who’s veut dire who is. Pour « à qui » : whose bag."
+      - text: "Whose"
+        correct: true
+        feedback: "Whose, puis la chose."
+      - text: "To who"
+        feedback: "« À qui » ne se traduit pas mot à mot : whose bag is this?"
+
+  - id: his-or-hers
+    type: gap-choice
+    before: "It isn’t his coat, it’s"
+    after: "."
+    translation: "Ce n’est pas son manteau à lui, c’est le sien à elle."
+    options:
+      - text: "her"
+        feedback: "Her attend un nom : her coat. Tout seul, il prend un -s : hers."
+      - text: "her’s"
+        feedback: "Pas d’apostrophe dans hers, ni dans yours ou ours."
+      - text: "hers"
+        correct: true
+        feedback: "Hers, tout seul, avec un -s et sans apostrophe."

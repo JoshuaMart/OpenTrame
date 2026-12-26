@@ -1,0 +1,95 @@
+schema: 1
+id: somebody-or-anybody
+title: "Quelqu’un, rien, nulle part"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: some-any-again
+    type: explanation
+    text: "Vous connaissez some et any. Ajoutez -body pour une personne, -thing pour une chose et -where pour un lieu. Le choix reste le même, en général : some pour affirmer, any avec une négation et dans la plupart des questions. Someone et anyone veulent dire la même chose que somebody et anybody."
+    examples:
+      - text: "Somebody left a message."
+        translation: "Quelqu’un a laissé un message."
+      - text: "I can’t see anything."
+        translation: "Je ne vois rien."
+
+  - id: at-the-door
+    type: gap-choice
+    before: "There’s"
+    after: "at the door."
+    translation: "Il y a quelqu’un à la porte."
+    options:
+      - text: "something"
+        feedback: "Something, c’est « quelque chose ». Une personne, c’est somebody."
+      - text: "anybody"
+        feedback: "Vous affirmez, donc some : somebody."
+      - text: "somebody"
+        correct: true
+        feedback: "Some parce que vous affirmez, body pour une personne."
+
+  - id: did-not-see
+    type: gap-choice
+    before: "I didn’t see"
+    after: "."
+    translation: "Je n’ai vu personne."
+    options:
+      - text: "anybody"
+        correct: true
+        feedback: "Didn’t dit déjà non, donc any."
+      - text: "nobody"
+        feedback: "Didn’t dit déjà non, et une seule négation suffit : I didn’t see anybody."
+      - text: "somebody"
+        feedback: "Avec didn’t, some devient any : I didn’t see anybody."
+
+  - id: lost-keys
+    type: gap-choice
+    before: "I can’t find my keys"
+    after: "."
+    translation: "Je ne trouve mes clés nulle part."
+    options:
+      - text: "nowhere"
+        feedback: "Can’t dit déjà non, et une seule négation suffit : I can’t find them anywhere."
+      - text: "anywhere"
+        correct: true
+        feedback: "Can’t dit déjà non, donc any, et -where pour un lieu."
+      - text: "anything"
+        feedback: "Anything, c’est une chose. Pour un lieu : anywhere."
+
+  - id: nobody-and-everybody
+    type: explanation
+    text: "Nobody et nothing disent non à eux seuls, alors le verbe reste positif. Et everybody, « tout le monde », se conjugue comme he : everybody is, everybody knows. « Partout », c’est everywhere."
+    examples:
+      - text: "Nobody knows."
+        translation: "Personne ne le sait."
+      - text: "There’s nothing in the fridge."
+        translation: "Il n’y a rien dans le frigo."
+
+  - id: empty-house
+    type: gap-choice
+    before: ""
+    after: "here."
+    translation: "Personne n’habite ici."
+    options:
+      - text: "Nobody doesn’t live"
+        feedback: "Deux négations s’annulent : là, tout le monde habiterait ici ! Dites nobody lives."
+      - text: "Anybody doesn’t live"
+        feedback: "Une phrase ne commence pas par anybody pour dire « personne » : nobody lives here."
+      - text: "Nobody lives"
+        correct: true
+        feedback: "Nobody dit non, et lives garde son -s."
+
+  - id: all-here
+    type: gap-choice
+    before: "Everybody"
+    after: "happy today."
+    translation: "Tout le monde est content aujourd’hui."
+    options:
+      - text: "are"
+        feedback: "« Tout le monde est » : comme en français, everybody prend le singulier. Everybody is."
+      - text: "is"
+        correct: true
+        feedback: "Everybody, comme he : is."
+      - text: "be"
+        feedback: "Be doit se conjuguer : everybody is."

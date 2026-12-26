@@ -1,0 +1,70 @@
+schema: 1
+id: bag-on-the-bus
+title: "Au bureau des objets trouvés"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: i-left-it
+    type: explanation
+    text: "Pour un objet oublié quelque part, l’anglais dit I left it, « je l’ai laissé ». Au Royaume-Uni, le bureau des objets trouvés s’appelle, à l’envers du nôtre, celui des objets perdus : the lost property office. Aux États-Unis, c’est the lost and found."
+    examples:
+      - text: "I left my phone at the café."
+        translation: "J’ai oublié mon téléphone au café."
+
+  - id: lost-property-office
+    type: dialogue
+    context: "Lundi soir. Votre sac vert n’est plus là. Vous allez au bureau des objets trouvés, à la gare routière."
+    lines:
+      - speaker: Employé
+        text: "Hello. Did you lose something?"
+        translation: "Bonjour. Vous avez perdu quelque chose ?"
+      - prompt: "Dites que vous avez laissé votre sac dans le bus."
+        options:
+          - text: "Yes, I let my bag on the bus."
+            feedback: "Let, c’est « laisser faire ». Laisser un objet quelque part, c’est leave, donc left."
+          - text: "Yes, I left my bag on the bus."
+            correct: true
+            feedback: "Leave devient left, et on parce que c’est un bus."
+          - text: "Yes, I leaved my bag on the bus."
+            feedback: "Leave est irrégulier : I left my bag."
+      - speaker: Employé
+        text: "When was that?"
+        translation: "C’était quand ?"
+      - prompt: "Dites que c’était ce matin, et que vous alliez au travail."
+        options:
+          - text: "This morning. I were going to work."
+            feedback: "Avec I, c’est was : I was going to work."
+          - text: "This morning. I was go to work."
+            feedback: "Il manque -ing : I was going to work."
+          - text: "This morning. I was going to work."
+            correct: true
+            feedback: "Vous étiez en chemin, donc was et -ing."
+      - speaker: Employé
+        text: "OK. Was there anything in it?"
+        translation: "D’accord. Il y avait quelque chose dedans ?"
+      - prompt: "Dites qu’il y avait un livre, mais rien de cher."
+        options:
+          - text: "There was a book, but nothing expensive."
+            correct: true
+            feedback: "Nothing, puis l’adjectif, sans « de »."
+          - text: "There was a book, but nothing of expensive."
+            feedback: "Le « de » de « rien de cher » ne se traduit pas : nothing expensive."
+          - text: "There was a book, but not nothing expensive."
+            feedback: "Nothing dit non tout seul : nothing expensive."
+      - speaker: Employé
+        text: "I have a black bag here. Is this one yours?"
+        translation: "J’ai un sac noir ici. Celui-ci est à vous ?"
+      - prompt: "Dites que non, que le vôtre est vert."
+        options:
+          - text: "No, the mine is green."
+            feedback: "« Le mien » a un article, mine n’en veut pas : mine is green."
+          - text: "No, mine is green."
+            correct: true
+            feedback: "Mine remplace my bag."
+          - text: "No, my is green."
+            feedback: "My attend un nom : my bag. Tout seul, c’est mine."
+      - speaker: Employé
+        text: "Green? Oh! A man with a red beard took it at lunchtime."
+        translation: "Vert ? Oh ! Un homme avec une barbe rousse l’a pris à midi."

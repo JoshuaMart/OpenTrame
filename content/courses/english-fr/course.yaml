@@ -368,13 +368,6 @@ skills:
     level: A2
     requires: [past-simple, questions-do, negation-do]
     lessons: [did-you-go]
-  - id: past-continuous
-    title: Was et were + -ing
-    theme: past
-    level: A2
-    requires: [past-simple, was-were, present-continuous]
-    cefrj: [66]
-    lessons: []
   - id: present-perfect
     title: Present perfect
     theme: past
@@ -454,20 +447,6 @@ skills:
     requires: [countable-nouns]
     cefrj: [18]
     lessons: [much-or-many]
-  - id: possessive-pronouns
-    title: Mine, yours, hers
-    theme: pronouns
-    level: A2
-    requires: [possessives]
-    cefrj: [22]
-    lessons: []
-  - id: somebody-anything
-    title: Somebody, anything, nobody
-    theme: pronouns
-    level: A2
-    requires: [some-any]
-    cefrj: [24]
-    lessons: []
   - id: manner-adverbs
     title: Adverbes de manière
     theme: adverbs
@@ -558,13 +537,40 @@ skills:
     level: A2
     requires: [superlatives, relative-pronouns]
     lessons: [emma-comes-to-town, city-tour, who-is-that, show-around-aloud]
+  - id: possessive-pronouns
+    title: À moi, à vous, à elle
+    theme: pronouns
+    level: A2
+    requires: [possessives]
+    cefrj: [22]
+    lessons: [mine-or-yours]
+  - id: somebody-anything
+    title: Somebody, anything, nobody
+    theme: pronouns
+    level: A2
+    requires: [some-any]
+    cefrj: [24]
+    lessons: [somebody-or-anybody]
+  - id: past-continuous
+    title: J’étais en train de…
+    theme: past
+    level: A2
+    requires: [past-simple, was-were, present-continuous]
+    cefrj: [66]
+    lessons: [what-were-you-doing]
   - id: movement-prepositions
     title: To, into, from
     theme: prepositions
     level: A2
     requires: [place-prepositions]
     cefrj: [21]
-    lessons: []
+    lessons: [to-from-into]
+  - id: lost-property
+    title: Retrouver un objet perdu
+    theme: situations
+    level: A2
+    requires: [possessive-pronouns, somebody-anything, past-continuous, movement-prepositions]
+    lessons: [bag-on-the-bus, follow-the-bag, liam-has-it, say-what-you-lost]
   - id: two-objects
     title: Give me the book, explain it to me
     theme: patterns

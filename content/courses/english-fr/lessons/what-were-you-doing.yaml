@@ -1,0 +1,90 @@
+schema: 1
+id: what-were-you-doing
+title: "Raconter ce qui se passait"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-the-middle
+    type: explanation
+    text: "Was ou were, puis -ing : vous étiez en plein milieu de quelque chose. En français, c’est souvent notre imparfait."
+    examples:
+      - text: "I was cooking at seven o’clock."
+        translation: "À sept heures, je faisais la cuisine."
+      - text: "They were waiting for the bus."
+        translation: "Ils attendaient le bus."
+
+  - id: eight-last-night
+    type: gap-choice
+    before: "What"
+    after: "at eight last night?"
+    translation: "Que faisiez-vous hier soir à huit heures ?"
+    options:
+      - text: "you were doing"
+        feedback: "Dans une question, were passe devant you : what were you doing?"
+      - text: "were you doing"
+        correct: true
+        feedback: "Were passe devant you, et doing garde son -ing."
+      - text: "did you doing"
+        feedback: "Avec -ing, il faut be, pas did : what were you doing?"
+
+  - id: rain-outside
+    type: gap-choice
+    before: "It"
+    after: "when we left."
+    translation: "Il pleuvait quand nous sommes partis."
+    options:
+      - text: "were raining"
+        feedback: "Avec it, c’est was : it was raining."
+      - text: "was rain"
+        feedback: "Il manque -ing : it was raining."
+      - text: "was raining"
+        correct: true
+        feedback: "La pluie était déjà là, donc was et -ing."
+
+  - id: then-something-happens
+    type: explanation
+    text: "Souvent, quelque chose vient vous interrompre. Ce que vous faisiez prend was + -ing, et ce qui arrive prend le prétérit."
+    examples:
+      - text: "I was sleeping when the phone rang."
+        translation: "Je dormais quand le téléphone a sonné."
+      - text: "We were having dinner when he called."
+        translation: "Nous étions en train de dîner quand il a appelé."
+
+  - id: liam-came-in
+    type: gap-choice
+    before: "We were watching a film when Liam"
+    after: "."
+    translation: "Nous regardions un film quand Liam est arrivé."
+    options:
+      - text: "was arriving"
+        feedback: "Was arriving, il serait encore en chemin. Il est arrivé d’un coup : arrived."
+      - text: "arrived"
+        correct: true
+        feedback: "Il vous interrompt, donc le prétérit."
+      - text: "arrives"
+        feedback: "Arrives est au présent. La scène est passée : arrived."
+
+  - id: not-always-ing
+    type: explanation
+    text: "L’imparfait ne donne pas toujours -ing. Avec want, know, like ou need, restez en général au prétérit : ce ne sont pas des actions. Pour une habitude passée aussi."
+    examples:
+      - text: "I knew his name."
+        translation: "Je connaissais son nom."
+      - text: "I walked to school every day."
+        translation: "J’allais à l’école à pied tous les jours."
+
+  - id: time-to-go-home
+    type: gap-choice
+    before: "It was late, and I"
+    after: "to go home."
+    translation: "Il était tard, et je voulais rentrer."
+    options:
+      - text: "wanted"
+        correct: true
+        feedback: "Vouloir n’est pas une action en cours, donc le prétérit."
+      - text: "was wanting"
+        feedback: "Want ne prend presque jamais -ing : I wanted to go home."
+      - text: "want"
+        feedback: "Want est au présent. La scène est passée : wanted."

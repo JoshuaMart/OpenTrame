@@ -91,7 +91,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 
 | Cours | Étapes |
 |---|---|
-| Anglais | A1 (8 épisodes), A2 (9 épisodes), B1 (2 épisodes, en construction) |
+| Anglais | A1 (8 épisodes), A2 (10 épisodes), B1 (2 épisodes, en construction) |
 | Échecs | Première partie (3 épisodes), Ne plus rien donner (5), Gagner du matériel (4), Finir la partie (4) |
 
 - **Chaque leçon d’anglais affiche son niveau.** Les épisodes vont du plus facile au plus difficile.

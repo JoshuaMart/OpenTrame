@@ -1,0 +1,81 @@
+schema: 1
+id: follow-the-bag
+title: "Suivre une piste"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: was-doing-or-did
+    type: explanation
+    text: "Quand on vous raconte une scène, guettez was et -ing : ils plantent le décor. Le prétérit, lui, dit ce qui s’est passé."
+    examples:
+      - text: "I was having lunch when he came in."
+        translation: "Je déjeunais quand il est entré."
+      - text: "She was carrying a big box."
+        translation: "Elle portait un gros carton."
+
+  - id: grace-saw-liam
+    type: listening
+    context: "Une barbe rousse, vous en connaissez une. Dans l’escalier, vous croisez Grace."
+    speaker: Grace
+    text: "I saw Liam this afternoon. He was carrying a green bag."
+    translation: "J’ai vu Liam cet après-midi. Il portait un sac vert."
+    question: "Que faisait Liam ?"
+    options:
+      - text: "Il cherchait un sac vert"
+        feedback: "Chercher, ce serait looking for. Grace dit carrying, porter."
+      - text: "Il portait un sac vert"
+        correct: true
+        feedback: "He was carrying, il portait. C’est peut-être le vôtre."
+      - text: "Il achetait un sac vert"
+        feedback: "Acheter, ce serait buying. Grace dit carrying, porter."
+
+  - id: not-at-home
+    type: listening
+    context: "Elle ajoute, un pied sur la marche :"
+    speaker: Grace
+    text: "There’s nobody at home. He was going to the café."
+    translation: "Il n’y a personne chez lui. Il allait au café."
+    question: "Où faut-il chercher Liam ?"
+    options:
+      - text: "Chez lui"
+        feedback: "Nobody at home : il n’y a personne chez lui. Il allait au café, to the café."
+      - text: "Au parc"
+        feedback: "Le parc, ce serait the park. Grace dit the café."
+      - text: "Au café"
+        correct: true
+        feedback: "To the café, et nobody at home : inutile de sonner chez lui."
+
+  - id: phone-on-the-table
+    type: listening
+    context: "Au café, vous demandez si Liam est passé. Le serveur tient un téléphone à la main."
+    speaker: Serveur
+    text: "He was here, but he left. Is this phone his?"
+    translation: "Il était là, mais il est parti. Ce téléphone est à lui ?"
+    question: "Que veut savoir le serveur ?"
+    options:
+      - text: "Si le téléphone est à Liam"
+        correct: true
+        feedback: "His, tout seul, c’est « à lui »."
+      - text: "Si le téléphone est à vous"
+        feedback: "À vous, ce serait yours. Le serveur dit his, à lui."
+      - text: "Où est parti Liam"
+        feedback: "Le serveur sait qu’il est parti : he left. Sa question porte sur le téléphone : is this phone his?"
+
+  - id: where-he-lives
+    type: listening
+    context: "Le téléphone est bien à Liam. Le serveur vous le montre."
+    speaker: Serveur
+    text: "I can’t keep it here. Do you know where he lives?"
+    translation: "Je ne peux pas le garder ici. Vous savez où il habite ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "Yes, it’s mine."
+        feedback: "Là, vous dites que le téléphone est à vous. Le serveur demande où Liam habite : he’s my neighbour."
+      - text: "No, he doesn’t."
+        feedback: "La question est do you know, pas does he. Et vous le savez : he’s my neighbour."
+      - text: "Yes, he’s my neighbour."
+        correct: true
+        feedback: "C’est votre voisin, donc vous savez où il habite."

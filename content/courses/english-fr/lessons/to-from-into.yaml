@@ -1,0 +1,95 @@
+schema: 1
+id: to-from-into
+title: "Aller, venir, entrer, sortir"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: where-to-where-from
+    type: explanation
+    text: "In et at disent où vous êtes. To dit où vous allez, et from d’où vous venez. Home se passe de to : go home. Here et there aussi : come here, go there."
+    examples:
+      - text: "We went to the museum."
+        translation: "Nous sommes allés au musée."
+      - text: "This bus comes from the airport."
+        translation: "Ce bus vient de l’aéroport."
+
+  - id: walk-to-the-station
+    type: gap-choice
+    before: "I walk"
+    after: "the station every morning."
+    translation: "Je vais à la gare à pied tous les matins."
+    options:
+      - text: "at"
+        feedback: "At, vous y êtes déjà. Vous y allez : I walk to the station."
+      - text: "in"
+        feedback: "In, vous êtes dedans. Vous y allez : I walk to the station."
+      - text: "to"
+        correct: true
+        feedback: "Vous allez quelque part, donc to."
+
+  - id: train-from-london
+    type: gap-choice
+    before: "This train comes"
+    after: "London."
+    translation: "Ce train vient de Londres."
+    options:
+      - text: "of"
+        feedback: "« De » n’est pas toujours of. Pour dire d’où l’on vient, c’est from."
+      - text: "from"
+        correct: true
+        feedback: "D’où vient-il ? From."
+      - text: "to"
+        feedback: "To dit où l’on va. Ici, le train vient de Londres : from London."
+
+  - id: time-for-home
+    type: gap-choice
+    before: "I’m tired. I want to go"
+    after: "."
+    translation: "J’ai un coup de fatigue. Je veux rentrer chez moi."
+    options:
+      - text: "home"
+        correct: true
+        feedback: "Go home, sans rien au milieu."
+      - text: "to home"
+        feedback: "Home se passe de to : go home."
+      - text: "at home"
+        feedback: "At home, vous y êtes déjà. Pour y aller : go home."
+
+  - id: into-and-out-of
+    type: explanation
+    text: "Into, vous entrez, et out of, vous sortez. Pour un bus ou un train, vous connaissez get on et get off."
+    examples:
+      - text: "She walked into the shop."
+        translation: "Elle est entrée dans le magasin."
+      - text: "He came out of the bank."
+        translation: "Il est sorti de la banque."
+
+  - id: ran-into-the-shop
+    type: gap-choice
+    before: "She ran"
+    after: "the shop."
+    translation: "Elle est entrée dans le magasin en courant."
+    options:
+      - text: "to"
+        feedback: "Ran to the shop : elle a couru jusqu’au magasin, sans forcément entrer. Pour entrer, c’est into."
+      - text: "at"
+        feedback: "At ne dit pas que l’on entre. Dites she ran into the shop."
+      - text: "into"
+        correct: true
+        feedback: "Elle était dehors, elle est dedans : into."
+
+  - id: out-of-his-bag
+    type: gap-choice
+    before: "He took a book"
+    after: "his bag."
+    translation: "Il a sorti un livre de son sac."
+    options:
+      - text: "out"
+        feedback: "Il manque of : out of his bag."
+      - text: "out of"
+        correct: true
+        feedback: "Le livre était dedans, il est dehors : out of."
+      - text: "into"
+        feedback: "Into, c’est l’inverse : le livre irait dans le sac. Ici, il en sort : out of."

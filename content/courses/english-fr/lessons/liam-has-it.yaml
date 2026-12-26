@@ -1,0 +1,63 @@
+schema: 1
+id: liam-has-it
+title: "Rendre un objet"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-stairs
+    type: dialogue
+    context: "Vous rentrez avec le téléphone de Liam. Il est devant votre porte, votre sac vert sur le dos."
+    lines:
+      - speaker: Liam
+        text: "There you are! I was looking for you."
+        translation: "Vous voilà ! Je vous cherchais."
+      - prompt: "Demandez-lui où il allait avec votre sac."
+        options:
+          - text: "Where you were going with my bag?"
+            feedback: "Dans une question, were passe devant you : where were you going?"
+          - text: "Where were you going with my bag?"
+            correct: true
+            feedback: "Were devant you, puis going."
+          - text: "Where did you going with my bag?"
+            feedback: "Avec -ing, il faut be, pas did : where were you going?"
+      - speaker: Liam
+        text: "To your flat! I was looking for my umbrella at the lost property office, and I saw your bag."
+        translation: "Chez vous ! Je cherchais mon parapluie au bureau des objets trouvés, et j’ai vu votre sac."
+      - prompt: "Demandez-lui si quelqu’un l’a ouvert."
+        options:
+          - text: "Did anybody opened it?"
+            feedback: "Did s’occupe déjà du passé : did anybody open it?"
+          - text: "Did nobody open it?"
+            feedback: "Nobody, c’est « personne ». Pour « quelqu’un », dans cette question : did anybody open it?"
+          - text: "Did anybody open it?"
+            correct: true
+            feedback: "Any dans la question, et open ne bouge pas après did."
+      - speaker: Liam
+        text: "No, nobody. But there was a sandwich in it, and I was hungry."
+        translation: "Non, personne. Mais il y avait un sandwich dedans, et j’avais faim."
+      - prompt: "Dites que ce n’est pas grave, et que vous avez quelque chose pour lui."
+        options:
+          - text: "No problem. I have something for you too."
+            correct: true
+            feedback: "Vous affirmez, donc something."
+          - text: "No problem. I have anything for you too."
+            feedback: "Vous affirmez, donc some : something for you."
+          - text: "No problem. I have somebody for you too."
+            feedback: "Somebody, c’est une personne ! Pour une chose : something."
+      - speaker: Liam
+        text: "For me? What is it?"
+        translation: "Pour moi ? Qu’est-ce que c’est ?"
+      - prompt: "Donnez-lui son téléphone, et dites qu’il est à lui."
+        options:
+          - text: "This phone is your."
+            feedback: "Your attend un nom : your phone. Tout seul, c’est yours."
+          - text: "This phone is at you."
+            feedback: "« À vous » ne se traduit pas mot à mot : this phone is yours."
+          - text: "This phone is yours."
+            correct: true
+            feedback: "Yours, tout seul."
+      - speaker: Liam
+        text: "My phone! I looked for it everywhere!"
+        translation: "Mon téléphone ! Je l’ai cherché partout !"

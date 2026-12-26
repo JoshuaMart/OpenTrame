@@ -1,0 +1,35 @@
+schema: 1
+id: say-what-you-lost
+title: "Raconter une perte à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: left-my-bag
+    type: speaking
+    context: "Vous arrivez au bureau des objets trouvés."
+    text: "I left my bag on the bus."
+    translation: "J’ai laissé mon sac dans le bus."
+    tip: "Appuyez sur left, sur bag et sur bus. Les petits mots passent plus vite."
+
+  - id: going-to-work
+    type: speaking
+    context: "On vous demande quand c’était."
+    text: "I was going to work."
+    translation: "J’allais au travail."
+    tip: "Was est très court ici : la voix passe dessus sans appuyer, et va jusqu’à work."
+
+  - id: this-one-yours
+    type: speaking
+    context: "Dans l’escalier, vous trouvez un parapluie. Celui de Liam ?"
+    text: "Is this one yours?"
+    translation: "Celui-ci est à vous ?"
+    tip: "Le s à la fin de yours sonne comme un z."
+
+  - id: somebody-opened-it
+    type: speaking
+    context: "Vous retrouvez votre sac, mais pas votre sandwich."
+    text: "Somebody opened it."
+    translation: "Quelqu’un l’a ouvert."
+    tip: "Le -ed de opened se dit d, sans « é ». Il s’enchaîne avec it."
