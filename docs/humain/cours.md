@@ -48,13 +48,13 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 |---|---|---|---|
 | **Anglais**, le passé | Prétérit, present perfect, *since / for / ago*, verbes irréguliers | 7 | 20 |
 | **Anglais**, les adverbes | Fréquence, manière, place, *very / too / enough*, *still / already / yet* | 9 | 27 |
-| **Anglais**, se présenter | *Be*, être ou avoir, présent simple, premiers adjectifs, puis une écoute et quatre dialogues | 8 | 20 |
-| **Anglais**, famille | Nombres, famille, *his / her*, *’s*, pluriel, adjectifs, décrire les gens, puis une écoute et un dialogue | 10 | 32 |
-| **Anglais**, journée | Heure, travail, verbes courants, *don’t*, réponses courtes, *be + -ing*, *because / so*, puis une écoute et un dialogue | 9 | 28 |
-| **Anglais**, logement | Maison, décrire un lieu, *a / an / the*, *me / him / them*, puis une écoute et un dialogue | 6 | 18 |
-| **Anglais**, pharmacie | Corps et santé, humeur, *was / were*, puis une écoute et deux dialogues | 7 | 18 |
-| **Anglais**, premier café | Nourriture et boissons, *would like*, *some / any*, *this / that*, puis une écoute et deux dialogues | 8 | 22 |
-| **Anglais**, chemin et train | Ville, *right / wrong*, questions, *in / on / at*, impératif, puis une écoute et quatre dialogues | 11 | 33 |
+| **Anglais**, se présenter | *Be*, être ou avoir, présent simple, premiers adjectifs, puis une écoute et quatre dialogues, et quatre phrases à voix haute | 9 | 24 |
+| **Anglais**, famille | Nombres, famille, *his / her*, *’s*, pluriel, adjectifs, décrire les gens, puis une écoute et un dialogue, et quatre phrases à voix haute | 11 | 36 |
+| **Anglais**, journée | Heure, travail, verbes courants, *don’t*, réponses courtes, *be + -ing*, *because / so*, puis une écoute et un dialogue, et quatre phrases à voix haute | 10 | 32 |
+| **Anglais**, logement | Maison, décrire un lieu, *a / an / the*, *me / him / them*, puis une écoute et un dialogue, et quatre phrases à voix haute | 7 | 22 |
+| **Anglais**, pharmacie | Corps et santé, humeur, *was / were*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 8 | 22 |
+| **Anglais**, premier café | Nourriture et boissons, *would like*, *some / any*, *this / that*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 9 | 26 |
+| **Anglais**, chemin et train | Ville, *right / wrong*, questions, *in / on / at*, impératif, puis une écoute et quatre dialogues, et quatre phrases à voix haute | 12 | 37 |
 | **Anglais**, hôtel et aéroport | *There is*, *can*, *have to*, puis une écoute et quatre dialogues | 7 | 18 |
 | **Anglais**, café et restaurant | *Could you*, puis une écoute et cinq dialogues | 5 | 12 |
 | **Anglais**, achats | Vêtements et couleurs, *much / many*, comparatif, puis une écoute et quatre dialogues | 9 | 24 |

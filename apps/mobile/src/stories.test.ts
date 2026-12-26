@@ -1,5 +1,5 @@
 import { chaptersOf, nextQuestion, type PlacementAnswer } from '@opentrame/progress'
-import { checkCourse, published } from '@opentrame/schema'
+import { checkCourse, isAssessable, published } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -27,8 +27,9 @@ for (const [id, story] of Object.entries(STORIES))
 
     const dialogues = content.lessons.flatMap((l) => l.steps.flatMap((s) => (s.type === 'dialogue' ? [{ key: `${l.id}/${s.id}`, lesson: l.id, lines: s.lines }] : [])))
     const heard = content.lessons.flatMap((l) => l.steps.flatMap((s) => (s.type === 'listening' ? [{ key: `${l.id}/${s.id}`, lesson: l.id, speaker: s.speaker }] : [])))
+    const spoken = content.lessons.filter((l) => l.steps.some((s) => s.type === 'speaking')).map((l) => ({ lesson: l.id }))
     assert.deepEqual(Object.keys(story.scenes).filter((key) => !heard.some((h) => h.key === key)).toSorted(), dialogues.map((d) => d.key).toSorted(), 'one scene per dialogue')
-    assert.deepEqual(Object.keys(story.next).toSorted(), [...new Set([...dialogues, ...heard].map((d) => d.lesson))].toSorted(), 'one sentence after each lesson with a dialogue or something to hear')
+    assert.deepEqual(Object.keys(story.next).toSorted(), [...new Set([...dialogues, ...heard, ...spoken].map((d) => d.lesson))].toSorted(), 'one sentence after each lesson with a dialogue, or something to hear or to say')
     for (const h of heard) if (h.speaker) assert.ok(story.cast[h.speaker] ?? story.cast[h.key], `no face for ${h.speaker} in ${h.key}`)
     for (const d of dialogues)
       for (const line of d.lines) if (line.kind === 'said') assert.ok(story.cast[line.speaker] ?? story.cast[d.key], `no face for ${line.speaker} in ${d.key}`)
@@ -38,7 +39,7 @@ for (const [id, story] of Object.entries(STORIES))
     for (const { id: only } of content.course.skills) {
       const answers: PlacementAnswer[] = []
       for (let q = nextQuestion(content, answers, only); q; q = nextQuestion(content, answers, only)) {
-        assert.notEqual(content.lessons.find((l) => l.id === q.lessonId)!.steps.find((s) => s.id === q.stepId)!.type, 'listening')
+        assert.ok(isAssessable(content.lessons.find((l) => l.id === q.lessonId)!.steps.find((s) => s.id === q.stepId)!))
         answers.push({ ...q, correct: true })
       }
     }

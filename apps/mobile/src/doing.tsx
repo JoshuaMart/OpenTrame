@@ -1,8 +1,9 @@
 import { checkpointOf, courseProgress } from '@opentrame/progress'
 import type { Lesson } from '@opentrame/schema'
-import { Icon, SpeechContext, Stage, StateMark, StepView } from '@opentrame/ui'
+import { Icon, MicContext, SpeechContext, Stage, StateMark, StepView } from '@opentrame/ui'
 import { useRef, useState } from 'react'
 import { REPOSITORY, type AppState, type Session } from './app.ts'
+import { mic } from './mic.ts'
 import { chapterFor, chapterSummary, nameOf, stageName, Steps, Title, usePlace } from './screens.tsx'
 import { useSpeech } from './speech.ts'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
@@ -63,6 +64,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
       <progress className="session" max={places.length} value={at} aria-hidden="true" />
       <p className="ep">{isReview ? (place.part.reason.kind === 'checkpoint' ? nameOf(content, place.part) : 'Révision') : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}${level ? ` · ${level}` : ''}`}</p>
       <div className={step.type === 'dialogue' || step.type === 'listening' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
+      <MicContext value={mic}>
       <SpeechContext value={speech}>
         <StepView
           key={id}
@@ -73,8 +75,8 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
           nextLabel={at === places.length - 1 ? 'Terminer' : 'Continuer'}
           onNext={() => setAt(at + 1)}
           onAnswer={(a) => {
-            /* Read instead of heard: neither a success nor a mistake. */
-            const silent = step.type === 'listening' && a.assisted
+            /* Read instead of heard, or only repeated: neither a success nor a mistake. */
+            const silent = step.type === 'speaking' || (step.type === 'listening' && a.assisted)
             if (results[id] === undefined && !silent) setResults({ ...results, [id]: a.correct && !a.assisted })
             app.record({
               ...a,
@@ -87,6 +89,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
           }}
         />
       </SpeechContext>
+      </MicContext>
     </main>
   )
 }

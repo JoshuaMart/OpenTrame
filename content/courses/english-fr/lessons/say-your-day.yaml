@@ -1,0 +1,35 @@
+schema: 1
+id: say-your-day
+title: Raconter sa journée à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: half-past-eight
+    type: speaking
+    context: On vous demande vos horaires.
+    text: I start at half past eight.
+    translation: Je commence à huit heures et demie.
+    tip: Le l de half ne s’entend pas. Et le gh de eight non plus.
+
+  - id: making-dinner
+    type: speaking
+    context: Emma vous appelle, vous êtes aux fourneaux.
+    text: I’m making dinner.
+    translation: Je prépare le dîner.
+    tip: "La fin de making reste dans le nez, comme à la fin de « parking », sans rien après."
+
+  - id: when-finish
+    type: speaking
+    context: Vous posez la question à un collègue.
+    text: What time do you finish?
+    translation: Vous finissez à quelle heure ?
+    tip: "La question commence par what : en général, la voix descend à la fin."
+
+  - id: speaks-fast
+    type: speaking
+    context: Vous parlez de votre chef.
+    text: He speaks very fast.
+    translation: Il parle très vite.
+    tip: Faites entendre les deux s de speaks. Le dernier va avec he, et on l’oublie facilement.

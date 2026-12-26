@@ -15,6 +15,7 @@ Type `Attempt` : `packages/progress/src/attempt.ts`. Calcul : `state.ts` et `cou
 - Une réponse avec `assisted` ou `retry` est enregistrée, mais ne compte pas comme une réussite.
 - Lire une explication ne crée pas de réponse.
 - **Une écoute lue au lieu d’être entendue** est `assisted`, même fausse : ni réussite, ni erreur. La leçon est faite quand même, et le bilan de fin ne la compte pas.
+- **Une phrase à voix haute** (`speaking`) est toujours `assisted` et n’est jamais proposée en révision (`isScored`) : rien n’y compte, la révision reviendrait sans fin. « À voix haute » compte dans l’onglet « Progression » les phrases dites, pas les phrases passées.
 
 ## Calcul de l’état
 
@@ -34,7 +35,7 @@ Affichée « Test rapide » dans l’application. **Elle ne mesure pas un niveau
 
 Code : `packages/progress/src/placement.ts`. Sert au premier lancement d’un cours, et au bouton « Je connais déjà » pour une seule notion.
 
-- Les questions viennent des exercices du cours, sauf les écoutes (`isAssessable`) : il n’y a pas de voix ici. Il n’y a pas de contenu séparé.
+- Les questions viennent des exercices du cours, sauf les écoutes et les phrases à voix haute (`isAssessable`) : il n’y a pas de voix ici. Il n’y a pas de contenu séparé.
 - Une notion est **réussie** après 2 réponses justes à 2 exercices différents. Une seule erreur suffit à la dire « à travailler ».
 - 10 questions au plus. Après une réussite, on va plus loin dans le cours. Après une erreur, on revient. S’il reste de la place, toutes les notions sont testées.
 - **Ni correction ni aide pendant l’évaluation** (`exam` dans `StepView`) : l’explication du premier exercice donnerait la réponse du deuxième.

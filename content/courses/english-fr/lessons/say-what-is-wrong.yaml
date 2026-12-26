@@ -1,0 +1,35 @@
+schema: 1
+id: say-what-is-wrong
+title: Dire ce qui ne va pas à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: a-headache
+    type: speaking
+    context: Vous êtes à la pharmacie.
+    text: I have a headache.
+    translation: J’ai mal à la tête.
+    tip: La fin de headache se dit « éïk ». Le ch sonne comme un k.
+
+  - id: in-bed-yesterday
+    type: speaking
+    context: On vous demande comment c’était hier.
+    text: I was in bed yesterday.
+    translation: Hier, j’étais au lit.
+    tip: Appuyez sur bed, puis sur le début de yesterday. Was passe vite.
+
+  - id: better-today
+    type: speaking
+    context: Emma prend de vos nouvelles.
+    text: I feel better today.
+    translation: Je me sens mieux aujourd’hui.
+    tip: Le son i de feel est long. Dans better, appuyez sur le début. Une voix américaine dit presque un d au milieu.
+
+  - id: dont-worry
+    type: speaking
+    context: Elle s’inquiète encore un peu.
+    text: I’m tired, but don’t worry.
+    translation: J’ai un coup de fatigue, mais ne vous inquiétez pas.
+    tip: "Worry s’écrit avec un o, mais ne se dit pas avec un o. Une voix américaine dit plutôt le « eu » de « peur », une voix britannique se rapproche du « a »."

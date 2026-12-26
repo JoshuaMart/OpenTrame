@@ -94,7 +94,7 @@ skills:
     theme: situations
     level: A1
     requires: [be-present, be-or-have, words-first, present-simple]
-    lessons: [first-meeting, talk-about-family, waiting-room, first-day]
+    lessons: [first-meeting, talk-about-family, waiting-room, first-day, say-who-you-are]
   - id: present-continuous
     title: Dire ce qui se passe maintenant
     theme: present
@@ -310,37 +310,37 @@ skills:
     theme: situations
     level: A1
     requires: [words-family, possessives, possessive-s, words-numbers, plurals, adjectives, words-people]
-    lessons: [kenjis-family, show-family-photos]
+    lessons: [kenjis-family, show-family-photos, say-who-is-who]
   - id: daily-life
     title: Raconter sa journée
     theme: situations
     level: A1
     requires: [words-time, words-verbs, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors]
-    lessons: [voice-messages, talk-about-your-day]
+    lessons: [voice-messages, talk-about-your-day, say-your-day]
   - id: find-a-flat
     title: Visiter un logement
     theme: situations
     level: A1
     requires: [words-home, a-an-the, there-is, words-places, object-pronouns, can]
-    lessons: [flat-by-phone, visit-a-flat]
+    lessons: [flat-by-phone, visit-a-flat, ask-about-the-flat]
   - id: first-cafe
     title: Commander dans un café
     theme: situations
     level: A1
     requires: [words-food, want-to, there-is, can, some-any, this-that]
-    lessons: [order-a-tea, busy-cafe, that-cake]
+    lessons: [order-a-tea, busy-cafe, that-cake, order-aloud]
   - id: feeling-ill
     title: Dire ce qui ne va pas
     theme: situations
     level: A1
     requires: [words-body, was-were, there-is, some-any, words-places, words-feelings, can]
-    lessons: [queue-at-the-chemists, at-the-chemists, emma-is-worried]
+    lessons: [queue-at-the-chemists, at-the-chemists, emma-is-worried, say-what-is-wrong]
   - id: getting-around
     title: Demander son chemin, prendre le train
     theme: situations
     level: A1
     requires: [words-town, questions-do, question-words, words-opinions, place-prepositions, time-prepositions, imperative]
-    lessons: [ask-the-way, at-the-station, station-announcements, on-the-train]
+    lessons: [ask-the-way, at-the-station, station-announcements, on-the-train, ask-on-the-road]
 
   # A2
   - id: simple-or-continuous

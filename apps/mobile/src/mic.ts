@@ -1,0 +1,112 @@
+import type { Mic, Take } from '@opentrame/ui'
+import { barsOf, isOver, levelsOf, LONGEST_MS, sentenceIn, wavOf } from './takes.ts'
+
+const RATE = 48_000
+/** Someone may take their time in front of the permission window. Once allowed, no answer in five seconds is a failure. */
+const PATIENCE_MS = 5000
+/** The microphone was allowed once. Lost, it only means one more explanation. */
+const ALLOWED = 'mic'
+
+/*
+ * Opening the microphone puts Android in call mode, and that breaks a context tied to the loudspeaker: on a Galaxy S23,
+ * a live level meter heard nothing on six takes out of six. So the sound is measured in the recording itself.
+ */
+const decode = async (parts: Blob[]) => (await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await new Blob(parts).arrayBuffer())).getChannelData(0)
+
+function takeOf(sound: Float32Array): Take {
+  const url = URL.createObjectURL(new Blob([wavOf(sound, RATE)], { type: 'audio/wav' }))
+  let audio: HTMLAudioElement | null = null
+  let end = () => {}
+  const stop = () => {
+    audio?.pause()
+    end()
+  }
+  return {
+    bars: barsOf(sound, 44),
+    play: () =>
+      new Promise((done, fail) => {
+        stop()
+        end = done
+        audio = new Audio(url)
+        audio.onended = () => done()
+        audio.onerror = () => fail(new Error('The take cannot be played'))
+        audio.play().catch((e: unknown) => (e instanceof DOMException && e.name === 'AbortError' ? done() : fail(e as Error)))
+      }),
+    stop,
+    forget: () => {
+      stop()
+      URL.revokeObjectURL(url)
+    },
+  }
+}
+
+const close = (stream: MediaStream) => stream.getTracks().forEach((t) => t.stop())
+
+async function open(): Promise<MediaStream> {
+  const wanted = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } })
+  if (!localStorage.getItem(ALLOWED)) return wanted
+  let late = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+  /* It may still open after we gave up. */
+  wanted.then((stream) => late && close(stream), () => {})
+  try {
+    return await Promise.race([wanted, new Promise<never>((_, fail) => { timer = setTimeout(() => { late = true; fail(new Error('The microphone does not answer')) }, PATIENCE_MS) })])
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/** Kept in memory only, never in a file nor in the answers. */
+const recorder: Mic = {
+  known: () => Boolean(localStorage.getItem(ALLOWED)),
+  record: ({ onStart, onLevel }) => {
+    let finish = () => {}
+    let cancelled = false
+    const run = async (): Promise<Take | null> => {
+      const stream = await open()
+      try {
+        localStorage.setItem(ALLOWED, '1')
+        if (cancelled) return null
+        const parts: Blob[] = []
+        const machine = new MediaRecorder(stream)
+        const ended = new Promise<void>((done) => { machine.onstop = () => done() })
+        finish = () => { if (machine.state !== 'inactive') machine.stop() }
+        const longest = setTimeout(finish, LONGEST_MS)
+        /* Another app, such as a call, took the microphone. */
+        for (const track of stream.getTracks()) track.onended = finish
+        let busy = false
+        machine.ondataavailable = ({ data }) => {
+          parts.push(data)
+          if (busy || machine.state === 'inactive') return
+          busy = true
+          decode(parts).then((sound) => {
+            const levels = levelsOf(sound, RATE)
+            onLevel(Math.max(0, ...levels.slice(-5)))
+            if (isOver(levels)) finish()
+          }, () => { /* Too early to read. The longest time still ends the take. */ }).finally(() => { busy = false })
+        }
+        machine.start(250)
+        onStart()
+        await ended
+        clearTimeout(longest)
+        close(stream)
+        if (cancelled) return null
+        const sentence = sentenceIn(await decode(parts), RATE)
+        return sentence && !cancelled ? takeOf(sentence) : null
+      } finally {
+        close(stream)
+      }
+    }
+    return {
+      take: run(),
+      finish: () => finish(),
+      cancel: () => {
+        cancelled = true
+        finish()
+      },
+    }
+  },
+}
+
+/** `mediaDevices` is missing on a page that is not secure. */
+export const mic: Mic | null = globalThis.navigator?.mediaDevices && 'MediaRecorder' in globalThis ? recorder : null

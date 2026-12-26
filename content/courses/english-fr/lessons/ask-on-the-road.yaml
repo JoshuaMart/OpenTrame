@@ -1,0 +1,35 @@
+schema: 1
+id: ask-on-the-road
+title: Voyager à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: where-is-the-station
+    type: speaking
+    context: Vous arrêtez quelqu’un dans la rue.
+    text: Excuse me, where is the station?
+    translation: Excusez-moi, où est la gare ?
+    tip: Dans station, appuyez sur le début. La fin est très courte, presque « ch’n », et le n s’entend.
+
+  - id: the-right-train
+    type: speaking
+    context: Un train arrive, et vous avez un doute.
+    text: Is this the right train?
+    translation: C’est le bon train ?
+    tip: Le gh de right ne s’entend pas. En général, la voix monte à la fin.
+
+  - id: the-next-one
+    type: speaking
+    context: Vous venez de rater votre bus.
+    text: What time is the next one?
+    translation: À quelle heure est le prochain ?
+    tip: Entre next et one, le t s’entend à peine. Enchaînez les deux mots.
+
+  - id: seat-taken
+    type: speaking
+    context: Il reste une place, à côté d’une dame.
+    text: Excuse me, is this seat taken?
+    translation: Excusez-moi, cette place est prise ?
+    tip: Le son i de seat est net, lèvres étirées. S’il est relâché, presque « é », on entend sit, « s’asseoir ».

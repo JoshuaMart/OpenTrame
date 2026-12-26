@@ -17,7 +17,7 @@ Lecteur visé : un adulte francophone qui débute ou reprend l’anglais, et un 
 | 5 | **Même problème pour *much / many*** : `countable-nouns`, sa notion préalable, était vide. *Informations* et *advices* sont des fautes fréquentes de francophones | Constaté, puis supposé | **Fait :** `can-you-count-it` |
 | 6 | **Rien sur *I work* ou *I’m working*.** Les deux temps ont une leçon, mais rien ne les oppose | Constaté | **Fait :** `usually-or-now` |
 | 7 | **Adjectifs de tous les jours** : *easy, difficult, busy, dirty, full, empty, wrong*. 17 sur les 43 cherchés sont absents | Constaté | **Fait** (D38) : 60 mots dans 5 notions, et un dialogue |
-| 8 | **Aucun exercice de parole** | Constaté | Voir [ci-dessous](#l-exercice-de-parole) |
+| 8 | **Aucun exercice de parole** | Constaté | **Fait en partie** (D40) : 28 phrases à répéter, en A1. Voir [ci-dessous](#l-exercice-de-parole) |
 | 9 | ***Should***, puis *like + -ing*, le superlatif, *who / which / that* : prévus, sans leçon. 15 notions A2 dans ce cas | Constaté. L’ordre est supposé | À écrire. *Should* a besoin d’une situation (conseiller un ami), sinon il part dans un épisode à part |
 | 10 | **Peu d’exercices par règle.** Trois en général : les mêmes phrases reviennent en révision, et on peut les retenir sans comprendre | Constaté. L’effet est supposé | À faire, par de nouvelles leçons et non par des étapes ajoutées, voir [Ajouter à un cours suivi](./format-cours#ajouter-a-un-cours-suivi) |
 | 11 | **Pas de lecture d’un vrai texte** : message, affiche, courriel. Aucune question de compréhension écrite | Constaté | Type d’étape à concevoir |
@@ -50,7 +50,7 @@ La notion « Enfilades et attaques à la découverte » n’a pas de [problèmes
 
 ## L’exercice de parole
 
-Pas dans les leçons. La forme 1 est choisie (D39) et a un [essai à part](./choix-mobile#la-parole). Deux formes, de la plus simple à la plus risquée :
+La forme 1 est dans les leçons (D40, voir [la parole](./choix-mobile#la-parole)). La forme 2 n’est pas construite. Deux formes, de la plus simple à la plus risquée :
 
 1. **Répéter et se réécouter.** Le modèle, puis sa propre voix, l’un après l’autre. Il faut l’autorisation du micro et un enregistrement gardé seulement le temps de l’exercice. Rien n’est noté : la réponse serait `assisted`.
 2. **Dire une réponse, et vérifier les mots reconnus.** Il faut la reconnaissance vocale d’Android, donc une extension maison (voir [Contre ce choix](./choix-mobile#contre-ce-choix)).

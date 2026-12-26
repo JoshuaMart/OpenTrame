@@ -2,6 +2,7 @@ import type { Course, Lesson } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { canAssess, courseProgress, MAX_QUESTIONS, mergeBackup, nextQuestion, nextSession, placementResult, readBackup, writeBackup, type Attempt, type CourseContent, type PlacementAnswer } from './index.ts'
+import { review } from './course.ts'
 
 const make = (ids: string[], exercises = 3): CourseContent => ({
   course: { id: 'c', skills: ids.map((id) => ({ id, requires: [] as string[], lessons: [`l-${id}`] })) } as Course,
@@ -145,4 +146,13 @@ test('importing keeps what is on the device', () => {
 test('any other file is refused', () => {
   for (const text of ['', 'bonjour', '{}', '[]', '{"format":"opentrame-progress","version":3,"attempts":[],"profile":{"followed":[],"active":null,"starts":{}}}', writeBackup([{ at: 'hier' } as Attempt], profile)])
     assert.equal(readBackup(text), null)
+})
+
+test('sentences to repeat are never a review nor a question: nothing in them counts', () => {
+  const skill = small.course.skills[0]!.id
+  const said: CourseContent = { ...small, lessons: small.lessons.map((l) => ({ ...l, steps: [{ id: 'x0', type: 'speaking' }, { id: 'x1', type: 'gap-choice' }, { id: 'x2', type: 'gap-choice' }] }) as unknown as Lesson) }
+  const only: CourseContent = { ...small, lessons: small.lessons.map((l) => ({ ...l, steps: [{ id: 'x0', type: 'speaking' }] }) as unknown as Lesson) }
+  assert.deepEqual(review(said, [], skill).map((s) => s.stepId).filter((id) => id === 'x0'), [])
+  assert.deepEqual(review(only, [], skill), [])
+  assert.equal(nextQuestion(only, []), null)
 })

@@ -1,0 +1,35 @@
+schema: 1
+id: say-who-you-are
+title: Se présenter à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: nice-to-meet-you
+    type: speaking
+    context: Quelqu’un vous tend la main.
+    text: Hi! Nice to meet you.
+    translation: Bonjour ! C’est un plaisir de vous rencontrer.
+    tip: Le son i de meet est long, comme quand on sourit. Meet you s’enchaîne d’un trait, sans pause.
+
+  - id: from-lyon
+    type: speaking
+    context: On vous demande d’où vous venez.
+    text: I’m from Lyon.
+    translation: Je viens de Lyon.
+    tip: Appuyez sur Lyon, c’est le mot important. I’m from passe vite et sans effort.
+
+  - id: near-the-station
+    type: speaking
+    context: On vous demande où vous habitez.
+    text: I live near the station.
+    translation: J’habite près de la gare.
+    tip: Le i de live est court et relâché, entre « i » et « é ». Avec un i français bien net, on entend plutôt leave, « partir ».
+
+  - id: what-do-you-do
+    type: speaking
+    context: À vous de poser la question.
+    text: What do you do?
+    translation: Que faites-vous dans la vie ?
+    tip: Les deux do ne se valent pas. Le premier est à peine prononcé, le second porte la voix.

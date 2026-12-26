@@ -1,0 +1,35 @@
+schema: 1
+id: ask-about-the-flat
+title: Visiter un logement à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: a-fridge
+    type: speaking
+    context: Vous entrez dans la cuisine.
+    text: Is there a fridge?
+    translation: Est-ce qu’il y a un frigo ?
+    tip: "Pas de mot interrogatif au début : ici, en général, la voix monte à la fin."
+
+  - id: see-the-bedroom
+    type: speaking
+    context: Une porte est fermée.
+    text: Can I see the bedroom?
+    translation: Je peux voir la chambre ?
+    tip: Dans cette question, can est très court, presque « k’n ». La voix appuie sur see et sur bed.
+
+  - id: bit-dark
+    type: speaking
+    context: Vous donnez votre avis, poliment.
+    text: The kitchen is a bit dark.
+    translation: La cuisine est un peu sombre.
+    tip: Appuyez sur le début de kitchen. La fin du mot s’avale presque.
+
+  - id: keys-today
+    type: speaking
+    context: L’appartement vous plaît.
+    text: Can I have the keys today?
+    translation: Je peux avoir les clés aujourd’hui ?
+    tip: Le son i de keys est long, et le mot finit par un z.

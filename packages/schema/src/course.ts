@@ -179,6 +179,17 @@ const listening = z
     })
   })
 
+/** A sentence to hear, then to say. Nothing is judged: the learner compares the two. */
+const speaking = z.strictObject({
+  id,
+  type: z.literal('speaking'),
+  context: text.optional(),
+  text: text.regex(/^[^\d£€$%]*$/, 'écrire les nombres et les prix en lettres : chaque voix les lit à sa façon'),
+  translation: text,
+  /** What to listen for, since nothing corrects the learner. */
+  tip: text,
+})
+
 const chessExplanation = z.strictObject({
   id,
   type: z.literal('chess-explanation'),
@@ -250,7 +261,7 @@ const chessLine = z
     })
   })
 
-export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, listening, chessExplanation, chessSquares, chessLine])
+export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, listening, speaking, chessExplanation, chessSquares, chessLine])
 
 export const lessonSchema = z
   .strictObject({
@@ -276,7 +287,9 @@ export type Lesson = z.output<typeof lessonSchema>
 export type Step = z.output<typeof stepSchema>
 export type StepOf<T extends Step['type']> = Extract<Step, { type: T }>
 
-const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'listening', 'chess-squares', 'chess-line']
+const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'listening', 'speaking', 'chess-squares', 'chess-line']
 export const isExercise = (step: Step) => EXERCISES.includes(step.type)
+/** Has a right answer. A review made of sentences to repeat would never end: nothing in it counts. */
+export const isScored = (step: Step) => isExercise(step) && step.type !== 'speaking'
 /** Can be asked in an assessment, which has no voice. */
-export const isAssessable = (step: Step) => isExercise(step) && step.type !== 'listening'
+export const isAssessable = (step: Step) => isScored(step) && step.type !== 'listening'

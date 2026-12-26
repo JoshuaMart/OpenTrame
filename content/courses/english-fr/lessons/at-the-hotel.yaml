@@ -20,7 +20,7 @@ steps:
 
   - id: check-in
     type: dialogue
-    context: Vous arrivez à votre hôtel, à Bristol. La chambre est au nom de Martin.
+    context: Vous arrivez à votre hôtel, à York. La chambre est au nom de Martin.
     lines:
       - speaker: Réceptionniste
         text: Good evening, and welcome. How can I help?

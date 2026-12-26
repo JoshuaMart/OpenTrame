@@ -1,0 +1,35 @@
+schema: 1
+id: say-who-is-who
+title: Présenter sa famille à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: my-brother
+    type: speaking
+    context: Vous montrez une photo.
+    text: This is my brother.
+    translation: Voici mon frère.
+    tip: Pour le th de this et de brother, touchez à peine les dents du haut avec la langue, laissez passer l’air et faites vibrer la voix. Ce n’est ni un z, ni un d.
+
+  - id: his-wife
+    type: speaking
+    context: Sur la photo, une femme sourit à côté de lui.
+    text: She’s my brother’s wife.
+    translation: C’est la femme de mon frère.
+    tip: Faites entendre le s de brother’s, qui sonne comme un z. C’est lui qui veut dire « de ».
+
+  - id: six-and-nine
+    type: speaking
+    context: On vous demande l’âge des petites filles.
+    text: They’re six and nine.
+    translation: Elles ont six et neuf ans.
+    tip: And se réduit presque à un « n » entre les deux nombres.
+
+  - id: black-dog
+    type: speaking
+    context: On vous demande si vous avez des enfants.
+    text: No, but I have a big black dog.
+    translation: Non, mais j’ai un gros chien noir.
+    tip: Appuyez sur big, black et dog. Et soufflez le h de have, comme pour embuer une vitre.

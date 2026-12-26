@@ -5,6 +5,7 @@ import { Board, MoveMark, type BoardTrace } from './Board.tsx'
 import { Icon } from './Icon.tsx'
 import { fullSentence, GapSentence } from './Lines.tsx'
 import { Listen, SpeechContext, usePlay } from './Speech.tsx'
+import { Speaking } from './Speaking.tsx'
 import { PLAIN, Portrait, Stage, type Mood, type Staging } from './story.tsx'
 
 export interface Answer {
@@ -655,6 +656,7 @@ const VIEWS: { [T in Step['type']]: ComponentType<StepProps<StepOf<T>>> } = {
   dialogue: Dialogue,
   words: Words,
   listening: Listening,
+  speaking: Speaking,
   'chess-explanation': ChessExplanation,
   'chess-squares': ChessSquares,
   'chess-line': ChessLine,

@@ -1,4 +1,4 @@
-import { isExercise, type Course, type Lesson, type Level, type Problem } from '@opentrame/schema'
+import { isExercise, isScored, type Course, type Lesson, type Level, type Problem } from '@opentrame/schema'
 import { dayNumber, dayOf, type Attempt } from './attempt.ts'
 import { chapterOf, chaptersOf, type Chapter } from './chapters.ts'
 import { checkpointSession } from './path.ts'
@@ -71,7 +71,7 @@ export function review(content: CourseContent, attempts: readonly Attempt[], ski
   const last = new Map<string, number>()
   for (const a of attemptsOf(attempts, content.course.id)) last.set(key(a.lessonId, a.stepId), Date.parse(a.at))
   return lessonsOf(content, skillId)
-    .flatMap((l) => l.steps.filter(isExercise).map((s) => ({ lessonId: l.id, stepId: s.id })))
+    .flatMap((l) => l.steps.filter(isScored).map((s) => ({ lessonId: l.id, stepId: s.id })))
     .filter((s) => keep(key(s.lessonId, s.stepId)))
     .toSorted((a, b) => (last.get(key(a.lessonId, a.stepId)) ?? 0) - (last.get(key(b.lessonId, b.stepId)) ?? 0))
     .slice(0, size)

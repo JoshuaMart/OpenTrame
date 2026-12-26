@@ -278,3 +278,11 @@ main > .stage::after { content: ''; position: absolute; inset: auto 0 0; height:
   @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
 }
 
+/* Listen, repeat, compare. */
+.hint { display: flex; gap: var(--s-3); color: var(--hint); font-size: var(--t-sm); }
+.hint .icon { flex: none; width: 1.4em; height: 1.4em; }
+.mic-ask { display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: var(--r-l); background: var(--surface); }
+.mic-level { height: 14px; border-radius: var(--r-full); overflow: hidden; background: var(--empty); }
+.mic-level i { display: block; height: 100%; background: var(--say); transition: width 0.2s linear; }
+.wave { display: flex; align-items: center; gap: 2px; height: 64px; }
+.wave i { flex: 1; min-height: 3px; border-radius: 2px; background: var(--say); }

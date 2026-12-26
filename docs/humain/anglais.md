@@ -61,6 +61,17 @@ Seize thèmes : nombres, famille, heure et jours, verbes courants, travail, mais
 
 Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’un début :** un niveau A1 demande plusieurs centaines de mots.
 
+## La parole
+
+**Décidé :** on écoute une phrase, on la répète, puis on compare sa voix au modèle. Une leçon de quatre phrases termine chaque situation de niveau A1.
+
+- **Personne ne note.** C’est à vous d’entendre la différence. Un conseil dit quoi écouter : une lettre muette, un i long, le mot qui porte la voix.
+- **Votre voix reste dans le téléphone.** L’enregistrement s’efface à la phrase suivante.
+- **Le micro n’est pas obligatoire.** Sans lui, on répète à voix haute. « Je ne peux pas parler maintenant » passe la phrase.
+- Ces phrases ne reviennent pas en révision et ne rendent pas une notion acquise.
+
+L’application ne dit pas si l’on prononce bien, ni si l’on serait compris.
+
 ## L’écoute
 
 **Proposé.** Chaque situation a une leçon d’écoute, avec quatre ou cinq phrases dites par la voix du téléphone. On repère une information utile, ou on choisit quoi répondre. Le texte ne vient qu’après. Voir [Application](./application#les-exercices-d-ecoute).

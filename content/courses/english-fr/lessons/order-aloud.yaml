@@ -1,0 +1,35 @@
+schema: 1
+id: order-aloud
+title: Commander à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: a-tea
+    type: speaking
+    context: C’est votre tour, au comptoir.
+    text: I’d like a tea, please.
+    translation: Je voudrais un thé, s’il vous plaît.
+    tip: "Le d de I’d s’entend à peine, mais il compte : sans lui, vous dites que vous aimez le thé."
+
+  - id: that-one
+    type: speaking
+    context: Vous montrez un gâteau.
+    text: I’d like that one, please.
+    translation: Je voudrais celui-là, s’il vous plaît.
+    tip: One commence par le son w, comme dans « oui ».
+
+  - id: how-much
+    type: speaking
+    context: Il a l’air bon. Vous demandez le prix.
+    text: How much is it?
+    translation: Combien ça coûte ?
+    tip: "Is it s’enchaîne avec much, comme un seul mot. En français, le h est muet. Ici, soufflez celui de how."
+
+  - id: no-sugar
+    type: speaking
+    context: On vous propose du sucre.
+    text: No sugar, thank you.
+    translation: Pas de sucre, merci.
+    tip: Sugar commence par le son « ch ». Pour thank, la langue touche les dents et vous soufflez, sans la voix.

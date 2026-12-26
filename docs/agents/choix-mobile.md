@@ -107,19 +107,23 @@ Non vérifié : les exercices d’écoute sur un téléphone, une lettre dite se
 
 ## La parole
 
-D39 et P50. **Essai écrit, pas encore lancé sur un téléphone.** Application séparée (`dev.opentrame.speak`, « Essai parole »), hors du dépôt, sans la permission Internet. Six phrases : écouter le modèle, répéter, puis entendre les deux à la suite.
+D39, D40, P50 et P51. `ui` ne connaît que `MicContext` (`packages/ui/src/Speaking.tsx`). `Doing` le fournit.
 
-| À prouver sur le téléphone | Pourquoi |
+| Fichier | Rôle |
 |---|---|
-| Le son du modèle reste fort et dans le haut-parleur après un enregistrement | Un micro ouvert peut passer Android en mode « appel » |
-| Sa propre voix s’entend aussi bien que le modèle | Sinon on ne compare rien |
-| L’arrêt automatique ne coupe pas une phrase, même dans le bruit | Seuil calculé sur le moment le plus calme de la prise |
-| Refus du micro, puis accord dans les réglages | L’exercice doit rester faisable |
-| 20 ouvertures de suite, départ de l’application en pleine prise | Le micro doit toujours se refermer |
+| `apps/mobile/src/takes.ts` | Calculs sur le son : fin de phrase, découpe, niveau, fichier WAV. Testé |
+| `apps/mobile/src/mic.ts` | Micro, enregistrement, lecture |
 
-- **La fenêtre d’autorisation met l’activité en pause.** Un arrêt de l’enregistrement sur `onPause` annulerait la première prise : ne rien annuler tant que la réponse est attendue.
+**Essai du 26 décembre 2026**, Galaxy S23 Ultra, application séparée non gardée : six prises, toutes bonnes à l’écoute, prêtes en moins de 30 ms. Le micro s’ouvre en 0,2 s, après 2,8 s la première fois avec la fenêtre d’autorisation.
+
+- **Ouvrir le micro passe Android en mode « appel »** (`mode=3`), et l’`AudioContext` lié au haut-parleur tombe en erreur. Le niveau lu en direct (`AnalyserNode`) valait alors zéro : **l’arrêt automatique n’a marché sur aucune des six prises.** `mic.ts` décode donc l’enregistrement en cours toutes les 250 ms avec un `OfflineAudioContext`, qui n’a pas besoin du haut-parleur. Ne pas revenir à un `AnalyserNode`.
+- Pour la même raison, sa propre voix se joue avec un élément `<audio>` et un fichier WAV en mémoire.
+- La fenêtre d’autorisation met l’activité en pause : n’annuler une prise que sur `visibilitychange`, jamais sur `onPause`.
 - `getUserMedia` peut ne jamais répondre. Une fois l’accord donné, abandonner après 5 s.
-- Vérifié dans Chrome avec un faux micro : prise, silence, refus, arrêt, départ, 360 px et texte à 200 %.
+- Android ne redemande pas le micro après deux refus. L’exercice continue alors sans.
+- Rien n’est écrit dans un fichier ni dans les réponses. La politique de confidentialité et la fiche Play devront citer le micro (O8).
+
+Non vérifié sur un téléphone : cet arrêt automatique refait, un lieu bruyant, 20 ouvertures de suite, un casque Bluetooth, TalkBack (sa voix peut entrer dans l’enregistrement), un appel reçu en pleine prise.
 
 ## Boutiques et licences
 

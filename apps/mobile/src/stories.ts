@@ -24,7 +24,7 @@ export interface Story {
   episodes: Record<string, { title: string; text: string; place: Place; who: string; line?: string }>
   /** By dialogue: `lesson/step`. A listening step without one is in the place of its episode. */
   scenes: Record<string, { place: Place }>
-  /** What happens next, after a lesson with a dialogue or something to hear. */
+  /** What happens next, after a lesson with a dialogue, or something to hear or to say. */
   next: Record<string, string>
   /** By lesson, then by wrong reply. Only when the mistake can really be misunderstood, or gently repeated. */
   reactions: Record<string, Record<string, string>>
@@ -187,23 +187,30 @@ const english: Story = {
     'first-meeting': 'Vous emménagez bientôt à Manchester. Un voisin vous attend déjà dans l’escalier.',
     'talk-about-family': 'Les enfants de Tom ont adopté votre chien. Vous pouvez partir tranquille à votre premier cours, à Londres.',
     'waiting-room': 'La porte s’ouvre : c’est votre tour. La réceptionniste vous sourit et prend un formulaire.',
-    'first-day': 'Kenji vous garde une place pour la prochaine fois. Après le cours, il vous propose un café.',
+    'first-day': 'Avant que le cours commence, vous redites tout cela à voix haute.',
+    'say-who-you-are': 'Kenji vous garde une place pour la prochaine fois. Après le cours, il vous propose un café.',
     'kenjis-family': 'Vous connaissez maintenant toute la famille de Kenji. À votre tour de sortir votre téléphone.',
-    'show-family-photos': 'Kenji attend toujours la photo du chien. Quelques jours plus tard, votre répondeur clignote : quatre messages.',
+    'show-family-photos': 'La prochaine fois, vous aimeriez le dire sans chercher vos mots. Un peu d’entraînement, à voix haute.',
+    'say-who-is-who': 'Kenji attend toujours la photo du chien. Quelques jours plus tard, votre répondeur clignote : quatre messages.',
     'voice-messages': 'Vous avez rappelé tout le monde. Le soir, pendant que vous cuisinez, le téléphone sonne encore : c’est Emma.',
-    'talk-about-your-day': 'Huit heures et demie, c’est tôt quand on habite loin de son travail. Justement, un appartement se libère tout près du bureau.',
+    'talk-about-your-day': 'Emma a raccroché. Le téléphone à la main, vous redites vos phrases à voix haute.',
+    'say-your-day': 'Huit heures et demie, c’est tôt quand on habite loin de son travail. Justement, un appartement se libère tout près du bureau.',
     'flat-by-phone': 'Samedi matin, vous sonnez à l’adresse indiquée. Quelqu’un descend l’escalier.',
-    'visit-a-flat': 'Vous avez les clés, et vous dormez déjà sur place. Le lendemain matin, il ne manque que le petit déjeuner.',
+    'visit-a-flat': 'Vous avez les clés, et la propriétaire est partie : personne ne vous entend répéter vos questions.',
+    'ask-about-the-flat': 'Le soir même, vous dormez sur place. Le lendemain matin, il ne manque que le petit déjeuner.',
     'order-a-tea': 'Votre petit déjeuner est servi. Vous vous installez, et le café se remplit.',
     'busy-cafe': 'Voilà une bonne adresse. Quelques jours plus tard, Kenji est de passage, et vous l’y emmenez.',
-    'that-cake': 'Il ne reste pas une miette. Le soir, chez vous, le chauffage ne marche pas, et la nuit est froide.',
+    'that-cake': 'Il ne reste pas une miette. Kenji propose un jeu : commander encore une fois, à voix haute.',
+    'order-aloud': 'Kenji reprend son train. Le soir, chez vous, le chauffage ne marche pas, et la nuit est froide.',
     'queue-at-the-chemists': 'La chaise est prise, mais c’est enfin à vous. La pharmacienne lève les yeux.',
     'at-the-chemists': 'Vous rentrez avec vos comprimés, et vous retournez au lit. Quelqu’un s’inquiète pour vous.',
-    'emma-is-worried': 'La soupe d’Emma a fait des miracles. Deux jours plus tard, vous partez visiter Édimbourg, sans plan.',
+    'emma-is-worried': 'La soupe d’Emma a fait des miracles, et vous avez de nouveau envie de parler.',
+    'say-what-is-wrong': 'Deux jours plus tard, vous êtes sur pied. Vous partez visiter Édimbourg, sans plan.',
     'ask-the-way': 'La plage valait le trajet. Pour la suite du voyage, il vous faut un billet : rendez-vous à la gare de King’s Cross.',
     'at-the-station': 'Cambridge valait le détour. Quelques jours plus tard, vous repartez pour York. Sur le quai, les haut-parleurs parlent vite.',
     'station-announcements': 'Le train pour York est presque plein. Il reste une place à côté d’une dame.',
-    'on-the-train': 'Le train arrive à York. Ce soir, vous dormez à l’hôtel, et vous rêvez déjà d’une douche chaude.',
+    'on-the-train': 'Votre voisine s’est endormie. Il reste un peu de temps avant York, et des phrases à répéter.',
+    'ask-on-the-road': 'Le train arrive à York. Ce soir, vous dormez à l’hôtel, et vous rêvez déjà d’une douche chaude.',
     'at-the-hotel': 'Les serviettes sont là, et l’eau chaude est revenue. Demain, vous prenez l’avion pour Dublin.',
     'at-the-airport': 'Le vol pour Dublin part dans une heure. En attendant, les annonces se suivent.',
     'boarding-announcements': 'À Dublin, le tapis à bagages tourne depuis vingt minutes. Il ne reste plus que vous, et toujours pas de valise.',

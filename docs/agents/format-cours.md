@@ -87,6 +87,24 @@ Exemple à copier : `english-fr/lessons/home-words.yaml`. Une étape `words` con
 - N’utiliser que des mots déjà vus dans le parcours, ou présentés juste avant.
 - Ces étapes ne servent jamais dans une évaluation (`isAssessable`). Elles ne comptent pas parmi les deux exercices qu’il faut à une notion.
 
+### À voix haute
+
+**Proposé** (P51). Exemple à copier : `english-fr/lessons/order-aloud.yaml`.
+
+```yaml
+- id: a-tea
+  type: speaking
+  context: C’est votre tour, au comptoir.
+  text: I’d like a tea, please.
+  translation: Je voudrais un thé, s’il vous plaît.
+  tip: Le d de I’d s’entend à peine, mais il compte.
+```
+
+- **Rien n’est noté.** La réponse vaut `said` (avec le micro), `aloud` (sans) ou `skipped` (« Je ne peux pas parler maintenant »). Elle est toujours `assisted`, et finit l’exercice.
+- `tip` est la seule aide : un seul point à écouter, vrai avec une voix américaine **et** britannique, ou alors le dire.
+- Reprendre une phrase déjà rencontrée dans l’épisode, courte, sans chiffre.
+- Jamais dans une révision ni une évaluation (`isScored`, `isAssessable`). Une notion a donc besoin d’autres exercices.
+
 ## Notions et thèmes
 
 Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`, et si besoin `level` (A1 à B2), `requires` et `cefrj`.
