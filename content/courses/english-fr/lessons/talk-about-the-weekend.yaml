@@ -8,7 +8,10 @@ reviewers: []
 steps:
   - id: past-forms
     type: explanation
-    text: Quelques verbes très courants ont un passé à retenir. Go devient went, have devient had, see devient saw, et eat devient ate. À une question avec did, on répond yes, I did ou no, I didn’t.
+    text: >-
+      Quatre passés à retenir, parce que vous allez vous en servir tout le temps : go, went. Have,
+      had. See, saw. Eat, ate. Et à une question qui commence par did, on répond yes, I did ou no, I
+      didn’t.
     examples:
       - text: We had lunch in the garden.
         translation: Nous avons déjeuné dans le jardin.
@@ -25,12 +28,14 @@ steps:
       - prompt: Dites oui, et racontez votre sortie à la mer, samedi.
         options:
           - text: Yes, I did. I go to the beach on Saturday.
-            feedback: "Samedi est passé : go devient went."
+            feedback: >-
+              Go est au présent. Samedi, c’est passé : I went.
           - text: Yes, I did. I was go to the beach on Saturday.
-            feedback: Was et go ne vont pas ensemble. Le passé de go est went.
+            feedback: >-
+              Was est de trop. Go a son propre passé : went.
           - text: Yes, I did. I went to the beach on Saturday.
             correct: true
-            feedback: Went est le passé de go.
+            feedback: Go devient went, sans rien d’autre.
       - speaker: Ben
         text: Nice! How was the weather?
         translation: Super ! Quel temps faisait-il ?
@@ -38,35 +43,42 @@ steps:
         options:
           - text: It was cold but sunny.
             correct: true
-            feedback: Pour décrire le temps avec un adjectif, comme cold ou sunny, on utilise it et be, ici au passé.
+            feedback: >-
+              Pour la météo, it et be : ici, it was.
           - text: It did cold but sunny.
-            feedback: "C’est une traduction mot à mot de « faire froid ». On utilise be : it was cold."
+            feedback: En français, « il fait froid ». En anglais, on dit it was cold, avec be.
           - text: It had cold but sunny.
-            feedback: "Cold est un adjectif : on utilise be, pas have. It was cold."
+            feedback: >-
+              Cold est un adjectif, il va avec be : it was cold.
       - speaker: Ben
         text: Did you swim?
         translation: Vous avez nagé ?
       - prompt: Répondez que non, et que vous avez mangé un fish and chips.
         options:
           - text: No, I don’t. I ate fish and chips.
-            feedback: "La question commence par did : on répond no, I didn’t."
+            feedback: >-
+              On vous a demandé did you, vous répondez avec did : no, I didn’t.
           - text: No, I didn’t. I ate fish and chips.
             correct: true
-            feedback: La réponse reprend did, et ate est le passé de eat.
+            feedback: Did dans la question, didn’t dans la réponse. Et eat devient ate.
           - text: No, I didn’t. I eated fish and chips.
-            feedback: Eat ne prend pas -ed. Son passé est ate.
+            feedback: Ce serait logique, mais eat ne prend pas -ed. Son passé, c’est ate.
       - speaker: Ben
         text: Lucky you! I stayed at home.
         translation: Quelle chance ! Je suis resté à la maison.
       - prompt: Demandez-lui ce qu’il a fait.
         options:
           - text: Oh, what you did?
-            feedback: "Dans une question, did passe devant you, et on ajoute le verbe do : what did you do?"
+            feedback: >-
+              Dans une question, did passe devant, et il faut encore le verbe do : what did you do?
           - text: Oh, what did you?
-            feedback: "Did marque seulement le passé. Il manque le verbe do : what did you do?"
+            feedback: >-
+              Il manque « faire ». Did ne marque que le passé : what did you do?
           - text: Oh, what did you do?
             correct: true
-            feedback: Did marque le passé, et do veut dire « faire ».
+            feedback: >-
+              Did pour le passé, do pour « faire ». Il vous a posé la question, vous lui rendez la
+              politesse.
       - speaker: Ben
         text: I cooked, and I slept a lot!
         translation: J’ai cuisiné, et j’ai beaucoup dormi !

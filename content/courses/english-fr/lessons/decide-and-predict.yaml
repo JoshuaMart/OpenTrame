@@ -8,7 +8,10 @@ reviewers: []
 steps:
   - id: will-now
     type: explanation
-    text: Will se place devant le verbe à sa forme de base, et ne prend jamais de -s. À l’oral et dans les messages, I will devient souvent I’ll. On l’emploie quand on décide sur le moment, quand on propose son aide ou quand on promet.
+    text: >-
+      Vous vous décidez à l’instant, vous proposez votre aide, vous faites une promesse : dans ces
+      cas-là, l’anglais prend will. Il ne change jamais, et le verbe qui suit reste tout simple. À
+      l’oral et dans les messages, I will devient souvent I’ll.
     examples:
       - text: I’m cold. I’ll close the window.
         translation: J’ai froid. Je ferme la fenêtre.
@@ -23,16 +26,21 @@ steps:
     translation: Je réponds.
     options:
       - text: I answer
-        feedback: Le français emploie le présent. Mais pour une décision prise sur le moment, on dit I’ll answer.
+        feedback: >-
+          En français, on dit « je réponds », au présent. En anglais, quand on se décide à
+          l’instant, c’est I’ll answer.
       - text: I’ll to answer
-        feedback: Après will, le verbe n’a pas de to.
+        feedback: >-
+          Pas de to après will : I’ll answer.
       - text: I’ll answer
         correct: true
-        feedback: "Vous décidez sur le moment : I’ll, puis le verbe."
+        feedback: Vous vous décidez à l’instant, donc I’ll.
 
   - id: what-you-think
     type: explanation
-    text: Will sert aussi à dire ce qu’on pense de l’avenir, souvent après I think. La négation est won’t. Dans une question, will passe devant la personne.
+    text: >-
+      Will sert aussi à dire ce que vous imaginez pour la suite, souvent après I think. Pour dire
+      non, il devient won’t. Dans une question, il passe devant la personne.
     examples:
       - text: I think she’ll like it.
         translation: Je pense que ça lui plaira.
@@ -46,12 +54,14 @@ steps:
     translation: Je pense qu’il y aura du soleil demain.
     options:
       - text: will is
-        feedback: "Après will, be reste à sa forme de base : will be."
+        feedback: >-
+          Après will, be ne se transforme pas en is : it will be.
       - text: will be
         correct: true
-        feedback: Après will, on utilise la forme de base, be.
+        feedback: Après will, be reste be.
       - text: will
-        feedback: "Sunny est un adjectif : il manque le verbe be."
+        feedback: >-
+          Il manque le verbe. Sunny est un adjectif, il lui faut be : it will be sunny.
 
   - id: not-late
     type: gap-choice
@@ -61,11 +71,12 @@ steps:
     options:
       - text: won’t be
         correct: true
-        feedback: Won’t est la négation de will, et be reste à sa forme de base.
+        feedback: Won’t fait la négation, et be reste be.
       - text: don’t will be
-        feedback: Will ne s’emploie pas avec don’t. Sa négation est won’t.
+        feedback: Will se débrouille sans don’t. Pour dire non, c’est won’t.
       - text: won’t
-        feedback: "Late est un adjectif : il manque le verbe be."
+        feedback: >-
+          Il manque le verbe. Late est un adjectif, il lui faut be : we won’t be late.
 
   - id: what-time-home
     type: gap-choice
@@ -74,9 +85,11 @@ steps:
     translation: À quelle heure serez-vous à la maison ?
     options:
       - text: you will be
-        feedback: "Dans une question, will passe devant you : will you be."
+        feedback: >-
+          Dans une question, will passe devant you : will you be home?
       - text: do you will be
-        feedback: "Will ne s’emploie pas avec do. Il passe devant you : will you be."
+        feedback: >-
+          Will se débrouille sans do : what time will you be home?
       - text: will you be
         correct: true
-        feedback: Will passe devant you, et be suit.
+        feedback: Will passe devant you, et be vient juste après.

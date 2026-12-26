@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: limit
     type: explanation
-    text: "Very veut dire « très ». Too veut dire « trop » : une limite est dépassée."
+    text: >-
+      Very hot, c’est très chaud, et vous pouvez encore le boire. Too hot, c’est trop chaud, et vous
+      attendez.
     examples:
       - text: The box is very heavy, but I can carry it.
         translation: Le carton est très lourd, mais je peux le porter.
@@ -22,12 +24,14 @@ steps:
     translation: Je ne peux pas boire ce café. Il est trop chaud.
     options:
       - text: very
-        feedback: Very hot veut dire « très chaud ». Ici, le café est trop chaud pour être bu.
+        feedback: >-
+          Very hot, vous pourriez encore le boire. Là, vous ne pouvez pas : too hot.
       - text: too much
-        feedback: "Devant un adjectif, too s’emploie seul : too hot."
+        feedback: >-
+          Devant un adjectif, too se débrouille tout seul : too hot.
       - text: too
         correct: true
-        feedback: "Too indique que la limite est dépassée : on ne peut pas le boire."
+        feedback: Trop chaud pour être bu, donc too.
 
   - id: brother-happy
     type: gap-choice
@@ -37,15 +41,20 @@ steps:
     options:
       - text: very
         correct: true
-        feedback: "Very renforce happy : « très content »."
+        feedback: >-
+          Il est très content, tout simplement : very.
       - text: too
-        feedback: Too happy voudrait dire « trop content ». Ici, aucune limite n’est dépassée.
+        feedback: >-
+          Too happy, il serait trop content, comme si c’était un problème. Un nouveau travail, c’est
+          very happy.
       - text: much
-        feedback: Much ne se place pas devant un adjectif simple comme happy. On utilise very.
+        feedback: Much ne va pas devant un adjectif tout simple comme happy. Dites very happy.
 
   - id: before-a-noun
     type: explanation
-    text: Devant un nom, « trop de » se dit too much si on ne peut pas compter, et too many si on peut compter.
+    text: >-
+      Devant un nom, « trop de » se dit too much ou too many. Même question que d’habitude : si on
+      peut compter, many. Sinon, much.
     examples:
       - text: I have too much work.
         translation: J’ai trop de travail.
@@ -59,9 +68,12 @@ steps:
     translation: Il y a trop de bruit ici.
     options:
       - text: too
-        feedback: "Too s’emploie seul devant un adjectif. Noise est un nom : il faut ajouter much."
+        feedback: >-
+          Too tout seul, c’est devant un adjectif. Noise est un nom : too much noise.
       - text: too much
         correct: true
-        feedback: "Noise est ici un nom qu’on ne compte pas : too much."
+        feedback: Ici, le bruit ne se compte pas, donc too much.
       - text: too many
-        feedback: Too many va avec un nom au pluriel, comme cars. Ici, noise est au singulier et ne se compte pas.
+        feedback: >-
+          Too many, c’est pour ce qu’on peut compter, comme des voitures. Le bruit, ici, ne se
+          compte pas : too much.

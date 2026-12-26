@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: ticket-words
     type: explanation
-    text: Au Royaume-Uni, single veut dire « aller simple » et return « aller-retour ». Aux États-Unis, on dit one-way et round trip. Platform veut dire « quai », et which « quel » ou « lequel ».
+    text: >-
+      Au guichet, un aller simple, c’est a single, et un aller-retour a return. Aux États-Unis, on
+      dit one-way et round trip. Le quai se dit platform, et which veut dire « quel » ou « lequel ».
     examples:
       - text: The train is on platform three.
         translation: Le train est au quai trois.
@@ -23,12 +25,13 @@ steps:
       - prompt: Demandez un aller-retour pour Cambridge.
         options:
           - text: A single to Cambridge, please.
-            feedback: Single veut dire « aller simple ». Un aller-retour se dit return.
+            feedback: Avec a single, vous n’avez pas de retour. Demandez a return.
           - text: A go and return to Cambridge, please.
-            feedback: C’est une traduction mot à mot. Un aller-retour se dit simplement return.
+            feedback: >-
+              Bien essayé, mais « aller-retour » tient en un mot : return.
           - text: A return to Cambridge, please.
             correct: true
-            feedback: Return veut dire « aller-retour ».
+            feedback: Return comprend l’aller et le retour.
       - speaker: Employé
         text: When are you coming back?
         translation: Quand revenez-vous ?
@@ -36,11 +39,13 @@ steps:
         options:
           - text: On Sunday.
             correct: true
-            feedback: Pour un jour, on utilise on.
+            feedback: Avec un jour, c’est on.
           - text: At Sunday.
-            feedback: At va avec l’heure. Pour un jour, on dit on.
+            feedback: >-
+              At, c’est pour l’heure. Avec un jour : on Sunday.
           - text: In Sunday.
-            feedback: In va avec un mois ou une année. Pour un jour, on dit on.
+            feedback: >-
+              In, c’est pour un mois ou une année. Avec un jour : on Sunday.
       - speaker: Employé
         text: OK. The next train leaves at ten thirty.
         translation: D’accord. Le prochain train part à dix heures trente.
@@ -50,21 +55,23 @@ steps:
             feedback: "Dans une question, is passe devant it : which platform is it?"
           - text: Which platform is it?
             correct: true
-            feedback: Which demande lequel, et is passe devant it.
+            feedback: Which pour « quel », puis is devant it.
           - text: Which quay is it?
-            feedback: Quay désigne le quai d’un port. À la gare, on dit platform.
+            feedback: A quay, c’est là où accostent les bateaux. Pour les trains, on dit platform.
       - speaker: Employé
         text: Platform five.
         translation: Quai cinq.
       - prompt: Demandez si c’est un train direct.
         options:
           - text: Is it a train direct?
-            feedback: "L’adjectif se place avant le nom : a direct train."
+            feedback: >-
+              L’adjectif passe devant : a direct train.
           - text: Does it a direct train?
-            feedback: "Avec « être », on n’utilise pas does : is it a direct train?"
+            feedback: Does est de trop. Avec « être », on demande is it a direct train?
           - text: Is it a direct train?
             correct: true
-            feedback: La question commence par is, et direct se place avant train.
+            feedback: >-
+              Is devant it, et direct devant train : les deux y sont.
       - speaker: Employé
         text: Yes, it is. That’s £34, please.
         translation: Oui. Cela fait 34 livres, s’il vous plaît.

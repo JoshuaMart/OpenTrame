@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: keep-together
     type: explanation
-    text: En anglais, on ne sépare pas, en général, le verbe de son complément direct. L’adverbe se place avant le verbe ou après le complément, mais pas entre les deux.
+    text: >-
+      Le verbe et son complément n’aiment pas être séparés. On dit speak English well, jamais speak
+      well English. Le petit mot se met avant le verbe, ou après le complément.
     examples:
       - text: I like coffee very much.
         translation: J’aime beaucoup le café.
@@ -22,12 +24,14 @@ steps:
     translation: J’aime beaucoup cette chanson.
     options:
       - text: like very much this song
-        feedback: Cet ordre suit le français. En anglais, very much ne se place pas entre like et this song.
+        feedback: >-
+          C’est « j’aime beaucoup cette chanson », dans l’ordre du français. En anglais, like et
+          this song restent ensemble : I like this song very much.
       - text: like this song very much
         correct: true
-        feedback: Like et this song restent ensemble. Very much vient après.
+        feedback: Like et this song restent ensemble, very much ferme la marche.
       - text: very like this song
-        feedback: Very ne s’emploie pas seul devant un verbe. On dit « really like », ou very much à la fin.
+        feedback: Very ne va pas devant un verbe. Dites I really like this song, ou very much à la fin.
 
   - id: speaks-spanish
     type: gap-choice
@@ -37,11 +41,13 @@ steps:
     options:
       - text: speaks Spanish well
         correct: true
-        feedback: Speaks et Spanish restent ensemble. Well vient après.
+        feedback: Speaks et Spanish restent ensemble, well passe après.
       - text: speaks well Spanish
-        feedback: Well sépare speaks de Spanish. Il se place après le complément.
+        feedback: >-
+          Well s’est glissé entre speaks et Spanish. Mettez-le après : he speaks Spanish well.
       - text: well speaks Spanish
-        feedback: Contrairement à often, well ne se place pas avant le verbe ici. Il vient après le complément.
+        feedback: >-
+          Often peut passer devant le verbe, well non. Il se met après : he speaks Spanish well.
 
   - id: bought-bike
     type: gap-choice
@@ -50,12 +56,15 @@ steps:
     translation: J’ai acheté hier un vélo.
     options:
       - text: bought yesterday a bike
-        feedback: Yesterday sépare bought de a bike. Il se place à la fin, ou au tout début de la phrase.
+        feedback: >-
+          Yesterday s’est glissé entre bought et a bike. Mettez-le à la fin, ou tout au début de la
+          phrase.
       - text: have bought a bike yesterday
-        feedback: "L’ordre est juste, mais yesterday est un moment terminé : il faut le prétérit, bought."
+        feedback: >-
+          Les mots sont dans le bon ordre. Mais hier, c’est terminé, donc prétérit : I bought.
       - text: bought a bike yesterday
         correct: true
-        feedback: Bought et a bike restent ensemble. Yesterday vient après.
+        feedback: Bought et a bike restent ensemble, yesterday passe après.
 
   - id: exercises-every-day
     type: gap-choice
@@ -64,9 +73,13 @@ steps:
     translation: Elle fait tous les jours ses exercices.
     options:
       - text: does every day her exercises
-        feedback: Every day sépare does de her exercises. Il se place à la fin, ou au tout début de la phrase.
+        feedback: >-
+          Every day s’est glissé entre does et her exercises. Mettez-le à la fin, ou tout au début
+          de la phrase.
       - text: does her exercises every day
         correct: true
-        feedback: Does et her exercises restent ensemble. Every day vient après.
+        feedback: Does et her exercises restent ensemble, every day passe après.
       - text: every day does her exercises
-        feedback: Contrairement à often, every day ne se place pas entre le sujet et le verbe. Il va à la fin, ou au tout début de la phrase.
+        feedback: >-
+          Often peut passer devant le verbe, every day non. Mettez-le à la fin, ou tout au début de
+          la phrase.

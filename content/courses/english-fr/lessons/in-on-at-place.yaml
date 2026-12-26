@@ -8,7 +8,10 @@ reviewers: []
 steps:
   - id: three-words
     type: explanation
-    text: "In s’emploie en général pour ce qui entoure : une pièce, une ville, un pays. On s’emploie pour une surface ou un étage. At s’emploie pour un point précis, comme un arrêt."
+    text: >-
+      Trois petits mots, trois images. In, vous êtes dedans : une pièce, une ville, un pays. On,
+      vous êtes dessus : une surface, un étage. At, vous êtes à un endroit précis, comme un arrêt de
+      bus.
     examples:
       - text: She lives in London.
         translation: Elle habite à Londres.
@@ -25,11 +28,13 @@ steps:
     options:
       - text: in
         correct: true
-        feedback: Pour se trouver dans une ville, on utilise in.
+        feedback: L’hôtel est dans une ville, donc in.
       - text: at
-        feedback: « À » se traduit souvent par at. Mais pour dire qu’un lieu se trouve dans une ville, on dit in.
+        feedback: >-
+          « À » donne envie de dire at. Mais l’hôtel est dans la ville : in Edinburgh.
       - text: to
-        feedback: To indique où l’on va, comme dans « go to Edinburgh ». Pour dire où se trouve l’hôtel, on utilise in.
+        feedback: >-
+          To, c’est quand on y va : « go to Edinburgh ». L’hôtel y est déjà : in Edinburgh.
 
   - id: second-floor
     type: gap-choice
@@ -38,12 +43,17 @@ steps:
     translation: Notre chambre est au deuxième étage.
     options:
       - text: in
-        feedback: In s’emploie pour une pièce. Pour un étage, on dit on.
+        feedback: >-
+          Pour une chambre, c’est in : in the room. Mais pour un étage, c’est on : on the second
+          floor.
       - text: at
-        feedback: « Au » ne se traduit pas toujours par at. Pour un étage, on dit on.
+        feedback: >-
+          « Au » ne donne pas toujours at. Un étage, c’est on : on the second floor.
       - text: on
         correct: true
-        feedback: Pour un étage, on utilise on. Aux États-Unis, second floor désigne notre premier étage.
+        feedback: >-
+          Un étage, c’est on. Méfiez-vous aux États-Unis : leur second floor est notre premier
+          étage.
 
   - id: man-door
     type: gap-choice
@@ -52,16 +62,20 @@ steps:
     translation: Il y a un homme à la porte.
     options:
       - text: on
-        feedback: On the door voudrait dire « sur la porte », comme une affiche. Pour ce point précis, on utilise at.
+        feedback: >-
+          On the door, il serait collé dessus, comme une affiche. Il se tient devant : at the door.
       - text: at
         correct: true
-        feedback: "La porte est ici un point précis : at."
+        feedback: La porte est un endroit précis, donc at.
       - text: to
-        feedback: "To indique où l’on va. L’homme est déjà là : on utilise at."
+        feedback: >-
+          To, c’est quand on y va. Il est déjà là : at the door.
 
   - id: transport
     type: explanation
-    text: "Pour les transports en commun, on dit en général on : on the bus, on the train. Pour une voiture ou un taxi, on dit in."
+    text: >-
+      Pour les transports en commun, c’est en général on : on the bus, on the train. Pour une
+      voiture ou un taxi, c’est in.
     examples:
       - text: I’m on the bus.
         translation: Je suis dans le bus.
@@ -75,9 +89,10 @@ steps:
     translation: Nous sommes dans un taxi.
     options:
       - text: on
-        feedback: "On va avec le bus ou le train. Un taxi est une voiture : in."
+        feedback: >-
+          On, c’est pour le bus ou le train. Un taxi est une voiture : in a taxi.
       - text: at
-        feedback: At s’emploie pour un point précis. Pour un taxi, on dit in.
+        feedback: At, c’est pour un endroit précis. Pour un taxi, c’est in.
       - text: in
         correct: true
-        feedback: "Un taxi est une voiture : in."
+        feedback: Un taxi est une voiture, donc in.

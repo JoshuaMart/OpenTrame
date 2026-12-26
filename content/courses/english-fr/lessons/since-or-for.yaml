@@ -9,8 +9,8 @@ steps:
   - id: start-or-duration
     type: explanation
     text: >-
-      Le français dit « depuis » dans les deux cas. L’anglais choisit.
-      Since donne le point de départ, for donne la durée.
+      Le français dit « depuis » dans les deux cas, l’anglais vous oblige à choisir. Since quand
+      vous donnez le début : since Monday. For quand vous donnez la durée : for three days.
     examples:
       - text: I have known her since 2019.
         translation: Je la connais depuis 2019.
@@ -25,12 +25,14 @@ steps:
     options:
       - text: since
         correct: true
-        feedback: Lundi est le point de départ. On utilise since.
+        feedback: >-
+          Lundi, c’est le jour où tout a commencé : since.
       - text: for
-        feedback: « For » est suivi d’une durée, comme « for three days ». Lundi est un point de départ.
+        feedback: >-
+          For attend une durée, comme for three days. Lundi, c’est le début : since.
       - text: during
         feedback: >-
-          « During » veut dire pendant, comme « during the night ». Pour un point de départ, on utilise since.
+          During, c’est « pendant » : during the night. Pour dire quand cela a commencé : since.
 
   - id: for-ten-years
     type: gap-choice
@@ -39,11 +41,12 @@ steps:
     translation: Ils sont mariés depuis dix ans.
     options:
       - text: since
-        feedback: « Since » est suivi d’un point de départ, comme « since 2016 ». Dix ans est une durée.
+        feedback: >-
+          Since attend un début, comme since 2016. Dix ans, c’est une durée : for.
       - text: during
         feedback: >-
-          « During » répond à la question « quand ? », comme « during the summer ».
-          Pour dire combien de temps, on utilise for.
+          During dit à quel moment, comme during the summer. Pour dire combien de temps : for.
       - text: for
         correct: true
-        feedback: Dix ans est une durée. On utilise for.
+        feedback: >-
+          Dix ans, c’est une durée : for.

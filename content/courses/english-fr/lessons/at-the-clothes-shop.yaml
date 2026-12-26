@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: clothes-words
     type: explanation
-    text: Size veut dire « taille ». Jumper veut dire « pull », et aux États-Unis, on dit sweater. It fits veut dire « c’est la bonne taille ». Au moment d’acheter, on dit I’ll take, « je prends ».
+    text: >-
+      Au rayon pulls : size, c’est la taille, et it fits veut dire que c’est la bonne. Un pull,
+      c’est a jumper, ou a sweater aux États-Unis. Quand votre choix est fait, dites I’ll take it.
     examples:
       - text: What size are you?
         translation: Quelle taille faites-vous ?
@@ -25,12 +27,13 @@ steps:
       - prompt: Dites qu’il est trop petit, et demandez une taille au-dessus.
         options:
           - text: No, he’s too small. Do you have a bigger one?
-            feedback: "Un pull est un objet : on utilise it, pas he."
+            feedback: He, c’est pour une personne. Un pull, c’est it.
           - text: No, it’s too small. Do you have a more big one?
-            feedback: "Big est un adjectif court : bigger."
+            feedback: >-
+              Big est un mot court, alors on ajoute -er : bigger.
           - text: No, it’s too small. Do you have a bigger one?
             correct: true
-            feedback: Bigger veut dire « plus grand », et one remplace jumper.
+            feedback: Bigger pour « plus grand », et one pour ne pas répéter jumper.
       - speaker: Vendeuse
         text: Let me check. Yes, we have it in blue or in grey.
         translation: Je vais voir. Oui, nous l’avons en bleu ou en gris.
@@ -38,35 +41,41 @@ steps:
         options:
           - text: The blue one, please.
             correct: true
-            feedback: One remplace jumper, et l’adjectif se place devant.
+            feedback: One remplace jumper, et la couleur passe devant.
           - text: The one blue, please.
-            feedback: "L’adjectif se place devant one : the blue one."
+            feedback: >-
+              La couleur passe devant : the blue one.
           - text: The blue ones, please.
-            feedback: "Vous voulez un seul pull : one, sans -s."
+            feedback: >-
+              Avec ones, vous en prendriez plusieurs. Un seul pull : the blue one.
       - speaker: Vendeuse
         text: Here you are. Would you like to try it on?
         translation: Voilà. Vous voulez l’essayer ?
       - prompt: "Vous l’essayez : c’est la bonne taille. Dites-le, et demandez le prix."
         options:
           - text: It fits. How many is it?
-            feedback: How many sert à compter des choses. Pour un prix, on dit how much.
+            feedback: How many, c’est pour compter. Pour un prix, demandez how much.
           - text: It fits. How much is it?
             correct: true
-            feedback: How much is it demande un prix.
+            feedback: How much is it, et vous connaissez le prix.
           - text: It fits. How much does it?
-            feedback: "Il manque le verbe cost : how much does it cost? On dit aussi how much is it?"
+            feedback: >-
+              Il manque un verbe : how much does it cost? Ou plus simple : how much is it?
       - speaker: Vendeuse
         text: It’s £35.
         translation: Il est à 35 livres.
       - prompt: Dites que vous le prenez.
         options:
           - text: OK, I take it.
-            feedback: Pour une décision prise sur le moment, on n’utilise pas le présent simple. On dit I’ll take it.
+            feedback: >-
+              Vous venez de vous décider. Dans ce cas, l’anglais passe par will : I’ll take it.
           - text: OK, I’ll take him.
-            feedback: "Un pull est un objet : on utilise it, pas him."
+            feedback: >-
+              Him, c’est pour une personne. Un pull, c’est it : I’ll take it.
           - text: OK, I’ll take it.
             correct: true
-            feedback: I’ll take it veut dire « je le prends ».
+            feedback: >-
+              I’ll take it : la phrase à dire quand votre choix est fait.
       - speaker: Vendeuse
         text: Great. You can pay here.
         translation: Parfait. Vous pouvez payer ici.

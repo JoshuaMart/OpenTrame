@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: first-place
     type: explanation
-    text: Le mot interrogatif se place au début, avant do, does ou be. Where veut dire « où », when « quand », what time « à quelle heure ». Pour un prix, « combien » se dit how much.
+    text: >-
+      Le mot qui pose la question passe en premier : where, « où », when, « quand », what time, « à
+      quelle heure ». Ensuite viennent do, does ou be. Et pour un prix, « combien » se dit how much.
     examples:
       - text: Where do you live?
         translation: Où habitez-vous ?
@@ -22,12 +24,15 @@ steps:
     translation: À quelle heure part le train ?
     options:
       - text: What hour
-        feedback: C’est une traduction mot à mot. Pour demander l’heure, on dit what time.
+        feedback: >-
+          Hour, c’est une durée de soixante minutes. Pour demander « à quelle heure », on dit what
+          time.
       - text: How time
-        feedback: Time est le bon mot, mais « à quelle heure » se dit what time.
+        feedback: >-
+          Time, oui, mais avec what : what time.
       - text: What time
         correct: true
-        feedback: What time veut dire « à quelle heure ». On n’ajoute pas forcément at.
+        feedback: What time suffit. Le « à » de « à quelle heure » peut rester en français.
 
   - id: ticket-price
     type: gap-choice
@@ -37,11 +42,13 @@ steps:
     options:
       - text: How much
         correct: true
-        feedback: Pour demander un prix, on dit how much.
+        feedback: Pour un prix, c’est how much.
       - text: How many
-        feedback: How many sert à compter des choses, comme dans « how many tickets ». Pour un prix, on dit how much.
+        feedback: >-
+          How many, c’est pour compter, comme « how many tickets ». Pour un prix : how much.
       - text: How
-        feedback: How tout seul veut dire « comment ». Pour un prix, on dit how much.
+        feedback: >-
+          How tout seul, c’est « comment ». Pour un prix : how much.
 
   - id: platform-two
     type: gap-choice
@@ -53,6 +60,6 @@ steps:
         feedback: "Dans une question, is passe devant : where is platform two?"
       - text: is platform two
         correct: true
-        feedback: Is se place juste après where.
+        feedback: Where, puis is juste après.
       - text: does platform two
-        feedback: "Avec « être », on n’utilise pas does : where is platform two?"
+        feedback: Does est de trop. Avec « être », on demande where is platform two?

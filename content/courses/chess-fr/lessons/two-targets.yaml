@@ -11,9 +11,8 @@ steps:
     fen: r3k3/ppN2ppp/8/8/8/8/PPP2PPP/6K1 b - - 0 1
     arrows: [c7e8, c7a8]
     text: >-
-      Une fourchette, c’est une seule pièce qui attaque deux cibles en même temps.
-      Ici, le cavalier attaque le roi e8 et la tour a8.
-      Le roi doit bouger, puis le cavalier prend la tour.
+      Ce cavalier attaque deux pièces à la fois, le roi e8 et la tour a8. C’est une fourchette. Le
+      roi doit bouger, et le cavalier prend la tour.
 
   - id: knight-fork
     type: chess-line
@@ -30,24 +29,23 @@ steps:
             feedback: Le cavalier attaque bien la dame, mais le pion a7 peut le prendre.
           - moves: [d5f6]
             feedback: >-
-              C’est un échec, mais le pion g7 peut prendre le cavalier.
-              Et depuis f6, il n’attaque pas la dame.
+              Il y a échec, mais le pion g7 peut prendre le cavalier. Et depuis f6, il n’attaque pas
+              la dame.
           - moves: [d5c7]
             feedback: La dame peut prendre le cavalier en c7.
           - moves: [d1c1]
-            feedback: La tour attaque la dame, mais la dame peut la prendre en c1, et c’est mat.
+            feedback: Votre tour attaque la dame, mais c’est la dame qui peut la prendre en c1, et c’est mat.
         fallback: Cherchez un coup de cavalier qui fait échec et attaque la dame en même temps.
         reply: g8f8
-        after: Le roi était en échec et a dû bouger. La dame, elle, est restée en c8.
+        after: Le roi a dû répondre à l’échec. La dame est restée en c8.
       - play: e7c8
         mistakes:
           - moves: [d1d8]
             feedback: >-
-              C’est un échec, mais la dame peut prendre votre tour en d8.
-              Votre cavalier pouvait prendre la dame.
-        fallback: >-
-          Avant votre coup, votre cavalier attaquait la dame en c8. Il fallait la prendre.
-    success: L’échec a obligé le roi à bouger, et le cavalier a pris la dame.
+              Il y a échec, mais la dame peut prendre votre tour en d8. Votre cavalier pouvait
+              prendre la dame.
+        fallback: Votre cavalier attaquait la dame en c8. Il fallait la prendre.
+    success: Le roi devait répondre à l’échec, et votre cavalier en a profité pour prendre la dame.
 
   - id: pawn-fork
     type: chess-line
@@ -61,19 +59,18 @@ steps:
       - play: d4d5
         mistakes:
           - moves: [c4c5]
-            feedback: >-
-              Ce pion n’attaque aucune pièce depuis c5. Cherchez celui qui peut attaquer c6 et e6.
+            feedback: En c5, ce pion n’attaque aucune pièce. Cherchez celui qui peut attaquer c6 et e6.
           - moves: [f3g5]
-            feedback: Le cavalier attaque le fou e6, mais la dame d8 peut le prendre sans rien donner.
+            feedback: Le cavalier attaque le fou e6, mais la dame d8 peut le prendre gratuitement.
           - moves: [f3e5]
             feedback: >-
               Votre cavalier ne protège plus le pion d4, et le cavalier c6 peut le prendre.
               Cherchez plutôt un coup de pion.
-        fallback: En avançant d’une case, votre pion d4 pouvait attaquer deux pièces à la fois.
+        fallback: Votre pion d4 n’avait qu’à avancer d’une case pour attaquer deux pièces à la fois.
         reply: e6f5
-        after: Le fou s’est échappé. Votre pion attaque toujours le cavalier c6.
+        after: Le fou s’est échappé, mais votre pion attaque toujours le cavalier c6.
       - play: d5c6
-        fallback: Avant votre coup, votre pion attaquait le cavalier c6. Il fallait le prendre.
+        fallback: Votre pion attaquait le cavalier c6. C’était le moment de le prendre.
     success: >-
-      Les Noirs ne pouvaient sauver qu’une seule pièce.
-      Même s’ils reprennent en c6, vous avez échangé un pion contre un cavalier.
+      Les Noirs ne pouvaient sauver qu’une pièce sur les deux. Même s’ils reprennent en c6, vous
+      avez un cavalier contre un pion.

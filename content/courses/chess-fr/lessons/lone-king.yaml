@@ -9,7 +9,10 @@ steps:
   - id: beware-stalemate
     type: chess-explanation
     fen: 7k/5Q2/8/8/8/8/8/K7 b - - 0 1
-    text: "C’est aux Noirs de jouer. Le roi n’est pas en échec, mais il n’a plus aucune case : c’est pat, et la partie est nulle. Quand vous gagnez largement, vérifiez avant chaque coup que l’adversaire pourra encore jouer, sauf si vous le matez."
+    text: >-
+      C’est aux Noirs de jouer. Leur roi n’est pas en échec, mais il n’a plus une seule case où
+      aller : c’est pat, et la partie est nulle. Quand vous gagnez largement, vérifiez avant chaque
+      coup que l’adversaire pourra encore jouer, sauf si vous le matez.
 
   - id: king-and-rook
     type: chess-line
@@ -18,14 +21,16 @@ steps:
     goal: mate
     hints:
       - Quelles cases votre roi interdit-il au roi noir ?
-      - Il ne reste que la 8e rangée.
+      - Il ne lui reste que la 8e rangée.
     moves:
       - play: a1a8
         mistakes:
           - moves: [e6d5, e6e5, e6f5, e6d6, e6f6]
-            feedback: Votre roi gardait les cases d7, e7 et f7. Il ne les garde plus toutes, et le roi noir peut sortir.
-        fallback: Votre roi gardait les cases d7, e7 et f7. Votre tour pouvait donner échec sur la 8e rangée.
-    success: Votre roi garde d7, e7 et f7, et votre tour attaque toute la 8e rangée.
+            feedback: Votre roi gardait les cases d7, e7 et f7. En bougeant, il laisse une sortie au roi noir.
+        fallback: >-
+          Votre roi gardait déjà d7, e7 et f7. Il restait à donner échec sur la 8e rangée, avec la
+          tour.
+    success: Mat ! Votre roi garde d7, e7 et f7, et votre tour tient toute la 8e rangée.
 
   - id: king-and-queen
     type: chess-line
@@ -39,13 +44,20 @@ steps:
       - play: d4h8
         mistakes:
           - moves: [d4d6, d4f6]
-            feedback: "Le roi noir n’est pas en échec et n’a plus aucun coup : c’est pat, et la partie est nulle."
+            feedback: >-
+              Le roi noir n’est pas en échec, mais il ne peut plus bouger. C’est pat, et la partie
+              est nulle.
           - moves: [d4d8]
-            feedback: Le roi prend votre dame. Il ne reste que les deux rois, et la partie est nulle.
+            feedback: >-
+              Le roi prend votre dame. Il ne reste que les deux rois : partie nulle.
           - moves: [d4d7, d4a4]
-            feedback: C’est un échec, mais le roi peut aller en f8.
-        fallback: Votre roi gardait les cases d7, e7 et f7. Votre dame pouvait donner échec sur la 8e rangée, de loin.
-    success: "Votre roi garde d7, e7 et f7, et votre dame attaque toute la 8e rangée. Le roi est en échec : c’est un mat, pas un pat."
+            feedback: Il y a échec, mais le roi peut aller en f8.
+        fallback: >-
+          Votre roi gardait déjà d7, e7 et f7. Il restait à donner échec sur la 8e rangée, de loin,
+          avec la dame.
+    success: >-
+      Votre roi garde d7, e7 et f7, et votre dame tient toute la 8e rangée. Comme le roi noir est en
+      échec, c’est bien un mat.
 
   - id: two-rooks
     type: chess-line
@@ -59,19 +71,21 @@ steps:
       - play: b5b7
         mistakes:
           - moves: [a6a7]
-            feedback: C’est un échec, mais cette tour gardait la 6e rangée. Le roi peut maintenant y aller.
+            feedback: Il y a échec, mais cette tour gardait la 6e rangée. Le roi peut maintenant s’y réfugier.
           - moves: [b5e5]
-            feedback: C’est un échec, mais le roi peut rester sur la 7e rangée, en d7 ou en f7.
+            feedback: Il y a échec, mais le roi peut rester sur la 7e rangée, en d7 ou en f7.
           - moves: [a6d6, a6e6, a6f6]
             feedback: Le roi peut prendre votre tour.
-        fallback: La tour a6 gardait la 6e rangée. L’autre tour pouvait donner échec sur la 7e.
+        fallback: La tour a6 barrait la 6e rangée. L’autre pouvait donner échec sur la 7e.
         reply: e7d8
-        after: Le roi est sur la dernière rangée, et la tour b7 lui interdit la 7e.
+        after: Le roi est sur la dernière rangée, et la tour b7 l’empêche d’en sortir.
       - play: a6a8
         mistakes:
           - moves: [b7b8]
-            feedback: C’est un échec, mais cette tour gardait la 7e rangée. Le roi peut y revenir.
+            feedback: Il y a échec, mais cette tour gardait la 7e rangée. Le roi peut y revenir.
           - moves: [b7c7, b7d7, b7e7]
             feedback: Le roi peut prendre votre tour.
-        fallback: La tour b7 gardait la 7e rangée. L’autre tour pouvait donner échec sur la 8e.
-    success: Une tour garde une rangée pendant que l’autre donne échec sur la suivante. Le roi recule, jusqu’au mat.
+        fallback: La tour b7 barrait la 7e rangée. L’autre pouvait donner échec sur la 8e.
+    success: >-
+      Pendant qu’une tour garde une rangée, l’autre donne échec sur la suivante. Le roi recule
+      marche par marche, jusqu’au mat.

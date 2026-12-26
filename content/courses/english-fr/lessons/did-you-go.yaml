@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: did-question
     type: explanation
-    text: Avec la plupart des verbes, une question au passé se forme avec did, placé devant la personne. Did porte déjà le passé, donc le verbe reste à sa forme de base.
+    text: >-
+      Pour poser une question au passé, on fait passer did devant la personne. C’est lui qui porte
+      le passé. Le verbe, lui, ne bouge plus : did you go. Cela marche avec presque tous les verbes.
     examples:
       - text: Did you see the film?
         translation: Vous avez vu le film ?
@@ -22,12 +24,14 @@ steps:
     translation: Vous avez passé un bon week-end ?
     options:
       - text: had
-        feedback: "Did porte déjà le passé. Le verbe reste à sa forme de base : have."
+        feedback: >-
+          Le passé est déjà dans did. Le verbe n’a plus besoin de changer : did you have.
       - text: have
         correct: true
-        feedback: Après did, le verbe reste à sa forme de base.
+        feedback: Did s’occupe du passé, have ne bouge pas.
       - text: having
-        feedback: "Après did, on utilise la forme de base, sans -ing : have."
+        feedback: >-
+          Pas de -ing après did : did you have.
 
   - id: what-saturday
     type: gap-choice
@@ -37,15 +41,21 @@ steps:
     options:
       - text: did you do
         correct: true
-        feedback: Did marque le passé, et do veut dire « faire ».
+        feedback: Did pour le passé, do pour « faire ». Les deux se ressemblent, mais chacun a son travail.
       - text: did you
-        feedback: "Did marque seulement le passé. Il manque le verbe « faire » : did you do."
+        feedback: >-
+          Il manque « faire ». Did ne marque que le passé : what did you do?
       - text: you did
-        feedback: "Dans une question, did passe devant you, et on ajoute le verbe « faire » : did you do."
+        feedback: >-
+          Dans une question, did passe devant, et il faut encore le verbe « faire » : what did you
+          do?
 
   - id: was-and-not
     type: explanation
-    text: "Avec be, on n’utilise pas did : was ou were passe devant. Was va avec I, he, she et it, et were avec you, we et they. Pour une négation, on dit wasn’t ou weren’t avec be, et didn’t avec les autres verbes."
+    text: >-
+      Be se passe de did : on met was ou were devant, et c’est fait. Was va avec I, he, she et it,
+      were avec you, we et they. Pour dire non, c’est wasn’t ou weren’t, et didn’t avec les autres
+      verbes.
     examples:
       - text: Were you at home?
         translation: Vous étiez à la maison ?
@@ -59,12 +69,13 @@ steps:
     translation: La nourriture était bonne ?
     options:
       - text: Did
-        feedback: "Good est un adjectif : le verbe est be. La question commence par was."
+        feedback: Good est un adjectif, il va avec be. La question commence donc par was.
       - text: Were
-        feedback: "Be est le bon verbe, mais the food correspond à it : was."
+        feedback: >-
+          Be, c’est bien cela. Mais the food, c’est it : was the food good?
       - text: Was
         correct: true
-        feedback: "The food correspond à it : was, placé au début."
+        feedback: Was devant, et la question est posée.
 
   - id: no-museum
     type: gap-choice
@@ -73,9 +84,10 @@ steps:
     translation: Nous n’avons pas visité le musée.
     options:
       - text: didn’t visited
-        feedback: "Didn’t porte déjà le passé. Le verbe reste à sa forme de base : visit."
+        feedback: >-
+          Le passé est déjà dans didn’t. Le verbe n’a plus besoin de changer : we didn’t visit.
       - text: didn’t visit
         correct: true
-        feedback: Après didn’t, le verbe reste à sa forme de base.
+        feedback: Didn’t s’occupe du passé, visit ne bouge pas.
       - text: weren’t visit
-        feedback: Weren’t est une forme de be. Avec visit, la négation se fait avec didn’t.
+        feedback: Weren’t, c’est be. Avec un verbe comme visit, on dit didn’t.

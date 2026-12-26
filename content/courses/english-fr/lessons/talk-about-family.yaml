@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: false-friend
     type: explanation
-    text: Attention à deux mots. En anglais, parents désigne le père et la mère. Pour la famille en général, on dit relatives.
+    text: >-
+      Un faux ami à connaître : parents, en anglais, ce sont seulement le père et la mère. Les
+      cousins, les tantes et tous les autres sont des relatives.
     examples:
       - text: My parents live in Lille.
         translation: Mes parents habitent à Lille.
@@ -26,35 +28,42 @@ steps:
         options:
           - text: I live with my sister.
             correct: true
-            feedback: "Avec I, le verbe ne change pas : I live."
+            feedback: Avec I, le verbe reste tout simple.
           - text: I lives with my sister.
-            feedback: Le -s va avec he, she et it. Avec I, on dit I live.
+            feedback: >-
+              Le -s, c’est pour he, she et it. Avec I : I live.
           - text: I’m live with my sister.
-            feedback: "I’m et live ne vont pas ensemble. Le présent simple suffit : I live."
+            feedback: >-
+              I’m est de trop. Le verbe suffit : I live with my sister.
       - speaker: Tom
         text: Oh, nice! Is she your little sister?
         translation: Oh, sympa ! C’est votre petite sœur ?
       - prompt: Dites que oui, elle a vingt-cinq ans.
         options:
           - text: Yes, she has twenty-five years.
-            feedback: "C’est une traduction mot à mot. En anglais, l’âge se dit avec be : she’s twenty-five."
+            feedback: >-
+              Pour l’âge, l’anglais prend be : she’s twenty-five.
           - text: Yes, she’s twenty-five.
             correct: true
-            feedback: L’âge se dit avec be. On peut aussi dire she’s twenty-five years old.
+            feedback: Pour l’âge, l’anglais prend be. She’s twenty-five years old marche aussi.
           - text: Yes, she’s twenty-five years.
-            feedback: On dit twenty-five tout seul, ou twenty-five years old, mais pas years sans old.
+            feedback: >-
+              Years ne vient pas sans old. Dites she’s twenty-five years old, ou plus court : she’s
+              twenty-five.
       - speaker: Tom
         text: And what does she do?
         translation: Et que fait-elle dans la vie ?
       - prompt: Dites qu’elle travaille dans une banque.
         options:
           - text: She work in a bank.
-            feedback: "Avec she, le verbe prend -s : she works."
+            feedback: >-
+              Avec she, le verbe prend un -s : she works.
           - text: She works in bank.
-            feedback: "Il manque l’article : in a bank."
+            feedback: >-
+              Il manque le petit mot devant : in a bank.
           - text: She works in a bank.
             correct: true
-            feedback: Avec she, le verbe prend -s.
+            feedback: Avec she, le verbe prend un -s.
       - speaker: Tom
         text: Great. Do you have any pets?
         translation: Super. Avez-vous des animaux ?
@@ -62,11 +71,16 @@ steps:
         options:
           - text: Yes, I have a dog. He’s very friendly.
             correct: true
-            feedback: Have pour ce que l’on a, be pour décrire. Pour un animal de compagnie, on dit souvent he ou she.
+            feedback: >-
+              Have pour dire que vous en avez un, be pour le décrire. Et comme il fait partie de la
+              famille, on dit souvent he ou she.
           - text: Yes, I’m a dog. He’s very friendly.
-            feedback: I’m a dog veut dire « je suis un chien » ! On dit I have a dog.
+            feedback: >-
+              Vous venez de dire que vous êtes un chien. Pour dire que vous en avez un : I have a
+              dog.
           - text: Yes, I have a dog. He has very friendly.
-            feedback: "Friendly est un adjectif : on utilise be, he’s very friendly."
+            feedback: >-
+              Friendly est un adjectif, il va avec be : he’s very friendly.
       - speaker: Tom
         text: My children will love him!
         translation: Mes enfants vont l’adorer !

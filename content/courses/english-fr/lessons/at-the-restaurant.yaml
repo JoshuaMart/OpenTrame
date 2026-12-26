@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: menu-words
     type: explanation
-    text: "Sur la carte, starter veut dire « entrée » et main course « plat principal ». Un plat se dit dish. Attention : aux États-Unis, entree désigne le plat principal."
+    text: >-
+      Sur la carte, l’entrée, c’est the starter, et le plat principal the main course. Un plat se
+      dit a dish. Aux États-Unis, attention au piège : entree désigne le plat principal.
     examples:
       - text: The dish of the day is fish.
         translation: Le plat du jour est du poisson.
@@ -25,12 +27,16 @@ steps:
       - prompt: Répondez que non, et demandez une table pour deux.
         options:
           - text: No, we don’t. We are two.
-            feedback: C’est une traduction mot à mot de « nous sommes deux ». On demande plutôt a table for two.
+            feedback: >-
+              Le serveur vous comprendrait, mais « nous sommes deux » ne se dit pas comme ça. On
+              demande a table for two.
           - text: No, we don’t. Could we have a table for two, please?
             correct: true
-            feedback: Could we have sert à demander poliment quelque chose.
+            feedback: >-
+              Could we have : poli, et utile partout au restaurant.
           - text: No, we don’t. Could we to have a table for two, please?
-            feedback: Après could we, le verbe n’a pas de to.
+            feedback: >-
+              Pas de to après could we : could we have a table?
       - speaker: Serveur
         text: Of course. Would you like to sit inside or outside?
         translation: Bien sûr. Voulez-vous vous asseoir à l’intérieur ou dehors ?
@@ -38,23 +44,24 @@ steps:
         options:
           - text: Outside, please.
             correct: true
-            feedback: Une réponse courte suffit, avec please.
+            feedback: Un mot et please, cela suffit largement.
           - text: Inside, please.
-            feedback: Inside veut dire « à l’intérieur ».
+            feedback: Inside, c’est à l’intérieur. Pour la terrasse, dites outside.
           - text: At the exterior, please.
-            feedback: C’est une traduction mot à mot de « à l’extérieur ». On dit outside.
+            feedback: « À l’extérieur » ne se traduit pas mot à mot. On dit simplement outside.
       - speaker: Serveur
         text: Follow me, please. Here are your menus.
         translation: Suivez-moi, s’il vous plaît. Voici vos cartes.
       - prompt: Demandez s’il y a des plats végétariens.
         options:
           - text: Do you have any vegetarian plates?
-            feedback: Plate veut dire « assiette ». Un plat se dit dish.
+            feedback: Plate, c’est l’assiette. Un plat, c’est a dish.
           - text: Do you have any vegetarians dishes?
-            feedback: "Vegetarian est ici un adjectif : il ne prend pas de s au pluriel."
+            feedback: >-
+              Vegetarian décrit les plats, il ne prend donc pas de -s : vegetarian dishes.
           - text: Do you have any vegetarian dishes?
             correct: true
-            feedback: Any sert ici à savoir s’il y en a, et « plats » se dit dishes.
+            feedback: Any demande s’il y en a, et les plats, ce sont les dishes.
       - speaker: Serveur
         text: Yes, we have three. They’re on page two.
         translation: Oui, nous en avons trois. Ils sont à la page deux.
@@ -70,35 +77,42 @@ steps:
         options:
           - text: I’ll have the soup as a starter, please.
             correct: true
-            feedback: I’ll have est très courant pour commander au restaurant.
+            feedback: I’ll have, c’est ce qu’on dit pour commander au restaurant.
           - text: I take the soup as a starter, please.
-            feedback: « Je prends » ne se traduit pas ici par I take. Pour commander, on dit I’ll have.
+            feedback: « Je prends la soupe » ne se dit pas I take. Au restaurant, c’est I’ll have.
           - text: I’ll have the soup as an entrance, please.
-            feedback: Entrance désigne l’entrée d’un bâtiment. Sur une carte, « entrée » se dit starter.
+            feedback: Entrance, c’est l’entrée d’un bâtiment. Celle qui se mange, c’est the starter.
       - speaker: Serveur
         text: And for your main course?
         translation: Et comme plat principal ?
       - prompt: Demandez le poulet, sans frites.
         options:
           - text: The kitchen without chips, please.
-            feedback: Kitchen veut dire « cuisine ». Le poulet se dit chicken.
+            feedback: Vous venez de commander la cuisine. Le poulet, c’est chicken.
           - text: The chicken without chips, please.
             correct: true
-            feedback: Chicken est le poulet. Au Royaume-Uni, les frites se disent chips, ou fries quand elles sont fines. Aux États-Unis, on dit fries.
+            feedback: >-
+              Bien commandé. Au Royaume-Uni, les frites sont des chips, ou des fries quand elles
+              sont fines. Aux États-Unis, ce sont toujours des fries.
           - text: The chicken not chips, please.
-            feedback: « Sans » se dit without.
+            feedback: >-
+              « Sans », c’est without : the chicken without chips.
       - speaker: Serveur
         text: Certainly. Would you like some wine?
         translation: Certainement. Voulez-vous du vin ?
       - prompt: Refusez le vin, et demandez de l’eau.
         options:
           - text: No, thank you. Can you have some water, please?
-            feedback: "You désigne le serveur. C’est vous qui voulez de l’eau : can I."
+            feedback: >-
+              Avec can you, c’est le serveur qui boirait. L’eau est pour vous : can I have.
           - text: No, thank you. Can I have any water, please?
-            feedback: "Vous demandez à recevoir de l’eau : on utilise some. Any servirait à savoir s’il y en a."
+            feedback: >-
+              Any demanderait s’il y a de l’eau. Vous, vous en voulez : some.
           - text: No, thank you. Can I have some water, please?
             correct: true
-            feedback: "Can I have some sert à demander de l’eau. On vous demandera souvent « Still, sparkling or tap? » : plate, gazeuse ou du robinet."
+            feedback: >-
+              Can I have some, et l’eau arrive. On vous demandera souvent « Still, sparkling or tap?
+              » : plate, gazeuse ou du robinet.
       - speaker: Serveur
         text: Of course. I’ll be right back.
         translation: Bien sûr. Je reviens tout de suite.

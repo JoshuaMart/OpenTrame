@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: verb-alone
     type: explanation
-    text: Pour donner une indication ou un conseil, on utilise le verbe seul. Pour dire de ne pas faire quelque chose, on met don’t devant.
+    text: >-
+      Pour guider ou conseiller quelqu’un, prenez le verbe tout seul : turn left. Pour dire de ne
+      pas le faire, ajoutez don’t devant.
     examples:
       - text: Wait here, please.
         translation: Attendez ici, s’il vous plaît.
@@ -22,12 +24,14 @@ steps:
     translation: Tournez à gauche aux feux.
     options:
       - text: To turn
-        feedback: To turn est l’infinitif, « tourner ». Pour une indication, on utilise le verbe seul.
+        feedback: >-
+          To turn, c’est l’infinitif. Pour guider quelqu’un, le verbe tout seul suffit : turn left.
       - text: Turn
         correct: true
-        feedback: Pour une indication, on utilise le verbe seul.
+        feedback: Le verbe tout seul, rien d’autre.
       - text: Turning
-        feedback: La forme en -ing ne sert pas à donner une indication. On utilise le verbe seul.
+        feedback: >-
+          Pas de -ing pour guider quelqu’un : turn left.
 
   - id: dont-take
     type: gap-choice
@@ -36,16 +40,18 @@ steps:
     translation: Ne prenez pas ce bus. Il est très lent.
     options:
       - text: Not take
-        feedback: "Not ne suffit pas : devant le verbe, on met don’t."
+        feedback: >-
+          Not a besoin de do : don’t take that bus.
       - text: No take
-        feedback: No ne s’emploie pas devant un verbe. On met don’t.
+        feedback: No ne va pas devant un verbe. On dit don’t take that bus.
       - text: Don’t take
         correct: true
-        feedback: Don’t devant le verbe dit de ne pas le faire.
+        feedback: Don’t devant le verbe, et le conseil est clair.
 
   - id: lets
     type: explanation
-    text: Pour proposer de faire quelque chose ensemble, on dit let’s et le verbe.
+    text: >-
+      Pour proposer de faire quelque chose ensemble, commencez par let’s : let’s go!
     examples:
       - text: Let’s go!
         translation: Allons-y !
@@ -58,8 +64,11 @@ steps:
     options:
       - text: Let’s walk
         correct: true
-        feedback: Let’s et le verbe seul proposent de le faire ensemble.
+        feedback: >-
+          Let’s walk : « et si on marchait ? ».
       - text: Let’s to walk
-        feedback: Après let’s, le verbe n’a pas de to.
+        feedback: >-
+          Pas de to après let’s : let’s walk.
       - text: We walk
-        feedback: We walk dit ce que vous faites. Pour proposer, on dit let’s walk.
+        feedback: >-
+          We walk raconte ce que vous faites. Pour le proposer : let’s walk.

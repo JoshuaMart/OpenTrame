@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: adjective-or-adverb
     type: explanation
-    text: Un adjectif décrit une personne ou une chose. Un adverbe de manière dit comment on fait une action. Il se forme souvent en ajoutant -ly à l’adjectif, un peu comme « -ment » en français.
+    text: >-
+      Quiet décrit une rue, quietly décrit la façon de fermer une porte. Le premier est un adjectif,
+      le second un adverbe. On ajoute souvent -ly, comme « -ment » en français.
     examples:
       - text: She is a careful driver.
         translation: C’est une conductrice prudente.
@@ -22,12 +24,14 @@ steps:
     translation: Il a fermé la porte doucement, sans bruit.
     options:
       - text: quiet
-        feedback: Quiet est un adjectif, comme dans « a quiet street ». Ici, on dit comment il a fermé la porte.
+        feedback: >-
+          Quiet décrit une chose ou une personne : « a quiet street ». Ici, on dit comment il a
+          fermé la porte : quietly.
       - text: silent
-        feedback: Silent est aussi un adjectif. L’adverbe serait silently.
+        feedback: Silent est un adjectif, lui aussi. On pourrait dire silently.
       - text: quietly
         correct: true
-        feedback: Quietly dit comment il a fermé la porte.
+        feedback: On dit comment il a fermé la porte, donc -ly.
 
   - id: plays-well
     type: gap-choice
@@ -37,15 +41,19 @@ steps:
     options:
       - text: well
         correct: true
-        feedback: Well est l’adverbe qui correspond à good. Il est irrégulier.
+        feedback: Good devient well quand il décrit une action. Rien à voir, mais il faut s’y faire.
       - text: good
-        feedback: "Good est un adjectif : « a good pianist ». Pour dire comment elle joue, on utilise well."
+        feedback: >-
+          Good décrit une personne ou une chose : « a good pianist ». Pour sa façon de jouer : well.
       - text: goodly
-        feedback: Good ne prend pas -ly. Son adverbe est well.
+        feedback: >-
+          Good fait bande à part : au lieu de -ly, il devient well.
 
   - id: after-look
     type: explanation
-    text: Après be, seem, ou look dans le sens d’« avoir l’air », on décrit la personne ou la chose. On utilise donc un adjectif.
+    text: >-
+      Après be, seem ou look (« avoir l’air »), vous décrivez la personne, pas l’action. Donc un
+      adjectif, sans -ly.
     examples:
       - text: The soup looks good.
         translation: La soupe a l’air bonne.
@@ -57,9 +65,13 @@ steps:
     translation: Vous avez l’air triste aujourd’hui.
     options:
       - text: sadly
-        feedback: "Sadly dirait comment on regarde. Ici, look veut dire « avoir l’air » : on décrit la personne, avec un adjectif."
+        feedback: >-
+          Sadly dirait de quelle façon on regarde. Ici, look veut dire « avoir l’air » : you look
+          sad.
       - text: sad
         correct: true
-        feedback: Look veut dire ici « avoir l’air ». Sad décrit la personne.
+        feedback: >-
+          Look, ici, c’est « avoir l’air ». On décrit la personne : sad.
       - text: sadness
-        feedback: "Sadness est un nom : « la tristesse ». Après look, il faut un adjectif."
+        feedback: >-
+          Sadness, c’est « la tristesse ». Après look, il faut l’adjectif : sad.

@@ -11,9 +11,9 @@ steps:
     fen: 6k1/5ppp/8/4n3/8/8/5PPP/4R1K1 w - - 0 1
     arrows: [e1e5]
     text: >-
-      Une pièce attaquée que rien ne protège est en prise : on peut la prendre gratuitement.
-      Ici, aucune pièce noire ne protège le cavalier e5 : la tour peut le prendre.
-      Avant chaque coup, demandez-vous ce qui est attaqué, puis ce qui est protégé.
+      Une pièce attaquée que personne ne protège est « en prise » : on peut la prendre gratuitement.
+      C’est le cas du cavalier e5, et la tour peut le prendre. Avant chaque coup, regardez ce qui
+      est attaqué, puis ce qui est protégé. Ce réflexe fait gagner beaucoup de pièces.
 
   - id: free-knight
     type: chess-line
@@ -21,34 +21,31 @@ steps:
     fen: r2q1rk1/ppp1bppp/2np4/8/6n1/1BNP4/PPP2PPP/R1BQ1RK1 w - - 0 1
     goal: material
     hints:
-      - Une pièce noire est entrée dans votre camp sans aucun soutien.
+      - Une pièce noire est venue dans votre camp toute seule.
       - Suivez la diagonale qui part de votre dame.
     moves:
       - play: d1g4
         mistakes:
           - moves: [b3f7]
             feedback: >-
-              Vous donnez votre fou contre un pion. Le cavalier g4 reste à prendre ensuite,
-              mais vous pouviez l’avoir sans rien donner.
+              Vous donnez un fou contre un pion. Le cavalier g4 reste à prendre ensuite, mais il
+              était déjà gratuit.
           - moves: [c1e3]
             feedback: >-
-              Les Noirs peuvent échanger leur cavalier contre votre fou.
-              Vous pouviez prendre ce cavalier sans rien donner.
+              Les Noirs peuvent échanger leur cavalier contre votre fou, alors que ce cavalier était
+              gratuit.
           - moves: [c1h6]
-            feedback: Le cavalier g4 peut prendre votre fou, sans rien donner en échange.
+            feedback: Le cavalier g4 peut prendre votre fou gratuitement.
           - moves: [c1g5]
             feedback: >-
-              Le fou e7 peut prendre votre fou. Vous prenez ensuite le cavalier g4,
-              mais ce n’est qu’un échange. Vous pouviez l’avoir sans rien donner.
+              Le fou e7 peut prendre votre fou, puis vous prenez le cavalier g4. C’est un échange,
+              alors que ce cavalier était gratuit.
           - moves: [h2h3, f2f3]
             feedback: >-
-              Votre pion attaque le cavalier, mais les Noirs ont le temps de le retirer.
-              Votre dame pouvait le prendre tout de suite, sans rien donner.
-        fallback: >-
-          Avant votre coup, rien ne protégeait le cavalier g4.
-          Votre dame pouvait le prendre sans rien donner.
-    success: >-
-      Aucune pièce noire ne protégeait le cavalier g4. Votre dame l’a pris, et rien ne peut la reprendre.
+              Attaqué par un pion, le cavalier a le temps de s’en aller. Votre dame pouvait le
+              prendre tout de suite.
+        fallback: Personne ne protégeait le cavalier g4. Votre dame pouvait le prendre gratuitement.
+    success: Le cavalier g4 était seul dans votre camp. Votre dame l’a pris, et rien ne peut la reprendre.
 
   - id: free-or-protected
     type: chess-line
@@ -63,16 +60,15 @@ steps:
         mistakes:
           - moves: [d1d5]
             feedback: >-
-              Le pion e6 protégeait ce cavalier. Ce pion peut reprendre en d5,
-              et vous perdez la dame contre un cavalier.
+              Le pion e6 protégeait ce cavalier. Il peut reprendre en d5, et vous perdez la dame
+              contre un cavalier.
           - moves: [c2c4]
             feedback: >-
-              L’idée est bonne : les deux cavaliers sont attaqués. Mais celui de d5 peut aller en f6,
-              où il protège celui de h5. Vous pouviez prendre en h5 tout de suite.
+              Bonne idée, les deux cavaliers sont attaqués. Mais celui de d5 peut aller en f6 et
+              protéger celui de h5. Vous pouviez prendre en h5 tout de suite.
           - moves: [g2g4]
             feedback: >-
-              Votre pion attaque le cavalier h5, mais il ferme la diagonale de votre dame.
-              Le cavalier peut partir en f4.
-        fallback: >-
-          Avant votre coup, rien ne protégeait le cavalier h5. Votre dame pouvait le prendre sans rien donner.
-    success: Le cavalier d5 était protégé par le pion e6. Celui de h5 n’était protégé par rien.
+              Votre pion attaque le cavalier h5, mais il bouche la diagonale de votre dame. Le
+              cavalier peut filer en f4.
+        fallback: Personne ne protégeait le cavalier h5. Votre dame pouvait le prendre gratuitement.
+    success: Le pion e6 protégeait le cavalier d5, mais personne ne protégeait celui de h5.

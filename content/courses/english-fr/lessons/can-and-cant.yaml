@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: can-never-changes
     type: explanation
-    text: Can veut dire « pouvoir », et aussi « savoir faire ». Il ne prend jamais de -s, et le verbe qui suit n’a ni to ni -s. La forme négative est can’t.
+    text: >-
+      Can, c’est « pouvoir », et aussi « savoir faire » : I can swim, « je sais nager ». Il ne
+      change jamais, et le verbe qui le suit non plus : ni to, ni -s. Pour dire non, c’est can’t.
     examples:
       - text: She can swim.
         translation: Elle sait nager.
@@ -22,12 +24,14 @@ steps:
     translation: Ma sœur sait parler trois langues.
     options:
       - text: can speaks
-        feedback: Après can, le verbe ne prend pas de -s.
+        feedback: >-
+          Après can, le verbe ne prend jamais de -s : she can speak.
       - text: can speak
         correct: true
-        feedback: Can ne change pas, et le verbe reste seul.
+        feedback: Can ne change pas, speak non plus. C’est l’un des verbes les plus simples de l’anglais.
       - text: can to speak
-        feedback: Après can, le verbe n’a pas de to.
+        feedback: >-
+          Pas de to après can : she can speak.
 
   - id: find-our-room
     type: gap-choice
@@ -36,16 +40,20 @@ steps:
     translation: Nous n’arrivons pas à trouver notre chambre.
     options:
       - text: don’t can
-        feedback: Can ne s’emploie pas avec don’t. Sa forme négative est can’t.
+        feedback: >-
+          Can se débrouille sans don’t : on dit can’t.
       - text: not can
-        feedback: "Not se place après can : cannot, et plus souvent can’t."
+        feedback: >-
+          Not se met après can, et les deux se collent : cannot, ou plus souvent can’t.
       - text: can’t
         correct: true
-        feedback: Can’t est la forme négative de can.
+        feedback: Pour dire que ce n’est pas possible, can’t suffit.
 
   - id: can-questions
     type: explanation
-    text: Dans une question, can passe avant la personne. Can I sert souvent à demander la permission, et can you à demander un service.
+    text: >-
+      Pour poser une question, can passe devant la personne. Avec can I, vous demandez la
+      permission. Avec can you, vous demandez un service.
     examples:
       - text: Can you call a taxi, please?
         translation: Vous pouvez appeler un taxi, s’il vous plaît ?
@@ -58,8 +66,10 @@ steps:
     options:
       - text: Can I leave
         correct: true
-        feedback: Can passe avant I, et le verbe reste seul.
+        feedback: Can passe devant I, et leave ne bouge pas.
       - text: Do I can leave
-        feedback: Can ne s’emploie pas avec do. Il se place directement avant I.
+        feedback: >-
+          Can se débrouille sans do : can I leave my bag here?
       - text: Can I to leave
-        feedback: Après can I, le verbe n’a pas de to.
+        feedback: >-
+          Pas de to après can I : can I leave my bag here?

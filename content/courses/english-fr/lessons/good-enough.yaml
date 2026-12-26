@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: after-adjective
     type: explanation
-    text: Enough veut dire « assez », quand la quantité ou le degré suffit. Il se place après un adjectif ou un adverbe, mais avant un nom.
+    text: >-
+      Enough, c’est « assez », et tout est dans sa place. Il va après un adjectif ou un adverbe, big
+      enough, mais avant un nom, enough time.
     examples:
       - text: This room is big enough.
         translation: Cette pièce est assez grande.
@@ -23,11 +25,15 @@ steps:
     options:
       - text: old enough
         correct: true
-        feedback: Enough se place après l’adjectif old.
+        feedback: Avec un adjectif, enough passe après.
       - text: enough old
-        feedback: Cet ordre suit le français. Enough se place après l’adjectif.
+        feedback: >-
+          C’est l’ordre du français, « assez âgée ». En anglais, enough passe après l’adjectif : old
+          enough.
       - text: quite old
-        feedback: Quite old veut dire « plutôt âgée », ou « très âgée » en anglais américain. Pour dire que l’âge suffit, on utilise enough.
+        feedback: >-
+          Quite old, c’est « plutôt âgée », ou même « très âgée » aux États-Unis. Pour dire qu’elle
+          a l’âge : old enough.
 
   - id: enough-chairs
     type: gap-choice
@@ -36,12 +42,14 @@ steps:
     translation: Il y a assez de chaises pour tout le monde.
     options:
       - text: enough of chairs
-        feedback: « De » ne se traduit pas ici. Enough se place directement devant chairs.
+        feedback: >-
+          On dit « assez de chaises », mais l’anglais se passe du « de » : enough chairs.
       - text: chairs enough
-        feedback: "En anglais courant, enough se place avant un nom : enough chairs."
+        feedback: >-
+          Avec un nom, enough passe devant : enough chairs.
       - text: enough chairs
         correct: true
-        feedback: "Chairs est un nom : enough se place avant."
+        feedback: Avec un nom, enough passe devant.
 
   - id: clearly-enough
     type: gap-choice
@@ -50,9 +58,13 @@ steps:
     translation: Vous ne parlez pas assez clairement.
     options:
       - text: enough clearly
-        feedback: Cet ordre suit le français. Enough se place après l’adverbe clearly.
+        feedback: >-
+          C’est l’ordre du français. Avec un adverbe comme clearly, enough passe après : clearly
+          enough.
       - text: clearly enough
         correct: true
-        feedback: "Clearly est un adverbe : enough se place après."
+        feedback: Avec un adverbe, enough passe après.
       - text: too clearly
-        feedback: "Too clearly veut dire « trop clairement » : c’est l’idée contraire."
+        feedback: >-
+          Too clearly, ce serait « trop clairement ». On veut dire le contraire : not clearly
+          enough.

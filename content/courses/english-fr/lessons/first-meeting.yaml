@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: three-questions
     type: explanation
-    text: Ces phrases reviennent à presque chaque première rencontre. What do you do? demande votre métier, pas ce que vous êtes en train de faire. Apprenez-la comme une formule toute faite.
+    text: >-
+      Ces phrases reviennent à presque chaque rencontre. Retenez surtout What do you do? On croirait
+      qu’on vous demande ce que vous faites, là, maintenant. En fait, on vous demande votre métier.
     examples:
       - text: Nice to meet you.
         translation: C’est un plaisir de vous rencontrer.
@@ -27,12 +29,14 @@ steps:
       - prompt: Dites que vous vous appelez Camille.
         options:
           - text: I call me Camille. Nice to meet you.
-            feedback: C’est une traduction mot à mot de « je m’appelle ». On dit I’m Camille, ou my name is Camille.
+            feedback: >-
+              C’est « je m’appelle », mot pour mot. En anglais, on dit I’m Camille, ou my name is
+              Camille.
           - text: My name Camille. Nice to meet you.
             feedback: "Il manque le verbe : my name is Camille."
           - text: I’m Camille. Nice to meet you.
             correct: true
-            feedback: I’m suivi du prénom est la façon la plus simple de se présenter.
+            feedback: I’m et votre prénom. On ne fait pas plus simple, et c’est ce que tout le monde dit.
       - speaker: Emma
         text: Nice to meet you too! Where are you from?
         translation: Moi aussi ! D’où venez-vous ?
@@ -40,35 +44,44 @@ steps:
         options:
           - text: I’m from Lyon, in France.
             correct: true
-            feedback: I’m from indique l’origine.
+            feedback: I’m from, et la ville ou le pays.
           - text: I’m coming from Lyon, in France.
-            feedback: I’m coming from dit d’où vous arrivez en ce moment. Pour l’origine, on dit I’m from.
+            feedback: >-
+              I’m coming from, c’est l’endroit d’où vous arrivez à l’instant. Pour vos origines :
+              I’m from Lyon.
           - text: I come of Lyon, in France.
-            feedback: "« De » se traduit ici par from : I come from Lyon, ou I’m from Lyon."
+            feedback: >-
+              Ce « de »-là, c’est from : I’m from Lyon, ou I come from Lyon.
       - speaker: Emma
         text: Oh, I love France! And what do you do?
         translation: Oh, j’adore la France ! Et que faites-vous dans la vie ?
       - prompt: Dites que vous êtes professeur.
         options:
           - text: I’m teacher.
-            feedback: "Devant un métier, il faut a ou an : I’m a teacher."
+            feedback: >-
+              En anglais, un métier ne vient jamais seul : I’m a teacher.
           - text: I’m a teacher.
             correct: true
-            feedback: Pour donner le nom de son métier, on utilise be, avec a ou an devant.
+            feedback: Be, puis le métier avec a ou an devant.
           - text: I do a teacher.
-            feedback: "La question contient do, mais le nom du métier se donne avec be : I’m a teacher."
+            feedback: >-
+              Il y a do dans la question, mais pas dans la réponse : I’m a teacher.
       - speaker: Emma
         text: Really? My sister is a teacher too.
         translation: Vraiment ? Ma sœur est professeur aussi.
       - prompt: Demandez à Emma ce qu’elle fait dans la vie.
         options:
           - text: And you? What are you doing?
-            feedback: What are you doing demande ce qu’elle fait en ce moment. Pour le métier, on dit what do you do.
+            feedback: >-
+              Vous lui demandez ce qu’elle fait à l’instant. Pour son métier : what do you do?
           - text: And you? What you do?
-            feedback: "Il manque do avant you : what do you do?"
+            feedback: >-
+              Il manque un do : what do you do?
           - text: And you? What do you do?
             correct: true
-            feedback: What do you do demande le métier.
+            feedback: >-
+              Deux do dans la même phrase, et c’est normal : le premier pose la question, le second
+              veut dire « faire ».
       - speaker: Emma
         text: I work in a bookshop. I love it!
         translation: Je travaille dans une librairie. J’adore ça !

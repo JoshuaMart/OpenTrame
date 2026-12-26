@@ -8,7 +8,11 @@ reviewers: []
 steps:
   - id: already-yet
     type: explanation
-    text: Already veut dire « déjà » et se place souvent entre have et le participe passé. Yet se place en général à la fin. Dans une négation, il veut dire « encore ». Dans une question, il demande si c’est fait maintenant. Already est possible aussi, mais montre souvent la surprise.
+    text: >-
+      Already, c’est « déjà ». Il se glisse souvent entre have et le participe passé. Yet se met
+      plutôt à la fin : dans une négation, c’est notre « encore » de « pas encore », et dans une
+      question, il demande si c’est fait. On peut aussi poser la question avec already, mais on a
+      alors souvent l’air surpris.
     examples:
       - text: I have already eaten.
         translation: J’ai déjà mangé.
@@ -25,11 +29,13 @@ steps:
     options:
       - text: yet
         correct: true
-        feedback: Dans une négation, yet veut dire « encore » et se place à la fin.
+        feedback: « Pas encore », c’est not… yet, avec yet à la fin.
       - text: already
-        feedback: Already veut dire « déjà ». Pour « pas encore », on utilise not et yet.
+        feedback: Avec already, vous diriez « déjà ». Pour « pas encore », il faut not et yet.
       - text: still
-        feedback: "Still peut exprimer cette idée, mais il se place avant hasn’t : « The film still hasn’t started »."
+        feedback: >-
+          Still marcherait, mais avant hasn’t : « The film still hasn’t started ». À la fin de la
+          phrase, c’est yet.
 
   - id: already-seen
     type: gap-choice
@@ -38,12 +44,16 @@ steps:
     translation: J’ai déjà vu ce film.
     options:
       - text: have yet seen
-        feedback: "Yet s’emploie surtout dans les négations et les questions. Ici, la phrase est affirmative : already."
+        feedback: >-
+          Yet vit surtout dans les négations et les questions. Ici, vous affirmez que vous l’avez vu
+          : already.
       - text: have seen already
-        feedback: Already sépare seen de this film. Il se place entre have et seen, ou parfois à la fin de la phrase.
+        feedback: >-
+          Already se retrouve entre seen et this film, et on évite de les séparer. Placez-le entre
+          have et seen, ou parfois tout à la fin.
       - text: have already seen
         correct: true
-        feedback: Already se place entre have et seen.
+        feedback: Already se glisse entre have et seen.
 
   - id: finished-yet
     type: gap-choice
@@ -52,9 +62,13 @@ steps:
     translation: Ça y est, vous avez fini ?
     options:
       - text: ever
-        feedback: "Ever veut dire « déjà » dans le sens de « une fois dans votre vie », et se place avant le participe : « Have you ever been to Rome? »."
+        feedback: >-
+          Ever demande si c’est arrivé une fois dans votre vie : « Have you ever been to Rome? ». Il
+          se place avant le participe. Ici, on veut savoir si c’est fini : yet.
       - text: yet
         correct: true
-        feedback: Dans une question, yet demande si c’est fait maintenant, et se place à la fin.
+        feedback: À la fin d’une question, yet demande si c’est fait.
       - text: still
-        feedback: Still veut dire « toujours », pour une situation qui continue. Ici, on demande si c’est fait.
+        feedback: >-
+          Still, c’est « toujours », pour une situation qui dure. Ici, on demande si c’est terminé :
+          yet.

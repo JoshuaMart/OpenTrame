@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: useful-words
     type: explanation
-    text: Bill veut dire « addition » au restaurant. Aux États-Unis, on dit plutôt check. Commander se dit order.
+    text: >-
+      Au restaurant, l’addition, c’est the bill, ou plutôt the check aux États-Unis. Et commander un
+      plat, c’est order.
     examples:
       - text: Excuse me, I think there’s a mistake on the bill.
         translation: Excusez-moi, je crois qu’il y a une erreur dans l’addition.
@@ -23,12 +25,13 @@ steps:
       - prompt: Dites que vous avez commandé le poulet.
         options:
           - text: Sorry, I commanded the chicken.
-            feedback: Command veut dire « donner un ordre ». Au restaurant, commander se dit order.
+            feedback: >-
+              Command, c’est donner un ordre. Au restaurant, on dit order : I ordered the chicken.
           - text: Sorry, I ordered the chicken.
             correct: true
-            feedback: "Vous avez déjà commandé : au prétérit, order prend -ed. Sorry rend la remarque polie."
+            feedback: La commande est déjà passée, donc ordered, avec -ed. Et sorry adoucit la remarque.
           - text: Sorry, I order the chicken.
-            feedback: "Vous avez déjà commandé : au prétérit, order prend -ed."
+            feedback: La commande est déjà passée, donc ordered, avec -ed.
       - speaker: Serveuse
         text: Oh, I’m so sorry! I’ll change it right away.
         translation: Oh, je suis vraiment désolée ! Je le change tout de suite.
@@ -36,11 +39,15 @@ steps:
         options:
           - text: No problem, thank you.
             correct: true
-            feedback: No problem répond simplement à des excuses.
+            feedback: No problem, et tout le monde respire.
           - text: It’s not grave, thank you.
-            feedback: "Grave est un faux ami : le nom veut dire « tombe », et l’adjectif décrit une situation très sérieuse. Ici, on dit no problem."
+            feedback: >-
+              Joli faux ami. En anglais, a grave est une tombe, et grave décrit une situation
+              vraiment très sérieuse. Pour un plat, no problem suffit.
           - text: You’re welcome.
-            feedback: You’re welcome répond à un merci. Ici, la serveuse s’excuse.
+            feedback: >-
+              You’re welcome répond à un merci. La serveuse, elle, vous présente ses excuses : no
+              problem.
       - speaker: Serveuse
         text: Here’s your chicken. Enjoy your meal!
         translation: Voici votre poulet. Bon appétit !
@@ -56,23 +63,27 @@ steps:
         options:
           - text: Yes, it’s delicious, thank you.
             correct: true
-            feedback: It’s delicious parle du plat.
+            feedback: It, c’est le plat.
           - text: Yes, I’m delicious, thank you.
-            feedback: I’m delicious parlerait de vous ! Pour le plat, on dit it’s.
+            feedback: >-
+              Vous venez de dire que vous êtes délicieux. Le plat, c’est it : it’s delicious.
           - text: Yes, he’s delicious, thank you.
-            feedback: Un plat n’est ni he ni she. On utilise it.
+            feedback: He, c’est pour une personne. Un plat, c’est it.
       - speaker: Serveuse
         text: Would you like anything else?
         translation: Voulez-vous autre chose ?
       - prompt: Demandez l’addition.
         options:
           - text: No, thank you. Could we have the addition, please?
-            feedback: En anglais, addition désigne le calcul, ou un ajout. Au restaurant, on dit bill.
+            feedback: Addition, en anglais, c’est le calcul. La note du restaurant, c’est the bill.
           - text: No, thank you. Could we have the bill, please?
             correct: true
-            feedback: Could we have the bill est la formule habituelle.
+            feedback: >-
+              Could we have the bill : c’est la phrase que tout le monde utilise.
           - text: No, thank you. Could we have the ticket, please?
-            feedback: Ticket est un billet, pour le train ou un spectacle. Au restaurant, on dit bill.
+            feedback: >-
+              En anglais, a ticket est un billet, pour le train ou un spectacle. Au restaurant,
+              demandez the bill.
       - speaker: Serveuse
         text: Of course. I’ll bring it right away.
         translation: Bien sûr. Je l’apporte tout de suite.

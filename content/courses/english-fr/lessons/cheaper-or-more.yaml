@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: short-long
     type: explanation
-    text: Avec un adjectif court, d’une seule syllabe, « plus » se dit -er, à la fin du mot. Avec la plupart des adjectifs plus longs, on met more devant. « Que » se dit than.
+    text: >-
+      « Plus » a deux traductions. Quand l’adjectif est court, une seule syllabe, on lui ajoute -er.
+      Avec la plupart des adjectifs plus longs, on met more devant. Et « que », ici, se dit than.
     examples:
       - text: The bus is slower than the train.
         translation: Le bus est plus lent que le train.
@@ -22,12 +24,15 @@ steps:
     translation: La chemise bleue est plus chère que la rouge.
     options:
       - text: expensiver
-        feedback: "Expensive est un adjectif long : on ne met pas -er, on met more devant."
+        feedback: >-
+          Expensive est trop long pour -er. On met more devant : more expensive.
       - text: more expensive
         correct: true
-        feedback: "Expensive est un adjectif long : more expensive."
+        feedback: Expensive est un mot long, donc more devant.
       - text: most expensive
-        feedback: The most expensive veut dire « la plus chère ». Avec than, on dit more expensive.
+        feedback: >-
+          The most expensive, c’est « la plus chère de toutes ». Entre deux chemises : more
+          expensive than.
 
   - id: cheaper-market
     type: gap-choice
@@ -36,16 +41,20 @@ steps:
     translation: Le marché est moins cher que le supermarché.
     options:
       - text: that
-        feedback: Pour comparer, « que » ne se dit pas that, mais than.
+        feedback: Ce « que »-là, celui qui compare, se dit than.
       - text: as
-        feedback: "As sert à dire « aussi… que » : as cheap as. Après cheaper, on dit than."
+        feedback: >-
+          As sert à dire « aussi… que » : as cheap as, « aussi bon marché que ». Après cheaper, il
+          faut than.
       - text: than
         correct: true
         feedback: Après cheaper, « que » se dit than.
 
   - id: special-forms
     type: explanation
-    text: "Good devient better, et bad devient worse. Big prend deux g : bigger. Les adjectifs de deux syllabes en -y, comme heavy, prennent aussi -er, et y devient i : heavier."
+    text: >-
+      Quelques mots n’en font qu’à leur tête : good devient better, et bad devient worse. Big double
+      son g, bigger. Et heavy devient heavier, comme les autres adjectifs de deux syllabes en -y.
     examples:
       - text: The weather is worse today.
         translation: Le temps est plus mauvais aujourd’hui.
@@ -60,11 +69,13 @@ steps:
     options:
       - text: better
         correct: true
-        feedback: Good devient better quand on compare.
+        feedback: Good devient better. Pas de -er, pas de more.
       - text: more good
-        feedback: Good ne s’emploie pas avec more dans une comparaison comme celle-ci. On dit better.
+        feedback: >-
+          Good a son propre mot pour « meilleur » : better.
       - text: gooder
-        feedback: "Good ne prend pas -er. Il change de forme : better."
+        feedback: >-
+          Logique, mais good est irrégulier : on dit better.
 
   - id: bigger-size
     type: gap-choice
@@ -73,9 +84,10 @@ steps:
     translation: Vous avez une taille plus grande ?
     options:
       - text: more big
-        feedback: "Big est un adjectif court : bigger."
+        feedback: >-
+          Big est un mot court, alors on ajoute -er : bigger.
       - text: big
-        feedback: Big veut dire « grande ». Pour « plus grande », on dit bigger.
+        feedback: Big, c’est « grand ». Pour « plus grand », dites bigger.
       - text: bigger
         correct: true
-        feedback: "Big est un adjectif court : il prend -er, avec deux g."
+        feedback: Bigger, avec deux g.

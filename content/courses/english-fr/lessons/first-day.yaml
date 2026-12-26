@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: at-reception
     type: explanation
-    text: À l’accueil, first name veut dire « prénom ». Surname et last name veulent dire « nom de famille ». Spell veut dire « épeler ».
+    text: >-
+      On va vous demander deux noms. First name, c’est le prénom. Surname ou last name, c’est le nom
+      de famille. Et si on vous dit can you spell it?, il faut l’épeler.
     examples:
       - text: How do you spell your surname?
         translation: Comment s’écrit votre nom de famille ?
@@ -23,24 +25,28 @@ steps:
       - prompt: Dites que vous êtes là pour le cours d’anglais.
         options:
           - text: Yes, I’m here for the course of English.
-            feedback: "C’est une traduction mot à mot. En anglais, la langue se place avant : the English course."
+            feedback: >-
+              En anglais, la langue passe devant, sans of : the English course.
           - text: Yes, I’m here for the English course.
             correct: true
-            feedback: "La langue se place avant le nom : English course."
+            feedback: >-
+              La langue passe devant : the English course.
           - text: Yes, I have here for the English course.
-            feedback: "« Vous êtes là » se dit avec be : I’m here."
+            feedback: Avec I have, vous possédez quelque chose. « Je suis là », c’est I’m here.
       - speaker: Réceptionniste
         text: Great. What’s your first name?
         translation: Très bien. Quel est votre prénom ?
       - prompt: Répondez.
         options:
           - text: It’s Martin.
-            feedback: Martin est votre nom de famille, surname. First name est le prénom.
+            feedback: >-
+              Martin, c’est votre nom de famille. On vous demande le prénom : first name.
           - text: He’s Camille.
-            feedback: "He désigne une personne, ou parfois un animal. Pour un nom, on utilise it : it’s Camille."
+            feedback: >-
+              He parle d’une personne. Pour donner un nom, on dit it’s : it’s Camille.
           - text: It’s Camille.
             correct: true
-            feedback: First name est le prénom. On peut répondre it’s Camille, ou simplement Camille.
+            feedback: It’s Camille, ou juste Camille. Les deux vont bien.
       - speaker: Réceptionniste
         text: And your surname? Can you spell it, please?
         translation: Et votre nom de famille ? Vous pouvez l’épeler, s’il vous plaît ?
@@ -48,23 +54,27 @@ steps:
         options:
           - text: Martin. M, A, R, T, I, N.
             correct: true
-            feedback: Surname est le nom de famille, et spell demande de l’épeler.
+            feedback: Surname, c’est le nom de famille. Et vous l’avez épelé, comme on vous le demandait.
           - text: Camille. C, A, M, I, L, L, E.
-            feedback: Camille est votre prénom, first name. Surname est le nom de famille.
+            feedback: >-
+              Camille, c’est votre prénom. On vous demande le nom de famille : surname.
           - text: Martin. Yes, I can.
-            feedback: "Can you est ici une demande : la personne attend que vous épeliez votre nom."
+            feedback: « Oui, je peux »… et on attend toujours. Can you spell it? vous demande de l’épeler.
       - speaker: Réceptionniste
         text: Thank you. Do you live far from here?
         translation: Merci. Vous habitez loin d’ici ?
       - prompt: Dites que non, vous habitez près de la gare.
         options:
           - text: No, I leave near the station.
-            feedback: Leave veut dire « partir ». Habiter se dit live.
+            feedback: >-
+              Leave, c’est partir. Avec un i, live, c’est habiter. Les deux se ressemblent beaucoup
+              à l’oreille.
           - text: No, I live near the station.
             correct: true
-            feedback: Near s’emploie directement devant the station.
+            feedback: >-
+              Near se passe de of : near the station.
           - text: No, I live near of the station.
-            feedback: « Près de » se dit near, sans of.
+            feedback: « Près de », c’est near tout seul, sans of.
       - speaker: Réceptionniste
         text: Perfect. Your class is in room four.
         translation: Parfait. Votre cours est en salle quatre.
@@ -79,12 +89,14 @@ steps:
       - prompt: Dites que oui, c’est votre premier jour.
         options:
           - text: Yes, is my first day.
-            feedback: "Il manque le sujet : it’s my first day."
+            feedback: >-
+              Il manque « ce » : it’s my first day.
           - text: Yes, it’s my one day.
-            feedback: « Premier » se dit first. One est le nombre « un ».
+            feedback: One, c’est le chiffre un. « Premier », c’est first.
           - text: Yes, it’s my first day.
             correct: true
-            feedback: It’s correspond à « c’est ».
+            feedback: >-
+              It’s my first day : exactement ce qu’il fallait dire.
       - speaker: Kenji
         text: Me too! I’m from Japan. What languages do you speak?
         translation: Moi aussi ! Je viens du Japon. Quelles langues parlez-vous ?
@@ -92,23 +104,28 @@ steps:
         options:
           - text: I speak French and Spanish.
             correct: true
-            feedback: Les langues s’emploient sans article après speak.
+            feedback: Les langues se passent de the.
           - text: I speak the French and the Spanish.
-            feedback: Après speak, les langues s’emploient sans the.
+            feedback: >-
+              Pas de the devant une langue : I speak French.
           - text: I speaks French and Spanish.
-            feedback: Le -s va avec he, she et it. Avec I, on dit I speak.
+            feedback: >-
+              Le -s, c’est pour he, she et it. Avec I : I speak.
       - speaker: Kenji
         text: That’s great! Are you nervous?
         translation: C’est super ! Vous avez le trac ?
       - prompt: Dites que oui, vous avez un peu peur.
         options:
           - text: Yes, I have a bit scared.
-            feedback: "Scared est un adjectif : on utilise be, I’m a bit scared."
+            feedback: >-
+              En français, on a peur. En anglais, on « est » effrayé : I’m a bit scared.
           - text: Yes, I’m a bit scared.
             correct: true
-            feedback: "« Avoir peur » se dit avec be : I’m scared."
+            feedback: >-
+              En français, on a peur. En anglais, on « est » effrayé : I’m scared.
           - text: Yes, I’m a bit scary.
-            feedback: Scary veut dire « effrayant ». Pour « avoir peur », on dit scared.
+            feedback: >-
+              Scary, c’est ce qui fait peur aux autres. Vous, vous avez peur : I’m scared.
       - speaker: Kenji
         text: Me too. Let’s sit together!
         translation: Moi aussi. Asseyons-nous ensemble !

@@ -10,7 +10,10 @@ steps:
     type: chess-explanation
     fen: 4k3/4n3/8/3p4/8/2N5/8/4R1K1 w - - 0 1
     arrows: [e1e8, c3d5]
-    text: "La tour e1 cloue le cavalier e7. Il semble protéger le pion d5, mais il ne peut pas reprendre : son roi serait en échec. Le cavalier blanc peut donc prendre ce pion. Une pièce clouée protège souvent mal."
+    text: >-
+      La tour e1 cloue le cavalier e7. Il a l’air de protéger le pion d5, mais s’il reprenait, son
+      roi serait en échec. Le cavalier blanc peut donc prendre ce pion. Une pièce clouée protège
+      souvent mal, et vous pouvez en profiter.
 
   - id: attack-the-pinned-piece
     type: chess-line
@@ -18,22 +21,26 @@ steps:
     fen: 4k2r/pp3ppp/4n3/8/3P4/8/PP3PPP/4R1K1 w - - 0 1
     goal: material
     hints:
-      - Le cavalier e6 est cloué par votre tour. Il ne peut pas fuir.
-      - Le pion f7 protège ce cavalier. Attaquez le cavalier avec une pièce qui vaut moins que lui.
+      - Votre tour cloue le cavalier e6. Il ne peut pas fuir.
+      - Le cavalier est protégé par le pion f7. Attaquez ce cavalier avec une pièce qui vaut moins que lui.
     moves:
       - play: d4d5
         mistakes:
           - moves: [e1e6]
-            feedback: Le pion f7 reprend. Vous donnez une tour contre un cavalier.
-        fallback: Le cavalier e6 était cloué. Votre pion d4 pouvait l’attaquer.
+            feedback: Le pion f7 reprend. Une tour contre un cavalier, vous y perdez.
+        fallback: Le cavalier e6 était cloué, donc coincé. Votre pion d4 pouvait l’attaquer.
         reply: e8d7
-        after: Le roi a quitté la colonne e. Mais c’est à vous de jouer, et votre pion attaque le cavalier.
+        after: Le roi a quitté la colonne e, mais c’est à vous de jouer, et votre pion attaque le cavalier.
       - play: d5e6
         mistakes:
           - moves: [e1e6]
-            feedback: Le pion f7 reprend. Vous donnez une tour contre un cavalier, alors que votre pion pouvait le prendre.
-        fallback: Avant votre coup, votre pion attaquait le cavalier e6. Il fallait le prendre.
-    success: Cloué, le cavalier ne pouvait pas éviter votre pion. Même si les Noirs reprennent, vous avez échangé un pion contre un cavalier.
+            feedback: >-
+              Le pion f7 reprend, et vous perdez une tour contre un cavalier. Il valait mieux
+              prendre avec le pion.
+        fallback: Votre pion attaquait le cavalier e6. Il fallait le prendre.
+    success: >-
+      Cloué, le cavalier ne pouvait pas échapper à votre pion. Même si les Noirs reprennent, vous
+      avez un cavalier contre un pion.
 
   - id: guard-that-cannot-move
     # Position : Lichess, puzzle 4krHP, licence CC0
@@ -43,18 +50,20 @@ steps:
     goal: mate
     hints:
       - Votre fou d5, la tour f7 et le roi g8 sont sur la même diagonale.
-      - Si votre tour donne échec sur la 8e rangée, qui peut s’interposer ?
+      - Si votre tour donne échec sur la 8e rangée, qui peut venir se mettre devant le roi ?
     moves:
       - play: e4e8
         mistakes:
           - moves: [d5f7]
-            feedback: Vous prenez une tour, mais le roi reprend et n’est plus enfermé. Vous pouviez mater.
+            feedback: Vous prenez une tour, mais le roi reprend et sort de sa cage. Vous pouviez mater.
           - moves: [e4h4]
-            feedback: Vous prenez un fou, mais vous pouviez mater tout de suite.
+            feedback: Un fou de gagné, mais vous pouviez mater tout de suite.
           - moves: [e4e7]
-            feedback: Le fou h4 peut prendre votre tour, sans rien donner en échange.
-        fallback: Votre tour pouvait donner échec en e8. La tour f7, clouée par votre fou d5, ne pouvait pas s’interposer en f8.
-    success: La tour f7 est clouée par votre fou. Elle ne peut pas venir en f8 pour protéger son roi.
+            feedback: Le fou h4 peut prendre votre tour gratuitement.
+        fallback: >-
+          Votre tour pouvait donner échec en e8. La tour f7, clouée par votre fou d5, ne pouvait pas
+          venir en f8.
+    success: Mat ! La tour f7 devrait venir en f8 pour protéger son roi, mais votre fou la cloue.
 
   - id: pinned-shield
     # Position : Lichess, puzzle 0KMxC, licence CC0
@@ -64,17 +73,19 @@ steps:
     goal: mate
     hints:
       - Votre fou d5 vise le roi h1. Quelle pièce blanche est entre les deux ?
-      - Cette pièce ne peut pas s’interposer en g1.
+      - Clouée, elle ne pourra pas venir en g1.
     moves:
       - play: f8f1
         mistakes:
           - moves: [d5b7]
-            feedback: Vous prenez une tour, mais vous pouviez mater tout de suite.
+            feedback: Une tour de gagnée, mais vous pouviez mater tout de suite.
           - moves: [d5g2]
-            feedback: Vous prenez une tour, mais le roi reprend. Vous pouviez mater tout de suite.
+            feedback: Vous prenez une tour et le roi reprend, alors que vous pouviez mater tout de suite.
           - moves: [f8f4]
             feedback: Le pion g3 ou la dame peut prendre votre tour.
           - moves: [c7c6, c7c5]
             feedback: La dame blanche prend en g7, et c’est vous qui êtes mat.
-        fallback: Votre tour pouvait donner échec en f1. La tour g2, clouée par votre fou d5, ne pouvait pas s’interposer en g1.
-    success: La tour g2 est clouée par votre fou. Elle ne peut pas se placer en g1, entre votre tour et son roi.
+        fallback: >-
+          Votre tour pouvait donner échec en f1. La tour g2, clouée par votre fou d5, ne pouvait pas
+          venir en g1.
+    success: Mat ! La tour g2 devrait se mettre en g1, entre votre tour et son roi, mais votre fou la cloue.

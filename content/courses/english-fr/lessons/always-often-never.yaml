@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: before-the-verb
     type: explanation
-    text: "En anglais, always, usually, often et never se placent en général avant le verbe. Le français les met après : « je mange souvent »."
+    text: >-
+      En français, on dit « je mange souvent ». En anglais, le petit mot passe en général avant le
+      verbe : I often eat. C’est pareil pour always, usually et never.
     examples:
       - text: I often eat at home.
         translation: Je mange souvent à la maison.
@@ -22,12 +24,15 @@ steps:
     translation: Je bois souvent du thé le matin.
     options:
       - text: drink often
-        feedback: "Cet ordre suit le français : « je bois souvent ». En anglais, often se place avant le verbe."
+        feedback: >-
+          C’est l’ordre du français, « je bois souvent ». En anglais, often passe devant : I often
+          drink.
       - text: often drink
         correct: true
-        feedback: Often se place avant le verbe drink.
+        feedback: Often passe devant le verbe, à l’inverse du français.
       - text: am often drink
-        feedback: "Am et drink ne vont pas ensemble. Pour une habitude, le présent simple suffit : I often drink."
+        feedback: >-
+          Am est de trop. Pour une habitude, le verbe suffit : I often drink.
 
   - id: never-eats
     type: gap-choice
@@ -37,15 +42,21 @@ steps:
     options:
       - text: never eats
         correct: true
-        feedback: Never se place avant le verbe, et suffit à rendre la phrase négative.
+        feedback: Never passe devant le verbe, et il fait toute la négation à lui seul.
       - text: doesn’t never eat
-        feedback: Never est déjà négatif. En anglais standard, on n’ajoute pas doesn’t.
+        feedback: >-
+          Never est déjà négatif : avec doesn’t, cela fait une négation de trop. On dit she never
+          eats meat.
       - text: eats never
-        feedback: "Cet ordre suit le français : « elle ne mange jamais ». En anglais, never se place avant le verbe."
+        feedback: >-
+          C’est l’ordre du français, « elle ne mange jamais ». En anglais, never passe devant : she
+          never eats.
 
   - id: after-be
     type: explanation
-    text: "Avec be, c’est l’inverse : l’adverbe se place en général après am, is, are, was ou were."
+    text: >-
+      Avec be, c’est l’inverse : ces petits mots se mettent en général après am, is, are, was ou
+      were.
     examples:
       - text: She is often tired.
         translation: Elle est souvent fatiguée.
@@ -57,9 +68,12 @@ steps:
     translation: Il est toujours en retard.
     options:
       - text: is all the time
-        feedback: "All the time veut dire « tout le temps », mais se place à la fin : « He is late all the time »."
+        feedback: >-
+          All the time se dit bien, mais à la fin : « He is late all the time ».
       - text: is ever
-        feedback: Ever s’emploie surtout dans les questions, comme « Are you ever late? ». Pour dire « toujours », on utilise always.
+        feedback: >-
+          Ever sert surtout à poser une question, comme « Are you ever late? ». Pour « toujours »,
+          prenez always.
       - text: is always
         correct: true
-        feedback: Avec be, always se place après le verbe.
+        feedback: Avec be, always se met juste après.

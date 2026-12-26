@@ -9,10 +9,9 @@ steps:
   - id: have-and-participle
     type: explanation
     text: >-
-      Le present perfect se forme avec have, ou has après he, she, it ou un nom singulier,
-      puis le participe passé.
-      Il relie le passé à maintenant. On l’utilise par exemple pour une expérience,
-      ou pour compter ce qui a été fait jusqu’ici.
+      Vous parlez du passé, mais il compte encore maintenant : une expérience que vous avez, ou ce
+      que vous avez fait jusqu’ici. C’est le present perfect : have, ou has avec he, she et it, puis
+      le participe passé.
     examples:
       - text: I have been to London twice.
         translation: Je suis allé deux fois à Londres.
@@ -28,14 +27,16 @@ steps:
     translation: Êtes-vous déjà allé à Londres ?
     options:
       - text: went
-        feedback: « Went » est le prétérit de go. Après have, il faut un participe passé.
+        feedback: >-
+          Went est le prétérit de go. Après have, il faut un participe passé : been.
       - text: been
         correct: true
         feedback: >-
-          « Have you ever been to » demande si vous êtes déjà allé quelque part.
-          Been est le participe passé de be : ici, il veut dire « allé, puis revenu ».
+          Have you ever been to : vous y êtes allé, et vous en êtes revenu. C’est pour cela qu’on
+          dit been, le participe de be.
       - text: go
-        feedback: « Go » est la forme de base. Après have, il faut un participe passé.
+        feedback: >-
+          Go n’a pas bougé. Après have, il faut un participe passé : been.
 
   - id: first-time
     type: gap-choice
@@ -45,16 +46,17 @@ steps:
     options:
       - text: eat
         feedback: >-
-          Le français utilise le présent, « que je mange ». Après « this is the first time »,
-          l’anglais compte les fois jusqu’à maintenant, donc il utilise le present perfect.
+          On dit « c’est la première fois que je mange », au présent. L’anglais, lui, compte les
+          fois jusqu’à maintenant : I have eaten.
       - text: have eaten
         correct: true
         feedback: >-
-          « This is the first time » compte les fois jusqu’à maintenant.
-          L’anglais utilise le present perfect, alors que le français utilise le présent.
+          En français, on met le présent. L’anglais compte les fois jusqu’à maintenant, donc present
+          perfect.
       - text: had eaten
         feedback: >-
-          « Had eaten » irait avec « it was the first time », dans un récit au passé. Ici, on parle de maintenant.
+          Had eaten irait dans un récit au passé, avec « it was the first time ». Ici, vous en êtes
+          à la première bouchée : I have eaten.
 
   - id: written-so-far
     type: gap-choice
@@ -64,11 +66,11 @@ steps:
     options:
       - text: has written
         correct: true
-        feedback: >-
-          « So far » veut dire jusqu’à maintenant. Le present perfect relie ces trois romans à aujourd’hui.
+        feedback: So far, c’est « jusqu’ici ». Trois romans, et le compteur tourne encore.
       - text: have written
-        feedback: Le temps est le bon, mais après she, have devient has.
+        feedback: >-
+          Le temps est bon. Mais avec she, have devient has : she has written.
       - text: writes
         feedback: >-
-          « Writes » décrit une habitude. « So far » compte ce qui est fait jusqu’à maintenant,
-          il faut donc le present perfect.
+          Writes raconte une habitude. So far, c’est « jusqu’ici », et cela demande le present
+          perfect : she has written.

@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: singular-plural
     type: explanation
-    text: « Il y a » se dit there is devant un singulier, et there are devant un pluriel. À l’oral, there is devient souvent there’s.
+    text: >-
+      « Il y a » ne bouge jamais en français. En anglais, il faut choisir : there is pour une seule
+      chose, there are pour plusieurs. À l’oral, there is devient souvent there’s.
     examples:
       - text: There is a garden.
         translation: Il y a un jardin.
@@ -22,12 +24,13 @@ steps:
     translation: Il y a deux restaurants près de l’hôtel.
     options:
       - text: They are
-        feedback: They are veut dire « ils sont ». « Il y a » se dit there are devant un pluriel.
+        feedback: They are, c’est « ils sont ». « Il y a », pour plusieurs restaurants, c’est there are.
       - text: There are
         correct: true
-        feedback: "Two restaurants est un pluriel : there are."
+        feedback: Deux restaurants, donc there are.
       - text: There is
-        feedback: There is va devant un singulier. Avec two restaurants, on dit there are.
+        feedback: >-
+          There is, c’est pour une seule chose. Deux restaurants : there are.
 
   - id: shower-problem
     type: gap-choice
@@ -37,15 +40,17 @@ steps:
     options:
       - text: There is
         correct: true
-        feedback: "A problem est un singulier : there is."
+        feedback: Un seul problème, donc there is.
       - text: It has
-        feedback: C’est une traduction mot à mot. « Il y a » se dit there is ou there are.
+        feedback: « Il y a » ne se traduit pas mot à mot. On dit there is, ou there are.
       - text: It is
-        feedback: It is veut dire « c’est ». « Il y a » se dit there is ou there are.
+        feedback: It is veut dire « c’est ». Pour « il y a », dites there is, ou there are.
 
   - id: ask-there
     type: explanation
-    text: Pour poser une question, on dit is there ou are there. À la forme négative, on dit there isn’t ou there aren’t, ou encore there’s no.
+    text: >-
+      Pour poser la question, on inverse les deux mots : is there, are there. Pour dire non, there
+      isn’t ou there aren’t. There’s no marche aussi.
     examples:
       - text: Are there any shops near here?
         translation: Il y a des magasins près d’ici ?
@@ -61,9 +66,9 @@ steps:
     translation: Excusez-moi, il y a un parking ?
     options:
       - text: are there
-        feedback: "A car park est un singulier : is there."
+        feedback: Un seul parking, donc is there.
       - text: is it
-        feedback: Is it veut dire « est-ce que c’est ». Pour « il y a », on dit is there.
+        feedback: Is it, c’est « est-ce que c’est ». Pour « est-ce qu’il y a », dites is there.
       - text: is there
         correct: true
-        feedback: "A car park est un singulier : is there."
+        feedback: Un seul parking, donc is there.

@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: decided-plan
     type: explanation
-    text: Pour un projet déjà décidé, on peut dire be going to, suivi du verbe. C’est proche de « je vais faire ». Be s’accorde avec la personne.
+    text: >-
+      « Je vais faire », en anglais, c’est I’m going to do. On s’en sert pour un projet déjà décidé,
+      et be change avec la personne.
     examples:
       - text: I’m going to call my sister tonight.
         translation: Je vais appeler ma sœur ce soir.
@@ -22,12 +24,14 @@ steps:
     translation: Nous allons acheter une maison l’année prochaine.
     options:
       - text: are going buy
-        feedback: "Il manque to : are going to buy."
+        feedback: >-
+          Il manque un petit to : we are going to buy.
       - text: go to buy
-        feedback: « Nous allons » ne se traduit pas ici par we go. Pour un projet, on dit we are going to.
+        feedback: >-
+          « Nous allons acheter » ne se dit pas we go to buy. Pour un projet : we are going to buy.
       - text: are going to buy
         correct: true
-        feedback: "Be, going to, puis le verbe : c’est un projet déjà décidé."
+        feedback: Be, going to, et le verbe. La maison est déjà dans vos projets.
 
   - id: learn-spanish
     type: gap-choice
@@ -37,15 +41,17 @@ steps:
     options:
       - text: is going
         correct: true
-        feedback: "Avec she, be devient is : she is going to learn."
+        feedback: Avec she, be devient is.
       - text: goes
-        feedback: « Elle va » ne se traduit pas ici par she goes. Pour un projet, on dit she is going to.
+        feedback: >-
+          « Elle va apprendre » ne se dit pas she goes to learn. Pour un projet : she is going to
+          learn.
       - text: going
         feedback: "Il manque be : she is going to learn."
 
   - id: ask-a-plan
     type: explanation
-    text: Pour poser une question, be passe devant la personne. Pour une négation, on ajoute not après be.
+    text: Pour poser la question, be passe devant la personne. Pour dire non, on ajoute not juste après be.
     examples:
       - text: Is he going to cook?
         translation: Il va faire la cuisine ?
@@ -59,9 +65,11 @@ steps:
     translation: Vous allez dormir à l’hôtel ?
     options:
       - text: Do you go
-        feedback: Do you go parle d’une habitude. Pour un projet, on dit are you going to.
+        feedback: >-
+          Do you go, c’est pour une habitude. Pour un projet : are you going to stay?
       - text: Are you going
         correct: true
-        feedback: Are passe devant you, puis going to et le verbe.
+        feedback: Are passe devant you, going to ne bouge pas.
       - text: Are you go
-        feedback: "Après are you, on dit going : are you going to stay."
+        feedback: >-
+          Il manque le -ing : are you going to stay?

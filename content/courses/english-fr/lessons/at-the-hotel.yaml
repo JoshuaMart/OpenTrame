@@ -8,7 +8,10 @@ reviewers: []
 steps:
   - id: hotel-words
     type: explanation
-    text: Booking veut dire « réservation ». On dit aussi reservation. Lift veut dire « ascenseur », et aux États-Unis, on dit elevator. Towel veut dire « serviette de toilette ».
+    text: >-
+      À la réception, booking et reservation veulent dire la même chose. L’ascenseur, c’est the
+      lift, ou the elevator aux États-Unis. Et si vous manquez de serviettes de toilette, demandez
+      des towels.
     examples:
       - text: Your booking is for two nights.
         translation: Votre réservation est pour deux nuits.
@@ -25,12 +28,15 @@ steps:
       - prompt: Dites que vous avez une réservation au nom de Martin.
         options:
           - text: Hello, I have a book. The name is Martin.
-            feedback: Book tout seul veut dire « livre ». Une réservation se dit booking.
+            feedback: Vous venez de dire que vous avez un livre. Une réservation, c’est a booking.
           - text: Hello, I’m a booking. The name is Martin.
-            feedback: I’m veut dire « je suis ». Pour dire que vous avez une réservation, on dit I have.
+            feedback: >-
+              I’m, c’est « je suis ». Vous n’êtes pas une réservation, vous en avez une : I have a
+              booking.
           - text: Hello, I have a booking. The name is Martin.
             correct: true
-            feedback: Booking veut dire « réservation ».
+            feedback: >-
+              I have a booking, et votre nom : c’est tout ce qu’on attend de vous.
       - speaker: Réceptionniste
         text: Thank you. Two nights, is that right?
         translation: Merci. Deux nuits, c’est bien ça ?
@@ -38,23 +44,27 @@ steps:
         options:
           - text: Yes, that’s right. What time is breakfast?
             correct: true
-            feedback: What time demande l’heure, et breakfast s’emploie ici sans article.
+            feedback: What time pour l’heure, et breakfast sans the.
           - text: Yes, that’s right. What hour is breakfast?
-            feedback: C’est une traduction mot à mot. Pour demander l’heure, on dit what time.
+            feedback: >-
+              Hour, c’est une durée de soixante minutes. Pour demander « à quelle heure », on dit
+              what time.
           - text: Yes, that’s right. What time is lunch?
-            feedback: Lunch veut dire « déjeuner ». Le petit déjeuner se dit breakfast.
+            feedback: Lunch, c’est le déjeuner. Le matin, c’est breakfast.
       - speaker: Réceptionniste
         text: From seven to ten. You’re in room twelve, on the first floor.
         translation: De sept à dix heures. Vous êtes chambre douze, au premier étage.
       - prompt: Demandez s’il y a un ascenseur.
         options:
           - text: Is it a lift?
-            feedback: Is it a lift demande « est-ce que c’est un ascenseur ? ». Pour « il y a », on dit is there.
+            feedback: >-
+              Vous demandez « est-ce que c’est un ascenseur ? ». Pour savoir s’il y en a un : is
+              there a lift?
           - text: Is there a lift?
             correct: true
-            feedback: Is there demande s’il y a quelque chose.
+            feedback: Is there, c’est « est-ce qu’il y a ».
           - text: Are there a lift?
-            feedback: "A lift est un singulier : is there."
+            feedback: Un seul ascenseur, donc is there.
       - speaker: Réceptionniste
         text: Yes, it’s just behind you.
         translation: Oui, il est juste derrière vous.
@@ -62,11 +72,12 @@ steps:
         options:
           - text: Do I have to pay now?
             correct: true
-            feedback: Do I have to demande si c’est obligatoire.
+            feedback: Do I have to, c’est « est-ce que je dois ».
           - text: Do I must pay now?
-            feedback: Must veut aussi dire « devoir », mais ne s’emploie pas avec do. On dit do I have to.
+            feedback: Must ne se combine pas avec do. Dites do I have to pay.
           - text: Do I have pay now?
-            feedback: "Il manque to : do I have to pay?"
+            feedback: >-
+              Il manque un petit to : do I have to pay?
       - speaker: Réceptionniste
         text: No, you can pay when you leave. Here’s your key. Enjoy your stay!
         translation: Non, vous pouvez payer en partant. Voici votre clé. Bon séjour !
@@ -81,12 +92,13 @@ steps:
       - prompt: Dites qu’il n’y a pas d’eau chaude.
         options:
           - text: Hello, it has no hot water.
-            feedback: C’est une traduction mot à mot de « il y a ». Ici, on dit there’s no hot water.
+            feedback: « Il y a » ne se traduit pas mot à mot. Pour ce qui manque, dites there’s no.
           - text: Hello, there’s no hot water.
             correct: true
-            feedback: There’s no veut dire « il n’y a pas de ».
+            feedback: There’s no, et vous pouvez signaler tout ce qui manque.
           - text: Hello, there’s no water hot.
-            feedback: "L’adjectif se place avant le nom : hot water."
+            feedback: >-
+              L’adjectif passe devant : hot water.
       - speaker: Réceptionniste
         text: Oh, I’m sorry about that. Which room are you in?
         translation: Oh, j’en suis désolé. Dans quelle chambre êtes-vous ?
@@ -94,23 +106,28 @@ steps:
         options:
           - text: I’m in room twelve.
             correct: true
-            feedback: Devant un numéro de chambre, on ne met pas the.
+            feedback: Room twelve, sans the.
           - text: I’m in the room twelve.
-            feedback: Devant un numéro de chambre, on ne met pas the.
+            feedback: >-
+              Pas de the devant un numéro de chambre : I’m in room twelve.
           - text: I’m in room twenty.
-            feedback: Twenty veut dire « vingt ». Douze se dit twelve.
+            feedback: >-
+              Twenty, c’est vingt : le dépanneur irait chez quelqu’un d’autre ! Douze, c’est twelve.
       - speaker: Réceptionniste
         text: OK, I can send someone in ten minutes. Do you need anything else?
         translation: D’accord, je peux envoyer quelqu’un dans dix minutes. Vous avez besoin d’autre chose ?
       - prompt: Demandez deux serviettes de toilette.
         options:
           - text: Yes, can you have two towels, please?
-            feedback: "You désigne le réceptionniste. C’est vous qui voulez les serviettes : can I."
+            feedback: >-
+              Avec can you, c’est le réceptionniste qui aurait les serviettes. Elles sont pour vous
+              : can I have.
           - text: Yes, can I have two towels, please?
             correct: true
-            feedback: Can I have sert à demander quelque chose.
+            feedback: Can I have marche pour à peu près tout ce que vous voulez demander.
           - text: Yes, can I to have two towels, please?
-            feedback: Après can I, le verbe n’a pas de to.
+            feedback: >-
+              Pas de to après can I : can I have two towels?
       - speaker: Réceptionniste
         text: Of course. We’ll bring them up.
         translation: Bien sûr. On vous les monte.

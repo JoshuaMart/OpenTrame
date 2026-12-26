@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: seat-words
     type: explanation
-    text: Une place assise se dit seat. Avec arrive, on dit en général in pour une ville et at pour une gare. À une question qui commence par are you, on répond yes, I am, sans raccourcir.
+    text: >-
+      Dans un train, votre place, c’est a seat. On arrive en général in une ville, mais at une gare.
+      Et à une question comme are you going to York?, on répond yes, I am, sans raccourcir.
     examples:
       - text: This seat is taken.
         translation: Cette place est prise.
@@ -25,35 +27,42 @@ steps:
         options:
           - text: Excuse me, is this seat taken?
             correct: true
-            feedback: Taken veut dire « prise », et is se place devant this seat.
+            feedback: >-
+              Is devant, taken pour « prise » : on vous fera de la place.
           - text: Excuse me, is taken this place?
-            feedback: "This seat se place juste après is : is this seat taken? Dans un train, une place assise se dit seat."
+            feedback: >-
+              This seat vient juste après is : is this seat taken? Et une place assise, c’est a
+              seat.
           - text: Excuse me, does this seat taken?
-            feedback: "Taken décrit la place : la question se fait avec is."
+            feedback: >-
+              Taken décrit la place, donc c’est be : is this seat taken?
       - speaker: Dame
         text: No, it’s free. Are you going to York?
         translation: Non, elle est libre. Vous allez à York ?
       - prompt: Dites que oui, et retournez la question.
         options:
           - text: Yes, I do. And you?
-            feedback: "La question commence par are, donc on répond avec be : yes, I am."
+            feedback: >-
+              On vous a demandé are you, vous répondez avec be : yes, I am.
           - text: Yes, I’m. And you?
-            feedback: I’m ne s’emploie pas tout seul à la fin d’une réponse. On dit yes, I am.
+            feedback: >-
+              I’m ne peut pas finir une phrase. On le dit en entier : yes, I am.
           - text: Yes, I am. And you?
             correct: true
-            feedback: "La question commence par are : on répond I am, sans raccourcir."
+            feedback: I am en entier, parce que la phrase s’arrête là.
       - speaker: Dame
         text: I’m going to Newcastle. My daughter lives there.
         translation: Je vais à Newcastle. Ma fille y habite.
       - prompt: Demandez à quelle heure le train arrive à York.
         options:
           - text: What time does the train arrive to York?
-            feedback: « Arriver à » ne se traduit pas par arrive to. Pour une ville, on dit arrive in.
+            feedback: « Arriver à York », c’est arrive in York. Avec arrive, on n’utilise pas to.
           - text: What time does the train arrive in York?
             correct: true
-            feedback: Does se place avant the train, et on dit arrive in pour une ville.
+            feedback: Does devant the train, et arrive in pour une ville.
           - text: What time the train arrives in York?
-            feedback: "Il manque does : what time does the train arrive?"
+            feedback: >-
+              Il manque does : what time does the train arrive in York?
       - speaker: Dame
         text: At twenty past twelve, I think.
         translation: À midi vingt, je crois.

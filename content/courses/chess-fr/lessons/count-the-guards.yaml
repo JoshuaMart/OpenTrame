@@ -10,7 +10,11 @@ steps:
     type: chess-explanation
     fen: 4r1k1/5ppp/2n5/4p3/8/5N2/5PPP/4R1K1 w - - 0 1
     arrows: [f3e5]
-    text: "Une pièce sans protection se prend. Une pièce protégée s’échange : comparez alors ce que vous donnez et ce que vous recevez. Un pion vaut 1 point, un cavalier ou un fou 3, une tour 5, une dame 9. Ici, le cavalier c6 et la tour e8 protègent le pion e5. Le prendre avec le cavalier, c’est donner 3 points contre 1."
+    text: >-
+      Quand une pièce n’est pas protégée, on la prend. Quand elle l’est, comparez d’abord ce que
+      vous donnez et ce que vous gagnez : un pion vaut 1 point, un cavalier ou un fou 3, une tour 5,
+      une dame 9. Ici, le cavalier c6 et la tour e8 protègent le pion e5. Le prendre avec le
+      cavalier, c’est donner 3 points contre 1.
 
   - id: two-bishops
     # Position : Lichess, puzzle 2ybBI, licence CC0
@@ -20,20 +24,24 @@ steps:
     goal: material
     hints:
       - Les deux fous s’attaquent. Lequel est protégé ?
-      - Cherchez une pièce noire qui pourrait reprendre en e6.
+      - Si vous prenez en e6, quelle pièce noire pourrait reprendre ?
     moves:
       - play: d5e6
         mistakes:
           - moves: [d5b3, d5c4]
-            feedback: "Votre fou s’éloigne, mais c’est vous qui pouviez prendre celui de e6 : rien ne le protégeait."
+            feedback: Votre fou s’en va, mais personne ne protégeait celui de e6. Vous pouviez le prendre.
           - moves: [e4f6]
             feedback: Le roi g7 prend votre cavalier. Vous donnez 3 points contre 1.
           - moves: [e4c5]
             feedback: Le pion b6 prend votre cavalier. Vous donnez 3 points contre 1.
           - moves: [c2c4]
-            feedback: Vous protégez votre fou une deuxième fois, mais les Noirs peuvent l’échanger. Vous pouviez prendre le leur sans rien donner.
-        fallback: Avant votre coup, rien ne protégeait le fou e6. Votre fou d5 pouvait le prendre.
-    success: "Rien ne protégeait le fou e6. Si la tour d8 prend en d2, votre cavalier reprend : c’est un échange de tours, et vous gardez votre pièce de plus."
+            feedback: >-
+              Votre fou est mieux protégé, mais les Noirs peuvent l’échanger. Vous pouviez prendre
+              le leur gratuitement.
+        fallback: Le fou e6 n’avait aucune protection. Votre fou d5 pouvait le prendre.
+    success: >-
+      Personne ne protégeait le fou e6. Et si la tour d8 prend en d2, votre cavalier reprend : les
+      tours s’échangent, et vous gardez votre pièce de plus.
 
   - id: check-and-capture
     # Position : Lichess, puzzle 1hDS3, licence CC0
@@ -42,15 +50,19 @@ steps:
     fen: 3r1rk1/pp3p1p/2p3p1/3q4/3Q4/1P2bNPP/P5P1/2RR2K1 w - - 0 21
     goal: material
     hints:
-      - "Il y a trois façons de répondre à un échec : bouger le roi, s’interposer ou prendre."
+      - >-
+        Face à un échec, vous avez trois possibilités : bouger le roi, mettre une pièce devant, ou
+        prendre celle qui attaque.
       - Quelle pièce noire protège le fou e3 ?
     moves:
       - play: d4e3
         mistakes:
           - moves: [g1h2, g1h1, g1f1]
-            feedback: Votre dame reste attaquée. Le fou peut la prendre, et vous la perdez contre un fou.
-        fallback: Votre dame pouvait prendre le fou e3, que rien ne protégeait.
-    success: Votre dame prend la pièce qui donne échec. Aucune pièce noire ne protégeait le fou e3.
+            feedback: >-
+              Le roi s’en va, mais votre dame reste attaquée. Le fou peut la prendre, et vous
+              n’aurez qu’un fou en échange.
+        fallback: Le fou e3 n’était protégé par personne. Votre dame pouvait le prendre.
+    success: Votre dame prend la pièce qui donnait échec, et aucune pièce noire ne la protégeait.
 
   - id: ignore-the-threat
     # Position : Lichess, puzzle 48KOe, licence CC0
@@ -59,18 +71,28 @@ steps:
     fen: 2r2rk1/pp3ppp/4p3/4Pn2/4B3/2B5/P4RPP/R5K1 b - - 0 25
     goal: material
     hints:
-      - Votre cavalier f5 est attaqué, mais si le fou le prend, votre pion e6 reprend. Regardez d’abord ce que vous pouvez prendre.
-      - Quel fou blanc n’est protégé par rien ?
+      - >-
+        Votre cavalier f5 est attaqué, mais si le fou le prend, votre pion e6 reprend. Cherchez
+        d’abord ce que vous pouvez prendre.
+      - Une de vos pièces attaque un fou blanc que personne ne protège. Lequel ?
     moves:
       - play: c8c3
         mistakes:
           - moves: [f5d4]
-            feedback: Le fou c3 prend votre cavalier, sans rien donner en échange.
+            feedback: Le fou c3 prend votre cavalier gratuitement.
           - moves: [f5d6]
-            feedback: Le pion e5 peut prendre votre cavalier. Vous prenez ensuite le fou c3, mais ce n’est qu’un échange.
+            feedback: >-
+              Le pion e5 peut prendre votre cavalier, puis vous prenez le fou c3. C’est un simple
+              échange, alors que ce fou était gratuit.
           - moves: [f5g3]
-            feedback: Le pion h2 peut prendre votre cavalier. Vous prenez ensuite le fou c3, mais ce n’est qu’un échange.
+            feedback: >-
+              Le pion h2 peut prendre votre cavalier, puis vous prenez le fou c3. C’est un simple
+              échange, alors que ce fou était gratuit.
           - moves: [c8c6]
-            feedback: Le fou e4 peut prendre votre tour. Votre pion reprend, mais vous donnez une tour contre un fou.
-        fallback: Avant votre coup, rien ne protégeait le fou c3. Votre tour c8 pouvait le prendre.
-    success: "Rien ne protégeait le fou c3. Si les Blancs prennent en f5, votre pion e6 reprend : c’est un échange, et vous avez toujours gagné le fou c3."
+            feedback: >-
+              Le fou e4 peut prendre votre tour. Votre pion reprend, mais une tour contre un fou,
+              vous y perdez.
+        fallback: Personne ne protégeait le fou c3. Votre tour c8 pouvait le prendre.
+    success: >-
+      Le fou c3 était gratuit. Et si les Blancs prennent en f5, votre pion e6 reprend : vous gardez
+      votre pièce de plus.

@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: counter
     type: explanation
-    text: Au comptoir, on vous posera souvent ces questions. On entend aussi eat in pour « sur place ». Aux États-Unis, « à emporter » se dit to go.
+    text: >-
+      Les questions du comptoir sont presque toujours les mêmes. Pour « sur place », on entend aussi
+      eat in. Aux États-Unis, « à emporter » se dit to go.
     examples:
       - text: What can I get you?
         translation: Que puis-je vous servir ?
@@ -27,12 +29,17 @@ steps:
       - prompt: Commandez poliment un café et un croissant.
         options:
           - text: I want a coffee and a croissant.
-            feedback: La phrase est correcte, mais I want paraît brusque. Pour commander poliment, on dit I’d like, avec please.
+            feedback: >-
+              On vous comprendra, mais I want sonne un peu sec. I’d like et please passent beaucoup
+              mieux.
           - text: I’d like a coffee and a croissant, please.
             correct: true
-            feedback: I’d like et please rendent la commande polie.
+            feedback: >-
+              I’d like et please : la politesse, sans effort.
           - text: I like a coffee and a croissant, please.
-            feedback: I like veut dire « j’aime ». Pour commander, on dit I’d like.
+            feedback: >-
+              I like, c’est « j’aime ». La serveuse est contente pour vous, mais pour commander, il
+              faut I’d like.
       - speaker: Serveuse
         text: Sure. Is that to have here or take away?
         translation: Bien sûr. C’est sur place ou à emporter ?
@@ -40,23 +47,26 @@ steps:
         options:
           - text: To have here, please.
             correct: true
-            feedback: To have here veut dire « sur place ».
+            feedback: To have here, c’est « sur place ».
           - text: On the place, please.
-            feedback: C’est une traduction mot à mot de « sur place ». On dit to have here.
+            feedback: « Sur place » ne se traduit pas mot à mot. On dit to have here.
           - text: Take away, please.
-            feedback: Take away veut dire « à emporter ».
+            feedback: >-
+              Take away, c’est « à emporter ». Vous vouliez rester : to have here.
       - speaker: Serveuse
         text: Anything else?
         translation: Autre chose ?
       - prompt: Vous ne voulez rien d’autre.
         options:
           - text: Yes, please.
-            feedback: "La serveuse attendrait la suite : yes veut dire que vous voulez autre chose."
+            feedback: >-
+              Avec yes, la serveuse attend la suite de votre commande. Pour vous arrêter là : no,
+              that’s all.
           - text: No, it’s finish.
-            feedback: C’est une traduction mot à mot de « c’est fini ». Pour terminer une commande, on dit that’s all.
+            feedback: « C’est fini » ne se traduit pas mot à mot. Pour clore une commande, on dit that’s all.
           - text: No, that’s all, thank you.
             correct: true
-            feedback: That’s all termine poliment la commande.
+            feedback: That’s all, et la commande est bouclée.
       - speaker: Serveuse
         text: That’s £6.20, please.
         translation: Cela fait 6,20 livres, s’il vous plaît.
@@ -64,11 +74,13 @@ steps:
         options:
           - text: Can I pay by card?
             correct: true
-            feedback: Can I demande la permission, et « par carte » se dit by card.
+            feedback: Can I pour demander si c’est possible, et by card pour la carte.
           - text: Can I to pay by card?
-            feedback: Après can I, le verbe n’a pas de to.
+            feedback: >-
+              Pas de to après can I : can I pay by card?
           - text: Can you pay by card?
-            feedback: "You désigne la serveuse. C’est vous qui payez : can I."
+            feedback: >-
+              Avec can you, c’est la serveuse qui paierait. C’est vous qui sortez la carte : can I.
       - speaker: Serveuse
         text: Of course.
         translation: Bien sûr.

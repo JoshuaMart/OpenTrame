@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: feelings
     type: explanation
-    text: Pour l’âge, la faim, la soif, le froid ou la peur, le français utilise « avoir ». L’anglais utilise be.
+    text: >-
+      En français, on a trente ans, on a faim, on a froid, on a peur. En anglais, on « est » tout
+      cela : c’est be, jamais have.
     examples:
       - text: I am hungry.
         translation: J’ai faim.
@@ -22,12 +24,14 @@ steps:
     translation: J’ai trente ans.
     options:
       - text: have
-        feedback: "C’est la tournure du français. En anglais, l’âge se dit avec be : I am thirty."
+        feedback: >-
+          C’est le français « j’ai trente ans ». En anglais, on « est » trente : I am thirty.
       - text: have got
-        feedback: "Have got sert à dire ce que l’on possède. L’âge se dit avec be : I am thirty."
+        feedback: >-
+          Have got, c’est pour ce que vous possédez. En anglais, on « est » trente : I am thirty.
       - text: am
         correct: true
-        feedback: En anglais, l’âge se dit avec be.
+        feedback: En anglais, on « est » trente. Déroutant au début, mais on s’y fait.
 
   - id: children-thirsty
     type: gap-choice
@@ -37,15 +41,21 @@ steps:
     options:
       - text: are
         correct: true
-        feedback: "Thirsty est un adjectif, comme hungry : on utilise be."
+        feedback: >-
+          En anglais, on « est » assoiffé : they are thirsty. C’est pareil avec hungry, pour la
+          faim.
       - text: have
-        feedback: "Thirsty est un adjectif : on utilise be, pas have."
+        feedback: >-
+          C’est le français « avoir soif ». En anglais, on « est » assoiffé : they are thirsty.
       - text: is
-        feedback: "Be est le bon verbe, mais the children correspond à they : are."
+        feedback: >-
+          Be, c’est le bon verbe. Mais les enfants sont plusieurs : the children are.
 
   - id: possess
     type: explanation
-    text: Pour ce que l’on possède et pour sa famille, on utilise have, ou has avec he, she et it. On entend aussi I’ve got, surtout au Royaume-Uni.
+    text: >-
+      Pour ce que vous possédez et pour la famille, have revient, et devient has avec he, she et it.
+      Au Royaume-Uni surtout, on entend aussi I’ve got.
     examples:
       - text: I have a car.
         translation: J’ai une voiture.
@@ -59,9 +69,11 @@ steps:
     translation: Mon voisin a une fille.
     options:
       - text: have
-        feedback: "My neighbour correspond à he ou she : have devient has."
+        feedback: >-
+          Votre voisin, c’est he, et have devient has : my neighbour has.
       - text: has
         correct: true
-        feedback: Pour la famille, on utilise have, qui devient has avec he ou she.
+        feedback: Pour la famille, c’est have, qui devient has avec he ou she.
       - text: is
-        feedback: Is voudrait dire que votre voisin est la fille de quelqu’un. Pour la famille, on utilise has.
+        feedback: >-
+          Vous dites que votre voisin est la fille de quelqu’un. Il en a une : he has a daughter.

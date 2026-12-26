@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: third-person
     type: explanation
-    text: Le présent simple sert à parler de sa vie et de ses habitudes. Avec I, you, we et they, le verbe ne change pas. Avec he, she et it, il prend -s.
+    text: >-
+      Pour parler de votre vie et de vos habitudes, prenez le présent simple. Le verbe ne change
+      presque jamais. Seule exception : avec he, she et it, il prend un -s.
     examples:
       - text: I live in Nantes.
         translation: J’habite à Nantes.
@@ -22,12 +24,14 @@ steps:
     translation: Ma mère travaille dans un hôpital.
     options:
       - text: work
-        feedback: "My mother correspond à she : le verbe prend -s."
+        feedback: >-
+          Votre mère, c’est she, et le verbe prend un -s : my mother works.
       - text: is work
-        feedback: "Is et work ne vont pas ensemble. Le présent simple suffit : works."
+        feedback: >-
+          Is est de trop. Le verbe suffit : my mother works.
       - text: works
         correct: true
-        feedback: "My mother correspond à she : le verbe prend -s."
+        feedback: Votre mère, c’est she, donc un -s.
 
   - id: parents-live
     type: gap-choice
@@ -37,15 +41,21 @@ steps:
     options:
       - text: live
         correct: true
-        feedback: "My parents correspond à they : le verbe ne change pas."
+        feedback: >-
+          Vos parents, c’est they : le verbe reste tout simple.
       - text: lives
-        feedback: Le -s d’un verbe n’est pas un pluriel. Il va avec he, she et it, pas avec they.
+        feedback: >-
+          Ce -s a l’air d’un pluriel, mais c’est l’inverse : il va avec he, she et it. Vos parents,
+          c’est they : my parents live.
       - text: are live
-        feedback: "Are et live ne vont pas ensemble. Le présent simple suffit : live."
+        feedback: >-
+          Are est de trop. Le verbe suffit : my parents live.
 
   - id: spelling
     type: explanation
-    text: "Après -s, -sh, -ch, -x, et souvent après -o, on ajoute -es : watch devient watches, do devient does. Après une consonne, -y devient -ies : study devient studies."
+    text: >-
+      Parfois, le -s devient -es : après -s, -sh, -ch, -x, et souvent -o. Watch donne watches, do
+      donne does. Et après une consonne, le -y se change en -ies : study, studies.
     examples:
       - text: She studies law.
         translation: Elle étudie le droit.
@@ -57,9 +67,11 @@ steps:
     translation: Mon fils va à l’école en bus.
     options:
       - text: gos
-        feedback: "Il faut bien une terminaison, mais go prend -es : goes."
+        feedback: >-
+          Vous avez pensé au -s. Mais après le o de go, c’est -es : goes.
       - text: goes
         correct: true
-        feedback: My son correspond à he, et go prend -es.
+        feedback: Votre fils, c’est he, et go prend -es.
       - text: go
-        feedback: "My son correspond à he : go devient goes."
+        feedback: >-
+          Votre fils, c’est he, et le verbe change : go devient goes.

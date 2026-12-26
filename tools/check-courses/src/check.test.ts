@@ -26,10 +26,10 @@ const cases: Case[] = [
   { name: 'unknown key', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['    translation: J’ai vu Paul hier.\n    options', '    translaton: J’ai vu Paul hier.\n    options'], expect: /clé inconnue/, at: 'translaton' },
   { name: 'missing key', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['title: Un moment terminé\n', ''], expect: /cette clé est obligatoire/ },
   { name: 'two correct options', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['      - text: have seen\n', '      - text: have seen\n        correct: true\n'], expect: /une seule option correcte, il y en a 2/ },
-  { name: 'missing feedback', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['        feedback: « See » est au présent. Hier est passé, il faut le prétérit.\n', ''], expect: /obligatoire/, at: 'text: see' },
+  { name: 'missing feedback', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['        feedback: >-\n          See est au présent. Hier, c’est passé : saw.\n', ''], expect: /obligatoire/, at: 'text: see' },
   { name: 'timeline without tense', course: 'english-fr', path: 'lessons/still-true.yaml', edit: ['        tense: present\n', ''], expect: /a besoin de tense/, at: 'text: live' },
   { name: 'colon without quotes', course: 'english-fr', path: 'lessons/still-true.yaml', edit: ['context: "On vous demande où vous habitez. Vous répondez :"', 'context: On vous demande où vous habitez. Vous répondez :'], expect: /deux-points/, at: 'Vous répondez :' },
-  { name: 'text cut by #', course: 'english-fr', path: 'lessons/since-or-for.yaml', edit: ['Lundi est le point de départ. On utilise since.', 'Lundi est le point de départ. Exercice #1.'], expect: /coupé au signe #/, at: 'Exercice #1' },
+  { name: 'text cut by #', course: 'english-fr', path: 'lessons/still-true.yaml', edit: ['Vous y habitez encore.', 'Exercice #1.'], expect: /coupé au signe #/, at: 'Exercice #1' },
   { name: 'lesson file missing', course: 'english-fr', path: 'course.yaml', edit: ['[past-and-now, still-true]', '[past-and-now, still-tru]'], expect: /lessons\/still-tru\.yaml n’existe pas/, at: 'still-tru' },
   { name: 'lesson in two skills', course: 'english-fr', path: 'course.yaml', edit: ['[since-or-for, how-long-ago]', '[since-or-for, how-long-ago, still-true]'], expect: /still-true est déjà dans une notion/, at: 'how-long-ago, still-true' },
   { name: 'lesson without skill', course: 'english-fr', path: 'course.yaml', edit: ['[past-and-now, still-true]', '[past-and-now]'], expect: /aucune notion/ },
@@ -54,7 +54,7 @@ const cases: Case[] = [
   { name: 'not a mate', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['      - play: e3e8', '      - play: e3e5'], expect: /De5 ne force pas le mat en 2/ },
   { name: 'several mates', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['6k1/5ppp/8/8/8/8/r4PPP/4R1K1', '6k1/5ppp/8/8/8/3R4/r4PPP/4R1K1'], expect: /d’autres coups matent aussi : Td8#/ },
   { name: 'better move available', course: 'chess-fr', path: 'lessons/free-piece.yaml', edit: ['      - play: d1g4', '      - play: b3f7'], expect: /le moteur préfère Dxg4 à Fxf7\+/ },
-  { name: 'missing reply', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['        reply: d8e8\n        after: La tour noire a quitté d8. En e8, aucune pièce noire ne la protège.\n', ''], expect: /il manque reply/ },
+  { name: 'missing reply', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['        reply: d8e8\n        after: La tour noire a dû quitter d8. En e8, personne ne la protège.\n', ''], expect: /il manque reply/ },
 ]
 
 for (const [id, files] of Object.entries(originals))

@@ -8,7 +8,10 @@ reviewers: []
 steps:
   - id: time-words
     type: explanation
-    text: At va avec l’heure. On va avec un jour ou une date. In va avec un mois, une année ou une partie de la journée, mais on dit at night.
+    text: >-
+      At pour l’heure. On pour un jour ou une date. In pour ce qui dure plus longtemps, un mois ou
+      une année, et aussi pour les moments de la journée : in the morning. Une seule exception à
+      retenir ici : at night.
     examples:
       - text: The shop closes at six.
         translation: Le magasin ferme à six heures.
@@ -24,12 +27,14 @@ steps:
     translation: Le train part à 9 h 15.
     options:
       - text: in
-        feedback: In va avec un mois, une année ou une partie de la journée. Pour l’heure, on dit at.
+        feedback: >-
+          In, c’est pour un mois, une année ou un moment de la journée. Avec l’heure : at 9.15.
       - text: at
         correct: true
-        feedback: Pour l’heure, on utilise at.
+        feedback: Avec l’heure, c’est at.
       - text: on
-        feedback: On va avec un jour ou une date. Pour l’heure, on dit at.
+        feedback: >-
+          On, c’est pour un jour ou une date. Avec l’heure : at 9.15.
 
   - id: arrive-friday
     type: gap-choice
@@ -39,11 +44,13 @@ steps:
     options:
       - text: on
         correct: true
-        feedback: Pour un jour, on utilise on. Le français ne met rien.
+        feedback: En français, « nous arrivons vendredi » se dit sans rien. En anglais, il faut on.
       - text: at
-        feedback: At va avec l’heure. Pour un jour, on dit on.
+        feedback: >-
+          At, c’est pour l’heure. Avec un jour : on Friday.
       - text: in
-        feedback: In va avec un mois ou une année. Pour un jour, on dit on.
+        feedback: >-
+          In, c’est pour un mois ou une année. Avec un jour : on Friday.
 
   - id: open-morning
     type: gap-choice
@@ -52,9 +59,11 @@ steps:
     translation: La banque est ouverte le matin.
     options:
       - text: at
-        feedback: On dit at night, mais in the morning.
+        feedback: At night, oui, mais in the morning.
       - text: on
-        feedback: On va avec un jour, comme on Monday. Pour une partie de la journée, on dit in.
+        feedback: >-
+          On, c’est pour un jour : on Monday. Pour un moment de la journée : in the morning.
       - text: in
         correct: true
-        feedback: "On dit in the morning. Mais avec un jour, on dit on : on Friday morning."
+        feedback: >-
+          In the morning. Mais si vous précisez le jour, c’est on qui gagne : on Friday morning.

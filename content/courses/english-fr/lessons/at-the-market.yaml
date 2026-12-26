@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: market-words
     type: explanation
-    text: A kilo of veut dire « un kilo de ». Pour un prix, a kilo veut dire « le kilo », et each « pièce ».
+    text: >-
+      Au marché, « un kilo de », c’est a kilo of. Sur les prix, a kilo veut dire « le kilo », et
+      each « la pièce ».
     examples:
       - text: The pears are £3 a kilo.
         translation: Les poires sont à 3 livres le kilo.
@@ -25,24 +27,27 @@ steps:
       - prompt: Demandez le prix des pommes.
         options:
           - text: Hello! How much is the apples?
-            feedback: "The apples est un pluriel : is devient are."
+            feedback: >-
+              Il y a plusieurs pommes : how much are the apples?
           - text: Hello! How many are the apples?
-            feedback: How many sert à compter. Pour un prix, on dit how much.
+            feedback: How many demande combien il y en a. Pour le prix, c’est how much.
           - text: Hello! How much are the apples?
             correct: true
-            feedback: "How much demande un prix, et the apples est un pluriel : are."
+            feedback: How much pour le prix, et are parce qu’il y a plusieurs pommes.
       - speaker: Marchand
         text: The red ones are £2 a kilo, and the green ones are £3.
         translation: Les rouges sont à 2 livres le kilo, et les vertes à 3 livres.
       - prompt: Demandez un kilo de pommes rouges.
         options:
           - text: A kilo of the reds ones, please.
-            feedback: "L’adjectif ne prend jamais de -s : the red ones."
+            feedback: >-
+              En anglais, un adjectif ne prend jamais de -s : the red ones.
           - text: A kilo of the red ones, please.
             correct: true
-            feedback: Ones remplace apples, et red reste sans -s.
+            feedback: Ones remplace apples et prend le -s. Red n’en prend jamais.
           - text: A kilo the red ones, please.
-            feedback: « Un kilo de » se dit a kilo of.
+            feedback: >-
+              Il manque of : a kilo of the red ones.
       - speaker: Marchand
         text: Here you are. Anything else?
         translation: Voilà. Et avec ceci ?
@@ -50,23 +55,27 @@ steps:
         options:
           - text: Yes, how much are those melons?
             correct: true
-            feedback: "Les melons sont plus loin, et melons est un pluriel : those."
+            feedback: >-
+              Ils sont plus loin et il y en a plusieurs : those.
           - text: Yes, how much are that melons?
-            feedback: "Melons est un pluriel : that devient those."
+            feedback: That montre une seule chose. Pour plusieurs melons, c’est those.
           - text: Yes, how much are this melons?
-            feedback: This va avec un singulier, tout proche. Ici, on dit those.
+            feedback: >-
+              This montre une seule chose, tout près. Ici, il y a plusieurs melons, et ils sont plus
+              loin : those.
       - speaker: Marchand
         text: They’re £2 each.
         translation: Ils sont à 2 livres pièce.
       - prompt: Demandez-en un seul, et dites que c’est tout.
         options:
           - text: Just one, please. It’s all, thanks.
-            feedback: C’est une traduction mot à mot. Pour terminer une commande, on dit that’s all.
+            feedback: « C’est tout » ne se dit pas it’s all ici. Pour finir une commande, c’est that’s all.
           - text: Just ones, please. That’s all, thanks.
-            feedback: "Vous voulez un seul melon : one, sans -s."
+            feedback: >-
+              Vous n’en voulez qu’un : just one, sans -s.
           - text: Just one, please. That’s all, thanks.
             correct: true
-            feedback: Just one veut dire « un seul », et that’s all « c’est tout ».
+            feedback: Just one, puis that’s all pour finir.
       - speaker: Marchand
         text: That’s £4, please.
         translation: Cela fait 4 livres, s’il vous plaît.

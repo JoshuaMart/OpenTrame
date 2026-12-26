@@ -8,7 +8,10 @@ reviewers: []
 steps:
   - id: count-or-not
     type: explanation
-    text: Many va avec un nom pluriel, qu’on peut compter. Much va avec un nom qu’on ne compte pas à l’unité, comme time ou milk. On les emploie surtout dans les négations et les questions. Dans une phrase affirmative, on dit plutôt a lot of, dans les deux cas.
+    text: >-
+      Question à se poser : est-ce que je peux les compter ? Si oui, many : many bottles. Sinon,
+      much : much milk. On les entend surtout dans les questions et les négations. Pour affirmer, on
+      préfère a lot of, qui marche partout.
     examples:
       - text: We have a lot of bags.
         translation: Nous avons beaucoup de sacs.
@@ -22,12 +25,15 @@ steps:
     translation: Je n’ai pas beaucoup d’argent.
     options:
       - text: many
-        feedback: "Many va avec un pluriel. On ne dit pas « one money, two moneys » : much."
+        feedback: >-
+          L’argent ne se compte pas à la pièce en anglais : on ne dit pas « one money, two moneys ».
+          Donc much.
       - text: much
         correct: true
-        feedback: "Money ne se compte pas en anglais : much."
+        feedback: Money ne se compte pas à la pièce, donc much.
       - text: a lot
-        feedback: "Devant un nom, il manque of : a lot of money."
+        feedback: >-
+          Presque. Devant un nom, il manque of : a lot of money.
 
   - id: not-many-shops
     type: gap-choice
@@ -37,15 +43,20 @@ steps:
     options:
       - text: many
         correct: true
-        feedback: "Shops est un pluriel : many."
+        feedback: >-
+          Des magasins, on peut les compter : many.
       - text: much
-        feedback: "Shops est un pluriel, on peut les compter : many."
+        feedback: >-
+          Des magasins, on peut les compter : many shops.
       - text: many of
-        feedback: « Beaucoup de magasins » se dit many shops, sans of.
+        feedback: >-
+          On dit « beaucoup de magasins », mais l’anglais se passe du « de » : many shops.
 
   - id: how-many-much
     type: explanation
-    text: « Combien de » se dit how many devant un pluriel, et how much devant un nom qu’on ne compte pas. How much sert aussi à demander un prix. Le verbe be s’accorde alors avec ce qu’on achète.
+    text: >-
+      Même question pour « combien de » : how many si on peut compter, how much sinon. How much sert
+      aussi à demander un prix, et be s’accorde alors avec ce que vous achetez.
     examples:
       - text: How much milk do you want?
         translation: Combien de lait voulez-vous ?
@@ -59,12 +70,14 @@ steps:
     translation: De combien de bouteilles avez-vous besoin ?
     options:
       - text: How much
-        feedback: "Bottles est un pluriel, on peut les compter : how many."
+        feedback: >-
+          Des bouteilles, on peut les compter : how many.
       - text: How many of
-        feedback: How many se place juste devant bottles, sans of.
+        feedback: >-
+          On dit « combien de bouteilles », mais l’anglais se passe du « de » : how many bottles.
       - text: How many
         correct: true
-        feedback: "Bottles est un pluriel : how many."
+        feedback: Des bouteilles, on peut les compter, donc how many.
 
   - id: price-of-shoes
     type: gap-choice
@@ -73,9 +86,11 @@ steps:
     translation: Combien coûtent les chaussures ?
     options:
       - text: is
-        feedback: "The shoes est un pluriel : is devient are."
+        feedback: >-
+          The shoes, c’est un pluriel, donc is devient are : how much are the shoes?
       - text: are
         correct: true
-        feedback: "The shoes est un pluriel : are."
+        feedback: The shoes, c’est un pluriel, donc are.
       - text: do
-        feedback: "Do demande un autre verbe : how much do the shoes cost? Ici, on utilise are."
+        feedback: >-
+          Avec do, il faut un autre verbe : how much do the shoes cost? Ici, c’est are.

@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: meet-words
     type: explanation
-    text: Free veut dire ici « libre », « disponible ». Meet veut dire « se retrouver », et bring « apporter ».
+    text: >-
+      Trois mots pour s’organiser : free, « disponible », meet, « se retrouver », et bring, «
+      apporter ».
     examples:
       - text: Are you free tomorrow evening?
         translation: Vous êtes libre demain soir ?
@@ -26,47 +28,53 @@ steps:
         options:
           - text: Yes, I am. What time will it finish?
             correct: true
-            feedback: Will passe devant it, et finish reste à sa forme de base. On peut aussi dire what time does it finish?
+            feedback: Will passe devant it, et finish ne bouge pas. What time does it finish? marche aussi.
           - text: Yes, I am. What time it will finish?
-            feedback: "Dans une question, will passe devant it : will it finish."
+            feedback: >-
+              Dans une question, will passe devant it : what time will it finish?
           - text: Yes, I am. What time will it finishes?
-            feedback: Après will, le verbe ne prend jamais de -s.
+            feedback: >-
+              Après will, le verbe ne prend jamais de -s : will it finish.
       - speaker: Liam
         text: At about six. But I think it’ll be cold.
         translation: Vers six heures. Mais je pense qu’il fera froid.
       - prompt: Dites que vous apporterez du café chaud.
         options:
           - text: No problem. I bring some hot coffee.
-            feedback: "Vous le décidez maintenant : I’ll bring, pas le présent simple."
+            feedback: >-
+              Vous venez d’y penser, vous le proposez : I’ll bring.
           - text: No problem. I’ll bring some coffee hot.
-            feedback: "L’adjectif se place avant le nom : hot coffee."
+            feedback: >-
+              L’adjectif passe devant : hot coffee.
           - text: No problem. I’ll bring some hot coffee.
             correct: true
-            feedback: "Vous le décidez maintenant : I’ll, puis le verbe."
+            feedback: I’ll bring, parce que vous venez d’y penser.
       - speaker: Liam
         text: Great! Where can we meet?
         translation: Super ! On peut se retrouver où ?
       - prompt: Proposez l’arrêt de bus.
         options:
           - text: Let’s to meet at the bus stop.
-            feedback: Après let’s, le verbe n’a pas de to.
+            feedback: >-
+              Pas de to après let’s : let’s meet.
           - text: Let’s meet at the bus stop.
             correct: true
-            feedback: "Let’s sert à proposer, et un arrêt est un point précis : at."
+            feedback: Let’s pour proposer, at parce que l’arrêt est un endroit précis.
           - text: Let’s meet to the bus stop.
-            feedback: To va avec un verbe comme go. Pour le lieu où l’on se retrouve, on dit at.
+            feedback: To va avec go, quand on se déplace. Pour un rendez-vous, c’est at the bus stop.
       - speaker: Liam
         text: OK. At half past two?
         translation: D’accord. À deux heures et demie ?
       - prompt: Acceptez, et promettez de ne pas être en retard.
         options:
           - text: Perfect. I don’t will be late!
-            feedback: Will ne s’emploie pas avec don’t. Sa négation est won’t.
+            feedback: Will se débrouille sans don’t. Pour dire non, c’est won’t.
           - text: Perfect. I won’t late!
-            feedback: "Late est un adjectif : il manque le verbe be."
+            feedback: >-
+              Il manque le verbe. Late est un adjectif, il lui faut be : I won’t be late.
           - text: Perfect. I won’t be late!
             correct: true
-            feedback: Won’t est la négation de will, et be reste à sa forme de base.
+            feedback: Won’t pour la négation, be pour late. C’est promis.
       - speaker: Liam
         text: See you on Sunday!
         translation: À dimanche !

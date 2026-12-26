@@ -9,8 +9,8 @@ steps:
   - id: french-present
     type: explanation
     text: >-
-      Pour dire depuis quand ou depuis combien de temps une situation dure,
-      l’anglais utilise le present perfect, alors que le français utilise le présent.
+      « J’habite ici depuis 2019 » : le français met le présent. L’anglais voit une situation qui a
+      commencé avant et qui dure encore. Il prend le present perfect : I have lived here since 2019.
     examples:
       - text: I have known Paul since 2015.
         translation: Je connais Paul depuis 2015.
@@ -27,17 +27,16 @@ steps:
       - text: live
         tense: present
         feedback: >-
-          En français, on dit « j’habite à Lyon depuis 2019 », au présent.
-          En anglais, pour dire depuis quand une situation dure, on utilise have et le participe passé.
+          On dit « j’habite », au présent. En anglais, quand on précise depuis quand, il faut have :
+          I have lived.
       - text: have lived
         correct: true
         tense: perfect
-        feedback: « Have lived » relie 2019 à aujourd’hui. Vous y habitez toujours.
+        feedback: Have lived relie 2019 à aujourd’hui. Vous y habitez encore.
       - text: lived
         tense: past
         feedback: >-
-          « I lived in Lyon » décrit une période terminée. Or « since 2019 » va de 2019 à maintenant,
-          et « j’habite » montre que vous y êtes toujours.
+          I lived, c’est fini, vous avez déménagé. Or vous y êtes encore : I have lived.
 
   - id: worked-for-ten-years
     type: gap-choice
@@ -51,14 +50,14 @@ steps:
       - text: works
         tense: present
         feedback: >-
-          « She works here » est correct sans durée. Mais pour dire depuis combien de temps,
-          l’anglais utilise has et le participe passé.
+          She works here se dit très bien tout seul. Mais dès qu’on ajoute la durée, il faut has :
+          she has worked.
       - text: worked
         tense: past
         feedback: >-
-          « She worked here for ten years » est correct, mais veut dire qu’elle n’y travaille plus.
-          Ici, elle travaille toujours là.
+          Avec she worked, elle est partie. Or elle travaille encore avec vous : she has worked.
       - text: has worked
         correct: true
         tense: perfect
-        feedback: « Has worked » relie le début, il y a dix ans, à aujourd’hui. Elle est toujours là.
+        feedback: >-
+          Dix ans, et elle est encore là : has worked.

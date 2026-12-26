@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: between
     type: explanation
-    text: Quand le verbe a un auxiliaire, comme have, can ou will, l’adverbe se place en général entre les deux.
+    text: >-
+      Quand il y a deux verbes, comme have been, can call ou will forget, le petit mot se met en
+      général entre les deux.
     examples:
       - text: I have never seen snow.
         translation: Je n’ai jamais vu la neige.
@@ -22,12 +24,15 @@ steps:
     translation: Nous ne sommes jamais allés en Écosse.
     options:
       - text: haven’t never been to
-        feedback: Never est déjà négatif. En anglais standard, on dit have never, sans not.
+        feedback: >-
+          Never est déjà négatif : avec haven’t, cela fait une négation de trop. On dit we have
+          never been to.
       - text: have never been to
         correct: true
-        feedback: Never se place entre have et been.
+        feedback: Never se glisse entre have et been.
       - text: have been never to
-        feedback: Never se place entre have et been, pas après les deux.
+        feedback: >-
+          Never doit se glisser entre have et been : we have never been to.
 
   - id: always-call
     type: gap-choice
@@ -37,11 +42,13 @@ steps:
     options:
       - text: can always call
         correct: true
-        feedback: Always se place entre can et call.
+        feedback: Always se glisse entre can et call.
       - text: can call always
-        feedback: Cet ordre sépare call de me. Always se place juste après can.
+        feedback: >-
+          Always s’est mis entre call et me. Sa place est juste après can : you can always call me.
       - text: can always to call
-        feedback: La place d’always est juste, mais le verbe qui suit can n’a pas de to.
+        feedback: >-
+          Always est bien placé. Mais pas de to après can : you can always call me.
 
   - id: never-forget
     type: gap-choice
@@ -50,9 +57,12 @@ steps:
     translation: Je n’oublierai jamais ce jour.
     options:
       - text: will forget never
-        feedback: Never se place entre will et forget, pas après les deux.
+        feedback: >-
+          Never doit se glisser entre will et forget : I will never forget.
       - text: will never forget
         correct: true
-        feedback: Never se place entre will et forget.
+        feedback: Never se glisse entre will et forget.
       - text: won’t never forget
-        feedback: Never est déjà négatif. En anglais standard, on dit will never, sans not.
+        feedback: >-
+          Never est déjà négatif : avec won’t, cela fait une négation de trop. On dit I will never
+          forget.

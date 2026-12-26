@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: same-form
     type: explanation
-    text: "Hard, fast et late sont à la fois adjectifs et adverbes, sans -ly. Hardly et lately existent, mais ont un autre sens : « à peine » et « ces derniers temps »."
+    text: >-
+      Hard, fast et late servent d’adjectifs et d’adverbes, sans rien ajouter. Attention, hardly et
+      lately existent aussi, mais ils disent autre chose : « à peine » et « ces derniers temps ».
     examples:
       - text: He works hard.
         translation: Il travaille dur.
@@ -22,12 +24,16 @@ steps:
     translation: Elle travaille dur pour payer ses études.
     options:
       - text: hardly
-        feedback: Hardly veut dire « à peine », presque le contraire. Pour « dur », l’adverbe est hard.
+        feedback: >-
+          Hardly, c’est « à peine ». Vous venez de dire qu’elle ne travaille presque pas ! « Dur »,
+          c’est hard.
       - text: hard
         correct: true
-        feedback: Hard est aussi un adverbe, sans -ly.
+        feedback: Hard ne change pas, même quand il décrit une action.
       - text: strongly
-        feedback: Strongly veut dire « fortement », comme dans « strongly recommend ». Pour un travail, on dit work hard.
+        feedback: >-
+          Strongly va avec d’autres verbes, comme « strongly recommend ». Pour travailler dur, on
+          dit work hard.
 
   - id: arrived-late
     type: gap-choice
@@ -37,11 +43,12 @@ steps:
     options:
       - text: late
         correct: true
-        feedback: Late est aussi un adverbe, sans -ly.
+        feedback: Late ne change pas, même quand il décrit une action.
       - text: lately
-        feedback: Lately veut dire « ces derniers temps ». Pour « en retard », l’adverbe est late.
+        feedback: Lately, c’est « ces derniers temps ». « En retard », c’est late.
       - text: in late
-        feedback: « En » ne se traduit pas ici. Late suffit.
+        feedback: >-
+          Le « en » de « en retard » disparaît : late suffit.
 
   - id: hardly-know
     type: gap-choice
@@ -50,9 +57,11 @@ steps:
     translation: Je le connais à peine.
     options:
       - text: know hardly
-        feedback: Hardly est le bon mot, mais il se place avant le verbe.
+        feedback: >-
+          Hardly, oui, mais devant le verbe : I hardly know him.
       - text: hard know
-        feedback: Hard veut dire « dur ». Pour « à peine », on utilise hardly.
+        feedback: Hard, c’est « dur ». « À peine », c’est hardly.
       - text: hardly know
         correct: true
-        feedback: Hardly veut dire « à peine » et se place avant le verbe.
+        feedback: >-
+          Hardly devant le verbe : vous le connaissez à peine.

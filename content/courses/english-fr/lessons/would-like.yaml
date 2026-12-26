@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: polite-want
     type: explanation
-    text: Would like veut dire « voudrais ». C’est plus poli que want, « veux ». On le fait suivre d’un nom, ou de to et d’un verbe. À l’oral, I would devient souvent I’d.
+    text: >-
+      Want, c’est « je veux ». Would like, c’est « je voudrais », et cela passe toujours mieux.
+      Mettez un nom derrière, ou to et un verbe. À l’oral, I would devient souvent I’d.
     examples:
       - text: I would like a sandwich, please.
         translation: Je voudrais un sandwich, s’il vous plaît.
@@ -22,12 +24,13 @@ steps:
     translation: Je voudrais un thé, s’il vous plaît.
     options:
       - text: like
-        feedback: I like veut dire « j’aime ». Pour demander quelque chose, on dit I would like.
+        feedback: >-
+          I like, c’est « j’aime ». Pour en demander un : I would like a tea.
       - text: would like
         correct: true
-        feedback: Would like est la façon polie de demander quelque chose.
+        feedback: Would like, la façon polie de demander quelque chose.
       - text: would want
-        feedback: Cela ressemble à « je voudrais », mais would want ne sert pas à commander. On dit would like.
+        feedback: On pense à « je voudrais », mais would want ne sert pas à commander. On dit I would like.
 
   - id: like-to-sit
     type: gap-choice
@@ -37,15 +40,19 @@ steps:
     options:
       - text: to sit
         correct: true
-        feedback: Après would like, on met to et le verbe.
+        feedback: Would like to, puis le verbe.
       - text: sit
-        feedback: Il manque to entre would like et le verbe.
+        feedback: >-
+          Il manque un petit to : we would like to sit.
       - text: sitting
-        feedback: "La forme en -ing s’emploie après like seul : « I like sitting outside ». Après would like, on met to et le verbe."
+        feedback: >-
+          Le -ing va avec like tout seul : « I like sitting outside ». Avec would like : to sit.
 
   - id: question
     type: explanation
-    text: Dans une question, would passe avant la personne. C’est aussi la façon polie de proposer quelque chose.
+    text: >-
+      Dans une question, would passe devant la personne. Et c’est parfait pour proposer quelque
+      chose à un invité.
     examples:
       - text: Would you like a dessert?
         translation: Voulez-vous un dessert ?
@@ -58,9 +65,12 @@ steps:
     translation: Que voulez-vous boire ?
     options:
       - text: do you like
-        feedback: Do you like demande ce que la personne aime en général. Pour proposer, on dit would you like.
+        feedback: >-
+          Vous lui demandez ce qu’il aime en général. Pour lui proposer un verre : what would you
+          like?
       - text: you would like
-        feedback: Dans une question, would passe avant you.
+        feedback: >-
+          Dans une question, would passe devant you : what would you like?
       - text: would you like
         correct: true
-        feedback: Would passe avant you, et la question sert à proposer.
+        feedback: Would passe devant you, et votre invité n’a plus qu’à choisir.

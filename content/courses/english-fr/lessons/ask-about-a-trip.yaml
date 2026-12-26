@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: trip-words
     type: explanation
-    text: Trip veut dire « voyage », et stay « loger » ou « rester ». Pour demander si c’était bien, on utilise how, puis be au passé.
+    text: >-
+      Deux mots utiles : trip, « voyage », et stay, « loger » ou « rester ». Pour demander si
+      c’était bien, how was suffit.
     examples:
       - text: How were the beaches?
         translation: C’était comment, les plages ?
@@ -22,12 +24,15 @@ steps:
       - prompt: Demandez-lui comment était son voyage.
         options:
           - text: Hi, Grace! How did your trip?
-            feedback: "Il manque un verbe après did : how did your trip go? Le plus simple est d’utiliser be : how was your trip?"
+            feedback: >-
+              Did a besoin d’un verbe derrière lui : how did your trip go? Plus simple encore : how
+              was your trip?
           - text: Hi, Grace! How was your trip?
             correct: true
-            feedback: "Your trip correspond à it : was."
+            feedback: How was, et la conversation est lancée.
           - text: Hi, Grace! How were your trip?
-            feedback: "Your trip est au singulier : was."
+            feedback: >-
+              Were va avec plusieurs choses. Grace n’a fait qu’un voyage : how was your trip?
       - speaker: Grace
         text: It was wonderful! We went to Rome.
         translation: C’était merveilleux ! Nous sommes allés à Rome.
@@ -35,35 +40,43 @@ steps:
         options:
           - text: Where did you stay?
             correct: true
-            feedback: Did passe devant you, et stay reste à sa forme de base.
+            feedback: Did passe devant you, et stay ne bouge pas.
           - text: Where did you stayed?
-            feedback: "Did porte déjà le passé : le verbe reste à sa forme de base, stay."
+            feedback: >-
+              Le passé est déjà dans did. Pas besoin de le répéter : where did you stay?
           - text: Where stayed you?
-            feedback: "On ne met pas stayed devant you. On utilise did : where did you stay?"
+            feedback: >-
+              En français, on peut inverser : « où logiez-vous ? ». En anglais, on passe par did :
+              where did you stay?
       - speaker: Grace
         text: In a small hotel near the station.
         translation: Dans un petit hôtel près de la gare.
       - prompt: Demandez s’ils ont visité le Colisée.
         options:
           - text: Were you visit the Colosseum?
-            feedback: "Were et visit ne vont pas ensemble. On utilise did : did you visit."
+            feedback: Were et visit ne vont pas ensemble. Avec un verbe comme visit, on demande did you visit.
           - text: Have you visit the Colosseum?
-            feedback: "Après have, il faudrait un participe passé. Et le voyage est terminé : on dit did you visit."
+            feedback: >-
+              Après have, il faudrait visited. Et comme le voyage est fini, on dit plutôt did you
+              visit.
           - text: Did you visit the Colosseum?
             correct: true
-            feedback: Did passe devant you, et visit reste à sa forme de base.
+            feedback: Did passe devant you, et visit ne bouge pas.
       - speaker: Grace
         text: No, we didn’t. The queue was too long!
         translation: Non. La file d’attente était trop longue !
       - prompt: Dites que vous voudriez voir ses photos.
         options:
           - text: I’d like see your photos.
-            feedback: "Entre I’d like et un verbe, il faut to : I’d like to see."
+            feedback: >-
+              Il manque un petit to : I’d like to see your photos.
           - text: I’d like to see your photos.
             correct: true
-            feedback: Après I’d like, on met to et le verbe.
+            feedback: I’d like to, puis le verbe. La formule sert tous les jours.
           - text: I’d like to see your photographers.
-            feedback: Photographer veut dire « photographe ». Une photo se dit photo.
+            feedback: >-
+              Photographer, c’est la personne qui prend les photos. Une photo, c’est tout simplement
+              a photo.
       - speaker: Grace
         text: Of course! I’ll send you some tonight.
         translation: Bien sûr ! Je vous en enverrai ce soir.

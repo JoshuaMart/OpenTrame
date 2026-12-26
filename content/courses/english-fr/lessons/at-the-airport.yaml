@@ -8,7 +8,10 @@ reviewers: []
 steps:
   - id: airport-words
     type: explanation
-    text: "Boarding pass veut dire « carte d’embarquement » et gate « porte d’embarquement ». Suitcase veut dire « valise ». Luggage veut dire « bagages » : il ne prend jamais de -s, et le verbe reste au singulier."
+    text: >-
+      À l’aéroport, vous entendrez boarding pass (la carte d’embarquement), gate (la porte) et
+      suitcase (la valise). Méfiez-vous de luggage, « bagages » : il ne prend jamais de -s, et on en
+      parle au singulier.
     examples:
       - text: Your gate is on the right.
         translation: Votre porte est à droite.
@@ -25,12 +28,13 @@ steps:
       - prompt: Tendez votre passeport.
         options:
           - text: Here is.
-            feedback: "Il manque le sujet : here it is. On dit aussi here you are."
+            feedback: >-
+              Presque : here it is. En tendant quelque chose, on dit aussi here you are.
           - text: There is.
-            feedback: There is veut dire « il y a ». En donnant quelque chose, on dit here you are.
+            feedback: There is, c’est « il y a ». En tendant quelque chose, on dit here you are.
           - text: Here you are.
             correct: true
-            feedback: On dit here you are en donnant quelque chose à quelqu’un.
+            feedback: La formule passe-partout quand on tend quelque chose.
       - speaker: Agent
         text: Thank you. How many bags do you have?
         translation: Merci. Combien de bagages avez-vous ?
@@ -38,21 +42,25 @@ steps:
         options:
           - text: One suitcase and one backpack.
             correct: true
-            feedback: Suitcase veut dire « valise », et backpack « sac à dos ».
+            feedback: Suitcase pour la valise, backpack pour le sac à dos.
           - text: One suitcase and one sack.
-            feedback: Sack désigne un grand sac en toile ou en papier, pour des pommes de terre par exemple. Un sac à dos se dit backpack, ou rucksack au Royaume-Uni.
+            feedback: >-
+              Un sack est un grand sac en toile ou en papier, celui des pommes de terre. Un sac à
+              dos, c’est a backpack, ou a rucksack au Royaume-Uni.
           - text: One valise and one backpack.
-            feedback: Valise ne s’emploie presque plus en anglais. On dit suitcase.
+            feedback: Le mot valise existe en anglais, mais presque plus personne ne le dit. Prenez suitcase.
       - speaker: Agent
         text: You have to check in the suitcase. You can keep the backpack with you.
         translation: Vous devez enregistrer la valise. Vous pouvez garder le sac à dos avec vous.
       - prompt: Demandez quelle est la porte d’embarquement.
         options:
           - text: Which door is it?
-            feedback: Door désigne la porte d’une pièce, d’une maison ou d’une voiture. Pour l’embarquement, on dit gate.
+            feedback: >-
+              A door, c’est la porte d’une pièce, d’une maison ou d’une voiture. Pour embarquer, on
+              cherche the gate.
           - text: Which gate is it?
             correct: true
-            feedback: Gate veut dire « porte d’embarquement ».
+            feedback: À l’aéroport, la porte, c’est the gate.
           - text: Which gate it is?
             feedback: "Dans une question, is passe devant it : which gate is it?"
       - speaker: Agent
@@ -61,12 +69,15 @@ steps:
       - prompt: Demandez s’il y a un café près de la porte.
         options:
           - text: Is there a coffee near the gate?
-            feedback: Coffee désigne surtout la boisson. L’endroit se dit café ou coffee shop.
+            feedback: >-
+              Coffee, c’est surtout ce qu’il y a dans la tasse. L’endroit, c’est a café ou a coffee
+              shop.
           - text: Are there a café near the gate?
-            feedback: "A café est un singulier : is there."
+            feedback: >-
+              Vous cherchez un seul café : is there.
           - text: Is there a café near the gate?
             correct: true
-            feedback: Is there demande s’il y a quelque chose, et café désigne l’endroit.
+            feedback: Is there pour « est-ce qu’il y a », et café pour l’endroit.
       - speaker: Agent
         text: Yes, there are two. Have a good flight!
         translation: Oui, il y en a deux. Bon vol !

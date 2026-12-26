@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: near-far
     type: explanation
-    text: This montre une chose proche, et that une chose plus éloignée. Au pluriel, this devient these, et that devient those.
+    text: >-
+      Ce que vous pouvez toucher, c’est this. Ce qui est plus loin, c’est that. S’il y en a
+      plusieurs, this devient these, et that devient those.
     examples:
       - text: This bag is nice.
         translation: Ce sac est joli.
@@ -23,12 +25,15 @@ steps:
     translation: J’aime bien cette veste.
     options:
       - text: these
-        feedback: "These va avec un pluriel. Jacket est au singulier : this."
+        feedback: >-
+          These, c’est pour plusieurs choses. Une seule veste : this jacket.
       - text: this
         correct: true
-        feedback: "La veste est toute proche, et jacket est au singulier : this."
+        feedback: >-
+          Une seule veste, dans vos mains : this.
       - text: those
-        feedback: "Those montre plusieurs choses éloignées. Vous tenez une seule veste : this."
+        feedback: >-
+          Those, c’est pour plusieurs choses, plus loin. Vous tenez une seule veste : this.
 
   - id: shoes-over-there
     type: gap-choice
@@ -39,15 +44,21 @@ steps:
     options:
       - text: those
         correct: true
-        feedback: "Shoes est un pluriel, et les chaussures sont loin : those."
+        feedback: >-
+          Plusieurs chaussures, et loin de vous : those.
       - text: that
-        feedback: "Les chaussures sont loin, mais shoes est un pluriel : that devient those."
+        feedback: >-
+          Elles sont loin, c’est vrai. Mais elles sont plusieurs : that devient those.
       - text: this
-        feedback: This montre une seule chose, toute proche. Ici, on dit those.
+        feedback: >-
+          This, c’est pour une seule chose, tout près. Ici, il y a plusieurs chaussures, et elles
+          sont loin : those.
 
   - id: one-ones
     type: explanation
-    text: Pour ne pas répéter un nom qu’on peut compter, on le remplace par one, ou par ones au pluriel. This one veut dire « celui-ci » ou « celle-ci ».
+    text: >-
+      Pour ne pas répéter le nom d’une chose qu’on peut compter, dites one, ou ones s’il y en a
+      plusieurs. This one, c’est « celui-ci » ou « celle-ci ».
     examples:
       - text: This one is nice.
         translation: Celui-ci est joli.
@@ -62,12 +73,14 @@ steps:
     translation: Combien coûte celui-là ?
     options:
       - text: the that one
-        feedback: On ne met pas the devant that.
+        feedback: >-
+          That montre déjà le sac, the est de trop : that one.
       - text: that ones
-        feedback: "Vous montrez un seul sac : one, sans -s."
+        feedback: Un seul sac, donc one, sans -s.
       - text: that one
         correct: true
-        feedback: That one montre un seul objet, plus éloigné.
+        feedback: >-
+          Un seul sac, un peu plus loin : that one.
 
   - id: blue-shoes
     type: gap-choice
@@ -77,9 +90,9 @@ steps:
     translation: Les bleues sont trop petites.
     options:
       - text: one
-        feedback: "One remplace un singulier. Ici, on parle de chaussures : ones."
+        feedback: One, c’est pour une seule chose. Des chaussures, c’est ones.
       - text: ones
         correct: true
-        feedback: Ones remplace shoes, un pluriel.
+        feedback: Des chaussures, donc ones.
       - text: them
-        feedback: Them ne s’emploie pas après un adjectif. Pour ne pas répéter shoes, on dit ones.
+        feedback: Them ne va pas après un adjectif. Pour ne pas répéter shoes, dites ones.

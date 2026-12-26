@@ -65,6 +65,20 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 - `targetLanguage` est la langue étudiée. Elle sert à la prononciation et aux lecteurs d’écran.
 - **Un contrôle réussi ne dit pas que les explications sont vraies.** Seule la relecture le dit.
 
+## Écrire les textes
+
+**Décidé** (D28), d’après le guide [humanizer](https://github.com/blader/humanizer). Lire à voix haute : si personne ne le dirait à un ami, récrire.
+
+- Dire « vous » et partir de la situation : « Vous venez de dire que vous êtes un chien » plutôt que « *be* exprime l’identité ».
+- Une mauvaise réponse reçoit la bonne et sa raison. Une bonne réponse n’a pas besoin d’un cours.
+- Pas de terme de grammaire sans nécessité, pas de formule répétée d’une option à l’autre, pas de chute ni de maxime, pas de moquerie.
+- Garder les nuances : « en général », « au Royaume-Uni », « presque ». Un texte plus vivant ne doit pas devenir faux.
+- Éviter le « on » français près du *on* anglais, et un masculin qui suppose le genre de l’apprenant.
+- **Ne jamais récrire le texte d’une option pour le style** : les réponses enregistrées et les réactions de `stories.ts` la retrouvent par ce texte.
+- Les espaces devant « ? », « : » et dans les guillemets restent ordinaires dans le YAML. La compilation de l’application les rend insécables.
+
+Après une réécriture, comparer chaque texte avec l’ancien. Le 26 décembre 2026, sur 842 textes, cette comparaison par une IA a trouvé une trentaine de défauts que les contrôles ne voyaient pas, dont une bonne réponse commentée « Presque ».
+
 ## Lecture du YAML
 
 Toutes les valeurs sont lues comme du texte (schéma `failsafe`), puis converties par le schéma. `no` reste un mot et `2019` reste une année, sans guillemets. Lire ces fichiers avec un autre réglage casserait des réponses d’anglais.

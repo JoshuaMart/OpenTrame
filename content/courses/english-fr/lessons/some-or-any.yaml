@@ -8,7 +8,9 @@ reviewers: []
 steps:
   - id: some-any
     type: explanation
-    text: Devant un nom pluriel ou un nom qu’on ne compte pas, some et any traduisent souvent « du », « de la » ou « des ». Some va avec les phrases affirmatives. Any va avec les négations et la plupart des questions.
+    text: >-
+      « Du », « de la », « des » : en anglais, c’est souvent some ou any. Some quand vous affirmez,
+      any quand vous dites non, et dans la plupart des questions.
     examples:
       - text: We have some bread.
         translation: Nous avons du pain.
@@ -24,12 +26,12 @@ steps:
     translation: Il n’y a pas de lait.
     options:
       - text: some
-        feedback: Some va avec les phrases affirmatives. Après une négation comme isn’t, on utilise any.
+        feedback: Some, c’est pour affirmer. Avec isn’t, il faut any.
       - text: any
         correct: true
-        feedback: "La phrase est négative : any."
+        feedback: La phrase dit non, donc any.
       - text: no
-        feedback: Isn’t est déjà négatif. On dit « there isn’t any milk » ou « there is no milk ».
+        feedback: Isn’t dit déjà non, un seul suffit. C’est « there isn’t any milk », ou « there is no milk ».
 
   - id: need-sugar
     type: gap-choice
@@ -39,15 +41,18 @@ steps:
     options:
       - text: some
         correct: true
-        feedback: "La phrase est affirmative : some."
+        feedback: Vous affirmez, donc some.
       - text: any
-        feedback: Any va avec les négations et la plupart des questions. Ici, la phrase est affirmative.
+        feedback: >-
+          Any, c’est pour les négations et la plupart des questions. Ici, vous affirmez : some.
       - text: of the
-        feedback: « Du » ne se traduit pas mot à mot. Pour une quantité non précisée, on utilise some.
+        feedback: « Du » ne se traduit pas mot à mot. Quand on ne dit pas combien, c’est some.
 
   - id: asking
     type: explanation
-    text: Dans une question, on utilise en général some pour demander à recevoir quelque chose, ou pour en proposer. Pour savoir s’il y en a, on utilise any.
+    text: >-
+      Les questions ont deux cas. Si vous demandez pour savoir, any : is there any milk? Si vous
+      demandez pour en avoir, ou si vous en proposez, on prend en général some.
     examples:
       - text: Would you like some cake?
         translation: Voulez-vous du gâteau ?
@@ -60,9 +65,11 @@ steps:
     translation: Je peux avoir de l’eau, s’il vous plaît ?
     options:
       - text: any
-        feedback: "C’est bien une question, mais vous demandez à recevoir de l’eau : on utilise some."
+        feedback: >-
+          C’est bien une question, mais vous voulez de l’eau, vous ne demandez pas s’il y en a :
+          some.
       - text: of
-        feedback: « De l’ » ne se traduit pas par of. Pour une quantité non précisée, on utilise some.
+        feedback: « De l’ » ne se traduit pas par of. Quand on ne dit pas combien, c’est some.
       - text: some
         correct: true
-        feedback: "Vous demandez à recevoir de l’eau : on utilise some."
+        feedback: Vous en voulez, donc some, même dans une question.

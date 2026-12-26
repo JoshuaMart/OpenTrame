@@ -10,7 +10,9 @@ steps:
     type: chess-explanation
     fen: 3r2k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1
     arrows: [e2e8]
-    text: "La tour d8 garde la 8e rangée. Mais vos deux tours visent la case e8, et une seule pièce noire la garde. La première tour donne échec en e8, la tour noire la prend, et votre deuxième tour reprend : c’est mat."
+    text: >-
+      La tour d8 garde la 8e rangée, mais elle est seule, et vos deux tours visent la case e8. La
+      première donne échec en e8 et la tour noire la prend. La deuxième reprend, et c’est mat.
 
   - id: black-to-mate
     # Position : Lichess, puzzle 2kYvW, licence CC0
@@ -20,18 +22,23 @@ steps:
     goal: mate
     hints:
       - Le roi blanc est enfermé derrière ses pions, sur la 1re rangée.
-      - Quelle colonne mène votre tour jusqu’à lui ?
+      - Par quelle colonne votre tour peut-elle l’atteindre ?
     moves:
       - play: d8d1
         mistakes:
           - moves: [d8d7, d8d6, d8d5, d8d4, d8d3, d8d2]
-            feedback: "Votre tour a quitté la 8e rangée. Les Blancs peuvent jouer Tc8+ : votre tour revient en d8, ils la prennent, et c’est mat."
+            feedback: >-
+              Votre tour ne garde plus la 8e rangée. Les Blancs peuvent jouer Tc8+ : votre tour
+              revient en d8, ils la prennent, et c’est mat.
           - moves: [d8c8]
             feedback: La tour blanche prend la vôtre en c8, et c’est vous qui êtes mat.
           - moves: [f7f6, f7f5, g7g6, g7g5, h7h6, h7h5]
-            feedback: Vous avez avancé un pion devant votre roi, mais vous pouviez mater tout de suite avec la tour.
-        fallback: Les pions f2, g2 et h2 enfermaient le roi blanc. Votre tour pouvait arriver sur la 1re rangée.
-    success: La tour attaque toute la 1re rangée, et les pions f2, g2 et h2 empêchent le roi de sortir.
+            feedback: >-
+              Pas besoin d’avancer un pion devant votre roi : la tour pouvait mater tout de suite.
+        fallback: >-
+          Le roi blanc était enfermé par ses pions f2, g2 et h2. Votre tour n’avait plus qu’à
+          descendre sur la 1re rangée.
+    success: Mat ! Votre tour tient toute la 1re rangée, et les pions f2, g2 et h2 bloquent leur propre roi.
 
   - id: one-shield
     # Position : Lichess, puzzle 0jfQQ, licence CC0
@@ -51,12 +58,14 @@ steps:
             feedback: "Le pion d3 et le fou b1 attaquent la case c2 : votre tour est perdue."
           - moves: [c3c6]
             feedback: Le pion b7 peut prendre votre tour.
-        fallback: Les pions f7, g7 et h7 enfermaient le roi noir. Votre tour pouvait donner échec sur la 8e rangée.
+        fallback: >-
+          Le roi noir était enfermé par ses pions f7, g7 et h7. Votre tour pouvait donner échec sur
+          la 8e rangée.
         reply: e2e8
-        after: La tour noire s’est interposée. Rien ne la protège en e8.
+        after: La tour noire est venue se mettre devant son roi, mais rien ne la protège en e8.
       - play: c8e8
-        fallback: Votre tour pouvait prendre celle de e8, que rien ne protégeait.
-    success: Seule la tour pouvait s’interposer, et rien ne la protégeait en e8.
+        fallback: La tour noire était en e8, sans protection. Votre tour pouvait la prendre.
+    success: Les Noirs n’avaient qu’une tour à mettre devant leur roi, et rien pour la protéger en e8.
 
   - id: give-the-queen
     # Position : Lichess, puzzle 2fr7g, licence CC0
@@ -66,24 +75,30 @@ steps:
     goal: mate
     hints:
       - Votre dame et votre tour sont sur la même colonne.
-      - Quelle est la seule pièce noire qui garde la case e8 ?
+      - Une seule pièce noire garde la case e8. Laquelle ?
     moves:
       - play: e5e8
         mistakes:
           - moves: [e3f3]
-            feedback: Vous prenez la dame, mais le cavalier g4 prend la vôtre. Il y avait un mat en deux coups.
+            feedback: >-
+              Vous prenez la dame, mais le cavalier g4 prend la vôtre. Vous aviez un mat en deux
+              coups.
           - moves: [e5b8]
             feedback: La tour a8 prend votre dame. En b8, elle garde toujours la 8e rangée.
           - moves: [e5g7]
-            feedback: Le roi prend votre dame, et il n’est plus enfermé derrière ses pions.
+            feedback: Le roi prend votre dame, et il en profite pour sortir de derrière ses pions.
           - moves: [e5f5]
-            feedback: La dame noire peut prendre la vôtre, sans rien donner en échange.
-        fallback: Les Noirs menaçaient de prendre en f2, puis de mater. Il fallait mater avant eux, en jouant sur la case e8.
+            feedback: La dame noire peut prendre la vôtre gratuitement.
+        fallback: >-
+          Les Noirs menaçaient de prendre en f2, puis de mater. Il fallait être plus rapide, en
+          jouant en e8.
         reply: a8e8
-        after: La seule gardienne de la 8e rangée est en e8, et rien ne la protège.
+        after: La tour noire a pris en e8. C’était la seule gardienne de la rangée, et rien ne la protège.
       - play: e3e8
         mistakes:
           - moves: [e3f3]
-            feedback: Vous prenez la dame, mais vous pouviez mater tout de suite en e8.
+            feedback: Prendre la dame est tentant, mais vous pouviez mater tout de suite en e8.
         fallback: Depuis e3, votre tour pouvait prendre en e8.
-    success: Votre dame et votre tour visaient la case e8, et une seule pièce noire la gardait. Vous avez donné la dame, puis la tour a maté.
+    success: >-
+      Votre dame et votre tour visaient la case e8, et les Noirs n’avaient qu’une tour pour la
+      garder. Vous avez donné la dame, puis votre tour a maté.

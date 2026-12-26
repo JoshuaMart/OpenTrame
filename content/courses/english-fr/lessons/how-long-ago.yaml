@@ -9,8 +9,8 @@ steps:
   - id: after-the-duration
     type: explanation
     text: >-
-      Ago se place après la durée, à l’inverse de « il y a ».
-      Il donne un moment terminé, donc le verbe est au prétérit.
+      « Il y a trois ans » devient three years ago : la durée d’abord, ago ensuite. Et comme ago dit
+      quand c’est arrivé, le verbe est au prétérit.
     examples:
       - text: I met her two years ago.
         translation: Je l’ai rencontrée il y a deux ans.
@@ -22,14 +22,14 @@ steps:
     translation: J’ai emménagé à Lyon il y a trois ans.
     options:
       - text: since
-        feedback: « Since » se place avant un point de départ, comme « since 2023 ». Ici, il faut ago.
+        feedback: Since se met devant une date, comme since 2023. Pour « il y a », c’est ago, après la durée.
       - text: ago
         correct: true
-        feedback: « Three years ago » veut dire il y a trois ans, en partant de maintenant.
+        feedback: Three years ago, « il y a trois ans », compté à partir d’aujourd’hui.
       - text: before
         feedback: >-
-          « Three years before » veut dire trois ans plus tôt, par rapport à un autre moment du passé.
-          Ici, on compte à partir de maintenant.
+          Three years before, c’est « trois ans plus tôt », dans un récit au passé. À partir
+          d’aujourd’hui, on dit ago.
 
   - id: arrived-ten-minutes-ago
     type: gap-choice
@@ -39,9 +39,11 @@ steps:
     options:
       - text: arrived
         correct: true
-        feedback: « Ten minutes ago » est un moment terminé, même très proche. On utilise le prétérit.
+        feedback: >-
+          Dix minutes, c’est tout récent, mais ago dit quand c’est arrivé : prétérit.
       - text: have arrived
         feedback: >-
-          « Ten minutes ago » dit exactement quand. Avec un moment terminé, on n’utilise pas have.
+          Ten minutes ago dit exactement quand. Dans ce cas, pas de have : we arrived.
       - text: arrive
-        feedback: « Arrive » est au présent. Il y a dix minutes est passé, il faut le prétérit.
+        feedback: >-
+          Arrive est au présent. Il y a dix minutes, c’est passé : we arrived.

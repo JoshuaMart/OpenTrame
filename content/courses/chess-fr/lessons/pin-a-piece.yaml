@@ -10,7 +10,10 @@ steps:
     type: chess-explanation
     fen: 4k3/ppp2ppp/2n5/1B6/8/8/PPP2PPP/6K1 b - - 0 1
     arrows: [b5e8]
-    text: "Le fou, le cavalier et le roi sont sur la même diagonale. Le cavalier est cloué : s’il bougeait, son roi serait en échec, donc il n’a pas le droit de jouer. Une tour, un fou ou une dame peut parfois glisser le long du clouage. Un cavalier cloué ne bouge pas du tout."
+    text: >-
+      Sur cette diagonale, il y a le fou, le cavalier, puis le roi. Si le cavalier partait, son roi
+      serait en échec. Il n’a donc pas le droit de bouger : on dit qu’il est cloué. Une tour, un fou
+      ou une dame peut parfois glisser le long du clouage, mais un cavalier cloué reste sur place.
 
   - id: pin-the-knight
     # Position : Lichess, puzzle 2ZM1x, licence CC0
@@ -20,23 +23,26 @@ steps:
     goal: material
     hints:
       - Le cavalier c5 et le roi f8 sont sur la même diagonale.
-      - Quelle pièce se déplace en diagonale ?
+      - Laquelle de vos pièces se déplace en diagonale ?
     moves:
       - play: d2b4
         mistakes:
           - moves: [d3d4]
-            feedback: "Votre pion attaque le cavalier, mais il n’est pas cloué : il peut partir."
+            feedback: >-
+              Votre pion attaque le cavalier, mais rien ne le retient : il peut partir.
           - moves: [e3d4]
-            feedback: Le cavalier peut partir en b3 avec échec, puis s’échanger contre votre fou d2. Vous pouviez le gagner.
+            feedback: >-
+              Le cavalier peut partir en b3 avec échec, puis s’échanger contre votre fou d2. Vous
+              pouviez faire mieux, et le gagner.
         fallback: Le cavalier c5 et le roi f8 étaient sur la même diagonale. Votre fou pouvait venir s’y placer.
         reply: f8e8
-        after: Le roi a quitté la diagonale. Mais c’est à vous de jouer, et rien ne protège le cavalier.
+        after: Le roi a quitté la diagonale, mais c’est à vous de jouer, et rien ne protège le cavalier.
       - play: b4c5
         mistakes:
           - moves: [d3d4, e3d4]
-            feedback: Le cavalier n’est plus cloué. Il peut partir.
-        fallback: Avant votre coup, votre fou attaquait le cavalier, que rien ne protégeait. Il fallait le prendre.
-    success: "Le cavalier était cloué : il ne pouvait pas partir, et rien ne le protégeait."
+            feedback: Le cavalier n’est plus cloué, il peut partir.
+        fallback: Votre fou attaquait le cavalier, et personne ne le protégeait. Il fallait le prendre.
+    success: Cloué, le cavalier ne pouvait pas s’enfuir, et personne ne le protégeait.
 
   - id: pin-the-rook
     # Position : Lichess, puzzle 1HyiF, licence CC0
@@ -46,22 +52,24 @@ steps:
     goal: material
     hints:
       - Quelle pièce blanche est sur la même diagonale que le roi g1 ?
-      - "Une tour ne se déplace pas en diagonale : clouée ainsi, elle ne peut rien faire."
+      - Une tour ne se déplace pas en diagonale. Clouée ainsi, elle ne peut rien faire.
     moves:
       - play: d8b6
         mistakes:
           - moves: [d8e7]
-            feedback: Votre fou attaque la tour, mais elle n’est pas clouée. Elle peut prendre le pion a5.
+            feedback: Votre fou attaque la tour, mais il ne la cloue pas. Elle peut prendre le pion a5.
           - moves: [d8c7, d8g5]
-            feedback: La tour peut prendre votre fou, sans rien donner en échange.
+            feedback: La tour peut prendre votre fou gratuitement.
           - moves: [d8h4]
             feedback: Le pion g3 peut prendre votre fou.
         fallback: La tour c5 et le roi g1 étaient sur la même diagonale. Votre fou pouvait venir s’y placer.
         reply: g1f1
-        after: Le roi a quitté la diagonale. Mais c’est à vous de jouer, et votre fou attaque la tour.
+        after: >-
+          Le roi a quitté la diagonale, mais c’est à vous de jouer, et votre fou attaque toujours la
+          tour.
       - play: b6c5
-        fallback: Avant votre coup, votre fou attaquait la tour c5. Il fallait la prendre.
-    success: La tour était clouée par votre fou. Elle ne pouvait ni partir ni le prendre.
+        fallback: Votre fou attaquait la tour c5. C’était le moment de la prendre.
+    success: Clouée par votre fou, la tour ne pouvait ni partir ni le prendre.
 
   - id: pin-the-queen
     # Position : Lichess, puzzle 14PeS, licence CC0
@@ -76,19 +84,27 @@ steps:
       - play: g2e4
         mistakes:
           - moves: [g4f4]
-            feedback: La dame noire peut prendre votre tour, sans rien donner en échange.
+            feedback: La dame noire peut prendre votre tour gratuitement.
           - moves: [g2f3]
-            feedback: La dame noire peut prendre votre fou, sans rien donner en échange.
+            feedback: La dame noire peut prendre votre fou gratuitement.
           - moves: [g1f1, g2h1]
             feedback: La dame noire prend en f2, et c’est vous qui êtes mat.
           - moves: [g4g7]
-            feedback: Le roi noir prend votre tour. Vous la donnez contre un pion.
-        fallback: La dame f5 et le roi h7 étaient sur la même diagonale. Votre fou pouvait venir s’y placer, protégé par la tour g4.
+            feedback: Le roi noir prend votre tour. Vous n’avez qu’un pion en échange.
+        fallback: >-
+          La dame f5 et le roi h7 étaient sur la même diagonale. Votre fou pouvait s’y placer, sous
+          la protection de la tour g4.
         reply: g7g6
-        after: Le pion protège la dame. Mais une dame vaut 9 points, et votre fou 3.
+        after: >-
+          Le pion protège la dame. Mais une dame vaut 9 points, et votre fou 3 : l’échange vous va
+          très bien.
       - play: e4f5
         mistakes:
           - moves: [g4g6]
-            feedback: Votre tour prend un pion, mais votre fou pouvait prendre la dame.
-        fallback: Avant votre coup, votre fou attaquait la dame f5. Même protégée, il fallait la prendre.
-    success: "La dame était clouée : elle ne pouvait pas quitter la diagonale. Si elle prenait votre fou, votre tour g4 la reprenait."
+            feedback: Votre tour prend un pion, alors que votre fou pouvait prendre la dame.
+        fallback: >-
+          Votre fou attaquait la dame f5. Même protégée, elle vaut bien plus que lui : il fallait la
+          prendre.
+    success: >-
+      Clouée, la dame ne pouvait pas quitter la diagonale. Et si elle prenait votre fou, votre tour
+      g4 la reprenait.

@@ -19,6 +19,7 @@ La **notion** est l’unité importante : c’est elle qui devient acquise ou fr
 - Une explication courte.
 - Des exercices qui demandent de chercher la réponse.
 - **Une explication pour chaque erreur prévisible**, qui part de l’erreur précise.
+- Des phrases que l’on dirait à voix haute à un ami, sans jargon.
 - Les noms de l’auteur et des relecteurs.
 
 ## À quoi ressemble un exercice
@@ -34,9 +35,9 @@ La **notion** est l’unité importante : c’est elle qui devient acquise ou fr
   options:
     - text: since
       correct: true
-      feedback: Lundi est le point de départ. On utilise since.
+      feedback: "Lundi, c’est le jour où tout a commencé : since."
     - text: for
-      feedback: « For » est suivi d’une durée, comme « for three days ». Lundi est un point de départ.
+      feedback: "For attend une durée, comme for three days. Lundi, c’est le début : since."
 ```
 
 ## Les premières leçons
