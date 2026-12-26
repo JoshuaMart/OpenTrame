@@ -140,6 +140,23 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 
 OpenAI n’entraîne pas ses modèles avec les données de l’API par défaut, et garde des journaux [jusqu’à 30 jours](https://developers.openai.com/api/docs/guides/your-data). Règles de Mistral pour l’API : page non lue.
 
+**Mesure d’Astra et de Voxtral, 26 décembre 2026.** 16 phrases, justes et fausses, dites par 4 voix anglaises de macOS : 128 enregistrements. Question neutre : deux mots possibles, sans dire lequel était attendu, dans un ordre qui change. Coût de tous les essais : 1,09 $.
+
+| Outil | Fausses alertes | Erreurs trouvées | Attente médiane | Prix par phrase |
+|---|---|---|---|---|
+| GPT-6.3 Astra, effort `low` | 1 sur 64 | 64 sur 64 | 1,8 s | 0,2 centime |
+| Voxtral Small | 5 sur 64 | 45 sur 64 | 0,4 s | presque rien |
+| Modèle libre | 3 sur 64 | 49 sur 64 | 45 ms (Mac) | gratuit |
+
+Astra seul, mis en difficulté :
+
+- **Sans indice** (la phrase attendue, et « quels mots sont mal prononcés ? ») : le mot fautif est trouvé 64 fois sur 64. Une fausse erreur dans 4 phrases justes sur 64, mais **1 sur 64 en ne gardant que ses réponses `sure`**. 0,3 centime, 1,7 s.
+- **Bruit fort (10 dB)** : 3 fausses alertes sur 64, 56 erreurs trouvées sur 64. Les oublis touchent surtout le *th*.
+- **Voix françaises lisant l’anglais** : 75 bonnes réponses sur 84, et 27 sur 27 pour le *th* et le *h*. Les erreurs viennent surtout de *live* / *leave* et *sit* / *seat*, où le « i » français est entre les deux.
+- Une sortie JSON contrainte (`text.format`, `json_schema`) marche avec du son dans l’API Responses.
+
+**Conclusion : seul Astra passe le seuil, avec des voix de synthèse.** Reste à le vérifier avec de vraies voix françaises, dont celle du mainteneur, avant toute leçon. Voir P58.
+
 Relancer le contrôle de l’essai sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
 
 Construire : `cd apps/trial-speech && ./gradlew assembleDebug`, avec `ANDROID_HOME`. Tester la comparaison : `node --test apps/trial-speech/test/*.mjs`.
