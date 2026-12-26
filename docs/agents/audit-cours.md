@@ -62,6 +62,17 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 - elle comprend un accent français, sinon une bonne phrase est refusée. Une phrase non reconnue ne doit jamais compter comme une faute ;
 - 20 démarrages et arrêts, un refus d’autorisation, un lieu bruyant.
 
+**L’essai est prêt, pas encore fait** : `apps/trial-speech`, une application séparée, « Essai reconnaissance ». Elle n’utilise que `createOnDeviceSpeechRecognizer` (Android 13 et plus dans l’essai), jamais la version en ligne. À supprimer une fois les mesures notées ici.
+
+- Douze phrases : huit normales, puis quatre avec une erreur faite exprès (*leave* pour *live*, *angry* pour *hungry*, *tree* pour *three*, *work* pour *works*). La reconnaissance peut deviner le bon mot : c’est ce que mesurent ces quatre-là.
+- « Contrôle sans parler » donne à la reconnaissance la voix du téléphone, dans un fichier, sans bruit. S’il échoue, le problème n’est pas l’accent.
+- La case « Enregistrer la voix » vérifie qu’un même enregistrement peut servir à se réécouter **et** à être reconnu (`EXTRA_AUDIO_SOURCE`).
+- L’application n’a pas l’accès à Internet, mais la reconnaissance tourne dans une autre, qui l’a. La documentation d’Android ne promet pas que le son reste sur le téléphone : **seul un essai en mode avion, Wi-Fi coupé, montre qu’elle s’en passe.**
+- « 9:30 » vaut *half past nine*, et *tee* vaut *tea* : voir `match.js` et son test.
+- `createOnDeviceSpeechRecognizer` est annoncé comme déprécié pour une version future d’Android. À revoir avant de l’utiliser dans les leçons.
+
+Construire : `cd apps/trial-speech && ./gradlew assembleDebug`, avec `ANDROID_HOME`. Tester la comparaison : `node --test apps/trial-speech/test/*.mjs`.
+
 Elle dirait si l’on est **compris**, pas si l’on prononce bien. L’application ne devrait pas promettre plus.
 
 ## Comment refaire cet audit
