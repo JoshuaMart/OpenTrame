@@ -1,0 +1,65 @@
+schema: 1
+id: go-and-dont
+title: Donner une indication
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: verb-alone
+    type: explanation
+    text: Pour donner une indication ou un conseil, on utilise le verbe seul. Pour dire de ne pas faire quelque chose, on met don’t devant.
+    examples:
+      - text: Wait here, please.
+        translation: Attendez ici, s’il vous plaît.
+      - text: Don’t cross the road here.
+        translation: Ne traversez pas la rue ici.
+
+  - id: turn-left
+    type: gap-choice
+    before: ""
+    after: left at the traffic lights.
+    translation: Tournez à gauche aux feux.
+    options:
+      - text: To turn
+        feedback: To turn est l’infinitif, « tourner ». Pour une indication, on utilise le verbe seul.
+      - text: Turn
+        correct: true
+        feedback: Pour une indication, on utilise le verbe seul.
+      - text: Turning
+        feedback: La forme en -ing ne sert pas à donner une indication. On utilise le verbe seul.
+
+  - id: dont-take
+    type: gap-choice
+    before: ""
+    after: that bus. It’s very slow.
+    translation: Ne prenez pas ce bus. Il est très lent.
+    options:
+      - text: Not take
+        feedback: "Not ne suffit pas : devant le verbe, on met don’t."
+      - text: No take
+        feedback: No ne s’emploie pas devant un verbe. On met don’t.
+      - text: Don’t take
+        correct: true
+        feedback: Don’t devant le verbe dit de ne pas le faire.
+
+  - id: lets
+    type: explanation
+    text: Pour proposer de faire quelque chose ensemble, on dit let’s et le verbe.
+    examples:
+      - text: Let’s go!
+        translation: Allons-y !
+
+  - id: lets-walk
+    type: gap-choice
+    before: ""
+    after: to the museum.
+    translation: Allons au musée à pied.
+    options:
+      - text: Let’s walk
+        correct: true
+        feedback: Let’s et le verbe seul proposent de le faire ensemble.
+      - text: Let’s to walk
+        feedback: Après let’s, le verbe n’a pas de to.
+      - text: We walk
+        feedback: We walk dit ce que vous faites. Pour proposer, on dit let’s walk.

@@ -1,0 +1,81 @@
+schema: 1
+id: do-or-does
+title: Poser une question
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: do-does
+    type: explanation
+    text: Avec la plupart des verbes, une question au présent commence par do, ou does avec he, she et it. Le verbe qui suit ne prend jamais de -s.
+    examples:
+      - text: Do you live here?
+        translation: Vous habitez ici ?
+      - text: Does she work on Sundays?
+        translation: Elle travaille le dimanche ?
+
+  - id: speak-english
+    type: gap-choice
+    before: Excuse me,
+    after: English?
+    translation: Excusez-moi, vous parlez anglais ?
+    options:
+      - text: speak you
+        feedback: "On ne met pas speak devant you, contrairement à « parlez-vous ». On utilise do : do you speak."
+      - text: do you speak
+        correct: true
+        feedback: Do se place devant you, et le verbe vient après.
+      - text: are you speak
+        feedback: "Are et speak ne vont pas ensemble. On utilise do : do you speak."
+
+  - id: train-stop
+    type: gap-choice
+    before: Excuse me,
+    after: this train stop in York?
+    translation: Excusez-moi, ce train s’arrête à York ?
+    options:
+      - text: does
+        correct: true
+        feedback: "This train correspond à it : does."
+      - text: do
+        feedback: "This train correspond à it : do devient does."
+      - text: is
+        feedback: Is ne va pas avec stop. Pour poser la question, on utilise does.
+
+  - id: bus-airport
+    type: gap-choice
+    before: Does this bus
+    after: to the airport?
+    translation: Ce bus va à l’aéroport ?
+    options:
+      - text: goes
+        feedback: Does porte déjà la marque de it. Le verbe qui suit ne prend pas de -s.
+      - text: going
+        feedback: "Going va avec is : « Is this bus going to the airport? ». Après does, on dit go."
+      - text: go
+        correct: true
+        feedback: Après does, le verbe ne change pas.
+
+  - id: without-do
+    type: explanation
+    text: Pour poser une question avec be ou can, on n’utilise pas do. On met be ou can devant la personne ou la chose.
+    examples:
+      - text: Are you ready?
+        translation: Vous êtes prêts ?
+      - text: Can we walk?
+        translation: On peut y aller à pied ?
+
+  - id: seat-free
+    type: gap-choice
+    before: Excuse me,
+    after: this seat free?
+    translation: Excusez-moi, cette place est libre ?
+    options:
+      - text: does
+        feedback: "Free est un adjectif : le verbe est be. La question commence par is."
+      - text: is
+        correct: true
+        feedback: "Avec be, pas de do : is se place devant this seat."
+      - text: are
+        feedback: "Be est le bon verbe, mais this seat correspond à it : is."

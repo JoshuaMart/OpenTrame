@@ -1,0 +1,59 @@
+schema: 1
+id: on-the-train
+title: Dans le train
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: seat-words
+    type: explanation
+    text: Une place assise se dit seat. Avec arrive, on dit en général in pour une ville et at pour une gare. À une question qui commence par are you, on répond yes, I am, sans raccourcir.
+    examples:
+      - text: This seat is taken.
+        translation: Cette place est prise.
+      - text: We arrive in Leeds at noon.
+        translation: Nous arrivons à Leeds à midi.
+      - text: Are you ready? Yes, I am.
+        translation: Vous êtes prêts ? Oui.
+
+  - id: next-to-a-lady
+    type: dialogue
+    context: Vous montez dans le train pour York. Il y a une place à côté d’une dame.
+    lines:
+      - prompt: Demandez si la place est prise.
+        options:
+          - text: Excuse me, is this seat taken?
+            correct: true
+            feedback: Taken veut dire « prise », et is se place devant this seat.
+          - text: Excuse me, is taken this place?
+            feedback: "This seat se place juste après is : is this seat taken? Dans un train, une place assise se dit seat."
+          - text: Excuse me, does this seat taken?
+            feedback: "Taken décrit la place : la question se fait avec is."
+      - speaker: Dame
+        text: No, it’s free. Are you going to York?
+        translation: Non, elle est libre. Vous allez à York ?
+      - prompt: Dites que oui, et retournez la question.
+        options:
+          - text: Yes, I do. And you?
+            feedback: "La question commence par are, donc on répond avec be : yes, I am."
+          - text: Yes, I’m. And you?
+            feedback: I’m ne s’emploie pas tout seul à la fin d’une réponse. On dit yes, I am.
+          - text: Yes, I am. And you?
+            correct: true
+            feedback: "La question commence par are : on répond I am, sans raccourcir."
+      - speaker: Dame
+        text: I’m going to Newcastle. My daughter lives there.
+        translation: Je vais à Newcastle. Ma fille y habite.
+      - prompt: Demandez à quelle heure le train arrive à York.
+        options:
+          - text: What time does the train arrive to York?
+            feedback: « Arriver à » ne se traduit pas par arrive to. Pour une ville, on dit arrive in.
+          - text: What time does the train arrive in York?
+            correct: true
+            feedback: Does se place avant the train, et on dit arrive in pour une ville.
+          - text: What time the train arrives in York?
+            feedback: "Il manque does : what time does the train arrive?"
+      - speaker: Dame
+        text: At twenty past twelve, I think.
+        translation: À midi vingt, je crois.

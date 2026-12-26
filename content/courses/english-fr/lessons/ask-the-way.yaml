@@ -1,0 +1,110 @@
+schema: 1
+id: ask-the-way
+title: Demander son chemin
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: directions
+    type: explanation
+    text: Straight on veut dire « tout droit », on the left « à gauche » et on the right « à droite ». Pour tourner, on dit turn left ou turn right. Pour un bus, get on veut dire « monter » et get off « descendre ».
+    examples:
+      - text: Go straight on.
+        translation: Allez tout droit.
+      - text: The bank is on the right.
+        translation: La banque est à droite.
+
+  - id: find-museum
+    type: dialogue
+    context: Vous cherchez le musée, à Édimbourg. Vous arrêtez une passante.
+    lines:
+      - prompt: Demandez poliment où est le musée.
+        options:
+          - text: Excuse me, where the museum is, please?
+            feedback: "Dans une question, is passe devant : where is the museum?"
+          - text: Excuse me, where is the museum, please?
+            correct: true
+            feedback: Is se place juste après where. Excuse me attire poliment l’attention.
+          - text: Excuse me, where does the museum, please?
+            feedback: "Avec « être », on n’utilise pas does : where is the museum?"
+      - speaker: Passante
+        text: Go straight on, then turn left at the traffic lights.
+        translation: Allez tout droit, puis tournez à gauche aux feux.
+      - prompt: Répétez pour vérifier.
+        options:
+          - text: Straight on, then left?
+            correct: true
+            feedback: Straight on veut dire « tout droit », et left « à gauche ».
+          - text: Right, then left?
+            feedback: Right veut dire « à droite ». « Tout droit » se dit straight on.
+          - text: Straight on, then right?
+            feedback: Right veut dire « à droite ». La passante a dit left, « à gauche ».
+      - speaker: Passante
+        text: Yes, that’s right. You can’t miss it.
+        translation: Oui, c’est ça. Vous ne pouvez pas le rater.
+      - prompt: Demandez si c’est loin.
+        options:
+          - text: Does it far from here?
+            feedback: "Far n’est pas un verbe. La question se fait avec be : is it far?"
+          - text: Is it long from here?
+            feedback: Long tout seul parle d’une longueur ou d’une durée. Pour la distance, on dit is it far?, ou is it a long way?
+          - text: Is it far from here?
+            correct: true
+            feedback: Far veut dire « loin », et la question commence par is.
+      - speaker: Passante
+        text: No, it’s only five minutes on foot.
+        translation: Non, c’est à cinq minutes à pied seulement.
+      - prompt: Remerciez-la.
+        options:
+          - text: Thank you very much!
+            correct: true
+            feedback: Thank you very much veut dire « merci beaucoup ».
+          - text: Thank you a lot!
+            feedback: On dit thanks a lot, ou thank you very much, mais on ne mélange pas les deux.
+          - text: Please!
+            feedback: Please accompagne une demande. Pour remercier, on dit thank you.
+      - speaker: Passante
+        text: You’re welcome. Have a nice day!
+        translation: Je vous en prie. Bonne journée !
+
+  - id: which-bus
+    type: dialogue
+    context: Le lendemain, un bus s’arrête devant vous. Vous parlez à la conductrice.
+    lines:
+      - prompt: Demandez si ce bus va à la plage.
+        options:
+          - text: Hello, does this bus goes to the beach?
+            feedback: Does porte déjà la marque de it. On dit does this bus go.
+          - text: Hello, is this bus go to the beach?
+            feedback: "Is et go ne vont pas ensemble. On utilise does : does this bus go."
+          - text: Hello, does this bus go to the beach?
+            correct: true
+            feedback: "This bus correspond à it : does, puis go sans -s."
+      - speaker: Conductrice
+        text: No, sorry. You need the 26. It stops across the road.
+        translation: Non, désolée. Il vous faut le 26. Il s’arrête de l’autre côté de la rue.
+      - prompt: Demandez à quelle heure est le prochain.
+        options:
+          - text: What time is the next one?
+            correct: true
+            feedback: What time veut dire « à quelle heure ».
+          - text: What hour is the next one?
+            feedback: C’est une traduction mot à mot. Pour demander l’heure, on dit what time.
+          - text: What time does the next one?
+            feedback: "Après does, il faut un verbe : what time does the next one leave? Avec be, on dit simplement what time is the next one?"
+      - speaker: Conductrice
+        text: At ten past two, I think.
+        translation: À deux heures dix, je crois.
+      - prompt: Demandez où descendre.
+        options:
+          - text: And where I get off?
+            feedback: "Il manque do devant I : where do I get off?"
+          - text: And where do I get off?
+            correct: true
+            feedback: Get off veut dire « descendre » d’un bus, et do se place devant I.
+          - text: And where do I go down?
+            feedback: Go down veut dire « descendre » un escalier ou une rue. Pour un bus, on dit get off.
+      - speaker: Conductrice
+        text: At the last stop. Have a good day!
+        translation: Au terminus. Bonne journée !

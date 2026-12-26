@@ -3,7 +3,7 @@ id: english-fr
 title: Anglais
 locale: fr
 targetLanguage: en
-description: Se présenter, commander au restaurant, parler du passé et utiliser les adverbes
+description: Se présenter, prendre le train, commander au restaurant, parler du passé et utiliser les adverbes
 goal: Se débrouiller au quotidien
 metric: skills
 colors:
@@ -105,7 +105,7 @@ skills:
     theme: questions
     level: A1
     requires: [present-simple]
-    lessons: []
+    lessons: [do-or-does]
   - id: short-answers
     title: Réponses courtes
     theme: questions
@@ -118,7 +118,7 @@ skills:
     level: A1
     requires: [questions-do]
     cefrj: [235, 236, 239, 245, 246]
-    lessons: []
+    lessons: [where-when-how]
   - id: a-an-the
     title: A, an et the
     theme: nouns
@@ -179,13 +179,13 @@ skills:
     theme: prepositions
     level: A1
     cefrj: [21]
-    lessons: []
+    lessons: [in-on-at-time]
   - id: place-prepositions
     title: In, on, at pour le lieu
     theme: prepositions
     level: A1
     cefrj: [21]
-    lessons: []
+    lessons: [in-on-at-place]
   - id: can
     title: Can et can’t
     theme: modals
@@ -198,7 +198,13 @@ skills:
     theme: patterns
     level: A1
     cefrj: [117, 120]
-    lessons: []
+    lessons: [go-and-dont]
+  - id: getting-around
+    title: Demander son chemin, prendre le train
+    theme: situations
+    level: A1
+    requires: [questions-do, question-words, place-prepositions, time-prepositions, imperative]
+    lessons: [ask-the-way, at-the-station, on-the-train]
   - id: want-to
     title: Want to et would like to
     theme: patterns

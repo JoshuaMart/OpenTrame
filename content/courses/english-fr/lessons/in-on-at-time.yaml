@@ -1,0 +1,60 @@
+schema: 1
+id: in-on-at-time
+title: In, on, at pour le temps
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: time-words
+    type: explanation
+    text: At va avec l’heure. On va avec un jour ou une date. In va avec un mois, une année ou une partie de la journée, mais on dit at night.
+    examples:
+      - text: The shop closes at six.
+        translation: Le magasin ferme à six heures.
+      - text: I work on Mondays.
+        translation: Je travaille le lundi.
+      - text: It’s hot in July.
+        translation: Il fait chaud en juillet.
+
+  - id: leaves-at
+    type: gap-choice
+    before: The train leaves
+    after: 9.15.
+    translation: Le train part à 9 h 15.
+    options:
+      - text: in
+        feedback: In va avec un mois, une année ou une partie de la journée. Pour l’heure, on dit at.
+      - text: at
+        correct: true
+        feedback: Pour l’heure, on utilise at.
+      - text: on
+        feedback: On va avec un jour ou une date. Pour l’heure, on dit at.
+
+  - id: arrive-friday
+    type: gap-choice
+    before: We arrive
+    after: Friday.
+    translation: Nous arrivons vendredi.
+    options:
+      - text: on
+        correct: true
+        feedback: Pour un jour, on utilise on. Le français ne met rien.
+      - text: at
+        feedback: At va avec l’heure. Pour un jour, on dit on.
+      - text: in
+        feedback: In va avec un mois ou une année. Pour un jour, on dit on.
+
+  - id: open-morning
+    type: gap-choice
+    before: The bank is open
+    after: the morning.
+    translation: La banque est ouverte le matin.
+    options:
+      - text: at
+        feedback: On dit at night, mais in the morning.
+      - text: on
+        feedback: On va avec un jour, comme on Monday. Pour une partie de la journée, on dit in.
+      - text: in
+        correct: true
+        feedback: "On dit in the morning. Mais avec un jour, on dit on : on Friday morning."
