@@ -142,7 +142,7 @@ D47 et P58. `ui` ne connaît que `CoachContext` ; il est vide sans clé ou hors 
 - `api.openai.com` accepte les appels d’une page (CORS) : pas besoin d’extension réseau.
 - La clé est vérifiée par une vraie petite question. Une clé peut exister sans crédit ni accès au modèle.
 
-Testé dans Chrome avec une fausse réponse d’OpenAI. **Non vérifié :** une vraie voix, le stockage chiffré sur un téléphone, un réseau lent.
+Testé dans Chrome avec une fausse réponse d’OpenAI. Installé le 27 décembre 2026 sur le Galaxy S23 Ultra du mainteneur, par-dessus la version précédente : l’application s’ouvre, la progression est gardée. **Non vérifié :** une vraie voix, le stockage chiffré sur un téléphone, un réseau lent.
 
 ## Boutiques et licences
 
