@@ -10,8 +10,6 @@
 /* Rows */
 .rows, .group, .answers { display: grid; background: var(--surface); border-radius: var(--r-l); overflow: hidden; }
 .rows:empty { display: none; }
-.extra-work { margin-top: var(--s-2); }
-.extra-work a > .spot { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-m); background: var(--raised); color: var(--accent); }
 .tune { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-6); }
 .recall .board-frame { margin: var(--s-2) 0; border-inline: 8px solid var(--wood); border-radius: var(--r-s); }
 :is(.rows, .group, .answers) > li + li { border-top: 1px solid var(--hair); }
@@ -29,6 +27,7 @@
 .erase .tile { background: var(--bad-ground); }
 .group .erase .tile .icon { color: var(--bad-ink); }
 .erase:disabled b, .group .erase:disabled .tile .icon { color: var(--muted); }
+.rows .tile .icon { color: var(--accent); }
 .settings > h2 { font-size: var(--t-sm); font-family: var(--text); font-weight: 600; color: var(--muted); letter-spacing: 0; padding-left: var(--s-4); margin-bottom: -4px; }
 .settings .fine { padding-inline: var(--s-4); }
 .safe { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3) var(--s-3); padding: var(--s-4); border-radius: var(--r-l); background: var(--surface); }

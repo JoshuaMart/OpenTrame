@@ -18,20 +18,18 @@ const KINDS: Record<Pick['kind'], string> = {
 
 const ratingOf = (content: CourseContent, app: AppState) => ratingHistory(app.profile.ratings, content.course.id).at(-1)?.value
 
-/** Under the lesson of the day, and optional. Hidden until enough lessons were done. */
+/** Optional. Closed until enough lessons were done. */
+export const problemsOpen = (content: CourseContent, app: AppState) => openProblems(content, app.attempts).length >= SERIES
 export function ProblemsRow({ content, app }: { content: CourseContent; app: AppState }) {
-  if (openProblems(content, app.attempts).length < SERIES) return null
   const again = returningProblems(content, app.attempts, app.day).length
   return (
-    <ul className="rows extra-work">
-      <li>
-        <a href={`#problems/${content.course.id}`}>
-          <span className="spot"><Icon name="focus" /></span>
-          <span><b>Problèmes</b><small>{again ? `${plural(again, 'problème')} à reprendre, et des nouveaux` : `${SERIES} positions à trouver seul, si vous voulez`}</small></span>
-          <Icon name="next" />
-        </a>
-      </li>
-    </ul>
+    <li>
+      <a href={`#problems/${content.course.id}`}>
+        <span className="tile"><Icon name="hint" /></span>
+        <span><b>Problèmes</b><small>{again ? `${plural(again, 'problème')} à reprendre, et des nouveaux` : `${SERIES} positions à trouver sans aide`}</small></span>
+        <Icon name="next" />
+      </a>
+    </li>
   )
 }
 
@@ -45,7 +43,7 @@ export function Problems({ id, app }: { id: string; app: AppState }) {
   const content = contentOf(id)
   const [series, setSeries] = useState(0)
   usePlace(content ? introOf(content).place : null)
-  if (!content || openProblems(content, app.attempts).length < SERIES) return <Home app={app} />
+  if (!content || !problemsOpen(content, app)) return <Home app={app} />
   return <Series key={series} content={content} app={app} again={() => setSeries(series + 1)} />
 }
 
@@ -74,7 +72,7 @@ function Series({ content, app, again }: { content: CourseContent; app: AppState
   return (
     <main className="page doing">
       <div className="bar">
-        <a className="back" href="#"><Icon name="close" />Quitter</a>
+        <a className="back" href="#practice"><Icon name="close" />Quitter</a>
         <span className="where"><span className="hidden">Problème </span>{done.length + 1} sur {SERIES}</span>
       </div>
       <progress className="session" max={SERIES} value={done.length} aria-hidden="true" />
@@ -148,7 +146,7 @@ function Finished({ content, app, done, again }: { content: CourseContent; app: 
         )}
         <div className="stack">
           <button type="button" className="primary" onClick={again}><span>Encore une série</span><Icon name="go" /></button>
-          <a className="secondary" href="#">C’est tout pour aujourd’hui</a>
+          <a className="secondary" href="#practice">Choisir un autre exercice</a>
         </div>
       </div>
     </main>

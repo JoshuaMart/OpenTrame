@@ -65,7 +65,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
         </span>
       </div>
       <progress className="session" max={places.length} value={at} aria-hidden="true" />
-      <p className="ep">{isReview ? (place.part.reason.kind === 'checkpoint' ? nameOf(content, place.part) : 'Révision') : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}${level ? ` · ${level}` : ''}`}</p>
+      <p className="ep">{isReview ? (place.part.reason.kind === 'checkpoint' || place.part.reason.kind === 'training' ? nameOf(content, place.part) : 'Révision') : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}${level ? ` · ${level}` : ''}`}</p>
       <div className={step.type === 'dialogue' || step.type === 'listening' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
       <MicContext value={mic}>
       <CoachContext value={coach}>
@@ -104,6 +104,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
   const { content, parts } = session
   const { course, lessons } = content
   const main = parts.at(-1)!
+  const training = main.reason.kind === 'training'
   const chapter = chapterFor(content, main)
   const review = main.reason.kind === 'checkpoint' ? checkpointOf(content, app.attempts, chapter.id) : null
   const progress = courseProgress(content, app.attempts)
@@ -122,15 +123,20 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
     <main>
       <Stage place={episode.place} look={episode.look} mood="grin" bubble={results.length ? cheerOf(content, 'ends', right / results.length) : null} />
       <div className="page">
-        <p className="ep">{main.reason.kind === 'checkpoint' ? nameOf(content, main) : `Épisode ${episode.number} · ${episode.title}`}</p>
-        <Title>{main.type === 'review' ? 'Révision terminée' : done === line.total ? 'Épisode terminé' : 'Leçon terminée'}</Title>
+        <p className="ep">{training ? course.title : main.reason.kind === 'checkpoint' ? nameOf(content, main) : `Épisode ${episode.number} · ${episode.title}`}</p>
+        <Title>{training ? 'Entraînement terminé' : main.type === 'review' ? 'Révision terminée' : done === line.total ? 'Épisode terminé' : 'Leçon terminée'}</Title>
         {main.type === 'lesson' && <p className="place"><Steps steps={steps} />{plural(done, 'leçon faite', 'leçons faites')} sur {line.total} dans cet épisode</p>}
         {main.type === 'lesson' && <p className="lead">{lessons.find((l) => l.id === last)!.title}</p>}
         {results.length > 0 && <p>{plural(right, 'bonne réponse', 'bonnes réponses')} sur {results.length} du premier coup{parts.length > 1 && main.type === 'lesson' && ', révisions comprises'}.</p>}
         {review?.stage && review.state === 'done' && <p className="lead">Vous avez fait toutes les leçons {course.stages ? `de l’étape « ${stageName(content, chapter.level)} »` : chapter.level ? `de niveau ${chapter.level}` : 'du cours'}.</p>}
         {suite && <p className="lead"><b>À suivre…</b> {suite}</p>}
         <div className="stack">
-          {goesOn ? (
+          {training ? (
+            <>
+              <a className="primary" href={`#${session.from}`}>Choisir un autre exercice</a>
+              <a className="secondary" href="#">Revenir au parcours</a>
+            </>
+          ) : goesOn ? (
             <>
               <button type="button" className="primary" onClick={() => app.begin(content, next)}>
                 <span>{suite && following.type === 'lesson' ? 'La suite' : 'Continuer'}</span>

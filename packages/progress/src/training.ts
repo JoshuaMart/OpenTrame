@@ -1,0 +1,55 @@
+import type { Step } from '@opentrame/schema'
+import { attemptsOf, courseProgress, isPassed, key, review, taught, teaching, type Activity, type CourseContent } from './course.ts'
+import type { Attempt } from './attempt.ts'
+
+/** About five minutes. A list of words or a dialogue is several questions. */
+const SIZE = 8
+const LONG = 3
+const LONG_TYPES: ReadonlySet<Step['type']> = new Set(['words', 'dialogue'])
+
+/** Skills already met in a lesson, or passed at the assessment: the ones that can be trained. */
+export function trainable(content: CourseContent, attempts: readonly Attempt[]): string[] {
+  const { toTeach } = teaching(content, attempts)
+  return [...courseProgress(content, attempts)].flatMap(([id, p]) => (p.state !== 'unseen' && !toTeach({ id, ...p }) ? [id] : []))
+}
+
+/**
+ * A training asked for by the learner, on some skills: the least sure first, mixed, never a step that was not taught.
+ * Its answers are reviews like the others.
+ */
+export function trainingSession(content: CourseContent, attempts: readonly Attempt[], skillIds: readonly string[]): Activity[] {
+  const progress = courseProgress(content, attempts)
+  const met = new Set(trainable(content, attempts))
+  const done = taught(content, attempts)
+  const typeOf = new Map(content.lessons.flatMap((l) => l.steps.map((s) => [key(l.id, s.id), s.type] as const)))
+  const rank = (id: string) => (progress.get(id)!.state === 'mastered' ? 2 : progress.get(id)!.missed ? 0 : 1)
+  const queues = skillIds
+    .filter((id) => met.has(id))
+    .toSorted((a, b) => rank(a) - rank(b) || progress.get(a)!.lastDay!.localeCompare(progress.get(b)!.lastDay!))
+    .map((id) => {
+      const passed = isPassed(content, attempts, id)
+      return { id, steps: review(content, attempts, id, (k) => passed || done.has(k), SIZE) }
+    })
+  const session: Activity[] = []
+  let left = SIZE
+  for (let round = 0; round < SIZE; round++)
+    for (const { id, steps } of queues) {
+      const step = steps[round]
+      if (!step || left <= 0) continue
+      session.push({ type: 'review', skillId: id, steps: [step], reason: { kind: 'training' } })
+      left -= LONG_TYPES.has(typeOf.get(key(step.lessonId, step.stepId))!) ? LONG : 1
+    }
+  return session
+}
+
+/** Exercises of one type already done in a lesson, the ones done longest ago first. `size`: how many at most. */
+export function trainingByType(content: CourseContent, attempts: readonly Attempt[], type: Step['type'], size: number): Activity[] {
+  const last = new Map<string, number>()
+  for (const a of attemptsOf(attempts, content.course.id)) if (a.source !== 'placement') last.set(key(a.lessonId, a.stepId), Date.parse(a.at))
+  return content.course.skills
+    .flatMap((s) => s.lessons.flatMap((id) => (content.lessons.find((l) => l.id === id)?.steps ?? []).map((step) => ({ skillId: s.id, lessonId: id, step }))))
+    .filter(({ lessonId, step }) => step.type === type && last.has(key(lessonId, step.id)))
+    .toSorted((a, b) => last.get(key(a.lessonId, a.step.id))! - last.get(key(b.lessonId, b.step.id))!)
+    .slice(0, size)
+    .map(({ skillId, lessonId, step }) => ({ type: 'review', skillId, steps: [{ lessonId, stepId: step.id }], reason: { kind: 'training' } }))
+}

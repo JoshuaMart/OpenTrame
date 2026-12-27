@@ -16,6 +16,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Notions acquises, à confirmer ou à retravailler, révisions | |
 | Elo saisi à la main, avec sa ligne | |
 | [Problèmes d’échecs](./echecs#les-problemes) adaptés au niveau | |
+| Entraînement libre, par type d’exercice ou par sujet | |
 | Progression sur le téléphone, avec une copie dans un fichier | |
 
 Pour l’essayer dans un navigateur :
@@ -29,9 +30,10 @@ pnpm run app:dev
 | Écran | Ce qu’on y fait |
 |---|---|
 | **Apprendre** | Voir où l’on en est dans le cours, lancer la leçon du moment, suivre le parcours |
+| **S’entraîner** | Réviser, travailler un type d’exercice, ou choisir un sujet |
 | **Progression** | Voir ce que l’on sait, ce qui revient et quand, son niveau |
 | **Épisode** | Voir ses leçons, en faire une, ou dire « Je connais déjà » |
-| **Cours** | Changer de cours, en ajouter un, en mettre un en pause |
+| **Changer de cours** | Changer de cours, en ajouter un, en mettre un en pause. On l’ouvre avec « Changer », en haut |
 | **Réglages** | Sauvegarder sa progression, choisir ses thèmes prioritaires, revoir la présentation, ou tout remettre à zéro |
 | **Profs** | Découvrir les professeurs qui écrivent les cours. Absent de la première version |
 | **Problèmes** | Résoudre six positions d’échecs, puis voir ce qu’il fallait trouver |
@@ -75,16 +77,36 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 | Onglet | Question | Ce que l’on compte |
 |---|---|---|
 | **Apprendre** | Où j’en suis, et que faire maintenant ? | Les **leçons** faites |
+| **S’entraîner** | Qu’est-ce que je veux travailler ? | Les **exercices** de la séance |
 | **Progression** | Qu’est-ce que je sais vraiment ? | Les **notions** acquises, à confirmer, à retravailler |
-| **Cours** | Qu’est-ce que je peux apprendre ? | |
 | **Réglages** | Comment régler l’application ? | |
 
 - **On ne mélange pas les deux comptes.** Une leçon faite le reste. Une notion acquise peut redevenir à retravailler.
 - **« Progression » ne montre que ce que l’on a déjà vu.** Le reste est dans « Apprendre ». En haut, le niveau en cours, avec les mots, les écoutes, les lectures, les phrases dites, les conversations et les phrases déjà travaillés. Puis ce qu’il faut revoir, et le détail par situation.
 - **« Apprendre » garde une seule action principale**, visible sans défiler. Au-dessus, le cours entier. En dessous, le parcours.
-- **On change de cours à un seul endroit :** l’onglet « Cours ». « Changer », en haut de l’écran, y mène.
+- **On change de cours à un seul endroit :** « Changer », en haut de l’écran. Un onglet de plus ferait doublon.
 - **La même position partout :** « Épisode 2 sur 8, leçon 4 sur 8 », sur l’écran, pendant la leçon et à la fin.
 - Une raison n’est donnée que si la leçon proposée n’est pas simplement la suivante.
+
+## S’entraîner
+
+**Proposé.** « Apprendre » suit le parcours. « S’entraîner » laisse choisir.
+
+| Partie | Ce qu’on y trouve |
+|---|---|
+| **À revoir aujourd’hui** | Ce qui revient ce jour-là. S’il n’y a rien : « Un peu de tout », en commençant par le moins sûr |
+| **Par exercice** | Parler, écouter, lire, ou les problèmes d’échecs |
+| **Par sujet** | Le présent, les adverbes, la vie courante, la tactique… |
+
+Dans un sujet, on voit ce que l’on connaît déjà et ce qui reste à découvrir. On peut :
+
+- **s’entraîner sur tout le sujet,** environ huit exercices, avec des phrases nouvelles quand la règle est apprise ;
+- **s’entraîner sur une seule notion ;**
+- **faire une leçon en avance.** L’application dit s’il vaut mieux en faire une autre avant. Le parcours ne change pas.
+
+Les réponses comptent comme des révisions. **Redire une phrase à voix haute ne compte pas :** ce qui était à revoir le reste.
+
+Les thèmes prioritaires, qui changent l’ordre du parcours, sont dans les Réglages.
 
 ## Les niveaux et les révisions
 

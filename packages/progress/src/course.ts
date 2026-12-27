@@ -33,6 +33,8 @@ export type Reason =
   | { kind: 'practice'; due: string }
   /** The mixed review that ends a chapter, or a whole stage. */
   | { kind: 'checkpoint'; chapter: string; stage: boolean }
+  /** The learner asked to train, on a theme or a type of exercise. */
+  | { kind: 'training' }
   /** The learner touched this lesson. */
   | { kind: 'chosen' }
 
@@ -47,8 +49,16 @@ export interface Activity {
 /** Answers that count for the skills. Problems have their own calculation: they never make a skill mastered, nor fragile. */
 export const attemptsOf = (attempts: readonly Attempt[], courseId: string) => attempts.filter((a) => a.courseId === courseId && a.source !== 'problem')
 
-export function courseProgress({ course }: CourseContent, attempts: readonly Attempt[]): Map<string, SkillProgress> {
-  const own = attemptsOf(attempts, course.id)
+/** Sentences said again outside their lesson. Nothing was asked: a review that is due must stay due. */
+export function isRepeated({ lessons }: CourseContent): (a: Attempt) => boolean {
+  const spoken = new Set(lessons.flatMap((l) => l.steps.filter((s) => s.type === 'speaking').map((s) => key(l.id, s.id))))
+  return (a) => a.source === 'review' && spoken.has(key(a.lessonId, a.stepId))
+}
+
+export function courseProgress(content: CourseContent, attempts: readonly Attempt[]): Map<string, SkillProgress> {
+  const { course } = content
+  const repeated = isRepeated(content)
+  const own = attemptsOf(attempts, course.id).filter((a) => !repeated(a))
   return new Map(course.skills.map((s) => [s.id, skillProgress(own.filter((a) => a.skillId === s.id))]))
 }
 
@@ -128,7 +138,7 @@ export interface Choices {
   chapter?: string | undefined
 }
 
-function teaching(content: CourseContent, attempts: readonly Attempt[]) {
+export function teaching(content: CourseContent, attempts: readonly Attempt[]) {
   const learnt = taught(content, attempts)
   const hasStarted = (lesson: Lesson) => lesson.steps.some((s) => learnt.has(key(lesson.id, s.id)))
   /* Failed at the assessment and never taught: the lesson comes first, not a review. */

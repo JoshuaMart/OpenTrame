@@ -139,7 +139,7 @@ Proposé (P35) : une bulle jaune, avec un trait qui monte. Dessin vectoriel dans
 |---|---|
 | 0, sans aucune réponse | Présentation en cinq écrans, puis choix du cours en bannières (`onboarding.tsx`). Les textes et les images viennent de `pitch`, `tour` et `mistake` dans `stories.ts`, qui pointent vers de vrais exercices : un nouveau cours ajoute son écran sans toucher au code. Chaque écran a une scène ou un plateau, jamais une liste seule : le dernier reprend le personnage de `mistake`, avec sa réplique après la bonne réponse. Rien n’est enregistré |
 | 0 | « Par quoi commencer ? » et une bannière par cours |
-| 1 ou plus | Le cours actif : son nom, les leçons faites, la leçon du moment dans sa scène, puis le parcours. Les autres cours sont dans l’onglet « Cours » |
+| 1 ou plus | Le cours actif : son nom, les leçons faites, la leçon du moment dans sa scène, puis le parcours. « Changer » mène aux autres cours |
 
 - **Trois jauges, un seul jaune :** l’étape (`progress`), l’épisode (`Steps`, un point par leçon), la séance (`progress.session`). Elles comptent des leçons ou des exercices, jamais des notions.
 - Les traits plein, tireté et fin restent réservés aux notions.

@@ -95,7 +95,7 @@ Recherche du 26 décembre 2026, après la remarque du mainteneur : « on ne comp
 | Constat | Ce qu’on en fait | Appui |
 |---|---|---|
 | Une page doit dire où l’on est, pas seulement où l’on peut aller : titre, onglet marqué, position dans une suite [39] | Cours, épisode et leçon sont toujours écrits. « Vous êtes ici » dans le parcours | Moyen, avis d’experts |
-| La barre du bas sert à aller dans une partie, pas à lancer une action. Trois à cinq onglets, un mot chacun, toujours visibles [40][41] | Quatre onglets avec icône et mot. Ils restent sur la page d’un épisode | Moyen, règles d’Apple et d’Android |
+| La barre du bas sert à aller dans une partie, pas à lancer une action. Trois à cinq onglets, un mot chacun, toujours visibles [40][41] | Quatre onglets avec icône et mot. Ils restent sur la page d’un épisode et d’un sujet. Changer de cours est une action, en haut (P59) | Moyen, règles d’Apple et d’Android |
 | Un nom inventé se comprend moins bien qu’un mot courant [42] | « Épisodes » n’est plus un onglet. « Apprendre » et « Progression » disent ce qu’on y trouve | Moyen, avis d’experts, lu en extrait |
 | Un état qui change doit se voir et s’expliquer [43] | La fin d’une leçon montre le point gagné, puis ce qui reviendra | Moyen, avis d’experts |
 | Un but proche au début, le but final ensuite : 57 % de réussite, contre 34 % et 39 % [32] | L’épisode en grand, le cours entier en petit | Moyen, hors apprentissage |

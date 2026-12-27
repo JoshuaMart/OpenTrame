@@ -3,7 +3,7 @@ import type { Step } from '@opentrame/schema'
 import { Icon } from '@opentrame/ui'
 import type { AppState } from './app.ts'
 import { Welcome } from './onboarding.tsx'
-import { CourseHeader, CourseLine, exercisesIn, stageName, summary, Title } from './screens.tsx'
+import { CourseHeader, CourseLine, stageName, summary, Title } from './screens.tsx'
 import { HELD, heldOf, plural, shortDate, sourceOf, whenIs, type Held } from './words.ts'
 
 /** What an exercise trains, in the words of a learner. A new type of step needs a line here to be counted. */
@@ -106,13 +106,7 @@ export function Progress({ app }: { app: AppState }) {
         <>
           <h2>{reviews.length ? 'À revoir aujourd’hui' : 'Prochaine révision'}</h2>
           <p>{reviews.length ? listed(soon[1]) : `${capital(whenIs(soon[0], app.day))} : ${listed(soon[1])}`}.</p>
-          {reviews.length > 0 && (
-            <button type="button" className="primary" onClick={() => app.begin(content, reviews)}>
-              <span>Réviser</span>
-              <small>{plural(exercisesIn(content, reviews), 'question')}</small>
-              <Icon name="go" />
-            </button>
-          )}
+          <a className="secondary quiet" href="#practice"><Icon name="focus" />S’entraîner</a>
         </>
       )}
 

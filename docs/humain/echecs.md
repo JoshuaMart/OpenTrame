@@ -37,7 +37,7 @@ Les leçons ne suffisent pas. Il faut aussi jouer de vraies parties et comprendr
 
 ## Les problèmes
 
-**Décidé :** en plus des leçons, on peut résoudre des problèmes adaptés à son niveau. C’est facultatif. La ligne « Problèmes » est sous la leçon du jour, dès qu’une notion a été vue.
+**Décidé :** en plus des leçons, on peut résoudre des problèmes adaptés à son niveau. C’est facultatif. La ligne « Problèmes » est dans « S’entraîner », dès qu’une notion a été vue.
 
 - **Six par série.** Environ trois sur quatre sont à portée. Un seul est plus dur, et il est annoncé : « Défi ».
 - **Deux erreurs de suite**, et le suivant est beaucoup plus facile. « Plus facile » et « Plus difficile » restent disponibles.

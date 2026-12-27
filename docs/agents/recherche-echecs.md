@@ -89,7 +89,7 @@ En bas, les problèmes manquent : même les plus faciles sont estimés à 300. C
 
 ### Où
 
-Dans « Apprendre », sous la leçon du jour, une ligne « Problèmes », facultative. Pas de nouvel onglet.
+Une ligne « Problèmes », facultative, dans l’onglet « S’entraîner » (P59). Elle était d’abord sous la leçon du jour.
 
 ### Le niveau en problèmes
 

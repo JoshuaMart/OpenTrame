@@ -7,7 +7,6 @@ import { Icon, Portrait, ProgressLine, Stage, tintOf, type IconName, type Place 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { contentOf, courses, go, type AppState } from './app.ts'
 import { Welcome } from './onboarding.tsx'
-import { ProblemsRow } from './problems.tsx'
 import { episodeOf, introOf, nextOf, pitchOf, sceneIn } from './staging.ts'
 import { explain, LEVEL_NAMES, plural, shortDate } from './words.ts'
 
@@ -28,11 +27,11 @@ export function usePlace(place: Place | null) {
   }, [place])
 }
 
-/** One role per tab: what to do, what is known, what can be learnt, how the app behaves. */
+/** One role per tab: what comes next, what one wants to work on, what is known, how the app behaves. */
 const TABS: readonly [string, string, IconName][] = [
   ['', 'Apprendre', 'learn'],
+  ['practice', 'S’entraîner', 'focus'],
   ['progress', 'Progression', 'progress'],
-  ['courses', 'Cours', 'courses'],
   ['settings', 'Réglages', 'settings'],
 ]
 /** Back to a known place, always at the same spot. */
@@ -142,6 +141,7 @@ export const chapterFor = (content: CourseContent, { reason, skillId }: Activity
 export function nameOf(content: CourseContent, part: Activity): string {
   const { reason } = part
   const chapter = chapterFor(content, part)
+  if (reason.kind === 'training') return 'Entraînement'
   if (reason.kind === 'checkpoint') return reason.stage ? stageReview(content, chapter.level) : `Révision de l’épisode ${episodeOf(content, chapter).number}`
   if (part.type === 'lesson') return lessonTitle(content, part.steps[0]!.lessonId)
   return reason.kind === 'due' ? 'Révision du jour' : 'Un peu d’entraînement'
@@ -270,7 +270,6 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
           </div>
         </section>
       )}
-      <ProblemsRow content={content} app={app} />
       <h2>Votre parcours</h2>
       <p>{plural(done, 'leçon faite', 'leçons faites')} sur {total}.{levels.length > 0 && ' Les niveaux sont une estimation.'}</p>
       {stages.map((s) => (
@@ -329,7 +328,6 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
           </ol>
         </section>
       ))}
-      {course.themes.length > 1 && <a className="secondary quiet" href={`#focus/${course.id}`}><Icon name="focus" />Travailler un thème en priorité</a>}
       {(levels.length > 0 || course.metric === 'rating') && (
         <details className="pause">
           <summary><Icon name="info" />{course.stages ? 'Que veut dire cet objectif ?' : 'Que veut dire ce niveau ?'}<Icon name="down" /></summary>
@@ -456,7 +454,8 @@ export function Courses({ app }: { app: AppState }) {
   )
   return (
     <main className="page">
-      <Title>Cours</Title>
+      <Back to="" />
+      <Title>Changer de cours</Title>
       <p role="status" className="status">{message}</p>
       {app.followed.length > 0 && <h2>Vos cours</h2>}
       {list(app.followed, (c) => { app.show(c.course.id); go('') }, (c) => (c === app.active ? 'Continuer' : 'Ouvrir'))}

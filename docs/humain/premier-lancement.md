@@ -28,7 +28,7 @@ La même question revient à chaque cours ajouté : on peut débuter en échecs 
 | **J’ai déjà des bases** | Quelques bases, sans savoir où l’on en est | Un test de dix questions au plus, puis un chapitre conseillé |
 | **Selon votre besoin** | Un voyage, un repas, une difficulté précise | On choisit un [chapitre](./application#les-chapitres), qui commence tout de suite |
 
-En anglais, on peut aussi choisir des thèmes prioritaires, comme les adverbes, en bas de « Apprendre ». Le dernier choix fait, chapitre ou thèmes, passe en premier.
+En anglais, on peut aussi choisir des thèmes prioritaires, comme les adverbes, dans les Réglages. Le dernier choix fait, chapitre ou thèmes, passe en premier.
 
 Aucun choix n’est définitif : on peut refaire le test ou changer de chapitre plus tard.
 

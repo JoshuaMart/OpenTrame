@@ -52,6 +52,8 @@ export function explain(reason: Reason, today: string, titleOf: (skillId: string
       return `Vous n’avez rien à revoir avant ${whenIs(reason.due, today)}, mais vous pouvez vous entraîner.`
     case 'checkpoint':
       return reason.stage ? 'Des questions prises un peu partout dans ce que vous avez appris.' : 'Quelques questions mélangées, pour vérifier ce qui reste.'
+    case 'training':
+      return 'Vous avez choisi cet entraînement.'
     case 'chosen':
       return 'Vous avez choisi cette leçon.'
   }

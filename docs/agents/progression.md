@@ -132,6 +132,17 @@ L’interface affiche le contenu de la séance et la raison du choix, issus de c
 
 **Simulation** (26 décembre 2026, cours d’anglais, 30 jours, une séance par jour, 80 % de réussite la première fois puis 95 %) : 19 notions vues et 16 acquises. Avant les révisions du parcours : 22 et 18. Sans leçon garantie à chaque séance (P20) : 7 et 6. Ces taux sont supposés. Le cours entier demandait environ 65 séances, avant les 19 leçons de P44 et P46.
 
+## Entraînement
+
+**Proposé** (P59). Code : `packages/progress/src/training.ts`, écrans dans `apps/mobile/src/training.tsx` (`#practice`, `#theme/<cours>/<thème>`).
+
+- `trainingSession` prend des notions déjà rencontrées, la moins sûre d’abord, et les mélange. Huit exercices ; une liste de mots ou un dialogue compte pour trois.
+- **Jamais une étape dont la leçon n’a pas été faite,** sauf si la notion est validée par l’évaluation. Les phrases de `practice` viennent quand la règle est apprise.
+- `trainingByType` reprend les étapes déjà faites d’un type, les plus anciennes d’abord.
+- Les réponses ont `source: 'review'` : elles changent l’état et les révisions comme les autres.
+- **Exception : `isRepeated`.** Une phrase `speaking` redite hors de sa leçon est ignorée par `courseProgress` et `checkpointOf`. Sinon, parler un jour où une notion est due repousserait sa révision au lendemain.
+- Une leçon choisie dans un sujet n’enregistre rien dans `chapter` : le parcours ne bouge pas.
+
 ## Problèmes
 
 **Décidé** (D34), règles proposées (P38). Code : `packages/progress/src/problems.ts`. Raisons : [recherche](./recherche-echecs#les-problemes).

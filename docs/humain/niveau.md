@@ -22,7 +22,7 @@ Les deux tests portent sur la grammaire et le vocabulaire. Ils ne disent rien de
 
 Trois façons, qui se complètent :
 
-1. **Vous le dites.** « J’ai du mal avec les adverbes » : ce thème passe en premier, après les révisions du jour. **Déjà possible**, avec « Choisir mes priorités » dans le parcours.
+1. **Vous le dites.** « J’ai du mal avec les adverbes » : ce thème passe en premier, après les révisions du jour. **Déjà possible**, avec « Thèmes prioritaires » dans les Réglages. Pour travailler un sujet une seule fois : [« S’entraîner »](./application#s-entrainer).
 2. **Le test complet le montre.** Exemple : 1 bonne réponse sur 4 sur la place des adverbes.
 3. **Vos erreurs le révèlent.** La même confusion qui revient dans plusieurs leçons est signalée.
 
