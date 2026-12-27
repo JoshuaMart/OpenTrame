@@ -1,8 +1,8 @@
 import type { StepOf } from '@opentrame/schema'
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, Fragment, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from './Icon.tsx'
 import { SpeechContext } from './Speech.tsx'
-import type { StepProps } from './steps.tsx'
+import { Verdict, type StepProps } from './steps.tsx'
 
 /** One's own voice, kept only until the next one. */
 export interface Take {
@@ -25,25 +25,28 @@ export interface Mic {
 
 export const MicContext = createContext<Mic | null>(null)
 
-export interface Remark {
-  word: string
-  advice: string
+/** What was heard in a take. */
+export interface Heard {
+  /** The whole sentence. `unsure`: neither right nor wrong. */
+  words: readonly { text: string; state: 'good' | 'again' | 'unsure' }[]
+  /** How to say again the first words that need it. */
+  remarks: readonly { word: string; advice: string }[]
 }
 /** Someone who listens and says which sounds to work on. Null unless the learner asked for it: the voice leaves the device. */
 export interface Coach {
-  correct: (sound: Blob, sentence: string, signal: AbortSignal) => Promise<{ remarks: readonly Remark[]; more: boolean }>
+  correct: (sound: Blob, sentence: string, signal: AbortSignal) => Promise<Heard>
   /** The reason of a failure, for the learner. */
   explain: (error: unknown) => string
 }
 export const CoachContext = createContext<Coach | null>(null)
 
-type Advice = { wait: true } | { problem: string } | Awaited<ReturnType<Coach['correct']>>
+type Advice = { wait: true } | { problem: string } | (Heard & { fixed: readonly string[] })
 
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 /**
  * Listen, repeat, compare. Nothing is judged: the answer is always `assisted`, so it never changes what is known.
- * With a coach, sounds to work on are shown after a take. They are advice, never a mark.
+ * With a coach, each word turns right or to say again after a take. Still nothing is counted.
  * `said`: with the microphone. `aloud`: without. `skipped`: cannot speak now, the only one that is not `correct`.
  */
 export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<StepOf<'speaking'>>) {
@@ -55,6 +58,8 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
   const [take, setTake] = useState<Take | null>(null)
   const [advice, setAdvice] = useState<Advice | null>(null)
   const asking = useRef<AbortController | null>(null)
+  /** Words to say again after the last take: what got better is worth telling. */
+  const before = useRef<string[]>([])
   const [level, setLevel] = useState(0)
   /** What comes next in the exercise: it is the button in colour. */
   const [heard, setHeard] = useState(false)
@@ -105,7 +110,7 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
     onAnswer({ answer: how, correct: how !== 'skipped', assisted: true, retry: false })
   }
 
-  /** On its own: listening to oneself or going on never waits for it. */
+  /** Going on never has to wait for it. */
   const correct = async (own: Take) => {
     if (!coach) return
     asking.current?.abort()
@@ -113,7 +118,10 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
     setAdvice({ wait: true })
     let result: Advice
     try {
-      result = await coach.correct(await own.sound(), step.text, mine.signal)
+      const heard = await coach.correct(await own.sound(), step.text, mine.signal)
+      const of = (state: string) => heard.words.flatMap((w) => (w.state === state ? [w.text] : []))
+      result = { ...heard, fixed: before.current.filter((w) => of('good').includes(w)) }
+      if (!mine.signal.aborted) before.current = of('again')
     } catch (e) {
       if (mine.signal.aborted) return
       result = { problem: coach.explain(e) }
@@ -180,7 +188,7 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
       if (!own) return setMessage('On n’a rien entendu. Parlez un peu plus près du téléphone.')
       now.current.take = own
       setTake(own)
-      setMessage(speech ? 'Écoutez le modèle, puis vous.' : 'C’est enregistré.')
+      setMessage(coach ? '' : speech ? 'Écoutez le modèle, puis vous.' : 'C’est enregistré.')
       answer('said')
       void correct(own)
     } catch (e) {
@@ -202,35 +210,70 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
     answer(how)
     onNext()
   }
+  const shown = take && !busy ? advice : null
+  const waiting = shown && 'wait' in shown
+  const heardAs = shown && 'words' in shown ? shown : null
+  const again = heardAs && heardAs.remarks.length > 0
+
+  const hear = (primary: boolean) => (
+    <button ref={compare} type="button" className={primary ? 'primary' : 'secondary'} onClick={() => (state === 'play' ? stop() : play(step.text, take))}>
+      <Icon name={state === 'play' ? 'stop' : 'listen'} />{state === 'play' ? 'Arrêter' : speech ? 'Comparer' : 'Me réécouter'}
+    </button>
+  )
+  const redo = (label: string, primary = false) => <button type="button" className={primary ? 'primary' : 'secondary'} onClick={record}><Icon name="mic" />{label}</button>
+  const next = (primary: boolean) => <button type="button" className={primary ? 'primary' : 'secondary'} onClick={() => go('said')}>{nextLabel}</button>
   return (
     <>
       {step.context && <p className="context">{step.context}</p>}
       <div>
-        <p className="sentence" lang={lang}>{step.text}</p>
+        <p className="sentence" lang={lang}>
+          {heardAs ? heardAs.words.map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span className={`heard-${w.state}`}>{w.text}</span></Fragment>) : step.text}
+        </p>
         <p className="muted">{step.translation}</p>
       </div>
-      <p className="hint"><Icon name="hint" />{step.tip}</p>
+      {!heardAs && <p className="hint"><Icon name="hint" />{step.tip}</p>}
 
       {state === 'ask' ? (
         <div className="mic-ask">
-          <h2>{coach ? 'Votre voix sera envoyée' : 'Votre voix reste ici'}</h2>
-          <p>{coach ? 'Vous avez activé la correction : chaque phrase enregistrée part chez OpenAI. Sur ce téléphone, elle s’efface à la phrase suivante.' : 'Pour vous réécouter, il faut le micro. Rien n’est envoyé ni gardé : l’enregistrement s’efface à la phrase suivante.'}</p>
+          <h2>Votre voix reste ici</h2>
+          <p>Pour vous réécouter, il faut le micro. Rien n’est envoyé ni gardé : l’enregistrement s’efface à la phrase suivante.</p>
           <button type="button" className="primary" autoFocus onClick={record}>Utiliser le micro</button>
           <button type="button" className="secondary" onClick={() => { setBlocked(true); setState('idle') }}>Continuer sans micro</button>
         </div>
       ) : (
         <div className="turn">
           {state === 'record' && <div className="mic-level" aria-hidden="true"><i style={{ width: `${Math.min(100, level * 400)}%` }} /></div>}
-          {take && !busy && <div className="wave" aria-hidden="true">{take.bars.map((h, i) => <i key={i} style={{ height: `${Math.max(5, h * 100)}%` }} />)}</div>}
-          <p className="muted" role="status">{blocked && !take ? 'Sans micro, dites la phrase à voix haute, puis continuez.' : message || (coach && !take && !blocked ? 'Votre phrase sera envoyée à OpenAI pour la correction.' : '')}</p>
-          {take && !busy && advice && <Correction advice={advice} lang={lang} say={speech ? (word) => void play(word, null) : null} retry={() => void correct(take)} />}
-          {take && !busy ? (
+          {take && !busy && !heardAs && (
+            <div className={waiting ? 'wave scanned' : 'wave'} aria-hidden="true">
+              {take.bars.map((h, i) => <i key={i} style={{ height: `${Math.max(5, h * 100)}%`, animationDelay: `${i * 30}ms` }} />)}
+            </div>
+          )}
+          {waiting ? (
+            <p className="analysing" role="status"><span className="spinner" aria-hidden="true" />Analyse de votre prononciation…</p>
+          ) : (
+            <p className="muted" role="status">{blocked && !take ? 'Sans micro, dites la phrase à voix haute, puis continuez.' : message}</p>
+          )}
+          {shown && 'problem' in shown && (
+            <div className="coach-problem" role="alert">
+              <p>{shown.problem} Comparez votre voix au modèle.</p>
+              <button type="button" className="link" onClick={() => void correct(take!)}>Réessayer la correction</button>
+            </div>
+          )}
+          {waiting ? (
+            <button type="button" className="link" onClick={() => go('said')}>Continuer sans attendre</button>
+          ) : heardAs ? (
+            <Result
+              key={again ? 'again' : 'good'}
+              heard={heardAs}
+              lang={lang}
+              say={speech ? (word) => void play(word, null) : null}
+              actions={again ? <>{redo('Réessayer', true)}<div className="pair">{hear(false)}{next(false)}</div></> : <>{next(true)}<div className="pair">{hear(false)}{redo('Refaire')}</div></>}
+            />
+          ) : take && !busy ? (
             <>
-              <button ref={compare} type="button" className={compared && state !== 'play' ? 'secondary' : 'primary'} onClick={() => (state === 'play' ? stop() : play(step.text, take))}>
-                <Icon name={state === 'play' ? 'stop' : 'listen'} />{state === 'play' ? 'Arrêter' : speech ? 'Comparer' : 'Me réécouter'}
-              </button>
-              <button type="button" className="secondary" onClick={record}><Icon name="mic" />Refaire</button>
-              <button type="button" className={compared && state !== 'play' ? 'primary' : 'secondary'} onClick={() => go('said')}>{nextLabel}</button>
+              {hear(!compared || state === 'play')}
+              {redo('Refaire')}
+              {next(compared && state !== 'play')}
             </>
           ) : (
             <>
@@ -246,7 +289,7 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
                   type="button"
                   className={heard || !speech || busy ? 'primary' : 'secondary'}
                   disabled={state === 'opening'}
-                  onClick={() => (state === 'record' ? now.current.recording?.finish() : mic!.known() ? record() : (hush(), setMessage(''), setState('ask')))}
+                  onClick={() => (state === 'record' ? now.current.recording?.finish() : coach || mic!.known() ? record() : (hush(), setMessage(''), setState('ask')))}
                 >
                   <Icon name={state === 'record' ? 'stop' : 'mic'} />{state === 'record' ? 'J’ai fini' : 'Répéter'}
                 </button>
@@ -260,32 +303,36 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
   )
 }
 
-function Correction({ advice, lang, say, retry }: { advice: Advice; lang: string | undefined; say: ((word: string) => void) | null; retry: () => void }) {
+/** The same panel as the other exercises. It judges a take, never the learner: nothing is counted. */
+function Result({ heard: { words, remarks, fixed }, lang, say, actions }: { heard: Heard & { fixed: readonly string[] }; lang: string | undefined; say: ((word: string) => void) | null; actions: ReactNode }) {
+  const names = (list: readonly string[]) => list.map((w) => `«\u00a0${w.replace(/[.,!?;:]+$/, '')}\u00a0»`).join(', ')
+  const count = words.filter((w) => w.state === 'again').length
+  const unsure = words.flatMap((w) => (w.state === 'unsure' ? [w.text] : []))
   return (
-    <section className="coach" aria-label="Correction par l’IA" aria-live="polite">
-      <p className="coach-head"><b>Correction</b><span className="tag">IA</span></p>
-      {'wait' in advice ? (
-        <p>L’IA écoute votre phrase…</p>
-      ) : 'problem' in advice ? (
+    <Verdict
+      mark={count ? '✕' : '✓'}
+      title={count === 0 ? 'C’est bien dit' : count === 1 ? 'Un mot à reprendre' : `${count} mots à reprendre`}
+      action={
         <>
-          <p>{advice.problem} Vous pouvez comparer votre voix au modèle.</p>
-          <button type="button" className="link" onClick={retry}>Réessayer la correction</button>
+          {fixed.length > 0 && <p className="fixed"><Icon name="check" />{names(fixed)} : c’est mieux.</p>}
+          {count === 0 && !fixed.length && <p>Aucun son à reprendre.</p>}
+          {remarks.length > 0 && (
+            <ul className="remarks">
+              {remarks.map(({ word, advice }) => (
+                <li key={word}>
+                  <span><b lang={lang}>{word}</b>{advice}</span>
+                  {say && <button type="button" className="listen" aria-label={`Écouter le mot ${word}`} onClick={() => say(word)}><Icon name="listen" /></button>}
+                </li>
+              ))}
+            </ul>
+          )}
+          {unsure.length > 0 && <p className="fine">Pas sûr pour {names(unsure)}.</p>}
+          {count > 0 && <p className="fine">{count > remarks.length ? 'Commencez par ces deux mots. ' : ''}L’IA peut se tromper.</p>}
+          {actions}
         </>
-      ) : advice.remarks.length === 0 ? (
-        <p>Aucun son à reprendre n’a été repéré.</p>
-      ) : (
-        <>
-          <ul>
-            {advice.remarks.map(({ word, advice: text }) => (
-              <li key={word}>
-                <span><b lang={lang}>{word}</b><span>{text}</span></span>
-                {say && <button type="button" className="hear" aria-label={`Écouter le mot ${word}`} onClick={() => say(word)}><Icon name="listen" /></button>}
-              </li>
-            ))}
-          </ul>
-          <p className="muted">{advice.more ? 'Commencez par ces deux mots. ' : ''}L’IA peut se tromper : fiez-vous aussi à votre oreille.</p>
-        </>
-      )}
-    </section>
+      }
+    >
+      {null}
+    </Verdict>
   )
 }

@@ -1,4 +1,4 @@
-import type { Coach, Remark } from '@opentrame/ui'
+import type { Coach, Heard as Verdict } from '@opentrame/ui'
 
 /** Pronunciation, listened to by OpenAI with the learner's own key. How it was measured: docs/agents/audit-cours.md. */
 const ENDPOINT = 'https://api.openai.com/v1/responses'
@@ -82,18 +82,22 @@ function wordsFor({ word, expected_sound, heard_sound }: Omit<Heard, 'sure'>): s
 /** Written here and not by the model, so that an advice is never invented. */
 export const adviceFor = (e: Omit<Heard, 'sure'>) => wordsFor(e).replaceAll('« ', '«\u00a0').replaceAll(' »', '\u00a0»')
 
-/** Only what the model is sure of, in the order of the sentence. */
-export function remarksFrom(answer: unknown, sentence: string): { remarks: Remark[]; more: boolean } {
+/**
+ * Every word of the sentence, and an advice for the first ones to say again.
+ * A word the model hesitates about is neither right nor wrong: a false correction is worse than a missed one.
+ */
+export function verdictFrom(answer: unknown, sentence: string): Verdict {
   const { status, output } = answer as { status?: string; output?: { type: string; content?: { type: string; text?: string }[] }[] }
   const written = output?.flatMap((o) => (o.type === 'message' ? (o.content ?? []) : [])).find((c) => c.type === 'output_text')?.text
   if (status !== 'completed' || !written) throw new Error(`No verdict: ${status}`)
   const { errors } = JSON.parse(written) as { errors: Heard[] }
-  const said = ` ${plain(sentence)} `
-  const place = (e: Heard) => said.indexOf(` ${plain(e.word)} `)
-  const sure = errors.filter((e) => e.sure && plain(e.word) && place(e) >= 0).toSorted((a, b) => place(a) - place(b))
-  const words = [...new Map(sure.toReversed().map((e) => [plain(e.word), e])).values()].toSorted((a, b) => place(a) - place(b))
-  const asWritten = (e: Heard) => sentence.split(/\s+/).find((t) => plain(t) === plain(e.word))?.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') ?? e.word
-  return { remarks: words.slice(0, MOST).map((e) => ({ word: asWritten(e), advice: adviceFor(e) })), more: words.length > MOST }
+  const about = (token: string) => errors.filter((e) => plain(token) && plain(e.word).split(' ').includes(plain(token)))
+  const words = sentence.split(/\s+/).map((text) => {
+    const found = about(text)
+    return { text, state: found.some((e) => e.sure) ? ('again' as const) : found.length ? ('unsure' as const) : ('good' as const) }
+  })
+  const again = [...new Set(words.flatMap((w) => (w.state === 'again' ? [w.text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')] : [])))]
+  return { words, remarks: again.slice(0, MOST).map((word) => ({ word, advice: adviceFor(about(word).find((e) => e.sure)!) })) }
 }
 
 export function problemFor(status: number, code?: string | null): string {
@@ -137,7 +141,7 @@ export const coachWith = (key: string): Coach => ({
   correct: async (sound, sentence, signal) => {
     const answer = await ask(key, requestFor(sentence, await base64(sound)), signal)
     try {
-      return remarksFrom(answer, sentence)
+      return verdictFrom(answer, sentence)
     } catch (e) {
       console.error(e)
       throw new CoachProblem('La réponse d’OpenAI n’est pas lisible.')

@@ -155,7 +155,7 @@ Astra seul, mis en difficulté :
 - **Voix françaises lisant l’anglais** : 75 bonnes réponses sur 84, et 27 sur 27 pour le *th* et le *h*. Les erreurs viennent surtout de *live* / *leave* et *sit* / *seat*, où le « i » français est entre les deux.
 - Une sortie JSON contrainte (`text.format`, `json_schema`) marche avec du son dans l’API Responses.
 
-**Conclusion : seul Astra passe le seuil, avec des voix de synthèse.** Le mainteneur a demandé de l’ajouter directement à l’application, en option (D47). Reste à le vérifier avec de vraies voix françaises, dont la sienne.
+**Conclusion : seul Astra passe le seuil, avec des voix de synthèse.** Le mainteneur a demandé de l’ajouter directement à l’application, en option (D47). Premier essai avec sa voix, le 27 décembre : l’erreur faite exprès est trouvée. Restent à compter les fausses alertes, avec sa voix et d’autres.
 
 Relancer le contrôle de l’essai sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
 

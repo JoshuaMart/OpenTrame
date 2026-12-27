@@ -73,12 +73,19 @@ Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’u
 
 ### Se faire corriger
 
-**Décidé**, en option. Dans les Réglages, on colle sa clé OpenAI et on accepte d’envoyer sa voix. Une IA écoute alors chaque phrase dite et signale **un ou deux mots à reprendre**, avec un conseil : « On entend « t » au lieu de « th ». Mettez le bout de la langue entre les dents. »
+**Décidé**, en option. Dans les Réglages, on colle sa clé OpenAI et on accepte d’envoyer sa voix. Ensuite, la leçon n’en parle plus.
+
+1. On dit la phrase. Une animation montre que l’analyse est en cours, environ deux secondes.
+2. La phrase se colore : **en vert les mots bien dits, en rouge souligné ceux à reprendre**. Un mot reste blanc quand l’IA hésite.
+3. Un panneau donne un conseil pour un ou deux mots : « On entend « t » au lieu de « th ». Mettez le bout de la langue entre les dents. »
+4. Le bouton principal propose de réessayer. Si tout est bon, il propose de continuer. Au nouvel essai, l’application dit quels mots se sont améliorés.
+
+On peut toujours continuer sans réussir.
 
 - **Ce n’est pas une note.** Rien ne change dans la progression.
-- **Elle se tait quand elle hésite**, car une fausse correction ferait plus de mal qu’un oubli.
+- **Elle ne corrige pas quand elle hésite**, car une fausse correction ferait plus de mal qu’un oubli.
 - **Prix :** environ 0,3 centime de dollar par phrase, payé à OpenAI.
-- **Limite :** les mesures sont très bonnes, mais avec des voix de synthèse seulement. De vrais débutants restent à écouter.
+- **Limite :** les mesures sont très bonnes, mais avec des voix de synthèse. Un premier essai avec une vraie voix a bien trouvé l’erreur faite exprès. De vrais débutants restent à écouter.
 
 Sans cette option, l’application ne dit pas si l’on prononce bien.
 

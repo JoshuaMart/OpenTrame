@@ -138,11 +138,13 @@ D47 et P58. `ui` ne connaît que `CoachContext` ; il est vide sans clé ou hors 
 - **La question, le modèle et l’effort sont ceux qui ont été mesurés.** Refaire les mesures avant de les changer. Le son part en 16 kHz mono, comme dans les mesures.
 - Le modèle ne donne que le mot, le son attendu, le son entendu et `sure`. `adviceFor` en tire le conseil. Le modèle écrit tantôt un son, tantôt le mot entier, tantôt « omitted » : comparer les deux textes, sans supposer un format.
 - Une réponse coupée ou refusée est une panne, jamais « rien à reprendre ».
-- La correction ne bloque rien : on peut comparer, refaire ou continuer pendant l’attente. Une nouvelle prise annule la demande.
+- Pendant l’attente, un seul lien : « Continuer sans attendre ». Quitter la phrase ou refaire une prise annule la demande. En cas de panne, l’exercice redevient celui sans IA.
+- `verdictFrom` donne un état à **chaque mot** : `good`, `again`, `unsure`. Le résultat reprend le panneau `Verdict` des autres exercices, mais la réponse reste `assisted`.
+- Avec une clé, « Répéter » ouvre le micro sans explication : l’accord est donné dans les Réglages. Sans clé, l’explication « Votre voix reste ici » demeure.
 - `api.openai.com` accepte les appels d’une page (CORS) : pas besoin d’extension réseau.
 - La clé est vérifiée par une vraie petite question. Une clé peut exister sans crédit ni accès au modèle.
 
-Testé dans Chrome avec une fausse réponse d’OpenAI. Installé le 27 décembre 2026 sur le Galaxy S23 Ultra du mainteneur, par-dessus la version précédente : l’application s’ouvre, la progression est gardée. **Non vérifié :** une vraie voix, le stockage chiffré sur un téléphone, un réseau lent.
+Testé dans Chrome avec une fausse réponse d’OpenAI. Installé le 27 décembre 2026 sur le Galaxy S23 Ultra du mainteneur, par-dessus la version précédente : l’application s’ouvre, la progression est gardée. Le mainteneur a activé sa clé et dit une phrase avec une erreur exprès : elle est trouvée, et l’attente lui convient. **Non vérifié :** les fausses alertes avec de vraies voix, la clé après un redémarrage, un réseau lent.
 
 ## Boutiques et licences
 

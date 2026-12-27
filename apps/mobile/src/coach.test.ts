@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { adviceFor, problemFor, remarksFrom, requestFor } from './coach.ts'
+import { adviceFor, problemFor, requestFor, verdictFrom } from './coach.ts'
 
 const advice = (word: string, expected_sound: string, heard_sound: string) => adviceFor({ word, expected_sound, heard_sound })
 const answer = (...errors: [word: string, expected: string, heard: string, sure?: boolean][]) => ({
@@ -28,20 +28,25 @@ test('a mistake without a rule never gets an invented advice', () => {
   assert.match(advice('next', 'nekst', 'neks'), /manque un son/)
   assert.match(advice('bus', '', ''), /autrement que le modèle/)
 })
-test('keeps what the model is sure of, in the order of the sentence, two at most', () => {
+const states = (v: ReturnType<typeof verdictFrom>) => v.words.map((w) => `${w.text}:${w.state}`).join(' ')
+test('every word is right, to say again, or left alone when the model hesitates', () => {
   const said = 'I’m hungry, but they have three hats.'
-  assert.deepEqual(remarksFrom(answer(), said), { remarks: [], more: false })
-  assert.deepEqual(remarksFrom(answer(['three', 'θ', 'f', false]), said).remarks, [])
-  const all = remarksFrom(answer(['Three', 'θ', 't'], ['they', 'ð', 'z'], ['they', 'eɪ', 'iː'], ['I’m', 'm', 'n']), said)
+  assert.equal(states(verdictFrom(answer(), 'I’m here.')), 'I’m:good here.:good')
+  assert.deepEqual(verdictFrom(answer(['three', 'θ', 'f', false]), said).remarks, [])
+  assert.match(states(verdictFrom(answer(['three', 'θ', 'f', false]), said)), /three:unsure hats\.:good/)
+  const all = verdictFrom(answer(['Three', 'θ', 't'], ['they', 'ð', 'z'], ['they', 'eɪ', 'iː', false], ["I'm", 'm', 'n']), said)
+  assert.equal(states(all), 'I’m:again hungry,:good but:good they:again have:good three:again hats.:good')
   assert.deepEqual(all.remarks.map((r) => r.word), ['I’m', 'they'])
   assert.match(all.remarks[1]!.advice, /«.z.»/)
-  assert.equal(all.more, true)
 })
-test('a word that is not in the sentence is left out', () => assert.deepEqual(remarksFrom(answer(['hat', 'h', '']), 'He has two hats.').remarks, []))
-test('an answer cut short or refused is a problem, never "nothing to correct"', () => {
-  assert.throws(() => remarksFrom({ status: 'incomplete', output: [] }, 'Hello.'))
-  assert.throws(() => remarksFrom({ status: 'completed', output: [{ type: 'message', content: [{ type: 'refusal' }] }] }, 'Hello.'))
-  assert.throws(() => remarksFrom({}, 'Hello.'))
+test('several words named at once, or a word that is not in the sentence', () => {
+  assert.equal(states(verdictFrom(answer(['half past', 'h', '']), 'At half past nine.')), 'At:good half:again past:again nine.:good')
+  assert.deepEqual(verdictFrom(answer(['hat', 'h', '']), 'He has two hats.').remarks, [])
+})
+test('an answer cut short or refused is a problem, never "well said"', () => {
+  assert.throws(() => verdictFrom({ status: 'incomplete', output: [] }, 'Hello.'))
+  assert.throws(() => verdictFrom({ status: 'completed', output: [{ type: 'message', content: [{ type: 'refusal' }] }] }, 'Hello.'))
+  assert.throws(() => verdictFrom({}, 'Hello.'))
 })
 test('nothing is stored at OpenAI by request, and the sentence is given', () => {
   const body = requestFor('We have three children.', 'AAAA')
