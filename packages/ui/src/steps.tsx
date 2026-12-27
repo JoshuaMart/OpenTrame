@@ -6,6 +6,7 @@ import { Icon } from './Icon.tsx'
 import { fullSentence, GapSentence } from './Lines.tsx'
 import { Listen, SpeechContext, usePlay } from './Speech.tsx'
 import { Reading } from './Reading.tsx'
+import { SoundContext } from './sound.ts'
 import { Speaking } from './Speaking.tsx'
 import { PLAIN, Portrait, Stage, type Mood, type Staging } from './story.tsx'
 
@@ -32,10 +33,12 @@ export interface StepProps<T extends Step = Step> {
   onNext: () => void
 }
 
-/** Moves the screen reader and the scroll to the result. */
-export function Verdict({ mark, title, staging, action, children }: { mark?: '✓' | '✕'; title: string; staging?: Staging | undefined; action: ReactNode; children: ReactNode }) {
+/** Moves the screen reader and the scroll to the result, and plays its sound. `quiet`: it is not an answer of the learner. */
+export function Verdict({ mark, title, staging, quiet = false, action, children }: { mark?: '✓' | '✕'; title: string; staging?: Staging | undefined; quiet?: boolean; action: ReactNode; children: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null)
+  const play = useContext(SoundContext)
   useEffect(() => {
+    if (mark && !quiet) play?.(mark === '✓' ? 'right' : 'wrong')
     ref.current?.focus({ preventScroll: true })
     ref.current?.closest('.verdict-box')?.scrollIntoView({ block: 'nearest' })
   }, [])
@@ -610,7 +613,7 @@ function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepPro
           {wrong.feedback}
         </Verdict>
       ) : solved ? (
-        <Verdict staging={staging} mark="✓" title={failed.current && !outcome ? 'La solution' : 'Bien vu'} action={<Next label={nextLabel} onNext={onNext} />}>
+        <Verdict staging={staging} mark="✓" quiet={!outcome} title={failed.current && !outcome ? 'La solution' : 'Bien vu'} action={<Next label={nextLabel} onNext={onNext} />}>
           {step.success}
         </Verdict>
       ) : (

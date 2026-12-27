@@ -2,6 +2,7 @@ import { Icon, type IconName } from '@opentrame/ui'
 import { useRef, useState, type ReactNode } from 'react'
 import { go, REPOSITORY, type AppState } from './app.ts'
 import { Title } from './screens.tsx'
+import { playResult } from './sound.ts'
 import { plural } from './words.ts'
 
 /** Everything the learner is about to lose, counted. */
@@ -52,6 +53,21 @@ export function Settings({ app }: { app: AppState }) {
           <Row icon="focus" title="Thèmes prioritaires" about={focus.length ? focus.map((t) => t.title).join(', ') : `Aucun pour l’instant, en ${active!.course.title.toLowerCase()}`} to={`#focus/${active!.course.id}/settings`} />
         )}
         <Row icon="mic" title="Correction de la prononciation" about={app.voiceKey ? 'Activée, avec votre clé OpenAI' : 'Désactivée. Une IA écoute vos phrases à voix haute'} to="#pronunciation" />
+        <li>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={app.profile.sounds}
+            onClick={() => {
+              app.setSounds(!app.profile.sounds)
+              if (!app.profile.sounds) playResult('right')
+            }}
+          >
+            <span className="tile"><Icon name="listen" /></span>
+            <span><b>Sons des réponses</b><small>Un son court quand c’est juste, un autre quand c’est faux</small></span>
+            <i className="switch" />
+          </button>
+        </li>
       </ul>
 
       <h2>À propos</h2>

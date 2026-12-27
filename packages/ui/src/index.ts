@@ -1,6 +1,7 @@
 export { Icon } from './Icon.tsx'
 export { type IconName } from './icons.ts'
 export { MiniLine, ProgressLine, STATE_NAMES, StateMark } from './Lines.tsx'
+export { SoundContext, type Result } from './sound.ts'
 export { SpeechContext, type Speech } from './Speech.tsx'
 export { CoachContext, MicContext, type Coach, type Heard, type Mic, type Take } from './Speaking.tsx'
 export { ChessPosition, StepView, type Answer, type StepProps } from './steps.tsx'

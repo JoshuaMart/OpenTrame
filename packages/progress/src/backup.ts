@@ -26,6 +26,8 @@ const profile = z.object({
   focus: z.record(z.string(), z.array(z.string())).default({}),
   /** A skill of the chapter chosen last, by course. */
   chapter: z.record(z.string(), z.string()).default({}),
+  /** A sound after each answer. */
+  sounds: z.boolean().default(true),
 })
 /** Version 2 has answers to problems, that an older app would refuse. */
 const backup = z.object({ format: z.literal('opentrame-progress'), version: z.union([z.literal(1), z.literal(2)]), attempts: z.array(attempt), profile })
@@ -60,6 +62,7 @@ export function mergeBackup(
       starts: { ...file.profile.starts, ...here.profile.starts },
       focus: { ...file.profile.focus, ...here.profile.focus },
       chapter: { ...file.profile.chapter, ...here.profile.chapter },
+      sounds: here.profile.sounds,
       ratings: [...here.profile.ratings, ...file.profile.ratings.filter((r) => !rated.has(r.id))],
     },
   }

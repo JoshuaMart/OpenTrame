@@ -176,10 +176,11 @@ Cette mesure sert au tracé de « Progression » pour un cours suivi avec un Elo
 
 ## Sauvegarde
 
-Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis, les priorités, le chapitre choisi et les Elo saisis.
+Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis, les priorités, le chapitre choisi, les Elo saisis et le réglage des sons.
 
 - L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
 - Un fichier non reconnu ne change rien.
+- Le réglage des sons du téléphone reste celui du téléphone. Absent d’un ancien fichier, il vaut « actif ».
 - Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne. La version 2 ajoute les réponses aux problèmes. La version 1 se lit toujours.
 
 ## Mémoire

@@ -3,7 +3,7 @@ import { Capacitor } from '@capacitor/core'
 import type { Attempt, Profile } from '@opentrame/progress'
 import { RESET, scriptsFrom } from './migrations.ts'
 
-export const NEW_PROFILE: Profile = { followed: [], active: null, starts: {}, ratings: [], focus: {}, chapter: {} }
+export const NEW_PROFILE: Profile = { followed: [], active: null, starts: {}, ratings: [], focus: {}, chapter: {}, sounds: true }
 
 export interface Storage {
   load: () => Promise<{ attempts: Attempt[]; profile: Profile }>

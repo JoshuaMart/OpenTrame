@@ -63,6 +63,7 @@ export interface AppState {
   next: (content: CourseContent, choices?: Choices) => Activity[]
   /** Themes found hard. Also follows the course. */
   setFocus: (courseId: string, themes: string[]) => void
+  setSounds: (on: boolean) => void
   rate: (rating: Omit<Rating, 'id' | 'at'>) => void
   unrate: (id: string) => void
   backup: () => string
@@ -171,6 +172,7 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
         /* The last choice wins: these themes now come before the chapter chosen earlier. */
         chapter: themes.length ? Object.fromEntries(Object.entries(profile.chapter).filter(([course]) => course !== id)) : profile.chapter,
       }),
+    setSounds: (sounds) => change({ ...profile, sounds }),
     rate: (r) => change({ ...profile, ratings: addRating(profile.ratings, { ...r, id: crypto.randomUUID(), at: localIso(new Date()) }) }),
     unrate: (id) => change({ ...profile, ratings: profile.ratings.filter((r) => r.id !== id) }),
     backup: () => writeBackup(attempts, profile),

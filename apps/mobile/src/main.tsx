@@ -1,8 +1,9 @@
 import '@fontsource-variable/figtree/wght.css'
 import '@fontsource-variable/newsreader/opsz.css'
 import '@opentrame/ui/style.css'
+import { SoundContext } from '@opentrame/ui'
 import { createRoot } from 'react-dom/client'
-import { useApp, useRoute } from './app.ts'
+import { useApp, useRoute, type AppState } from './app.ts'
 import { Backup } from './backup.tsx'
 import { ChapterPage } from './chapter.tsx'
 import { Doing } from './doing.tsx'
@@ -16,13 +17,18 @@ import { Progress } from './progress.tsx'
 import { Pronunciation } from './pronunciation.tsx'
 import { Courses, Home, StartPoint, Tabs } from './screens.tsx'
 import { Settings } from './settings.tsx'
+import { playResult } from './sound.ts'
 import { Theme, Training } from './training.tsx'
 import './style.css'
 
 function App() {
   const app = useApp()
-  const route = useRoute()
   if ('loading' in app) return app.problem ? <p className="problem" role="alert">{app.problem}</p> : null
+  return <SoundContext value={app.profile.sounds ? playResult : null}><Screens app={app} /></SoundContext>
+}
+
+function Screens({ app }: { app: AppState }) {
+  const route = useRoute()
   const problem = app.problem && <p className="problem" role="alert">{app.problem}</p>
   if (route === 'do' && app.session) return <>{problem}<Doing key={app.session.id} session={app.session} app={app} /></>
   if (route.startsWith('start/')) return <>{problem}<StartPoint id={route.slice(6)} app={app} /></>

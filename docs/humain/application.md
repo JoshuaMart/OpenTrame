@@ -34,7 +34,7 @@ pnpm run app:dev
 | **Progression** | Voir ce que l’on sait, ce qui revient et quand, son niveau |
 | **Épisode** | Voir ses leçons, en faire une, ou dire « Je connais déjà » |
 | **Changer de cours** | Changer de cours, en ajouter un, en mettre un en pause. On l’ouvre avec « Changer », en haut |
-| **Réglages** | Sauvegarder sa progression, choisir ses thèmes prioritaires, revoir la présentation, ou tout remettre à zéro |
+| **Réglages** | Sauvegarder sa progression, choisir ses thèmes prioritaires, couper les sons, revoir la présentation, ou tout remettre à zéro |
 | **Profs** | Découvrir les professeurs qui écrivent les cours. Absent de la première version |
 | **Problèmes** | Résoudre six positions d’échecs, puis voir ce qu’il fallait trouver |
 | **Exercice** | Répondre, comprendre son erreur, recommencer |
@@ -152,6 +152,14 @@ Dans les leçons d’anglais, un bouton « Écouter » lit la phrase avec la voi
 Dans les listes de vocabulaire, quelques mots se devinent aussi à l’oreille. « Lire le mot » les affiche.
 
 Une voix de synthèse aide à débuter, mais ne remplace pas de vraies voix avec leurs accents.
+
+## Les sons des réponses
+
+**Proposé.** Un son court accompagne chaque correction : deux notes qui montent quand c’est juste, deux notes plus douces qui descendent quand c’est faux. Jamais de bruit de buzzer : une erreur n’est pas une punition.
+
+- **On peut les couper** dans les Réglages. Rien n’est dit seulement par le son.
+- **Pas de son** pendant le test rapide, après une phrase à voix haute, ni quand on demande la solution aux échecs.
+- Ils suivent le volume des médias, comme la voix. Un téléphone en vibreur les joue donc aussi.
 
 ## Règles importantes
 

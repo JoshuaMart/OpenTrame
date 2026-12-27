@@ -310,6 +310,7 @@ function Result({ heard: { words, remarks, fixed }, lang, say, actions }: { hear
   const unsure = words.flatMap((w) => (w.state === 'unsure' ? [w.text] : []))
   return (
     <Verdict
+      quiet
       mark={count ? '✕' : '✓'}
       title={count === 0 ? 'C’est bien dit' : count === 1 ? 'Un mot à reprendre' : `${count} mots à reprendre`}
       action={
