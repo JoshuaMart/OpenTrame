@@ -37,9 +37,10 @@ function example(content: (typeof list)[number]): Slide[] {
   }]
 }
 
+const found = list.flatMap((c) => mistakeOf(c) ?? [])[0]
+
 /** A mistake taken from a lesson, with the answer it gets. */
 function mistake(): Slide[] {
-  const found = list.flatMap((c) => mistakeOf(c) ?? [])[0]
   if (!found) return []
   return [{
     title: 'On vous explique vos erreurs',
@@ -58,6 +59,30 @@ function mistake(): Slide[] {
 }
 
 const STATES = ['mastered', 'fragile', 'unseen'] as const
+
+/** The person of the mistake, after the right answer this time, and what is now known. Without a mistake, the one who welcomes. */
+function known(): Slide {
+  const intro = introOf(list[0]!)
+  const { place, look, bubble } = found
+    ? { place: found.staging.place, look: found.staging.lookOf(found.speaker), bubble: found.then ? { name: found.speaker, text: found.then, lang: found.lang } : null }
+    : intro
+  return {
+    title: 'Vous voyez ce que vous savez',
+    text: 'Ce qui reste à confirmer revient les jours suivants, jusqu’à ce que ce soit acquis.',
+    place,
+    picture: (
+      <>
+        <Stage place={place} look={look} mood="grin" bubble={bubble} />
+        <ul className="known">
+          {STATES.map((state, i) => (
+            <li key={state}><StateMark state={state} /><b>{list[0]!.course.skills[i]!.title}</b><small>{STATE_NAMES[state]}{state === 'fragile' && ' demain'}</small></li>
+          ))}
+        </ul>
+      </>
+    ),
+  }
+}
+
 const SLIDES: Slide[] = [
   {
     title: `Apprenez ${new Intl.ListFormat('fr').format(list.map((c) => pitchOf(c).subject))}`,
@@ -74,18 +99,7 @@ const SLIDES: Slide[] = [
   },
   ...list.flatMap(example),
   ...mistake(),
-  {
-    title: 'Vous voyez ce que vous savez',
-    text: 'Ce qui est encore fragile revient les jours suivants, jusqu’à ce que ce soit acquis.',
-    place: null,
-    picture: (
-      <ul className="known">
-        {STATES.map((state, i) => (
-          <li key={state}><StateMark state={state} /><span><b>{list[0]!.course.skills[i]!.title}</b><small>{STATE_NAMES[state]}{state === 'fragile' && ', à revoir demain'}</small></span></li>
-        ))}
-      </ul>
-    ),
-  },
+  known(),
 ]
 
 /** What the app is, before any choice. Can be skipped, and seen again from the settings. */

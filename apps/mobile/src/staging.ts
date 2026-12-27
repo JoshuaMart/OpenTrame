@@ -49,7 +49,7 @@ export function tourOf(content: CourseContent): { title: string; text: string; s
   return found ? { title: glue(tour.title), text: glue(tour.text), ...found } : null
 }
 
-/** A wrong reply of a lesson, with its explanation. */
+/** A wrong reply of a lesson, with its explanation, and what the same person says after the right one. */
 export function mistakeOf(content: CourseContent) {
   const mistake = storyOf(content)?.mistake
   const found = mistake && find(content, mistake.lesson, mistake.step)
@@ -58,8 +58,9 @@ export function mistakeOf(content: CourseContent) {
   const at = lines.findIndex((l) => l.kind === 'reply' && l.options.some((o) => o.text === mistake.reply))
   const reply = lines[at]
   const said = lines[at - 1]
+  const after = lines[at + 1]
   if (reply?.kind !== 'reply' || said?.kind !== 'said') return null
-  return { reply: mistake.reply, feedback: reply.options.find((o) => o.text === mistake.reply)!.feedback, speaker: said.speaker, staging: found.staging, lang: content.course.targetLanguage }
+  return { reply: mistake.reply, feedback: reply.options.find((o) => o.text === mistake.reply)!.feedback, speaker: said.speaker, then: after?.kind === 'said' && after.speaker === said.speaker ? after.text : null, staging: found.staging, lang: content.course.targetLanguage }
 }
 
 /** Who welcomes the learner in this course. */
