@@ -28,6 +28,8 @@ const profile = z.object({
   chapter: z.record(z.string(), z.string()).default({}),
   /** A sound after each answer. */
   sounds: z.boolean().default(true),
+  /** The correction of pronunciation was offered in a lesson, or set. */
+  coachOffered: z.boolean().default(false),
 })
 /** Version 2 has answers to problems, that an older app would refuse. */
 const backup = z.object({ format: z.literal('opentrame-progress'), version: z.union([z.literal(1), z.literal(2)]), attempts: z.array(attempt), profile })
@@ -63,6 +65,8 @@ export function mergeBackup(
       focus: { ...file.profile.focus, ...here.profile.focus },
       chapter: { ...file.profile.chapter, ...here.profile.chapter },
       sounds: here.profile.sounds,
+      /* The key is not in the file: on a new phone, it is offered again. */
+      coachOffered: here.profile.coachOffered,
       ratings: [...here.profile.ratings, ...file.profile.ratings.filter((r) => !rated.has(r.id))],
     },
   }

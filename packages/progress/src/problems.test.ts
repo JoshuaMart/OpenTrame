@@ -100,7 +100,7 @@ test('lessons added before the first one done come last', () => {
 })
 test('the stages of the course give the path', () => assert.deepEqual(stagesOf(content).map((s) => [s.level, s.chapters.map((c) => c.id)]), [['s1', ['a']], ['s2', ['b', 'c']]]))
 test('a backup keeps the problems, and the first version can still be read', () => {
-  const profile = { followed: ['c'], active: 'c', starts: {}, ratings: [], focus: {}, chapter: {}, sounds: true }
+  const profile = { followed: ['c'], active: 'c', starts: {}, ratings: [], focus: {}, chapter: {}, sounds: true, coachOffered: false }
   const all = [lesson('a'), tried('a1', D(1), false)]
   const text = writeBackup(all, profile)
   assert.deepEqual(readBackup(text)!.attempts, all)

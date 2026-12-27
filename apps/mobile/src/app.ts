@@ -53,6 +53,8 @@ export interface AppState {
   /** Key of the learner for the correction of pronunciation. Null: it is off. */
   voiceKey: string | null
   setVoiceKey: (key: string | null) => Promise<void>
+  /** Not now: it is not offered again in a lesson. */
+  declineCoach: () => void
   record: (a: Omit<Attempt, 'id' | 'at'>) => void
   show: (courseId: string) => void
   /** `chapter` is a skill of the chapter to do now. */
@@ -140,7 +142,9 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
     setVoiceKey: async (value) => {
       await (value ? secret.set({ value }) : secret.clear())
       setKey(value)
+      change({ ...profile, coachOffered: true })
     },
+    declineCoach: () => change({ ...profile, coachOffered: true }),
     show: (id) => change({ ...profile, active: id }),
     follow: (id, { start, chapter } = {}) =>
       change({

@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from 'react'
 import { REPOSITORY, type AppState, type Session } from './app.ts'
 import { coachWith } from './coach.ts'
 import { mic } from './mic.ts'
+import { CoachOffer } from './pronunciation.tsx'
 import { chapterFor, chapterSummary, nameOf, stageName, Steps, Title, usePlace } from './screens.tsx'
 import { useSpeech } from './speech.ts'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
@@ -55,10 +56,13 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   const chapter = chapterFor(content, place.part)
   const { level } = course.skills.find((s) => s.id === place.part.skillId)!
   const { steps } = chapterSummary(content, app, chapter)
+  const quit = <a className="back" href={`#${session.from}`}><Icon name="close" />Quitter</a>
+  if (step.type === 'speaking' && course.targetLanguage === 'en' && mic && !app.voiceKey && !app.profile.coachOffered)
+    return <main className="page"><div className="bar">{quit}</div><CoachOffer app={app} /></main>
   return (
     <main className="page doing">
       <div className="bar">
-        <a className="back" href={`#${session.from}`}><Icon name="close" />Quitter</a>
+        {quit}
         <span className="where">
           <span className="hidden">Étape </span>{at + 1} sur {places.length}
           <About key={lesson.id} lesson={lesson} report={reportUrl(course.id, lesson.id, step.id)} />

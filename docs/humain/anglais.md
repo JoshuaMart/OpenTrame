@@ -73,7 +73,7 @@ Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’u
 
 ### Se faire corriger
 
-**Décidé**, en option. Dans les Réglages, on colle sa clé OpenAI et on accepte d’envoyer sa voix. Ensuite, la leçon n’en parle plus.
+**Décidé**, en option. L’application le propose une seule fois, juste avant la première phrase à dire : on colle sa clé OpenAI et on accepte d’envoyer sa voix, ou on continue sans. Ensuite, la leçon n’en parle plus. On peut changer d’avis dans les Réglages.
 
 1. On dit la phrase. Une animation montre que l’analyse est en cours, environ deux secondes.
 2. La phrase se colore : **en vert les mots bien dits, en rouge souligné ceux à reprendre**. Un mot reste blanc quand l’IA hésite.

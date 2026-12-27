@@ -4,7 +4,7 @@ import { addRating, mergeBackup, ratingHistory, ratingOnLine, readBackup, writeB
 
 let n = 0
 const rating = (value: number, day: string, more: Partial<Rating> = {}): Rating => ({ id: `r${n++}`, courseId: 'c', value, site: 'chess.com', speed: 'rapid', at: `${day}T10:00:00.000+01:00`, ...more })
-const profile = (ratings: Rating[]): Profile => ({ followed: [], active: null, starts: {}, ratings, focus: {}, chapter: {}, sounds: true })
+const profile = (ratings: Rating[]): Profile => ({ followed: [], active: null, starts: {}, ratings, focus: {}, chapter: {}, sounds: true, coachOffered: false })
 
 test('only the site and speed of the last rating are compared', () => {
   const all = [rating(700, '2026-12-01'), rating(1200, '2026-12-02', { site: 'lichess' }), rating(650, '2026-12-03', { speed: 'blitz' }), rating(740, '2026-12-04'), rating(900, '2026-12-05', { courseId: 'd' })]

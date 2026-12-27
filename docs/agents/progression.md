@@ -180,7 +180,7 @@ Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, le
 
 - L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
 - Un fichier non reconnu ne change rien.
-- Le réglage des sons du téléphone reste celui du téléphone. Absent d’un ancien fichier, il vaut « actif ».
+- Le réglage des sons et le choix de la correction restent ceux du téléphone. Absents d’un ancien fichier, les sons sont actifs.
 - Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne. La version 2 ajoute les réponses aux problèmes. La version 1 se lit toujours.
 
 ## Mémoire
