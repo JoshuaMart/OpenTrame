@@ -29,10 +29,11 @@ Les leçons ne suffisent pas. Il faut aussi jouer de vraies parties et comprendr
 
 ## Les exercices
 
+- **Une idée par écran.** Le texte est au-dessus du plateau, et le plateau la montre : un point sur chaque case possible, une flèche pour une attaque.
+- **La consigne dit quoi faire**, et quelle couleur on joue : « Vous avez les Blancs. Gagnez une tour. »
 - On touche une pièce, puis sa case d’arrivée. Glisser reste possible.
 - Un mauvais coup est suivi d’une explication et, si besoin, de la réponse adverse.
 - Deux indices sont disponibles avant la solution.
-
 - Pour les règles, on touche toutes les cases où une pièce peut aller.
 
 ## Les problèmes

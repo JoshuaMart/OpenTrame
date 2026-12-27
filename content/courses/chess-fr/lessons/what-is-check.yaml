@@ -6,14 +6,33 @@ ai: true
 reviewers: []
 
 steps:
-  - id: three-answers
+  - id: in-check
     type: chess-explanation
     fen: 4k3/8/8/8/1b6/8/8/4R1K1 b - - 0 1
     arrows: [e1e8]
     text: >-
-      La tour attaque le roi noir : il est en échec. Il faut répondre tout de suite. On peut
-      déplacer le roi, prendre la pièce qui attaque, ou en mettre une autre devant. Ici, le fou peut
-      prendre la tour en e1, ou se mettre devant en e7.
+      La tour attaque le roi noir : il est en échec. Les Noirs doivent répondre tout de suite.
+
+  - id: answer-move
+    type: chess-explanation
+    fen: 4k3/8/8/8/1b6/8/8/4R1K1 b - - 0 1
+    moves: e8
+    text: >-
+      Première réponse : déplacer le roi, sur une case qui n’est pas attaquée.
+
+  - id: answer-take
+    type: chess-explanation
+    fen: 4k3/8/8/8/1b6/8/8/4R1K1 b - - 0 1
+    arrows: [b4e1]
+    text: >-
+      Deuxième réponse : prendre la pièce qui attaque. Ici, le fou peut prendre la tour.
+
+  - id: three-answers
+    type: chess-explanation
+    fen: 4k3/8/8/8/1b6/8/8/4R1K1 b - - 0 1
+    arrows: [b4e7]
+    text: >-
+      Troisième réponse : mettre une pièce devant. Le fou se place entre la tour et le roi.
 
   - id: give-check
     type: chess-line

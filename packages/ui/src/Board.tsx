@@ -28,6 +28,11 @@ interface Props {
   /** After the answer: squares forgotten, and squares that were wrong. */
   missed?: readonly Square[]
   extra?: readonly Square[]
+  /** The piece the text is about, and where it can go. */
+  held?: Square | null
+  shown?: readonly Square[]
+  /** Squares the text is about. */
+  look?: readonly Square[]
   /** Side at the bottom. */
   side?: Color
 }
@@ -42,6 +47,8 @@ interface SquareProps {
   selected: boolean
   target: boolean
   last: boolean
+  held: boolean
+  look: boolean
   checked: boolean
   mark: 'marked' | 'missed' | 'extra' | null
   focusable: boolean
@@ -55,6 +62,7 @@ const BoardSquare = memo(function BoardSquare(p: SquareProps) {
     p.cell && pieceName(p.cell),
     p.checked && 'en échec',
     p.last && 'dernier coup',
+    (p.held || p.look) && 'à regarder',
     p.target && 'coup possible',
     p.mark && { marked: 'choisie', missed: 'oubliée', extra: 'en trop' }[p.mark],
   ]
@@ -65,6 +73,8 @@ const BoardSquare = memo(function BoardSquare(p: SquareProps) {
     p.selected && 'selected',
     p.target && (p.cell ? 'capture' : 'target'),
     p.last && 'last',
+    p.held && 'held',
+    p.look && 'look',
     p.checked && 'checked',
     p.mark,
   ]
@@ -84,7 +94,7 @@ const BoardSquare = memo(function BoardSquare(p: SquareProps) {
   )
 })
 
-export function Board({ cells, turn, targetsFrom, onMove, lastMove, checked, traces = [], side = 'w', marks, onMark, missed = [], extra = [] }: Props) {
+export function Board({ cells, turn, targetsFrom, onMove, lastMove, checked, traces = [], side = 'w', marks, onMark, missed = [], extra = [], held = null, shown = [], look = [] }: Props) {
   const board = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState<Square | null>(null)
   const [focus, setFocus] = useState(indexOf(side === 'w' ? 'e2' : 'e7'))
@@ -217,7 +227,9 @@ export function Board({ cells, turn, targetsFrom, onMove, lastMove, checked, tra
               cell={cell}
               movable={isOwn(square)}
               selected={square === selected}
-              target={targets.includes(square)}
+              target={targets.includes(square) || shown.includes(square)}
+              held={square === held}
+              look={look.includes(square)}
               last={square === lastMove?.from || square === lastMove?.to}
               checked={square === checked}
               mark={missed.includes(square) ? 'missed' : extra.includes(square) ? 'extra' : marks?.has(square) ? 'marked' : null}

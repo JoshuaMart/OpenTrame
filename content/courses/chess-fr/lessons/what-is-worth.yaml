@@ -6,14 +6,21 @@ ai: true
 reviewers: []
 
 steps:
+  - id: points
+    type: chess-explanation
+    fen: 7k/8/8/8/8/8/1PNBRQ2/K7 w - - 0 1
+    look: [b2, c2, d2, e2, f2]
+    text: >-
+      Chaque pièce vaut des points : le pion 1, le cavalier 3, le fou 3, la tour 5, la dame 9. Le
+      roi n’a pas de prix.
+
   - id: the-values
     type: chess-explanation
     fen: 4k3/8/2r1n3/3P4/8/8/8/4K3 w - - 0 1
     arrows: [d5c6, d5e6]
     text: >-
-      Pour savoir si on gagne à un échange, on compte. Un pion vaut 1, un cavalier ou un fou 3, une
-      tour 5 et une dame 9. Le roi n’a pas de prix. Gagner du matériel, c’est prendre plus que l’on
-      ne donne. Ici, votre pion attaque une tour et un cavalier.
+      Gagner du matériel, c’est prendre plus de points qu’on n’en donne. Ici, votre pion attaque une
+      tour et un cavalier.
 
   - id: take-the-best
     type: chess-line
@@ -34,7 +41,7 @@ steps:
 
   - id: rook-for-knight
     type: chess-line
-    prompt: Les Blancs jouent et gagnent au change.
+    prompt: Faites un échange qui vous rapporte des points.
     fen: 6k1/p4pp1/1p2r2p/8/3N4/7P/PP3PP1/6K1 w - - 0 1
     goal: material
     hints:

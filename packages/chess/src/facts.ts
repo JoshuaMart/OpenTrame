@@ -165,12 +165,11 @@ export function problemStep(problem: Problem): Line {
   const { id, fen, moves, goal, skill } = problem
   const game = new Chess(fen)
   const first = playUci(game, moves[0]!)!
-  const who = capital(camp(first.color))
   const n = (moves.length + 1) / 2
   return {
     id,
     type: 'chess-line',
-    prompt: goal === 'mate' ? `${who} jouent et matent en ${n > 1 ? `${n} coups` : 'un coup'}.` : `${who} jouent et gagnent du matériel.`,
+    prompt: goal === 'mate' ? `Faites mat en ${n > 1 ? `${n} coups` : 'un coup'}.` : 'Gagnez du matériel.',
     fen,
     goal,
     hints: [goal === 'mate' ? 'Regardez d’abord tous les coups qui donnent échec.' : (IDEAS[skill] ?? 'Regardez d’abord les prises.'), `Tout commence avec votre ${BARE[first.piece]} en ${first.from}.`],

@@ -11,12 +11,19 @@ steps:
     fen: R5k1/5ppp/8/8/8/8/8/4K3 b - - 0 1
     arrows: [a8g8]
     text: >-
-      Le roi noir est en échec. Il ne peut ni bouger, ni être protégé, et rien ne peut prendre la
-      tour. C’est « échec et mat » : les Blancs ont gagné.
+      Le roi noir est en échec, et la tour garde toute sa rangée.
+
+  - id: no-way-out
+    type: chess-explanation
+    fen: R5k1/5ppp/8/8/8/8/8/4K3 b - - 0 1
+    look: [f7, g7, h7]
+    text: >-
+      Ses propres pions l’enferment, et rien ne peut l’aider. C’est « échec et mat » : les Blancs
+      ont gagné.
 
   - id: first-mate
     type: chess-line
-    prompt: Matez le roi noir en un coup.
+    prompt: Faites mat en un coup.
     fen: 7k/8/6K1/8/8/8/8/1Q6 w - - 0 1
     goal: mate
     hints:
@@ -35,13 +42,20 @@ steps:
   - id: what-is-stalemate
     type: chess-explanation
     fen: k7/2Q5/8/8/8/8/8/4K3 b - - 0 1
+    look: [a7, b7, b8]
     text: >-
-      Ici, le roi noir n’est pas en échec. Mais c’est aux Noirs de jouer, et ils n’ont aucun coup
-      possible. C’est « pat » : la partie est nulle, personne ne gagne.
+      Aux Noirs de jouer. Leur roi n’est pas en échec, mais toutes les cases autour de lui sont
+      attaquées.
+
+  - id: nobody-wins
+    type: chess-explanation
+    fen: k7/2Q5/8/8/8/8/8/4K3 b - - 0 1
+    text: >-
+      Aucun coup possible, et pas d’échec : c’est « pat ». La partie est nulle, personne ne gagne.
 
   - id: mate-not-stalemate
     type: chess-line
-    prompt: Matez en un coup. Attention à ne pas faire pat.
+    prompt: Faites mat en un coup. Attention à ne pas faire pat.
     fen: k7/8/1K6/8/8/8/8/6Q1 w - - 0 1
     goal: mate
     hints:

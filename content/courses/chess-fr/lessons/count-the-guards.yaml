@@ -6,20 +6,25 @@ ai: true
 reviewers: []
 
 steps:
+  - id: two-guards
+    type: chess-explanation
+    fen: 4r1k1/5ppp/2n5/4p3/8/5N2/5PPP/4R1K1 w - - 0 1
+    look: [c6, e8]
+    text: >-
+      Le cavalier c6 et la tour e8 protègent ce pion. Si vous le prenez, ils peuvent reprendre.
+
   - id: give-and-take
     type: chess-explanation
     fen: 4r1k1/5ppp/2n5/4p3/8/5N2/5PPP/4R1K1 w - - 0 1
     arrows: [f3e5]
     text: >-
-      Quand une pièce n’est pas protégée, on la prend. Quand elle l’est, comparez d’abord ce que
-      vous donnez et ce que vous gagnez : un pion vaut 1 point, un cavalier ou un fou 3, une tour 5,
-      une dame 9. Ici, le cavalier c6 et la tour e8 protègent le pion e5. Le prendre avec le
-      cavalier, c’est donner 3 points contre 1.
+      Vous donneriez un cavalier, 3 points, contre un pion, 1 point. Quand une pièce est protégée,
+      comptez d’abord.
 
   - id: two-bishops
     # Position : Lichess, puzzle 2ybBI, licence CC0
     type: chess-line
-    prompt: Les Blancs jouent et gagnent une pièce.
+    prompt: Gagnez une pièce.
     fen: 3r4/p5kp/1p2bpp1/2pBn3/4N3/5P2/PPPR2PP/6K1 w - - 5 30
     goal: material
     hints:
@@ -46,7 +51,7 @@ steps:
   - id: check-and-capture
     # Position : Lichess, puzzle 1hDS3, licence CC0
     type: chess-line
-    prompt: Votre roi est en échec. Les Blancs jouent et gagnent une pièce.
+    prompt: Votre roi est en échec. Gagnez une pièce.
     fen: 3r1rk1/pp3p1p/2p3p1/3q4/3Q4/1P2bNPP/P5P1/2RR2K1 w - - 0 21
     goal: material
     hints:
@@ -67,7 +72,7 @@ steps:
   - id: ignore-the-threat
     # Position : Lichess, puzzle 48KOe, licence CC0
     type: chess-line
-    prompt: Les Noirs jouent et gagnent une pièce.
+    prompt: Gagnez une pièce.
     fen: 2r2rk1/pp3ppp/4p3/4Pn2/4B3/2B5/P4RPP/R5K1 b - - 0 25
     goal: material
     hints:

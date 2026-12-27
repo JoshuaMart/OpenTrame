@@ -9,14 +9,25 @@ steps:
   - id: two-pieces
     type: chess-explanation
     fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
-    arrows: [e1g1, h1f1]
+    arrows: [e1g1]
+    text: Le roque met le roi à l’abri. D’abord, le roi fait deux pas vers une tour.
+
+  - id: castle-done
+    type: chess-explanation
+    fen: 4k3/8/8/8/8/8/5PPP/5RK1 b - - 0 1
+    look: [f1, g1]
+    text: Puis la tour passe de l’autre côté du roi. Les deux bougent ensemble, en un seul coup.
+
+  - id: castle-rules
+    type: chess-explanation
+    fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+    look: [f1, g1]
     text: >-
-      Le roque met le roi à l’abri. Le roi fait deux pas vers une tour, et la tour passe de l’autre
-      côté. Il faut que ni l’un ni l’autre n’ait bougé, et qu’il n’y ait rien entre eux.
+      Deux conditions : ni le roi ni cette tour n’ont encore bougé, et il n’y a rien entre eux.
 
   - id: castle-now
     type: chess-line
-    prompt: Roquez, du côté que vous voulez. Touchez votre roi, puis sa case d’arrivée.
+    prompt: Roquez, du côté que vous voulez. Touchez votre roi, puis sa case.
     fen: r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1
     goal: castle
     hints:
@@ -34,8 +45,16 @@ steps:
     fen: 4k1r1/8/8/8/8/8/5P1P/4K2R w K - 0 1
     arrows: [g8g1]
     text: >-
-      Trois cas empêchent de roquer : votre roi est en échec, il passerait sur une case attaquée, ou
-      il arriverait sur une case attaquée. Ici, la tour noire garde g1 : le roi ne peut pas y aller.
+      Le roi ne peut pas arriver sur une case attaquée. Ici, la tour noire garde g1 : impossible de
+      roquer.
+
+  - id: not-through
+    type: chess-explanation
+    fen: 4kr2/8/8/8/8/8/6PP/4K2R w K - 0 1
+    arrows: [f8f1]
+    text: >-
+      Il ne peut pas non plus passer par une case attaquée, comme f1 ici, ni roquer quand il est en
+      échec.
 
   - id: castle-one-side
     type: chess-line

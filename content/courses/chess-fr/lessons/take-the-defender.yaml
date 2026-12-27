@@ -9,7 +9,7 @@ steps:
   - id: rook-takes-guard
     type: chess-line
     # Position : Lichess, puzzle 2cSPe, licence CC0
-    prompt: Les Noirs jouent et gagnent du matériel.
+    prompt: Gagnez du matériel.
     fen: 5r2/p1p1R1pk/3p4/2p5/2P5/1P1b1PPp/P6P/5RK1 b - - 1 30
     goal: material
     hints:
@@ -32,7 +32,7 @@ steps:
   - id: take-the-queens-guard
     type: chess-line
     # Position : Lichess, puzzle 24038, licence CC0
-    prompt: Les Noirs jouent et gagnent du matériel.
+    prompt: Gagnez du matériel.
     fen: 4r3/3Q1pkp/6p1/1P2Np2/3P4/P6P/6P1/3qbR1K b - - 1 40
     goal: material
     hints:

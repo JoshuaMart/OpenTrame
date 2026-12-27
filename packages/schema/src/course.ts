@@ -236,13 +236,21 @@ const speaking = z.strictObject({
   tip: text,
 })
 
+/** Three lines above the board. More would push the board, or its button, off the screen. */
+export const MAX_BOARD_TEXT = 130
+
+/** One idea, and the board shows it. */
 const chessExplanation = z.strictObject({
   id,
   type: z.literal('chess-explanation'),
-  text,
+  text: text.max(MAX_BOARD_TEXT, `${MAX_BOARD_TEXT} caractères au plus : au-delà, faire une deuxième explication`),
   fen: text,
   /** Moves drawn on the board. */
   arrows: z.array(uci).optional(),
+  /** A piece of the side to move: every square it can go to gets a dot. */
+  moves: square.optional(),
+  /** Squares the text speaks about. */
+  look: z.array(square).optional(),
 })
 
 /** What a single move has to do, when a rule is learnt. Several moves can be right: the check compares them with the rules. */
@@ -253,7 +261,7 @@ const chessSquares = z
   .strictObject({
     id,
     type: z.literal('chess-squares'),
-    prompt: text,
+    prompt: text.max(MAX_BOARD_TEXT, `${MAX_BOARD_TEXT} caractères au plus`),
     fen: text,
     /** `reach`: where the piece on `square` can go. `defenders`: the pieces that protect it. `hanging`: attacked pieces of `side` that nothing protects. */
     ask: z.enum(['reach', 'defenders', 'hanging']),
@@ -271,7 +279,8 @@ const chessLine = z
   .strictObject({
     id,
     type: z.literal('chess-line'),
-    prompt: text,
+    /** What to do. The app already says which side the learner plays. */
+    prompt: text.max(MAX_BOARD_TEXT, `${MAX_BOARD_TEXT} caractères au plus`),
     fen: text,
     goal: z.enum(['mate', 'material', ...RULES]),
     hints: z.array(text).max(2),

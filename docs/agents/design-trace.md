@@ -129,6 +129,7 @@ Proposé (P35) : une bulle jaune, avec un trait qui monte. Dessin vectoriel dans
 - Zones à toucher de 48 px au moins, sauf les cases de l’échiquier (autour de 44 px).
 - Dans une leçon, les réponses et l’action sont en bas. La correction a son panneau, vert ou rouge, avec un signe et un titre.
 - Un lien souligné est réservé à un choix secondaire. Pour aller ailleurs : une ligne avec un chevron, ou « Retour » en haut.
+- **Avec un échiquier** (`on-board`, P62) : le titre de la leçon devient une petite ligne, puis la consigne, le plateau, le bouton. Le plateau ne bouge pas d’un écran à l’autre, et rétrécit sur un écran court. Un bouton pas encore actif dit quoi faire : « Touchez les cases du plateau ».
 - « Juste » et « faux » ont un signe et un mot, pas seulement une couleur ni un son.
 - **Son de la correction** (P60) : `apps/mobile/src/sound.ts` le calcule, `SoundContext` le donne à `Verdict`. Un `AudioContext` neuf à chaque fois, puis fermé : le micro casse celui qui reste ouvert (voir [la parole](./choix-mobile#la-parole)). Rien sous 300 Hz, qu’un téléphone rend mal.
 - Tracé animé en 0,9 s, seulement quand il explique quelque chose. Aucune animation si l’appareil demande de les réduire.

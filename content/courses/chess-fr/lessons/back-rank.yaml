@@ -6,18 +6,25 @@ ai: true
 reviewers: []
 
 steps:
+  - id: own-pawns
+    type: chess-explanation
+    fen: 6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1
+    look: [f7, g7, h7]
+    text: >-
+      Ces trois pions protègent le roi noir, mais ils l’enferment aussi : il ne peut pas quitter la
+      8e rangée.
+
   - id: closed-in
     type: chess-explanation
     fen: 6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1
     arrows: [a1a8]
     text: >-
-      Les trois pions noirs protègent leur roi, mais ils l’enferment aussi : il ne peut pas quitter
-      la 8e rangée. Si une tour y arrive, et que rien ne peut la prendre ni se mettre devant le roi,
-      c’est mat.
+      Si une tour arrive sur cette rangée, et que rien ne peut la prendre ni se mettre devant le
+      roi, c’est mat.
 
   - id: open-door
     type: chess-line
-    prompt: Les Blancs jouent et matent en un coup.
+    prompt: Faites mat en un coup.
     fen: 6k1/5ppp/8/8/8/8/r4PPP/4R1K1 w - - 0 1
     goal: mate
     hints:
@@ -31,7 +38,7 @@ steps:
             feedback: La tour noire prend en a1, et c’est vous qui êtes mat.
           - moves: [e1e2, e1e3, e1e4, e1e5, e1e6, e1e7]
             feedback: >-
-              Votre tour a laissé la première rangée sans défense. Les Noirs peuvent jouer Ta1+ :
+              Votre tour a laissé la première rangée sans défense. Les Noirs peuvent donner échec en a1 :
               votre tour revient en e1, ils la prennent, et c’est mat.
           - moves: [h2h3, h2h4, g2g3, g2g4]
             feedback: >-
@@ -43,7 +50,7 @@ steps:
 
   - id: lure-the-guard
     type: chess-line
-    prompt: Les Blancs jouent et matent en deux coups.
+    prompt: Faites mat en deux coups.
     fen: 3r2k1/ppq2ppp/8/3n4/2p5/2P1QN2/PP3PPP/4R1K1 w - - 0 1
     goal: mate
     hints:

@@ -1,7 +1,7 @@
 import type { Issue, Lesson, ParsedFile, StepOf } from '@opentrame/schema'
 import { Chess } from 'chess.js'
 import { frenchLine, frenchSan, playUci, toUci } from './notation.ts'
-import { squaresOf } from './squares.ts'
+import { reachOf, squaresOf } from './squares.ts'
 
 type Report = ParsedFile<Lesson>['issue']
 type Line = StepOf<'chess-line'>
@@ -172,11 +172,13 @@ export async function checkChess(lesson: Lesson, report: Report, analyse: Analys
     if (step.type === 'chess-explanation') {
       const game = open(step.fen)
       if (typeof game === 'string') issues.push(report([...base, 'fen'], `position impossible (${game})`))
-      else
+      else {
         step.arrows?.forEach((uci, j) => {
           if (!game.get(uci.slice(0, 2) as Parameters<Chess['get']>[0]))
             issues.push(report([...base, 'arrows', j], `il n’y a pas de pièce en ${uci.slice(0, 2)}`))
         })
+        if (step.moves && !reachOf(step.fen, step.moves).length) issues.push(report([...base, 'moves'], `aucun coup possible depuis ${step.moves} : la pièce doit être au camp qui a le trait`))
+      }
     }
   }
   return issues

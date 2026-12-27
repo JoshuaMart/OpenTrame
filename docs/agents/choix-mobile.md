@@ -132,7 +132,7 @@ D47 et P58. `ui` ne connaît que `CoachContext` ; il est vide sans clé ou hors 
 | Fichier | Rôle |
 |---|---|
 | `apps/mobile/src/coach.ts` | Question à OpenAI, lecture de la réponse, conseils en français. Testé |
-| `apps/mobile/src/pronunciation.tsx` | Réglage, et proposition dans la leçon (`CoachOffer`) : ce qui part, le prix, la clé, l’accord |
+| `apps/mobile/src/pronunciation.tsx` | Réglage, et proposition dans la leçon (`CoachOffer`) : ce qui part, la facture, la clé, l’accord |
 | `apps/mobile/src/secret.ts`, `SecretPlugin.java` | Clé chiffrée. Dans un navigateur, `sessionStorage` : pour le développement seulement |
 
 - **La question, le modèle et l’effort sont ceux qui ont été mesurés.** Refaire les mesures avant de les changer. Le son part en 16 kHz mono, comme dans les mesures.

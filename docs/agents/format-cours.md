@@ -33,7 +33,7 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 | `words` | Mots d’un thème : une liste à écouter, puis une question par mot | Oui |
 | `listening` | Phrase à entendre, puis une question sur ce qu’on a compris | Oui |
 | `reading` | Message, courriel ou affiche, puis des questions sur ce qu’on a compris | Oui |
-| `chess-explanation` | Texte, position et flèches | Non |
+| `chess-explanation` | Une idée et une position, voir [Échecs](./echecs#explications) | Non |
 | `chess-line` | Suite de coups à trouver, voir [Échecs](./echecs#etape-d-echecs) | Oui |
 | `chess-squares` | Cases à toucher sur l’échiquier, voir [Échecs](./echecs#cases-a-toucher) | Oui |
 

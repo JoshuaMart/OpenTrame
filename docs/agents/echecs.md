@@ -5,7 +5,30 @@
 ## Notation
 
 - **Stockage :** coups en UCI (`e3e8`, promotion `e7e8q`) et position en FEN complète, avec le trait.
-- **Affichage :** notation française. R roi, D dame, T tour, F fou, C cavalier. Attention, `R` désigne la tour en notation anglaise.
+- **Affichage :** en mots, jamais « Df1+ » : aucune leçon n’apprend la notation. Écrire « la dame donne échec en f1 ». `notation` reste calculée pour les contrôles, en français : R roi, D dame, T tour, F fou, C cavalier.
+
+## Explications
+
+```yaml
+- id: rook-lines
+  type: chess-explanation
+  fen: 7k/8/8/8/3R4/8/8/K7 w - - 0 1
+  moves: d4
+  text: La tour avance tout droit, aussi loin qu’elle veut. Les points montrent toutes les cases où elle peut aller.
+```
+
+- **Une idée par écran, 130 caractères au plus** (`MAX_BOARD_TEXT`), comme les consignes. Au-delà, écrire une deuxième explication : cela ne rouvre pas une leçon finie, car seuls les exercices comptent.
+- **Le plateau montre ce que dit le texte :**
+
+| Champ | Dessin | Pour |
+|---|---|---|
+| `moves: d4` | La pièce encadrée, un point sur chaque case possible, calculé depuis les règles | Un déplacement |
+| `arrows: [e1e8]` | Une flèche | Une attaque, une menace, un coup |
+| `look: [f7, g7]` | Des cases teintées | Une pièce ou une case dont parle le texte |
+
+- Pas de teinte sur une case **interdite** : elle semblerait permise. Dessiner la flèche de la pièce qui la garde.
+- Deux flèches ne se croisent pas : le roque se montre en deux écrans.
+- Montrer la règle **avant** l’exercice qui la demande.
 
 
 ## Étape d’échecs
@@ -15,7 +38,7 @@ Exemple complet : `content/courses/chess-fr/lessons/back-rank.yaml`.
 ```yaml
 - id: lure-the-guard
   type: chess-line
-  prompt: Les Blancs jouent et matent en deux coups.
+  prompt: Faites mat en deux coups.
   fen: 3r2k1/ppq2ppp/8/3n4/2p5/2P1QN2/PP3PPP/4R1K1 w - - 0 1
   goal: mate
   hints:
@@ -33,7 +56,9 @@ Exemple complet : `content/courses/chess-fr/lessons/back-rank.yaml`.
   success: Vous avez donné la dame pour attirer la tour.
 ```
 
-- L’élève joue le camp qui a le trait dans la FEN.
+- L’élève joue le camp qui a le trait dans la FEN. L’application écrit « Vous avez les Blancs » : ne pas le répéter dans `prompt`.
+- `prompt` dit quoi faire, à l’élève, en mots de débutant : « Gagnez une tour », pas « Les Blancs jouent et gagnent au change ».
+- `after` remplace la consigne après la réponse adverse, au-dessus du plateau.
 - Dans l’application, la réponse adverse n’est dessinée que si elle mate ou gagne du matériel à coup sûr (`punishment`, sans moteur).
 - `goal` décide du contrôle appliqué :
 
@@ -52,7 +77,7 @@ Exemple complet : `content/courses/chess-fr/lessons/back-rank.yaml`.
 ```yaml
 - id: king-squares
   type: chess-squares
-  prompt: Votre roi ne peut pas aller sur une case attaquée. Touchez toutes les cases où il peut aller.
+  prompt: Où votre roi peut-il aller sans danger ? Touchez toutes les cases.
   fen: 4k3/8/8/8/8/3r4/8/4K3 w - - 0 1
   ask: reach
   square: e1

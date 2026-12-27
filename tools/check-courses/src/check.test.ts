@@ -50,6 +50,8 @@ const cases: Case[] = [
   { name: 'notice without a title', course: 'english-fr', path: 'lessons/text-messages.yaml', edit: ['    form: message\n    from: "Emma"\n', '    form: sign\n'], expect: /il manque title/ },
   { name: 'message without a sender', course: 'english-fr', path: 'lessons/text-messages.yaml', edit: ['    from: "Emma"\n', ''], expect: /il manque from/ },
   { name: 'dialogue line without translation', course: 'english-fr', path: 'lessons/at-the-cafe.yaml', edit: ['        text: Of course.\n        translation: Bien sûr.\n', '        text: Of course.\n'], expect: /il manque translation/ },
+  { name: 'explanation too long for the board', course: 'chess-fr', path: 'lessons/rook-and-bishop.yaml', edit: ['Elle ne saute pas :', `${'Elle avance encore. '.repeat(4)}Elle ne saute pas :`], expect: /130 caractères au plus/ },
+  { name: 'dots for a piece that waits', course: 'chess-fr', path: 'lessons/rook-and-bishop.yaml', edit: ['    moves: d5\n', '    moves: b5\n'], expect: /aucun coup possible depuis b5/ },
   { name: 'reply without prompt', course: 'english-fr', path: 'lessons/at-the-cafe.yaml', edit: ['      - prompt: Demandez si vous pouvez payer par carte.\n        options:', '      - options:'], expect: /il manque prompt/ },
   { name: 'reply with a speaker', course: 'english-fr', path: 'lessons/at-the-cafe.yaml', edit: ['      - prompt: Demandez si vous', '      - speaker: Serveuse\n        prompt: Demandez si vous'], expect: /n’a pas de speaker/, at: 'speaker: Serveuse' },
   { name: 'duplicate step', course: 'english-fr', path: 'lessons/finished-past.yaml', edit: ['id: left-last-year', 'id: saw-yesterday'], expect: /existe déjà dans la leçon/ },

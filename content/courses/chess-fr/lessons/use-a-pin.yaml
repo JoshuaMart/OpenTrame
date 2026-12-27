@@ -6,18 +6,24 @@ ai: true
 reviewers: []
 
 steps:
+  - id: looks-guarded
+    type: chess-explanation
+    fen: 4k3/4n3/8/3p4/8/2N5/8/4R1K1 w - - 0 1
+    arrows: [e1e8]
+    text: >-
+      Votre tour cloue le cavalier e7. Il a l’air de protéger le pion d5, mais il ne peut pas
+      bouger.
+
   - id: false-protection
     type: chess-explanation
     fen: 4k3/4n3/8/3p4/8/2N5/8/4R1K1 w - - 0 1
-    arrows: [e1e8, c3d5]
+    arrows: [c3d5]
     text: >-
-      La tour e1 cloue le cavalier e7. Il a l’air de protéger le pion d5, mais s’il reprenait, son
-      roi serait en échec. Le cavalier blanc peut donc prendre ce pion. Une pièce clouée protège
-      souvent mal, et vous pouvez en profiter.
+      Votre cavalier peut donc prendre ce pion. Une pièce clouée protège souvent mal : profitez-en.
 
   - id: attack-the-pinned-piece
     type: chess-line
-    prompt: Les Blancs jouent et gagnent un cavalier contre un pion.
+    prompt: Gagnez un cavalier contre un pion.
     fen: 4k2r/pp3ppp/4n3/8/3P4/8/PP3PPP/4R1K1 w - - 0 1
     goal: material
     hints:
@@ -45,7 +51,7 @@ steps:
   - id: guard-that-cannot-move
     # Position : Lichess, puzzle 4krHP, licence CC0
     type: chess-line
-    prompt: Les Blancs jouent et matent en un coup.
+    prompt: Faites mat en un coup.
     fen: 6k1/5rpp/8/p2B4/P1K1R2b/8/1PP5/3q4 w - - 0 30
     goal: mate
     hints:
@@ -68,7 +74,7 @@ steps:
   - id: pinned-shield
     # Position : Lichess, puzzle 0KMxC, licence CC0
     type: chess-line
-    prompt: Les Noirs jouent et matent en un coup.
+    prompt: Faites mat en un coup.
     fen: 5rk1/pRp3p1/7p/3b4/6Q1/6P1/P5RP/7K b - - 0 30
     goal: mate
     hints:

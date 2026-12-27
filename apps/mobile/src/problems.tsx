@@ -70,14 +70,13 @@ function Series({ content, app, again }: { content: CourseContent; app: AppState
     setPick(other)
   }
   return (
-    <main className="page doing">
+    <main className="page doing on-board">
       <div className="bar">
         <a className="back" href="#practice"><Icon name="close" />Quitter</a>
         <span className="where"><span className="hidden">Problème </span>{done.length + 1} sur {SERIES}</span>
       </div>
       <progress className="session" max={SERIES} value={done.length} aria-hidden="true" />
-      <p className="ep">{KINDS[kind]}</p>
-      <Title key={`${problem.id}-title`}>Problème {done.length + 1}</Title>
+      <Title key={`${problem.id}-title`}><span className="hidden">Problème {done.length + 1}, </span>{KINDS[kind]}</Title>
       <StepView
         key={problem.id}
         step={step}

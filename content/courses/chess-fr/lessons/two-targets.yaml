@@ -11,12 +11,18 @@ steps:
     fen: r3k3/ppN2ppp/8/8/8/8/PPP2PPP/6K1 b - - 0 1
     arrows: [c7e8, c7a8]
     text: >-
-      Ce cavalier attaque deux pièces à la fois, le roi e8 et la tour a8. C’est une fourchette. Le
-      roi doit bouger, et le cavalier prend la tour.
+      Ce cavalier attaque deux pièces à la fois : le roi et la tour. C’est une fourchette.
+
+  - id: fork-wins
+    type: chess-explanation
+    fen: r3k3/ppN2ppp/8/8/8/8/PPP2PPP/6K1 b - - 0 1
+    arrows: [c7a8]
+    text: >-
+      Le roi est en échec, il doit bouger. Ensuite, le cavalier prend la tour.
 
   - id: knight-fork
     type: chess-line
-    prompt: Les Blancs jouent et gagnent la dame.
+    prompt: Gagnez la dame.
     fen: 2q3k1/pp3ppp/8/3N4/8/8/PP3PPP/3R2K1 w - - 0 1
     goal: material
     hints:
@@ -49,7 +55,7 @@ steps:
 
   - id: pawn-fork
     type: chess-line
-    prompt: Les Blancs jouent et gagnent une pièce.
+    prompt: Gagnez une pièce.
     fen: r2q1rk1/ppp2ppp/2n1b3/8/2PP4/5N2/PP2BPPP/R2Q1RK1 w - - 0 1
     goal: material
     hints:

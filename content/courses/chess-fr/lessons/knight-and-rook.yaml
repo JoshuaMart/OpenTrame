@@ -9,7 +9,7 @@ steps:
   - id: knight-first
     type: chess-line
     # Position : Lichess, puzzle 00H8a, licence CC0
-    prompt: Les Blancs jouent et matent en deux coups.
+    prompt: Faites mat en deux coups.
     fen: 5bk1/2R4p/6p1/8/4NP1P/3bP1K1/r7/8 w - - 3 46
     goal: mate
     hints:
@@ -30,7 +30,7 @@ steps:
   - id: rook-and-bishop-mate
     type: chess-line
     # Position : Lichess, puzzle 06zbS, licence CC0
-    prompt: Les Noirs jouent et matent en deux coups.
+    prompt: Faites mat en deux coups.
     fen: 6k1/5p1p/8/2Rbr3/1P1N1p1P/6P1/2P2P2/6K1 b - - 2 30
     goal: mate
     hints:

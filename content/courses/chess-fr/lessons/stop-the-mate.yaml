@@ -11,12 +11,19 @@ steps:
     fen: 3r2k1/5ppp/8/8/8/8/1R3PPP/6K1 w - - 0 1
     arrows: [d8d1]
     text: >-
-      La tour noire menace d’aller en d1. Vos pions f2, g2 et h2 enferment votre roi : ce serait
-      mat. Pour l’éviter, on peut garder la première rangée, ou ouvrir une sortie au roi.
+      La tour noire menace d’aller en d1. Vos trois pions enferment votre roi : ce serait mat.
+
+  - id: two-ways
+    type: chess-explanation
+    fen: 3r2k1/5ppp/8/8/8/8/1R3PPP/6K1 w - - 0 1
+    look: [f2, g2, h2]
+    text: >-
+      Vous pouvez garder la 1re rangée avec une pièce, ou avancer un pion pour ouvrir une sortie à
+      votre roi.
 
   - id: make-room
     type: chess-line
-    prompt: Les Noirs menacent un mat en d1. Jouez un coup qui ne perd rien.
+    prompt: La tour noire menace de faire mat en d1. Empêchez-la, sans rien perdre.
     fen: 3r2k1/5ppp/8/8/8/8/1R3PPP/6K1 w - - 0 1
     goal: safe
     hints:
@@ -32,7 +39,7 @@ steps:
 
   - id: take-the-danger
     type: chess-line
-    prompt: La dame noire menace un mat en g2. Trouvez la réponse.
+    prompt: La dame noire menace de faire mat en g2. Trouvez la réponse.
     fen: 6k1/5pp1/7p/8/N3b3/6q1/5PP1/6K1 w - - 0 1
     goal: material
     hints:

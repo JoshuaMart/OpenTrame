@@ -8,15 +8,22 @@ reviewers: []
 steps:
   - id: pawn-steps
     type: chess-explanation
-    fen: 4k3/8/8/8/8/3p4/4P3/4K3 w - - 0 1
-    arrows: [e2e4, e2d3]
+    fen: 4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+    moves: e2
     text: >-
-      Le pion avance d’une case tout droit, ou de deux depuis sa case de départ. Mais il prend en
-      diagonale, une case devant lui. Il ne recule jamais.
+      Le pion avance d’une case tout droit, ou de deux s’il n’a pas encore bougé. Il ne recule
+      jamais.
+
+  - id: pawn-takes
+    type: chess-explanation
+    fen: 4k3/8/8/3ppp2/4P3/8/8/4K3 w - - 0 1
+    moves: e4
+    text: >-
+      Il prend seulement en diagonale, une case devant lui. Une pièce juste devant lui le bloque.
 
   - id: pawn-captures
     type: chess-squares
-    prompt: Touchez toutes les cases où votre pion peut aller.
+    prompt: Où votre pion peut-il aller ? Touchez toutes les cases.
     fen: 4k3/8/8/8/2p1p3/3P4/8/4K3 w - - 0 1
     ask: reach
     square: d3
@@ -27,7 +34,7 @@ steps:
 
   - id: pawn-blocked
     type: chess-squares
-    prompt: Ce pion n’a pas encore bougé. Touchez toutes les cases où il peut aller.
+    prompt: Ce pion n’a pas encore bougé. Où peut-il aller ? Touchez toutes les cases.
     fen: 4k3/8/8/8/3n4/2n5/3P4/4K3 w - - 0 1
     ask: reach
     square: d2

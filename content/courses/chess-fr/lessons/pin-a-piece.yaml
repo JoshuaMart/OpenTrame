@@ -6,19 +6,34 @@ ai: true
 reviewers: []
 
 steps:
+  - id: same-line
+    type: chess-explanation
+    fen: 4k3/ppp2ppp/2n5/1B6/8/8/PPP2PPP/6K1 b - - 0 1
+    arrows: [b5c6]
+    look: [e8]
+    text: >-
+      Le fou vise le cavalier. Le roi est juste derrière, sur la même diagonale.
+
   - id: what-is-a-pin
     type: chess-explanation
     fen: 4k3/ppp2ppp/2n5/1B6/8/8/PPP2PPP/6K1 b - - 0 1
     arrows: [b5e8]
     text: >-
-      Sur cette diagonale, il y a le fou, le cavalier, puis le roi. Si le cavalier partait, son roi
-      serait en échec. Il n’a donc pas le droit de bouger : on dit qu’il est cloué. Une tour, un fou
-      ou une dame peut parfois glisser le long du clouage, mais un cavalier cloué reste sur place.
+      Si le cavalier partait, son roi serait en échec : il n’a donc pas le droit de bouger. On dit
+      qu’il est cloué.
+
+  - id: along-the-pin
+    type: chess-explanation
+    fen: 4k3/ppp2ppp/2n5/1B6/8/8/PPP2PPP/6K1 b - - 0 1
+    look: [c6]
+    text: >-
+      Un cavalier cloué reste toujours sur place. Une tour, un fou ou une dame peut parfois glisser
+      le long du clouage.
 
   - id: pin-the-knight
     # Position : Lichess, puzzle 2ZM1x, licence CC0
     type: chess-line
-    prompt: Les Blancs jouent et gagnent une pièce.
+    prompt: Gagnez une pièce.
     fen: 5k2/5pp1/p6p/2n5/8/3PK2P/3B1PP1/8 w - - 2 36
     goal: material
     hints:
@@ -47,7 +62,7 @@ steps:
   - id: pin-the-rook
     # Position : Lichess, puzzle 1HyiF, licence CC0
     type: chess-line
-    prompt: Les Noirs jouent et gagnent une tour.
+    prompt: Gagnez une tour.
     fen: 3b4/6kp/4p1p1/p1R5/P3P3/5PP1/7P/6K1 b - - 0 36
     goal: material
     hints:
@@ -74,7 +89,7 @@ steps:
   - id: pin-the-queen
     # Position : Lichess, puzzle 14PeS, licence CC0
     type: chess-line
-    prompt: Les Blancs jouent et gagnent la dame contre un fou.
+    prompt: Gagnez la dame contre un fou.
     fen: 8/6pk/1p5p/5q2/P5R1/2P1p2P/1P3PB1/6K1 w - - 0 36
     goal: material
     hints:

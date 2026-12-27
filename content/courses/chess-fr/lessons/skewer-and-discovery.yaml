@@ -7,18 +7,25 @@ reviewers: []
 
 steps:
   - id: skewer-idea
+  # Position composée, contrôlée avec Stockfish.
     type: chess-explanation
-    text: >-
-      La tour donne échec, et la dame noire est juste derrière son roi. Le roi doit partir, et la
-      tour prend la dame. C’est une enfilade : un clouage à l’envers, où la pièce la plus précieuse
-      est devant.
     fen: 4q3/8/4k3/8/8/8/5PPP/4R1K1 b - - 0 1
     arrows: [e1e8]
+    text: >-
+      La tour donne échec, et la dame noire est juste derrière son roi. Il doit partir, et la tour
+      prend la dame.
 
-  # Position composée, contrôlée avec Stockfish.
+  - id: skewer-name
+    type: chess-explanation
+    fen: 4q3/8/4k3/8/8/8/5PPP/4R1K1 b - - 0 1
+    look: [e6, e8]
+    text: >-
+      C’est une enfilade. Comme pour un clouage, deux pièces sont alignées, mais la plus précieuse
+      est devant.
+
   - id: bishop-skewer
     type: chess-line
-    prompt: Les Blancs jouent et gagnent la dame.
+    prompt: Gagnez la dame.
     fen: q7/5ppp/8/3k4/8/6P1/5P1P/5BK1 w - - 0 1
     goal: material
     hints:
@@ -35,7 +42,7 @@ steps:
   # Position composée, contrôlée avec Stockfish.
   - id: rook-skewer
     type: chess-line
-    prompt: Les Noirs jouent et gagnent une tour.
+    prompt: Gagnez une tour.
     fen: 4k2r/pp3pp1/2n5/8/8/5N2/PP3PP1/R3K3 b - - 0 1
     goal: material
     hints:
@@ -50,17 +57,24 @@ steps:
     success: Le roi devait répondre à l’échec, et la tour derrière lui est tombée.
 
   - id: discovery-idea
+  # Position composée, contrôlée avec Stockfish.
     type: chess-explanation
-    text: >-
-      Le fou e5 cache votre tour e1. Dès qu’il s’en va, la tour attaque la dame : c’est une attaque à
-      la découverte. Si le fou attaque aussi quelque chose, cela fait deux menaces à la fois.
     fen: r5k1/pp2qppp/8/4B3/8/8/PP3PPP/3RR1K1 w - - 0 1
     arrows: [e1e7]
+    text: >-
+      Votre fou cache votre tour. Dès qu’il s’en va, la tour attaque la dame : c’est une attaque à
+      la découverte.
 
-  # Position composée, contrôlée avec Stockfish.
+  - id: two-threats
+    type: chess-explanation
+    fen: r5k1/pp2qppp/8/4B3/8/8/PP3PPP/3RR1K1 w - - 0 1
+    moves: e5
+    text: >-
+      Si le fou attaque aussi quelque chose en partant, cela fait deux menaces à la fois.
+
   - id: open-the-file
     type: chess-line
-    prompt: Les Blancs jouent et gagnent la dame contre un fou.
+    prompt: Gagnez la dame contre un fou.
     fen: r1b2rk1/pp3ppp/8/8/3q4/3B4/PPP2PPP/R2Q1RK1 w - - 0 1
     goal: material
     hints:

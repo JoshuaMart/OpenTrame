@@ -6,18 +6,24 @@ ai: true
 reviewers: []
 
 steps:
+  - id: one-against-two
+    type: chess-explanation
+    fen: 3r2k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1
+    look: [d8, e8]
+    text: >-
+      La tour d8 garde la 8e rangée, mais elle est seule. Vos deux tours visent la case e8.
+
   - id: count-on-e8
     type: chess-explanation
     fen: 3r2k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1
     arrows: [e2e8]
     text: >-
-      La tour d8 garde la 8e rangée, mais elle est seule, et vos deux tours visent la case e8. La
-      première donne échec en e8 et la tour noire la prend. La deuxième reprend, et c’est mat.
+      La première donne échec en e8, et la tour noire la prend. La deuxième reprend, et c’est mat.
 
   - id: black-to-mate
     # Position : Lichess, puzzle 2kYvW, licence CC0
     type: chess-line
-    prompt: Les Noirs jouent et matent en un coup.
+    prompt: Faites mat en un coup.
     fen: 3r2k1/2R2ppp/1p6/pPp5/8/8/1PP2PPP/6K1 b - - 0 23
     goal: mate
     hints:
@@ -28,8 +34,8 @@ steps:
         mistakes:
           - moves: [d8d7, d8d6, d8d5, d8d4, d8d3, d8d2]
             feedback: >-
-              Votre tour ne garde plus la 8e rangée. Les Blancs peuvent jouer Tc8+ : votre tour
-              revient en d8, ils la prennent, et c’est mat.
+              Votre tour ne garde plus la 8e rangée. Les Blancs peuvent donner échec en c8 :
+              votre tour revient en d8, ils la prennent, et c’est mat.
           - moves: [d8c8]
             feedback: La tour blanche prend la vôtre en c8, et c’est vous qui êtes mat.
           - moves: [f7f6, f7f5, g7g6, g7g5, h7h6, h7h5]
@@ -43,7 +49,7 @@ steps:
   - id: one-shield
     # Position : Lichess, puzzle 0jfQQ, licence CC0
     type: chess-line
-    prompt: Les Blancs jouent et matent en deux coups.
+    prompt: Faites mat en deux coups.
     fen: 6k1/1p3ppp/p7/8/P7/2Rp3P/3BrPP1/1b3K2 w - - 0 25
     goal: mate
     hints:
@@ -70,7 +76,7 @@ steps:
   - id: give-the-queen
     # Position : Lichess, puzzle 2fr7g, licence CC0
     type: chess-line
-    prompt: Les Noirs menacent de mater. Les Blancs jouent et matent en deux coups.
+    prompt: Les Noirs menacent de faire mat. Faites mat avant eux, en deux coups.
     fen: r5k1/1p3ppp/8/1P2Q3/6n1/P3RqP1/5P1P/6K1 w - - 3 28
     goal: mate
     hints:

@@ -6,24 +6,41 @@ ai: true
 reviewers: []
 
 steps:
+  - id: your-side
+    type: chess-explanation
+    fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+    look: [e8]
+    text: >-
+      Vous avez les Blancs, en bas. On joue chacun son tour. Le but : attaquer le roi noir jusqu’à
+      ce qu’il ne puisse plus s’échapper.
+
   - id: square-names
     type: chess-explanation
     fen: 7k/8/8/8/3R4/8/8/K7 w - - 0 1
+    look: [d1, d2, d3, d5, d6, d7, d8, a4, b4, c4, e4, f4, g4, h4]
     text: >-
-      Vous jouez les Blancs, en bas. Chaque case a un nom : la lettre de sa colonne, puis le chiffre
-      de sa rangée. Ici, la tour est en d4 : colonne d, 4e rangée.
+      Chaque case a un nom : une lettre, puis un chiffre. Votre tour est dans la colonne d, sur la
+      4e rangée. Elle est en d4.
 
   - id: rook-lines
     type: chess-explanation
     fen: 7k/8/8/8/3R4/8/8/K7 w - - 0 1
-    arrows: [d4d8, d4d1, d4a4, d4h4]
+    moves: d4
     text: >-
-      La tour avance tout droit : vers le haut, le bas, la gauche ou la droite. Elle va aussi loin
-      qu’elle veut, tant que rien ne l’arrête.
+      La tour avance tout droit, aussi loin qu’elle veut. Les points montrent toutes les cases où
+      elle peut aller.
+
+  - id: rook-stops
+    type: chess-explanation
+    fen: 7k/8/8/1p1R2N1/8/8/8/K7 w - - 0 1
+    moves: d5
+    text: >-
+      Elle ne saute pas : votre cavalier l’arrête. Mais elle peut prendre le pion noir, et se mettre
+      à sa place.
 
   - id: rook-squares
     type: chess-squares
-    prompt: Touchez toutes les cases où votre tour peut aller.
+    prompt: Où votre tour peut-elle aller ? Touchez toutes les cases.
     fen: 7k/8/3p4/8/1N1R4/8/8/K7 w - - 0 1
     ask: reach
     square: d4
@@ -37,14 +54,14 @@ steps:
   - id: bishop-lines
     type: chess-explanation
     fen: 4k3/8/8/8/3B4/8/8/4K3 w - - 0 1
-    arrows: [d4h8, d4a7, d4a1, d4g1]
+    moves: d4
     text: >-
-      Le fou avance en diagonale, aussi loin qu’il veut. Il reste donc toute la partie sur des cases
-      de la même couleur.
+      Le fou avance en diagonale, aussi loin qu’il veut. Il reste toujours sur des cases de la même
+      couleur.
 
   - id: bishop-squares
     type: chess-squares
-    prompt: Touchez toutes les cases où votre fou peut aller.
+    prompt: Où votre fou peut-il aller ? Touchez toutes les cases.
     fen: 4k3/8/8/2p5/3B4/8/5P2/4K3 w - - 0 1
     ask: reach
     square: d4
@@ -55,7 +72,7 @@ steps:
 
   - id: one-capture
     type: chess-line
-    prompt: Prenez une pièce noire. Une seule est à votre portée.
+    prompt: Une seule pièce noire est à votre portée. Prenez-la.
     fen: 4k3/8/1p3n2/8/1R6/3B4/8/4K3 w - - 0 1
     goal: capture
     hints:

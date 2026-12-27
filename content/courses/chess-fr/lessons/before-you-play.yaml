@@ -11,13 +11,20 @@ steps:
     fen: 6k1/5pp1/7p/8/8/2n2N2/1r3PPP/3R2K1 w - - 0 1
     arrows: [c3d1]
     text: >-
-      Après chaque coup adverse, posez-vous deux questions. Qu’est-ce que ce coup attaque ? Ici, le
-      cavalier noir vise votre tour : il faut s’en occuper. Et chez l’adversaire, qu’est-ce que je
-      peux prendre sans rien perdre ?
+      Avant chaque coup, deux questions. La première : qu’est-ce que l’adversaire attaque ? Ici, son
+      cavalier vise votre tour.
+
+  - id: ask-second
+    type: chess-explanation
+    fen: 6k1/5pp1/7p/8/8/2n2N2/1r3PPP/3R2K1 w - - 0 1
+    look: [d1]
+    text: >-
+      La deuxième : qu’est-ce que je peux prendre sans rien perdre ? Ici, rien. Il faut donc sauver
+      la tour.
 
   - id: their-hanging-pieces
     type: chess-squares
-    prompt: Touchez toutes les pièces noires attaquées que rien ne protège.
+    prompt: Cherchez les pièces noires attaquées que rien ne protège. Touchez-les toutes.
     fen: 6k1/1b3ppp/4p3/3n4/1R6/6B1/5PPP/3R2K1 w - - 0 1
     ask: hanging
     side: b
@@ -28,7 +35,7 @@ steps:
 
   - id: take-the-free-one
     type: chess-line
-    prompt: Les Blancs jouent et gagnent une pièce.
+    prompt: Gagnez une pièce.
     fen: 6k1/1b3pp1/4p2p/3n4/1R6/6B1/5PPP/6K1 w - - 0 1
     goal: material
     hints:
@@ -43,7 +50,7 @@ steps:
 
   - id: take-it-first
     type: chess-line
-    prompt: Les Blancs jouent et gagnent une tour.
+    prompt: Gagnez une tour.
     fen: 6k1/5ppp/2p5/3p4/8/8/r4PPP/1B4K1 w - - 0 1
     goal: material
     hints:

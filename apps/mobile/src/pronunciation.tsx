@@ -1,4 +1,4 @@
-import { Icon } from '@opentrame/ui'
+import { Icon, Stage, type Staging } from '@opentrame/ui'
 import { useState } from 'react'
 import type { AppState } from './app.ts'
 import { checkKey, CoachProblem } from './coach.ts'
@@ -9,13 +9,10 @@ const Facts = () => (
   <>
     <h2>Ce qui part du téléphone</h2>
     <ul className="facts">
-      <li>À chaque phrase, votre enregistrement et la phrase à dire vont directement à OpenAI.</li>
-      <li>OpenAI peut les garder jusqu’à 30 jours. Par défaut, il ne s’en sert pas pour entraîner ses modèles. <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noreferrer">Ses règles</a></li>
-      <li>OpenTrame ne reçoit rien. Votre clé reste chiffrée sur ce téléphone, et n’entre pas dans vos sauvegardes.</li>
+      <li>Vos phrases enregistrées vont directement à OpenAI, qui peut les garder jusqu’à 30 jours. <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noreferrer">Ses règles</a></li>
+      <li>Votre clé reste chiffrée sur ce téléphone.</li>
+      <li>OpenAI facture l’usage sur votre compte. Vous pouvez y fixer une limite.</li>
     </ul>
-
-    <h2>Ce que ça coûte</h2>
-    <p>Environ 0,3 centime de dollar par phrase, payé à OpenAI. Fixez une limite de dépense sur votre compte.</p>
   </>
 )
 
@@ -59,13 +56,13 @@ function KeyForm({ app }: { app: AppState }) {
 }
 
 /** Shown once, before the first sentence to say aloud. After that, a lesson never speaks of it again. */
-export function CoachOffer({ app }: { app: AppState }) {
+export function CoachOffer({ app, staging }: { app: AppState; staging: Staging }) {
   const [open, setOpen] = useState(false)
-  const without = <button type="button" className="secondary" onClick={app.declineCoach}>Continuer sans correction</button>
+  const without = <button type="button" className="secondary" onClick={app.declineCoach}>Continuer sans</button>
   if (open)
     return (
       <>
-        <Title key="key">Activer la correction</Title>
+        <Title key="key">Me faire corriger</Title>
         <Facts />
         <KeyForm app={app} />
         {without}
@@ -73,14 +70,14 @@ export function CoachOffer({ app }: { app: AppState }) {
     )
   return (
     <>
-      <Title key="offer">Vous allez parler</Title>
-      <p>Vous écoutez une phrase, vous la répétez, puis vous comparez.</p>
-      <p>Si vous voulez, une IA peut aussi vous écouter et montrer les mots à reprendre. Il faut une clé OpenAI, payante : environ 0,3 centime de dollar par phrase.</p>
+      <Stage small place={staging.place} look={staging.lead} mood="talk" />
+      <Title key="offer">À vous de parler</Title>
+      <p className="lead">Une IA peut vous écouter et vous montrer les mots à mieux prononcer.</p>
+      <p className="muted">Il faut votre propre clé OpenAI. Vous pourrez aussi l’ajouter plus tard, dans les Réglages.</p>
       <div className="stack">
-        <button type="button" className="primary" onClick={() => setOpen(true)}>Activer la correction</button>
+        <button type="button" className="primary" onClick={() => setOpen(true)}>Me faire corriger</button>
         {without}
       </div>
-      <p className="muted">Vous pourrez changer d’avis dans les Réglages.</p>
     </>
   )
 }

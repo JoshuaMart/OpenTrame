@@ -45,7 +45,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
       setAnswers([...answers, { ...question, correct }])
     }
     return (
-      <main className="page doing">
+      <main className={`page doing${step.type.startsWith('chess-') ? ' on-board' : ''}`}>
         <div className="bar">
           <button type="button" className="back" onClick={() => (answers.length ? setStopped(true) : go(back))}><Icon name="close" />Arrêter</button>
           <span>{only ? `Question ${answers.length + 1} sur ${PASS}` : `Question ${answers.length + 1}`}</span>

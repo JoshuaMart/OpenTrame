@@ -9,14 +9,21 @@ steps:
   - id: beware-stalemate
     type: chess-explanation
     fen: 7k/5Q2/8/8/8/8/8/K7 b - - 0 1
+    look: [g8, g7, h7]
     text: >-
-      C’est aux Noirs de jouer. Leur roi n’est pas en échec, mais il n’a plus une seule case où
-      aller : c’est pat, et la partie est nulle. Quand vous gagnez largement, vérifiez avant chaque
-      coup que l’adversaire pourra encore jouer, sauf si vous le matez.
+      Aux Noirs de jouer. Leur roi n’est pas en échec, mais il n’a plus une seule case. C’est pat :
+      la partie est nulle.
+
+  - id: leave-a-move
+    type: chess-explanation
+    fen: 7k/5Q2/8/8/8/8/8/K7 b - - 0 1
+    text: >-
+      Quand vous avez beaucoup d’avance, laissez toujours un coup à l’adversaire, sauf si vous
+      faites mat.
 
   - id: king-and-rook
     type: chess-line
-    prompt: Les Blancs jouent et matent en un coup.
+    prompt: Faites mat en un coup.
     fen: 4k3/8/4K3/8/8/8/8/R7 w - - 0 1
     goal: mate
     hints:
@@ -34,7 +41,7 @@ steps:
 
   - id: king-and-queen
     type: chess-line
-    prompt: Les Blancs jouent et matent en un coup. Attention au pat.
+    prompt: Faites mat en un coup. Attention au pat.
     fen: 4k3/8/4K3/8/3Q4/8/8/8 w - - 0 1
     goal: mate
     hints:
@@ -61,7 +68,7 @@ steps:
 
   - id: two-rooks
     type: chess-line
-    prompt: Les Blancs jouent et matent en deux coups.
+    prompt: Faites mat en deux coups.
     fen: 8/4k3/R7/1R6/8/8/8/6K1 w - - 0 1
     goal: mate
     hints:

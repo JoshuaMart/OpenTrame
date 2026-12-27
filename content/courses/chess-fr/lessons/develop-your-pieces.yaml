@@ -6,13 +6,27 @@ ai: true
 reviewers: []
 
 steps:
+  - id: centre-pawn
+    type: chess-explanation
+    fen: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+    look: [e4]
+    text: >-
+      Au début, trois choses comptent. La première : mettre un pion au centre.
+
   - id: three-goals
     type: chess-explanation
     fen: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
     arrows: [f1c4]
     text: >-
-      Au début, trois choses comptent. Mettre un pion au centre, sortir ses cavaliers et ses fous,
-      puis roquer. Et on évite de jouer deux fois la même pièce sans raison.
+      La deuxième : sortir ses cavaliers et ses fous. On évite de jouer deux fois la même pièce sans
+      raison.
+
+  - id: then-castle
+    type: chess-explanation
+    fen: r1bqkbnr/ppp2ppp/2np4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4
+    arrows: [e1g1]
+    text: >-
+      La troisième : roquer, pour mettre son roi à l’abri.
 
   - id: queen-too-early
     type: chess-line
@@ -31,7 +45,7 @@ steps:
 
   - id: queen-in-danger
     type: chess-line
-    prompt: À vous les Noirs. Les Blancs ont oublié leur dame.
+    prompt: Les Blancs ont oublié leur dame. Profitez-en.
     fen: rnbqkb1r/pppp1ppp/5n2/4p2Q/4P3/2P5/PP1P1PPP/RNB1KBNR b KQkq - 0 3
     goal: material
     hints:

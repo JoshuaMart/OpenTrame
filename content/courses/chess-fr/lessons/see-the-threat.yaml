@@ -11,12 +11,19 @@ steps:
     fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
     arrows: [h5f7, c4f7]
     text: >-
-      La dame et le fou blancs visent le même pion, f7. Seul le roi le protège. Si les Noirs ne font
-      rien, la dame prend en f7, et c’est mat.
+      La dame et le fou blancs visent le même pion, f7. Seul le roi noir le protège.
+
+  - id: next-is-mate
+    type: chess-explanation
+    fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+    arrows: [h5f7]
+    text: >-
+      Si les Noirs ne font rien, la dame prend ce pion, et c’est mat. On l’appelle « le coup du
+      berger ».
 
   - id: stop-the-shepherd
     type: chess-line
-    prompt: À vous les Noirs. Parez le mat en f7, sans rien perdre.
+    prompt: La dame menace de faire mat en f7. Empêchez-la, sans rien perdre.
     fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
     goal: safe
     hints:
@@ -39,8 +46,7 @@ steps:
 
   - id: fastest-mate
     type: chess-line
-    prompt: >-
-      À vous les Noirs. Les Blancs ont affaibli leur roi : matez en un coup.
+    prompt: Les Blancs ont affaibli leur roi. Faites mat en un coup.
     fen: rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2
     goal: mate
     hints:

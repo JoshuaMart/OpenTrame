@@ -6,18 +6,23 @@ ai: true
 reviewers: []
 
 steps:
+  - id: guarded-pawn
+    type: chess-explanation
+    fen: 6k1/5ppp/2n5/1B2p3/8/8/5PPP/4R1K1 w - - 0 1
+    arrows: [e1e5, c6e5]
+    text: >-
+      Votre tour attaque le pion e5, mais le cavalier c6 le protège.
+
   - id: one-guard
     type: chess-explanation
     fen: 6k1/5ppp/2n5/1B2p3/8/8/5PPP/4R1K1 w - - 0 1
-    arrows: [e1e5, b5c6]
+    arrows: [b5c6]
     text: >-
-      Votre tour vise le pion e5, mais le cavalier c6 le protège. Quand une pièce est bien gardée,
-      regardez son gardien : peut-on le prendre, ou le chasser ? Ici, votre fou peut prendre le
-      cavalier.
+      Regardez ce gardien : peut-on le prendre, ou le chasser ? Ici, votre fou peut le prendre.
 
   - id: find-the-guard
     type: chess-squares
-    prompt: Touchez toutes les pièces noires qui protègent le cavalier d7.
+    prompt: Quelles pièces noires protègent le cavalier d7 ? Touchez-les toutes.
     fen: 4rrk1/1p1n1ppp/p3b3/2p5/3N4/1PP2N1P/P4KP1/R2R4 w - - 0 21
     ask: defenders
     square: d7
@@ -27,7 +32,7 @@ steps:
   - id: remove-the-bishop
     type: chess-line
     # Position : Lichess, puzzle 4hd3N, licence CC0
-    prompt: Les Blancs jouent et gagnent une pièce.
+    prompt: Gagnez une pièce.
     fen: 4rrk1/1p1n1ppp/p3b3/2p5/3N4/1PP2N1P/P4KP1/R2R4 w - - 0 21
     goal: material
     hints:

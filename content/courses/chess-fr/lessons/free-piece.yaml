@@ -11,13 +11,19 @@ steps:
     fen: 6k1/5ppp/8/4n3/8/8/5PPP/4R1K1 w - - 0 1
     arrows: [e1e5]
     text: >-
-      Une pièce attaquée que personne ne protège est « en prise » : on peut la prendre gratuitement.
-      C’est le cas du cavalier e5, et la tour peut le prendre. Avant chaque coup, regardez ce qui
-      est attaqué, puis ce qui est protégé. Ce réflexe fait gagner beaucoup de pièces.
+      Votre tour attaque ce cavalier, et rien ne le protège. On dit qu’il est « en prise ».
+
+  - id: look-first
+    type: chess-explanation
+    fen: 6k1/5ppp/8/4n3/8/8/5PPP/4R1K1 w - - 0 1
+    look: [e5]
+    text: >-
+      On peut le prendre gratuitement. À chaque coup, cherchez ce qui est attaqué et que rien ne
+      protège.
 
   - id: free-knight
     type: chess-line
-    prompt: Les Blancs jouent et gagnent une pièce.
+    prompt: Gagnez une pièce.
     fen: r2q1rk1/ppp1bppp/2np4/8/6n1/1BNP4/PPP2PPP/R1BQ1RK1 w - - 0 1
     goal: material
     hints:

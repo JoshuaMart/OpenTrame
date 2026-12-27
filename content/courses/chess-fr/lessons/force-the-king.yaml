@@ -6,19 +6,26 @@ ai: true
 reviewers: []
 
 steps:
-  - id: only-one-answer
+  - id: forcing-move
     type: chess-explanation
     fen: 7k/8/5K2/8/8/8/8/R7 w - - 0 1
     arrows: [a1h1]
     text: >-
-      Pour mater en deux coups, cherchez d’abord un coup qui ne laisse qu’une réponse. Un échec est
-      idéal : l’adversaire doit s’en occuper. Ici, si la tour donne échec en h1, le roi noir n’a
-      plus qu’une case, g8.
+      Pour faire mat en deux coups, cherchez un coup qui ne laisse qu’une réponse. Un échec est
+      idéal.
+
+  - id: only-one-answer
+    type: chess-explanation
+    fen: 7k/8/5K2/8/8/8/8/R7 w - - 0 1
+    arrows: [a1h1]
+    look: [g8]
+    text: >-
+      Ici, si la tour donne échec en h1, le roi noir n’a plus qu’une case : g8.
 
   - id: ladder
     type: chess-line
     # Position : Lichess, puzzle 0RAjl, licence CC0
-    prompt: Les Blancs jouent et matent en deux coups.
+    prompt: Faites mat en deux coups.
     fen: 5k2/2R3pp/4Kp2/5P2/4P3/8/8/3r4 w - - 4 53
     goal: mate
     hints:
@@ -36,7 +43,7 @@ steps:
   - id: along-the-edge
     type: chess-line
     # Position : Lichess, puzzle 0uAqp, licence CC0
-    prompt: Les Blancs jouent et matent en deux coups.
+    prompt: Faites mat en deux coups.
     fen: 5k2/4p2p/R4b1P/8/2B5/1K6/3rp3/6r1 w - - 0 42
     goal: mate
     hints:

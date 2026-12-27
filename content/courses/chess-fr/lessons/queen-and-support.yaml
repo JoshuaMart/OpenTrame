@@ -6,18 +6,26 @@ ai: true
 reviewers: []
 
 steps:
+  - id: queen-alone
+    type: chess-explanation
+    fen: 3k4/8/2P5/8/6Q1/8/6PP/6K1 w - - 0 1
+    look: [d7]
+    text: >-
+      Juste à côté du roi, la dame lui prend presque toutes ses cases. Mais si rien ne la protège,
+      il la prend.
+
   - id: protected-queen
     type: chess-explanation
     fen: 3k4/8/2P5/8/6Q1/8/6PP/6K1 w - - 0 1
     arrows: [g4d7, c6d7]
     text: >-
-      Juste à côté du roi, la dame lui prend presque toutes ses cases. Il faut quand même la
-      protéger, sinon il la prend. Ici, le pion c6 protège la case d7 : la dame peut y mater.
+      Ici, le pion c6 protège la case d7. La dame peut y aller : le roi ne peut pas la prendre, et
+      c’est mat.
 
   - id: bishop-from-afar
     # Position : Lichess, puzzle 1x3J2, licence CC0
     type: chess-line
-    prompt: Les Blancs jouent et matent en un coup.
+    prompt: Faites mat en un coup.
     fen: 2r2rk1/1p2bppp/p2np3/8/3Q4/1P3P2/5PKP/B7 w - - 0 22
     goal: mate
     hints:
@@ -42,7 +50,7 @@ steps:
   - id: long-diagonal
     # Position : Lichess, puzzle 19aHD, licence CC0
     type: chess-line
-    prompt: Les Blancs jouent et matent en un coup.
+    prompt: Faites mat en un coup.
     fen: r2r3k/1p4p1/p3p2p/8/P3Q3/2q5/5PPP/1B2nR1K w - - 0 29
     goal: mate
     hints:
@@ -69,7 +77,7 @@ steps:
   - id: knight-support
     # Position : Lichess, puzzle 0yRN4, licence CC0
     type: chess-line
-    prompt: Les Noirs menacent de mater. Les Blancs jouent et matent en un coup.
+    prompt: Les Noirs menacent de faire mat. Faites mat avant eux, en un coup.
     fen: 7k/2p4p/3p1N1b/p1pPp2P/2P5/3Q3R/4KP2/2q3r1 w - - 8 32
     goal: mate
     hints:
@@ -80,12 +88,12 @@ steps:
         mistakes:
           - moves: [f6h7]
             feedback: >-
-              Vous prenez un pion, mais sans donner échec. Les Noirs jouent Df1+, prennent votre
-              dame, et c’est vous qui êtes mat.
+              Vous prenez un pion, mais sans donner échec. Les Noirs donnent échec
+              avec la dame en f1, prennent votre dame, et c’est vous qui êtes mat.
           - moves: [d3g6]
             feedback: >-
-              Il n’y a pas échec, et les Noirs en profitent : ils jouent Dd1, et c’est vous qui êtes
-              mat.
+              Il n’y a pas échec, et les Noirs en profitent : leur dame va en d1, et c’est
+              vous qui êtes mat.
         fallback: >-
           Votre cavalier f6 gardait la case h7, juste à côté du roi. Votre dame pouvait aller y
           prendre le pion.

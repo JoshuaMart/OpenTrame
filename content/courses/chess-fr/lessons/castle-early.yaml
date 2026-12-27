@@ -9,9 +9,16 @@ steps:
   - id: open-centre
     type: chess-explanation
     fen: r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5
+    look: [e1]
     text: >-
-      Au centre, le roi est exposé : c’est là que les colonnes s’ouvrent en premier. Dès que le
-      cavalier et le fou sont sortis, la place est libre pour roquer.
+      Au centre, le roi est exposé : c’est là que les colonnes s’ouvrent en premier.
+
+  - id: room-to-castle
+    type: chess-explanation
+    fen: r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5
+    look: [f1, g1]
+    text: >-
+      Dès que le cavalier et le fou sont sortis, la place est libre pour roquer.
 
   - id: castle-now-please
     type: chess-line

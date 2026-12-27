@@ -58,9 +58,11 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   const { steps } = chapterSummary(content, app, chapter)
   const quit = <a className="back" href={`#${session.from}`}><Icon name="close" />Quitter</a>
   if (step.type === 'speaking' && course.targetLanguage === 'en' && mic && !app.voiceKey && !app.profile.coachOffered)
-    return <main className="page"><div className="bar">{quit}</div><CoachOffer app={app} /></main>
+    return <main className="page doing offer"><div className="bar">{quit}</div><CoachOffer app={app} staging={stagingOf(content, chapter, lesson.id, step.id)} /></main>
+  /* The board needs the room: the lesson is one small line, and the instruction is what stands out. */
+  const onBoard = step.type.startsWith('chess-')
   return (
-    <main className="page doing">
+    <main className={`page doing${onBoard ? ' on-board' : ''}`}>
       <div className="bar">
         {quit}
         <span className="where">
@@ -69,7 +71,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
         </span>
       </div>
       <progress className="session" max={places.length} value={at} aria-hidden="true" />
-      <p className="ep">{isReview ? (place.part.reason.kind === 'checkpoint' || place.part.reason.kind === 'training' ? nameOf(content, place.part) : 'Révision') : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}${level ? ` · ${level}` : ''}`}</p>
+      {!onBoard && <p className="ep">{isReview ? (place.part.reason.kind === 'checkpoint' || place.part.reason.kind === 'training' ? nameOf(content, place.part) : 'Révision') : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}${level ? ` · ${level}` : ''}`}</p>}
       <div className={step.type === 'dialogue' || step.type === 'listening' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
       <MicContext value={mic}>
       <CoachContext value={coach}>

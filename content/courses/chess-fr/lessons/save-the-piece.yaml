@@ -12,11 +12,19 @@ steps:
     arrows: [d5e4]
     text: >-
       Un pion attaque votre cavalier. Vous pouvez le déplacer, le protéger, ou prendre ce qui
-      l’attaque. Contre un pion, protéger ne suffit pas : un cavalier vaut plus qu’un pion.
+      l’attaque.
+
+  - id: not-enough
+    type: chess-explanation
+    fen: 4k3/8/8/3p4/4N3/8/8/4K3 w - - 0 1
+    arrows: [d5e4]
+    text: >-
+      Contre un pion, protéger ne suffit pas : vous perdriez 3 points, et vous n’en reprendriez
+      qu’un.
 
   - id: who-protects
     type: chess-squares
-    prompt: Touchez toutes les pièces blanches qui protègent le cavalier d4.
+    prompt: Quelles pièces blanches protègent le cavalier d4 ? Touchez-les toutes.
     fen: 4k3/8/8/8/3N4/2P5/6B1/3RK3 w - - 0 1
     ask: defenders
     square: d4
@@ -26,7 +34,7 @@ steps:
 
   - id: my-hanging-piece
     type: chess-squares
-    prompt: Touchez la pièce blanche qui est attaquée et que rien ne protège.
+    prompt: Une pièce blanche est attaquée, et rien ne la protège. Touchez-la.
     fen: r2r2k1/8/8/8/N7/3B4/2P5/6K1 w - - 0 1
     ask: hanging
     side: w

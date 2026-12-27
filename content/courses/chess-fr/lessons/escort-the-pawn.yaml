@@ -6,13 +6,20 @@ ai: true
 reviewers: []
 
 steps:
+  - id: last-pawn
+    type: chess-explanation
+    fen: 4k3/8/4K3/4P3/8/8/8/8 w - - 0 1
+    look: [e5]
+    text: >-
+      À la fin de la partie, un seul pion peut suffire pour gagner, s’il devient dame.
+
   - id: king-in-front
     type: chess-explanation
     fen: 4k3/8/4K3/4P3/8/8/8/8 w - - 0 1
+    look: [e6]
     text: >-
-      À la fin de la partie, un seul pion peut suffire pour gagner, s’il devient dame. Le roi doit
-      l’aider, et marcher devant lui. Ici, votre roi est à la bonne place : il empêche le roi noir
-      de barrer la route.
+      Son roi doit l’aider, et marcher devant lui. Ici, votre roi empêche le roi noir de barrer la
+      route.
 
   - id: make-way
     type: chess-line
@@ -32,7 +39,7 @@ steps:
 
   - id: run-alone
     type: chess-line
-    prompt: Votre roi est loin. Le pion peut-il gagner seul ? Jouez le coup qui gagne.
+    prompt: Le pion peut gagner seul. Jouez le coup qui gagne.
     fen: 8/8/5k2/8/P7/8/8/6K1 w - - 0 1
     goal: safe
     hints:

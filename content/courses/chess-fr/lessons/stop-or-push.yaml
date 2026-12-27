@@ -6,17 +6,24 @@ ai: true
 reviewers: []
 
 steps:
+  - id: face-to-face
+    type: chess-explanation
+    fen: 8/8/8/4k3/8/4K3/4P3/8 w - - 0 1
+    look: [e5, e3]
+    text: >-
+      Pour arrêter un pion, le roi se place devant lui, face au roi adverse. Une seule case les
+      sépare.
+
   - id: step-back
     type: chess-explanation
     fen: 8/8/8/4k3/8/4K3/4P3/8 w - - 0 1
     text: >-
-      Quand on défend, le roi se place devant le pion, face au roi adverse. Une seule case les
-      sépare. Ici, celui qui doit jouer est obligé de céder la place. Plus loin, quand le roi blanc
-      est sur la 6e rangée devant son pion, cela ne suffit plus.
+      Ici, celui qui doit jouer cède la place. Mais avec le roi blanc sur la 6e rangée, devant son
+      pion, cela ne suffit plus.
 
   - id: hold-the-draw
     type: chess-line
-    prompt: À vous les Noirs. Un seul coup permet de faire partie nulle.
+    prompt: Un seul coup permet de faire partie nulle. Trouvez-le.
     fen: 8/4k3/4P3/4K3/8/8/8/8 b - - 0 1
     goal: safe
     hints:
@@ -33,7 +40,7 @@ steps:
 
   - id: promote-now
     type: chess-line
-    prompt: Les Blancs jouent et font une dame.
+    prompt: Faites une dame.
     fen: 8/2P5/8/1k6/8/8/8/6K1 w - - 0 1
     goal: promote
     hints:
