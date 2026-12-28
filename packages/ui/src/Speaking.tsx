@@ -246,7 +246,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
         </div>
       ) : (
         <div className="turn">
-          {state === 'record' && <div className="mic-level" aria-hidden="true"><i style={{ width: `${Math.min(100, level * 400)}%` }} /></div>}
+          {state === 'record' && <div className="mic-level" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.sqrt(level) * 250)}%` }} /></div>}
           {take && !busy && !heardAs && (
             <div className={waiting ? 'wave scanned' : 'wave'} aria-hidden="true">
               {take.bars.map((h, i) => <i key={i} style={{ height: `${Math.max(5, h * 100)}%`, animationDelay: `${i * 30}ms` }} />)}

@@ -116,14 +116,22 @@ D39, D40, P50 et P51. `ui` ne connaît que `MicContext` (`packages/ui/src/Speaki
 
 **Essai du 26 décembre 2026**, Galaxy S23 Ultra, application séparée non gardée : six prises, toutes bonnes à l’écoute, prêtes en moins de 30 ms. Le micro s’ouvre en 0,2 s, après 2,8 s la première fois avec la fenêtre d’autorisation.
 
-- **Ouvrir le micro passe Android en mode « appel »** (`mode=3`), et l’`AudioContext` lié au haut-parleur tombe en erreur. Le niveau lu en direct (`AnalyserNode`) valait alors zéro : **l’arrêt automatique n’a marché sur aucune des six prises.** `mic.ts` décode donc l’enregistrement en cours toutes les 250 ms avec un `OfflineAudioContext`, qui n’a pas besoin du haut-parleur. Ne pas revenir à un `AnalyserNode`.
+- **Un micro ouvert avec les filtres passe Android en mode « appel »** (`mode=3`), et l’`AudioContext` lié au haut-parleur tombe en erreur. Le niveau lu en direct (`AnalyserNode`) valait alors zéro : **l’arrêt automatique n’a marché sur aucune des six prises.** `mic.ts` décode donc l’enregistrement en cours toutes les 250 ms avec un `OfflineAudioContext`, qui n’a pas besoin du haut-parleur. Ne pas revenir à un `AnalyserNode`.
 - Pour la même raison, sa propre voix se joue avec un élément `<audio>` et un fichier WAV en mémoire.
 - La fenêtre d’autorisation met l’activité en pause : n’annuler une prise que sur `visibilitychange`, jamais sur `onPause`.
 - `getUserMedia` peut ne jamais répondre. Une fois l’accord donné, abandonner après 5 s.
 - Android ne redemande pas le micro après deux refus. L’exercice continue alors sans.
 - Rien n’est écrit dans un fichier ni dans les réponses. La politique de confidentialité et la fiche Play devront citer le micro et l’envoi facultatif de la voix à OpenAI (O8).
 
-Non vérifié sur un téléphone : cet arrêt automatique refait, un lieu bruyant, 20 ouvertures de suite, un casque Bluetooth, TalkBack (sa voix peut entrer dans l’enregistrement), un appel reçu en pleine prise.
+**Micro sans filtre, 28 décembre 2026 (P66).** Le mainteneur trouvait sa voix de mauvaise qualité, et les mots mal compris à vitesse normale.
+
+- **Cause :** `echoCancellation`, `noiseSuppression` et `autoGainControl` étaient demandés. Il suffit d’un seul pour que [Chromium](https://github.com/chromium/chromium/blob/main/media/audio/android/audio_manager_android.cc) passe Android en mode communication. Le journal audio du téléphone le montre : prises en `VOICE_COMMUNICATION`, le micro des appels, et mode « appel » gardé jusqu’à 1,7 s après la prise, donc pendant la réécoute.
+- **Mesure, dans Chrome sur Mac :** deux phrases rapides et peu fortes, voix de synthèse. On compare l’énergie de l’original et de la prise, par bande de fréquences. Avec les filtres : 0,86 à 0,97, le pire vers 5,5 à 8 kHz, là où sont *s* et *th*. Sans : 0,98 à 1,00. Les filtres du téléphone s’ajoutaient, et ne sont pas mesurés.
+- **Les trois restent à `false`.** Un seul à `true` ramène le mode « appel ». Pas de réduction de bruit après coup non plus : elle retire aussi des consonnes. Seuls restent un filtre sous 80 Hz (`withoutRumble`) et le réglage du volume (`sentenceIn`).
+- **Découpe :** sans volume automatique, une voix descend à 0,01. L’ancien seuil (0,008) coupait un bord de 9 ou 10 phrases sur 20 à ce niveau. Avec 0,003, et 250 ms gardées avant et 400 ms après, aucune sur 20, pour trois bruits et trois niveaux simulés.
+- **Limite :** dans un bruit fort qui varie, l’arrêt automatique ne vient pas. « J’ai fini » ou les 9 s y mettent fin. C’était déjà le cas.
+
+Non vérifié sur un téléphone : le micro sans filtre et ce que la correction en comprend, cet arrêt automatique refait, un lieu bruyant, 20 ouvertures de suite, un casque Bluetooth, TalkBack (sa voix peut entrer dans l’enregistrement), un appel reçu en pleine prise.
 
 ### La correction de la prononciation
 

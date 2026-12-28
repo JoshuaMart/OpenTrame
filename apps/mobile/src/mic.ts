@@ -1,5 +1,5 @@
 import type { Mic, Take } from '@opentrame/ui'
-import { barsOf, isOver, levelsOf, LONGEST_MS, sentenceIn, wavOf } from './takes.ts'
+import { barsOf, isOver, levelsOf, LONGEST_MS, sentenceIn, wavOf, withoutRumble } from './takes.ts'
 
 const RATE = 48_000
 /** Someone may take their time in front of the permission window. Once allowed, no answer in five seconds is a failure. */
@@ -8,10 +8,15 @@ const PATIENCE_MS = 5000
 const ALLOWED = 'mic'
 
 /*
- * Opening the microphone puts Android in call mode, and that breaks a context tied to the loudspeaker: on a Galaxy S23,
- * a live level meter heard nothing on six takes out of six. So the sound is measured in the recording itself.
+ * Asking for any of these puts Android in call mode, with the microphone of phone calls: consonants are filtered as noise,
+ * fast speech is smeared, and what is played just after sounds like a call too. All three must be off to leave that mode.
  */
-const decode = async (parts: Blob[]) => (await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await new Blob(parts).arrayBuffer())).getChannelData(0)
+const RAW = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }
+const BITS = 128_000
+
+/* A live level meter heard nothing on six takes out of six on a Galaxy S23. So the sound is measured in the recording itself. */
+const decode = async (parts: Blob[]) =>
+  withoutRumble((await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await new Blob(parts).arrayBuffer())).getChannelData(0), RATE)
 
 /** Lighter to send, and what the correction was measured with. */
 const SENT_RATE = 16_000
@@ -57,7 +62,7 @@ function takeOf(sound: Float32Array<ArrayBuffer>): Take {
 const close = (stream: MediaStream) => stream.getTracks().forEach((t) => t.stop())
 
 async function open(): Promise<MediaStream> {
-  const wanted = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } })
+  const wanted = navigator.mediaDevices.getUserMedia({ audio: RAW })
   if (!localStorage.getItem(ALLOWED)) return wanted
   let late = false
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -82,7 +87,7 @@ const recorder: Mic = {
         localStorage.setItem(ALLOWED, '1')
         if (cancelled) return null
         const parts: Blob[] = []
-        const machine = new MediaRecorder(stream)
+        const machine = new MediaRecorder(stream, { audioBitsPerSecond: BITS })
         const ended = new Promise<void>((done) => { machine.onstop = () => done() })
         finish = () => { if (machine.state !== 'inactive') machine.stop() }
         const longest = setTimeout(finish, LONGEST_MS)

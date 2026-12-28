@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { barsOf, isOver, levelsOf, sentenceIn, wavOf } from './takes.ts'
+import { barsOf, boundsOf, isOver, levelsOf, sentenceIn, wavOf, withoutRumble } from './takes.ts'
 
 const RATE = 16_000
 const wave = (...parts: [loud: number, ms: number][]) => Float32Array.from(parts.flatMap(([a, ms]) => Array.from({ length: ms * 16 }, (_, i) => a * Math.sin(i / 5))))
@@ -23,10 +23,22 @@ test('nobody spoke: nothing to hear', () => {
 })
 test('keeps the sentence, and raises a low voice without distortion', () => {
   const kept = sentenceIn(wave([0.001, 1000], [0.03, 1000], [0.001, 2000]), RATE)!
-  assert.ok(kept.length >= RATE && kept.length <= RATE * 1.5)
+  assert.ok(kept.length >= RATE && kept.length <= RATE * 1.7)
   const peak = Math.max(...kept)
   assert.ok(peak > 0.12 && peak <= 0.95, String(peak))
   assert.equal(barsOf(kept, 40).length, 40)
+})
+test('a low voice is heard whole, with its soft last consonant', () => {
+  const levels = levelsOf(wave([0.0005, 1000], [0.004, 100], [0.014, 1000], [0.004, 150], [0.0005, 1600]), RATE)
+  assert.equal(isOver(levels), true)
+  const [first, last] = boundsOf(levels)!
+  assert.ok(first * 50 <= 1000 && last * 50 >= 2250, `${first} ${last}`)
+})
+test('removes a rumble and keeps a voice', () => {
+  const tone = (hz: number) => Float32Array.from({ length: RATE }, (_, i) => 0.1 * Math.sin((2 * Math.PI * hz * i) / RATE))
+  const kept = (hz: number) => levelsOf(withoutRumble(tone(hz), RATE), RATE).at(-1)! / levelsOf(tone(hz), RATE).at(-1)!
+  assert.ok(kept(25) < 0.15, String(kept(25)))
+  for (const hz of [160, 1000, 6000]) assert.ok(kept(hz) > 0.93, `${hz} ${kept(hz)}`)
 })
 test('a file that players can read', () => {
   const file = new DataView(wavOf(Float32Array.from([0, 1, -1, 2]), RATE))
