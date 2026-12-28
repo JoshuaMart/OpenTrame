@@ -83,30 +83,50 @@ function wordsFor({ word, expected_sound, heard_sound }: Omit<Finding, 'sure'>):
   return null
 }
 
-const OTHERWISE = 'Ce mot n’a pas été compris. Réécoutez-le.'
-/** Written here and not by the model, so that an advice is never invented. */
-export const adviceFor = (e: Omit<Finding, 'sure'>) => (wordsFor(e) ?? OTHERWISE).replaceAll('« ', '«\u00a0').replaceAll(' »', '\u00a0»')
+/** An English r is only an accent, until the word is taken for another: "right" for "white". */
+function aboutR({ expected_sound, heard_sound }: Omit<Finding, 'sure'>): string | null {
+  const [expected, heard] = differenceOf(expected_sound, heard_sound)
+  if (!/^[rɹɻ]/.test(expected)) return null
+  return `${/^[wʊ]/.test(heard) ? 'Le « r » ressemble à un « w ».' : 'Le « r » n’est pas assez anglais.'} Reculez la langue vers le fond, sans toucher le palais ni gratter la gorge.`
+}
+/** Written here and not by the model, so that an advice is never invented. `instead`: what a listener understood. */
+export const adviceFor = (e: Omit<Finding, 'sure'>, instead?: string) =>
+  [instead === undefined ? '' : instead ? `On comprend « ${instead} ».` : 'On ne comprend pas ce mot.', wordsFor(e) ?? (instead === undefined ? null : aboutR(e)) ?? 'Réécoutez-le.'].filter(Boolean).join(' ').replaceAll('« ', '«\u00a0').replaceAll(' »', '\u00a0»')
 
+/** They sound the same: the model has to choose one without knowing the sentence. */
+const SAME: Record<string, string> = Object.fromEntries(
+  ['right write', 'to too two', 'for four', 'no know', 'by buy bye', 'here hear', 'see sea', 'meet meat', 'one won', 'our hour', 'week weak', 'where wear', 'son sun', 'new knew', 'read red', 'eight ate', 'there their', 'its it']
+    .flatMap((l) => l.split(' ').map((w, _, all) => [w, all[0]!])),
+)
 /** "Don't" and "do not", "I'm" and "I am": the same words said. */
 const tokensOf = (s: string) =>
   plain(s.replaceAll('-', ' '))
     .replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not')
     .replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/'[sd]\b|'/g, '')
-    .split(/\s+/).filter(Boolean)
+    .split(/\s+/).filter(Boolean).map((w) => SAME[w] ?? w)
 
-/** Which words of the sentence were heard, in order. */
-export function understoodIn(sentence: string, heard: string): boolean[] {
+/** For each word of the sentence: null when it was heard, or else what was heard in its place. */
+export function misheardIn(sentence: string, heard: string): (string | null)[] {
   const words = sentence.split(/\s+/).map(tokensOf)
   const [a, b] = [words.flat(), tokensOf(heard)]
   const best = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0))
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) best[i]![j] = a[i] === b[j] ? 1 + best[i + 1]![j + 1]! : Math.max(best[i + 1]![j]!, best[i]![j + 1]!)
-  const found = new Set<number>()
+  /* Where each word of the sentence was found in what was heard. */
+  const found = new Map<number, number>()
   for (let i = 0, j = 0; i < a.length && j < b.length;) {
-    if (a[i] === b[j]) { found.add(i++); j++ } else if (best[i + 1]![j]! >= best[i]![j + 1]!) i++
+    if (a[i] === b[j]) found.set(i++, j++)
+    else if (best[i + 1]![j]! >= best[i]![j + 1]!) i++
     else j++
   }
   let at = 0
-  return words.map((tokens) => tokens.map(() => found.has(at++)).every(Boolean))
+  return words.map((tokens) => {
+    const from = at
+    at += tokens.length
+    if (tokens.every((_, k) => found.has(from + k))) return null
+    /* Only between two words that were heard: further, it would be a guess. */
+    const [left, right] = [from ? found.get(from - 1) : -1, at < a.length ? found.get(at) : b.length]
+    return left === undefined || right === undefined || right - left > 3 ? '' : b.slice(left + 1, right).join(' ')
+  })
 }
 
 function read<T>(answer: unknown): T {
@@ -123,27 +143,27 @@ function read<T>(answer: unknown): T {
 export function verdictFrom(listened: unknown, judged: unknown, sentence: string): Heard {
   const { heard } = read<{ heard: string }>(listened)
   const { errors } = read<{ errors: Finding[] }>(judged)
-  const understood = understoodIn(sentence, heard)
-  if (understood.filter(Boolean).length * 2 < understood.length) return { recognised: false, words: [], remarks: [] }
+  const misheard = misheardIn(sentence, heard)
+  if (misheard.filter((m) => m === null).length * 2 < misheard.length) return { recognised: false, words: [], remarks: [] }
   const about = (token: string) => errors.filter((e) => e.sure && plain(token) && plain(e.word).split(' ').includes(plain(token)))
   const words = sentence.split(/\s+/).map((text, i) => {
     const found = about(text)
-    if (!understood[i]) return { text, state: found.length ? ('again' as const) : ('unsure' as const) }
+    if (misheard[i] !== null) return { text, state: found.length ? ('again' as const) : ('unsure' as const) }
     return { text, state: found.some(wordsFor) ? ('work' as const) : ('good' as const) }
   })
-  /* The same sound in two words is one advice. Words that were not understood come first. */
+  /* The same sound in two words is one advice. While a word is not understood, only that one matters. */
   const remarks = new Map<string, { words: string[]; advice: string }>()
-  for (const state of ['again', 'work'] as const) {
-    for (const { text } of words.filter((w) => w.state === state)) {
-      const found = about(text)
-      const advice = adviceFor(found.find(wordsFor) ?? found[0]!)
-      const word = text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
-      /* "The" said with a z and "this" with a t: one sound to learn, not two. */
-      const sound = advice.includes('«\u00a0th\u00a0»') ? 'th' : advice
-      const same = remarks.get(sound)
-      if (!same) remarks.set(sound, { words: [word], advice })
-      else if (!same.words.some((w) => plain(w) === plain(word))) same.words.push(word)
-    }
+  const state = words.some((w) => w.state === 'again') ? 'again' : 'work'
+  for (const [i, { text }] of words.entries()) {
+    if (words[i]!.state !== state) continue
+    const found = about(text)
+    const advice = adviceFor(found.find(wordsFor) ?? found.find(aboutR) ?? found[0]!, misheard[i] ?? undefined)
+    const word = text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+    /* "The" said with a z and "this" with a t: one sound to learn, not two. */
+    const sound = advice.includes('«\u00a0th\u00a0»') ? 'th' : advice
+    const same = remarks.get(sound)
+    if (!same) remarks.set(sound, { words: [word], advice })
+    else if (!same.words.some((w) => plain(w) === plain(word))) same.words.push(word)
   }
   return { recognised: true, words, remarks: [...remarks.values()].slice(0, MOST) }
 }

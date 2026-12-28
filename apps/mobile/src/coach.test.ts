@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { adviceFor, checkKey, heardFor, problemFor, requestFor, understoodIn, verdictFrom } from './coach.ts'
+import { adviceFor, checkKey, heardFor, problemFor, misheardIn, requestFor, verdictFrom } from './coach.ts'
 
 const advice = (word: string, expected_sound: string, heard_sound: string) => adviceFor({ word, expected_sound, heard_sound })
 const answer = (...errors: [word: string, expected: string, heard: string, sure?: boolean][]) => ({
@@ -24,7 +24,7 @@ test('each usual mistake has its own advice, however the model writes it', () =>
   assert.match(advice('eat', 'iːt', 'hiːt'), /en trop/)
 })
 test('a mistake without a rule never gets an invented advice', () => {
-  for (const [w, e, h] of [['office', '/s/', '/z/'], ['next', 'nekst', 'neks'], ['bus', '', '']]) assert.match(advice(w!, e!, h!), /pas été compris/)
+  for (const [w, e, h] of [['office', '/s/', '/z/'], ['next', 'nekst', 'neks'], ['bus', '', '']]) assert.equal(advice(w!, e!, h!), 'Réécoutez-le.')
 })
 const listened = (heard: string) => ({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify({ heard }) }] }] })
 const states = (v: ReturnType<typeof verdictFrom>) => v.words.map((w) => `${w.text}:${w.state}`).join(' ')
@@ -49,13 +49,20 @@ test('a word is to say again only when it was not understood and a sound is wron
   assert.equal(states(v), 'She:good watched:again a:good film:good and:good she:good liked:unsure it.:good')
   assert.match(v.remarks[0]!.advice, /-ed/)
 })
-test('what was not understood comes before a sound to work on', () => {
-  const v = verdictFrom(listened('I live in the ouse'), answer(['the', 'ð', 'z'], ['house', 'h', ''], ['live', 'ɪ', 'iː']), 'I live in the house.')
-  assert.deepEqual(v.remarks.map((r) => r.words[0]), ['house', 'live'])
+test('while a word is not understood, only that one is explained, with what was heard', () => {
+  const key = (heard: string, ...e: [string, string, string][]) => verdictFrom(listened(heard), answer(['this', 'ð', 't'], ...e), 'Is this the right key?')
+  const v = key('Is this the white key?', ['right', '/raɪt/', '/waɪt/'])
+  assert.equal(states(v), 'Is:good this:work the:good right:again key?:good')
+  assert.equal(v.remarks.length, 1)
+  assert.match(v.remarks[0]!.advice, /^On comprend «.white.»\. Le «.r.» ressemble à un «.w.»/)
+  assert.match(key('Is this the light key?', ['right', 'r', 'ʁ']).remarks[0]!.advice, /pas assez anglais/)
+  assert.match(key('Is this the key?', ['right', 'r', '']).remarks[0]!.advice, /^On ne comprend pas ce mot/)
+  assert.equal(states(key('Is this the write key?', ['right', 'r', 'w'])), 'Is:good this:work the:good right:good key?:good')
 })
 test('the same words written otherwise are understood', () => {
-  for (const [a, b] of [['I’m seventy-five.', 'I am seventy five'], ["I don't know, we can't.", 'I do not know we cannot'], ['It’s Emma’s bag.', "It is Emma's bag."], ['They’ll come, won’t they?', 'they will come will not they']]) assert.ok(understoodIn(a!, b!).every(Boolean), `${a} ${b}`)
-  assert.deepEqual(understoodIn('We have two big dogs.', 'We have big dogs'), [true, true, false, true, true])
+  for (const [a, b] of [['I’m seventy-five.', 'I am seventy five'], ["I don't know, we can't.", 'I do not know we cannot'], ['It’s Emma’s bag.', "It is Emma's bag."], ['They’ll come, won’t they?', 'they will come will not they']]) assert.ok(misheardIn(a!, b!).every((m) => m === null), `${a} ${b}`)
+  assert.deepEqual(misheardIn('We have two big dogs.', 'We have big dogs'), [null, null, '', null, null])
+  assert.deepEqual(misheardIn('We ate big dogs.', 'We hate pig dogs'), [null, '', '', null])
 })
 test('an answer cut short or refused is a problem, never "well said"', () => {
   const ok = listened('Hello.')

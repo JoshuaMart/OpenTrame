@@ -177,6 +177,9 @@ D47 et P58. `ui` ne connaît que `CoachContext` ; il est vide sans clé ou hors 
 
 - Moins de la moitié des mots entendus : `recognised: false`. Panneau neutre, « Je n’ai pas reconnu la phrase », et la phrase ne compte pas comme dite.
 - Un même son dans deux mots ne donne qu’un conseil (`remarks[].words`). Tous les *th* comptent comme un seul son.
+- **Mot pas compris : dire ce que l’IA a compris**, « On comprend « white » » (`misheardIn`), et seulement si les mots voisins sont reconnus. Tant qu’un mot n’est pas compris, les autres conseils attendent.
+- Le « r » n’est expliqué que si le mot n’est pas compris (`aboutR`). Compris, c’est un accent.
+- Deux mots qui se disent pareil sont le même mot (`SAME`) : sans la phrase, l’IA peut écrire *write* pour *right*.
 - Le résultat reprend le panneau `Verdict` des autres exercices, mais la réponse reste `assisted`.
 - Avec une clé, « Répéter » ouvre le micro sans explication : l’accord est donné avec la clé. Sans clé, l’explication « Votre voix reste ici » demeure.
 - `api.openai.com` accepte les appels d’une page (CORS) : pas besoin d’extension réseau.

@@ -31,7 +31,7 @@ export interface Heard {
   recognised: boolean
   /** The whole sentence. `work`: understood, with a sound to work on. `again`: not understood. `unsure`: neither right nor wrong. */
   words: readonly { text: string; state: 'good' | 'work' | 'again' | 'unsure' }[]
-  /** One advice, and the words it is about. Words that were not understood come first. */
+  /** One advice, and the words it is about. Only the words that were not understood, if there are some. */
   remarks: readonly { words: readonly string[]; advice: string }[]
 }
 /** Someone who listens and says which sounds to work on. Null unless the learner asked for it: the voice leaves the device. */

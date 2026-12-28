@@ -95,6 +95,7 @@ On peut les faire en avance : « S’entraîner », puis « Prononciation ».
 1. On dit la phrase. Une animation montre que l’analyse est en cours, environ deux secondes.
 2. L’application dit d’abord si l’on est compris. **En vert, les mots bien dits. En pointillés, un mot compris avec un son à travailler. En rouge souligné, un mot à reprendre**, parce qu’il n’a pas été compris. Un mot reste blanc quand l’IA hésite.
 3. Un panneau donne un conseil pour un ou deux sons : « On entend « t » au lieu de « th ». Mettez le bout de la langue entre les dents. »
+   Pour un mot pas compris, il dit aussi ce qui a été compris à la place : « On comprend « white ». »
 4. Si l’on est compris, le bouton principal propose de continuer. Sinon, il propose de réessayer. Au nouvel essai, l’application dit quels mots se sont améliorés.
 
 On peut toujours continuer sans réussir. Si l’application n’entend rien, ou une autre phrase, elle le dit et ne valide pas.
