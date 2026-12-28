@@ -1,6 +1,6 @@
 # Recherche anglais : par quoi commencer, dans quel ordre
 
-**La recherche est faite, le plan est proposé (P63) et rien n’est appliqué.** Recherche du 28 décembre 2026, à la demande du mainteneur, étonné « de ne pas avoir le cours de présentation en premier ». Les 158 leçons d’anglais ont été lues : textes, exemples, dialogues, questions et réponses proposées. **Les explications de chaque réponse et les indices n’ont pas été relus.** Aucun professeur n’a participé.
+**Le mainteneur a accepté le plan (P63) : les lots sont appliqués un par un, voir [l’état](#le-plan-propose).** Recherche du 28 décembre 2026, à la demande du mainteneur, étonné « de ne pas avoir le cours de présentation en premier ». Les 158 leçons d’anglais ont été lues : textes, exemples, dialogues, questions et réponses proposées. **Les explications de chaque réponse et les indices n’ont pas été relus.** Aucun professeur n’a participé.
 
 ## L’essentiel
 
@@ -78,7 +78,7 @@ Calculé avec `stagesOf`, pas lu dans `course.yaml`. 158 leçons : 76 en A1, 78 
 
 ## Le plan proposé
 
-**Proposé** (P63), en attente de l’accord du mainteneur. Vérifié avec le code des chapitres sur une copie du cours : chaque règle passe avant ce qui en a besoin, sans déplacer une seule leçon d’une notion à l’autre.
+Accepté par le mainteneur le 28 décembre 2026 (P63). **État :** lot 1 fait. Vérifié avec le code des chapitres sur une copie du cours : chaque règle passe avant ce qui en a besoin, sans déplacer une seule leçon d’une notion à l’autre.
 
 | Épisode proposé | Leçons | Changement |
 |---|---|---|
@@ -101,9 +101,9 @@ Simulé avec `nextSession`, pour 4, 9, 21, 43, 76, 98 et 158 leçons déjà fait
 - Les épisodes 1 et 2 redemandent une révision mélangée après ces leçons.
 - Après un test rapide ou un épisode choisi, on continue de là, d’après le code : les nouvelles leçons des épisodes d’avant viennent à la fin. Cas non simulé.
 
-### À décider avec le plan
+### Le test rapide
 
-**Le test rapide change sans que son code change.** `placement.ts` choisit ses questions d’après l’ordre des notions. Avec le nouvel ordre, la première porterait sur les goûts et non sur le logement. Le mainteneur avait demandé de ne pas y toucher : son accord est nécessaire.
+**Le test rapide change sans que son code change**, et le mainteneur l’a accepté. `placement.ts` choisit ses questions d’après l’ordre des notions. Avec le nouvel ordre, la première porterait sur les goûts et non sur le logement.
 
 ### Plus tard, par priorité
 

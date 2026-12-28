@@ -57,6 +57,12 @@ themes:
 skills:
 
   # A1
+  # Des phrases entières, sans règle : on parle dès la première leçon.
+  - id: say-hello
+    title: Dire bonjour, dire son nom
+    theme: situations
+    level: A1
+    lessons: [hello-im, where-im-from, spell-it, say-that-again, hello-aloud]
   - id: be-present
     title: Be au présent
     theme: present
@@ -64,6 +70,12 @@ skills:
     cefrj: [1, 3]
     lessons: [am-is-are]
     practice: [more-be-present]
+  - id: be-questions
+    title: Are you…? et I’m not
+    theme: questions
+    level: A1
+    requires: [be-present]
+    lessons: [are-you]
   - id: be-or-have
     title: Être ou avoir
     theme: present
@@ -94,11 +106,16 @@ skills:
     requires: [be-present]
     lessons: [good-big-new]
     practice: [more-words-first]
+  - id: words-numbers
+    title: Nombres
+    theme: words
+    level: A1
+    lessons: [numbers, more-numbers]
   - id: introduce-yourself
     title: Se présenter, parler de soi
     theme: situations
     level: A1
-    requires: [be-present, be-or-have, words-first, present-simple]
+    requires: [be-present, be-questions, be-or-have, words-numbers, present-simple]
     lessons: [first-meeting, talk-about-family, waiting-room, first-day, say-who-you-are]
   - id: present-continuous
     title: Dire ce qui se passe maintenant
@@ -250,11 +267,6 @@ skills:
     cefrj: [64]
     lessons: [was-or-were]
     practice: [more-was-were]
-  - id: words-numbers
-    title: Nombres
-    theme: words
-    level: A1
-    lessons: [numbers, more-numbers]
   - id: words-family
     title: Famille
     theme: words
@@ -338,7 +350,7 @@ skills:
     title: Présenter sa famille
     theme: situations
     level: A1
-    requires: [words-family, possessives, possessive-s, words-numbers, plurals, adjectives, words-people]
+    requires: [words-first, words-family, possessives, possessive-s, words-numbers, plurals, adjectives, words-people]
     lessons: [kenjis-family, show-family-photos, say-who-is-who]
   - id: daily-life
     title: Raconter sa journée

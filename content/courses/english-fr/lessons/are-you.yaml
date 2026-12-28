@@ -1,0 +1,100 @@
+schema: 1
+id: are-you
+title: Are you…? I’m not…
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: swap
+    type: explanation
+    text: >-
+      Vous connaissez déjà une question avec be : where are you from? Pour toutes les autres, c’est
+      le même mouvement : am, is ou are passe devant la personne.
+    examples:
+      - text: You are from Lyon. Are you from Lyon?
+        translation: Vous venez de Lyon. Venez-vous de Lyon ?
+      - text: Is she at home?
+        translation: Est-elle à la maison ?
+
+  - id: from-dublin
+    type: gap-choice
+    before: ""
+    after: from Dublin?
+    translation: Vous venez de Dublin ?
+    options:
+      - text: Do you
+        feedback: "Il y a déjà un verbe, be, et il se débrouille seul : are you from Dublin?"
+      - text: Is you
+        feedback: "Avec you, c’est are : are you from Dublin?"
+      - text: Are you
+        correct: true
+        feedback: You are devient are you, et la question est posée.
+
+  - id: brother-in-paris
+    type: gap-choice
+    before: ""
+    after: your brother in Paris?
+    translation: Votre frère est à Paris ?
+    options:
+      - text: Is
+        correct: true
+        feedback: "Votre frère, c’est he : he is, is he."
+      - text: Are
+        feedback: "Are va avec you, we et they. Votre frère, c’est he : is your brother in Paris?"
+      - text: Has
+        feedback: "Has, c’est « a ». Il est à Paris, donc be : is your brother in Paris?"
+
+  - id: add-not
+    type: explanation
+    text: >-
+      Pour dire non, ajoutez not après am, is ou are. En parlant, on raccourcit : I’m not, he isn’t,
+      they aren’t. He’s not et they’re not se disent aussi.
+    examples:
+      - text: I’m not from here.
+        translation: Je ne suis pas d’ici.
+      - text: She isn’t at work.
+        translation: Elle n’est pas au travail.
+
+  - id: not-from-paris
+    type: gap-choice
+    context: "On vous demande : « Are you from Paris? »"
+    before: "No,"
+    after: from Paris. I’m from Lyon.
+    translation: Non, je ne viens pas de Paris. Je viens de Lyon.
+    options:
+      - text: I’m not
+        correct: true
+        feedback: I’m, puis not.
+      - text: I not
+        feedback: "Il manque le verbe : I’m not from Paris."
+      - text: I’m no
+        feedback: "No répond à la question. Dans la phrase, c’est not : I’m not from Paris."
+
+  - id: parents-not-home
+    type: gap-choice
+    before: My parents
+    after: at home.
+    translation: Mes parents ne sont pas à la maison.
+    options:
+      - text: isn’t
+        feedback: "Isn’t va avec he, she ou it. Vos parents, c’est they : they aren’t."
+      - text: aren’t
+        correct: true
+        feedback: Mes parents, c’est they, donc aren’t.
+      - text: not are
+        feedback: "Not vient après : my parents are not, ou my parents aren’t."
+
+  - id: is-it-far
+    type: gap-choice
+    before: Is it far? No, it
+    after: "."
+    translation: C’est loin ? Non.
+    options:
+      - text: not
+        feedback: "Il manque is : no, it isn’t."
+      - text: aren’t
+        feedback: "Avec it, c’est is : no, it isn’t."
+      - text: isn’t
+        correct: true
+        feedback: Is dans la question, isn’t dans la réponse.

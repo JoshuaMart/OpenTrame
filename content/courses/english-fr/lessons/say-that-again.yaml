@@ -1,0 +1,117 @@
+schema: 1
+id: say-that-again
+title: Quand vous ne comprenez pas
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: three-lifebelts
+    type: explanation
+    text: >-
+      On va vous parler trop vite, et c’est normal. Avec ces trois phrases, vous gardez la
+      conversation. Sorry, au début, fait passer la demande en douceur.
+    examples:
+      - text: Sorry, I don’t understand.
+        translation: Pardon, je ne comprends pas.
+      - text: Can you repeat that, please?
+        translation: Pouvez-vous répéter, s’il vous plaît ?
+      - text: Can you speak slowly, please?
+        translation: Pouvez-vous parler lentement, s’il vous plaît ?
+
+  - id: i-dont-understand
+    type: gap-choice
+    context: Dans la rue, quelqu’un vous parle très vite.
+    before: Sorry, I don’t
+    after: "."
+    translation: Pardon, je ne comprends pas.
+    options:
+      - text: repeat
+        feedback: "Repeat, c’est « répéter ». « Je ne comprends pas » : I don’t understand."
+      - text: understand
+        correct: true
+        feedback: Understand, c’est « comprendre ». Gardez la phrase entière en tête.
+      - text: spell
+        feedback: "Spell, c’est « épeler ». « Je ne comprends pas » : I don’t understand."
+
+  - id: repeat-that
+    type: gap-choice
+    before: Can you
+    after: that, please?
+    translation: Pouvez-vous répéter, s’il vous plaît ?
+    options:
+      - text: repeat
+        correct: true
+        feedback: Repeat ressemble à « répéter », ça aide.
+      - text: understand
+        feedback: "Understand, c’est « comprendre ». Pour faire répéter : can you repeat that?"
+      - text: speak
+        feedback: "Speak, c’est « parler ». Pour faire répéter : can you repeat that?"
+
+  - id: good-something
+    type: explanation
+    text: >-
+      À l’hôtel ou dans un magasin, on vous saluera selon l’heure : good morning le matin, good
+      afternoon l’après-midi, good evening le soir. Good night ne sert qu’à se quitter, avant
+      d’aller dormir.
+    examples:
+      - text: Good evening! Welcome!
+        translation: Bonsoir ! Bienvenue !
+      - text: Good night!
+        translation: Bonne nuit !
+
+  - id: at-the-front-desk
+    type: dialogue
+    context: C’est votre tour, à la réception de l’hôtel. Il est neuf heures du soir.
+    lines:
+      - speaker: Réceptionniste
+        text: Good evening! What’s your name, please?
+        translation: Bonsoir ! Votre nom, s’il vous plaît ?
+      - prompt: Dites bonsoir, et donnez votre nom, Camille Martin.
+        options:
+          - text: Good evening! I’m Camille Martin.
+            correct: true
+            feedback: Prénom, puis nom, comme en français.
+          - text: Good night! I’m Camille Martin.
+            feedback: "Good night, c’est « bonne nuit », pour partir. Pour saluer le soir : good evening."
+          - text: Good evening! I’m fine, thank you.
+            feedback: "C’est la réponse à how are you? Ici, on vous demande votre nom : I’m Camille Martin."
+      - speaker: Réceptionniste
+        text: Thank you. Breakfast is from seven to ten, on the first floor.
+        translation: Merci. Le petit déjeuner est servi de sept heures à dix heures, au premier étage.
+      - prompt: C’était trop rapide. Excusez-vous, et demandez-lui de répéter.
+        options:
+          - text: Yes, thank you.
+            feedback: "Elle va croire que vous avez compris. Demandez-lui : can you repeat that, please?"
+          - text: Sorry, can you spell that, please?
+            feedback: "Spell, c’est épeler, lettre par lettre. Pour faire répéter : can you repeat that, please?"
+          - text: Sorry, can you repeat that, please?
+            correct: true
+            feedback: Sorry, puis la question. Personne ne vous en voudra.
+      - speaker: Réceptionniste
+        text: Of course! Breakfast is from seven to ten, on the first floor.
+        translation: Bien sûr ! Le petit déjeuner est servi de sept heures à dix heures, au premier étage.
+      - prompt: Elle va toujours aussi vite. Demandez-lui de parler lentement.
+        options:
+          - text: Can you slowly, please?
+            feedback: "Il manque « parler » : can you speak slowly, please?"
+          - text: Can you speak slowly, please?
+            correct: true
+            feedback: Slowly, « lentement », vient à la fin.
+          - text: Can you speak French, please?
+            feedback: "Bien essayé ! Mais là, vous demandez du français. « Lentement », c’est slowly."
+      - speaker: Réceptionniste
+        text: Oh, sorry! Breakfast… is from seven… to ten.
+        translation: Oh, pardon ! Le petit déjeuner… de sept heures… à dix heures.
+      - prompt: Cette fois, c’est clair. Remerciez-la, et souhaitez-lui une bonne nuit.
+        options:
+          - text: Please. Good night!
+            feedback: "Please sert à demander. Pour remercier : thank you."
+          - text: Thank you. Good evening!
+            feedback: "Good evening, c’est pour arriver. Vous montez dormir : good night!"
+          - text: Thank you. Good night!
+            correct: true
+            feedback: Good night, et vous pouvez monter.
+      - speaker: Réceptionniste
+        text: Good night! Sleep well!
+        translation: Bonne nuit ! Dormez bien !

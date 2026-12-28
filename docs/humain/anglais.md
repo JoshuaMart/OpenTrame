@@ -34,7 +34,8 @@ La [liste complète](./notions-anglais) va de A1 à B2. **Toutes celles de nivea
 
 | Lot | Situation | Notions | État |
 |---|---|---|---|
-| 1 | Se présenter, parler de soi | *be*, être ou avoir, présent simple | **Prêt** |
+| 0 | Dire bonjour, dire son nom | aucune règle : des phrases entières | **Prêt** |
+| 1 | Se présenter, parler de soi | *be*, *are you…?*, être ou avoir, nombres, présent simple | **Prêt** |
 | 2 | Au café, au restaurant | *could you*, *would you* | **Prêt** |
 | 3 | Demander son chemin, prendre le train | questions, *in / on / at*, impératif | **Prêt** |
 | 4 | À l’hôtel, à l’aéroport | *there is*, *can*, *have to* | **Prêt** |
@@ -45,6 +46,8 @@ La [liste complète](./notions-anglais) va de A1 à B2. **Toutes celles de nivea
 | 9 | Visiter un logement | *a / an / the*, *me / him / them* | **Prêt** |
 | 10 | Dire ce qui ne va pas, à la pharmacie | *was / were* | **Prêt** |
 | 11 | Commander dans un café | *would like*, *some / any*, *this / that* | **Prêt** |
+
+**Le cours commence par parler.** Dans le premier épisode, on salue, on dit son nom et d’où l’on vient, on épelle, et on fait répéter. Les règles viennent dans l’épisode suivant.
 
 Les lots 7 à 11 sont de niveau A1 : l’application les propose avant l’hôtel et le restaurant. **Décidé :** on apprend à commander un thé dès le niveau A1.
 

@@ -1,0 +1,89 @@
+schema: 1
+id: spell-it
+title: Épeler son nom
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: vowels
+    type: explanation
+    text: >-
+      L’anglais a les mêmes 26 lettres, mais il ne les appelle pas pareil. Le piège, ce sont les
+      voyelles : A se dit « éï », E se dit « i », I se dit « aï », O se dit « oh », et U se dit
+      « you ».
+    examples:
+      - text: C, A, M, I, L, L, E.
+        translation: C, A, M, I, L, L, E.
+
+  - id: first-guest
+    type: listening
+    context: Vous arrivez à votre hôtel, à Dublin. À la réception, une femme donne son prénom, puis elle l’épelle.
+    speaker: Femme
+    text: K, A, T, E.
+    translation: K, A, T, E.
+    question: Comment s’appelle-t-elle ?
+    options:
+      - text: Lucy
+        feedback: "Lucy commence par L. Ici, la première lettre était K, dite « kéï » : c’est Kate."
+      - text: Kate
+        correct: true
+        feedback: "K, A, T, E : le A se dit « éï », et le E « i »."
+      - text: Emma
+        feedback: "Emma commence par E, dit « i ». Ici, la première lettre était K : c’est Kate."
+
+  - id: second-guest
+    type: listening
+    context: Son mari donne le sien.
+    speaker: Homme
+    text: M, I, K, E.
+    translation: M, I, K, E.
+    question: Et lui, comment s’appelle-t-il ?
+    options:
+      - text: Mike
+        correct: true
+        feedback: "M, I, K, E : le I se dit « aï »."
+      - text: Tom
+        feedback: "Tom commence par T et a trois lettres. Ici, il y en a quatre, et la première est M : c’est Mike."
+      - text: Paul
+        feedback: "Paul commence par P, dit « pi ». Ici, la première lettre était M : c’est Mike."
+
+  - id: other-letters
+    type: explanation
+    text: >-
+      Quelques consonnes surprennent aussi. G se dit « dji », et J « djéï » : l’inverse du français,
+      ou presque. H se dit « éïtch », R se dit « ar », Y se dit « ouaï », et W « deubeul-you ».
+    examples:
+      - text: Can you spell your name, please?
+        translation: Pouvez-vous épeler votre nom, s’il vous plaît ?
+
+  - id: third-guest
+    type: listening
+    context: Un autre client arrive avec une grosse valise. La réceptionniste lui demande d’épeler son nom.
+    speaker: Client
+    text: G, R, A, Y.
+    translation: G, R, A, Y.
+    question: Quel est son nom ?
+    options:
+      - text: Jones
+        feedback: "Jones commence par J, dit « djéï ». Ici, c’était « dji », donc un G : c’est Gray."
+      - text: Smith
+        feedback: "Smith commence par S. Ici, la première lettre était « dji », donc un G : c’est Gray."
+      - text: Gray
+        correct: true
+        feedback: "G, R, A, Y : « dji », « ar », « éï », « ouaï »."
+
+  - id: ask-to-spell
+    type: gap-choice
+    context: Vous notez le nom de quelqu’un, et vous hésitez sur l’orthographe.
+    before: Can you
+    after: your name, please?
+    translation: Pouvez-vous épeler votre nom, s’il vous plaît ?
+    options:
+      - text: spell
+        correct: true
+        feedback: Spell, c’est « épeler », lettre par lettre.
+      - text: speak
+        feedback: "Speak, c’est « parler ». Pour épeler : can you spell your name?"
+      - text: meet
+        feedback: "Meet, c’est « rencontrer ». Pour épeler : can you spell your name?"

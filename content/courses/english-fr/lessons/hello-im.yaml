@@ -1,0 +1,104 @@
+schema: 1
+id: hello-im
+title: Bonjour, je m’appelle…
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: first-words
+    type: explanation
+    text: >-
+      Hello marche partout, à toute heure. Avec quelqu’un de votre âge ou à une soirée, on dit
+      plutôt hi. Et pour partir, goodbye, ou bye tout court.
+    examples:
+      - text: Hello!
+        translation: Bonjour !
+      - text: Bye! See you tomorrow!
+        translation: Salut ! À demain !
+
+  - id: polite-words
+    type: words
+    text: Six petits mots, et la politesse est sauve.
+    words:
+      - text: goodbye
+        translation: au revoir
+      - text: please
+        translation: s’il vous plaît
+      - text: thank you
+        translation: merci
+      - text: sorry
+        translation: pardon
+      - text: "yes"
+        translation: oui
+      - text: "no"
+        translation: non
+
+  - id: your-name
+    type: explanation
+    text: >-
+      Pour donner votre nom, dites I’m, puis votre prénom. Retenez ces phrases en entier, comme une
+      chanson. On verra plus tard comment elles sont faites.
+    examples:
+      - text: I’m Camille.
+        translation: Je m’appelle Camille.
+      - text: What’s your name?
+        translation: Comment vous appelez-vous ?
+      - text: Nice to meet you.
+        translation: C’est un plaisir de vous rencontrer.
+
+  - id: at-the-gate
+    type: dialogue
+    context: Aéroport de Lyon. Votre avion pour Dublin part dans une heure. La dame assise à côté de vous ferme son livre.
+    lines:
+      - speaker: Nora
+        text: Hello! I’m Nora. What’s your name?
+        translation: Bonjour ! Je m’appelle Nora. Et vous ?
+      - prompt: Dites bonjour, et que vous vous appelez Camille.
+        options:
+          - text: Hello! I Camille.
+            feedback: "Il manque un petit bout : I’m Camille."
+          - text: Hello! I’m Camille.
+            correct: true
+            feedback: I’m, puis votre prénom. C’est tout.
+          - text: Goodbye! I’m Camille.
+            feedback: Goodbye, c’est « au revoir ». Nora vient d’arriver, dites hello.
+      - speaker: Nora
+        text: Nice to meet you, Camille.
+        translation: C’est un plaisir de vous rencontrer, Camille.
+      - prompt: Dites que c’est un plaisir pour vous aussi.
+        options:
+          - text: Nice to meet you too.
+            correct: true
+            feedback: Too, à la fin, veut dire « aussi ».
+          - text: Nice to meet me too.
+            feedback: "Me, c’est « moi ». C’est Nora que vous rencontrez : nice to meet you too."
+          - text: What’s your name too?
+            feedback: "Elle vient de vous le dire, c’est Nora. Reprenez sa phrase : nice to meet you too."
+      - speaker: Nora
+        text: Would you like some chocolate?
+        translation: Vous voulez du chocolat ?
+      - prompt: Acceptez poliment.
+        options:
+          - text: Yes, sorry.
+            feedback: Sorry, c’est pour s’excuser. Quand on accepte, on dit yes, please.
+          - text: No, thank you.
+            feedback: Très poli, mais vous venez de refuser. Pour accepter, c’est yes, please.
+          - text: Yes, please.
+            correct: true
+            feedback: Please se dit aussi quand on accepte. Un yes tout seul semble un peu sec.
+      - speaker: Nora
+        text: Here you are!
+        translation: Tenez !
+      - prompt: Remerciez-la.
+        options:
+          - text: Thank you!
+            correct: true
+            feedback: Thank you, ou thanks, plus court.
+          - text: Please!
+            feedback: Please sert à demander. Une fois le chocolat en main, c’est thank you.
+          - text: Sorry!
+            feedback: Vous n’avez rien fait de mal. Pour dire merci, c’est thank you.
+      - speaker: Nora
+        text: You’re welcome.
+        translation: Je vous en prie.

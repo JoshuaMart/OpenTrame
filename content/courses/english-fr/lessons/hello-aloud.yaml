@@ -1,0 +1,35 @@
+schema: 1
+id: hello-aloud
+title: Dire bonjour à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: whats-your-name
+    type: speaking
+    context: Quelqu’un s’assoit à côté de vous.
+    text: Hello! What’s your name?
+    translation: Bonjour ! Comment vous appelez-vous ?
+    tip: Le h de hello s’entend. Soufflez un peu, comme pour faire de la buée sur une vitre.
+
+  - id: im-fine
+    type: speaking
+    context: On vous demande si ça va.
+    text: I’m fine, thank you. And you?
+    translation: Ça va, merci. Et vous ?
+    tip: Pour le th de thank, mettez le bout de la langue entre les dents et soufflez. Ce n’est pas un s.
+
+  - id: from-france
+    type: speaking
+    context: On vous demande d’où vous venez.
+    text: I’m from France.
+    translation: Je viens de France.
+    tip: Le r anglais ne gratte pas la gorge. La langue recule un peu, et ne touche rien.
+
+  - id: repeat-please
+    type: speaking
+    context: On vous a parlé trop vite.
+    text: Sorry, can you repeat that, please?
+    translation: Pardon, pouvez-vous répéter, s’il vous plaît ?
+    tip: Dans repeat, la voix appuie sur la fin, avec un i long. Le début est tout petit.

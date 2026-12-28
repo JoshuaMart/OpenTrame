@@ -1,0 +1,107 @@
+schema: 1
+id: where-im-from
+title: Dire d’où l’on vient
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: im-from
+    type: explanation
+    text: >-
+      Where are you from? On vous posera cette question partout. Répondez I’m from, puis votre ville
+      ou votre pays.
+    examples:
+      - text: Where are you from?
+        translation: D’où venez-vous ?
+      - text: I’m from France.
+        translation: Je viens de France.
+
+  - id: countries
+    type: words
+    text: France, Portugal et Canada s’écrivent comme en français. D’autres pays changent plus.
+    words:
+      - text: England
+        translation: l’Angleterre
+      - text: Ireland
+        translation: l’Irlande
+      - text: Spain
+        translation: l’Espagne
+      - text: Germany
+        translation: l’Allemagne
+      - text: Italy
+        translation: l’Italie
+      - text: Switzerland
+        translation: la Suisse
+      - text: Belgium
+        translation: la Belgique
+
+  - id: how-are-you
+    type: explanation
+    text: >-
+      How are you? ressemble plus à un bonjour qu’à une vraie question. Répondez que tout va bien,
+      puis demandez à l’autre, avec and you?
+    examples:
+      - text: How are you?
+        translation: Comment allez-vous ?
+      - text: I’m fine, thank you. And you?
+        translation: Ça va, merci. Et vous ?
+
+  - id: how-are-you-answer
+    type: gap-choice
+    context: "On vous demande : « How are you? »"
+    before: I’m
+    after: ", thank you."
+    translation: Ça va, merci.
+    options:
+      - text: from
+        feedback: "From annonce un lieu : I’m from Lyon. Pour dire que ça va : I’m fine."
+      - text: fine
+        correct: true
+        feedback: Fine, c’est « bien ». On entend aussi I’m good.
+      - text: name
+        feedback: "Name, c’est « nom ». On vous demande si ça va : I’m fine."
+
+  - id: at-the-luggage-belt
+    type: dialogue
+    context: Vous êtes à Dublin. Vous attendez votre valise, et Nora vous fait signe. Un homme est avec elle.
+    lines:
+      - speaker: Nora
+        text: Hello again! How are you?
+        translation: Rebonjour ! Comment allez-vous ?
+      - prompt: Dites que ça va, remerciez-la, et demandez-lui si elle va bien.
+        options:
+          - text: I’m fine, thank you. And you?
+            correct: true
+            feedback: And you? suffit pour retourner la question.
+          - text: I go well, thank you. And you?
+            feedback: "« Je vais bien » ne se traduit pas mot à mot : I’m fine."
+          - text: I’m Camille, thank you. And you?
+            feedback: "Nora connaît déjà votre prénom. Elle demande si ça va : I’m fine."
+      - speaker: Nora
+        text: I’m fine! Where are you from, Camille?
+        translation: Ça va ! D’où venez-vous, Camille ?
+      - prompt: Dites que vous venez de France.
+        options:
+          - text: I’m France.
+            feedback: "Vous venez de dire que vous êtes la France. Il manque from : I’m from France."
+          - text: I’m of France.
+            feedback: "Ici, « de » se dit from : I’m from France."
+          - text: I’m from France.
+            correct: true
+            feedback: I’m from, et le pays, sans rien devant.
+      - speaker: Nora
+        text: I love France! This is Pablo, my husband.
+        translation: J’adore la France ! Voici Pablo, mon mari.
+      - prompt: Dites bonjour à Pablo, et demandez-lui d’où il vient.
+        options:
+          - text: Hello, Pablo! What’s your name?
+            feedback: "Vous venez de dire son nom. Pour savoir d’où il vient : where are you from?"
+          - text: Hello, Pablo! Where are you from?
+            correct: true
+            feedback: La même question que Nora, mot pour mot.
+          - text: Hello, Pablo! How are you?
+            feedback: How are you?, c’est « comment allez-vous ? ». Pour le lieu, commencez par where.
+      - speaker: Pablo
+        text: I’m from Spain. Nice to meet you!
+        translation: Je viens d’Espagne. C’est un plaisir de vous rencontrer !
