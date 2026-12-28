@@ -124,7 +124,7 @@ Les deux polices sont dans l’application (`@fontsource-variable`), sous licenc
 **Décidé** (D49) : une bulle jaune qui a la tête d’un personnage, avec des cheveux prune, sur un fond vert canard. La lumière est celle des personnages : ombre à droite.
 
 - Dessin vectoriel dans `android/app/src/main/res/drawable`, en couleur et en une seule couleur pour les icônes à thème. La pointe de la bulle reste à environ 33 unités du centre : plus loin, un téléphone peut la couper.
-- L’écran de démarrage montre le même dessin dans un rond vert canard, sur le bleu nuit de la première page (`values/colors.xml`). Sans ce rond, les cheveux se perdent dans le bleu.
+- L’écran de démarrage montre le même dessin sur une forme vert canard, dont le contour dépend du téléphone (un carré arrondi sur celui du mainteneur), sur le bleu nuit de la première page (`values/colors.xml`). Sans elle, les cheveux se perdent dans le bleu.
 - Changer ce bleu demande de changer aussi `backgroundColor` dans `capacitor.config.json`.
 
 ## Interaction
@@ -158,4 +158,4 @@ Un cours jamais commencé n’affiche ni date ni progression passée.
 
 ## Non vérifié
 
-Testé dans Chrome, à 360 et 384 px, et avec un texte à 200 % : aucun débordement, aucun mot coupé. **Pas encore sur téléphone** avec ce style, ni l’icône ni l’écran de démarrage. Il n’y a qu’un thème, foncé.
+Testé dans Chrome, à 360 et 384 px, et avec un texte à 200 % : aucun débordement, aucun mot coupé. **Pas encore sur téléphone** avec ce style, sauf l’ouverture d’« Apprendre », l’icône et l’écran de démarrage, vus sur celui du mainteneur le 28 décembre. L’icône monochrome n’y a pas été essayée. Il n’y a qu’un thème, foncé.
