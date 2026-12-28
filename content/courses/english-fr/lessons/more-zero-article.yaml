@@ -1,0 +1,63 @@
+schema: 1
+id: more-zero-article
+title: "Quand ne pas mettre the"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: children-love-animals
+    type: gap-choice
+    before: "Children love"
+    after: "."
+    translation: "Les enfants adorent les animaux."
+    options:
+      - text: "the animals"
+        feedback: "The animals, ce seraient des animaux précis, ceux d’une ferme par exemple. En général : children love animals."
+      - text: "animals"
+        correct: true
+        feedback: "Les animaux en général, donc sans the."
+      - text: "some animals"
+        feedback: "« Les animaux » en général ne se dit pas avec some : children love animals."
+
+  - id: coffee-in-my-cup
+    type: gap-choice
+    before: ""
+    after: "in my cup is cold."
+    translation: "Le café dans ma tasse est froid."
+    options:
+      - text: "Coffee"
+        feedback: "Coffee tout seul, c’est le café en général. Celui de votre tasse : the coffee."
+      - text: "The coffee"
+        correct: true
+        feedback: "Ce café-là, celui de votre tasse, donc the."
+      - text: "A coffee"
+        feedback: "A coffee, ce serait un café parmi d’autres. Celui de votre tasse : the coffee."
+
+  - id: keys-i-gave-you
+    type: gap-choice
+    before: "Where are"
+    after: "I gave you?"
+    translation: "Où sont les clés que je vous ai données ?"
+    options:
+      - text: "the keys"
+        correct: true
+        feedback: "Ces clés-là, celles que vous avez données, donc the."
+      - text: "keys"
+        feedback: "Keys tout seul, ce sont des clés en général. Celles que vous avez données : the keys."
+      - text: "some keys"
+        feedback: "Some keys, ce sont « des clés », sans dire lesquelles. Celles que vous avez données : the keys."
+
+  - id: went-to-japan
+    type: gap-choice
+    before: "They went"
+    after: "last year."
+    translation: "Ils sont allés au Japon l’année dernière."
+    options:
+      - text: "to the Japan"
+        feedback: "La plupart des pays se passent de the : they went to Japan."
+      - text: "to Japan"
+        correct: true
+        feedback: "To, puis le pays, sans the."
+      - text: "in Japan"
+        feedback: "In, c’est quand on y est déjà. Ici, ils y sont allés : they went to Japan."

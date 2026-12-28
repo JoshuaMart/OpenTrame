@@ -1,0 +1,63 @@
+schema: 1
+id: more-irregular-verbs
+title: "Prétérit et participe des verbes irréguliers courants"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: came-home-late
+    type: gap-choice
+    before: "She"
+    after: "home very late last night."
+    translation: "Elle est rentrée très tard hier soir."
+    options:
+      - text: "comed"
+        feedback: "Come ne prend pas -ed. Son passé, c’est came."
+      - text: "came"
+        correct: true
+        feedback: "Come, came."
+      - text: "is come"
+        feedback: "« Est rentrée » ne se traduit pas avec is : she came home."
+
+  - id: found-your-passport
+    type: gap-choice
+    before: "Have you"
+    after: "your passport?"
+    translation: "Vous avez trouvé votre passeport ?"
+    options:
+      - text: "find"
+        feedback: "Après have, le verbe change de forme : find, found, found."
+      - text: "finded"
+        feedback: "Find ne prend pas -ed. Après have, c’est found."
+      - text: "found"
+        correct: true
+        feedback: "Find, found, found : la même forme deux fois."
+
+  - id: eaten-all-the-cake
+    type: gap-choice
+    before: "Who has"
+    after: "all the cake?"
+    translation: "Qui a mangé tout le gâteau ?"
+    options:
+      - text: "eaten"
+        correct: true
+        feedback: "Eat, ate, eaten : après has, la troisième forme."
+      - text: "ate"
+        feedback: "Ate s’emploie tout seul : who ate the cake? Après has, c’est eaten."
+      - text: "eated"
+        feedback: "Eat ne prend pas -ed. Après has, c’est eaten."
+
+  - id: left-at-six
+    type: gap-choice
+    before: "We"
+    after: "the office at six yesterday."
+    translation: "Hier, nous avons quitté le bureau à six heures."
+    options:
+      - text: "leaved"
+        feedback: "Leave ne prend pas -ed. Son passé, c’est left."
+      - text: "left"
+        correct: true
+        feedback: "Leave, left."
+      - text: "have left"
+        feedback: "Yesterday dit quand c’est arrivé, donc pas de have : we left."

@@ -1,0 +1,63 @@
+schema: 1
+id: more-present-perfect
+title: "Present perfect"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: been-to-rome
+    type: gap-choice
+    before: "She"
+    after: "to Rome twice."
+    translation: "Elle est allée deux fois à Rome."
+    options:
+      - text: "is been"
+        feedback: "« Est allée » donne envie de dire is. L’anglais prend have, et has avec she : she has been."
+      - text: "has been"
+        correct: true
+        feedback: "Deux voyages, et elle en est revenue : has been."
+      - text: "have been"
+        feedback: "Avec she, have devient has : she has been."
+
+  - id: never-eaten-chinese-food
+    type: gap-choice
+    before: "I"
+    after: "Chinese food."
+    translation: "Je n’ai jamais mangé de cuisine chinoise."
+    options:
+      - text: "haven’t never eaten"
+        feedback: "Never dit déjà non, une seule négation suffit : I have never eaten."
+      - text: "have never ate"
+        feedback: "Après have, c’est eaten, la troisième forme : I have never eaten."
+      - text: "have never eaten"
+        correct: true
+        feedback: "Have, never, puis eaten."
+
+  - id: how-long-emma
+    type: gap-choice
+    before: "How long"
+    after: "Emma?"
+    translation: "Depuis combien de temps connaissez-vous Emma ?"
+    options:
+      - text: "have you known"
+        correct: true
+        feedback: "Vous la connaissez encore, donc have, puis known."
+      - text: "do you know"
+        feedback: "Le français met le présent. Avec how long, pour une situation qui dure encore : have you known."
+      - text: "you have known"
+        feedback: "Dans une question, have passe devant you : how long have you known Emma?"
+
+  - id: here-since-monday
+    type: gap-choice
+    before: "We"
+    after: "here since Monday."
+    translation: "Nous sommes ici depuis lundi."
+    options:
+      - text: "are"
+        feedback: "« Nous sommes », au présent, marche en français. Avec since Monday, il faut have : we have been here."
+      - text: "have been"
+        correct: true
+        feedback: "Depuis lundi, et vous y êtes encore : have been."
+      - text: "have be"
+        feedback: "Après have, be devient been : we have been here."

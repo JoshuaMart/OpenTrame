@@ -1,0 +1,63 @@
+schema: 1
+id: more-relative-pronouns
+title: "Who, which, that"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: train-to-leeds
+    type: gap-choice
+    before: "The train"
+    after: "goes to Leeds is late."
+    translation: "Le train qui va à Leeds est en retard."
+    options:
+      - text: "what"
+        feedback: "« Qui » n’est pas what ici. Après un nom de chose, c’est that ou which."
+      - text: "it"
+        feedback: "It commence une nouvelle phrase. Pour relier les deux idées : the train that goes to Leeds."
+      - text: "that"
+        correct: true
+        feedback: "Un train est une chose, donc that. Which marche aussi."
+
+  - id: book-you-gave-me
+    type: gap-choice
+    before: "I can’t find the book"
+    after: "."
+    translation: "Je ne trouve pas le livre que vous m’avez donné."
+    options:
+      - text: "you gave me"
+        correct: true
+        feedback: "« Que » peut disparaître. The book that you gave me se dit aussi."
+      - text: "you gave me it"
+        feedback: "It est de trop : le livre est déjà nommé. The book you gave me."
+      - text: "who you gave me"
+        feedback: "Who, c’est pour une personne. Dites the book you gave me, ou that you gave me."
+
+  - id: man-who-bought-the-car
+    type: gap-choice
+    before: "I know the man"
+    after: "your car."
+    translation: "Je connais l’homme qui a acheté votre voiture."
+    options:
+      - text: "bought"
+        feedback: "« Qui » ne peut pas disparaître ici : the man who bought your car."
+      - text: "who bought"
+        correct: true
+        feedback: "« Qui », donc who reste, puis le verbe."
+      - text: "who he bought"
+        feedback: "He est de trop, who a déjà pris sa place : the man who bought your car."
+
+  - id: sisters-in-paris
+    type: gap-choice
+    before: "I have two sisters who"
+    after: "in Paris."
+    translation: "J’ai deux sœurs qui travaillent à Paris."
+    options:
+      - text: "works"
+        feedback: "Two sisters est un pluriel, donc pas de -s au verbe : two sisters who work."
+      - text: "they work"
+        feedback: "They est de trop, who a déjà pris sa place : two sisters who work."
+      - text: "work"
+        correct: true
+        feedback: "Two sisters, c’est they, donc work."

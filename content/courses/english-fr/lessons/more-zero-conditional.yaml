@@ -1,0 +1,63 @@
+schema: 1
+id: more-zero-conditional
+title: "If et when"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: music-when-tired
+    type: gap-choice
+    before: "When she"
+    after: "tired, she listens to music."
+    translation: "Quand elle est fatiguée, elle écoute de la musique."
+    options:
+      - text: "will be"
+        feedback: "C’est une habitude, pas un projet : when she is tired."
+      - text: "be"
+        feedback: "Avec she, be devient is : when she is tired."
+      - text: "is"
+        correct: true
+        feedback: "Une habitude, donc le présent des deux côtés."
+
+  - id: miss-the-bus
+    type: gap-choice
+    before: "If they"
+    after: "the bus, they walk home."
+    translation: "S’ils ratent le bus, ils rentrent à pied."
+    options:
+      - text: "miss"
+        correct: true
+        feedback: "Le présent, sans -s avec they."
+      - text: "will miss"
+        feedback: "En général, pas de will juste après if : if they miss the bus."
+      - text: "misses"
+        feedback: "Le -s va avec he, she et it. Avec they : if they miss the bus."
+
+  - id: eats-too-much
+    type: gap-choice
+    before: "If he eats too much, he"
+    after: "well."
+    translation: "S’il mange trop, il ne dort pas bien."
+    options:
+      - text: "don’t sleep"
+        feedback: "Avec he, don’t devient doesn’t : he doesn’t sleep well."
+      - text: "doesn’t sleep"
+        correct: true
+        feedback: "Le présent aussi dans la deuxième moitié, avec doesn’t pour he."
+      - text: "not sleeps"
+        feedback: "La négation a besoin de doesn’t : he doesn’t sleep well."
+
+  - id: finish-work
+    type: gap-choice
+    before: ""
+    after: "I finish work, I go straight home."
+    translation: "Quand je finis le travail, je rentre directement chez moi."
+    options:
+      - text: "If"
+        feedback: "Avec if, ce ne serait pas certain. Or vous finissez tous les jours : when I finish work."
+      - text: "When"
+        correct: true
+        feedback: "Cela arrive tous les jours, donc when."
+      - text: "What time"
+        feedback: "What time sert à demander l’heure. Ici, vous ne demandez rien, vous dites à quel moment : when I finish work."

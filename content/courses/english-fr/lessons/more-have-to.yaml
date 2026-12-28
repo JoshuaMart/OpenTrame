@@ -1,0 +1,63 @@
+schema: 1
+id: more-have-to
+title: "Obligé ou pas ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: daughter-gets-up
+    type: gap-choice
+    before: "My daughter"
+    after: "up at six."
+    translation: "Ma fille doit se lever à six heures."
+    options:
+      - text: "has to gets"
+        feedback: "Le -s est déjà dans has. Get reste tout simple : she has to get up."
+      - text: "has to get"
+        correct: true
+        feedback: "Ma fille, c’est she : has to, puis le verbe."
+      - text: "have to get"
+        feedback: "Ma fille, c’est she, et have devient has : she has to get up."
+
+  - id: tie-at-school
+    type: gap-choice
+    before: ""
+    after: "your son have to wear a tie at school?"
+    translation: "Votre fils doit porter une cravate à l’école ?"
+    options:
+      - text: "Do"
+        feedback: "Votre fils, c’est he, et do devient does : does your son have to wear a tie?"
+      - text: "Has"
+        feedback: "Have to se fait aider par does dans une question : does your son have to wear a tie?"
+      - text: "Does"
+        correct: true
+        feedback: "Votre fils, c’est he, donc does."
+
+  - id: free-museum
+    type: gap-choice
+    before: "The museum is free. You"
+    after: "pay."
+    translation: "Le musée est gratuit. Vous n’avez pas besoin de payer."
+    options:
+      - text: "don’t have to"
+        correct: true
+        feedback: "Rien ne vous oblige à payer : don’t have to."
+      - text: "can’t"
+        feedback: "You can’t pay, ce serait impossible ou interdit. Ici, rien ne vous y oblige : you don’t have to pay."
+      - text: "haven’t to"
+        feedback: "Have to forme sa négation avec don’t : you don’t have to pay."
+
+  - id: no-parking
+    type: gap-choice
+    before: "You"
+    after: "park here. It’s for buses only."
+    translation: "Vous ne pouvez pas vous garer ici. C’est réservé aux bus."
+    options:
+      - text: "don’t have to"
+        feedback: "You don’t have to park here : rien ne vous y oblige, mais vous pouvez. Ici, c’est interdit : you can’t park here."
+      - text: "can’t"
+        correct: true
+        feedback: "C’est interdit, donc can’t."
+      - text: "don’t can"
+        feedback: "Can se passe de don’t : you can’t park here."

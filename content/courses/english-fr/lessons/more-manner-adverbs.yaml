@@ -1,0 +1,63 @@
+schema: 1
+id: more-manner-adverbs
+title: "Adverbes de manière"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: read-carefully
+    type: gap-choice
+    before: "Please read this letter"
+    after: "."
+    translation: "Lisez cette lettre attentivement, s’il vous plaît."
+    options:
+      - text: "careful"
+        feedback: "Careful décrit une personne : « a careful driver ». Ici, on dit comment lire : carefully."
+      - text: "carefully"
+        correct: true
+        feedback: "On dit comment lire, donc -ly."
+      - text: "with careful"
+        feedback: "Pas besoin de with : read this letter carefully."
+
+  - id: seems-happy
+    type: gap-choice
+    before: "Your brother seems"
+    after: "."
+    translation: "Votre frère a l’air heureux."
+    options:
+      - text: "happily"
+        feedback: "Happily dirait de quelle façon il fait quelque chose. Après seem, vous le décrivez, lui : he seems happy."
+      - text: "happiness"
+        feedback: "Happiness, c’est « le bonheur ». Après seem, il faut l’adjectif : he seems happy."
+      - text: "happy"
+        correct: true
+        feedback: "Après seem, on décrit la personne : happy."
+
+  - id: drive-too-fast
+    type: gap-choice
+    before: "You drive too"
+    after: "."
+    translation: "Vous conduisez trop vite."
+    options:
+      - text: "fast"
+        correct: true
+        feedback: "Fast ne change pas, même quand il décrit une action."
+      - text: "fastly"
+        feedback: "Logique, mais fastly n’existe pas : you drive too fast."
+      - text: "speed"
+        feedback: "Speed, c’est « la vitesse ». Pour « vite », dites fast."
+
+  - id: slept-badly
+    type: gap-choice
+    before: "I slept"
+    after: "last night."
+    translation: "J’ai mal dormi la nuit dernière."
+    options:
+      - text: "bad"
+        feedback: "Bad décrit une chose : « a bad night ». Vous entendrez parfois I slept bad aux États-Unis, mais la forme correcte est I slept badly."
+      - text: "badly"
+        correct: true
+        feedback: "On dit comment vous avez dormi, donc -ly."
+      - text: "not well"
+        feedback: "Not a besoin de didn’t : I didn’t sleep well. Avec I slept, dites I slept badly."

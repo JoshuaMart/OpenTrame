@@ -1,0 +1,63 @@
+schema: 1
+id: more-purpose-to
+title: "Dire pourquoi, dire pour qui"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: called-to-book
+    type: gap-choice
+    before: "He called"
+    after: "a table."
+    translation: "Il a appelé pour réserver une table."
+    options:
+      - text: "for book"
+        feedback: "Devant un verbe, « pour » se dit to : to book."
+      - text: "for booking"
+        feedback: "« Pour réserver » dit dans quel but il a appelé : to book."
+      - text: "to book"
+        correct: true
+        feedback: "To, puis le verbe tout simple."
+
+  - id: book-for-my-son
+    type: gap-choice
+    before: "I bought this book"
+    after: "my son."
+    translation: "J’ai acheté ce livre pour mon fils."
+    options:
+      - text: "to"
+        feedback: "To va avec give. Avec buy, le livre est destiné à quelqu’un : for my son."
+      - text: "for"
+        correct: true
+        feedback: "Une personne, donc for."
+      - text: "of"
+        feedback: "Of my son, c’est « de mon fils ». Le livre est pour lui : for my son."
+
+  - id: ticket-to-go-in
+    type: gap-choice
+    before: "You need a ticket"
+    after: "in."
+    translation: "Il faut un billet pour entrer."
+    options:
+      - text: "to go"
+        correct: true
+        feedback: "To, puis go tout simple."
+      - text: "for go"
+        feedback: "Devant un verbe, « pour » se dit to : to go in."
+      - text: "for to go"
+        feedback: "Un seul petit mot suffit : to go in."
+
+  - id: leeds-for-a-wedding
+    type: gap-choice
+    before: "We’re in Leeds"
+    after: "a wedding."
+    translation: "Nous sommes à Leeds pour un mariage."
+    options:
+      - text: "to"
+        feedback: "Pour dire dans quel but, to va devant un verbe : to see a friend. Devant a wedding, c’est for."
+      - text: "because"
+        feedback: "Because va devant une phrase entière. Ici : for a wedding."
+      - text: "for"
+        correct: true
+        feedback: "Un mariage est un événement, pas un verbe, donc for."

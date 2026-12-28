@@ -1,0 +1,63 @@
+schema: 1
+id: more-two-objects
+title: "Donner quelque chose à quelqu’un"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: showed-us-his-photos
+    type: gap-choice
+    before: "He showed"
+    after: "."
+    translation: "Il nous a montré ses photos."
+    options:
+      - text: "to us his photos"
+        feedback: "Quand la personne passe d’abord, pas de to : he showed us his photos."
+      - text: "his photos us"
+        feedback: "Les photos d’abord, il faut to : he showed his photos to us. Ou bien : he showed us his photos."
+      - text: "us his photos"
+        correct: true
+        feedback: "La personne, puis la chose, sans to."
+
+  - id: coffee-for-you
+    type: gap-choice
+    before: "I’ll make"
+    after: "."
+    translation: "Je vais vous faire un café."
+    options:
+      - text: "a coffee for you"
+        correct: true
+        feedback: "Avec make, c’est for. I’ll make you a coffee se dit aussi."
+      - text: "a coffee to you"
+        feedback: "Avec make, to devient for : a coffee for you."
+      - text: "for you a coffee"
+        feedback: "Quand la personne passe d’abord, pas de for : I’ll make you a coffee. Ou bien : a coffee for you."
+
+  - id: what-did-he-say
+    type: gap-choice
+    before: "What did he say"
+    after: "?"
+    translation: "Qu’est-ce qu’il vous a dit ?"
+    options:
+      - text: "you"
+        feedback: "Say veut toujours to devant la personne : what did he say to you?"
+      - text: "to you"
+        correct: true
+        feedback: "Say, puis to et la personne."
+      - text: "at you"
+        feedback: "« Vous dire », c’est dire quelque chose à quelqu’un, donc to : what did he say to you?"
+
+  - id: give-them-to-me
+    type: gap-choice
+    before: "Those are my keys. Give"
+    after: ", please."
+    translation: "Ce sont mes clés. Donnez-les-moi, s’il vous plaît."
+    options:
+      - text: "to me them"
+        feedback: "Them passe d’abord, puis to me : give them to me."
+      - text: "them at me"
+        feedback: "Avec give, c’est to : give them to me."
+      - text: "them to me"
+        correct: true
+        feedback: "Them, puis to et la personne."

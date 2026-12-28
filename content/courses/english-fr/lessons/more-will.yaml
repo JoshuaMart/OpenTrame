@@ -1,0 +1,63 @@
+schema: 1
+id: more-will
+title: "Will"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: wont-forget-birthday
+    type: gap-choice
+    before: "I"
+    after: "your birthday."
+    translation: "Je n’oublierai pas votre anniversaire."
+    options:
+      - text: "won’t to forget"
+        feedback: "Pas de to après won’t : I won’t forget."
+      - text: "won’t forget"
+        correct: true
+        feedback: "Won’t, puis le verbe tout simple."
+      - text: "willn’t forget"
+        feedback: "Will not se raccourcit autrement : I won’t forget."
+
+  - id: help-with-the-box
+    type: gap-choice
+    before: "That box is heavy."
+    after: "you."
+    translation: "Ce carton est lourd. Je vous aide."
+    options:
+      - text: "I help"
+        feedback: "En français, le présent suffit. Quand vous proposez votre aide à l’instant, c’est I’ll help you."
+      - text: "I’ll help"
+        correct: true
+        feedback: "Vous proposez votre aide à l’instant, donc I’ll."
+      - text: "I’ll helping"
+        feedback: "Pas de -ing après will : I’ll help you."
+
+  - id: a-big-house-one-day
+    type: gap-choice
+    before: "One day, he"
+    after: "a big house."
+    translation: "Un jour, il aura une grande maison."
+    options:
+      - text: "will have"
+        correct: true
+        feedback: "Will, puis have, même avec he."
+      - text: "will has"
+        feedback: "Après will, have ne devient pas has : he will have."
+      - text: "wills have"
+        feedback: "Will ne prend jamais de -s : he will have."
+
+  - id: when-the-answer
+    type: gap-choice
+    before: "When"
+    after: "the answer?"
+    translation: "Quand aurons-nous la réponse ?"
+    options:
+      - text: "we will have"
+        feedback: "Dans une question, will passe devant we : when will we have the answer?"
+      - text: "do we will have"
+        feedback: "Will se passe de do : when will we have the answer?"
+      - text: "will we have"
+        correct: true
+        feedback: "Will passe devant we, et have vient juste après."

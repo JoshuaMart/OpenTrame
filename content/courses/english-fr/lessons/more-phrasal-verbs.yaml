@@ -1,0 +1,63 @@
+schema: 1
+id: more-phrasal-verbs
+title: "Verbes à particule les plus courants"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: put-on-your-coat
+    type: gap-choice
+    before: "It’s cold outside."
+    after: "your coat."
+    translation: "Il fait froid dehors. Mettez votre manteau."
+    options:
+      - text: "Take off"
+        feedback: "Take off, c’est l’inverse : enlever son manteau. Pour le mettre : put on."
+      - text: "Put on"
+        correct: true
+        feedback: "On, le manteau est sur vous."
+      - text: "Put"
+        feedback: "Put tout seul, c’est « poser », et il faudrait dire où. Pour un vêtement : put on."
+
+  - id: turn-on-the-light
+    type: gap-choice
+    before: "It’s dark in here. Can you"
+    after: "the light?"
+    translation: "Il fait sombre ici. Vous pouvez allumer la lumière ?"
+    options:
+      - text: "open"
+        feedback: "Open, c’est pour une porte ou une fenêtre : turn on the light."
+      - text: "turn off"
+        feedback: "Off, c’est pour éteindre. Pour allumer : turn on."
+      - text: "turn on"
+        correct: true
+        feedback: "On, et la lumière s’allume."
+
+  - id: looking-for-my-glasses
+    type: gap-choice
+    before: "Where are my glasses? I’m"
+    after: "."
+    translation: "Où sont mes lunettes ? Je les cherche."
+    options:
+      - text: "looking for them"
+        correct: true
+        feedback: "Look for ne se sépare jamais, them vient après."
+      - text: "looking them for"
+        feedback: "Look for ne se sépare jamais : I’m looking for them."
+      - text: "looking them"
+        feedback: "Il manque for : I’m looking for them."
+
+  - id: wet-shoes-off
+    type: gap-choice
+    before: "Your shoes are wet."
+    after: ", please."
+    translation: "Vos chaussures sont mouillées. Enlevez-les, s’il vous plaît."
+    options:
+      - text: "Take off them"
+        feedback: "Them se met au milieu : take them off."
+      - text: "Take them off"
+        correct: true
+        feedback: "Them au milieu, off à la fin."
+      - text: "Take them"
+        feedback: "Il manque le petit mot : take them off."

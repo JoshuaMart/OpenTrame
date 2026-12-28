@@ -1,0 +1,63 @@
+schema: 1
+id: more-simple-or-continuous
+title: "Présent simple ou be + -ing"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sarah-is-driving
+    type: gap-choice
+    before: "Sarah can’t answer the phone. She"
+    after: "."
+    translation: "Sarah ne peut pas répondre au téléphone. Elle conduit."
+    options:
+      - text: "drives"
+        feedback: "She drives, c’est dire qu’elle conduit en général. Là, elle est au volant : she is driving."
+      - text: "driving"
+        feedback: "Il manque be devant driving : she is driving."
+      - text: "is driving"
+        correct: true
+        feedback: "Elle est au volant en ce moment : be, puis -ing."
+
+  - id: rain-in-winter
+    type: gap-choice
+    before: "It"
+    after: "a lot here in winter."
+    translation: "Il pleut beaucoup ici en hiver."
+    options:
+      - text: "rains"
+        correct: true
+        feedback: "C’est vrai tous les hivers, donc le présent simple."
+      - text: "is raining"
+        feedback: "It’s raining, il pleut en ce moment. Tous les hivers, c’est it rains."
+      - text: "rain"
+        feedback: "Tous les hivers, oui, mais avec it il faut un -s : it rains."
+
+  - id: cows-and-meat
+    type: gap-choice
+    before: "Cows"
+    after: "meat."
+    translation: "Les vaches ne mangent pas de viande."
+    options:
+      - text: "aren’t eating"
+        feedback: "Cows aren’t eating meat parlerait de leur repas en cours. C’est vrai en général : cows don’t eat meat."
+      - text: "don’t eat"
+        correct: true
+        feedback: "C’est vrai en général, donc don’t, puis le verbe."
+      - text: "aren’t eat"
+        feedback: "Aren’t et eat ne vont pas ensemble. C’est vrai en général : cows don’t eat meat."
+
+  - id: emma-singing
+    type: gap-choice
+    before: "Listen! Emma"
+    after: "in the bathroom."
+    translation: "Écoutez ! Emma chante dans la salle de bains."
+    options:
+      - text: "sings"
+        feedback: "Emma sings in the bathroom, c’est son habitude. Listen! dit que cela se passe maintenant : Emma is singing."
+      - text: "is singing"
+        correct: true
+        feedback: "Vous l’entendez en ce moment : is, puis -ing."
+      - text: "is sing"
+        feedback: "Il manque -ing : Emma is singing."

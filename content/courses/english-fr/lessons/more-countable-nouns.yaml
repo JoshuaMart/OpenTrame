@@ -1,0 +1,63 @@
+schema: 1
+id: more-countable-nouns
+title: "Noms dénombrables ou non"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: where-is-my-luggage
+    type: gap-choice
+    before: "Where"
+    after: "?"
+    translation: "Où sont mes bagages ?"
+    options:
+      - text: "are my luggages"
+        feedback: "Luggage ne prend jamais de -s, et le verbe est au singulier : where is my luggage?"
+      - text: "is my luggage"
+        correct: true
+        feedback: "Luggage est au singulier, donc is."
+      - text: "are my luggage"
+        feedback: "Pas de -s à luggage, c’est bien. Mais le verbe aussi est au singulier : where is my luggage?"
+
+  - id: furniture-for-the-kitchen
+    type: gap-choice
+    before: "We need"
+    after: "for the kitchen."
+    translation: "Il nous faut des meubles pour la cuisine."
+    options:
+      - text: "some furniture"
+        correct: true
+        feedback: "Some, et pas de -s."
+      - text: "furnitures"
+        feedback: "« Meubles » prend un -s, furniture jamais : some furniture."
+      - text: "a furniture"
+        feedback: "Furniture ne se compte pas, donc pas de a : some furniture."
+
+  - id: one-piece-of-information
+    type: gap-choice
+    before: "I have"
+    after: "for you."
+    translation: "J’ai une information pour vous."
+    options:
+      - text: "an information"
+        feedback: "Information ne se compte pas, donc pas de an. Pour une seule : a piece of information."
+      - text: "one information"
+        feedback: "One compte, et information ne se compte pas. Pour une seule : a piece of information."
+      - text: "a piece of information"
+        correct: true
+        feedback: "Information ne se compte pas, mais a piece of permet d’en compter une."
+
+  - id: money-on-the-table
+    type: gap-choice
+    before: "There"
+    after: "on the table."
+    translation: "Il y a de l’argent sur la table."
+    options:
+      - text: "are some money"
+        feedback: "Money est au singulier : there is some money."
+      - text: "is a money"
+        feedback: "Money ne se compte pas, donc pas de a : there is some money."
+      - text: "is some money"
+        correct: true
+        feedback: "Money est au singulier, donc is, avec some."

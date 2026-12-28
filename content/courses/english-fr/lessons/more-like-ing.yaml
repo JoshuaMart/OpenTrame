@@ -1,0 +1,63 @@
+schema: 1
+id: more-like-ing
+title: "Dire ce qu’on aime faire"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: swimming-in-the-sea
+    type: gap-choice
+    before: "We love"
+    after: "in the sea."
+    translation: "Nous adorons nager dans la mer."
+    options:
+      - text: "swim"
+        feedback: "Swim ne peut pas suivre love tel quel : we love swimming."
+      - text: "to swimming"
+        feedback: "To ou -ing, mais pas les deux ensemble : we love swimming."
+      - text: "swimming"
+        correct: true
+        feedback: "Love, puis -ing, avec deux m."
+
+  - id: eat-with-us
+    type: gap-choice
+    before: "Would you like"
+    after: "with us tonight?"
+    translation: "Vous aimeriez manger avec nous ce soir ?"
+    options:
+      - text: "to eat"
+        correct: true
+        feedback: "Would you like, c’est une invitation : le verbe prend to."
+      - text: "eating"
+        feedback: "Do you like eating parle des goûts. Pour inviter, avec would you like : to eat."
+      - text: "eat"
+        feedback: "Il manque to : would you like to eat with us?"
+
+  - id: getting-up-early
+    type: gap-choice
+    before: "He doesn’t"
+    after: "early."
+    translation: "Il n’aime pas se lever tôt."
+    options:
+      - text: "likes getting up"
+        feedback: "Doesn’t a déjà pris le -s : he doesn’t like getting up."
+      - text: "like getting up"
+        correct: true
+        feedback: "Doesn’t, like sans -s, puis -ing."
+      - text: "like get up"
+        feedback: "Deux verbes ne se suivent pas ainsi. Le second prend -ing : he doesn’t like getting up."
+
+  - id: enjoy-playing-tennis
+    type: gap-choice
+    before: "My parents enjoy"
+    after: "tennis."
+    translation: "Mes parents aiment bien jouer au tennis."
+    options:
+      - text: "to play"
+        feedback: "To play irait après like. Après enjoy, c’est toujours -ing : they enjoy playing."
+      - text: "play"
+        feedback: "Il manque -ing : they enjoy playing tennis."
+      - text: "playing"
+        correct: true
+        feedback: "Enjoy, puis -ing."

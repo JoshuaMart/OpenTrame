@@ -1,0 +1,63 @@
+schema: 1
+id: more-possessive-pronouns
+title: "À moi, à vous, à elle"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: is-this-umbrella-yours
+    type: gap-choice
+    before: "Is this umbrella"
+    after: "?"
+    translation: "Ce parapluie est à vous ?"
+    options:
+      - text: "your"
+        feedback: "Your attend un nom : your umbrella. Tout seul, c’est yours."
+      - text: "yours"
+        correct: true
+        feedback: "Yours, tout seul, sans le nom."
+      - text: "to you"
+        feedback: "« À vous » ne se traduit pas mot à mot : is this umbrella yours?"
+
+  - id: these-books-are-his
+    type: gap-choice
+    before: "These books aren’t mine. They’re"
+    after: "."
+    translation: "Ces livres ne sont pas à moi. Ils sont à lui."
+    options:
+      - text: "his"
+        correct: true
+        feedback: "His ne change pas, avec ou sans le nom après."
+      - text: "him"
+        feedback: "Him, c’est « lui » après un verbe : I know him. Pour « à lui » : they’re his."
+      - text: "to him"
+        feedback: "« À lui » ne se traduit pas mot à mot : they’re his."
+
+  - id: red-car-theirs
+    type: gap-choice
+    before: "The red car is"
+    after: "."
+    translation: "La voiture rouge est à eux."
+    options:
+      - text: "their"
+        feedback: "Their attend un nom : their car. Tout seul, il prend un -s : theirs."
+      - text: "them"
+        feedback: "Them, c’est « eux » ou « les » : I know them. Pour « à eux » : theirs."
+      - text: "theirs"
+        correct: true
+        feedback: "Theirs, avec un -s et sans apostrophe."
+
+  - id: your-room-and-mine
+    type: gap-choice
+    before: "Your room is on the first floor, and"
+    after: "is on the second."
+    translation: "Votre chambre est au premier étage, et la mienne est au deuxième."
+    options:
+      - text: "the mine"
+        feedback: "« La mienne » a un article, mine n’en veut pas : mine is on the second."
+      - text: "mine"
+        correct: true
+        feedback: "Mine remplace my room."
+      - text: "my"
+        feedback: "My attend un nom : my room. Tout seul, c’est mine."

@@ -1,0 +1,63 @@
+schema: 1
+id: more-should
+title: "Should"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: buy-a-map
+    type: gap-choice
+    before: "They"
+    after: "a map."
+    translation: "Ils devraient acheter un plan."
+    options:
+      - text: "should to buy"
+        feedback: "Should va directement avec le verbe, sans to : they should buy a map."
+      - text: "should buy"
+        correct: true
+        feedback: "Should, puis buy, sans rien entre les deux."
+      - text: "should bought"
+        feedback: "Après should, le verbe reste tout simple : they should buy a map."
+
+  - id: children-late-to-bed
+    type: gap-choice
+    before: "The children"
+    after: "to bed so late."
+    translation: "Les enfants ne devraient pas se coucher si tard."
+    options:
+      - text: "don’t should go"
+        feedback: "Should a sa propre négation, sans don’t : they shouldn’t go."
+      - text: "shouldn’t going"
+        feedback: "Pas de -ing après shouldn’t : they shouldn’t go."
+      - text: "shouldn’t go"
+        correct: true
+        feedback: "Shouldn’t, puis go tout simple."
+
+  - id: park-the-car
+    type: gap-choice
+    before: "Where"
+    after: "the car?"
+    translation: "Où est-ce que nous devrions garer la voiture ?"
+    options:
+      - text: "should we park"
+        correct: true
+        feedback: "Should passe devant we, puis vient le verbe."
+      - text: "we should park"
+        feedback: "Dans une question, should passe devant we : where should we park?"
+      - text: "do we should park"
+        feedback: "Should fait la question sans do : where should we park?"
+
+  - id: dont-think-that-job
+    type: gap-choice
+    before: "I don’t think she"
+    after: "that job."
+    translation: "Je pense qu’elle ne devrait pas accepter ce travail."
+    options:
+      - text: "shouldn’t take"
+        feedback: "Don’t think dit déjà non. Avec shouldn’t, vous dites presque le contraire : I don’t think she should take that job."
+      - text: "should take"
+        correct: true
+        feedback: "La négation est déjà dans don’t think, donc should."
+      - text: "should takes"
+        feedback: "Pas de -s après should, même avec she : she should take."

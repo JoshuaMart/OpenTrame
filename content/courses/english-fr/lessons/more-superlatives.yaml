@@ -1,0 +1,63 @@
+schema: 1
+id: more-superlatives
+title: "Superlatif"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: cheapest-hotel
+    type: gap-choice
+    before: "It’s"
+    after: "hotel in the city."
+    translation: "C’est l’hôtel le moins cher de la ville."
+    options:
+      - text: "the less expensive"
+        feedback: "Less compare deux hôtels. Parmi tous ceux de la ville, ce serait the least expensive, ou plus simplement the cheapest."
+      - text: "the cheaper"
+        feedback: "Cheaper compare deux hôtels. Parmi tous ceux de la ville : the cheapest."
+      - text: "the cheapest"
+        correct: true
+        feedback: "Cheap, « pas cher », est court, donc -est."
+
+  - id: hardest-exercise
+    type: gap-choice
+    before: "This is"
+    after: "in the book."
+    translation: "C’est l’exercice le plus difficile du livre."
+    options:
+      - text: "the most difficult exercise"
+        correct: true
+        feedback: "Difficult est long, donc the most, et exercise vient après."
+      - text: "the exercise the most difficult"
+        feedback: "C’est l’ordre du français. En anglais, the ne se répète pas et le nom vient à la fin : the most difficult exercise."
+      - text: "the difficultest exercise"
+        feedback: "Difficult est trop long pour -est : the most difficult exercise."
+
+  - id: longest-river
+    type: gap-choice
+    before: "It’s the longest river"
+    after: "the world."
+    translation: "C’est le plus long fleuve du monde."
+    options:
+      - text: "of"
+        feedback: "« Du monde » donne envie de dire of. Mais pour un lieu, c’est en général in : in the world."
+      - text: "in"
+        correct: true
+        feedback: "Le monde est un lieu, donc in, en général."
+      - text: "from"
+        feedback: "From dit d’où l’on vient. Pour « du monde », c’est in the world."
+
+  - id: hottest-month
+    type: gap-choice
+    before: "August is"
+    after: "month of the year."
+    translation: "Août est le mois le plus chaud de l’année."
+    options:
+      - text: "the hotter"
+        feedback: "Hotter compare deux mois. Sur toute l’année : the hottest."
+      - text: "the hottest"
+        correct: true
+        feedback: "Hot est court, donc -est, et il double son t."
+      - text: "the most hot"
+        feedback: "Hot est court, il se passe de most : the hottest."

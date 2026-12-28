@@ -467,6 +467,7 @@ skills:
     level: A2
     requires: [present-simple, present-continuous]
     lessons: [usually-or-now]
+    practice: [more-simple-or-continuous]
   - id: past-simple
     title: Prétérit
     theme: past
@@ -481,12 +482,14 @@ skills:
     level: A2
     requires: [past-simple]
     lessons: [bought-took-came, done-seen-been]
+    practice: [more-irregular-verbs]
   - id: past-questions
     title: Questions et négations avec did
     theme: past
     level: A2
     requires: [past-simple, questions-do, negation-do]
     lessons: [did-you-go]
+    practice: [more-past-questions]
   - id: present-perfect
     title: Present perfect
     theme: past
@@ -494,6 +497,7 @@ skills:
     requires: [past-simple, irregular-verbs]
     cefrj: [62]
     lessons: [past-and-now, still-true]
+    practice: [more-present-perfect]
   - id: going-to
     title: Dire ce qui va se passer
     theme: future
@@ -509,6 +513,7 @@ skills:
     requires: [present-simple]
     cefrj: [141]
     lessons: [decide-and-predict]
+    practice: [more-will]
   - id: have-to
     title: Obligé ou pas ?
     theme: modals
@@ -516,6 +521,7 @@ skills:
     requires: [present-simple, negation-do]
     cefrj: [127]
     lessons: [have-to-or-not]
+    practice: [more-have-to]
   - id: hotel-airport
     title: À l’hôtel, à l’aéroport
     theme: situations
@@ -529,6 +535,7 @@ skills:
     requires: [can]
     cefrj: [139]
     lessons: [good-advice, what-should-i-do]
+    practice: [more-should]
   - id: ed-endings
     title: Dire le -ed
     theme: pronunciation
@@ -548,12 +555,14 @@ skills:
     requires: [present-simple]
     cefrj: [112]
     lessons: [like-doing]
+    practice: [more-like-ing]
   - id: bored-boring
     title: Bored ou boring
     theme: nouns
     level: A2
     requires: [adjectives]
     lessons: [bored-or-boring]
+    practice: [more-bored-boring]
   - id: zero-conditional
     title: If et when
     theme: conditionals
@@ -561,6 +570,7 @@ skills:
     requires: [present-simple]
     cefrj: [155, 156]
     lessons: [if-and-when]
+    practice: [more-zero-conditional]
   - id: give-advice
     title: Conseiller un ami
     theme: situations
@@ -587,6 +597,7 @@ skills:
     level: A2
     requires: [plurals]
     lessons: [can-you-count-it]
+    practice: [more-countable-nouns]
   - id: much-many
     title: Much, many, a lot of
     theme: nouns
@@ -594,18 +605,21 @@ skills:
     requires: [countable-nouns]
     cefrj: [18]
     lessons: [much-or-many]
+    practice: [more-much-many]
   - id: manner-adverbs
     title: Adverbes de manière
     theme: adverbs
     level: A2
     requires: [adjectives]
     lessons: [quick-or-quickly, hard-or-hardly]
+    practice: [more-manner-adverbs]
   - id: adverb-and-object
     title: Place de l’adverbe et du complément
     theme: adverbs
     level: A2
     requires: [frequency-adverbs]
     lessons: [not-before-the-object]
+    practice: [more-adverb-and-object]
   - id: adverbs-with-auxiliaries
     title: Always, never avec have, can, will
     theme: adverbs
@@ -620,6 +634,7 @@ skills:
     requires: [adjectives]
     cefrj: [33, 43]
     lessons: [very-or-too, good-enough]
+    practice: [more-degree-adverbs]
   - id: comparatives
     title: Comparatif
     theme: comparison
@@ -627,6 +642,7 @@ skills:
     requires: [adjectives]
     cefrj: [38, 39]
     lessons: [cheaper-or-more]
+    practice: [more-comparatives]
   - id: shopping
     title: Faire des achats
     theme: situations
@@ -640,6 +656,7 @@ skills:
     requires: [comparatives]
     cefrj: [40, 41]
     lessons: [the-oldest, the-best-in-town]
+    practice: [more-superlatives]
   - id: relative-pronouns
     title: Who, which, that
     theme: linking
@@ -647,6 +664,7 @@ skills:
     requires: [basic-connectors]
     cefrj: [172, 173, 174]
     lessons: [the-woman-who, the-film-we-saw]
+    practice: [more-relative-pronouns]
   - id: show-around
     title: Faire visiter sa ville
     theme: situations
@@ -660,6 +678,7 @@ skills:
     requires: [possessives]
     cefrj: [22]
     lessons: [mine-or-yours]
+    practice: [more-possessive-pronouns]
   - id: somebody-anything
     title: Quelqu’un, rien, nulle part
     theme: pronouns
@@ -667,6 +686,7 @@ skills:
     requires: [some-any]
     cefrj: [24]
     lessons: [somebody-or-anybody]
+    practice: [more-somebody-anything]
   - id: past-continuous
     title: J’étais en train de…
     theme: past
@@ -674,6 +694,7 @@ skills:
     requires: [past-simple, was-were, present-continuous]
     cefrj: [66]
     lessons: [what-were-you-doing]
+    practice: [more-past-continuous]
   - id: movement-prepositions
     title: Aller, venir, entrer, sortir
     theme: prepositions
@@ -681,6 +702,7 @@ skills:
     requires: [place-prepositions]
     cefrj: [21]
     lessons: [to-from-into]
+    practice: [more-movement-prepositions]
   - id: lost-property
     title: Retrouver un objet perdu
     theme: situations
@@ -693,12 +715,14 @@ skills:
     level: A2
     requires: [present-continuous]
     lessons: [in-your-diary]
+    practice: [more-present-for-future]
   - id: zero-article
     title: Quand ne pas mettre the
     theme: nouns
     level: A2
     requires: [a-an-the, plurals]
     lessons: [with-or-without-the]
+    practice: [more-zero-article]
   - id: two-objects
     title: Donner quelque chose à quelqu’un
     theme: patterns
@@ -706,6 +730,7 @@ skills:
     requires: [object-pronouns]
     cefrj: [197, 198]
     lessons: [give-it-to-me]
+    practice: [more-two-objects]
   - id: purpose-to
     title: Dire pourquoi, dire pour qui
     theme: patterns
@@ -713,6 +738,7 @@ skills:
     requires: [want-to]
     cefrj: [88]
     lessons: [what-is-it-for]
+    practice: [more-purpose-to]
   - id: phrasal-verbs
     title: Verbes à particule les plus courants
     theme: patterns
@@ -720,6 +746,7 @@ skills:
     requires: [present-simple]
     cefrj: [55]
     lessons: [turn-it-off]
+    practice: [more-phrasal-verbs]
   - id: plan-a-party
     title: Préparer une fête
     theme: situations

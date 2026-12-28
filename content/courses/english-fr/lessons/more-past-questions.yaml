@@ -1,0 +1,63 @@
+schema: 1
+id: more-past-questions
+title: "Questions et négations avec did"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: buy-these-shoes
+    type: gap-choice
+    before: "Where"
+    after: "these shoes?"
+    translation: "Où avez-vous acheté ces chaussures ?"
+    options:
+      - text: "did you bought"
+        feedback: "Did est déjà au passé, buy ne change pas : where did you buy?"
+      - text: "you bought"
+        feedback: "Il manque did, qui annonce la question : where did you buy?"
+      - text: "did you buy"
+        correct: true
+        feedback: "Did pour le passé, et buy reste tout simple."
+
+  - id: were-they-at-the-party
+    type: gap-choice
+    before: ""
+    after: "they at the party?"
+    translation: "Ils étaient à la fête ?"
+    options:
+      - text: "Were"
+        correct: true
+        feedback: "« Étaient », c’est were, et il passe devant they."
+      - text: "Did"
+        feedback: "« Être » se passe de did : were they at the party?"
+      - text: "Was"
+        feedback: "They est un pluriel, donc were : were they at the party?"
+
+  - id: didnt-know-the-answer
+    type: gap-choice
+    before: "She"
+    after: "the answer."
+    translation: "Elle ne connaissait pas la réponse."
+    options:
+      - text: "didn’t knew"
+        feedback: "Didn’t est déjà au passé. Le verbe reste tout simple : she didn’t know."
+      - text: "didn’t know"
+        correct: true
+        feedback: "Didn’t, puis know tout simple."
+      - text: "wasn’t know"
+        feedback: "Wasn’t, c’est be. Avec know, il faut didn’t : she didn’t know."
+
+  - id: hotel-not-expensive
+    type: gap-choice
+    before: "The hotel"
+    after: "expensive."
+    translation: "L’hôtel n’était pas cher."
+    options:
+      - text: "didn’t"
+        feedback: "Expensive est un adjectif, il va avec be : the hotel wasn’t expensive."
+      - text: "weren’t"
+        feedback: "Un seul hôtel, c’est it : the hotel wasn’t expensive."
+      - text: "wasn’t"
+        correct: true
+        feedback: "The hotel, c’est it, donc wasn’t."

@@ -1,0 +1,63 @@
+schema: 1
+id: more-adverb-and-object
+title: "Place de l’adverbe et du complément"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: often-plays-tennis
+    type: gap-choice
+    before: "She"
+    after: "."
+    translation: "Elle joue souvent au tennis."
+    options:
+      - text: "plays often tennis"
+        feedback: "Often s’est glissé entre plays et tennis. Mettez-le devant le verbe : she often plays tennis."
+      - text: "often plays tennis"
+        correct: true
+        feedback: "Often devant le verbe, et plays tennis reste ensemble."
+      - text: "plays tennis well"
+        feedback: "Well, c’est « bien ». Pour « souvent » : she often plays tennis."
+
+  - id: opened-the-door-slowly
+    type: gap-choice
+    before: "He"
+    after: "."
+    translation: "Il a ouvert lentement la porte."
+    options:
+      - text: "opened slowly the door"
+        feedback: "Slowly s’est glissé entre opened et the door. Mettez-le après : he opened the door slowly."
+      - text: "opened the slowly door"
+        feedback: "Slowly dit comment il a ouvert, pas comment est la porte. Mettez-le à la fin : he opened the door slowly."
+      - text: "opened the door slowly"
+        correct: true
+        feedback: "Opened et the door restent ensemble, slowly passe après."
+
+  - id: really-like-cats
+    type: gap-choice
+    before: "I"
+    after: "."
+    translation: "J’aime vraiment les chats."
+    options:
+      - text: "really like cats"
+        correct: true
+        feedback: "Really devant le verbe, et like cats reste ensemble."
+      - text: "like really cats"
+        feedback: "Really s’est glissé entre like et cats. Mettez-le devant le verbe : I really like cats."
+      - text: "am really like cats"
+        feedback: "Am et like ne vont pas ensemble : I really like cats."
+
+  - id: cook-fish-very-well
+    type: gap-choice
+    before: "You"
+    after: "."
+    translation: "Vous cuisinez très bien le poisson."
+    options:
+      - text: "cook very well fish"
+        feedback: "Very well s’est glissé entre cook et fish. Mettez-le après : you cook fish very well."
+      - text: "cook fish very well"
+        correct: true
+        feedback: "Cook et fish restent ensemble, very well passe après."
+      - text: "very well cook fish"
+        feedback: "Often peut passer devant le verbe, very well non. Mettez-le à la fin : you cook fish very well."

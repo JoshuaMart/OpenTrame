@@ -1,0 +1,63 @@
+schema: 1
+id: more-past-continuous
+title: "J’étais en train de…"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sleeping-when-i-called
+    type: gap-choice
+    before: "She"
+    after: "when I called."
+    translation: "Elle dormait quand j’ai appelé."
+    options:
+      - text: "were sleeping"
+        feedback: "Avec she, c’est was : she was sleeping."
+      - text: "is sleeping"
+        feedback: "Is est au présent. Vous racontez une scène passée : she was sleeping."
+      - text: "was sleeping"
+        correct: true
+        feedback: "Elle était en plein sommeil : was, puis -ing."
+
+  - id: wasnt-listening
+    type: gap-choice
+    before: "Sorry, I"
+    after: "."
+    translation: "Pardon, je n’écoutais pas."
+    options:
+      - text: "wasn’t listening"
+        correct: true
+        feedback: "Was, not, puis -ing."
+      - text: "didn’t listening"
+        feedback: "Avec -ing, il faut be, pas did : I wasn’t listening."
+      - text: "wasn’t listen"
+        feedback: "Il manque -ing : I wasn’t listening."
+
+  - id: saw-emma-on-the-way
+    type: gap-choice
+    before: "I was walking home when I"
+    after: "Emma."
+    translation: "Je rentrais à pied quand j’ai vu Emma."
+    options:
+      - text: "was seeing"
+        feedback: "Voir Emma arrive d’un coup, pendant que vous marchez : I saw Emma."
+      - text: "saw"
+        correct: true
+        feedback: "Cela arrive pendant que vous marchez, donc le prétérit."
+      - text: "see"
+        feedback: "See est au présent. La scène est passée : I saw Emma."
+
+  - id: knew-the-answer
+    type: gap-choice
+    before: "He"
+    after: "the answer, but he said nothing."
+    translation: "Il connaissait la réponse, mais il n’a rien dit."
+    options:
+      - text: "was knowing"
+        feedback: "Know ne prend presque jamais -ing, même pour un imparfait : he knew the answer."
+      - text: "knowed"
+        feedback: "Know ne prend pas -ed, il devient knew : he knew the answer."
+      - text: "knew"
+        correct: true
+        feedback: "Savoir n’est pas une action en cours, donc le prétérit."

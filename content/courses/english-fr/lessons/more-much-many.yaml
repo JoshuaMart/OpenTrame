@@ -1,0 +1,63 @@
+schema: 1
+id: more-much-many
+title: "Much, many, a lot of"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: much-work-this-week
+    type: gap-choice
+    before: "Do you have"
+    after: "work this week?"
+    translation: "Vous avez beaucoup de travail cette semaine ?"
+    options:
+      - text: "many"
+        feedback: "Work ne se compte pas à la pièce : much work."
+      - text: "much"
+        correct: true
+        feedback: "Work ne se compte pas à la pièce, donc much. A lot of se dit aussi."
+      - text: "a lot"
+        feedback: "Devant un nom, il faudrait of : a lot of work. Sans of, c’est much."
+
+  - id: people-in-the-street
+    type: gap-choice
+    before: "There are"
+    after: "people in the street."
+    translation: "Il y a beaucoup de gens dans la rue."
+    options:
+      - text: "a lot of"
+        correct: true
+        feedback: "Pour affirmer, a lot of marche partout. Many people se dit aussi."
+      - text: "a lot"
+        feedback: "Devant un nom, a lot a besoin de of : a lot of people."
+      - text: "much"
+        feedback: "Les gens, on peut les compter, donc pas much : a lot of people, ou many people."
+
+  - id: how-much-sugar
+    type: gap-choice
+    before: "How"
+    after: "sugar do you want?"
+    translation: "Combien de sucre voulez-vous ?"
+    options:
+      - text: "many"
+        feedback: "Le sucre ne se compte pas à la pièce, ici : how much sugar."
+      - text: "much of"
+        feedback: "On dit « combien de sucre », mais l’anglais se passe du « de » : how much sugar."
+      - text: "much"
+        correct: true
+        feedback: "Le sucre ne se compte pas à la pièce, ici, donc how much."
+
+  - id: price-of-the-tickets
+    type: gap-choice
+    before: "How"
+    after: "are the tickets?"
+    translation: "Combien coûtent les billets ?"
+    options:
+      - text: "many"
+        feedback: "On peut compter des billets, mais ici vous demandez leur prix : how much are the tickets?"
+      - text: "much"
+        correct: true
+        feedback: "Pour un prix, c’est toujours how much."
+      - text: "much cost"
+        feedback: "Cost irait avec do : how much do the tickets cost? Avec are, dites how much are the tickets?"

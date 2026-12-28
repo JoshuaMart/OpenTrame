@@ -1,0 +1,63 @@
+schema: 1
+id: more-degree-adverbs
+title: "Very, too, enough"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: too-many-people
+    type: gap-choice
+    before: "There are"
+    after: "people in this shop."
+    translation: "Il y a trop de gens dans ce magasin."
+    options:
+      - text: "too much"
+        feedback: "Les gens, on peut les compter : too many people."
+      - text: "too"
+        feedback: "Too tout seul va devant un adjectif. Devant people, qui se compte : too many people."
+      - text: "too many"
+        correct: true
+        feedback: "Les gens, on peut les compter, donc too many."
+
+  - id: not-enough-eggs
+    type: gap-choice
+    before: "We don’t have"
+    after: "."
+    translation: "Nous n’avons pas assez d’œufs."
+    options:
+      - text: "enough eggs"
+        correct: true
+        feedback: "Avec un nom, enough passe devant."
+      - text: "enough of eggs"
+        feedback: "On dit « assez d’œufs », mais l’anglais se passe du « de » : enough eggs."
+      - text: "eggs enough"
+        feedback: "Enough passe après un adjectif, mais devant un nom : enough eggs."
+
+  - id: soup-not-hot-enough
+    type: gap-choice
+    before: "The soup isn’t"
+    after: "."
+    translation: "La soupe n’est pas assez chaude."
+    options:
+      - text: "enough hot"
+        feedback: "C’est l’ordre du français. En anglais, enough passe après l’adjectif : hot enough."
+      - text: "hot enough"
+        correct: true
+        feedback: "Avec un adjectif, enough passe après."
+      - text: "too hot"
+        feedback: "The soup isn’t too hot : elle n’est pas trop chaude. Pour « pas assez » : not hot enough."
+
+  - id: bag-too-heavy
+    type: gap-choice
+    before: "This bag is"
+    after: "for me."
+    translation: "Ce sac est trop lourd pour moi."
+    options:
+      - text: "too much heavy"
+        feedback: "Devant un adjectif, too suffit : too heavy."
+      - text: "enough heavy"
+        feedback: "« Trop », c’est too, et enough veut dire « assez » : too heavy."
+      - text: "too heavy"
+        correct: true
+        feedback: "Vous ne pouvez pas le porter, donc too."

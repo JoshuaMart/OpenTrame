@@ -1,0 +1,63 @@
+schema: 1
+id: more-movement-prepositions
+title: "Aller, venir, entrer, sortir"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: going-to-italy
+    type: gap-choice
+    before: "We’re going"
+    after: "Italy next summer."
+    translation: "Nous allons en Italie l’été prochain."
+    options:
+      - text: "in"
+        feedback: "In, vous y êtes déjà. Vous y allez : we’re going to Italy."
+      - text: "to"
+        correct: true
+        feedback: "Vous allez quelque part, donc to, même pour un pays."
+      - text: "at"
+        feedback: "At ne va pas avec un pays. Vous y allez : we’re going to Italy."
+
+  - id: come-here
+    type: gap-choice
+    before: "Come"
+    after: ", please."
+    translation: "Venez ici, s’il vous plaît."
+    options:
+      - text: "here"
+        correct: true
+        feedback: "Come here, sans rien au milieu."
+      - text: "to here"
+        feedback: "Here se passe de to, comme home : come here."
+      - text: "at here"
+        feedback: "Here dit déjà le lieu à lui seul : come here."
+
+  - id: off-the-bus
+    type: gap-choice
+    before: "We got"
+    after: "the bus at the station."
+    translation: "Nous sommes descendus du bus à la gare."
+    options:
+      - text: "down"
+        feedback: "« Descendre » donne envie de dire down. Pour un bus ou un train, c’est get off : we got off the bus."
+      - text: "of"
+        feedback: "Of avec un seul f, c’est « de ». Pour descendre du bus : we got off the bus."
+      - text: "off"
+        correct: true
+        feedback: "Get off, pour un bus ou un train."
+
+  - id: out-of-the-house
+    type: gap-choice
+    before: "The children ran"
+    after: "the house."
+    translation: "Les enfants sont sortis de la maison en courant."
+    options:
+      - text: "into"
+        feedback: "Into, c’est l’inverse : ils seraient entrés. Ils sortent : out of the house."
+      - text: "out of"
+        correct: true
+        feedback: "Ils étaient dedans, ils sont dehors : out of."
+      - text: "of"
+        feedback: "Of tout seul ne dit pas que l’on sort : the children ran out of the house."

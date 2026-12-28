@@ -1,0 +1,63 @@
+schema: 1
+id: more-bored-boring
+title: "Bored ou boring"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: bored-children
+    type: gap-choice
+    before: "The children are"
+    after: ". There’s nothing to do."
+    translation: "Les enfants s’ennuient. Il n’y a rien à faire."
+    options:
+      - text: "bored"
+        correct: true
+        feedback: "C’est ce que les enfants ressentent, donc -ed."
+      - text: "boring"
+        feedback: "Là, ce sont les enfants qui ennuient les autres ! Pour ce qu’ils ressentent : they are bored."
+      - text: "boreds"
+        feedback: "Un adjectif ne prend jamais de -s en anglais, même pour plusieurs enfants : they are bored."
+
+  - id: interesting-visit
+    type: gap-choice
+    before: "The visit was really"
+    after: "."
+    translation: "La visite était vraiment intéressante."
+    options:
+      - text: "interested"
+        feedback: "Une visite ne ressent rien. C’est elle qui intéresse : the visit was interesting."
+      - text: "interesting"
+        correct: true
+        feedback: "C’est la visite qui intéresse, donc -ing."
+      - text: "interest"
+        feedback: "Interest, c’est « l’intérêt », ou le verbe « intéresser ». Après was, il faut un adjectif : interesting."
+
+  - id: tired-after-the-trip
+    type: gap-choice
+    before: "My parents were very"
+    after: "after the trip."
+    translation: "Mes parents étaient très fatigués après le voyage."
+    options:
+      - text: "tiring"
+        feedback: "C’est le voyage qui est tiring. Vos parents, eux, sont tired : they were very tired."
+      - text: "tireds"
+        feedback: "Un adjectif ne prend jamais de -s en anglais, même avec they : they were very tired."
+      - text: "tired"
+        correct: true
+        feedback: "C’est ce que vos parents ressentent, donc -ed."
+
+  - id: exciting-match
+    type: gap-choice
+    before: "It was a really"
+    after: "match."
+    translation: "C’était un match vraiment passionnant."
+    options:
+      - text: "excited"
+        feedback: "Un match ne ressent rien. C’est lui qui passionne : a really exciting match."
+      - text: "exciting"
+        correct: true
+        feedback: "C’est le match qui passionne, donc -ing."
+      - text: "excite"
+        feedback: "Excite est un verbe. Devant match, il faut un adjectif : a really exciting match."

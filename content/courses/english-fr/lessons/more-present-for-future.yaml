@@ -1,0 +1,63 @@
+schema: 1
+id: more-present-for-future
+title: "Ce qui est déjà prévu"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: dinner-with-emma
+    type: gap-choice
+    before: "Emma"
+    after: "dinner with us tonight."
+    translation: "Emma dîne avec nous ce soir."
+    options:
+      - text: "has"
+        feedback: "Emma has dinner with us parle plutôt d’une habitude. Pour ce soir, c’est prévu : she’s having dinner."
+      - text: "is have"
+        feedback: "Il manque -ing : she’s having dinner with us."
+      - text: "is having"
+        correct: true
+        feedback: "C’est prévu pour ce soir, donc is et -ing."
+
+  - id: when-are-you-leaving
+    type: gap-choice
+    before: "When"
+    after: "?"
+    translation: "Quand partez-vous ?"
+    options:
+      - text: "you are leaving"
+        feedback: "Dans une question, are passe devant you : when are you leaving?"
+      - text: "are you leaving"
+        correct: true
+        feedback: "Are passe devant you, et leaving suit."
+      - text: "do you leaving"
+        feedback: "Avec -ing, il faut be, pas do : when are you leaving?"
+
+  - id: going-to-fall
+    type: gap-choice
+    before: "Be careful! You"
+    after: "."
+    translation: "Faites attention ! Vous allez tomber."
+    options:
+      - text: "are going to fall"
+        correct: true
+        feedback: "Personne n’a prévu cette chute. Vous la voyez venir : going to."
+      - text: "are falling"
+        feedback: "You’re falling : la chute a déjà commencé. Pour « vous allez tomber » : you’re going to fall."
+      - text: "are going fall"
+        feedback: "Il manque un petit to : you’re going to fall."
+
+  - id: not-coming-on-saturday
+    type: gap-choice
+    before: "They"
+    after: "to the party on Saturday."
+    translation: "Ils ne viennent pas à la fête samedi."
+    options:
+      - text: "don’t coming"
+        feedback: "Avec -ing, la négation se fait avec be : they aren’t coming."
+      - text: "aren’t come"
+        feedback: "Il manque -ing : they aren’t coming."
+      - text: "aren’t coming"
+        correct: true
+        feedback: "Aren’t, coming, et Saturday pour dire quand."

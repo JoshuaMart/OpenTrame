@@ -1,0 +1,63 @@
+schema: 1
+id: more-comparatives
+title: "Comparatif"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: taller-than-me
+    type: gap-choice
+    before: "My sister is"
+    after: "than me."
+    translation: "Ma sœur est plus grande que moi."
+    options:
+      - text: "more tall"
+        feedback: "Tall est un mot court, alors on ajoute -er : taller."
+      - text: "taller"
+        correct: true
+        feedback: "Tall est court, donc -er."
+      - text: "tallest"
+        feedback: "Tallest, c’est « la plus grande de toutes ». Entre elle et vous : taller than me."
+
+  - id: easier-exercise
+    type: gap-choice
+    before: "This exercise is"
+    after: "than the first one."
+    translation: "Cet exercice est plus facile que le premier."
+    options:
+      - text: "easier"
+        correct: true
+        feedback: "Easy se termine par -y, donc easier, avec un i."
+      - text: "easyer"
+        feedback: "C’est bien -er, mais le y devient un i : easier."
+      - text: "easiest"
+        feedback: "Easiest, c’est « le plus facile de tous ». Entre deux exercices : easier than."
+
+  - id: train-more-comfortable
+    type: gap-choice
+    before: "The train is"
+    after: "the bus."
+    translation: "Le train est plus confortable que le bus."
+    options:
+      - text: "more comfortable that"
+        feedback: "Ce « que »-là, celui qui compare, se dit than : more comfortable than."
+      - text: "comfortabler than"
+        feedback: "Comfortable est trop long pour -er : more comfortable than."
+      - text: "more comfortable than"
+        correct: true
+        feedback: "Comfortable est un mot long, donc more, puis than."
+
+  - id: worse-job
+    type: gap-choice
+    before: "My new job is"
+    after: "than the old one."
+    translation: "Mon nouveau travail est pire que l’ancien."
+    options:
+      - text: "badder"
+        feedback: "Bad est irrégulier, comme good : il devient worse."
+      - text: "worse"
+        correct: true
+        feedback: "Bad devient worse."
+      - text: "more bad"
+        feedback: "Bad a son propre mot pour « pire » : worse."

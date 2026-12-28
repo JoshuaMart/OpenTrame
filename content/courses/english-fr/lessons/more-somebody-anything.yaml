@@ -1,0 +1,63 @@
+schema: 1
+id: more-somebody-anything
+title: "Quelqu’un, rien, nulle part"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: said-nothing
+    type: gap-choice
+    before: "She said"
+    after: "and left."
+    translation: "Elle n’a rien dit et elle est partie."
+    options:
+      - text: "anything"
+        feedback: "Le verbe est positif, alors c’est nothing qui dit non : she said nothing."
+      - text: "nothing"
+        correct: true
+        feedback: "Nothing dit non à lui seul, et le verbe reste positif."
+      - text: "nobody"
+        feedback: "Nobody, c’est « personne ». Pour « rien » : she said nothing."
+
+  - id: know-anybody-in-london
+    type: gap-choice
+    before: "Do you know"
+    after: "in London?"
+    translation: "Vous connaissez quelqu’un à Londres ?"
+    options:
+      - text: "anybody"
+        correct: true
+        feedback: "Une question, donc any, et -body pour une personne. Somebody se dit aussi."
+      - text: "anything"
+        feedback: "Anything, c’est une chose. Pour une personne : anybody."
+      - text: "nobody"
+        feedback: "Nobody, c’est « personne ». Pour demander « quelqu’un » : do you know anybody?"
+
+  - id: everybody-knows-him
+    type: gap-choice
+    before: "Everybody"
+    after: "him here."
+    translation: "Tout le monde le connaît ici."
+    options:
+      - text: "know"
+        feedback: "Everybody se conjugue comme he, donc avec un -s : everybody knows him."
+      - text: "are knowing"
+        feedback: "Know ne prend presque jamais -ing, et everybody se conjugue comme he : everybody knows him."
+      - text: "knows"
+        correct: true
+        feedback: "Everybody, comme he : knows."
+
+  - id: bag-somewhere
+    type: gap-choice
+    before: "I left my bag"
+    after: "in the station."
+    translation: "J’ai laissé mon sac quelque part dans la gare."
+    options:
+      - text: "something"
+        feedback: "Something, c’est « quelque chose ». Pour un lieu : somewhere."
+      - text: "somewhere"
+        correct: true
+        feedback: "Some parce que vous affirmez, -where pour un lieu."
+      - text: "anywhere"
+        feedback: "Vous affirmez, donc some : somewhere."
