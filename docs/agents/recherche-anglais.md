@@ -1,6 +1,6 @@
 # Recherche anglais : par quoi commencer, dans quel ordre
 
-**Le mainteneur a accepté le plan (P63) : les lots sont appliqués un par un, voir [l’état](#le-plan-propose).** Recherche du 28 décembre 2026, à la demande du mainteneur, étonné « de ne pas avoir le cours de présentation en premier ». Les 158 leçons d’anglais ont été lues : textes, exemples, dialogues, questions et réponses proposées. **Les explications de chaque réponse et les indices n’ont pas été relus.** Aucun professeur n’a participé.
+**Le mainteneur a accepté le plan (P63) : et il est appliqué, voir [l’état](#le-plan-propose).** Recherche du 28 décembre 2026, à la demande du mainteneur, étonné « de ne pas avoir le cours de présentation en premier ». Les 158 leçons d’anglais ont été lues : textes, exemples, dialogues, questions et réponses proposées. **Les explications de chaque réponse et les indices n’ont pas été relus.** Aucun professeur n’a participé.
 
 ## L’essentiel
 
@@ -78,7 +78,7 @@ Calculé avec `stagesOf`, pas lu dans `course.yaml`. 158 leçons : 76 en A1, 78 
 
 ## Le plan proposé
 
-Accepté par le mainteneur le 28 décembre 2026 (P63). **État :** les trois lots sont faits. Vérifié avec le code des chapitres sur une copie du cours : chaque règle passe avant ce qui en a besoin, sans déplacer une seule leçon d’une notion à l’autre.
+Accepté par le mainteneur le 28 décembre 2026 (P63). **État :** les trois lots sont faits. Les dix leçons nouvelles ont été relues par une autre IA, puis corrigées ; aucun professeur ne les a lues. Épisode 1 joué en entier dans le navigateur, et trois des quatre leçons nouvelles de l’épisode 4. Vérifié avec le code des chapitres sur une copie du cours : chaque règle passe avant ce qui en a besoin, sans déplacer une seule leçon d’une notion à l’autre.
 
 | Épisode proposé | Leçons | Changement |
 |---|---|---|
@@ -99,11 +99,11 @@ Simulé avec `nextSession`, pour 4, 9, 21, 43, 76, 98 et 158 leçons déjà fait
 - **Aucune réponse perdue, aucune leçon finie à refaire.** Aucun identifiant ni texte d’option ne change.
 - Les nouvelles leçons passent en premier : cinq, puis *are you*, puis les quatre sur les goûts. « Je connais déjà » permet de les passer.
 - Les épisodes 1 et 2 redemandent une révision mélangée après ces leçons.
-- Après un test rapide ou un épisode choisi, on continue de là, d’après le code : les nouvelles leçons des épisodes d’avant viennent à la fin. Cas non simulé.
+- Après un test rapide ou un épisode choisi, on continue de là, et une leçon finie n’est pas redemandée. Simulé pour 43 et 76 leçons faites : après un test rapide, les nouvelles leçons d’avant ne viennent pas dans les 13 suivantes ; après un épisode choisi, elles viennent dès que cet épisode est fini.
 
 ### Le test rapide
 
-**Le test rapide change sans que son code change**, et le mainteneur l’a accepté. `placement.ts` choisit ses questions d’après l’ordre des notions. Avec le nouvel ordre, la première porterait sur les goûts et non sur le logement.
+**Le test rapide change sans que son code change**, et le mainteneur l’a accepté. `placement.ts` choisit ses questions d’après l’ordre des notions. Avec le nouvel ordre, la première porte sur les goûts et non sur le logement.
 
 ### Plus tard, par priorité
 
