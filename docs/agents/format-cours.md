@@ -186,6 +186,7 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 - Les chapitres de l’application viennent de `requires` et des leçons avec un `dialogue`, voir [Chapitres](./progression#chapitres). Un `requires` oublié envoie la règle dans un épisode à part, à la fin de son niveau.
 - **`stages`** remplace `level` pour un cours sans niveaux du CECR, comme les échecs : une liste d’étapes (`id`, `title`, `text`), puis `stage` sur **chaque** notion. Les notions suivent l’ordre des étapes. `level` et `stages` ne vont pas ensemble. `text` dit ce que l’on sait faire, jamais un Elo.
 - **`practice`** est une liste de leçons faites d’exercices notés seulement, pour les [révisions](./progression#revisions). Le contrôle refuse une explication ou une phrase à voix haute. Chaque phrase se comprend seule, sans la leçon, et n’y figure pas déjà. Le titre est celui de la notion : il s’affiche au-dessus de l’exercice. Exemple : `english-fr/lessons/more-there-is.yaml`.
+- **`groups`** (facultatif, P74) réunit des thèmes sous un titre : `id` et `title`, puis `group` sur chaque thème concerné. L’application les range ensemble dans « S’entraîner » et propose de les travailler d’un coup. Un groupe sans thème est une erreur.
 - L’identifiant d’un thème ne change jamais non plus : les priorités y sont attachées.
 
 ## Règles non évidentes

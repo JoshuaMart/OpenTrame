@@ -12,6 +12,10 @@ colors:
   text: "#ffffff"
   lineOnWhite: "#b81f69"
 
+groups:
+  - id: grammar
+    title: Grammaire
+
 themes:
   - id: situations
     title: Vie courante et voyage
@@ -21,32 +25,46 @@ themes:
     title: Prononciation
   - id: present
     title: Présent
+    group: grammar
   - id: past
     title: Temps du passé
+    group: grammar
   - id: future
     title: Futur
+    group: grammar
   - id: modals
     title: Verbes modaux
+    group: grammar
   - id: questions
     title: Questions et négation
+    group: grammar
   - id: nouns
     title: Noms, articles et adjectifs
+    group: grammar
   - id: pronouns
     title: Pronoms et possessifs
+    group: grammar
   - id: adverbs
     title: Adverbes
+    group: grammar
   - id: comparison
     title: Comparaison
+    group: grammar
   - id: prepositions
     title: Prépositions
+    group: grammar
   - id: patterns
     title: Constructions du verbe
+    group: grammar
   - id: linking
     title: Relier des phrases
+    group: grammar
   - id: conditionals
     title: Conditions et hypothèses
+    group: grammar
   - id: passive
     title: Passif
+    group: grammar
 
 # L’ordre des notions est l’ordre du parcours. L’ordre des leçons aussi.
 # lessons: [] est une notion prévue. L’application ne la montre pas.

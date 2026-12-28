@@ -32,7 +32,8 @@ export function contrast(a: string, b: string): number {
 /** The course as learners see it: planned skills and empty themes are left out. */
 export function published(course: Course): Course {
   const skills = course.skills.filter((s) => s.lessons.length)
-  return { ...course, skills, themes: course.themes.filter((t) => skills.some((s) => s.theme === t.id)) }
+  const themes = course.themes.filter((t) => skills.some((s) => s.theme === t.id))
+  return { ...course, skills, themes, ...(course.groups && { groups: course.groups.filter((g) => themes.some((t) => t.group === g.id)) }) }
 }
 
 /** Skills still without a lesson, by level: the app says what a level is missing. */
@@ -57,6 +58,11 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
     course.themes.forEach((t, i) => {
       if (course.themes.findIndex((other) => other.id === t.id) !== i) issues.push(parsed.issue(['themes', i, 'id'], 'cet identifiant existe déjà'))
       if (!course.skills.some((s) => s.theme === t.id)) issues.push(parsed.issue(['themes', i], 'aucune notion dans ce thème', 'warning'))
+      if (t.group && !course.groups?.some((g) => g.id === t.group)) issues.push(parsed.issue(['themes', i, 'group'], `le groupe ${t.group} n’existe pas`))
+    })
+    course.groups?.forEach((g, i, all) => {
+      if (all.findIndex((other) => other.id === g.id) !== i) issues.push(parsed.issue(['groups', i, 'id'], 'cet identifiant existe déjà'))
+      if (!course.themes.some((t) => t.group === g.id)) issues.push(parsed.issue(['groups', i], 'aucun thème dans ce groupe'))
     })
     const stages = course.stages?.map((s) => s.id)
     stages?.forEach((id, i) => {

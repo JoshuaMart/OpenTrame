@@ -1,6 +1,7 @@
 import { chaptersOf, courseProgress, dueReviews, lessonsOf, activityFor, trainable, trainingByType, trainingSession, type Activity, type CourseContent } from '@opentrame/progress'
 import type { Step } from '@opentrame/schema'
 import { Icon, type IconName } from '@opentrame/ui'
+import { Fragment } from 'react'
 import { contentOf, type AppState } from './app.ts'
 import { Welcome } from './onboarding.tsx'
 import { problemsOpen, ProblemsRow } from './problems.tsx'
@@ -37,7 +38,11 @@ export function Training({ app }: { app: AppState }) {
   const due = dueReviews(content, app.attempts, app.day)
   const mix = trainingSession(content, app.attempts, [...met])
   const kinds = KINDS.map((k) => ({ ...k, parts: trainingByType(content, app.attempts, k.type, k.size), exists: lessons.some((l) => l.steps.some((s) => s.type === k.type)) }))
-  const closed = kinds.filter((k) => k.exists && !k.parts.length)
+  const groups = (course.groups ?? []).map((g) => {
+    const themes = course.themes.filter((t) => t.group === g.id)
+    return { ...g, themes, parts: trainingSession(content, app.attempts, course.skills.filter((s) => themes.some((t) => t.id === s.theme)).map((s) => s.id)) }
+  })
+  const closed = [...groups.filter((g) => !g.parts.length).map((g) => g.title), ...kinds.filter((k) => k.exists && !k.parts.length).map((k) => k.name)]
   const problems = problemsOpen(content, app)
   const start = (parts: Activity[]) => app.begin(content, parts)
   const main = due.length ? due : mix
@@ -62,38 +67,51 @@ export function Training({ app }: { app: AppState }) {
         </>
       )}
 
-      {(problems || kinds.some((k) => k.parts.length) || (due.length > 0 && mix.length > 0)) && (
+      {(problems || groups.some((g) => g.parts.length) || kinds.some((k) => k.parts.length) || (due.length > 0 && mix.length > 0)) && (
         <>
           <h2>Par exercice</h2>
           <ul className="rows">
             {problems && <ProblemsRow content={content} app={app} />}
+            {groups.map((g) => g.parts.length > 0 && <Choice key={g.id} icon="edit" title={g.title} about={`${plural(exercisesIn(content, g.parts), 'exercice')} sur ce que vous avez déjà vu`} onClick={() => start(g.parts)} />)}
             {kinds.map((k) => k.parts.length > 0 && <Choice key={k.type} icon={k.icon} title={k.name} about={capital(k.count(k.parts.length))} onClick={() => start(k.parts)} />)}
             {due.length > 0 && mix.length > 0 && <Choice icon="review" title="Un peu de tout" about={`${plural(exercisesIn(content, mix), 'exercice')} sur ce que vous avez appris`} onClick={() => start(mix)} />}
           </ul>
         </>
       )}
-      {met.size > 0 && closed.length > 0 && <p className="muted">{closed.map((k) => `« ${k.name} »`).join(', ').replace(/, ([^,]*)$/, ' et $1')} : après votre première leçon de ce type.</p>}
+      {met.size > 0 && closed.length > 0 && <p className="muted">{closed.map((name) => `«\u00a0${name}\u00a0»`).join(', ').replace(/, ([^,]*)$/, ' et $1')} : après votre première leçon de ce type.</p>}
 
       <h2>Par sujet</h2>
-      <ul className="rows">
-        {course.themes.map((t) => {
-          const skills = course.skills.filter((s) => s.theme === t.id)
-          const seen = skills.filter((s) => met.has(s.id))
-          const again = seen.filter((s) => heldOf(progress.get(s.id)!) === 'again').length
-          return (
-            <li key={t.id}>
-              <a href={`#theme/${course.id}/${t.id}`}>
-                <span>
-                  <b>{t.title}</b>
-                  <small>{seen.length ? `${plural(seen.length, 'notion vue', 'notions vues')} sur ${skills.length}${again ? `, ${again} à retravailler` : ''}` : `${plural(skills.length, 'notion')} à découvrir`}</small>
-                </span>
-                <Icon name="next" />
-              </a>
-            </li>
-          )
-        })}
-      </ul>
+      <Themes content={content} progress={progress} met={met} list={course.themes.filter((t) => !t.group)} />
+      {groups.map((g) => (
+        <Fragment key={g.id}>
+          <h3>{g.title}</h3>
+          <Themes content={content} progress={progress} met={met} list={g.themes} />
+        </Fragment>
+      ))}
     </main>
+  )
+}
+
+function Themes({ content: { course }, progress, met, list }: { content: CourseContent; progress: ReturnType<typeof courseProgress>; met: ReadonlySet<string>; list: CourseContent['course']['themes'] }) {
+  return (
+    <ul className="rows">
+      {list.map((t) => {
+        const skills = course.skills.filter((s) => s.theme === t.id)
+        const seen = skills.filter((s) => met.has(s.id))
+        const again = seen.filter((s) => heldOf(progress.get(s.id)!) === 'again').length
+        return (
+          <li key={t.id}>
+            <a href={`#theme/${course.id}/${t.id}`}>
+              <span>
+                <b>{t.title}</b>
+                <small>{seen.length ? `${plural(seen.length, 'notion vue', 'notions vues')} sur ${skills.length}${again ? `, ${again} à retravailler` : ''}` : `${plural(skills.length, 'notion')} à découvrir`}</small>
+              </span>
+              <Icon name="next" />
+            </a>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 

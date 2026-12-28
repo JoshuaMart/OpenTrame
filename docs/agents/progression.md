@@ -140,6 +140,7 @@ L’interface affiche le contenu de la séance et la raison du choix, issus de c
 
 - `trainingSession` prend des notions déjà rencontrées, la moins sûre d’abord, et les mélange. Huit exercices ; une liste de mots ou un dialogue compte pour trois.
 - **Jamais une étape dont la leçon n’a pas été faite,** sauf si la notion est validée par l’évaluation. Les phrases de `practice` viennent quand la règle est apprise.
+- **Un groupe de thèmes** (`groups`, P74), comme la grammaire en anglais, a son entrée dans « Par exercice » : `trainingSession` sur toutes ses notions. Le nom vient du cours, jamais du code. Le 28 décembre 2026, 25 des 59 notions de grammaire publiées ont des phrases de `practice` : pour les autres, l’entraînement ne repose que celles des leçons.
 - `trainingByType` reprend les étapes déjà faites d’un type, les plus anciennes d’abord. Pour `speaking`, il propose avant elles les phrases jamais dites d’une leçon déjà faite : la première fois, elles se répètent, ensuite elles se disent de mémoire.
 - Les réponses ont `source: 'review'` : elles changent l’état et les révisions comme les autres.
 - **Exception : `isRepeated`.** Une phrase `speaking` redite hors de sa leçon est ignorée par `courseProgress` et `checkpointOf`. Sinon, parler un jour où une notion est due repousserait sa révision au lendemain.

@@ -44,7 +44,9 @@ const courseBase = {
   description: text,
   goal: text,
   colors: z.strictObject({ background: colour, line: colour, text: colour, lineOnWhite: colour }),
-  themes: z.array(z.strictObject({ id, title: text })).min(1),
+  themes: z.array(z.strictObject({ id, title: text, /** One of `groups`. */ group: id.optional() })).min(1),
+  /** Themes that go together, such as grammar: shown under one title, and trained all at once. */
+  groups: z.array(z.strictObject({ id, title: text })).min(1).optional(),
   /** For a subject without a scale such as A1 to B2. In order. `text` says what one can do at the end. */
   stages: z.array(z.strictObject({ id, title: text, text })).min(2).optional(),
   /** The order is the order of the course. */

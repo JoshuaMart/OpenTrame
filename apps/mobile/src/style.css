@@ -167,7 +167,7 @@ summary > .icon:last-child { width: 1.15em; height: 1.15em; }
 .held .mastered span { color: var(--accent); }
 .held .again span { color: var(--bad-ink); }
 .by-episode { display: grid; gap: var(--s-2); }
-.by-episode h3 { padding-top: var(--s-3); }
+.by-episode h3, .page > h3 { padding-top: var(--s-3); }
 .by-episode details { border-radius: var(--r-m); background: var(--surface); padding: 0 var(--s-4); }
 .by-episode summary { display: flex; align-items: center; gap: var(--s-3); min-height: 68px; padding: var(--s-2) 0; cursor: pointer; list-style: none; }
 .by-episode summary > span:first-child { flex: 1; line-height: 1.35; }
