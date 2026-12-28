@@ -180,6 +180,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
   /** What was said just before the reply numbered `end`. */
   const heard = lines.slice(shown.findLastIndex((l) => l.kind === 'reply') + 1, end).flatMap((l) => (l.kind === 'said' ? [l] : []))
   const speaker = (heard[0] ?? lines.find((l) => l.kind === 'said'))?.speaker ?? ''
+  const { voice } = staging.lookOf(speaker)
   const mood: Mood = option ? (option.correct ? 'grin' : 'huh') : 'talk'
   const words = option && !option.correct ? staging.react(option.text) : heard.map((l) => l.text).join(' ')
   const advance = () => {
@@ -190,7 +191,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
 
   return (
     <>
-      <Stage fit place={staging.place} look={staging.lookOf(speaker)} mood={mood} bubble={words ? { name: speaker, text: words, lang, action: <Listen text={words} lang={lang} brief /> } : null} />
+      <Stage fit place={staging.place} look={staging.lookOf(speaker)} mood={mood} bubble={words ? { name: speaker, text: words, lang, action: <Listen text={words} lang={lang} by={voice} brief /> } : null} />
       {shown.length > 0 && (
         <details className="transcript">
           <summary>Relire et traduire<Icon name="down" /></summary>
@@ -204,7 +205,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
                     <b lang={lang}>{text}</b>
                     {l.kind === 'said' && <span>{l.translation}</span>}
                   </div>
-                  <Listen text={text} lang={lang} />
+                  <Listen text={text} lang={lang} by={l.kind === 'said' ? staging.lookOf(l.speaker).voice : undefined} />
                 </li>
               )
             })}
@@ -278,17 +279,18 @@ export function Replay({ step: { lines }, lang, nextLabel, staging, onNext, onPa
   const heard = lines.slice(turn ? replies[turn - 1]!.i + 1 : 0, reply.i).flatMap((l) => (l.kind === 'said' ? [l] : []))
   const speaker = (heard[0] ?? lines.find((l) => l.kind === 'said'))?.speaker ?? ''
   const words = heard.map((l) => l.text).join(' ')
+  const { voice } = staging.lookOf(speaker)
   useEffect(() => onPart?.(turn), [turn])
   useEffect(() => {
     scrollTo(0, 0)
-    if (words) speech?.say(words).catch(console.error)
+    if (words) speech?.say(words, voice).catch(console.error)
     return () => speech?.stop()
     /* Opened directly, the voice may come after the scene. */
   }, [turn, speech])
   const isLast = turn === replies.length - 1
   return (
     <>
-      <Stage fit place={staging.place} look={staging.lookOf(speaker)} mood="talk" bubble={words ? { name: speaker, text: words, lang, action: <Listen text={words} lang={lang} brief /> } : null} />
+      <Stage fit place={staging.place} look={staging.lookOf(speaker)} mood="talk" bubble={words ? { name: speaker, text: words, lang, action: <Listen text={words} lang={lang} by={voice} brief /> } : null} />
       <Speaking
         key={turn}
         step={{ id: String(turn), type: 'speaking', text: reply.options.find((o) => o.correct)!.text, translation: reply.prompt, tip: '', recall: true }}
@@ -311,17 +313,18 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
   const [begun, setBegun] = useState(false)
   const [chosen, setChosen] = useState<string | null>(null)
   const question = useRef<HTMLParagraphElement>(null)
+  const { speaker } = step
+  const voice = speaker ? staging.lookOf(speaker).voice : undefined
   const { speech, state, play } = usePlay(step.text, () => {
     setFailed(true)
     setRead(true)
-  })
+  }, voice)
   /* Once read, it stays read: a voice that arrives later must not hide the text again. */
   useEffect(() => {
     if (speech === null) setRead(true)
   }, [speech])
   const written = read || speech === null
   const option = step.options.find((o) => o.text === chosen)
-  const { speaker } = step
   const mood: Mood = option ? (option.correct ? 'grin' : 'huh') : 'talk'
   return (
     <>
@@ -330,7 +333,7 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
         place={staging.place}
         look={speaker ? staging.lookOf(speaker) : null}
         mood={mood}
-        bubble={{ name: speaker ?? 'Annonce', text: written || option ? step.text : '…', lang, action: option && <Listen text={step.text} lang={lang} brief /> }}
+        bubble={{ name: speaker ?? 'Annonce', text: written || option ? step.text : '…', lang, action: option && <Listen text={step.text} lang={lang} by={voice} brief /> }}
       />
       {!option && <p className="context">{step.context}</p>}
       <p className="prompt" ref={question} tabIndex={-1}><b>{step.question}</b></p>

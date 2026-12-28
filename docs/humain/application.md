@@ -142,6 +142,8 @@ Dans les leçons d’anglais, un bouton « Écouter » lit la phrase avec la voi
 
 - **Une réponse fausse ne se lit jamais.** On ne donne pas non plus la réponse avant.
 - **La voix est britannique si le téléphone en a une,** sinon américaine. Pour en ajouter : réglages Android, synthèse vocale, Google, « Installer des données vocales ».
+- **Chaque personnage a sa voix**, de femme ou d’homme, et la garde du début à la fin. Un même téléphone n’a que quelques voix : deux personnages peuvent partager la même. Les phrases à répéter gardent toujours la même voix.
+- **Un téléphone dont on ne reconnaît pas les voix** en garde une seule pour tout le monde.
 - **Pas de voix anglaise, pas de bouton.** Le reste de la leçon ne change pas.
 - Pas encore de bouton dans le test rapide.
 

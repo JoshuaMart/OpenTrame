@@ -148,7 +148,7 @@ function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Sc
   const turns = lines.filter((l) => l.who === 'me').length
 
   useEffect(() => {
-    speech?.say(them.text).catch(console.error)
+    speech?.say(them.text, episode.look.voice).catch(console.error)
     return () => speech?.stop()
   }, [speech, them])
 
@@ -213,7 +213,7 @@ function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Sc
   return (
     <>
       <div className="hidden"><Title>{scene.title}</Title></div>
-      <Stage fit place={episode.place} look={episode.look} mood={over ? 'grin' : thinking ? 'smile' : 'talk'} bubble={{ text: them.text, lang, action: <Listen text={them.text} lang={lang} brief /> }} />
+      <Stage fit place={episode.place} look={episode.look} mood={over ? 'grin' : thinking ? 'smile' : 'talk'} bubble={{ text: them.text, lang, action: <Listen text={them.text} lang={lang} by={episode.look.voice} brief /> }} />
       {help.translated && <p className="muted">{them.translation}</p>}
       {me && <p className="muted fine">Vous avez dit : «{'\u00a0'}<span lang={lang}>{me.text}</span>{'\u00a0'}»</p>}
       <Aims scene={scene} done={done} />
@@ -321,7 +321,7 @@ function Review({ lines, done, scene, content, chapter, app, voiceKey, episode, 
                   <b lang={lang}>{l.text}</b>
                   {l.translation && <span>{l.translation}</span>}
                 </div>
-                <Listen text={l.text} lang={lang} />
+                <Listen text={l.text} lang={lang} by={l.who === 'them' ? episode.look.voice : undefined} />
               </li>
             ))}
           </ol>

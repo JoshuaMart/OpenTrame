@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { Timbre } from './Speech.tsx'
 
 /* Characters. Light comes from the upper left: every form has a base, a shadow on its right, and one line at most. */
 
@@ -22,6 +23,8 @@ export interface Look {
   shirt: string
   glasses?: boolean
   beard?: boolean
+  /** Never guessed from the face: without it, the usual voice. */
+  voice?: Timbre
 }
 export type Mood = 'smile' | 'grin' | 'talk' | 'huh'
 

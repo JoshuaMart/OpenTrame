@@ -112,7 +112,7 @@ Sans cette option, l’application ne dit pas si l’on prononce bien.
 
 **Proposé.** Chaque situation a une leçon d’écoute, avec quatre ou cinq phrases dites par la voix du téléphone. On repère une information utile, ou on choisit quoi répondre. Le texte ne vient qu’après. Voir [Application](./application#les-exercices-d-ecoute).
 
-La voix est la même pour tout le monde, et souvent américaine. Elle ne remplace pas de vraies conversations.
+Les femmes ont une voix de femme et les hommes une voix d’homme, si le téléphone en a. Ces voix sont souvent américaines, et ne remplacent pas de vraies conversations.
 
 Ce qui manque encore est classé dans l’[audit des cours](/agents/audit-cours).
 

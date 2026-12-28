@@ -1,7 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import type { Speech } from '@opentrame/ui'
 import { useEffect, useMemo, useState } from 'react'
-import { pickVoice, type Voice } from './voices.ts'
+import { usable, voiceFor, type Voice } from './voices.ts'
 
 interface Device {
   voices: (options: { lang: string }) => Promise<{ voices: Voice[] }>
@@ -35,17 +35,22 @@ const device = Capacitor.isNativePlatform() ? registerPlugin<Device>('Speech') :
 /** An engine that does not answer must not block a listening exercise. */
 const PATIENCE_MS = 3000
 
-/** The voice of the phone for a language. Null: no voice, so no button. Undefined while the phone looks for one. */
+/** The voices of the phone for a language. Null: no voice, so no button. Undefined while the phone looks for one. */
 export function useSpeech(lang: string | undefined): Speech | null | undefined {
-  const [voice, setVoice] = useState<string | null | undefined>(device && lang ? undefined : null)
+  const [voices, setVoices] = useState<Voice[] | null | undefined>(device && lang ? undefined : null)
   useEffect(() => {
     if (!device || !lang) return
     let current = true
-    const none = () => current && setVoice((v) => v ?? null)
+    const none = () => current && setVoices((v) => v ?? null)
     const timer = setTimeout(none, PATIENCE_MS)
     const look = () => {
       if (document.visibilityState === 'hidden') return
-      device.voices({ lang }).then(({ voices }) => current && setVoice(pickVoice(voices, lang)?.name ?? null), (e: unknown) => {
+      device.voices({ lang }).then(({ voices }) => {
+        if (!current) return
+        const found = usable(voices, lang)
+        /* The same voices again: nothing changes, or the sentence on the screen would start over. */
+        setVoices((before) => (before && before.map((v) => v.name).join() === found.map((v) => v.name).join() ? before : found.length ? found : null))
+      }, (e: unknown) => {
         console.error(e)
         none()
       })
@@ -60,7 +65,7 @@ export function useSpeech(lang: string | undefined): Speech | null | undefined {
     }
   }, [lang])
   return useMemo(
-    () => (device && lang && voice ? { say: (text) => device.speak({ text, voice }), stop: () => void device.stop().catch(console.error) } : voice === undefined ? undefined : null),
-    [lang, voice],
+    () => (device && voices ? { say: (text, by) => device.speak({ text, voice: voiceFor(voices, by)!.name }), stop: () => void device.stop().catch(console.error) } : voices === undefined ? undefined : null),
+    [voices],
   )
 }

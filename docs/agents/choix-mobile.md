@@ -107,6 +107,9 @@ D35, P40 et P43. `ui` ne connaît que `SpeechContext` (`packages/ui/src/Speech.t
 - Une voix « en ligne » envoie la phrase à un serveur : jamais utilisée.
 - `useSpeech` renvoie `undefined` tant qu’il cherche une voix, puis `null` s’il n’y en a pas, au plus tard après 3 s. Une écoute attend cette réponse : sinon, son texte s’afficherait une fraction de seconde.
 - `speak` répond à la fin de la phrase **ou à son arrêt** (`onStop`).
+- **Une voix par personnage (P81).** `voice: ['female', 0]` dans `cast` (`stories.ts`) : le genre de voix, puis son numéro. Un nouveau personnage doit en avoir une : un test le vérifie. Elle n’est jamais déduite du visage.
+- **Android ne dit pas si une voix est féminine ou masculine.** `KINDS` (`voices.ts`) le note pour les voix anglaises de Google, d’après la [liste du projet Readium](https://github.com/readium/speech/blob/HEAD/json/en.json). Une voix inconnue n’est donnée à personne en particulier.
+- La première voix de la liste lit les exemples, les mots et les phrases à répéter. Un personnage ne la prend que s’il n’y en a pas d’autre qui convienne.
 
 Essai du 26 décembre 2026, Galaxy S23 Ultra, application séparée non gardée : neuf voix américaines installées, aucune britannique. Son en moins de 0,1 s le plus souvent, jusqu’à 0,9 s à la première écoute d’une voix. Demander le moteur de Samsung a donné les voix de Google : Samsung n’est donc pas testé. `onRangeStart` signale chaque mot, ce qui permettrait de les surligner.
 
