@@ -2,7 +2,8 @@
 <resources>
     <!-- Night blue of the app before any scene, called "ground" in packages/ui/src/style.css. -->
     <color name="night">#212545</color>
-    <color name="ic_launcher_background">#6d3557</color>
+    <!-- Behind the icon, on the home screen and at start. -->
+    <color name="ic_launcher_background">#23656b</color>
     <color name="colorPrimary">@color/night</color>
     <color name="colorPrimaryDark">@color/night</color>
     <color name="colorAccent">#ffce5a</color>

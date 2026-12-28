@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Someone speaks, and the line goes up. -->
+<!-- A speech bubble with the head of a character. Same light as packages/ui/src/people.tsx: the shadow is on the right. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="5.4" android:translateY="4.4" android:scaleX="0.9" android:scaleY="0.9">
-        <path android:fillColor="#ffce5a" android:pathData="M39 31H69Q81 31 81 43V57Q81 69 69 69H53L41.5 78.5Q39 80.5 39 77V69Q27 69 27 57V43Q27 31 39 31Z" />
-        <path android:strokeColor="#4a2140" android:strokeWidth="5.5" android:strokeLineCap="round" android:pathData="M38 58C53 58 53 43 66 43" />
-        <path android:fillColor="#ffce5a" android:strokeColor="#4a2140" android:strokeWidth="3.6" android:pathData="M64.4 43a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0Z" />
+    <group android:translateX="7.56" android:translateY="7.39" android:scaleX="0.86" android:scaleY="0.86">
+        <path android:fillColor="#ffce5a" android:pathData="M54 27C71 27 82 37.5 82 53S71 79 54 79C50.8 79 47.7 78.6 44.9 77.8C41.2 81.5 36 84.3 30.5 85C33 81.5 34.3 77.5 34 72.8C28.8 68 26 61 26 53C26 37.5 37 27 54 27Z" />
+        <path android:fillColor="#eea63f" android:pathData="M70 32C77.5 36.5 82 44 82 53C82 68.5 71 79 54 79C66 75 73 66 73.5 54C73.8 45 73 38 70 32Z" />
+        <path android:fillColor="#ff9480" android:fillAlpha="0.8" android:pathData="M33.2 61.5a4.8 3 0 1 0 9.6 0a4.8 3 0 1 0 -9.6 0Z" />
+        <path android:fillColor="#241a2e" android:pathData="M42.3 54a2.7 3.6 0 1 0 5.4 0a2.7 3.6 0 1 0 -5.4 0ZM60.3 54a2.7 3.6 0 1 0 5.4 0a2.7 3.6 0 1 0 -5.4 0Z" />
+        <path android:strokeColor="#b8702a" android:strokeWidth="2.2" android:strokeLineCap="round" android:pathData="M54.8 54.5q4 6 -1.6 7.6" />
+        <path android:strokeColor="#241a2e" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M46.5 67.5q8.5 6.8 17 -1.6" />
+        <path android:fillColor="#5b2348" android:pathData="M26.2 56C22.5 38 33 22 53 22.5C58 18.5 68 19.5 71 24.5C81 29 86.5 41 81.8 56C80.5 50 77.5 45.5 73 42.5C61 45.5 48 43.5 40.5 36.5C38.5 44 33 49.5 26.2 56Z" />
+        <path android:fillColor="#3f1634" android:pathData="M71 24.5C81 29 86.5 41 81.8 56C80.5 50 77.5 45.5 73 42.5C75.5 36 75 29.5 71 24.5Z" />
+        <path android:strokeColor="#3f1634" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M39 31.5C47 38 57 39.5 67 37.5" />
     </group>
 </vector>

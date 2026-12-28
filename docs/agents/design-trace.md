@@ -121,7 +121,11 @@ Les deux polices sont dans l’application (`@fontsource-variable`), sous licenc
 
 ## Icône de l’application et démarrage
 
-Proposé (P35) : une bulle jaune, avec un trait qui monte. Dessin vectoriel dans `android/app/src/main/res/drawable`, en couleur et en une seule couleur pour les icônes à thème. L’écran de démarrage montre le même dessin sur le bleu nuit (`values/colors.xml`), la couleur de la première page. Changer ce bleu demande de changer aussi `backgroundColor` dans `capacitor.config.json`.
+**Décidé** (D49) : une bulle jaune qui a la tête d’un personnage, avec des cheveux prune, sur un fond vert canard. La lumière est celle des personnages : ombre à droite.
+
+- Dessin vectoriel dans `android/app/src/main/res/drawable`, en couleur et en une seule couleur pour les icônes à thème. La pointe de la bulle reste à environ 33 unités du centre : plus loin, un téléphone peut la couper.
+- L’écran de démarrage montre le même dessin dans un rond vert canard, sur le bleu nuit de la première page (`values/colors.xml`). Sans ce rond, les cheveux se perdent dans le bleu.
+- Changer ce bleu demande de changer aussi `backgroundColor` dans `capacitor.config.json`.
 
 ## Interaction
 
