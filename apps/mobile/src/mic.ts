@@ -78,7 +78,7 @@ async function open(): Promise<MediaStream> {
 /** Kept in memory only, never in a file nor in the answers. */
 const recorder: Mic = {
   known: () => Boolean(localStorage.getItem(ALLOWED)),
-  record: ({ onStart, onLevel }) => {
+  record: ({ onStart, onLevel, held }) => {
     let finish = () => {}
     let cancelled = false
     const run = async (): Promise<Take | null> => {
@@ -101,7 +101,7 @@ const recorder: Mic = {
           decode(parts).then((sound) => {
             const levels = levelsOf(sound, RATE)
             onLevel(Math.max(0, ...levels.slice(-5)))
-            if (isOver(levels)) finish()
+            if (!held() && isOver(levels)) finish()
           }, () => { /* Too early to read. The longest time still ends the take. */ }).finally(() => { busy = false })
         }
         machine.start(250)

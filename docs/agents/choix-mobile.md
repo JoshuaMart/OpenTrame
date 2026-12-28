@@ -143,6 +143,17 @@ D39, D40, P50 et P51. `ui` ne connaît que `MicContext` (`packages/ui/src/Speaki
 
 Non vérifié sur un téléphone : cet arrêt automatique refait, un lieu bruyant, 20 ouvertures de suite, un casque Bluetooth, TalkBack (sa voix peut entrer dans l’enregistrement), un appel reçu en pleine prise.
 
+### Maintenir pour parler
+
+P70. On reste appuyé pendant la phrase (`talk`, dans `Speaking.tsx`). L’application n’a plus à deviner le début ni la fin : pas d’arrêt automatique pendant l’appui (`held`).
+
+- **Une touche simple marche toujours**, avec l’arrêt automatique : moins de 350 ms (`TAP_MS`). Elle sert à ceux qui ne peuvent pas rester appuyés, au clavier et aux lecteurs d’écran. Ne pas la retirer.
+- La prise continue 250 ms après le relâchement (`TAIL_MS`) : le doigt part souvent avant la dernière consonne.
+- Relâché avant l’ouverture du micro : rien n’est gardé, un message l’explique.
+- La toute première fois, seulement la touche : la fenêtre d’autorisation d’Android prendrait le doigt.
+- Le relâchement s’écoute sur `window`, car « Maintenir pour réessayer » disparaît quand la prise commence. Le bouton principal, lui, ne doit pas bouger sous le doigt.
+- Testé dans Chrome avec un écran tactile simulé. Non vérifié : sur le téléphone, et avec TalkBack.
+
 ### La correction de la prononciation
 
 D47 et P58. `ui` ne connaît que `CoachContext` ; il est vide sans clé ou hors de l’anglais, et l’exercice reste alors celui d’avant.
