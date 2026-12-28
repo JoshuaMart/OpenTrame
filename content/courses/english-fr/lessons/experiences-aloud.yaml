@@ -1,0 +1,35 @@
+schema: 1
+id: experiences-aloud
+title: Raconter à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: ever-been
+    type: speaking
+    context: Une amie prépare un voyage.
+    text: Have you ever been to Scotland?
+    translation: Êtes-vous déjà allée en Écosse ?
+    tip: Have you passe vite, presque comme un seul mot.
+
+  - id: never-eaten
+    type: speaking
+    context: On vous propose un plat que vous ne connaissez pas.
+    text: I have never eaten it.
+    translation: Je n’en ai jamais mangé.
+    tip: Eaten commence par un i long, comme dans see.
+
+  - id: ask-me
+    type: speaking
+    context: Un collègue a beaucoup de travail.
+    text: You can always ask me for help.
+    translation: Vous pouvez toujours me demander de l’aide.
+    tip: Can passe vite. La voix appuie sur always.
+
+  - id: speak-it-well
+    type: speaking
+    context: On vous demande quelles langues vous parlez.
+    text: I speak Spanish well.
+    translation: Je parle bien espagnol.
+    tip: Speak et Spanish commencent par sp, sans e devant.

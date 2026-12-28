@@ -1,0 +1,101 @@
+schema: 1
+id: help-ben-out
+title: Aider un collègue
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: say-it-is-good
+    type: explanation
+    text: >-
+      Pour dire que quelqu’un fait bien quelque chose, on met well à la fin, après l’objet. Pour
+      dire qu’une chose a l’air bien, on prend look, puis un adjectif.
+    examples:
+      - text: You play the piano well.
+        translation: Vous jouez bien du piano.
+      - text: This cake looks delicious.
+        translation: Ce gâteau a l’air délicieux.
+
+  - id: cooks-well
+    type: gap-choice
+    context: Vous parlez de votre frère.
+    before: He
+    after: "."
+    translation: Il cuisine très bien le poisson.
+    options:
+      - text: cooks very well fish
+        feedback: >-
+          C’est l’ordre du français. On ne sépare pas cooks et fish : he cooks fish very well.
+      - text: cooks fish very well
+        correct: true
+        feedback: Le verbe, l’objet, puis very well.
+      - text: cooks fish very good
+        feedback: >-
+          Good décrit une chose ou une personne. Pour la façon de cuisiner, c’est well.
+
+  - id: ben-types-fast
+    type: dialogue
+    context: >-
+      Au bureau, l’après-midi. Ben tape à toute vitesse, sans lever les yeux. Ce n’est pas dans ses
+      habitudes.
+    lines:
+      - speaker: Ben
+        text: I can’t talk now. The boss wants this by five!
+        translation: Je ne peux pas parler. Le chef veut ça pour cinq heures !
+      - prompt: Dites-lui qu’il travaille vraiment beaucoup, aujourd’hui.
+        options:
+          - text: You’re working hard today!
+            correct: true
+            feedback: Hard, sans -ly, pour « dur » ou « beaucoup ».
+          - text: You’re working hardly today!
+            feedback: >-
+              Hardly veut dire « à peine », presque le contraire. Il faut hard.
+          - text: You’re working strong today!
+            feedback: >-
+              Strong décrit une personne ou une chose. Pour la façon de travailler, c’est hard.
+      - speaker: Ben
+        text: I have to. I’ve hardly started!
+        translation: Je n’ai pas le choix. J’ai à peine commencé !
+      - prompt: Dites-lui qu’il peut toujours vous demander de l’aide.
+        options:
+          - text: You can ask always me for help.
+            feedback: >-
+              Always se glisse entre can et ask : you can always ask me.
+          - text: You can always to ask me for help.
+            feedback: >-
+              Always est bien placé. Mais pas de to après can : you can always ask.
+          - text: You can always ask me for help.
+            correct: true
+            feedback: Always se glisse entre can et ask.
+      - speaker: Ben
+        text: Really? The client is in Madrid. Do you speak Spanish?
+        translation: C’est vrai ? Le client est à Madrid. Vous parlez espagnol ?
+      - prompt: Dites que oui, et que vous le parlez bien.
+        options:
+          - text: Yes, I speak well Spanish.
+            feedback: >-
+              C’est l’ordre du français. On ne sépare pas speak et Spanish : I speak Spanish well.
+          - text: Yes, I speak Spanish well.
+            correct: true
+            feedback: Le verbe, la langue, puis well.
+          - text: Yes, I speak Spanish good.
+            feedback: >-
+              Good décrit une chose ou une personne. Pour la façon de parler, c’est well.
+      - speaker: Ben
+        text: Perfect! Can you read my email?
+        translation: Parfait ! Vous pouvez lire mon e-mail ?
+      - prompt: Vous le lisez. Dites qu’il a l’air bien, mais qu’il est très court.
+        options:
+          - text: It looks good, but it’s very short.
+            correct: true
+            feedback: Après look, un adjectif, donc good.
+          - text: It looks goodly, but it’s very short.
+            feedback: >-
+              Après look, il faut un adjectif, sans -ly : it looks good.
+          - text: It looks like good, but it’s very short.
+            feedback: >-
+              Look like va devant un nom. Devant un adjectif, look suffit : it looks good.
+      - speaker: Ben
+        text: Great! You finish it, and I’ll make the coffee!
+        translation: Super ! Vous le finissez, et moi, je fais le café !

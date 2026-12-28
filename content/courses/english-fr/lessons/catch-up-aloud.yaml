@@ -1,0 +1,35 @@
+schema: 1
+id: catch-up-aloud
+title: Prendre des nouvelles à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: how-long-there
+    type: speaking
+    context: Une amie a un nouveau travail.
+    text: How long have you worked there?
+    translation: Depuis combien de temps travaillez-vous là-bas ?
+    tip: Le -ed de worked se dit t, sans syllabe de plus.
+
+  - id: moved-ago
+    type: speaking
+    context: On vous demande si vous habitez toujours au même endroit.
+    text: I moved six months ago.
+    translation: J’ai déménagé il y a six mois.
+    tip: Dans ago, la voix appuie sur la fin.
+
+  - id: flat-yet
+    type: speaking
+    context: Une collègue change de ville.
+    text: Have you found a flat yet?
+    translation: Avez-vous déjà trouvé un appartement ?
+    tip: Found a s’enchaîne, comme un seul mot.
+
+  - id: already-gone
+    type: speaking
+    context: On cherche votre collègue.
+    text: He has already left.
+    translation: Il est déjà parti.
+    tip: Dans already, la voix appuie au milieu.

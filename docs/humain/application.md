@@ -45,7 +45,7 @@ pnpm run app:dev
 
 **Décidé.** On apprend en vivant une histoire. C’est ce qui donne envie de revenir : on veut connaître la suite.
 
-- **En anglais,** vous êtes Camille Martin. Emma, Ben, Grace et d’autres vous parlent, dans vingt situations.
+- **En anglais,** vous êtes Camille Martin. Emma, Ben, Grace et d’autres vous parlent, dans dix-neuf épisodes.
 - **Aux échecs,** vous entrez dans un club. Chaque habitué a son point fort ou son point faible.
 - **Une erreur a une conséquence.** Si vous dites *I’m a dog* au lieu de *I have a dog*, le voisin s’étonne. L’explication en français suit toujours.
 - **À la fin d’un dialogue,** une phrase annonce la suite. Rien n’est perdu si l’on revient dans un mois.

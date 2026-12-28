@@ -753,6 +753,12 @@ skills:
     level: A2
     requires: [present-for-future, zero-article, two-objects, purpose-to, phrasal-verbs]
     lessons: [liams-idea, party-messages, the-surprise, party-aloud]
+  - id: share-experiences
+    title: Raconter ses expériences
+    theme: situations
+    level: A2
+    requires: [present-perfect, manner-adverbs, adverb-and-object, adverbs-with-auxiliaries]
+    lessons: [have-you-ever, help-ben-out, experiences-aloud]
 
   # B1
   - id: present-perfect-or-past
@@ -891,6 +897,12 @@ skills:
     requires: [present-perfect]
     lessons: [still-or-always, already-or-yet]
     practice: [more-still-already-yet]
+  - id: catch-up
+    title: Prendre des nouvelles
+    theme: situations
+    level: B1
+    requires: [since-for-ago, still-already-yet]
+    lessons: [sofia-at-the-market, sarahs-news, catch-up-aloud]
   - id: probably-not
     title: Probably et definitely avec une négation
     theme: adverbs

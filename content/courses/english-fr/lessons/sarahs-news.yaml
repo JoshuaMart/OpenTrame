@@ -1,0 +1,102 @@
+schema: 1
+id: sarahs-news
+title: Apprendre une nouvelle
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: tell-told
+    type: explanation
+    text: >-
+      Tell, c’est « dire à quelqu’un ». Il devient told au prétérit et au participe passé, et la
+      personne vient juste après, sans to.
+    examples:
+      - text: I have told my sister.
+        translation: Je l’ai dit à ma sœur.
+      - text: Tell me!
+        translation: Dites-le-moi !
+
+  - id: told-my-parents
+    type: gap-choice
+    context: Vous avez une grande nouvelle, et vos parents ne savent rien.
+    before: I haven’t
+    after: my parents yet.
+    translation: Je ne l’ai pas encore dit à mes parents.
+    options:
+      - text: told to
+        feedback: >-
+          Après tell, pas de to devant la personne : I haven’t told my parents.
+      - text: told
+        correct: true
+        feedback: Told, puis la personne, sans to.
+      - text: tell
+        feedback: >-
+          Après haven’t, il faut le participe passé : told.
+
+  - id: sarah-stays-late
+    type: dialogue
+    context: >-
+      Sept heures du soir, au bureau. Les lumières sont presque toutes éteintes. Sarah s’approche,
+      avec un grand sourire.
+    lines:
+      - speaker: Sarah
+        text: You’re still here! Good. I got the job in London! I start in two weeks.
+        translation: Vous êtes encore là ! Tant mieux. J’ai eu le poste à Londres ! Je commence dans deux semaines.
+      - prompt: Dites que c’est super, et demandez si elle a déjà trouvé un appartement.
+        options:
+          - text: That’s great! Have you found a flat yet?
+            correct: true
+            feedback: Have you found, et yet à la fin, pour savoir si c’est fait.
+          - text: That’s great! Have you found a flat still?
+            feedback: >-
+              Still, c’est pour une chose qui continue. Pour savoir si c’est fait : yet, à la fin.
+          - text: That’s great! Do you have found a flat yet?
+            feedback: >-
+              Avec have et un participe passé, pas de do. Have passe devant : have you found.
+      - speaker: Sarah
+        text: No, not yet. I’ve already seen five, but they’re all too expensive.
+        translation: Non, pas encore. J’en ai déjà vu cinq, mais ils sont tous trop chers.
+      - prompt: Rassurez-la. Dites qu’elle a encore deux semaines.
+        options:
+          - text: Don’t worry, you always have two weeks.
+            feedback: >-
+              Always, c’est « à chaque fois ». Ces deux semaines sont encore là : you still have.
+          - text: Don’t worry, you have yet two weeks.
+            feedback: >-
+              Yet va surtout avec une question ou une négation. Ici, « encore », c’est still : you
+              still have.
+          - text: Don’t worry, you still have two weeks.
+            correct: true
+            feedback: Still, avant have, pour ce qui dure encore.
+      - speaker: Sarah
+        text: That’s true. Thank you!
+        translation: C’est vrai. Merci !
+      - prompt: Demandez-lui si elle l’a déjà dit à Ben.
+        options:
+          - text: Have you told yet Ben?
+            feedback: >-
+              On ne sépare pas told et Ben. Yet se met à la fin : have you told Ben yet?
+          - text: Have you told Ben yet?
+            correct: true
+            feedback: Told, la personne, puis yet à la fin.
+          - text: Have you told to Ben yet?
+            feedback: >-
+              Après tell, pas de to devant la personne : have you told Ben yet?
+      - speaker: Sarah
+        text: No! If Ben knows, everybody knows. Is he here?
+        translation: Non ! Si Ben le sait, tout le monde le sait. Il est là ?
+      - prompt: Dites que non, et qu’il est déjà parti.
+        options:
+          - text: No, he has already left.
+            correct: true
+            feedback: Leave prend have, et already vient juste après.
+          - text: No, he is already leave.
+            feedback: >-
+              Avec leave, « il est parti » se dit avec have : he has already left.
+          - text: No, he has already leave.
+            feedback: >-
+              Après has, il faut le participe passé de leave : left.
+      - speaker: Ben
+        text: No, I’m still here! What job?
+        translation: Non, je suis encore là ! Quel poste ?

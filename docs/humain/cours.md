@@ -63,6 +63,8 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, faire visiter sa ville | *The oldest*, *the best*, *who / which / that*, puis une écoute et deux dialogues, et quatre phrases à voix haute | 8 | 27 |
 | **Anglais**, retrouver un objet perdu | *Mine / yours*, *somebody / anything*, *was / were + -ing*, *to / into / from*, puis une lecture, une écoute et deux dialogues, et quatre phrases à voix haute | 9 | 31 |
 | **Anglais**, préparer une fête | Projets prévus, quand se passer de *the*, *give it to me*, *to* pour dire « pour », *turn it off*, puis une écoute et trois dialogues, et quatre phrases à voix haute | 9 | 37 |
+| **Anglais**, raconter ses expériences | Deux dialogues, et quatre phrases à voix haute. Les règles sont dans « le passé » et « les adverbes » | 3 | 8 |
+| **Anglais**, prendre des nouvelles | Deux dialogues, et quatre phrases à voix haute. Les règles sont dans « le passé » et « les adverbes » | 3 | 8 |
 | **Anglais**, la prononciation | Le *h*, le *th*, *ship* ou *sheep*, le *-s* final, les lettres muettes, les petits mots avalés, la syllabe forte, le *-ed* | 8 | 53 |
 | **Anglais**, les deux présents | *I work* ou *I’m working* | 1 | 4 |
 | **Échecs**, première partie | Déplacements, échec, mat et pat, roque, promotion, prise en passant | 8 | 18 |

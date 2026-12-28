@@ -1,0 +1,102 @@
+schema: 1
+id: have-you-ever
+title: Parler d’un voyage
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: then-the-details
+    type: explanation
+    text: >-
+      Have you ever demande si une chose vous est arrivée, sans dire quand. Dès que vous
+      donnez des détails, comme la date, vous passez au prétérit.
+    examples:
+      - text: Have you ever been to Spain?
+        translation: Êtes-vous déjà allés en Espagne ?
+      - text: Yes, we went there last summer.
+        translation: Oui, nous y sommes allés l’été dernier.
+
+  - id: last-year
+    type: gap-choice
+    context: Vous racontez vos vacances.
+    before: We
+    after: to Bristol last year.
+    translation: Nous sommes allés à Bristol l’année dernière.
+    options:
+      - text: have been
+        feedback: >-
+          Last year dit quand. Avec un moment passé et terminé, on prend le prétérit : we went.
+      - text: went
+        correct: true
+        feedback: Last year dit quand, donc le prétérit.
+      - text: are gone
+        feedback: >-
+          « Sommes allés » ne se traduit pas avec be. Et last year demande le prétérit : we went.
+
+  - id: grace-and-her-map
+    type: dialogue
+    context: >-
+      Vous croisez Grace dans l’escalier. Elle a une carte dépliée dans les mains, et elle ne
+      regarde pas où elle marche.
+    lines:
+      - speaker: Grace
+        text: Oh, hi! I’m going to Scotland next month. Have you ever been there?
+        translation: Oh, bonjour ! Je vais en Écosse le mois prochain. Vous connaissez déjà ?
+      - prompt: Dites que oui, une fois, à Édimbourg.
+        options:
+          - text: Yes, I’m been to Edinburgh once.
+            feedback: >-
+              En français, « aller » prend « être ». Ici, l’anglais prend have : I have been.
+          - text: Yes, I have been to Edinburgh once.
+            correct: true
+            feedback: Have been to, puis once pour « une fois ».
+          - text: Yes, I have be to Edinburgh once.
+            feedback: >-
+              Après have, il faut le participe passé de be : I have been.
+      - speaker: Grace
+        text: Lovely! What did you see there?
+        translation: Super ! Qu’est-ce que vous avez vu, là-bas ?
+      - prompt: Répondez que vous avez visité un très vieux musée.
+        options:
+          - text: I visited a very old museum.
+            correct: true
+            feedback: Grace demande did you see, et vous répondez au prétérit, vous aussi.
+          - text: I visit a very old museum.
+            feedback: >-
+              I visit, c’est au présent. Ce voyage est fini : I visited.
+          - text: I did visited a very old museum.
+            feedback: >-
+              Did sert à la question. Dans la réponse, le verbe suffit : I visited.
+      - speaker: Grace
+        text: Great! And have you ever eaten haggis?
+        translation: Génial ! Et vous avez déjà mangé du haggis, la panse de brebis farcie ?
+      - prompt: Dites que vous n’en avez jamais mangé.
+        options:
+          - text: No, I haven’t never eaten it.
+            feedback: >-
+              Never est déjà négatif. Avec haven’t, cela fait une négation de trop : I have never
+              eaten it.
+          - text: No, I have never ate it.
+            feedback: >-
+              Ate, c’est le prétérit. Après have, il faut le participe passé : eaten.
+          - text: No, I have never eaten it.
+            correct: true
+            feedback: Never se glisse entre have et eaten.
+      - speaker: Grace
+        text: I’m a bit scared of it! But I’ll try it.
+        translation: Ça me fait un peu peur ! Mais je goûterai.
+      - prompt: Demandez-lui si elle a acheté ses billets.
+        options:
+          - text: Have you buy your tickets?
+            feedback: >-
+              Après have, il faut le participe passé de buy : have you bought.
+          - text: Have you bought your tickets?
+            correct: true
+            feedback: Have you, puis bought, le participe passé de buy.
+          - text: Do you have bought your tickets?
+            feedback: >-
+              Avec have et un participe passé, pas de do. Have passe devant : have you bought.
+      - speaker: Grace
+        text: Yes! And I’ve found someone to water my plants. You!
+        translation: Oui ! Et j’ai trouvé quelqu’un pour arroser mes plantes. Vous !

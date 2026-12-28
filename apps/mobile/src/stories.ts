@@ -139,10 +139,8 @@ const english: Story = {
     'show-around': { title: 'Emma en visite', place: 'street', who: 'Emma', line: 'Where are we going first?', text: 'Emma vient passer le week-end à Manchester. Elle veut voir ce qu’il y a de plus vieux, de plus beau et de meilleur, et savoir qui est qui.' },
     'lost-property': { title: 'Le sac vert', place: 'station', who: 'bag-on-the-bus/lost-property-office', line: 'Did you lose something?', text: 'Ce matin, vous aviez votre sac vert. Ce soir, vous ne l’avez plus. Il va falloir raconter où vous étiez, ce que vous faisiez, et suivre la piste.' },
     'plan-a-party': { title: 'L’anniversaire de Grace', place: 'party', who: 'Liam', line: 'Don’t say anything to her!', text: 'Samedi, c’est l’anniversaire de Grace, et elle ne doit rien savoir. Il vous reste trois jours pour inviter, acheter, cuisiner et garder le secret.' },
-    'present-perfect': { title: 'Ça vous est déjà arrivé ?', place: 'street', who: 'Grace', line: 'Have you ever been to Rome?', text: 'Grace parle encore de son voyage, et vous demande si vous connaissez Rome. Pour parler d’une expérience sans dire quand, l’anglais utilise « have ».' },
-    'adverbs-with-auxiliaries': { title: 'Vite, bien, à peine', place: 'office', who: 'Ben', line: 'You always work so hard!', text: 'Ben vous trouve très sérieux. Attention, « hard » et « hardly » disent presque le contraire. Et la place du mot dans la phrase compte aussi.' },
-    'since-for-ago': { title: 'Depuis quand ?', place: 'street', who: 'Grace', line: 'How long have you lived in Manchester?', text: 'Grace vous demande depuis combien de temps vous habitez à Manchester. En anglais, « depuis » se dit de deux façons.' },
-    'still-already-yet': { title: 'Toujours, déjà, pas encore', place: 'office', who: 'Sarah', line: 'Do you always work so late?', text: 'Il est tard, et Sarah vous trouve encore au bureau. « Encore », « déjà », « toujours » : elle les utilise à longueur de journée.' },
+    'share-experiences': { title: 'Ça vous est déjà arrivé ?', place: 'stairs', who: 'Grace', line: 'Have you ever been to Scotland?', text: 'Grace repart en voyage, et elle veut savoir si vous connaissez l’Écosse. Au bureau, Ben travaille dur pour une fois, et il a grand besoin de vous.' },
+    'catch-up': { title: 'Quoi de neuf ?', place: 'market', who: 'Sofia', line: 'I haven’t seen you for months!', text: 'Des mois ont passé. Sofia a changé de vie, et Sarah a une grande nouvelle. Il y a une seule personne à qui il ne faut rien dire.' },
   },
   scenes: {
     'hello-im/at-the-gate': { place: 'airport' },
@@ -230,6 +228,10 @@ const english: Story = {
     'party-messages/grace-is-curious': { place: 'stairs' },
     'the-surprise/emma-at-the-window': { place: 'party' },
     'the-surprise/grace-comes-in': { place: 'party' },
+    'have-you-ever/grace-and-her-map': { place: 'stairs' },
+    'help-ben-out/ben-types-fast': { place: 'office' },
+    'sofia-at-the-market/dancing-in-the-queue': { place: 'market' },
+    'sarahs-news/sarah-stays-late': { place: 'office' },
   },
   next: {
     'hello-im': 'Nora est dans le même avion que vous. Quelques heures plus tard, vous la retrouvez à Dublin, devant le tapis à bagages.',
@@ -318,6 +320,12 @@ const english: Story = {
     'party-messages': 'Samedi soir, tout le monde est là, serré derrière votre canapé. Quelqu’un étouffe un rire.',
     'the-surprise': 'Il ne reste plus une miette de gâteau. Dimanche, vous rangez le salon en rejouant la soirée à voix haute.',
     'party-aloud': 'Emma est repartie avec les restes de salade. Grace, elle, prépare déjà son prochain voyage, et elle a une question pour vous.',
+    'have-you-ever': 'Vous voilà responsable de douze plantes. Le lendemain après-midi, au bureau, Ben ne lève même pas la tête quand vous passez.',
+    'help-ben-out': 'L’e-mail est parti à cinq heures pile, et le café était bon. Le soir, vous redites vos phrases à voix haute.',
+    'experiences-aloud': 'Grace revient d’Écosse, et vos semaines passent vite. Un samedi, au marché, un visage vous dit quelque chose.',
+    'sofia-at-the-market': 'Sofia repart en dansant, un melon dans les bras. Lundi, vous restez tard au bureau, et vous n’êtes pas la seule personne à le faire.',
+    'sarahs-news': 'Le lendemain matin, tout le bureau félicite Sarah. Ben jure qu’il n’a rien dit. Le soir, vous redites vos phrases à voix haute.',
+    'catch-up-aloud': 'Sarah a trouvé un appartement à Londres, et elle vous invite déjà. Vos premiers mots, dans l’aéroport de Lyon, semblent déjà loin.',
   },
   reactions: {
     'hello-im': {
@@ -631,6 +639,22 @@ const english: Story = {
       'Turn on the lights, please!': 'But they’re already on!',
       'Surprise! Happy anniversary, Grace!': 'An anniversary? Of what?',
       'Yes, to say thank you to the oranges.': 'To the oranges? They’re very happy, I’m sure!',
+    },
+    'have-you-ever': {
+      'I visit a very old museum.': 'Now? On the stairs?',
+      'No, I have never ate it.': 'Never… eaten it, you mean?',
+    },
+    'help-ben-out': {
+      'You’re working hardly today!': 'Hardly? Look at me! I’m working hard!',
+      'Yes, I speak Spanish good.': 'Well, you mean? I hope so!',
+    },
+    'sofia-at-the-market': {
+      'No, I moved there is six months.': 'There is… what?',
+      'Do you always dance in your kitchen?': 'Always? No, I cook there too!',
+    },
+    'sarahs-news': {
+      'Don’t worry, you always have two weeks.': 'Always? No, only this time!',
+      'No, he has already leave.': 'He has… left, you mean?',
     },
   },
   puzzled: ['Sorry, what was that?', 'Hm? Could you say that again?', 'Sorry, I didn’t catch that.'],

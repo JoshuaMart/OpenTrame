@@ -1,0 +1,104 @@
+schema: 1
+id: sofia-at-the-market
+title: Retrouver quelqu’un
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: how-long-or-when
+    type: explanation
+    text: >-
+      How long, avec have, demande depuis combien de temps une chose dure. Pour la date
+      d’une chose finie, on demande when, avec did.
+    examples:
+      - text: How long have you lived here?
+        translation: Depuis combien de temps habitez-vous ici ?
+      - text: When did you arrive?
+        translation: Quand êtes-vous arrivés ?
+
+  - id: known-tom
+    type: gap-choice
+    context: Tom est toujours votre ami.
+    before: How long
+    after: Tom?
+    translation: Depuis combien de temps connaissez-vous Tom ?
+    options:
+      - text: do you know
+        feedback: >-
+          Le français met le présent. En anglais, ce qui a commencé avant et qui dure prend have :
+          have you known.
+      - text: are you knowing
+        feedback: >-
+          Know ne se met pas en -ing. Pour une chose qui dure depuis un moment : have you known.
+      - text: have you known
+        correct: true
+        feedback: Cela dure encore, donc have, puis known.
+
+  - id: dancing-in-the-queue
+    type: dialogue
+    context: >-
+      Samedi, au marché. Dans la file, devant les fruits, quelqu’un danse. C’est Sofia, du cours
+      d’anglais !
+    lines:
+      - speaker: Sofia
+        text: Camille! I haven’t seen you for months! I have a new job.
+        translation: Camille ! Des mois sans vous voir ! J’ai un nouveau travail.
+      - prompt: Dites que c’est super, et demandez depuis combien de temps elle y travaille.
+        options:
+          - text: That’s great! How long do you work there?
+            feedback: >-
+              Le français met le présent. Ici, cela a commencé avant et cela dure : how long have you
+              worked there?
+          - text: That’s great! How long have you worked there?
+            correct: true
+            feedback: How long, puis have et worked, puisqu’elle y travaille encore.
+          - text: That’s great! How long ago have you worked there?
+            feedback: >-
+              Ago parle d’un moment passé et terminé. Pour une durée qui continue, how long suffit.
+      - speaker: Sofia
+        text: Since April. I’m a dance teacher now!
+        translation: Depuis avril. Je suis professeure de danse, maintenant !
+      - prompt: Avant, Sofia travaillait dans un hôpital. Demandez-lui quand elle l’a quitté.
+        options:
+          - text: When have you left the hospital?
+            feedback: >-
+              Ici, when demande un moment du passé, donc did : when did you leave?
+          - text: When did you left the hospital?
+            feedback: >-
+              Did porte déjà le passé, et le verbe ne change pas : when did you leave?
+          - text: When did you leave the hospital?
+            correct: true
+            feedback: When, did, la personne, puis le verbe sans changement.
+      - speaker: Sofia
+        text: Two months ago. And you? Do you still live near the station?
+        translation: Il y a deux mois. Et vous ? Vous habitez toujours près de la gare ?
+      - prompt: Dites que non, et que vous avez déménagé il y a six mois.
+        options:
+          - text: No, I moved six months ago.
+            correct: true
+            feedback: La durée d’abord, puis ago, avec un verbe au prétérit.
+          - text: No, I moved there is six months.
+            feedback: >-
+              C’est le « il y a » du français, mot à mot. Pour une date, c’est ago, à la fin.
+          - text: No, I moved since six months.
+            feedback: >-
+              Since, c’est « depuis », avec un point de départ. Pour « il y a six mois » : six months
+              ago.
+      - speaker: Sofia
+        text: Oh, nice! I’ve lived in the same flat for three years.
+        translation: Oh, super ! Moi, j’habite le même appartement depuis trois ans.
+      - prompt: Demandez-lui si elle danse encore dans sa cuisine.
+        options:
+          - text: Do you always dance in your kitchen?
+            feedback: >-
+              Always, c’est « toujours » au sens de « à chaque fois ». Pour « encore », c’est still.
+          - text: Do you still dance in your kitchen?
+            correct: true
+            feedback: Still, avant le verbe, pour une chose qui continue.
+          - text: Do you yet dance in your kitchen?
+            feedback: >-
+              Yet demande si une chose est déjà faite. Pour une chose qui continue : still.
+      - speaker: Sofia
+        text: Of course! But now, my students dance there too!
+        translation: Bien sûr ! Mais maintenant, mes élèves y dansent aussi !
