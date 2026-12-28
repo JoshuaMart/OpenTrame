@@ -29,6 +29,8 @@ export const MicContext = createContext<Mic | null>(null)
 export interface Heard {
   /** False when the sentence was not in the take: silence, noise, something else. Then nothing is said about it. */
   recognised: boolean
+  /** What was understood, as it was written. Empty when nobody spoke. */
+  said: string
   /** The whole sentence. `work`: understood, with a sound to work on. `again`: not understood. `unsure`: neither right nor wrong. */
   words: readonly { text: string; state: 'good' | 'work' | 'again' | 'unsure' }[]
   /** One advice, and the words it is about. Only the words that were not understood, if there are some. */
@@ -42,7 +44,7 @@ export interface Coach {
 }
 export const CoachContext = createContext<Coach | null>(null)
 
-type Advice = { wait: true } | { problem: string } | (Heard & { fixed: readonly string[] })
+type Advice = { wait: true } | { problem: string } | (Heard & { fixed: readonly string[]; otherwise: boolean })
 
 /** Shorter, it is a tap: the recording then ends by itself. */
 const TAP_MS = 350
@@ -131,7 +133,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
   }
 
   /** Going on never has to wait for it. */
-  const correct = async (own: Take) => {
+  const correct = async (own: Take, memory = false) => {
     if (!coach) return
     asking.current?.abort()
     const mine = (asking.current = new AbortController())
@@ -139,8 +141,11 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
     let result: Advice
     try {
       const heard = await coach.correct(await own.sound(), step.text, mine.signal)
+      /* From memory, a word not heard is another way to say it. Only one, with a wrong sound, is a word to say again. */
+      const missed = heard.words.filter((w) => w.state === 'again' || w.state === 'unsure')
+      const otherwise = memory && (!heard.recognised || missed.length > 1 || missed.some((w) => w.state === 'unsure'))
       const of = (state: string) => heard.words.flatMap((w) => (w.state === state ? [w.text] : []))
-      result = { ...heard, fixed: before.current.filter((w) => of('good').includes(w)) }
+      result = { ...heard, fixed: before.current.filter((w) => of('good').includes(w)), otherwise }
       if (!mine.signal.aborted && heard.recognised) before.current = [...of('again'), ...of('work')]
     } catch (e) {
       if (mine.signal.aborted) return
@@ -148,8 +153,8 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
     }
     if (mine.signal.aborted) return
     setAdvice(result)
-    /* A take without the sentence does not count as said. */
-    if (!('recognised' in result) || result.recognised) answer('said')
+    /* A take without the sentence does not count as said. From memory, another sentence does. */
+    if (!('recognised' in result) || result.recognised || (result.otherwise && result.said)) answer('said')
   }
 
   const play = async (model: string | null, own: Take | null) => {
@@ -215,9 +220,8 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
       now.current.take = own
       setTake(own)
       setHidden(false)
-      setMessage(coach && !hidden ? '' : speech ? 'Écoutez le modèle, puis vous.' : 'C’est enregistré.')
-      /* From memory, another sentence can be right too: comparing is enough. The next take is corrected. */
-      if (coach && !hidden) void correct(own)
+      setMessage(coach ? '' : speech ? 'Écoutez le modèle, puis vous.' : 'C’est enregistré.')
+      if (coach) void correct(own, hidden)
       else answer('said')
     } catch (e) {
       console.warn(e)
@@ -287,8 +291,10 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
   }
   const shown = take && !busy ? advice : null
   const waiting = shown && 'wait' in shown
-  const lost = shown && 'words' in shown && !shown.recognised
-  const heardAs = shown && 'words' in shown && shown.recognised ? shown : null
+  const lost = shown && 'words' in shown && (!shown.recognised || shown.otherwise)
+  /** Said from memory, in other words: it can be right too. */
+  const other = lost && shown.otherwise ? shown.said : ''
+  const heardAs = shown && 'words' in shown && !lost ? shown : null
   const again = heardAs && heardAs.words.some((w) => w.state === 'again')
 
   const hear = (primary: boolean) => (
@@ -336,6 +342,10 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
           )}
           {waiting ? (
             <button type="button" className="link" onClick={() => go('said')}>Continuer sans attendre</button>
+          ) : other ? (
+            <Verdict quiet neutral title="Vous l’avez dit autrement" action={<>{hear(true)}<div className="pair">{redo('Réessayer')}{next(false)}</div></>}>
+              On comprend « <span lang={lang}>{other}</span> ». Une autre phrase peut être juste. Comparez-la au modèle.
+            </Verdict>
           ) : lost ? (
             <Verdict quiet neutral title="Je n’ai pas reconnu la phrase" action={<>{redo('Maintenir pour réessayer', true)}<div className="pair">{hear(false)}<button type="button" className="secondary" onClick={() => go('skipped')}>Passer</button></div></>}>
               Restez appuyé pendant toute la phrase, un peu plus près du téléphone.
@@ -397,11 +407,11 @@ function Result({ heard: { words, remarks, fixed }, lang, say, actions }: { hear
     <Verdict
       quiet
       mark={count ? '✕' : '✓'}
-      title={count === 0 ? (work ? 'On vous comprend' : 'C’est bien dit') : count === 1 ? 'Un mot à reprendre' : `${count} mots à reprendre`}
+      title={count === 0 ? (unsure.length ? 'Presque tout est clair' : work ? 'On vous comprend' : 'C’est bien dit') : count === 1 ? 'Un mot à reprendre' : `${count} mots à reprendre`}
       action={
         <>
           {fixed.length > 0 && <p className="fixed"><Icon name="check" />{names(fixed)} : c’est mieux.</p>}
-          {count === 0 && !work && !fixed.length && <p>Aucun son à reprendre.</p>}
+          {count === 0 && !work && !fixed.length && !unsure.length && <p>Aucun son à reprendre.</p>}
           {count === 0 && work && <p>Pour un accent plus clair, {remarks.length > 1 ? 'deux sons' : 'un son'} à travailler :</p>}
           {remarks.length > 0 && (
             <ul className="remarks">
@@ -413,7 +423,7 @@ function Result({ heard: { words, remarks, fixed }, lang, say, actions }: { hear
               ))}
             </ul>
           )}
-          {unsure.length > 0 && <p className="fine">Pas sûr pour {names(unsure)}.</p>}
+          {unsure.length > 0 && <p className="fine">Pas bien entendu : {names(unsure)}.</p>}
           {(count > 0 || work) && <p className="fine">L’IA peut se tromper.</p>}
           {actions}
         </>

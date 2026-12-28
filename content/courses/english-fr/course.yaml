@@ -414,11 +414,16 @@ skills:
     level: A1
     requires: [words-food, want-to, there-is, can, some-any, this-that, weak-words]
     lessons: [the-menu, order-a-tea, busy-cafe, that-cake, order-aloud]
+  - id: sound-r
+    title: Le r anglais
+    theme: pronunciation
+    level: A1
+    lessons: [the-english-r]
   - id: feeling-ill
     title: Dire ce qui ne va pas
     theme: situations
     level: A1
-    requires: [words-body, was-were, there-is, some-any, words-places, words-feelings, can]
+    requires: [words-body, was-were, there-is, some-any, words-places, words-feelings, can, sound-r]
     lessons: [chemists-notices, queue-at-the-chemists, at-the-chemists, emma-is-worried, say-what-is-wrong]
   - id: word-stress
     title: La syllabe forte

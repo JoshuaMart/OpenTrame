@@ -144,7 +144,7 @@ export function verdictFrom(listened: unknown, judged: unknown, sentence: string
   const { heard } = read<{ heard: string }>(listened)
   const { errors } = read<{ errors: Finding[] }>(judged)
   const misheard = misheardIn(sentence, heard)
-  if (misheard.filter((m) => m === null).length * 2 < misheard.length) return { recognised: false, words: [], remarks: [] }
+  if (misheard.filter((m) => m === null).length * 2 < misheard.length) return { recognised: false, said: heard.trim(), words: [], remarks: [] }
   const about = (token: string) => errors.filter((e) => e.sure && plain(token) && plain(e.word).split(' ').includes(plain(token)))
   const words = sentence.split(/\s+/).map((text, i) => {
     const found = about(text)
@@ -165,7 +165,7 @@ export function verdictFrom(listened: unknown, judged: unknown, sentence: string
     if (!same) remarks.set(sound, { words: [word], advice })
     else if (!same.words.some((w) => plain(w) === plain(word))) same.words.push(word)
   }
-  return { recognised: true, words, remarks: [...remarks.values()].slice(0, MOST) }
+  return { recognised: true, said: heard.trim(), words, remarks: [...remarks.values()].slice(0, MOST) }
 }
 
 export function problemFor(status: number, code?: string | null): string {

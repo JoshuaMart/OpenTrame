@@ -176,6 +176,8 @@ D47 et P58. `ui` ne connaît que `CoachContext` ; il est vide sans clé ou hors 
 | Pas compris | `again` | `unsure` |
 
 - Moins de la moitié des mots entendus : `recognised: false`. Panneau neutre, « Je n’ai pas reconnu la phrase », et la phrase ne compte pas comme dite.
+- **De mémoire** (P72) : deux mots non entendus, ou un seul sans son faux, et la phrase est « dite autrement ». L’application montre ce qui a été compris, sans juger. Une autre phrase partage souvent la moitié des mots : « Can I have a tea? » pour « I’d like a tea, please. »
+- « C’est bien dit » demande que **tous** les mots soient entendus. Sinon : « Presque tout est clair ».
 - Un même son dans deux mots ne donne qu’un conseil (`remarks[].words`). Tous les *th* comptent comme un seul son.
 - **Mot pas compris : dire ce que l’IA a compris**, « On comprend « white » » (`misheardIn`), et seulement si les mots voisins sont reconnus. Tant qu’un mot n’est pas compris, les autres conseils attendent.
 - Le « r » n’est expliqué que si le mot n’est pas compris (`aboutR`). Compris, c’est un accent.

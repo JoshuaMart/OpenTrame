@@ -80,7 +80,7 @@ Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’u
 
 ### Les sons
 
-**Décidé** (D50), forme proposée. Huit leçons courtes, une par épisode : souffler le *h*, les deux *th*, *ship* ou *sheep*, le *-s* final, les lettres muettes, les petits mots avalés, la syllabe forte, le *-ed*.
+**Décidé** (D50), forme proposée. Neuf leçons courtes, une par épisode : souffler le *h*, les deux *th*, *ship* ou *sheep*, le *-s* final, le *r*, les lettres muettes, les petits mots avalés, la syllabe forte, le *-ed*.
 
 1. Une explication dit où mettre la langue, ou quoi écouter.
 2. La voix dit un mot, on choisit celui que l’on a entendu. Ensuite, on réécoute les deux.
@@ -98,7 +98,7 @@ On peut les faire en avance : « S’entraîner », puis « Prononciation ».
    Pour un mot pas compris, il dit aussi ce qui a été compris à la place : « On comprend « white ». »
 4. Si l’on est compris, le bouton principal propose de continuer. Sinon, il propose de réessayer. Au nouvel essai, l’application dit quels mots se sont améliorés.
 
-On peut toujours continuer sans réussir. Si l’application n’entend rien, ou une autre phrase, elle le dit et ne valide pas.
+On peut toujours continuer sans réussir. Si l’application n’entend rien, ou une autre phrase, elle le dit et ne valide pas. Pour une phrase dite de mémoire, une autre formulation peut être juste : elle montre alors ce qu’elle a compris, sans juger.
 
 - **Ce n’est pas une note.** Rien ne change dans la progression.
 - **Elle ne corrige pas quand elle hésite**, car une fausse correction ferait plus de mal qu’un oubli.

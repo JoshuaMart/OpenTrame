@@ -144,10 +144,13 @@ Trouvé dans des résumés, pas dans les articles entiers :
 | Le *-s* final | Raconter sa journée | `hear-the-s` |
 | Les lettres muettes | Visiter un logement | `silent-letters` |
 | Les petits mots avalés | Commander dans un café | `small-words` |
+| Le *r* | Soigner un rhume | `the-english-r` |
 | La syllabe forte | Demander son chemin | `strong-syllable` |
 | Le *-ed* | Raconter son week-end | `say-the-ed` |
 
-**Supposé :** le choix de ces huit points vient des erreurs connues des francophones. Aucune étude trouvée ne les classe.
+**Supposé :** le choix de ces points vient des erreurs connues des francophones. Aucune étude trouvée ne les classe.
+
+Le *r* a été ajouté le même jour (P72) : dans l’application, l’IA comprenait *white* quand le mainteneur disait *right*. Cette leçon n’a pas été relue par une autre IA.
 
 Une IA qui n’avait pas écrit les leçons les a relues : 18 remarques, toutes suivies. Elle a trouvé une règle fausse (le *i* français ressemble au *i* long, il n’est pas entre les deux) et un exercice retiré (*they* ou *day*).
 

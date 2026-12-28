@@ -1,0 +1,94 @@
+schema: 1
+id: the-english-r
+title: "Reculer la langue"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: no-scratching
+    type: explanation
+    text: "Le r français frotte au fond de la gorge. Le r anglais ne frotte pas : la langue recule, sans toucher les dents ni le palais. Si seules les lèvres travaillent, right, « juste », devient white, « blanc »."
+    examples:
+      - text: "I read a lot."
+        translation: "Je lis beaucoup."
+      - text: "The car is red."
+        translation: "La voiture est rouge."
+
+  - id: right-or-white
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "right"
+    translation: "juste, ou droite"
+    options:
+      - text: "right"
+        translation: "juste, ou droite"
+        correct: true
+        feedback: "Le mot commence par un r, la langue reculée. White commence les lèvres en avant, comme « oui »."
+      - text: "white"
+        translation: "blanc"
+        feedback: "Le début était un r : c’est right. White commence les lèvres en avant, comme « oui »."
+
+  - id: run-or-one
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "one"
+    translation: "un"
+    options:
+      - text: "run"
+        translation: "courir"
+        feedback: "Le début sonnait comme « oua » : c’est one. Run commence par un r."
+      - text: "one"
+        translation: "un"
+        correct: true
+        feedback: "One commence par le son w, même si la lettre n’est pas écrite. Run commence par un r."
+
+  - id: wrong-or-long
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "long"
+    translation: "long"
+    options:
+      - text: "wrong"
+        translation: "faux"
+        feedback: "Le début était un l, la langue contre les dents : c’est long. Le w de wrong ne s’entend pas, le mot commence par un r."
+      - text: "long"
+        translation: "long"
+        correct: true
+        feedback: "Pour le l, la langue touche derrière les dents. Pour le r de wrong, elle ne touche rien."
+
+  - id: red-or-head
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "red"
+    translation: "rouge"
+    options:
+      - text: "red"
+        translation: "rouge"
+        correct: true
+        feedback: "Le début est un r. Head commence par un simple souffle."
+      - text: "head"
+        translation: "la tête"
+        feedback: "Le début n’était pas un souffle, mais un r : c’est red."
+
+  - id: right-room
+    type: speaking
+    context: "C’est votre premier cours. Vous passez la tête dans une salle."
+    text: "Is this the right room?"
+    translation: "C’est la bonne salle ?"
+    tip: "Right et room commencent par le même r. Reculez la langue avant de lancer le mot."
+
+  - id: rains-in-ireland
+    type: speaking
+    context: "Vous parlez du temps à Dublin."
+    text: "It rains a lot in Ireland."
+    translation: "Il pleut beaucoup en Irlande."
+    tip: "Au début de rains, la langue recule et ne touche rien. Avec les lèvres seules, on entend un w."
+
+  - id: read-in-my-room
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande ce que vous faites le soir, en général."
+    text: "I read in my room."
+    translation: "Je lis dans ma chambre."
+    tip: "Read et room ont le même r. Rien ne frotte dans la gorge."

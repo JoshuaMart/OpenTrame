@@ -32,6 +32,7 @@ test('silence, a noise or another sentence is never "well said"', () => {
   for (const heard of ['', 'Thank you.', 'Hello, how are you?']) {
     const v = verdictFrom(listened(heard), answer(), 'Is this the right key?')
     assert.equal(v.recognised, false, heard)
+    assert.equal(v.said, heard)
     assert.deepEqual(v.words, [])
   }
 })
