@@ -484,14 +484,14 @@ skills:
     lessons: [bought-took-came, done-seen-been]
     practice: [more-irregular-verbs]
   - id: past-questions
-    title: Questions et négations avec did
+    title: Questions et négations au passé
     theme: past
     level: A2
     requires: [past-simple, questions-do, negation-do]
     lessons: [did-you-go]
     practice: [more-past-questions]
   - id: present-perfect
-    title: Present perfect
+    title: Le passé relié à maintenant
     theme: past
     level: A2
     requires: [past-simple, irregular-verbs]
@@ -507,7 +507,7 @@ skills:
     lessons: [plans-with-going-to]
     practice: [more-going-to]
   - id: will
-    title: Will
+    title: Décider, promettre, prévoir
     theme: future
     level: A2
     requires: [present-simple]
@@ -717,7 +717,7 @@ skills:
     lessons: [in-your-diary]
     practice: [more-present-for-future]
   - id: zero-article
-    title: Quand ne pas mettre the
+    title: Avec ou sans the ?
     theme: nouns
     level: A2
     requires: [a-an-the, plurals]
