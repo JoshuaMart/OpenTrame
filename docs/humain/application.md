@@ -98,7 +98,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 | **Par exercice** | La grammaire, parler, reconnaître les sons, écouter, lire, ou les problèmes d’échecs |
 | **Par sujet** | Le présent, les adverbes, la vie courante, la tactique… En anglais, les sujets de grammaire sont rangés ensemble |
 
-**« Grammaire »** mélange huit exercices sur les règles déjà vues, en commençant par les moins sûres. Une règle a parfois peu de phrases : les mêmes reviennent alors plus vite.
+**« Grammaire »** mélange huit exercices sur les règles déjà vues, en commençant par les moins sûres. Chaque règle a au moins sept exercices, dont quatre phrases gardées pour l’entraînement et les révisions. À force de s’entraîner sur une seule règle, les mêmes phrases finissent par revenir.
 Dans un sujet, on voit ce que l’on connaît déjà et ce qui reste à découvrir. On peut :
 
 - **s’entraîner sur tout le sujet,** environ huit exercices, avec des phrases nouvelles quand la règle est apprise ;

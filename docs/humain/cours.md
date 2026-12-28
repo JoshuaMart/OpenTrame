@@ -72,7 +72,7 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 
 Ces nombres ne comptent pas les deux phrases à dire qui terminent chaque leçon d’anglais sur une règle ou des mots : 180 en tout.
 
-**Pour les révisions**, l’anglais a aussi 132 phrases d’entraînement, sur les 33 règles et listes de mots qui avaient le moins d’exercices. Elles arrivent les jours suivants, une fois la règle apprise. Elles n’allongent pas le parcours.
+**Pour les révisions**, l’anglais a aussi 268 phrases d’entraînement : quatre pour chacune des 59 règles de grammaire, et quatre pour huit listes de mots. Elles arrivent les jours suivants, une fois la règle apprise. Elles n’allongent pas le parcours.
 
 ## Vérifier un cours
 

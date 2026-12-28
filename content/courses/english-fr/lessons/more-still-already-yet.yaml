@@ -1,0 +1,63 @@
+schema: 1
+id: more-still-already-yet
+title: "Still, already, yet"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: still-at-work
+    type: gap-choice
+    before: "It’s nine in the evening, and Ben is"
+    after: "at work."
+    translation: "Il est neuf heures du soir, et Ben est encore au travail."
+    options:
+      - text: "yet"
+        feedback: "Yet va avec une négation ou une question. Ben n’est pas encore rentré chez lui : still."
+      - text: "still"
+        correct: true
+        feedback: "Il y était avant, et il y est à cette heure-ci : still."
+      - text: "always"
+        feedback: "Always, ce serait « tout le temps ». Ben n’est pas encore parti : still."
+
+  - id: not-had-dinner-yet
+    type: gap-choice
+    before: "We"
+    after: "."
+    translation: "Nous n’avons pas encore dîné."
+    options:
+      - text: "haven’t had dinner yet"
+        correct: true
+        feedback: "« Pas encore », c’est not… yet, avec yet à la fin."
+      - text: "haven’t had dinner already"
+        feedback: "Already, c’est « déjà ». Pour « pas encore » : we haven’t had dinner yet."
+      - text: "haven’t yet dinner"
+        feedback: "Il manque had : we haven’t had dinner yet."
+
+  - id: already-here
+    type: gap-choice
+    before: "She"
+    after: "here."
+    translation: "Elle est déjà là."
+    options:
+      - text: "is yet"
+        feedback: "Yet va avec une négation ou une question. Vous affirmez qu’elle est là : she is already here."
+      - text: "has already"
+        feedback: "« Est », c’est is, pas has : she is already here."
+      - text: "is already"
+        correct: true
+        feedback: "Avec be, already vient juste après."
+
+  - id: always-calls-me
+    type: gap-choice
+    before: "My sister"
+    after: "calls me on my birthday. She never forgets."
+    translation: "Ma sœur m’appelle toujours pour mon anniversaire. Elle n’oublie jamais."
+    options:
+      - text: "still"
+        feedback: "Still, ce serait « encore maintenant ». Elle appelle à chaque anniversaire : always."
+      - text: "always"
+        correct: true
+        feedback: "À chaque fois, donc always."
+      - text: "already"
+        feedback: "Already, c’est « déjà ». À chaque fois, c’est always."

@@ -773,6 +773,7 @@ skills:
     level: B1
     requires: [present-perfect]
     lessons: [since-or-for, how-long-ago]
+    practice: [more-since-for-ago]
   - id: present-perfect-continuous
     title: Have been + -ing
     theme: past
@@ -889,6 +890,7 @@ skills:
     level: B1
     requires: [present-perfect]
     lessons: [still-or-always, already-or-yet]
+    practice: [more-still-already-yet]
   - id: probably-not
     title: Probably et definitely avec une négation
     theme: adverbs

@@ -1,0 +1,63 @@
+schema: 1
+id: more-since-for-ago
+title: "Since, for, ago"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: not-slept-for-two-days
+    type: gap-choice
+    before: "I haven’t slept"
+    after: "two days."
+    translation: "Je n’ai pas dormi depuis deux jours."
+    options:
+      - text: "since"
+        feedback: "Since attend un début, comme since Sunday. Two days, c’est une durée : for two days."
+      - text: "for"
+        correct: true
+        feedback: "Deux jours, c’est une durée : for."
+      - text: "ago"
+        feedback: "Ago se met après la durée, et dit quand une chose est arrivée. Ici, cela dure : for two days."
+
+  - id: here-since-eight
+    type: gap-choice
+    before: "We have been here"
+    after: "eight o’clock this morning."
+    translation: "Nous sommes ici depuis huit heures ce matin."
+    options:
+      - text: "for"
+        feedback: "« Depuis huit heures » a deux sens en français. Ici, c’est l’heure du début : since. For eight hours, ce serait la durée."
+      - text: "during"
+        feedback: "During, c’est « pendant » : during the morning. Pour dire quand cela a commencé : since."
+      - text: "since"
+        correct: true
+        feedback: "Huit heures ce matin, c’est le début : since."
+
+  - id: married-six-months-ago
+    type: gap-choice
+    before: "They got married"
+    after: "."
+    translation: "Ils se sont mariés il y a six mois."
+    options:
+      - text: "six months ago"
+        correct: true
+        feedback: "La durée d’abord, ago ensuite."
+      - text: "there is six months"
+        feedback: "There is, c’est « il y a » pour une chose qui existe. Pour une durée passée : six months ago."
+      - text: "ago six months"
+        feedback: "Ago se met après la durée : six months ago."
+
+  - id: sold-their-house
+    type: gap-choice
+    before: "They"
+    after: "their house two years ago."
+    translation: "Ils ont vendu leur maison il y a deux ans."
+    options:
+      - text: "have sold"
+        feedback: "Two years ago dit quand c’est arrivé. Dans ce cas, pas de have : they sold."
+      - text: "sold"
+        correct: true
+        feedback: "Ago dit quand c’est arrivé, donc le prétérit : sell devient sold."
+      - text: "sell"
+        feedback: "Sell est au présent. Il y a deux ans, c’est passé : they sold."
