@@ -42,6 +42,9 @@ const find = (content: CourseContent, lessonId: string, stepId: string) => {
   return step && chapter ? { step, staging: stagingOf(content, chapter, lessonId, stepId) } : null
 }
 
+/** A face of the story, by its name or its key. */
+export const faceOf = (content: CourseContent, who: string) => castOf(content, who)
+
 /** How the course is presented to someone new, with a real exercise as the picture. */
 export function tourOf(content: CourseContent): { title: string; text: string; step: Step; staging: Staging } | null {
   const tour = storyOf(content)?.tour

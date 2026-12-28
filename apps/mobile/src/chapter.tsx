@@ -102,7 +102,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
           <li className="review">
             <div className="step">
               <b>{conversation.title}</b>
-              <small>Conversation à voix haute, facultative</small>
+              <small>Conversation libre avec une IA, facultative</small>
             </div>
             <div className="detail"><a className="secondary" href={`#talk/${courseId}/${chapter.id}`}>Ouvrir la conversation</a></div>
           </li>

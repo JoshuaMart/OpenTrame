@@ -5,28 +5,28 @@ import { contentOf, go, type AppState } from './app.ts'
 import { CoachProblem } from './coach.ts'
 import { CONVERSATIONS, type Scene } from './conversations.ts'
 import { mic } from './mic.ts'
-import { partnerWith, TURNS, type Correction, type Line } from './partner.ts'
+import { partnerWith, turnsOf, type Correction, type Line } from './partner.ts'
 import { Facts, KeyForm } from './pronunciation.tsx'
 import { Home, Title, usePlace } from './screens.tsx'
 import { useSpeech } from './speech.ts'
-import { episodeOf, stagingOf, type Episode } from './staging.ts'
+import { episodeOf, faceOf, stagingOf, type Episode } from './staging.ts'
 
 export const conversationOf = ({ course }: CourseContent, chapter: Chapter): Scene | undefined => CONVERSATIONS[course.id]?.[chapter.id]
 
-/** Address: `talk/<course>/<skill>`, any skill of the chapter. Nothing said here is saved, nor changes what is known. */
+/** Address: `talk/<course>/<skill>`, any skill of the chapter, then `/scenes` when it was opened from the list of scenes. Nothing said here is saved, nor changes what is known. */
 export function Conversation({ route, app }: { route: string; app: AppState }) {
-  const [courseId = '', skillId = ''] = route.split('/')
+  const [courseId = '', skillId = '', from] = route.split('/')
   const content = contentOf(courseId)
   const chapter = content && chapterOf(content, skillId)
   const scene = content && chapter && conversationOf(content, chapter)
-  usePlace(content && chapter ? episodeOf(content, chapter).place : null)
+  usePlace(scene?.place ?? null)
   const speech = useSpeech(content?.course.targetLanguage)
   const [mode, setMode] = useState<'intro' | 'key' | 'talk' | 'replay'>('intro')
   const [lines, setLines] = useState<Line[] | null>(null)
   const [done, setDone] = useState<string[]>([])
   if (!content || !chapter || !scene) return <Home app={app} />
-  const episode = episodeOf(content, chapter)
-  const back = `chapter/${courseId}/${chapter.id}`
+  const episode = { ...episodeOf(content, chapter), place: scene.place, look: faceOf(content, scene.who) }
+  const back = from === 'scenes' ? `scenes/${courseId}` : `chapter/${courseId}/${chapter.id}`
   const quit = <div className="bar"><a className="back" href={`#${back}`}><Icon name="close" />Quitter</a></div>
 
   if (mode === 'replay') {
@@ -70,8 +70,7 @@ export function Conversation({ route, app }: { route: string; app: AppState }) {
   return (
     <main className="page doing offer">
       {quit}
-      <Stage small place={episode.place} look={episode.look} />
-      <p className="ep">Épisode {episode.number} · {episode.title}</p>
+      <Stage fit place={episode.place} look={episode.look} />
       <Title key="intro">{scene.title}</Title>
       <p>{scene.text}</p>
       <Aims scene={scene} done={[]} />
@@ -109,12 +108,28 @@ const wordsOf = (content: CourseContent, chapter: Chapter) =>
     .flatMap((id) => content.lessons.find((l) => l.id === id)!.steps)
     .flatMap((s) => (s.type === 'words' ? s.words.map((w) => w.text) : []))
 
+const MET = 60
+/** Sentences of the scenes and of the rules, up to this chapter. The latest ones, which are the closest to the scene. */
+const knownIn = (content: CourseContent, chapter: Chapter) => {
+  const path = chaptersOf(content)
+  const steps = path
+    .slice(0, path.findIndex((c) => c.id === chapter.id) + 1)
+    .flatMap((c) => c.skills)
+    .flatMap((id) => content.course.skills.find((s) => s.id === id)!.lessons)
+    .flatMap((id) => content.lessons.find((l) => l.id === id)!.steps)
+  const met = steps.flatMap((s) =>
+    s.type === 'dialogue' ? s.lines.map((l) => (l.kind === 'said' ? l.text : l.options.find((o) => o.correct)!.text))
+    : s.type === 'explanation' ? (s.examples ?? []).map((e) => e.text)
+    : [])
+  return [...new Set(met)].slice(-MET)
+}
+
 /** One turn at a time: they speak, the learner holds the button and answers. */
 function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Scene; content: CourseContent; chapter: Chapter; voiceKey: string; episode: Episode; onEnd: (lines: Line[], done: string[]) => void }) {
   const lang = content.course.targetLanguage
   const speech = useContext(SpeechContext)
   const partner = useMemo(() => partnerWith(voiceKey), [voiceKey])
-  const brief = useMemo(() => ({ scene, level: chapter.level ?? 'A1', words: wordsOf(content, chapter) }), [scene, content, chapter.id])
+  const brief = useMemo(() => ({ scene, level: chapter.level ?? 'A1', words: wordsOf(content, chapter), known: knownIn(content, chapter) }), [scene, content, chapter.id])
   const [lines, setLines] = useState<Line[]>([{ who: 'them', text: scene.opening.text, translation: scene.opening.translation }])
   const [idea, setIdea] = useState(scene.opening.idea)
   const [done, setDone] = useState<string[]>([])
@@ -123,7 +138,8 @@ function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Sc
   const [thinking, setThinking] = useState(false)
   const [problem, setProblem] = useState('')
   const [blocked, setBlocked] = useState(false)
-  const [help, setHelp] = useState({ translated: false, idea: false })
+  const unhelped = { translated: false, idea: Boolean(scene.guided) }
+  const [help, setHelp] = useState(unhelped)
   /** What was said and not answered yet: after a failure, it is sent again without speaking again. */
   const waiting = useRef<Take | null>(null)
   const asking = useRef<AbortController | null>(null)
@@ -145,7 +161,7 @@ function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Sc
     setProblem('')
     setThinking(true)
     try {
-      const last = turns + 1 >= TURNS
+      const last = turns + 1 >= turnsOf(scene)
       const reply = await partner.answer(brief, lines, done, last, await take.sound(), mine.signal)
       if (mine.signal.aborted) return
       take.forget()
@@ -154,7 +170,7 @@ function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Sc
         setLines([...lines, { who: 'me', text: reply.heard }, { who: 'them', text: reply.text, translation: reply.translation }])
         setIdea(reply.idea)
         setDone(reply.done)
-        setHelp({ translated: false, idea: false })
+        setHelp(unhelped)
         setOver(last || reply.done.length === scene.aims.length)
       } else setMessage('On n’a rien compris. Parlez un peu plus près du téléphone.')
     } catch (e) {
@@ -197,7 +213,7 @@ function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Sc
   return (
     <>
       <div className="hidden"><Title>{scene.title}</Title></div>
-      <Stage small place={episode.place} look={episode.look} mood={over ? 'grin' : thinking ? 'smile' : 'talk'} bubble={{ text: them.text, lang, action: <Listen text={them.text} lang={lang} brief /> }} />
+      <Stage fit place={episode.place} look={episode.look} mood={over ? 'grin' : thinking ? 'smile' : 'talk'} bubble={{ text: them.text, lang, action: <Listen text={them.text} lang={lang} brief /> }} />
       {help.translated && <p className="muted">{them.translation}</p>}
       {me && <p className="muted fine">Vous avez dit : «{'\u00a0'}<span lang={lang}>{me.text}</span>{'\u00a0'}»</p>}
       <Aims scene={scene} done={done} />
@@ -311,7 +327,7 @@ function Review({ lines, done, scene, content, chapter, app, voiceKey, episode, 
           </ol>
         </details>
         <div className="stack">
-          <a className="primary" href={`#${back}`}>Revenir à l’épisode</a>
+          <a className="primary" href={`#${back}`}>{back.startsWith('scenes/') ? 'Choisir une autre conversation' : 'Revenir à l’épisode'}</a>
           <button type="button" className="secondary" onClick={onAgain}>Recommencer la conversation</button>
         </div>
       </div>

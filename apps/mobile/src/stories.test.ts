@@ -46,8 +46,9 @@ for (const [id, story] of Object.entries(STORIES))
       }
     }
 
-    for (const [chapter, scene] of Object.entries(CONVERSATIONS[id] ?? {})) {
-      assert.ok(chapters.includes(chapter), `no chapter for the conversation ${chapter}`)
+    if (CONVERSATIONS[id]) assert.deepEqual(Object.keys(CONVERSATIONS[id]).toSorted(), chapters.toSorted(), 'one conversation per chapter')
+    for (const scene of Object.values(CONVERSATIONS[id] ?? {})) {
+      assert.ok(story.cast[scene.who], `no face for ${scene.who}`)
       assert.ok(dialogues.some((d) => d.key === scene.replay), `« ${scene.replay} » is not a dialogue`)
     }
 

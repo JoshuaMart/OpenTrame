@@ -18,7 +18,7 @@
 |---|---|
 | Éditeur web | Le format des cours doit d’abord être éprouvé avec de vraies leçons |
 | Profils et professeurs | Ils n’ont de sens qu’avec des contributeurs |
-| IA, sauf la [correction de la prononciation](./anglais#se-faire-corriger) et une [conversation](./ia#la-conversation) à l’essai, en option | Le parcours doit déjà être bon sans elle |
+| IA, sauf la [correction de la prononciation](./anglais#se-faire-corriger) et la [conversation](./ia#la-conversation), en option | Le parcours doit déjà être bon sans elle |
 | Comptes et synchronisation | Inutiles pour un seul téléphone |
 | Abonnement | Seulement quand des gens utilisent l’application |
 

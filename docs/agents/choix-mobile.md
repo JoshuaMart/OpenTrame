@@ -195,21 +195,23 @@ Testé dans Chrome avec une fausse réponse d’OpenAI. Installé le 27 décembr
 
 ### La conversation
 
-P75, à l’essai sur `first-cafe`. Adresse : `#talk/<cours>/<notion>`.
+P75, puis P80 : une par épisode d’anglais. Adresse : `#talk/<cours>/<notion>`, avec `/scenes` à la fin quand on vient de « S’entraîner ».
 
 | Fichier | Rôle |
 |---|---|
-| `apps/mobile/src/conversations.ts` | La scène : rôle de l’IA, première réplique, objectifs, dialogue de repli. Un test vérifie le chapitre et le dialogue |
+| `apps/mobile/src/conversations.ts` | Les scènes : personnage, lieu, rôle de l’IA, première réplique, objectifs, nombre de réponses, dialogue de repli. Un test vérifie qu’il y en a une par chapitre, son visage et son dialogue |
 | `apps/mobile/src/partner.ts` | Les deux questions à OpenAI et la lecture des réponses. Testé |
 | `apps/mobile/src/conversation.tsx` | Présentation, conversation, bilan |
 
 - **Une question par tour :** le son, plus le texte de ce qui précède. La réponse donne `heard`, `reply`, `translation`, `idea` et `done`. Même modèle et même effort que la correction. Les anciens sons ne repartent pas.
-- **L’application décide de la fin**, pas le modèle : tous les objectifs atteints, ou `TURNS` réponses. Un objectif atteint le reste.
+- **L’application décide de la fin**, pas le modèle : tous les objectifs atteints, ou le nombre de réponses de la scène (`turnsOf` : dix, ou `turns`). Un objectif atteint le reste.
 - `heard` vide : ni réplique, ni objectif, ni tour compté. Un silence n’est même pas envoyé.
 - Après une panne, le même son repart avec « Envoyer de nouveau ».
 - **Le bilan** est une deuxième question, sans son. Une correction n’est gardée que si la phrase a vraiment été dite, si elle change quelque chose et si l’IA est `sure`. Pas d’explication de règle (P25) : un lien vers une leçon déjà passée dans le parcours.
 - La première réplique est écrite dans l’application : pas d’attente ni de coût pour commencer.
 - Les prix et le lieu de la scène viennent des leçons de l’épisode : les vérifier avant d’en écrire une autre.
+- **Le niveau :** l’IA reçoit `known`, les 60 dernières phrases des dialogues et des exemples jusqu’à cet épisode, en plus des mots de l’épisode.
+- `guided` montre « Une idée » d’office : seulement à l’épisode 1.
 - Rien n’est enregistré, donc l’épisode ne montre pas si la conversation a été faite.
 
 Testé dans Chrome avec un faux micro et de fausses réponses : fin normale, silence, phrase non comprise, panne, crédit épuisé, correction inventée. **Non vérifié :** une vraie réponse d’OpenAI, l’attente, le prix d’une conversation, la qualité des répliques et des corrections.

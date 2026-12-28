@@ -83,6 +83,7 @@ const english: Story = {
     'flat-by-phone/visit-day': { skin: 3, hair: 'bob', colour: 'grey', shirt: CORAL, glasses: true },
     'flat-by-phone/any-pets': { skin: 3, hair: 'bob', colour: 'grey', shirt: CORAL, glasses: true },
     'visit-a-flat/flat-to-rent': { skin: 3, hair: 'bob', colour: 'grey', shirt: CORAL, glasses: true },
+    'other-flat': { skin: 4, hair: 'bald', colour: 'grey', shirt: BLUE, beard: true },
     'queue-at-the-chemists/man-ill': { skin: 4, hair: 'short', colour: 'black', shirt: VIOLET },
     'queue-at-the-chemists/how-many-tablets': { skin: 2, hair: 'bun', colour: 'brown', shirt: WHITE },
     'queue-at-the-chemists/daughter-today': { skin: 0, hair: 'long', colour: 'blond', shirt: GREEN },

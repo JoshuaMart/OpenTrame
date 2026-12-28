@@ -1,6 +1,6 @@
 # IA
 
-L’IA améliore l’expérience, mais on doit pouvoir apprendre sans elle. Deux fonctions existent, désactivées au départ : [corriger la prononciation](./anglais#se-faire-corriger) et [converser](#la-conversation), à l’essai sur un seul épisode.
+L’IA améliore l’expérience, mais on doit pouvoir apprendre sans elle. Deux fonctions existent, désactivées au départ : [corriger la prononciation](./anglais#se-faire-corriger) et [converser](#la-conversation), à la fin de chaque épisode d’anglais.
 
 ## Ce qu’elle apporte
 
@@ -15,20 +15,23 @@ Elle ne publie jamais un cours seule. **Proposé :** elle s’appuie sur les cou
 
 ## La conversation
 
-**À l’essai** sur l’épisode « Le café du coin ». À la fin de l’épisode, on parle avec le serveur, qui répond à ce que l’on dit vraiment.
+**Proposé**, à la demande du mainteneur après un premier essai au « café du coin ». Chaque épisode d’anglais a sa conversation : on parle avec Emma, Kenji ou un marchand, qui répond à ce que l’on dit vraiment. On peut jouer Camille, ou parler de sa vraie vie.
 
-1. L’écran donne trois choses à faire : commander, demander ce qu’est un gâteau, demander un prix. Elles se cochent en route.
-2. Le serveur parle. On maintient le bouton, on répond, et il réagit. « Traduire » donne sa phrase en français. « Une idée » propose quoi dire.
-3. La conversation finit quand tout est fait, ou après dix réponses. On peut l’arrêter avant.
+1. L’écran donne trois choses à faire, par exemple commander, demander ce qu’est un gâteau et demander un prix. Elles se cochent en route.
+2. L’autre personne parle. On maintient le bouton, on répond, et elle réagit. « Traduire » donne sa phrase en français. « Une idée » propose quoi dire.
+3. La conversation finit quand tout est fait, ou après dix réponses. Six dans les six premiers épisodes. On peut l’arrêter avant.
 4. Le bilan montre **trois phrases au plus à mieux dire**, avec un lien vers la leçon qui explique la règle.
 
-- **Le serveur ne corrige jamais pendant la conversation.** On s’exerce d’abord à se faire comprendre.
+**Où la trouver :** après une leçon avec un dialogue, en bas de chaque épisode, et dans « S’entraîner », « Conversation ».
+
+- **L’IA reste à votre niveau.** Elle reçoit les phrases déjà vues dans le parcours, et doit parler aussi simplement.
+- **Personne ne vous corrige pendant la conversation.** On s’exerce d’abord à se faire comprendre.
 - **Rien ne change dans la progression**, et la conversation n’est pas gardée.
 - **L’IA peut se tromper**, ou mal entendre. Le bilan le dit.
 - **Sans clé,** on rejoue à voix haute une scène de l’épisode, déjà écrite.
 - **Prix :** pas encore mesuré. Il est payé à OpenAI.
 
-**Ensuite, si l’essai est bon :** une conversation à la fin de chaque épisode de situation, puis une conversation libre dans « S’entraîner ».
+**Ensuite :** une conversation libre, sans épisode ni objectif, dans « S’entraîner ».
 
 ## Les dialogues sur son métier
 
