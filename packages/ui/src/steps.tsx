@@ -263,7 +263,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
  * The same scene, said this time: the other person speaks, the learner answers from memory, then sees the reply.
  * Nothing is saved: the dialogue is already done. « Je ne peux pas parler maintenant » leaves the scene.
  */
-function Replay({ step: { lines }, lang, nextLabel, staging, onNext }: Pick<StepProps<StepOf<'dialogue'>>, 'step' | 'lang' | 'nextLabel' | 'onNext'> & { staging: Staging }) {
+export function Replay({ step: { lines }, lang, nextLabel, staging, onNext }: Pick<StepProps<StepOf<'dialogue'>>, 'step' | 'lang' | 'nextLabel' | 'onNext'> & { staging: Staging }) {
   const speech = useContext(SpeechContext)
   const replies = lines.flatMap((l, i) => (l.kind === 'reply' ? [{ ...l, i }] : []))
   const [turn, setTurn] = useState(0)
