@@ -37,6 +37,7 @@ Une information a une seule place. Les autres pages font un lien.
 | Calcul du point de départ | [Modèle de progression](./progression#evaluation-de-depart) |
 | Test de niveau et lacunes en anglais (proposé) | [Niveau et lacunes](./niveau-et-lacunes) |
 | Creux des cours, par utilité, et exercice de parole | [Audit des cours](./audit-cours) |
+| Comment les vrais cours d’anglais sont construits, nouvel ordre proposé | [Recherche anglais](./recherche-anglais) |
 | Notation, exercices, banque de problèmes, moteur | [Échecs](./echecs) |
 | Pourquoi 0 à 800 et des problèmes adaptés | [Recherche échecs](./recherche-echecs) |
 | Scènes, traits, couleurs, géométrie | [Design et tracé](./design-trace) |

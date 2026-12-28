@@ -59,6 +59,7 @@ const agents = [
       { text: 'Échecs', link: '/agents/echecs' },
       { text: 'Design et tracé', link: '/agents/design-trace' },
       { text: 'Recherche UI/UX', link: '/agents/recherche-ui-ux' },
+      { text: 'Recherche anglais', link: '/agents/recherche-anglais' },
       { text: 'Recherche échecs', link: '/agents/recherche-echecs' },
     ],
   },
