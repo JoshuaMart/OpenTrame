@@ -190,6 +190,14 @@ export const Steps = ({ steps, now }: { steps: ChapterStep[]; now?: string | und
   </span>
 )
 
+/** Where one is in what is being done: a part for each thing to answer, and the one being answered. */
+export const Track = ({ at, total }: { at: number; total: number }) =>
+  total > 16 ? (
+    <progress className="session" max={total} value={at} aria-hidden="true" />
+  ) : (
+    <span className="track" aria-hidden="true">{Array.from({ length: total }, (_, i) => <i key={i} className={i < at ? 'done' : i === at ? 'current' : undefined} />)}</span>
+  )
+
 /** The scene that is waiting: the next dialogue of the episode, or its first image. */
 function waiting(content: CourseContent, app: AppState, chapter: Chapter) {
   const { steps } = chapterSummary(content, app, chapter)

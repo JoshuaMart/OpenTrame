@@ -31,7 +31,12 @@ export interface StepProps<T extends Step = Step> {
   /** Called at each try. The first one is the one that counts. */
   onAnswer: (answer: Answer) => void
   onNext: () => void
+  /** Called when a part begins, from 0: a reply of a dialogue, a question on a text. */
+  onPart?: ((part: number) => void) | undefined
 }
+
+/** How many parts of a step are shown one after the other. */
+export const partsOf = (step: Step) => (step.type === 'dialogue' ? step.lines.filter((l) => l.kind === 'reply').length : step.type === 'reading' ? step.questions.length : 1)
 
 /** Moves the screen reader and the scroll to the result, and plays its sound. `quiet`: it is not an answer of the learner. */
 export function Verdict({ mark, neutral = false, title, staging, quiet = false, action, children }: { mark?: '✓' | '✕'; /** Neither right nor wrong. */ neutral?: boolean; title: string; staging?: Staging | undefined; quiet?: boolean; action: ReactNode; children: ReactNode }) {
@@ -143,7 +148,7 @@ function GapChoice({ step, lang, nextLabel, exam, staging, onAnswer, onNext }: S
 }
 
 /** A scene: one line at a time, and the other person reacts to what the learner says. */
-function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNext }: StepProps<StepOf<'dialogue'>>) {
+function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNext, onPart }: StepProps<StepOf<'dialogue'>>) {
   const { lines } = step
   const nextReply = (from: number) => lines.findIndex((l, i) => i >= from && l.kind === 'reply')
   const [at, setAt] = useState(() => nextReply(0))
@@ -161,6 +166,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
       scrollTo(0, 0)
     }
     first.current = false
+    onPart?.(lines.slice(0, at).filter((l) => l.kind === 'reply').length)
   }, [at])
 
   if (replay) return <Replay step={step} lang={lang} nextLabel={nextLabel} staging={staging} onNext={onNext} />
@@ -184,7 +190,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
 
   return (
     <>
-      <Stage place={staging.place} look={staging.lookOf(speaker)} mood={mood} bubble={words ? { name: speaker, text: words, lang, action: <Listen text={words} lang={lang} brief /> } : null} />
+      <Stage fit place={staging.place} look={staging.lookOf(speaker)} mood={mood} bubble={words ? { name: speaker, text: words, lang, action: <Listen text={words} lang={lang} brief /> } : null} />
       {shown.length > 0 && (
         <details className="transcript">
           <summary>Relire et traduire<Icon name="down" /></summary>
@@ -263,7 +269,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
  * The same scene, said this time: the other person speaks, the learner answers from memory, then sees the reply.
  * Nothing is saved: the dialogue is already done. « Je ne peux pas parler maintenant » leaves the scene.
  */
-export function Replay({ step: { lines }, lang, nextLabel, staging, onNext }: Pick<StepProps<StepOf<'dialogue'>>, 'step' | 'lang' | 'nextLabel' | 'onNext'> & { staging: Staging }) {
+export function Replay({ step: { lines }, lang, nextLabel, staging, onNext, onPart }: Pick<StepProps<StepOf<'dialogue'>>, 'step' | 'lang' | 'nextLabel' | 'onNext' | 'onPart'> & { staging: Staging }) {
   const speech = useContext(SpeechContext)
   const replies = lines.flatMap((l, i) => (l.kind === 'reply' ? [{ ...l, i }] : []))
   const [turn, setTurn] = useState(0)
@@ -272,6 +278,7 @@ export function Replay({ step: { lines }, lang, nextLabel, staging, onNext }: Pi
   const heard = lines.slice(turn ? replies[turn - 1]!.i + 1 : 0, reply.i).flatMap((l) => (l.kind === 'said' ? [l] : []))
   const speaker = (heard[0] ?? lines.find((l) => l.kind === 'said'))?.speaker ?? ''
   const words = heard.map((l) => l.text).join(' ')
+  useEffect(() => onPart?.(turn), [turn])
   useEffect(() => {
     scrollTo(0, 0)
     if (words) speech?.say(words).catch(console.error)
@@ -281,7 +288,7 @@ export function Replay({ step: { lines }, lang, nextLabel, staging, onNext }: Pi
   const isLast = turn === replies.length - 1
   return (
     <>
-      <Stage small place={staging.place} look={staging.lookOf(speaker)} mood="talk" bubble={words ? { name: speaker, text: words, lang, action: <Listen text={words} lang={lang} brief /> } : null} />
+      <Stage fit place={staging.place} look={staging.lookOf(speaker)} mood="talk" bubble={words ? { name: speaker, text: words, lang, action: <Listen text={words} lang={lang} brief /> } : null} />
       <Speaking
         key={turn}
         step={{ id: String(turn), type: 'speaking', text: reply.options.find((o) => o.correct)!.text, translation: reply.prompt, tip: '', recall: true }}

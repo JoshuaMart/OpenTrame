@@ -24,10 +24,10 @@ export interface Bubble {
 }
 
 /** A place, a character, and what they say. The drawing is decorative: the words are real text. */
-export function Stage({ place, look, mood = 'smile', bubble, small = false }: { place: Place; /** Null: nobody, as for an announcement. */ look: Look | null; mood?: Mood; bubble?: Bubble | null; small?: boolean }) {
+export function Stage({ place, look, mood = 'smile', bubble, small = false, fit = false }: { place: Place; /** Null: nobody, as for an announcement. */ look: Look | null; mood?: Mood; bubble?: Bubble | null; small?: boolean; /** Takes only the height that the rest of the screen leaves: what has to be answered stays in sight. */ fit?: boolean }) {
   const { wall, back, front } = SETS[place]
   return (
-    <div className={`stage${small ? ' small-stage' : ''}`} style={{ '--wall': wall } as CSSProperties}>
+    <div className={`stage${small ? ' small-stage' : ''}${fit ? ' fit-stage' : ''}`} style={{ '--wall': wall } as CSSProperties}>
       <svg className="art" viewBox="0 0 384 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         {back}
         <rect x="-600" y="-600" width="1600" height="1200" className="haze" />

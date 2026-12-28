@@ -7,7 +7,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Prêt | Pas encore |
 |---|---|
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
-| Test rapide, « Je connais déjà », choix des priorités | Conversation libre à voix haute : une première, guidée, est [à l’essai](./ia#la-conversation) |
+| Test rapide, « Je connais déjà », choix des priorités | Conversation à voix haute sans objectif : une version guidée existe [à chaque épisode](./ia#la-conversation) |
 | Présentation en cinq écrans, parcours, progression, liste des cours | Autres réglages (rappels, taille du texte) |
 | Leçons d’anglais et d’échecs, dialogues à compléter, vocabulaire | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
@@ -85,7 +85,8 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 - **« Progression » ne montre que ce que l’on a déjà vu.** Le reste est dans « Apprendre ». En haut, le niveau en cours, avec les mots, les écoutes, les lectures, les phrases dites, les conversations et les phrases déjà travaillés. Puis ce qu’il faut revoir, et le détail par situation.
 - **« Apprendre » garde une seule action principale**, visible sans défiler. Au-dessus, le cours entier. En dessous, le parcours.
 - **On change de cours à un seul endroit :** « Changer », en haut de l’écran. Un onglet de plus ferait doublon.
-- **La même position partout :** « Épisode 2 sur 8, leçon 4 sur 8 », sur l’écran, pendant la leçon et à la fin.
+- **La position dans le parcours** (« Épisode 2 sur 8, leçon 4 sur 8 ») est sur l’accueil et à la fin de la leçon. **Pendant la leçon, on voit seulement où l’on en est dans la leçon :** « 3 sur 6 », et une barre avec une case par chose à répondre. Chaque réplique d’un dialogue compte.
+- **Dans un dialogue, la question et les réponses sont visibles ensemble**, sans défiler. L’image prend la place qui reste.
 - Une raison n’est donnée que si la leçon proposée n’est pas simplement la suivante.
 
 ## S’entraîner
@@ -100,7 +101,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 
 **« Grammaire »** mélange huit exercices sur les règles déjà vues, en commençant par les moins sûres. Chaque règle a au moins sept exercices, dont quatre phrases gardées pour l’entraînement et les révisions. À force de s’entraîner sur une seule règle, les mêmes phrases finissent par revenir.
 
-**« Conversation »** liste les dialogues déjà terminés, par épisode. On en choisit un et on le rejoue à voix haute, de mémoire : l’autre personne parle, on répond, puis on voit la bonne réplique. C’est sans IA. Avec la [correction](./anglais#se-faire-corriger) activée, chaque réplique est écoutée comme dans une leçon. Rien ne compte dans la progression.
+**« Conversation »** réunit, par épisode, une [conversation libre avec une IA](./ia#la-conversation) et les dialogues déjà terminés. On choisit un dialogue et on le rejoue à voix haute, de mémoire : l’autre personne parle, on répond, puis on voit la bonne réplique. C’est sans IA. Avec la [correction](./anglais#se-faire-corriger) activée, chaque réplique est écoutée comme dans une leçon. Rien ne compte dans la progression.
 
 Dans un sujet, on voit ce que l’on connaît déjà et ce qui reste à découvrir. On peut :
 
@@ -118,12 +119,12 @@ Les thèmes prioritaires, qui changent l’ordre du parcours, sont dans les Rég
 
 | Cours | Étapes |
 |---|---|
-| Anglais | A1 (8 épisodes), A2 (11 épisodes), B1 (2 épisodes, en construction) |
+| Anglais | A1 (9 épisodes), A2 (9 épisodes), B1 (1 épisode, en construction) |
 | Échecs | Première partie (3 épisodes), Ne plus rien donner (5), Gagner du matériel (4), Finir la partie (4) |
 
 - **Chaque leçon d’anglais affiche son niveau.** Les épisodes vont du plus facile au plus difficile.
 - **Un épisode se termine par une révision** qui mélange ses notions. Le dernier d’un niveau se termine par la révision de tout le niveau, dix questions au plus.
-- **« Le café du coin » se termine aussi par une [conversation avec une IA](./ia#la-conversation)**, facultative et à l’essai.
+- **Chaque épisode d’anglais a aussi une [conversation avec une IA](./ia#la-conversation)**, facultative.
 - **Rien n’est bloqué.** On peut passer une révision : elle reste dans le parcours et revient plus tard.
 - **Finir les leçons A1 ne veut pas dire « avoir le niveau A1 ».** Il manque des leçons, et personne n’évalue votre prononciation. Aucun professeur n’a vérifié les niveaux. L’application le dit.
 

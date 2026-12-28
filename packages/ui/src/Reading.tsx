@@ -4,7 +4,7 @@ import { Next, Verdict, type StepProps } from './steps.tsx'
 import { PLAIN, Portrait } from './story.tsx'
 
 /** A message, an e-mail or a notice, then questions on it. The text stays, and the line that answers is marked. */
-export function Reading({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }: StepProps<StepOf<'reading'>>) {
+export function Reading({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext, onPart }: StepProps<StepOf<'reading'>>) {
   const { form, from, title, lines, questions } = step
   const [at, setAt] = useState(0)
   const [chosen, setChosen] = useState<string | null>(null)
@@ -15,6 +15,7 @@ export function Reading({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNe
   useEffect(() => {
     /* The button that was pressed is gone: move to the next question. The first one is under a text to read first. */
     if (at > 0) prompt.current?.focus()
+    onPart?.(at)
   }, [at])
 
   const question = questions[at]!

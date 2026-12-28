@@ -1,13 +1,13 @@
 import { checkpointOf, courseProgress } from '@opentrame/progress'
 import type { Lesson } from '@opentrame/schema'
-import { CoachContext, Icon, MicContext, SpeechContext, Stage, StateMark, StepView } from '@opentrame/ui'
+import { CoachContext, Icon, MicContext, partsOf, SpeechContext, Stage, StateMark, StepView } from '@opentrame/ui'
 import { useMemo, useRef, useState } from 'react'
 import { REPOSITORY, type AppState, type Session } from './app.ts'
 import { coachWith } from './coach.ts'
 import { conversationOf } from './conversation.tsx'
 import { mic } from './mic.ts'
 import { CoachOffer } from './pronunciation.tsx'
-import { chapterFor, chapterSummary, nameOf, stageName, Steps, Title, usePlace } from './screens.tsx'
+import { chapterFor, chapterSummary, nameOf, stageName, Steps, Title, Track, usePlace } from './screens.tsx'
 import { useSpeech } from './speech.ts'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
 import { HELD, heldOf, plural, whenIs } from './words.ts'
@@ -39,6 +39,8 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   const { content, parts } = session
   const { course, lessons } = content
   const [at, setAt] = useState(0)
+  /** Reply of the dialogue, or question on the text. */
+  const [part, setPart] = useState(0)
   /** Result of the first try of each exercise. */
   const [results, setResults] = useState<Record<string, boolean>>({})
   const places = parts.flatMap((part) => part.steps.map((s) => ({ ...s, part })))
@@ -55,8 +57,10 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   const id = `${lesson.id}/${step.id}`
   const isReview = place.part.type === 'review'
   const chapter = chapterFor(content, place.part)
-  const { level } = course.skills.find((s) => s.id === place.part.skillId)!
-  const { steps } = chapterSummary(content, app, chapter)
+  const parted = places.map((p) => partsOf(lessons.find((l) => l.id === p.lessonId)!.steps.find((s) => s.id === p.stepId)!))
+  const sum = (list: number[]) => list.reduce((a, b) => a + b, 0)
+  const here = sum(parted.slice(0, at)) + part
+  const total = sum(parted)
   const quit = <a className="back" href={`#${session.from}`}><Icon name="close" />Quitter</a>
   if (step.type === 'speaking' && course.targetLanguage === 'en' && mic && !app.voiceKey && !app.profile.coachOffered)
     return <main className="page doing offer"><div className="bar">{quit}</div><CoachOffer app={app} staging={stagingOf(content, chapter, lesson.id, step.id)} /></main>
@@ -67,12 +71,13 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
       <div className="bar">
         {quit}
         <span className="where">
-          <span className="hidden">Étape </span>{at + 1} sur {places.length}
+          <span className="hidden">Étape </span>{here + 1} sur {total}
           <About key={lesson.id} lesson={lesson} report={reportUrl(course.id, lesson.id, step.id)} />
         </span>
       </div>
-      <progress className="session" max={places.length} value={at} aria-hidden="true" />
-      {!onBoard && <p className="ep">{isReview ? (place.part.reason.kind === 'checkpoint' || place.part.reason.kind === 'training' ? nameOf(content, place.part) : 'Révision') : `Épisode ${episodeOf(content, chapter).number} · Leçon ${steps.findIndex((s) => s.lessonId === lesson.id) + 1} sur ${steps.length}${level ? ` · ${level}` : ''}`}</p>}
+      <Track at={here} total={total} />
+      {/* A lesson was chosen a moment ago: its episode and its number take room, and help nobody answer. A review says why it asks. */}
+      {!onBoard && isReview && step.type !== 'dialogue' && <p className="ep">{place.part.reason.kind === 'checkpoint' || place.part.reason.kind === 'training' ? nameOf(content, place.part) : 'Révision'}</p>}
       <div className={step.type === 'dialogue' || step.type === 'listening' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
       <MicContext value={mic}>
       <CoachContext value={coach}>
@@ -84,7 +89,8 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
           known={isReview && (step.type !== 'speaking' || app.attempts.some((a) => a.courseId === course.id && a.lessonId === lesson.id && a.stepId === step.id && a.correct))}
           staging={stagingOf(content, chapter, lesson.id, step.id)}
           nextLabel={at === places.length - 1 ? 'Terminer' : 'Continuer'}
-          onNext={() => setAt(at + 1)}
+          onPart={setPart}
+          onNext={() => { setAt(at + 1); setPart(0) }}
           onAnswer={(a) => {
             /* Read instead of heard, or only repeated: neither a success nor a mistake. */
             const silent = step.type === 'speaking' || ((step.type === 'listening' || step.type === 'sounds') && a.assisted)
@@ -114,8 +120,9 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
   const training = main.reason.kind === 'training'
   const chapter = chapterFor(content, main)
   const review = main.reason.kind === 'checkpoint' ? checkpointOf(content, app.attempts, chapter.id) : null
-  /* The episode is over: time to use it for real. */
-  const conversation = review && conversationOf(content, chapter)
+  /* A scene was just played, or the episode is over: time to use it for real. */
+  const played = main.type === 'lesson' && main.steps.some(({ lessonId, stepId }) => lessons.find((l) => l.id === lessonId)!.steps.find((s) => s.id === stepId)!.type === 'dialogue')
+  const conversation = review || played ? conversationOf(content, chapter) : undefined
   const progress = courseProgress(content, app.attempts)
   const skills = [...new Set(parts.map((p) => p.skillId))].map((id) => ({ ...course.skills.find((s) => s.id === id)!, ...progress.get(id)! }))
   const { done, line, steps } = chapterSummary(content, app, chapter)
@@ -152,13 +159,13 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
                 <small>{nameOf(content, following)}</small>
                 <Icon name="go" />
               </button>
-              {conversation && <a className="secondary" href={`#talk/${course.id}/${chapter.id}`}><Icon name="mic" />{conversation.title}</a>}
+              {conversation && <a className="secondary" href={`#talk/${course.id}/${chapter.id}`}><Icon name="talk" />{conversation.title}</a>}
               <a className="secondary" href="#">C’est tout pour aujourd’hui</a>
             </>
           ) : (
             <>
               <a className="primary" href="#">Revenir au parcours</a>
-              {conversation && <a className="secondary" href={`#talk/${course.id}/${chapter.id}`}><Icon name="mic" />{conversation.title}</a>}
+              {conversation && <a className="secondary" href={`#talk/${course.id}/${chapter.id}`}><Icon name="talk" />{conversation.title}</a>}
             </>
           )}
         </div>
