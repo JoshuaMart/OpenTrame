@@ -325,6 +325,11 @@ skills:
     theme: words
     level: A1
     lessons: [weather-and-months]
+  - id: words-free-time
+    title: Temps libre
+    theme: words
+    level: A1
+    lessons: [free-time]
   - id: words-people
     title: Décrire les gens
     theme: words
@@ -352,11 +357,17 @@ skills:
     level: A1
     requires: [words-first, words-family, possessives, possessive-s, words-numbers, plurals, adjectives, words-people]
     lessons: [kenjis-family, show-family-photos, say-who-is-who]
+  - id: likes
+    title: Dire ce que l’on aime
+    theme: situations
+    level: A1
+    requires: [words-free-time, questions-do, negation-do, short-answers, question-words]
+    lessons: [what-do-you-like, class-favourites, likes-aloud]
   - id: daily-life
     title: Raconter sa journée
     theme: situations
     level: A1
-    requires: [words-time, words-verbs, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors]
+    requires: [words-time, words-verbs, time-prepositions, frequency-adverbs, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors]
     lessons: [text-messages, voice-messages, talk-about-your-day, say-your-day]
   - id: find-a-flat
     title: Visiter un logement
@@ -380,7 +391,7 @@ skills:
     title: Demander son chemin, prendre le train
     theme: situations
     level: A1
-    requires: [words-town, questions-do, question-words, words-opinions, place-prepositions, time-prepositions, imperative]
+    requires: [words-town, questions-do, question-words, words-opinions, place-prepositions, imperative]
     lessons: [signs-in-town, ask-the-way, at-the-station, station-announcements, on-the-train, ask-on-the-road]
 
   # A2

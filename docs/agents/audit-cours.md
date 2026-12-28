@@ -31,7 +31,7 @@ Le niveau des notions n’a pas été revu : il demande un professeur.
 
 ### Marches trop hautes
 
-- L’épisode 1 demande d’épeler son nom sans avoir appris les lettres. `waiting-room` en explique cinq.
+- L’épisode 1 demande d’épeler son nom sans avoir appris les lettres. `waiting-room` en explique cinq. **Corrigé** (D48) : l’alphabet vient dans le premier épisode, `spell-it`.
 - *What do you do?* et *Do you have any pets?* viennent avant les leçons sur *do* et *any*. L’élève n’a qu’à les reconnaître, et une explication précède la première. Rien changé.
 - La gare de King’s Cross vendait un billet pour Cambridge, puis le train partait pour York. La suite racontée relie maintenant les deux voyages.
 

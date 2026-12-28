@@ -1,0 +1,81 @@
+schema: 1
+id: class-favourites
+title: Écouter les goûts des autres
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: love-or-dont
+    type: explanation
+    text: >-
+      Pour savoir si quelqu’un aime ou n’aime pas, guettez don’t et doesn’t, juste avant like. Et
+      quand vous entendez but, « mais », tendez l’oreille : la suite dit souvent le contraire.
+    examples:
+      - text: She likes music, but she doesn’t like dancing.
+        translation: Elle aime la musique, mais elle n’aime pas la danse.
+
+  - id: kenji-music
+    type: listening
+    context: Chacun parle maintenant devant toute la classe. Kenji commence.
+    speaker: Kenji
+    text: I love music, but I don’t play the guitar.
+    translation: J’adore la musique, mais je ne joue pas de guitare.
+    question: Que dit Kenji ?
+    options:
+      - text: Il joue de la guitare
+        feedback: "Il y a don’t devant play : il n’en joue pas. Il adore la musique, c’est tout."
+      - text: Il aime la musique, mais il ne joue pas de guitare
+        correct: true
+        feedback: Love d’abord, puis but et don’t play.
+      - text: Il n’aime pas la musique
+        feedback: "Don’t va avec play, pas avec la musique. Il a dit I love music."
+
+  - id: omar-reading
+    type: listening
+    context: C’est au tour d’Omar.
+    speaker: Omar
+    text: My brothers like football, but I like reading.
+    translation: Mes frères aiment le football, mais moi, j’aime la lecture.
+    question: Et Omar, qu’est-ce qu’il aime ?
+    options:
+      - text: La lecture
+        correct: true
+        feedback: "Le football, c’est pour ses frères. Après but, il parle de lui : I like reading."
+      - text: Le football
+        feedback: "Ce sont ses frères qui aiment le football. Lui, il dit I like reading, la lecture."
+      - text: La danse
+        feedback: "La danse, c’est dancing. Omar a dit reading, la lecture."
+
+  - id: daughter-swims
+    type: listening
+    context: La professeure parle de sa fille.
+    speaker: Professeure
+    text: My daughter loves swimming. She swims twice a week.
+    translation: Ma fille adore la natation. Elle nage deux fois par semaine.
+    question: Tous les combien sa fille nage-t-elle ?
+    options:
+      - text: Tous les jours
+        feedback: "Tous les jours, ce serait every day. Twice a week, c’est deux fois par semaine."
+      - text: Une fois par semaine
+        feedback: "Une fois, c’est once. Elle a dit twice : deux fois par semaine."
+      - text: Deux fois par semaine
+        correct: true
+        feedback: Twice, c’est « deux fois ».
+
+  - id: your-turn-dancing
+    type: listening
+    context: Elle se tourne vers vous.
+    speaker: Professeure
+    text: And you? Do you like dancing?
+    translation: Et vous ? Vous aimez danser ?
+    question: Que répondez-vous ?
+    reply: true
+    options:
+      - text: Yes, I am.
+        feedback: "La question commence par do, pas par are. Répondez yes, I do."
+      - text: Yes, I do.
+        correct: true
+        feedback: Do you, yes, I do.
+      - text: In my kitchen.
+        feedback: "C’est un lieu. On vous demande si vous aimez danser : yes, I do."

@@ -1,0 +1,91 @@
+schema: 1
+id: what-do-you-like
+title: Parler de ses goûts
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: like-love
+    type: explanation
+    text: >-
+      I like, c’est « j’aime bien », et I love, « j’adore ». Pour parler de vos goûts en général,
+      l’anglais ne met pas the : I like music, tout simplement.
+    examples:
+      - text: I love dancing.
+        translation: J’adore la danse.
+      - text: I don’t like football.
+        translation: Je n’aime pas le football.
+      - text: What do you like?
+        translation: Qu’est-ce que vous aimez ?
+
+  - id: love-music
+    type: gap-choice
+    context: Vous parlez de vos goûts, en général.
+    before: I love
+    after: "."
+    translation: J’adore la musique.
+    options:
+      - text: the music
+        feedback: "The parle d’une musique précise, celle du film par exemple. En général : I love music."
+      - text: music
+        correct: true
+        feedback: La musique en général, donc sans the.
+      - text: a music
+        feedback: "La musique ne se compte pas, donc pas de a : I love music."
+
+  - id: with-sofia
+    type: dialogue
+    context: Deuxième cours d’anglais, à Londres. Pour commencer, on se met par deux et on parle de ses goûts. Vous êtes avec Sofia.
+    lines:
+      - speaker: Sofia
+        text: Let me start! What do you like?
+        translation: Je commence ! Qu’est-ce que vous aimez ?
+      - prompt: Dites que vous aimez la musique et les films.
+        options:
+          - text: I like music and films.
+            correct: true
+            feedback: Vos goûts en général, donc sans the.
+          - text: I like the music and the films.
+            feedback: "En général, pas de the : I like music and films."
+          - text: I’m like music and films.
+            feedback: "Like est déjà le verbe. Avec I’m, vous dites que vous ressemblez à un film."
+      - speaker: Sofia
+        text: Me too! Do you play tennis?
+        translation: Moi aussi ! Vous jouez au tennis ?
+      - prompt: Dites que non, mais que vous aimez la natation.
+        options:
+          - text: No, I’m not, but I like swimming.
+            feedback: "La question commence par do, la réponse aussi : no, I don’t."
+          - text: No, I don’t, but I like swim.
+            feedback: "Swim, c’est « nager ». La natation, c’est swimming."
+          - text: No, I don’t, but I like swimming.
+            correct: true
+            feedback: Do dans la question, don’t dans la réponse.
+      - speaker: Sofia
+        text: Oh, nice! Where do you swim?
+        translation: Oh, super ! Où est-ce que vous nagez ?
+      - prompt: Répondez que c’est à Manchester, avec votre sœur.
+        options:
+          - text: Twice a week, with my sister.
+            feedback: "Twice a week répond à how often. Sofia demande où : in Manchester."
+          - text: In Manchester, with my sister.
+            correct: true
+            feedback: Where demande un lieu. In, puis la ville.
+          - text: Because I like it, with my sister.
+            feedback: "Because répond à why. Sofia demande où : in Manchester."
+      - speaker: Sofia
+        text: I don’t like sport, but I love dancing.
+        translation: Moi, je n’aime pas le sport, mais j’adore danser.
+      - prompt: Demandez-lui où elle danse.
+        options:
+          - text: Where you dance?
+            feedback: "Il manque do : where do you dance?"
+          - text: Where do you dance?
+            correct: true
+            feedback: Where, do, la personne, puis le verbe.
+          - text: Where are you dance?
+            feedback: "Avec un verbe comme dance, c’est do : where do you dance?"
+      - speaker: Sofia
+        text: In my kitchen!
+        translation: Dans ma cuisine !

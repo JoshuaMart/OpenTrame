@@ -78,7 +78,7 @@ Calculé avec `stagesOf`, pas lu dans `course.yaml`. 158 leçons : 76 en A1, 78 
 
 ## Le plan proposé
 
-Accepté par le mainteneur le 28 décembre 2026 (P63). **État :** lot 1 fait. Vérifié avec le code des chapitres sur une copie du cours : chaque règle passe avant ce qui en a besoin, sans déplacer une seule leçon d’une notion à l’autre.
+Accepté par le mainteneur le 28 décembre 2026 (P63). **État :** lots 1 et 2 faits. Vérifié avec le code des chapitres sur une copie du cours : chaque règle passe avant ce qui en a besoin, sans déplacer une seule leçon d’une notion à l’autre.
 
 | Épisode proposé | Leçons | Changement |
 |---|---|---|

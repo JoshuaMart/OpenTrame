@@ -1,0 +1,35 @@
+schema: 1
+id: likes-aloud
+title: Parler de ses goûts à voix haute
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-you-like
+    type: speaking
+    context: Vous voulez mieux connaître quelqu’un.
+    text: What do you like?
+    translation: Qu’est-ce que vous aimez ?
+    tip: Do you passe très vite, presque « d’you ». La voix appuie sur like.
+
+  - id: love-music-aloud
+    type: speaking
+    context: On vous retourne la question.
+    text: I love music and films.
+    translation: J’adore la musique et les films.
+    tip: Le o de love ressemble plus à un « a » bref qu’à un « o ». Et le v s’entend bien, à la fin.
+
+  - id: dont-like-football
+    type: speaking
+    context: On vous propose un match.
+    text: I don’t like football.
+    translation: Je n’aime pas le football.
+    tip: Le t de don’t s’entend à peine, mais la voix appuie sur don’t. C’est lui qui dit non.
+
+  - id: where-do-you-swim
+    type: speaking
+    context: Votre voisine adore la natation.
+    text: Where do you swim?
+    translation: Où est-ce que vous nagez ?
+    tip: Le i de swim est court et relâché, comme celui de live.

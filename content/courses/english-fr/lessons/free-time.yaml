@@ -1,0 +1,81 @@
+schema: 1
+id: free-time
+title: Le temps libre
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: hobbies
+    type: words
+    text: De quoi répondre quand on vous demande ce que vous aimez. Football et tennis, eux, ne changent pas.
+    words:
+      - text: music
+        translation: la musique
+      - text: cooking
+        translation: la cuisine
+        note: Cooking, c’est faire la cuisine. La pièce a un autre nom, que vous verrez plus tard.
+      - text: swimming
+        translation: la natation
+      - text: reading
+        translation: la lecture
+      - text: dancing
+        translation: la danse
+      - text: games
+        translation: les jeux
+
+  - id: free-time-verbs
+    type: words
+    text: Et les verbes qui vont avec.
+    words:
+      - text: play
+        translation: jouer
+      - text: watch
+        translation: regarder
+      - text: listen to
+        translation: écouter
+      - text: read
+        translation: lire
+      - text: go out
+        translation: sortir
+      - text: travel
+        translation: voyager
+
+  - id: play-football
+    type: explanation
+    text: >-
+      En français, on joue « au » football. En anglais, le sport vient juste après play, sans rien
+      au milieu. Pour un instrument, on ajoute en général the.
+    examples:
+      - text: They play tennis.
+        translation: Ils jouent au tennis.
+      - text: My sister plays the guitar.
+        translation: Ma sœur joue de la guitare.
+
+  - id: football-with-friends
+    type: gap-choice
+    before: I
+    after: with my brother.
+    translation: Je joue au football avec mon frère.
+    options:
+      - text: play at football
+        feedback: "Il n’y a rien entre play et le sport : I play football."
+      - text: play football
+        correct: true
+        feedback: Play, puis le sport, et c’est tout.
+      - text: play the football
+        feedback: "The va avec un instrument, pas avec un sport : I play football."
+
+  - id: music-in-the-car
+    type: gap-choice
+    before: We
+    after: music in the car.
+    translation: Nous écoutons de la musique dans la voiture.
+    options:
+      - text: listen
+        feedback: "Listen a besoin de to devant ce que l’on écoute : we listen to music."
+      - text: listen at
+        feedback: "Le petit mot de listen, c’est to : we listen to music."
+      - text: listen to
+        correct: true
+        feedback: Listen to, toujours ensemble devant ce que l’on écoute.
