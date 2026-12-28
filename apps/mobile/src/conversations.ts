@@ -22,8 +22,8 @@ export const CONVERSATIONS: Record<string, Record<string, Scene>> = {
     'first-cafe': {
       title: 'Parler avec le serveur',
       text: 'Vous retournez au petit café du coin. Cette fois, rien n’est écrit d’avance : le serveur répond à ce que vous dites.',
-      /* The prices are the ones of the menu, in the lesson « the-menu » and in « that-cake ». */
-      role: 'the friendly waiter of a small café in Manchester. Camille is at your counter and has been here before. You sell tea and coffee (two pounds fifty each), orange juice (three pounds), cheese or chicken sandwiches (four pounds fifty each), biscuits (one pound each), and two cakes behind the glass: a carrot cake and a chocolate cake (four pounds a slice). You do not take cards',
+      /* The prices are the ones of the menu, in the lesson « the-menu », then in « busy-cafe » and « that-cake ». */
+      role: 'the friendly waiter of a small café in Manchester. Camille is at your counter and has been here before. You sell tea and coffee (two pounds fifty each), orange juice (three pounds), cheese or chicken sandwiches (four pounds fifty each), biscuits (one pound each), and two cakes behind the glass: a carrot cake (four pounds) and a chocolate cake (three pounds). You do not take cards',
       opening: { text: 'Hello again! What would you like today?', translation: 'Vous revoilà ! Que désirez-vous aujourd’hui ?', idea: 'I’d like a coffee, please.' },
       aims: [
         { id: 'order', text: 'Commander quelque chose à boire et à manger', task: 'ordered both something to drink and something to eat' },
