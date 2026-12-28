@@ -36,7 +36,7 @@ Elle est calculée à partir du cours. Un contributeur n’a donc rien à dessin
 
 Dans l’ordre d’importance :
 
-1. **La progression :** elle n’existe que sur ce téléphone, donc la sauvegarde vient en premier.
+1. **La progression :** elle n’est sur aucun compte OpenTrame, donc la sauvegarde vient en premier. Android peut aussi en garder une copie dans le compte Google du téléphone, si la sauvegarde y est activée.
 2. **Apprentissage :** les thèmes prioritaires.
 3. **À propos :** la présentation, le projet et la note sur l’IA.
 4. **Remettre à zéro :** en dernier et discret, avec une confirmation.

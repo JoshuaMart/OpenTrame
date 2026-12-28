@@ -73,6 +73,13 @@ Avis du mainteneur, sans chiffres transmis : TalkBack et texte agrandi, « tout 
 
 **Essai 3 (SQLite), même téléphone, avec `apps/mobile` :** réussi après une correction. La progression reste après un arrêt forcé et après une mise à jour. Le redémarrage complet du téléphone n’a pas été essayé.
 
+**Réinstallation, 28 décembre 2026, même téléphone (P67).** Application supprimée puis réinstallée : « Votre progression n’a pas pu être lue », écran vide.
+
+- **Cause :** à l’installation, Android remet sa sauvegarde automatique (`restoreAtInstall`), mais les clés du `KeyStore` ont disparu avec l’application. Par défaut, l’extension SQLite crée des préférences chiffrées, même pour une base en clair. Revenues sans leur clé, elles la bloquent.
+- **Correction :** `androidIsEncryption: false` dans `capacitor.config.json`. La base n’a jamais été chiffrée. Installée par-dessus l’état en panne, l’application ouvre de nouveau la base, sans erreur dans le journal.
+- **Sauvegarde Android :** `data_extraction_rules.xml` et `backup_rules.xml` ne gardent que les bases. Ni la clé OpenAI, illisible ailleurs, ni le stockage de la page, qui dirait à tort que le micro est déjà permis.
+- Non vérifié : une restauration avec ces nouvelles règles, et le passage à un autre téléphone.
+
 Cet essai a trouvé des défauts invisibles dans Chrome :
 
 | Défaut | Cause | Règle |

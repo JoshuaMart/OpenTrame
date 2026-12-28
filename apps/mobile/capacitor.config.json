@@ -4,6 +4,7 @@
   "webDir": "dist",
   "backgroundColor": "#212545",
   "plugins": {
-    "SystemBars": { "style": "DARK" }
+    "SystemBars": { "style": "DARK" },
+    "CapacitorSQLite": { "androidIsEncryption": false }
   }
 }
