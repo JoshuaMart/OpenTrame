@@ -69,3 +69,18 @@ steps:
       - text: me
         feedback: >-
           Me ne peut pas faire l’action. C’est I : could I have.
+
+  - id: say-it
+    type: speaking
+    context: "Vous êtes au restaurant, et vous attendez."
+    text: "Could you bring us the menu, please?"
+    translation: "Pourriez-vous nous apporter le menu, s’il vous plaît ?"
+    tip: "Could you s’enchaîne, presque « koudjou »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre valise est trop lourde pour vous."
+    text: "Could you help me, please?"
+    translation: "Pourriez-vous m’aider, s’il vous plaît ?"
+    tip: "Soufflez le h de help. La voix appuie sur ce mot."

@@ -151,6 +151,16 @@ Trouvé dans des résumés, pas dans les articles entiers :
 
 Une IA qui n’avait pas écrit les leçons les a relues : 18 remarques, toutes suivies. Elle a trouvé une règle fausse (le *i* français ressemble au *i* long, il n’est pas entre les deux) et un exercice retiré (*they* ou *day*).
 
+### Dans les leçons déjà écrites
+
+Revues le même jour (D51). Sur 180 leçons, 66 de règles et 24 de mots n’avaient rien à dire, et 39 leçons de dialogue se faisaient en silence.
+
+- Les 90 premières ont maintenant deux phrases à dire. Aucun texte existant n’a changé.
+- Les dialogues se rejouent à voix haute.
+- Les 17 écoutes et les 9 lectures restent telles quelles : la leçon à voix haute de leur situation vient juste après.
+
+Deux autres IA ont relu les 180 phrases : 24 remarques, toutes suivies. Surtout des contextes qui menaient à une autre phrase juste, et des sons vrais d’un seul côté de l’Atlantique (*saw*, *August*). Avant la leçon sur les deux *i*, un conseil écrit « i » entre guillemets : l’élève chercherait la lettre dans *speak*.
+
 **À faire :** écouter chaque paire avec la voix du téléphone. Une paire que la voix ne sépare pas doit changer.
 
 ## Ce que la recherche ne tranche pas

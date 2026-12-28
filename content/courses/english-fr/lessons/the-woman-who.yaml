@@ -79,3 +79,18 @@ steps:
         feedback: "People est un pluriel, même sans -s : the people who live upstairs."
       - text: "they live"
         feedback: "They est de trop, who a déjà pris sa place : the people who live upstairs."
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de vos amis."
+    text: "I have a friend who lives in Leeds."
+    translation: "J’ai un ami qui habite à Leeds."
+    tip: "Lives a un i court, Leeds un i long."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous cherchez comment aller à l’aéroport."
+    text: "Is there a bus that goes to the airport?"
+    translation: "Il y a un bus qui va à l’aéroport ?"
+    tip: "That est très court ici. La voix appuie sur bus et sur le début de airport."

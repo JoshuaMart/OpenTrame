@@ -99,3 +99,18 @@ steps:
       - text: "excited"
         correct: true
         feedback: "C’est ce que vous ressentez, donc -ed."
+
+  - id: say-it
+    type: speaking
+    context: "C’est ce soir."
+    text: "I’m really excited about the concert!"
+    translation: "J’ai vraiment hâte d’être au concert !"
+    tip: "Excited a trois syllabes : après un t, -ed s’entend en entier."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande si votre travail vous plaît. Ce n’est pas le cas."
+    text: "My job is boring."
+    translation: "Mon travail est ennuyeux."
+    tip: "Dans boring, la voix appuie sur le début."

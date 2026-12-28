@@ -75,3 +75,18 @@ steps:
       - text: go
         feedback: >-
           Votre fils, c’est he, et le verbe change : go devient goes.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de votre mère."
+    text: "My mother works in a hospital."
+    translation: "Ma mère travaille dans un hôpital."
+    tip: "Faites entendre le s de works, puis soufflez le h de hospital."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande où habitent vos parents."
+    text: "My parents live near the sea."
+    translation: "Mes parents habitent près de la mer."
+    tip: "Le i de live est court. Sea se dit avec un « i » long."

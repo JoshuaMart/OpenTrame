@@ -74,3 +74,18 @@ steps:
       - text: is always
         correct: true
         feedback: Avec be, always se met juste après.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez d’une amie."
+    text: "She never eats meat."
+    translation: "Elle ne mange jamais de viande."
+    tip: "Faites entendre le s de eats."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous attendez Ben, une fois de plus."
+    text: "He is always late."
+    translation: "Il est toujours en retard."
+    tip: "La voix appuie sur le début de always, puis sur late."

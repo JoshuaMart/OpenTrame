@@ -73,3 +73,18 @@ steps:
         feedback: >-
           Nicely dit comment on fait quelque chose. Pour dire comment sont vos voisins :
           nice.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de vos amis."
+    text: "They live in a white house."
+    translation: "Ils habitent une maison blanche."
+    tip: "Soufflez le h de house. Celui de white, en général, ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous parlez de votre voisine."
+    text: "She has two big dogs."
+    translation: "Elle a deux gros chiens."
+    tip: "Big ne prend pas de s. Dogs, lui, finit par un z."

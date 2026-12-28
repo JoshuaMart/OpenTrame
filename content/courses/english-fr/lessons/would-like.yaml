@@ -74,3 +74,18 @@ steps:
       - text: would you like
         correct: true
         feedback: Would passe devant you, et votre invité n’a plus qu’à choisir.
+
+  - id: say-it
+    type: speaking
+    context: "Vous arrivez au restaurant."
+    text: "We would like to sit outside."
+    translation: "Nous voudrions nous asseoir dehors."
+    tip: "Le l de would ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous recevez une voisine chez vous. Vous lui proposez à boire."
+    text: "What would you like to drink?"
+    translation: "Qu’est-ce que vous voudriez boire ?"
+    tip: "Would you s’enchaîne, presque « woudjou »."

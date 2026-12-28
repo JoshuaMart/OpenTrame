@@ -80,3 +80,18 @@ steps:
         feedback: "C’est l’ordre du français. L’adjectif passe devant : a very friendly neighbour."
       - text: friend neighbour
         feedback: "Friend, c’est « ami ». Pour « sympathique », ajoutez -ly : a very friendly neighbour."
+
+  - id: say-it
+    type: speaking
+    context: "Vous montrez une photo de famille."
+    text: "My uncle is tall and very funny."
+    translation: "Mon oncle est grand et très drôle."
+    tip: "Le u de uncle et celui de funny rappellent un « a » bref."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande comment est votre voisine."
+    text: "She’s very friendly."
+    translation: "Elle est très sympathique."
+    tip: "Le i de friendly ne s’entend pas : « frend-li »."

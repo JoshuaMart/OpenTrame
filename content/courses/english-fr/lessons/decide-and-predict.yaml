@@ -93,3 +93,18 @@ steps:
       - text: will you be
         correct: true
         feedback: Will passe devant you, et be vient juste après.
+
+  - id: say-it
+    type: speaking
+    context: "Vous devez raccrocher."
+    text: "I’ll call you tomorrow."
+    translation: "Je vous appelle demain."
+    tip: "I’ll est très court. Dans tomorrow, la voix appuie au milieu."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Des amis vous attendent. Vous les rassurez."
+    text: "Don’t worry, we won’t be late."
+    translation: "Ne vous inquiétez pas, nous ne serons pas en retard."
+    tip: "Won’t a le même son que don’t."

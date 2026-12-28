@@ -79,3 +79,18 @@ steps:
       - text: you are reading
         feedback: >-
           Dans une question, are passe devant you : what are you reading?
+
+  - id: say-it
+    type: speaking
+    context: "Votre téléphone sonne dans la voiture."
+    text: "I can’t talk now. I’m driving."
+    translation: "Je ne peux pas parler maintenant. Je conduis."
+    tip: "La fin de driving reste dans le nez, sans g dur."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Dans le train, votre voisin a un gros livre."
+    text: "What are you reading?"
+    translation: "Qu’est-ce que vous lisez ?"
+    tip: "What are you passe vite. Le ea de reading se dit « i », long."

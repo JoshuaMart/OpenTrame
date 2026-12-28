@@ -50,3 +50,18 @@ steps:
       - text: chemist’s
         translation: la pharmacie
         note: Au Royaume-Uni. On dit aussi pharmacy.
+
+  - id: say-it
+    type: speaking
+    context: "Vous êtes chez le médecin."
+    text: "I have a cough."
+    translation: "Je tousse."
+    tip: "Le gh de cough sonne comme un f."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous éternuez depuis ce matin."
+    text: "I have a cold."
+    translation: "J’ai un rhume."
+    tip: "Le o de cold glisse un peu vers « ou », et le d s’entend."

@@ -93,3 +93,18 @@ steps:
         feedback: "Pour dire dans quel but, to va devant un verbe : to see the concert. Devant the concert tout seul, c’est for."
       - text: "because"
         feedback: "Because donne une raison, avec une phrase entière. Ici : for the concert."
+
+  - id: say-it
+    type: speaking
+    context: "Vous croisez un voisin en sortant."
+    text: "I’m going to the market to buy some flowers."
+    translation: "Je vais au marché acheter des fleurs."
+    tip: "Les deux to passent vite. La voix appuie sur market, buy et flowers."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami tend la main vers le gâteau."
+    text: "This cake is for Grace."
+    translation: "Ce gâteau est pour Grace."
+    tip: "For passe vite. La voix appuie sur Grace."

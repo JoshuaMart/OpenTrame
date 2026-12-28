@@ -74,3 +74,18 @@ steps:
       - text: his
         feedback: >-
           His, ce serait le jardin d’un seul homme. Vos parents sont deux : their garden.
+
+  - id: say-it
+    type: speaking
+    context: "Sarah arrive à une fête, et elle n’est pas seule."
+    text: "Sarah is here with her husband."
+    translation: "Sarah est là avec son mari."
+    tip: "Soufflez le h de husband. La voix appuie sur le début du mot."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande si Ben aime son travail."
+    text: "Ben loves his job."
+    translation: "Ben adore son travail."
+    tip: "Job commence par « dj »."

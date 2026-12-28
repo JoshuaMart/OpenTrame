@@ -77,3 +77,18 @@ steps:
         feedback: A bit, puis l’adjectif.
       - text: a bit of dark
         feedback: "Pas de of devant un adjectif : a bit dark."
+
+  - id: say-it
+    type: speaking
+    context: "Vous décrivez votre quartier."
+    text: "The street is very quiet."
+    translation: "La rue est très calme."
+    tip: "Quiet a deux syllabes : « kwaï-et »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous visitez un appartement."
+    text: "The kitchen is clean."
+    translation: "La cuisine est propre."
+    tip: "Clean se dit avec un « i » long. Dans kitchen, le premier i est court."

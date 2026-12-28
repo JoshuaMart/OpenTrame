@@ -93,3 +93,18 @@ steps:
       - text: do
         feedback: >-
           Avec do, il faut un autre verbe : how much do the shoes cost? Ici, c’est are.
+
+  - id: say-it
+    type: speaking
+    context: "Vous décrivez votre quartier."
+    text: "There aren’t many shops here."
+    translation: "Il n’y a pas beaucoup de magasins ici."
+    tip: "Le a de many se dit « è »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un collègue veut vous parler. Votre train part bientôt."
+    text: "I don’t have much time."
+    translation: "Je n’ai pas beaucoup de temps."
+    tip: "Le u de much rappelle un « a » bref, et le mot finit par « tch »."

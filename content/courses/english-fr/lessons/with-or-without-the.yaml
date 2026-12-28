@@ -94,3 +94,18 @@ steps:
         feedback: "Ce pays-là garde the : in the United States."
       - text: "the United State"
         feedback: "Comme en français, le nom est au pluriel : in the United States."
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un ouvre une boîte devant vous."
+    text: "I love chocolate."
+    translation: "J’adore le chocolat."
+    tip: "Chocolate se dit souvent en deux syllabes, la voix au début : TCHOK-let."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande vos horaires de repas, à vous et à vos collègues."
+    text: "We have lunch at noon."
+    translation: "Nous déjeunons à midi."
+    tip: "Le « ou » de noon est long."

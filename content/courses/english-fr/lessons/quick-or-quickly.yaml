@@ -75,3 +75,18 @@ steps:
       - text: sadness
         feedback: >-
           Sadness, c’est « la tristesse ». Après look, il faut l’adjectif : sad.
+
+  - id: say-it
+    type: speaking
+    context: "Le bébé dormait."
+    text: "He closed the door quietly."
+    translation: "Il a fermé la porte doucement."
+    tip: "Quietly a trois syllabes, la voix au début."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande si votre fille conduit bien."
+    text: "She drives carefully."
+    translation: "Elle conduit prudemment."
+    tip: "Dans carefully, la voix appuie sur le début."

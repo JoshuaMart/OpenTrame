@@ -79,3 +79,18 @@ steps:
         feedback: "Bad, worse, the worst."
       - text: "the worse"
         feedback: "Worse compare deux journées. La pire de toute la semaine, c’est the worst."
+
+  - id: say-it
+    type: speaking
+    context: "Vous guidez une amie dans la ville."
+    text: "This is the most beautiful street in Manchester."
+    translation: "C’est la plus belle rue de Manchester."
+    tip: "Beautiful commence par « biou », et la voix appuie dessus."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous conseillez un café à une amie."
+    text: "They have the best coffee in the city."
+    translation: "Ils ont le meilleur café de la ville."
+    tip: "La voix appuie sur best, puis sur le début de coffee."

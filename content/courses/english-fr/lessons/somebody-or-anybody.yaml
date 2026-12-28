@@ -93,3 +93,18 @@ steps:
         feedback: "Everybody, comme he : is."
       - text: "be"
         feedback: "Be doit se conjuguer : everybody is."
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un frappe."
+    text: "There’s somebody at the door."
+    translation: "Il y a quelqu’un à la porte."
+    tip: "Dans somebody, la voix appuie sur le début."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez regardé partout."
+    text: "I can’t find my keys anywhere."
+    translation: "Je ne trouve mes clés nulle part."
+    tip: "Anywhere commence par « è », et la voix appuie dessus."

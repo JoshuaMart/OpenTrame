@@ -89,3 +89,18 @@ steps:
       - text: so
         feedback: >-
           So, c’est « donc ». La pluie est la cause : because of the rain.
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un vous demande pourquoi vous n’avez pas de voiture."
+    text: "I walk to work because it’s near."
+    translation: "Je vais au travail à pied parce que c’est tout près."
+    tip: "Dans because, la voix appuie sur la fin."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "La soirée se termine."
+    text: "It’s late, so I’m going home."
+    translation: "Il est tard, alors je rentre chez moi."
+    tip: "Soufflez le h de home. Le o de so glisse un peu vers « ou »."

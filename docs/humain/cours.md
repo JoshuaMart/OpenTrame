@@ -70,6 +70,8 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Échecs**, gagner du matériel | Fourchettes, clouages, enfilades, supprimer un défenseur | 7 | 19 |
 | **Échecs**, finir la partie | Mat du couloir, mat en deux coups, roi et pion, débuter une partie | 8 | 17 |
 
+Ces nombres ne comptent pas les deux phrases à dire qui terminent chaque leçon d’anglais sur une règle ou des mots : 180 en tout.
+
 **Pour les révisions**, l’anglais a aussi 132 phrases d’entraînement, sur les 33 règles et listes de mots qui avaient le moins d’exercices. Elles arrivent les jours suivants, une fois la règle apprise. Elles n’allongent pas le parcours.
 
 ## Vérifier un cours

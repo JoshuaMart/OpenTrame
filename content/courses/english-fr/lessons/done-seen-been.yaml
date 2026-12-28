@@ -89,3 +89,18 @@ steps:
       - text: been
         correct: true
         feedback: "Ils y sont allés, et ils en sont revenus : been."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami vous propose un film."
+    text: "I have seen this film."
+    translation: "J’ai vu ce film."
+    tip: "Seen a un i long, film un i court."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande si vos parents connaissent l’Espagne."
+    text: "My parents have been to Spain."
+    translation: "Mes parents sont déjà allés en Espagne."
+    tip: "Been a plutôt un i long au Royaume-Uni, et un i court aux États-Unis."

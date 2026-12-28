@@ -62,3 +62,18 @@ steps:
         feedback: La tasse, of, puis le thé.
       - text: cup tea
         feedback: "Il manque le petit mot entre les deux : a cup of tea."
+
+  - id: say-it
+    type: speaking
+    context: "C’est votre tour, au comptoir."
+    text: "An orange juice and a biscuit, please."
+    translation: "Un jus d’orange et un biscuit, s’il vous plaît."
+    tip: "Juice se dit « djouss », et biscuit, « bis-kit »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous parlez de votre petit déjeuner."
+    text: "I drink tea with sugar."
+    translation: "Je bois du thé avec du sucre."
+    tip: "Sugar commence par le son « ch »."

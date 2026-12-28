@@ -79,3 +79,18 @@ steps:
         feedback: "I’d like, puis to."
       - text: "go"
         feedback: "Il manque to : I’d like to go."
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de vos soirées."
+    text: "I enjoy listening to music."
+    translation: "J’aime écouter de la musique."
+    tip: "Dans enjoy, la voix appuie sur la fin."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "La fête vous fatigue un peu."
+    text: "I’d like to go home now."
+    translation: "Je voudrais rentrer chez moi maintenant."
+    tip: "Le d de I’d s’entend à peine, mais il compte."

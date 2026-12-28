@@ -61,3 +61,18 @@ steps:
         tense: perfect
         feedback: >-
           Dix ans, et elle est encore là : has worked.
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un vous demande si vous êtes d’ici."
+    text: "I have lived here for ten years."
+    translation: "J’habite ici depuis dix ans."
+    tip: "Lived a un i court, et finit par un d."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous présentez une collègue qui est là depuis longtemps."
+    text: "She has worked here for five years."
+    translation: "Elle travaille ici depuis cinq ans."
+    tip: "Worked finit par un t, sans syllabe en plus."

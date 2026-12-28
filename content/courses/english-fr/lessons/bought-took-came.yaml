@@ -89,3 +89,18 @@ steps:
       - text: take
         correct: true
         feedback: Didn’t dit le passé, take ne bouge pas.
+
+  - id: say-it
+    type: speaking
+    context: "Vous montrez votre nouvel achat."
+    text: "I bought a new phone."
+    translation: "J’ai acheté un nouveau téléphone."
+    tip: "Le gh de bought ne s’entend pas. Son t, si."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous étiez deux. Quelqu’un vous demande comment vous avez fait le trajet."
+    text: "We took a taxi."
+    translation: "Nous avons pris un taxi."
+    tip: "Took a un « ou » court, et s’enchaîne avec a."

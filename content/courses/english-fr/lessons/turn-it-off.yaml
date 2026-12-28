@@ -104,3 +104,18 @@ steps:
         feedback: "It au milieu, up à la fin."
       - text: "look for it"
         feedback: "Look for, c’est chercher ce que l’on ne trouve pas. Le gâteau est prêt : pick it up."
+
+  - id: say-it
+    type: speaking
+    context: "Il est minuit, et tout est encore allumé."
+    text: "Can you turn off the lights, please?"
+    translation: "Vous pouvez éteindre les lumières, s’il vous plaît ?"
+    tip: "Turn off s’enchaîne, comme un seul mot."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un vendeur vous propose son aide."
+    text: "I’m looking for a present."
+    translation: "Je cherche un cadeau."
+    tip: "Quand present veut dire « cadeau », la voix appuie sur le début."

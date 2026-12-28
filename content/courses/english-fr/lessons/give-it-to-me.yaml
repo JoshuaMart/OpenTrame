@@ -93,3 +93,18 @@ steps:
       - text: "some flowers for"
         correct: true
         feedback: "Buy, puis for. I bought Grace some flowers se dit aussi."
+
+  - id: say-it
+    type: speaking
+    context: "Vous découvrez un jeu."
+    text: "Can you explain the rule to me?"
+    translation: "Vous pouvez m’expliquer la règle ?"
+    tip: "Dans explain, la voix appuie sur la fin."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous êtes devant la porte, et Sarah a la clé."
+    text: "Can you give me the key?"
+    translation: "Vous pouvez me donner la clé ?"
+    tip: "Give a un i court, key un i long."

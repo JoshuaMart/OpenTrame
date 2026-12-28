@@ -61,3 +61,18 @@ steps:
         feedback: Where, puis is juste après.
       - text: does platform two
         feedback: Does est de trop. Avec « être », on demande where is platform two?
+
+  - id: say-it
+    type: speaking
+    context: "Vous êtes à la gare."
+    text: "What time does the train leave?"
+    translation: "À quelle heure part le train ?"
+    tip: "Does the passe vite. Le ea de leave se dit « i », long."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous êtes au guichet, et vous voulez aller à Bath."
+    text: "How much is a ticket to Bath?"
+    translation: "Combien coûte un billet pour Bath ?"
+    tip: "Bath finit par un th sans la voix, la langue entre les dents."

@@ -67,3 +67,18 @@ steps:
         correct: true
         feedback: >-
           In the morning. Mais si vous précisez le jour, c’est on qui gagne : on Friday morning.
+
+  - id: say-it
+    type: speaking
+    context: "Vous regardez votre billet."
+    text: "The train leaves at nine."
+    translation: "Le train part à neuf heures."
+    tip: "Leaves se dit avec un « i » long, et finit par un z."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "L’hôtel vous demande votre jour d’arrivée."
+    text: "We arrive on Friday."
+    translation: "Nous arrivons vendredi."
+    tip: "Dans arrive, la voix appuie sur la fin. Dans Friday, sur le début."

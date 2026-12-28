@@ -75,3 +75,18 @@ steps:
         feedback: Does et her exercises restent ensemble, every day passe après.
       - text: every day does her exercises
         feedback: "Often peut passer devant le verbe, every day non. Mettez-le à la fin : she does her exercises every day. Tout au début de la phrase, c’est possible aussi."
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de votre frère."
+    text: "He speaks Spanish well."
+    translation: "Il parle bien espagnol."
+    tip: "Speaks a un i long. Spanish a deux voyelles courtes, la voix sur la première."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une chanson passe à la radio, et vous montez le son."
+    text: "I like this song very much."
+    translation: "J’aime beaucoup cette chanson."
+    tip: "La fin de song reste dans le nez, sans g dur."

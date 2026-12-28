@@ -41,3 +41,18 @@ steps:
         translation: le frigo
       - text: key
         translation: la clé
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un cherche ses clés."
+    text: "The keys are in the kitchen."
+    translation: "Les clés sont dans la cuisine."
+    tip: "Keys se dit avec un « i » long. Dans kitchen, le premier i est court."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous êtes en visite chez quelqu’un."
+    text: "Where is the bathroom?"
+    translation: "Où est la salle de bains ?"
+    tip: "Le th de bathroom se souffle sans la voix, la langue entre les dents."

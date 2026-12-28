@@ -79,3 +79,18 @@ steps:
       - text: listen to
         correct: true
         feedback: Listen to, toujours ensemble devant ce que l’on écoute.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de vos trajets."
+    text: "I listen to music in the car."
+    translation: "J’écoute de la musique en voiture."
+    tip: "Le t de listen ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous parlez de votre sœur."
+    text: "My sister plays the guitar."
+    translation: "Ma sœur joue de la guitare."
+    tip: "Dans guitar, la voix appuie sur la fin."

@@ -56,3 +56,18 @@ steps:
       - text: "its"
         correct: true
         feedback: "Une entreprise, c’est it, donc its."
+
+  - id: say-it
+    type: speaking
+    context: "Vous décrivez votre hôtel."
+    text: "The hotel has a café in its garden."
+    translation: "L’hôtel a un café dans son jardin."
+    tip: "À l’oreille, its et it’s sont pareils. Seule la phrase les distingue."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande comment est votre ville."
+    text: "It’s a small town, but I like it."
+    translation: "C’est une petite ville, mais je l’aime bien."
+    tip: "It’s a passe vite. La voix appuie sur small, sur town, puis sur like."

@@ -90,3 +90,18 @@ steps:
       - text: are
         feedback: >-
           Be, c’est bien cela. Mais une seule place : is this seat free?
+
+  - id: say-it
+    type: speaking
+    context: "Vous montez dans un train, avec un doute."
+    text: "Does this train stop in York?"
+    translation: "Ce train s’arrête à York ?"
+    tip: "Does est très court, et finit par un z."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous cherchez de l’aide dans la rue."
+    text: "Excuse me, do you speak English?"
+    translation: "Excusez-moi, vous parlez anglais ?"
+    tip: "Do you passe vite. Le ea de speak se dit « i », long."

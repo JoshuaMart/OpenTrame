@@ -65,3 +65,18 @@ steps:
         correct: true
         feedback: >-
           Hardly devant le verbe : vous le connaissez à peine.
+
+  - id: say-it
+    type: speaking
+    context: "La ligne est mauvaise."
+    text: "I can hardly hear you."
+    translation: "Je vous entends à peine."
+    tip: "Deux h à souffler, celui de hardly et celui de hear."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous parlez d’un collègue courageux."
+    text: "He works hard."
+    translation: "Il travaille dur."
+    tip: "Le s de works et le h de hard se suivent : faites entendre les deux."

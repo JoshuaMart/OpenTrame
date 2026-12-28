@@ -49,3 +49,18 @@ steps:
       - text: smiles always
         feedback: >-
           Always, oui, mais devant le verbe : she always smiles.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez d’une voisine."
+    text: "She always smiles when she sees me."
+    translation: "Elle sourit toujours quand elle me voit."
+    tip: "Smiles et sees finissent par un z."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande si Paul a déménagé."
+    text: "No, he still lives in Lille."
+    translation: "Non, il habite toujours à Lille."
+    tip: "Still, lives et in ont tous un i court."

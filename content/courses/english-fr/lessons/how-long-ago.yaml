@@ -47,3 +47,18 @@ steps:
       - text: arrive
         feedback: >-
           Arrive est au présent. Il y a dix minutes, c’est passé : we arrived.
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un vous demande si vous attendez depuis longtemps."
+    text: "We arrived ten minutes ago."
+    translation: "Nous sommes arrivés il y a dix minutes."
+    tip: "Le u de minutes se dit comme un i court : « mi-nits »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande quand vous avez connu Emma."
+    text: "I met her two years ago."
+    translation: "Je l’ai rencontrée il y a deux ans."
+    tip: "Dans ago, la voix appuie sur la fin."

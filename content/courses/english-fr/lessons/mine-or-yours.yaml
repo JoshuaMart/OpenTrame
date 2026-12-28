@@ -93,3 +93,18 @@ steps:
       - text: "hers"
         correct: true
         feedback: "Hers, tout seul, avec un -s et sans apostrophe."
+
+  - id: say-it
+    type: speaking
+    context: "Il reste un sac sur une chaise."
+    text: "Whose bag is this?"
+    translation: "À qui est ce sac ?"
+    tip: "Whose se dit « houz » : un h soufflé, et un z à la fin."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un prend votre sac par erreur."
+    text: "This bag is mine."
+    translation: "Ce sac est à moi."
+    tip: "Mine se dit « maïn », et la voix appuie dessus."

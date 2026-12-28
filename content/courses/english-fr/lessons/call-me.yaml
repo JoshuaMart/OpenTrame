@@ -75,3 +75,18 @@ steps:
       - text: his
         feedback: >-
           His, c’est « son » ou « le sien ». Pour « lui » : him.
+
+  - id: say-it
+    type: speaking
+    context: "Vos parents habitent loin."
+    text: "I call them every week."
+    translation: "Je les appelle toutes les semaines."
+    tip: "Them est très court. Every se dit souvent en deux syllabes, la voix au début."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous parle d’Emma."
+    text: "I know her well."
+    translation: "Je la connais bien."
+    tip: "Le k de know ne s’entend pas."

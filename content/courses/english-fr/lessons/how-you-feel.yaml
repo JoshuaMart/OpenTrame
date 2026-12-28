@@ -78,3 +78,18 @@ steps:
       - text: looks
         correct: true
         feedback: Looks, puis l’adjectif.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez d’une collègue."
+    text: "She looks worried."
+    translation: "Elle a l’air inquiète."
+    tip: "Faites entendre le s de looks, juste après le k."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie vous demande si ça va. Ce n’est pas un bon jour."
+    text: "I feel sad today."
+    translation: "Je me sens triste aujourd’hui."
+    tip: "Feel a un i long, lèvres étirées."

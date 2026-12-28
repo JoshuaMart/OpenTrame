@@ -96,3 +96,18 @@ steps:
       - text: in
         correct: true
         feedback: Un taxi est une voiture, donc in.
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un cherche ses clés."
+    text: "The keys are on the table."
+    translation: "Les clés sont sur la table."
+    tip: "Are on the passe d’un trait. La voix appuie sur keys et sur table."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Au téléphone, quelqu’un vous demande où vous êtes."
+    text: "I’m on the bus."
+    translation: "Je suis dans le bus."
+    tip: "La voix appuie sur bus. Son u rappelle un « a » bref."

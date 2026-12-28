@@ -85,3 +85,18 @@ steps:
         feedback: Un seul mot pour « avoir besoin de ».
       - text: am need
         feedback: "Need est déjà un verbe, il n’a pas besoin de am : I need a coffee."
+
+  - id: say-it
+    type: speaking
+    context: "Vous racontez votre journée."
+    text: "I wake up at six."
+    translation: "Je me réveille à six heures."
+    tip: "Wake up at s’enchaîne d’un trait, et la voix appuie sur up."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez mal dormi."
+    text: "I need a coffee."
+    translation: "J’ai besoin d’un café."
+    tip: "Le ee de need se dit « i », long, et le d s’enchaîne avec a."

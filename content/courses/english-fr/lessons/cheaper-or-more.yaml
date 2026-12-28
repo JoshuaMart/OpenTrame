@@ -91,3 +91,18 @@ steps:
       - text: bigger
         correct: true
         feedback: Bigger, avec deux g.
+
+  - id: say-it
+    type: speaking
+    context: "Vous hésitez entre deux trajets."
+    text: "The bus is slower than the train."
+    translation: "Le bus est plus lent que le train."
+    tip: "Than est très court. La voix appuie sur slower et sur train."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous comparez deux chemises, une bleue et une rouge."
+    text: "The red one is more expensive."
+    translation: "La rouge est plus chère."
+    tip: "Dans expensive, la voix appuie au milieu."

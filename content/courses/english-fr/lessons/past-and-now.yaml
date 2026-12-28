@@ -72,3 +72,18 @@ steps:
         feedback: >-
           Writes raconte une habitude. So far, c’est « jusqu’ici », et cela demande le present
           perfect : she has written.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de voyages."
+    text: "Have you ever been to London?"
+    translation: "Vous avez déjà visité Londres ?"
+    tip: "La voix appuie sur le début de ever, puis sur celui de London."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous parlez d’une amie qui écrit."
+    text: "She has written three books."
+    translation: "Elle a écrit trois livres."
+    tip: "Le w de written ne s’entend pas."

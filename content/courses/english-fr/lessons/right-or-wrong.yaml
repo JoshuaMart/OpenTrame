@@ -80,3 +80,18 @@ steps:
       - text: same
         correct: true
         feedback: "Un seul et même train : same."
+
+  - id: say-it
+    type: speaking
+    context: "La porte ne s’ouvre pas."
+    text: "This is the wrong key."
+    translation: "C’est la mauvaise clé."
+    tip: "Le w de wrong ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous attendez votre train, avec un doute."
+    text: "Is this the right platform?"
+    translation: "C’est le bon quai ?"
+    tip: "Dans platform, la voix appuie sur le début."

@@ -16,6 +16,7 @@ Type `Attempt` : `packages/progress/src/attempt.ts`. Calcul : `state.ts` et `cou
 - Lire une explication ne crée pas de réponse.
 - **Une écoute lue au lieu d’être entendue** est `assisted`, même fausse : ni réussite, ni erreur. La leçon est faite quand même, et le bilan de fin ne la compte pas.
 - **Un son que l’on n’a pas pu écouter** (`sounds`, réponse `skipped`) est `assisted` : ni réussite, ni erreur. Écouté, il compte comme les autres exercices, et revient en révision.
+- **Une leçon est faite** quand ses exercices notés le sont (`neededSteps`). Ses phrases à voix haute ne la retiennent pas, sauf si elle n’a rien d’autre.
 - **Une phrase à voix haute** (`speaking`) est toujours `assisted` et n’est jamais proposée en révision (`isScored`) : rien n’y compte, la révision reviendrait sans fin. « À voix haute » compte dans l’onglet « Progression » les phrases dites, pas les phrases passées.
 
 ## Calcul de l’état
@@ -139,7 +140,7 @@ L’interface affiche le contenu de la séance et la raison du choix, issus de c
 
 - `trainingSession` prend des notions déjà rencontrées, la moins sûre d’abord, et les mélange. Huit exercices ; une liste de mots ou un dialogue compte pour trois.
 - **Jamais une étape dont la leçon n’a pas été faite,** sauf si la notion est validée par l’évaluation. Les phrases de `practice` viennent quand la règle est apprise.
-- `trainingByType` reprend les étapes déjà faites d’un type, les plus anciennes d’abord.
+- `trainingByType` reprend les étapes déjà faites d’un type, les plus anciennes d’abord. Pour `speaking`, il propose avant elles les phrases jamais dites d’une leçon déjà faite : la première fois, elles se répètent, ensuite elles se disent de mémoire.
 - Les réponses ont `source: 'review'` : elles changent l’état et les révisions comme les autres.
 - **Exception : `isRepeated`.** Une phrase `speaking` redite hors de sa leçon est ignorée par `courseProgress` et `checkpointOf`. Sinon, parler un jour où une notion est due repousserait sa révision au lendemain.
 - Une leçon choisie dans un sujet n’enregistre rien dans `chapter` : le parcours ne bouge pas.

@@ -68,3 +68,18 @@ steps:
         feedback: >-
           Didn’t s’occupe du passé, et go ne bouge pas. Seuls be (wasn’t, weren’t) et des verbes
           comme could (couldn’t) font autrement.
+
+  - id: say-it
+    type: speaking
+    context: "Vous donnez des nouvelles d’une amie."
+    text: "She left her job last year."
+    translation: "Elle a quitté son travail l’année dernière."
+    tip: "Left finit par un t. La voix appuie sur left et sur job."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous expliquez pourquoi vous avez dormi chez un ami."
+    text: "I lost my keys yesterday."
+    translation: "J’ai perdu mes clés hier."
+    tip: "La voix appuie sur lost, sur keys et sur le début de yesterday."

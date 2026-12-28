@@ -87,3 +87,18 @@ steps:
         feedback: In va avec le mois tout seul, in August. Avec le jour, c’est on the third of August.
       - text: at
         feedback: At, c’est pour l’heure. Avec une date, dites on the third of August.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de l’hiver chez vous."
+    text: "It’s very cold in January."
+    translation: "Il fait très froid en janvier."
+    tip: "Dans January, la voix appuie sur le début."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande en quel mois est votre anniversaire."
+    text: "My birthday is in August."
+    translation: "Mon anniversaire est en août."
+    tip: "Le début de August est long, et la voix appuie dessus. Le deuxième u s’entend à peine."

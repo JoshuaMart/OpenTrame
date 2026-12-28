@@ -72,3 +72,18 @@ steps:
       - text: is there
         correct: true
         feedback: Un seul parking, donc is there.
+
+  - id: say-it
+    type: speaking
+    context: "Vous appelez la réception de l’hôtel."
+    text: "There’s a problem with the shower."
+    translation: "Il y a un problème avec la douche."
+    tip: "Pour le th de there, la langue touche les dents, et la voix vibre."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous arrivez à l’hôtel en voiture."
+    text: "Is there a car park?"
+    translation: "Il y a un parking ?"
+    tip: "Is there a passe d’un trait. La voix appuie sur car."

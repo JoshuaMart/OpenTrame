@@ -99,3 +99,18 @@ steps:
         feedback: "Pounds vient juste après four, comme « quatre euros cinquante » : four pounds fifty."
       - text: four pounds and a half
         feedback: "« Et demi » ne va pas avec un prix. Dites les pence : four pounds fifty."
+
+  - id: say-it
+    type: speaking
+    context: "Le client a mal compris le prix."
+    text: "It’s sixteen pounds, not sixty."
+    translation: "C’est seize livres, pas soixante."
+    tip: "Dans sixteen, faites durer la fin. Dans sixty, la voix appuie sur le début."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande l’âge de votre grand-mère."
+    text: "She is seventy-five."
+    translation: "Elle a soixante-quinze ans."
+    tip: "La voix appuie sur le début de seventy, puis sur five."

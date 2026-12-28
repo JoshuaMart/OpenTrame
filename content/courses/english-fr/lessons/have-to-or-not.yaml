@@ -95,3 +95,18 @@ steps:
       - text: Do I have to
         correct: true
         feedback: Do lance la question, et have to ne bouge pas.
+
+  - id: say-it
+    type: speaking
+    context: "La chambre de votre invité est prête."
+    text: "You don’t have to wait."
+    translation: "Ce n’est pas la peine d’attendre."
+    tip: "La voix appuie sur don’t, puis sur wait. Have to passe vite."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous propose une sortie demain. Vous ne pouvez pas."
+    text: "I have to work tomorrow."
+    translation: "Je dois travailler demain."
+    tip: "Dans have to, le v sonne presque comme un f."

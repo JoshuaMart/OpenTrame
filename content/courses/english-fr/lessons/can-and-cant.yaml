@@ -71,3 +71,18 @@ steps:
       - text: Can I to leave
         feedback: >-
           Pas de to après can I : can I leave my bag here?
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de votre sœur."
+    text: "My sister can speak three languages."
+    translation: "Ma sœur sait parler trois langues."
+    tip: "Can passe très vite. La voix appuie sur speak."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous êtes à l’hôtel, dans le mauvais couloir."
+    text: "We can’t find our room."
+    translation: "Nous n’arrivons pas à trouver notre chambre."
+    tip: "Can’t porte la voix. Le a est long chez les Britanniques, plus proche de « è » chez les Américains."

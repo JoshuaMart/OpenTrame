@@ -107,3 +107,18 @@ steps:
         feedback: "Two compte des choses. Pour « deux fois » : twice a week."
       - text: "second"
         feedback: "Second, c’est « deuxième ». Pour « deux fois » : twice a week."
+
+  - id: say-it
+    type: speaking
+    context: "Une inconnue vous fait signe."
+    text: "Who is that woman?"
+    translation: "Qui est cette femme ?"
+    tip: "Who se dit « hou » : un h soufflé, et pas de w."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous parlez de cuisine avec une collègue."
+    text: "How often do you cook?"
+    translation: "Vous cuisinez tous les combien ?"
+    tip: "Dans often, certains disent le t, d’autres non. Les deux sont justes."

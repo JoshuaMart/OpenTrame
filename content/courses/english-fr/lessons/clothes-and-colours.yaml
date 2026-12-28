@@ -73,3 +73,18 @@ steps:
         feedback: Trousers est un pluriel, donc are.
       - text: be
         feedback: "Be change avec ce qui est devant. Trousers est un pluriel : are."
+
+  - id: say-it
+    type: speaking
+    context: "Vous êtes dans une cabine d’essayage."
+    text: "These trousers are too big."
+    translation: "Ce pantalon est trop grand."
+    tip: "Dans trousers, les deux s sonnent comme un z."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous faites un compliment à un collègue."
+    text: "I like your green shirt."
+    translation: "J’aime bien votre chemise verte."
+    tip: "Le i de shirt se dit presque « eu », comme dans « peur »."

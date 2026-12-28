@@ -68,3 +68,18 @@ steps:
       - text: by train
         correct: true
         feedback: By, puis le transport tout seul.
+
+  - id: say-it
+    type: speaking
+    context: "Vous indiquez un lieu."
+    text: "The library is near the bridge."
+    translation: "La bibliothèque est près du pont."
+    tip: "Bridge a un i court, et finit par « dj »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande comment vous allez au travail."
+    text: "I go to work by bike."
+    translation: "Je vais au travail à vélo."
+    tip: "Bike se dit « baïk », et le k de la fin s’entend."

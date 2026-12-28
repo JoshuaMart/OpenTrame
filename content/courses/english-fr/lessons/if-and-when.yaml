@@ -93,3 +93,18 @@ steps:
         feedback: "Avec when, vous annoncez que le problème va arriver. S’il n’est pas sûr, c’est if."
       - text: "so"
         feedback: "So, c’est « donc ». Pour « si », dites if."
+
+  - id: say-it
+    type: speaking
+    context: "Vous expliquez vos trajets."
+    text: "If it rains, I take the bus."
+    translation: "S’il pleut, je prends le bus."
+    tip: "La voix reste un peu en l’air après rains, puis descend sur bus."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous laissez votre numéro à un voisin."
+    text: "Call me if you have a problem."
+    translation: "Appelez-moi si vous avez un problème."
+    tip: "If you passe vite. La voix appuie sur call et sur le début de problem."

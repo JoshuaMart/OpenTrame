@@ -81,3 +81,18 @@ steps:
         feedback: C’est la façon d’en compter un seul.
       - text: one
         feedback: One compte, et advice ne se compte pas. Passez par a piece of advice.
+
+  - id: say-it
+    type: speaking
+    context: "Vous êtes au guichet de la gare."
+    text: "I need some information about the trains."
+    translation: "J’ai besoin d’informations sur les trains."
+    tip: "Information se dit sans s, et la voix appuie juste avant -tion."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous remerciez une amie qui vous conseille bien."
+    text: "Thank you for your advice."
+    translation: "Merci pour vos conseils."
+    tip: "Dans advice, la voix appuie sur la fin, et le mot finit par un vrai s."

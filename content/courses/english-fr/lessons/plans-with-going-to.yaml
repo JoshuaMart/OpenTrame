@@ -73,3 +73,18 @@ steps:
       - text: Are you go
         feedback: >-
           Il manque le -ing : are you going to stay?
+
+  - id: say-it
+    type: speaking
+    context: "Vous annoncez une grande nouvelle."
+    text: "We’re going to buy a house."
+    translation: "Nous allons acheter une maison."
+    tip: "Going to passe vite. La voix appuie sur buy et sur house."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande les projets de votre fille."
+    text: "She’s going to learn Spanish."
+    translation: "Elle va apprendre l’espagnol."
+    tip: "Learn se dit presque avec le « eu » de « peur »."

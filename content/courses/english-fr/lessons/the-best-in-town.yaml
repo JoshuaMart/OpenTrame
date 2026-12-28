@@ -93,3 +93,18 @@ steps:
         feedback: "The next bus stop, c’est l’arrêt suivant, par exemple quand vous êtes déjà dans le bus. Le plus proche : the nearest."
       - text: "the most near"
         feedback: "Near est court, donc -est : the nearest."
+
+  - id: say-it
+    type: speaking
+    context: "Vous conseillez un film."
+    text: "It’s one of the best films of the year."
+    translation: "C’est l’un des meilleurs films de l’année."
+    tip: "One of the passe d’un trait. One commence par le son w."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande qui est Emma."
+    text: "She’s my best friend."
+    translation: "C’est ma meilleure amie."
+    tip: "Entre best et friend, le t s’entend à peine."

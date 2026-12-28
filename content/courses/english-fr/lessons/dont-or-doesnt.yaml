@@ -76,3 +76,18 @@ steps:
       - text: not
         feedback: >-
           Il manque le verbe : my room is not ready, ou isn’t ready.
+
+  - id: say-it
+    type: speaking
+    context: "Vous préparez un repas pour votre sœur et ses amis."
+    text: "My sister doesn’t eat meat."
+    translation: "Ma sœur ne mange pas de viande."
+    tip: "Dans eat et meat, ea se dit « i », long."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous propose un café."
+    text: "I don’t like coffee."
+    translation: "Je n’aime pas le café."
+    tip: "Don’t porte la voix : c’est lui qui dit non."

@@ -79,3 +79,18 @@ steps:
       - text: "we should"
         correct: true
         feedback: "Should dans la question, should dans la réponse."
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un attend un bus qui ne vient pas."
+    text: "I don’t think you should wait."
+    translation: "Je pense que vous ne devriez pas attendre."
+    tip: "Think commence par un th sans la voix, et son i est court."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez un entretien demain, et vous regardez vos vêtements."
+    text: "What should I wear?"
+    translation: "Qu’est-ce que je devrais mettre ?"
+    tip: "Should I s’enchaîne. La voix appuie sur wear."

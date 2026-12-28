@@ -96,3 +96,18 @@ steps:
         feedback: Des chaussures, donc ones.
       - text: them
         feedback: Them ne va pas après un adjectif. Pour ne pas répéter shoes, dites ones.
+
+  - id: say-it
+    type: speaking
+    context: "Vous montrez une vitrine, de l’autre côté de la rue."
+    text: "I like those shoes."
+    translation: "J’aime bien ces chaussures."
+    tip: "Those vibre au début, la langue entre les dents, et finit par un z."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Au marché, vous montrez un melon, loin derrière le vendeur."
+    text: "How much is that one?"
+    translation: "Combien coûte celui-là ?"
+    tip: "La voix appuie sur that. One commence par le son w."

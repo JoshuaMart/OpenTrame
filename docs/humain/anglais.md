@@ -68,9 +68,10 @@ Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’u
 
 ## La parole
 
-**Décidé :** on écoute une phrase, on la répète, puis on compare sa voix au modèle. Une leçon à voix haute termine chaque situation, en A1 et en A2.
+**Décidé :** on écoute une phrase, on la répète, puis on compare sa voix au modèle. Une leçon à voix haute termine chaque situation, en A1 et en A2. Chaque leçon de règles ou de mots finit aussi par deux phrases à dire.
 
 - **Personne ne note.** C’est à vous d’entendre la différence. Un conseil dit quoi écouter : une lettre muette, un i long, le mot qui porte la voix.
+- **Un dialogue se rejoue à voix haute.** L’autre personne parle, vous répondez, puis vous voyez la bonne réplique. C’est facultatif.
 - **On parle aussi sans lire.** Certaines phrases ne s’affichent qu’en français : on les dit en anglais, puis on découvre le modèle. Celles que l’on a déjà dites reviennent toujours ainsi dans « S’entraîner ». « Voir la phrase » aide à tout moment.
 - **Votre voix reste dans le téléphone**, sauf si vous activez la correction. L’enregistrement s’efface à la phrase suivante.
 - **Le micro n’est pas obligatoire.** Sans lui, on répète à voix haute. « Je ne peux pas parler maintenant » passe la phrase.

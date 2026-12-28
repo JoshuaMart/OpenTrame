@@ -88,3 +88,18 @@ steps:
         feedback: "Want ne prend presque jamais -ing : I wanted to go home."
       - text: "want"
         feedback: "Want est au présent. La scène est passée : wanted."
+
+  - id: say-it
+    type: speaking
+    context: "Vous racontez votre départ."
+    text: "It was raining when we left."
+    translation: "Il pleuvait quand nous sommes partis."
+    tip: "Was passe vite. La voix appuie sur le début de raining et sur left."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez appelé un ami hier à huit heures, sans réponse."
+    text: "What were you doing?"
+    translation: "Qu’est-ce que vous faisiez ?"
+    tip: "What were you passe vite. La voix appuie sur le début de doing."

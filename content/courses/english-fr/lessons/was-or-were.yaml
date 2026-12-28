@@ -75,3 +75,18 @@ steps:
       - text: Was you
         feedback: >-
           You prend toujours were, même pour une seule personne : were you.
+
+  - id: say-it
+    type: speaking
+    context: "Vous racontez votre soirée."
+    text: "My friends were at the party last night."
+    translation: "Mes amis étaient à la fête hier soir."
+    tip: "Were passe vite. La voix appuie sur friends, sur party et sur night."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous sortez du cinéma, au bout de trois heures."
+    text: "The film was very long."
+    translation: "Le film était très long."
+    tip: "Was est très court, et finit par un z."

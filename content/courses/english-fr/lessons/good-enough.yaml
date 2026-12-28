@@ -68,3 +68,18 @@ steps:
         feedback: >-
           Too clearly, ce serait « trop clairement ». On veut dire le contraire : not clearly
           enough.
+
+  - id: say-it
+    type: speaking
+    context: "Vous préparez une fête."
+    text: "There are enough chairs for everyone."
+    translation: "Il y a assez de chaises pour tout le monde."
+    tip: "Dans enough, la voix appuie sur la fin, et le gh sonne comme un f."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous visitez un appartement. Le salon vous convient."
+    text: "This room is big enough."
+    translation: "Cette pièce est assez grande."
+    tip: "Big enough s’enchaîne, et le gh sonne comme un f."

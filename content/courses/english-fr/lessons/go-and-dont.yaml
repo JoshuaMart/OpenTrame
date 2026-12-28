@@ -72,3 +72,18 @@ steps:
       - text: We walk
         feedback: >-
           We walk raconte ce que vous faites. Pour le proposer : let’s walk.
+
+  - id: say-it
+    type: speaking
+    context: "Vous guidez quelqu’un."
+    text: "Turn left at the traffic lights."
+    translation: "Tournez à gauche aux feux."
+    tip: "Le gh de lights ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Il fait beau, et le musée est tout près."
+    text: "Let’s walk to the museum."
+    translation: "Allons au musée à pied."
+    tip: "Le l de walk ne s’entend pas."

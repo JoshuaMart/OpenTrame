@@ -76,3 +76,18 @@ steps:
       - text: womans
         feedback: >-
           Woman ne prend pas de -s, il change : women.
+
+  - id: say-it
+    type: speaking
+    context: "Vous saluez deux femmes dans la rue."
+    text: "Those women are my neighbours."
+    translation: "Ces femmes sont mes voisines."
+    tip: "Dans women, le o se dit comme un i court."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande si vous avez des enfants. Vous parlez pour votre couple."
+    text: "We have two children."
+    translation: "Nous avons deux enfants."
+    tip: "Children commence par « tch », et son i est court."

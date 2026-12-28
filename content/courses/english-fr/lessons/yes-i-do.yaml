@@ -82,3 +82,18 @@ steps:
       - text: I do
         feedback: >-
           Do répond à do you. On vous dit are you : yes, I am.
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un vous demande : « Do you live here? »"
+    text: "Yes, I do."
+    translation: "Oui, j’habite ici."
+    tip: "La voix appuie sur do, le dernier mot."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande : « Are you cold? » Répondez en trois mots, sans répéter cold."
+    text: "No, I’m not."
+    translation: "Non, je n’ai pas froid."
+    tip: "La voix appuie sur not, le dernier mot."

@@ -40,3 +40,18 @@ steps:
       - text: dinner
         translation: le dîner
         note: Dans certaines régions, dinner désigne le repas de midi.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de vos repas."
+    text: "I eat fish and vegetables."
+    translation: "Je mange du poisson et des légumes."
+    tip: "Vegetables se dit en trois syllabes, la voix au début : « VEDJ-te-beulz »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande ce que vous buvez le matin."
+    text: "I drink milk in the morning."
+    translation: "Je bois du lait le matin."
+    tip: "Drink et milk ont un i court."

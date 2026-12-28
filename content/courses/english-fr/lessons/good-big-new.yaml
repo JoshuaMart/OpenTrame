@@ -36,3 +36,18 @@ steps:
         feedback: Un bon café, donc good.
       - text: new
         feedback: "New, c’est « nouveau ». Pour « bon » : good."
+
+  - id: say-it
+    type: speaking
+    context: "Vous goûtez votre café."
+    text: "This coffee is very good."
+    translation: "Ce café est très bon."
+    tip: "Le « ou » de good est court, et la voix appuie dessus."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous arrivez au travail avec le sourire."
+    text: "I have a new car."
+    translation: "J’ai une nouvelle voiture."
+    tip: "Un Américain dit plutôt « nou », un Britannique « niou ». Les deux sont justes."

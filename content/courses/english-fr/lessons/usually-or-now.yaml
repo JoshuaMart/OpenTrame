@@ -85,3 +85,18 @@ steps:
         feedback: "Right now : c’est maintenant."
       - text: you are doing
         feedback: "Dans une question, are passe devant you : what are you doing?"
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un vous demande où vous déjeunez."
+    text: "I usually eat at home."
+    translation: "D’habitude, je mange à la maison."
+    tip: "La voix appuie sur le début de usually, qui commence comme you."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un cherche Ben. Vous le voyez par la fenêtre."
+    text: "He’s washing the car."
+    translation: "Il lave la voiture."
+    tip: "La fin de washing reste dans le nez, sans g dur."

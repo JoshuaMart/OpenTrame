@@ -72,3 +72,18 @@ steps:
         feedback: >-
           Still, c’est « toujours », pour une situation qui dure. Ici, on demande si c’est terminé :
           yet.
+
+  - id: say-it
+    type: speaking
+    context: "Une amie vous propose de dîner."
+    text: "I have already eaten."
+    translation: "J’ai déjà mangé."
+    tip: "Dans already, la voix appuie au milieu."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie arrive au cinéma en courant. Vous la rassurez."
+    text: "The film hasn’t started yet."
+    translation: "Le film n’a pas encore commencé."
+    tip: "Started a deux syllabes : après un t, -ed s’entend en entier."

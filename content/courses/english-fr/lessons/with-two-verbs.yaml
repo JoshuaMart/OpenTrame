@@ -66,3 +66,18 @@ steps:
         feedback: >-
           Never est déjà négatif : avec won’t, cela fait une négation de trop. On dit I will never
           forget.
+
+  - id: say-it
+    type: speaking
+    context: "Vos amis vous ont fait une surprise."
+    text: "I will never forget this day."
+    translation: "Je n’oublierai jamais ce jour."
+    tip: "Dans forget, la voix appuie sur la fin."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous rassurez une amie, qui n’ose pas vous téléphoner."
+    text: "You can always call me."
+    translation: "Vous pouvez toujours m’appeler."
+    tip: "Can passe vite. La voix appuie sur always et sur call."

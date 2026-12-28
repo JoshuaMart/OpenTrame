@@ -93,3 +93,18 @@ steps:
         feedback: "Il manque am : I’m not working tomorrow."
       - text: "don’t working"
         feedback: "Avec -ing, la négation se fait avec be : I’m not working."
+
+  - id: say-it
+    type: speaking
+    context: "Une collègue vous propose de déjeuner demain."
+    text: "I’m having lunch with Ben tomorrow."
+    translation: "Je déjeune avec Ben demain."
+    tip: "Le u de lunch rappelle un « a » bref."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous voulez inviter une amie dimanche."
+    text: "What are you doing on Sunday?"
+    translation: "Qu’est-ce que vous faites dimanche ?"
+    tip: "What are you passe vite. La voix appuie sur doing et sur le début de Sunday."

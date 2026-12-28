@@ -89,3 +89,18 @@ steps:
         feedback: Didn’t s’occupe du passé, visit ne bouge pas.
       - text: weren’t visit
         feedback: "Weren’t, c’est be. Avec un verbe comme visit, il faut didn’t : we didn’t visit."
+
+  - id: say-it
+    type: speaking
+    context: "Lundi matin, vous parlez avec un collègue."
+    text: "What did you do on Saturday?"
+    translation: "Qu’est-ce que vous avez fait samedi ?"
+    tip: "Did you s’enchaîne, presque « didjou »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Lundi matin, vous croisez une voisine."
+    text: "Did you have a good weekend?"
+    translation: "Vous avez passé un bon week-end ?"
+    tip: "Did you have a passe vite. La voix appuie sur good et sur weekend."

@@ -98,3 +98,18 @@ steps:
       - text: isn’t
         correct: true
         feedback: Is dans la question, isn’t dans la réponse.
+
+  - id: say-it
+    type: speaking
+    context: "Vous faites connaissance avec quelqu’un."
+    text: "Are you from Dublin?"
+    translation: "Vous êtes de Dublin ?"
+    tip: "Are you passe vite. La voix appuie sur le début de Dublin."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande son chemin."
+    text: "I’m not from here."
+    translation: "Je ne suis pas d’ici."
+    tip: "La voix appuie sur not : c’est lui qui dit non."

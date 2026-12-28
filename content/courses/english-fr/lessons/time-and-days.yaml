@@ -72,3 +72,18 @@ steps:
       - text: less quarter
         feedback: >-
           « Moins » ne se traduit pas ici. Avant l’heure, c’est to : quarter to nine.
+
+  - id: say-it
+    type: speaking
+    context: "Vous quittez un collègue jusqu’à la prochaine réunion."
+    text: "See you on Wednesday."
+    translation: "À mercredi."
+    tip: "Wednesday se dit en deux syllabes : « ouenz-dé ». Son premier d ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande l’heure. Il est bientôt six heures."
+    text: "It’s ten to six."
+    translation: "Il est six heures moins dix."
+    tip: "To est très court. La voix appuie sur ten et sur six."

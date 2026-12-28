@@ -41,3 +41,18 @@ steps:
       - text: meet
         translation: rencontrer
         note: Meet veut aussi dire « retrouver quelqu’un ».
+
+  - id: say-it
+    type: speaking
+    context: "Vous ne pouvez pas venir déjeuner."
+    text: "I have a meeting with my boss."
+    translation: "J’ai une réunion avec mon chef."
+    tip: "Le ee de meeting se dit « i », long. Le i de la fin est court."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous demande à quelle heure vous finissez."
+    text: "I finish at five."
+    translation: "Je finis à cinq heures."
+    tip: "Les deux i de finish sont courts, et la voix appuie sur le premier."

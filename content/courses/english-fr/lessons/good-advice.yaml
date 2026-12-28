@@ -79,3 +79,18 @@ steps:
       - text: "shouldn’t"
         correct: true
         feedback: "C’est votre avis, pas une règle."
+
+  - id: say-it
+    type: speaking
+    context: "Votre ami tombe de sommeil."
+    text: "You should go to bed early."
+    translation: "Vous devriez vous coucher tôt."
+    tip: "Le l de should ne s’entend pas, et le mot passe vite."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre voisine tousse depuis deux semaines."
+    text: "You should see a doctor."
+    translation: "Vous devriez voir un médecin."
+    tip: "See a un i long. Dans doctor, la voix appuie sur le début."

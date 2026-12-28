@@ -37,3 +37,18 @@ steps:
       - text: boring
         correct: true
         feedback: Boring, pour ce qui ennuie.
+
+  - id: say-it
+    type: speaking
+    context: "Vous conseillez un livre."
+    text: "This book is very interesting."
+    translation: "Ce livre est très intéressant."
+    tip: "Interesting se dit souvent en trois syllabes, la voix au début : IN-tres-ting."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous lisez la pancarte à l’entrée du musée."
+    text: "The museum is closed today."
+    translation: "Le musée est fermé aujourd’hui."
+    tip: "Closed n’a qu’une syllabe, et finit par « zd »."

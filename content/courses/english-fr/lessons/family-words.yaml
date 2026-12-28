@@ -46,3 +46,18 @@ steps:
       - text: grandmother
         translation: la grand-mère
         note: Le grand-père, c’est grandfather.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de vos enfants."
+    text: "My daughter and my son live in Paris."
+    translation: "Ma fille et mon fils habitent à Paris."
+    tip: "Le gh de daughter ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande si vous avez des frères et sœurs."
+    text: "I have two brothers."
+    translation: "J’ai deux frères."
+    tip: "Le th de brothers vibre, et le mot finit par un z."

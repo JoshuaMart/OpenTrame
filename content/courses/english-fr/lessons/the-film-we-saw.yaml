@@ -79,3 +79,18 @@ steps:
         feedback: "Her est de trop : la femme est déjà nommée. The woman I met."
       - text: "which I met"
         feedback: "Which, c’est pour une chose. Dites the woman I met, ou who I met."
+
+  - id: say-it
+    type: speaking
+    context: "Vous remerciez une amie pour le dessert."
+    text: "The cake you made was excellent."
+    translation: "Le gâteau que vous avez fait était excellent."
+    tip: "Dans excellent, la voix appuie sur le début."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous demande pourquoi vous ne prenez pas l’appartement visité avec Ben."
+    text: "The flat we saw is too small."
+    translation: "L’appartement que nous avons vu est trop petit."
+    tip: "Saw se dit avec un « o » long, plus proche d’un « a » aux États-Unis. Aucun w ne s’entend à la fin."

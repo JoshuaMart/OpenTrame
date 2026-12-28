@@ -77,3 +77,18 @@ steps:
         feedback: >-
           Too many, c’est pour ce qu’on peut compter, comme des voitures. Le bruit, ici, ne se
           compte pas : too much.
+
+  - id: say-it
+    type: speaking
+    context: "Vous essayez de travailler dans un café."
+    text: "There is too much noise here."
+    translation: "Il y a trop de bruit ici."
+    tip: "Noise finit par un z."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous venez de goûter votre café."
+    text: "It’s too hot."
+    translation: "C’est trop chaud."
+    tip: "Le « ou » de too dure. Puis soufflez le h de hot."

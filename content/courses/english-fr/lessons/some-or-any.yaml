@@ -73,3 +73,18 @@ steps:
       - text: some
         correct: true
         feedback: Vous en voulez, donc some, même dans une question.
+
+  - id: say-it
+    type: speaking
+    context: "Vous regardez dans le frigo."
+    text: "There isn’t any milk."
+    translation: "Il n’y a pas de lait."
+    tip: "Le a de any se dit « è »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez soif, au restaurant."
+    text: "Can I have some water, please?"
+    translation: "Je peux avoir de l’eau, s’il vous plaît ?"
+    tip: "Some est très court : la voix appuie sur water."

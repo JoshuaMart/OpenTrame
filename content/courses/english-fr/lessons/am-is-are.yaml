@@ -74,3 +74,18 @@ steps:
           En anglais, un métier ne vient jamais seul : I’m an engineer.
       - text: a engineer
         feedback: Vous avez pensé à l’article, c’est le plus dur. Devant un son de voyelle, a devient an.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de vos parents."
+    text: "My parents are from Lyon."
+    translation: "Mes parents sont de Lyon."
+    tip: "Are est très court ici. La voix appuie sur parents et sur Lyon."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande où est votre frère."
+    text: "He’s in Paris."
+    translation: "Il est à Paris."
+    tip: "He’s se dit d’un trait, avec un « i » long et un z à la fin."

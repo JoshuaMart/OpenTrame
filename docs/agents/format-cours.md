@@ -137,6 +137,9 @@ Exemple à copier : `english-fr/lessons/home-words.yaml`. Une étape `words` con
 - **`recall: true`** : l’élève voit seulement `context` et `translation`, et dit la phrase avant de la lire. Le modèle et `tip` viennent après. Le français doit mener à **cette** phrase : pas de tournure que l’élève n’a jamais vue. Les mettre à la fin de la leçon.
 - Une phrase redite en entraînement, ou dans une leçon refaite, l’est toujours de mémoire. « Voir la phrase » la montre tout de suite.
 - La correction par IA ne porte pas sur l’essai de mémoire : une autre phrase peut être juste. Elle reprend à l’essai suivant.
+- **Une leçon de règles ou de mots finit par deux phrases** (P65) : `say-it`, à répéter, puis `from-memory`, avec `recall`. Elles servent la règle de la leçon. `tip` parle d’un son de la phrase. Exemple : `english-fr/lessons/am-is-are.yaml`.
+- **Elles ne retiennent pas la leçon** (`neededSteps`) : dans une leçon qui a d’autres exercices, elle est faite sans elles. En ajouter ne fait donc repasser aucune leçon « à faire », contrairement à tout autre exercice. Une leçon faite seulement de phrases les demande toutes.
+- **Un dialogue se rejoue à voix haute**, sans rien écrire de plus : la bonne option de chaque réplique sert de modèle, et `prompt` de consigne.
 - Jamais dans une révision ni une évaluation (`isScored`, `isAssessable`). Une notion a donc besoin d’autres exercices.
 
 ### Lecture

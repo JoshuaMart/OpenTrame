@@ -93,3 +93,18 @@ steps:
         feedback: "Le livre était dedans, il est dehors : out of."
       - text: "into"
         feedback: "Into, c’est l’inverse : le livre irait dans le sac. Ici, il en sort : out of."
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un attend une amie sur le quai, et vous le renseignez."
+    text: "This train comes from London."
+    translation: "Ce train vient de Londres."
+    tip: "Dans London, la voix appuie sur le début. Le deuxième o disparaît presque."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous parlez de vos matins."
+    text: "I walk to the station every morning."
+    translation: "Je vais à la gare à pied tous les matins."
+    tip: "To the passe vite. La voix appuie sur walk et sur le début de station."

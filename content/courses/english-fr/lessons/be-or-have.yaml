@@ -75,3 +75,18 @@ steps:
       - text: is
         feedback: >-
           Vous dites que votre voisin est la fille de quelqu’un. Il en a une : he has a daughter.
+
+  - id: say-it
+    type: speaking
+    context: "Il est midi passé."
+    text: "I’m hungry."
+    translation: "J’ai faim."
+    tip: "Soufflez le h de hungry. Sans lui, le mot ressemble à angry, « en colère »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous parlez de votre sœur."
+    text: "My sister has two children."
+    translation: "Ma sœur a deux enfants."
+    tip: "Soufflez le h de has. Son s sonne comme un z."

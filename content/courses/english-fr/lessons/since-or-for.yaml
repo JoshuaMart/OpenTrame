@@ -50,3 +50,18 @@ steps:
         correct: true
         feedback: >-
           Dix ans, c’est une durée : for.
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de vos voisins."
+    text: "They have been married for ten years."
+    translation: "Ils sont mariés depuis dix ans."
+    tip: "Married a deux syllabes, et finit par un simple d."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande où est Ben."
+    text: "He has been ill since Monday."
+    translation: "Il est malade depuis lundi."
+    tip: "Ill et since ont un i court."

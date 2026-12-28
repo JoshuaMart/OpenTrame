@@ -76,3 +76,18 @@ steps:
       - text: womens’
         feedback: >-
           Women n’a pas de -s. On l’ajoute avec l’apostrophe devant : women’s.
+
+  - id: say-it
+    type: speaking
+    context: "Une voiture est garée devant chez vous."
+    text: "This is Paul’s car."
+    translation: "C’est la voiture de Paul."
+    tip: "Le s de Paul’s sonne comme un z."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous montrez la photo d’une maison."
+    text: "This is my brother’s house."
+    translation: "C’est la maison de mon frère."
+    tip: "Le s de brother’s sonne comme un z. C’est lui qui veut dire « de »."

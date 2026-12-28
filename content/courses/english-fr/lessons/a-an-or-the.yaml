@@ -80,3 +80,18 @@ steps:
         correct: true
         feedback: >-
           Il n’y en a qu’une, on sait laquelle : the.
+
+  - id: say-it
+    type: speaking
+    context: "Vous décrivez votre maison."
+    text: "It’s an old house."
+    translation: "C’est une vieille maison."
+    tip: "An s’enchaîne avec old, comme un seul mot."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Il fait froid dans la pièce."
+    text: "Can you close the window, please?"
+    translation: "Vous pouvez fermer la fenêtre, s’il vous plaît ?"
+    tip: "Close finit ici par un z."

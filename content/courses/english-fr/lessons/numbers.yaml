@@ -69,3 +69,18 @@ steps:
         translation: quatre-vingt-dix
       - text: a hundred
         translation: cent
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de votre famille."
+    text: "I have two brothers and three sisters."
+    translation: "J’ai deux frères et trois sœurs."
+    tip: "Three commence par un th sans la voix : la langue entre les dents, et vous soufflez."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande l’âge de votre fille."
+    text: "She is eight."
+    translation: "Elle a huit ans."
+    tip: "Le gh de eight ne s’entend pas. Le t, si."
