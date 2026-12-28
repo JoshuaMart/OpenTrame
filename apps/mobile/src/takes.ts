@@ -3,6 +3,9 @@
 export const TICK_MS = 50
 /** For a microphone without automatic volume: a voice can be as low as 0.01. How it was chosen: docs/agents/choix-mobile.md. */
 const QUIET = 0.003
+/** Someone really spoke. A room, a breath or a finger on the phone also pass QUIET: silence was taken for a sentence. */
+const SPOKEN = 0.008
+const SPOKEN_TICKS = 4
 /** Kept around the voice, in ticks. A final -s or -ed is much softer than the rest. */
 const BEFORE = 5
 const AFTER = 8
@@ -38,18 +41,21 @@ function voiceIn(levels: readonly number[]): boolean[] {
   const floor = Math.min(...levels.filter((l) => l > 0.0002), 1)
   return levels.map((l) => l > Math.max(QUIET, floor * 3))
 }
+const spokeIn = (levels: readonly number[]) => {
+  const voice = voiceIn(levels)
+  return levels.filter((l, i) => voice[i] && l > SPOKEN).length >= SPOKEN_TICKS
+}
 
 /** Is the sentence over? A silence after some speech, or nobody spoke. */
 export function isOver(levels: readonly number[]): boolean {
   const voice = voiceIn(levels)
-  const spoke = voice.filter(Boolean).length * TICK_MS >= 200
-  return spoke ? (levels.length - 1 - voice.lastIndexOf(true)) * TICK_MS >= SILENCE_MS : levels.length * TICK_MS >= NOTHING_MS
+  return spokeIn(levels) ? (levels.length - 1 - voice.lastIndexOf(true)) * TICK_MS >= SILENCE_MS : levels.length * TICK_MS >= NOTHING_MS
 }
 
 /** First and last moments to keep, with a little air for the soft sounds at both ends. Null when nobody spoke. */
 export function boundsOf(levels: readonly number[]): [first: number, last: number] | null {
   const voice = voiceIn(levels)
-  if (voice.filter(Boolean).length < 4) return null
+  if (!spokeIn(levels)) return null
   return [Math.max(0, voice.indexOf(true) - BEFORE), Math.min(levels.length, voice.lastIndexOf(true) + AFTER)]
 }
 

@@ -21,6 +21,11 @@ test('nobody spoke: nothing to hear', () => {
   assert.equal(sentenceIn(new Float32Array(RATE), RATE), null)
   assert.equal(sentenceIn(new Float32Array(0), RATE), null)
 })
+test('a room, a breath and a finger on the phone are not a sentence', () => {
+  const take = wave([0.002, 700], [0.3, 50], [0.002, 900], [0.009, 600], [0.002, 3000])
+  assert.equal(isOver(levelsOf(take, RATE)), true)
+  assert.equal(sentenceIn(take, RATE), null)
+})
 test('keeps the sentence, and raises a low voice without distortion', () => {
   const kept = sentenceIn(wave([0.001, 1000], [0.03, 1000], [0.001, 2000]), RATE)!
   assert.ok(kept.length >= RATE && kept.length <= RATE * 1.7)

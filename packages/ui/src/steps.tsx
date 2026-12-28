@@ -34,7 +34,7 @@ export interface StepProps<T extends Step = Step> {
 }
 
 /** Moves the screen reader and the scroll to the result, and plays its sound. `quiet`: it is not an answer of the learner. */
-export function Verdict({ mark, title, staging, quiet = false, action, children }: { mark?: '✓' | '✕'; title: string; staging?: Staging | undefined; quiet?: boolean; action: ReactNode; children: ReactNode }) {
+export function Verdict({ mark, neutral = false, title, staging, quiet = false, action, children }: { mark?: '✓' | '✕'; /** Neither right nor wrong. */ neutral?: boolean; title: string; staging?: Staging | undefined; quiet?: boolean; action: ReactNode; children: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null)
   const play = useContext(SoundContext)
   useEffect(() => {
@@ -43,7 +43,7 @@ export function Verdict({ mark, title, staging, quiet = false, action, children 
     ref.current?.closest('.verdict-box')?.scrollIntoView({ block: 'nearest' })
   }, [])
   return (
-    <div className={`verdict-box ${mark === '✕' ? 'wrong' : 'right'}`}>
+    <div className={`verdict-box ${neutral ? 'neutral' : mark === '✕' ? 'wrong' : 'right'}`}>
       <div className="verdict">
         <h2 ref={ref} tabIndex={-1}>
           {mark && <span className="sign-mark"><Icon name={mark === '✕' ? 'cross' : 'check'} /></span>}

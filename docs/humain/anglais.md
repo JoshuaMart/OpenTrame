@@ -92,15 +92,15 @@ On peut les faire en avance : « S’entraîner », puis « Prononciation ».
 **Décidé**, en option. L’application le propose une seule fois, juste avant la première phrase à dire : on colle sa clé OpenAI et on accepte d’envoyer sa voix, ou on continue sans. Ensuite, la leçon n’en parle plus. On peut changer d’avis dans les Réglages.
 
 1. On dit la phrase. Une animation montre que l’analyse est en cours, environ deux secondes.
-2. La phrase se colore : **en vert les mots bien dits, en rouge souligné ceux à reprendre**. Un mot reste blanc quand l’IA hésite.
-3. Un panneau donne un conseil pour un ou deux mots : « On entend « t » au lieu de « th ». Mettez le bout de la langue entre les dents. »
-4. Le bouton principal propose de réessayer. Si tout est bon, il propose de continuer. Au nouvel essai, l’application dit quels mots se sont améliorés.
+2. L’application dit d’abord si l’on est compris. **En vert, les mots bien dits. En pointillés, un mot compris avec un son à travailler. En rouge souligné, un mot à reprendre**, parce qu’il n’a pas été compris. Un mot reste blanc quand l’IA hésite.
+3. Un panneau donne un conseil pour un ou deux sons : « On entend « t » au lieu de « th ». Mettez le bout de la langue entre les dents. »
+4. Si l’on est compris, le bouton principal propose de continuer. Sinon, il propose de réessayer. Au nouvel essai, l’application dit quels mots se sont améliorés.
 
-On peut toujours continuer sans réussir.
+On peut toujours continuer sans réussir. Si l’application n’entend rien, ou une autre phrase, elle le dit et ne valide pas.
 
 - **Ce n’est pas une note.** Rien ne change dans la progression.
 - **Elle ne corrige pas quand elle hésite**, car une fausse correction ferait plus de mal qu’un oubli.
-- **Prix :** environ 0,3 centime de dollar par phrase, payé à OpenAI.
+- **Prix :** environ 0,6 centime de dollar par phrase, payé à OpenAI.
 - **L’accent français est accepté.** Elle signale seulement un mot que l’on prendrait pour un autre, ou une erreur précise : le *th*, le *h*, un *-s* ou un *-ed* final oublié, un « i » trop long ou trop court. On peut être compris et avoir encore un *th* à travailler.
 - **Limite :** elle n’a été mesurée qu’avec des voix de synthèse et une seule vraie voix. D’autres débutants restent à écouter.
 

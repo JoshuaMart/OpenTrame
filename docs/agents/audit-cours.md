@@ -166,10 +166,11 @@ Astra seul, mis en difficulté :
 
 - **Il est compris :** sans connaître la phrase, l’IA a écrit les sept phrases normales. Un seul mot en trop, « walk at to work ».
 - **L’ancienne question corrigeait l’accent :** *work* avec un « r » français, *evening*, *people*, le *h* de *have* que l’on n’accentue pas.
-- **Ce qui reste est toujours la même chose :** *the*, *there* et *this* dits avec « z » ou « t », et *live* dit *leave*. Les deux questions le trouvent à chaque réponse valable. Ce sont sans doute de vraies habitudes françaises, pas de fausses alertes, mais aucun professeur ne l’a confirmé.
+- **Ce qui reste est toujours la même chose :** *the*, *there* et *this* dits avec « z » ou « t », et *live* dit *leave*. Les deux questions le trouvent à chaque réponse valable. Vérifié sur le son : au-dessus de 4 kHz, ses *the* sifflent autant que ses « z » (26 à 32 dB, contre 29 à 33). Chez trois voix anglaises de macOS, sur les mêmes phrases, *the* donne 7 dB en médiane et « z » 42. Le « ze » est donc réel. Le modèle libre y entend un vrai *th*, mais il se trompe sur ce son (voir plus haut).
 - **Le son n’est plus en cause :** voix 45 à 63 dB au-dessus du bruit, consonnes présentes au-delà de 8 kHz.
 - **Deux appels sur 50 ont échoué** (503, `audio_processing_unavailable`). `coach.ts` repose maintenant la question une fois.
-- **Limite :** une seule voix, dix phrases, trois erreurs. La nouvelle question n’a pas été reposée aux voix de synthèse.
+- **Être compris passe avant** (P69). Avec les réponses de ces dix phrases, la règle à deux questions valide les sept phrases normales, dont cinq avec un son à travailler, et met à reprendre *watched* et *liked* dits sans *-ed*. *Sink* et *ouse*, faits exprès, sont compris par l’IA : ils donnent un conseil, pas une faute.
+- **Limite :** une seule voix, dix phrases, trois erreurs. Deux consignes ajoutées ensuite à la première question (nombres en lettres, texte vide si personne ne parle) n’ont pas été mesurées. La nouvelle question n’a pas été reposée aux voix de synthèse.
 
 Une fois l’essai retrouvé, relancer son contrôle sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
 

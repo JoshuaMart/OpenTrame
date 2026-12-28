@@ -135,6 +135,7 @@ D39, D40, P50 et P51. `ui` ne connaît que `MicContext` (`packages/ui/src/Speaki
 - **Cause :** `echoCancellation`, `noiseSuppression` et `autoGainControl` étaient demandés. Il suffit d’un seul pour que [Chromium](https://github.com/chromium/chromium/blob/main/media/audio/android/audio_manager_android.cc) passe Android en mode communication. Le journal audio du téléphone le montre : prises en `VOICE_COMMUNICATION`, le micro des appels, et mode « appel » gardé jusqu’à 1,7 s après la prise, donc pendant la réécoute.
 - **Mesure, dans Chrome sur Mac :** deux phrases rapides et peu fortes, voix de synthèse. On compare l’énergie de l’original et de la prise, par bande de fréquences. Avec les filtres : 0,86 à 0,97, le pire vers 5,5 à 8 kHz, là où sont *s* et *th*. Sans : 0,98 à 1,00. Les filtres du téléphone s’ajoutaient, et ne sont pas mesurés.
 - **Les trois restent à `false`.** Un seul à `true` ramène le mode « appel ». Pas de réduction de bruit après coup non plus : elle retire aussi des consonnes. Seuls restent un filtre sous 80 Hz (`withoutRumble`) et le réglage du volume (`sentenceIn`).
+- **Quelqu’un a-t-il parlé ?** Il faut 200 ms au-dessus de 0,008 (`SPOKEN`). Le seuil de découpe, 0,003, sert seulement à trouver les bords : utilisé seul, il prenait le bruit de la pièce pour une phrase, et le silence était validé.
 - **Découpe :** sans volume automatique, une voix descend à 0,01. L’ancien seuil (0,008) coupait un bord de 9 ou 10 phrases sur 20 à ce niveau. Avec 0,003, et 250 ms gardées avant et 400 ms après, aucune sur 20, pour trois bruits et trois niveaux simulés.
 - **Limite :** dans un bruit fort qui varie, l’arrêt automatique ne vient pas. « J’ai fini » ou les 9 s y mettent fin. C’était déjà le cas.
 
@@ -156,7 +157,16 @@ D47 et P58. `ui` ne connaît que `CoachContext` ; il est vide sans clé ou hors 
 - Le modèle ne donne que le mot, le son attendu, le son entendu et `sure`. `adviceFor` en tire le conseil. Le modèle écrit tantôt un son, tantôt le mot entier, tantôt « omitted » : comparer les deux textes, sans supposer un format.
 - Une réponse coupée ou refusée est une panne, jamais « rien à reprendre ».
 - Pendant l’attente, un seul lien : « Continuer sans attendre ». Quitter la phrase ou refaire une prise annule la demande. En cas de panne, l’exercice redevient celui sans IA.
-- `verdictFrom` donne un état à **chaque mot** : `good`, `again`, `unsure`. Le résultat reprend le panneau `Verdict` des autres exercices, mais la réponse reste `assisted`.
+- **Deux questions en même temps** (P69). `heardFor` demande ce que l’IA entend, **sans lui donner la phrase** : sinon elle l’entendrait dans un silence. `requestFor` demande les sons faux. `verdictFrom` réunit les deux :
+
+| Mot | Un son est faux, à coup sûr | Sinon |
+|---|---|---|
+| Compris | `work` si une règle donne un conseil, sinon `good` | `good` |
+| Pas compris | `again` | `unsure` |
+
+- Moins de la moitié des mots entendus : `recognised: false`. Panneau neutre, « Je n’ai pas reconnu la phrase », et la phrase ne compte pas comme dite.
+- Un même son dans deux mots ne donne qu’un conseil (`remarks[].words`). Tous les *th* comptent comme un seul son.
+- Le résultat reprend le panneau `Verdict` des autres exercices, mais la réponse reste `assisted`.
 - Avec une clé, « Répéter » ouvre le micro sans explication : l’accord est donné avec la clé. Sans clé, l’explication « Votre voix reste ici » demeure.
 - `api.openai.com` accepte les appels d’une page (CORS) : pas besoin d’extension réseau.
 - **Proposée une fois** (P61), à la place du premier exercice `speaking`, s’il y a un micro et pas de clé. Refuser, activer ou effacer la clé met `coachOffered` dans le profil. Quitter la leçon ne compte pas comme un refus. Une sauvegarde ne contient pas la clé : sur un nouveau téléphone, on propose de nouveau.

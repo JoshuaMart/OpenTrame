@@ -27,10 +27,12 @@ export const MicContext = createContext<Mic | null>(null)
 
 /** What was heard in a take. */
 export interface Heard {
-  /** The whole sentence. `unsure`: neither right nor wrong. */
-  words: readonly { text: string; state: 'good' | 'again' | 'unsure' }[]
-  /** How to say again the first words that need it. */
-  remarks: readonly { word: string; advice: string }[]
+  /** False when the sentence was not in the take: silence, noise, something else. Then nothing is said about it. */
+  recognised: boolean
+  /** The whole sentence. `work`: understood, with a sound to work on. `again`: not understood. `unsure`: neither right nor wrong. */
+  words: readonly { text: string; state: 'good' | 'work' | 'again' | 'unsure' }[]
+  /** One advice, and the words it is about. Words that were not understood come first. */
+  remarks: readonly { words: readonly string[]; advice: string }[]
 }
 /** Someone who listens and says which sounds to work on. Null unless the learner asked for it: the voice leaves the device. */
 export interface Coach {
@@ -46,7 +48,7 @@ const pause = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 /**
  * Listen, repeat, compare. Nothing is judged: the answer is always `assisted`, so it never changes what is known.
- * With a coach, each word turns right or to say again after a take. Still nothing is counted.
+ * With a coach, a take is first understood or not, then may have a sound to work on. Still nothing is counted.
  * Said once already, or with `recall`, it is first said from memory: the sentence, its sound and its tip come after.
  * `said`: with the microphone. `aloud`: without. `skipped`: cannot speak now, the only one that is not `correct`.
  */
@@ -123,12 +125,15 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
       const heard = await coach.correct(await own.sound(), step.text, mine.signal)
       const of = (state: string) => heard.words.flatMap((w) => (w.state === state ? [w.text] : []))
       result = { ...heard, fixed: before.current.filter((w) => of('good').includes(w)) }
-      if (!mine.signal.aborted) before.current = of('again')
+      if (!mine.signal.aborted && heard.recognised) before.current = [...of('again'), ...of('work')]
     } catch (e) {
       if (mine.signal.aborted) return
       result = { problem: coach.explain(e) }
     }
-    if (!mine.signal.aborted) setAdvice(result)
+    if (mine.signal.aborted) return
+    setAdvice(result)
+    /* A take without the sentence does not count as said. */
+    if (!('recognised' in result) || result.recognised) answer('said')
   }
 
   const play = async (model: string | null, own: Take | null) => {
@@ -192,9 +197,9 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
       setTake(own)
       setHidden(false)
       setMessage(coach && !hidden ? '' : speech ? 'Écoutez le modèle, puis vous.' : 'C’est enregistré.')
-      answer('said')
       /* From memory, another sentence can be right too: comparing is enough. The next take is corrected. */
-      if (!hidden) void correct(own)
+      if (coach && !hidden) void correct(own)
+      else answer('said')
     } catch (e) {
       console.warn(e)
       if (mine !== run.current) return
@@ -216,8 +221,9 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
   }
   const shown = take && !busy ? advice : null
   const waiting = shown && 'wait' in shown
-  const heardAs = shown && 'words' in shown ? shown : null
-  const again = heardAs && heardAs.remarks.length > 0
+  const lost = shown && 'words' in shown && !shown.recognised
+  const heardAs = shown && 'words' in shown && shown.recognised ? shown : null
+  const again = heardAs && heardAs.words.some((w) => w.state === 'again')
 
   const hear = (primary: boolean) => (
     <button ref={compare} type="button" className={primary ? 'primary' : 'secondary'} onClick={() => (state === 'play' ? stop() : play(step.text, take))}>
@@ -247,7 +253,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
       ) : (
         <div className="turn">
           {state === 'record' && <div className="mic-level" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.sqrt(level) * 250)}%` }} /></div>}
-          {take && !busy && !heardAs && (
+          {take && !busy && !heardAs && !lost && (
             <div className={waiting ? 'wave scanned' : 'wave'} aria-hidden="true">
               {take.bars.map((h, i) => <i key={i} style={{ height: `${Math.max(5, h * 100)}%`, animationDelay: `${i * 30}ms` }} />)}
             </div>
@@ -265,13 +271,17 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
           )}
           {waiting ? (
             <button type="button" className="link" onClick={() => go('said')}>Continuer sans attendre</button>
+          ) : lost ? (
+            <Verdict quiet neutral title="Je n’ai pas reconnu la phrase" action={<>{redo('Réessayer', true)}<div className="pair">{hear(false)}<button type="button" className="secondary" onClick={() => go('skipped')}>Passer</button></div></>}>
+              Parlez un peu plus près du téléphone, après avoir touché le bouton.
+            </Verdict>
           ) : heardAs ? (
             <Result
               key={again ? 'again' : 'good'}
               heard={heardAs}
               lang={lang}
               say={speech ? (word) => void play(word, null) : null}
-              actions={again ? <>{redo('Réessayer', true)}<div className="pair">{hear(false)}{next(false)}</div></> : <>{next(true)}<div className="pair">{hear(false)}{redo('Refaire')}</div></>}
+              actions={again ? <>{redo('Réessayer', true)}<div className="pair">{hear(false)}{next(false)}</div></> : <>{next(true)}<div className="pair">{hear(false)}{redo(heardAs.remarks.length ? 'Réessayer' : 'Refaire')}</div></>}
             />
           ) : take && !busy ? (
             <>
@@ -314,28 +324,30 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
 function Result({ heard: { words, remarks, fixed }, lang, say, actions }: { heard: Heard & { fixed: readonly string[] }; lang: string | undefined; say: ((word: string) => void) | null; actions: ReactNode }) {
   const names = (list: readonly string[]) => list.map((w) => `«\u00a0${w.replace(/[.,!?;:]+$/, '')}\u00a0»`).join(', ')
   const count = words.filter((w) => w.state === 'again').length
+  const work = words.some((w) => w.state === 'work')
   const unsure = words.flatMap((w) => (w.state === 'unsure' ? [w.text] : []))
   return (
     <Verdict
       quiet
       mark={count ? '✕' : '✓'}
-      title={count === 0 ? 'C’est bien dit' : count === 1 ? 'Un mot à reprendre' : `${count} mots à reprendre`}
+      title={count === 0 ? (work ? 'On vous comprend' : 'C’est bien dit') : count === 1 ? 'Un mot à reprendre' : `${count} mots à reprendre`}
       action={
         <>
           {fixed.length > 0 && <p className="fixed"><Icon name="check" />{names(fixed)} : c’est mieux.</p>}
-          {count === 0 && !fixed.length && <p>Aucun son à reprendre.</p>}
+          {count === 0 && !work && !fixed.length && <p>Aucun son à reprendre.</p>}
+          {count === 0 && work && <p>Pour un accent plus clair, {remarks.length > 1 ? 'deux sons' : 'un son'} à travailler :</p>}
           {remarks.length > 0 && (
             <ul className="remarks">
-              {remarks.map(({ word, advice }) => (
-                <li key={word}>
-                  <span><b lang={lang}>{word}</b>{advice}</span>
-                  {say && <button type="button" className="listen" aria-label={`Écouter le mot ${word}`} onClick={() => say(word)}><Icon name="listen" /></button>}
+              {remarks.map(({ words, advice }) => (
+                <li key={advice}>
+                  <span><b lang={lang}>{words.join(', ')}</b>{advice}</span>
+                  {say && <button type="button" className="listen" aria-label={`Écouter le mot ${words[0]}`} onClick={() => say(words[0]!)}><Icon name="listen" /></button>}
                 </li>
               ))}
             </ul>
           )}
           {unsure.length > 0 && <p className="fine">Pas sûr pour {names(unsure)}.</p>}
-          {count > 0 && <p className="fine">{count > remarks.length ? 'Commencez par ces deux mots. ' : ''}L’IA peut se tromper.</p>}
+          {(count > 0 || work) && <p className="fine">L’IA peut se tromper.</p>}
           {actions}
         </>
       }
