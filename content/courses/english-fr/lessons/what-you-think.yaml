@@ -8,7 +8,7 @@ reviewers: []
 steps:
   - id: opinions
     type: words
-    text: Au lit, il reste les films et les séries. Voici de quoi en parler.
+    text: "Au lit, il reste les films et les séries. Voici de quoi en parler, et deux mots à lire sur la porte des magasins."
     words:
       - text: interesting
         translation: intéressant

@@ -70,7 +70,7 @@ steps:
 
   - id: it-in-the-middle
     type: explanation
-    text: "Avec un nom, vous avez le choix : turn off the music, ou turn the music off. Avec it ou them, le petit mot passe à la fin. Look for ne se sépare jamais : look for it."
+    text: "Avec un nom, vous avez le choix : turn off the music, ou turn the music off. Avec it ou them, le petit mot passe à la fin. Look for ne se sépare jamais : look for it. Get on et get off non plus, pour un bus ou un train : get off the bus."
     examples:
       - text: "Turn it off, please."
         translation: "Éteignez-la, s’il vous plaît."

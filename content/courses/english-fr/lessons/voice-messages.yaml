@@ -8,8 +8,7 @@ reviewers: []
 steps:
   - id: day-and-time
     type: explanation
-    text: "Dans un message, cherchez surtout le jour et l’heure. Le petit mot on annonce le jour, et
-      at annonce l’heure : quand vous entendez l’un des deux, tendez l’oreille."
+    text: "Dans un message, cherchez surtout le jour et l’heure. Deux petits mots vous aident : on, devant le jour, et at, devant l’heure. Quand vous entendez l’un des deux, tendez l’oreille."
     examples:
       - text: The class is on Monday.
         translation: Le cours est lundi.
@@ -81,4 +80,4 @@ steps:
         correct: true
         feedback: What time demande une heure, et at l’introduit.
       - text: In an office.
-        feedback: C’est un lieu. Votre sœur demande what time, « à quelle heure ».
+        feedback: "C’est un lieu. Votre sœur demande what time, « à quelle heure » : at half past five."

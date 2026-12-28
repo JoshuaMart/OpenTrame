@@ -13,8 +13,8 @@ steps:
     examples:
       - text: There’s a big kitchen.
         translation: Il y a une grande cuisine.
-      - text: There’s a park near here.
-        translation: Il y a un parc près d’ici.
+      - text: "There’s a school near here."
+        translation: "Il y a une école près d’ici."
 
   - id: which-rooms
     type: listening
@@ -80,4 +80,4 @@ steps:
       - text: Yes, there’s a window.
         feedback: "Elle parle d’animaux : a dog, un chien, a cat, un chat. Dites I have a dog."
       - text: No, it isn’t far.
-        feedback: Ce serait la réponse à « c’est loin ? ». Elle demande si vous avez un chien ou un chat.
+        feedback: "Ce serait la réponse à « c’est loin ? ». Elle demande si vous avez un chien ou un chat : dites yes, I have a dog."

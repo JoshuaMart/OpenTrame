@@ -36,7 +36,7 @@ steps:
 
   - id: with-sofia
     type: dialogue
-    context: Deuxième cours d’anglais, à Londres. Pour commencer, on se met par deux et on parle de ses goûts. Vous êtes avec Sofia.
+    context: "Deuxième cours d’anglais. Pour commencer, on se met par deux et on parle de ses goûts. Vous êtes avec Sofia."
     lines:
       - speaker: Sofia
         text: Let me start! What do you like?

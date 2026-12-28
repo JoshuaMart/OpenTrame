@@ -90,6 +90,6 @@ steps:
         correct: true
         feedback: "Un concert est une chose, donc for. Avec un verbe : to see the concert."
       - text: "to"
-        feedback: "To va devant un verbe : to see the concert. Devant the concert tout seul, c’est for."
+        feedback: "Pour dire dans quel but, to va devant un verbe : to see the concert. Devant the concert tout seul, c’est for."
       - text: "because"
         feedback: "Because donne une raison, avec une phrase entière. Ici : for the concert."

@@ -26,7 +26,7 @@ steps:
             feedback: "Let, c’est « laisser faire ». Laisser un objet quelque part, c’est leave, donc left."
           - text: "Yes, I left my bag on the bus."
             correct: true
-            feedback: "Leave devient left, et on parce que c’est un bus."
+            feedback: "Leave devient left. Et comme c’est un bus : on the bus."
           - text: "Yes, I leaved my bag on the bus."
             feedback: "Leave est irrégulier : I left my bag."
       - speaker: Employé

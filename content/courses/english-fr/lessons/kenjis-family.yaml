@@ -46,7 +46,7 @@ steps:
         correct: true
         feedback: "But annonce le contraste : petite maison, grand jardin."
       - text: Grande, sans jardin
-        feedback: Il y a un jardin, garden, et c’est lui qui est grand.
+        feedback: "Il y a un jardin, garden, et c’est lui qui est grand. La maison, elle, est petite : small."
 
   - id: kenji-man
     type: listening
@@ -57,7 +57,7 @@ steps:
     question: Qui est cet homme ?
     options:
       - text: Le frère de Kenji
-        feedback: "Le frère est bien cité, mais la phrase finit par friend : c’est son ami."
+        feedback: "Le frère est bien cité, mais la phrase finit par friend : c’est l’ami de ce frère."
       - text: Un ami de Kenji
         feedback: "Pas de Kenji, mais de son frère : my brother’s friend."
       - text: Un ami de son frère
@@ -74,10 +74,9 @@ steps:
     reply: true
     options:
       - text: I’m twenty-five.
-        feedback: Kenji ne demande pas votre âge. Do you have…? demande si vous avez des frères et sœurs.
+        feedback: "Kenji ne demande pas votre âge, mais si vous avez des frères et sœurs. Répondez I have a brother and a sister."
       - text: I have a brother and a sister.
         correct: true
         feedback: "Do you have…, I have… : la réponse reprend le verbe de la question."
       - text: It’s a small house.
-        feedback: La maison, c’était la photo d’avant. Il demande maintenant si vous avez brothers or
-          sisters.
+        feedback: "La maison, c’était une autre photo. Il demande maintenant si vous avez des frères et sœurs : I have a brother and a sister."

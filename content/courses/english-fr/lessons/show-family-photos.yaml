@@ -8,9 +8,7 @@ reviewers: []
 steps:
   - id: this-is
     type: explanation
-    text: >-
-      Pour présenter quelqu’un, sur une photo ou en vrai, on dit this is, même pour une
-      personne.
+    text: "Pour présenter quelqu’un, sur une photo ou en vrai, on dit this is, avec le même this que pour une chose."
     examples:
       - text: This is my brother.
         translation: Voici mon frère.

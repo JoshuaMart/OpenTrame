@@ -8,7 +8,7 @@ reviewers: []
 steps:
   - id: sale-words
     type: explanation
-    text: "Sale, ce sont les soldes, et half price, la moitié du prix. À la caisse, on vous donne a receipt, le ticket. Gardez-le."
+    text: "Sale, ce sont les soldes, et half price, la moitié du prix. Un pull, c’est a jumper. À la caisse, on vous donne a receipt, le ticket. Gardez-le."
     examples:
       - text: "It’s half price in the sale."
         translation: "C’est à moitié prix pendant les soldes."

@@ -68,7 +68,7 @@ steps:
       - prompt: Acceptez, et promettez de ne pas être en retard.
         options:
           - text: Perfect. I don’t will be late!
-            feedback: Will se débrouille sans don’t. Pour dire non, c’est won’t.
+            feedback: "Will se débrouille sans don’t. Pour dire non : I won’t be late."
           - text: Perfect. I won’t late!
             feedback: >-
               Il manque le verbe. Late est un adjectif, il lui faut be : I won’t be late.

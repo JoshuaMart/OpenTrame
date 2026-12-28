@@ -8,9 +8,7 @@ reviewers: []
 steps:
   - id: did-question
     type: explanation
-    text: >-
-      Pour poser une question au passé, on fait passer did devant la personne. C’est lui qui porte
-      le passé. Le verbe, lui, ne bouge plus : did you go. Cela marche avec presque tous les verbes.
+    text: "Pour poser une question au passé, mettez did devant la personne. C’est lui qui porte le passé. Le verbe, lui, ne bouge plus : did you go. Cela marche avec presque tous les verbes."
     examples:
       - text: Did you see the film?
         translation: Vous avez vu le film ?
@@ -90,4 +88,4 @@ steps:
         correct: true
         feedback: Didn’t s’occupe du passé, visit ne bouge pas.
       - text: weren’t visit
-        feedback: Weren’t, c’est be. Avec un verbe comme visit, on dit didn’t.
+        feedback: "Weren’t, c’est be. Avec un verbe comme visit, il faut didn’t : we didn’t visit."

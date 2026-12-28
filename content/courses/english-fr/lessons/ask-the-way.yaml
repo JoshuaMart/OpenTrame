@@ -8,10 +8,7 @@ reviewers: []
 steps:
   - id: directions
     type: explanation
-    text: >-
-      Pour suivre les explications : straight on, c’est « tout droit », on the left « à gauche » et
-      on the right « à droite ». On tourne avec turn left ou turn right. Dans un bus, on monte avec
-      get on et on descend avec get off.
+    text: "Pour suivre les explications : straight on, c’est « tout droit », on the left « à gauche » et on the right « à droite ». Pour tourner, c’est turn left ou turn right. Pour monter dans un bus, c’est get on, et pour en descendre, get off."
     examples:
       - text: Go straight on.
         translation: Allez tout droit.

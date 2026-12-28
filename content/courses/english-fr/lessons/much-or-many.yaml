@@ -32,8 +32,7 @@ steps:
         correct: true
         feedback: Money ne se compte pas à la pièce, donc much.
       - text: a lot
-        feedback: >-
-          Presque. Devant un nom, il manque of : a lot of money.
+        feedback: "Presque. Devant un nom, il faudrait of : a lot of money. Sans of, c’est much : I don’t have much money."
 
   - id: not-many-shops
     type: gap-choice

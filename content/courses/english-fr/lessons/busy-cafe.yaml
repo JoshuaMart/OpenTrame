@@ -15,8 +15,8 @@ steps:
     examples:
       - text: Tea or coffee?
         translation: Thé ou café ?
-      - text: The café is open from nine to five.
-        translation: Le café est ouvert de neuf heures à dix-sept heures.
+      - text: "The bank is open from nine to five."
+        translation: "La banque est ouverte de neuf heures à dix-sept heures."
       - text: A large coffee, please.
         translation: Un grand café, s’il vous plaît.
 

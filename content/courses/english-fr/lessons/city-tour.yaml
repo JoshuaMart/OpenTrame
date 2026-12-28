@@ -8,7 +8,7 @@ reviewers: []
 steps:
   - id: listen-for-most
     type: explanation
-    text: "Dans une visite, tout est « le plus » quelque chose. À l’oreille, -est est court, alors accrochez-vous à l’adjectif, ou à most. Le guide vous dit aussi où regarder."
+    text: "Dans une visite, tout est « le plus » quelque chose. À l’oreille, la fin en -est passe vite, alors accrochez-vous à l’adjectif, ou à most. Le guide vous dit aussi où regarder."
     examples:
       - text: "On your right, you can see the biggest hotel in the city."
         translation: "Sur votre droite, vous pouvez voir le plus grand hôtel de la ville."

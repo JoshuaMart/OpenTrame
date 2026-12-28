@@ -59,7 +59,7 @@ steps:
     translation: La banque est ouverte le matin.
     options:
       - text: at
-        feedback: At night, oui, mais in the morning.
+        feedback: "At va avec l’heure, et avec night. Pour le matin, c’est in : in the morning."
       - text: on
         feedback: >-
           On, c’est pour un jour : on Monday. Pour un moment de la journée : in the morning.

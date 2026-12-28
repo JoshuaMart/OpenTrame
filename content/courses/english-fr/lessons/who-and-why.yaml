@@ -59,7 +59,7 @@ steps:
 
   - id: who-does-it
     type: explanation
-    text: "Quand who fait l’action, pas de do, et le verbe prend un -s. Et pour « tous les combien », c’est how often. On répond avec every day, once a week, « une fois par semaine », ou twice a week, « deux fois »."
+    text: "Quand who fait l’action, pas de do, et le verbe prend un -s. Et pour « tous les combien », c’est how often. On répond avec every day, « tous les jours », once a week, « une fois par semaine », ou twice a week, « deux fois »."
     examples:
       - text: "Who lives here?"
         translation: "Qui habite ici ?"

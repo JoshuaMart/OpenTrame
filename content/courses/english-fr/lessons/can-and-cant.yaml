@@ -51,9 +51,7 @@ steps:
 
   - id: can-questions
     type: explanation
-    text: >-
-      Pour poser une question, can passe devant la personne. Avec can I, vous demandez la
-      permission. Avec can you, vous demandez un service.
+    text: "Pour poser une question, can passe devant la personne. Avec can I, vous demandez en général la permission. Avec can you, vous demandez souvent un service."
     examples:
       - text: Can you call a taxi, please?
         translation: Vous pouvez appeler un taxi, s’il vous plaît ?

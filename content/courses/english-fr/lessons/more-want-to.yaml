@@ -1,6 +1,6 @@
 schema: 1
 id: more-want-to
-title: "Want to et would like to"
+title: "Je veux, je voudrais"
 authors: []
 ai: true
 reviewers: []
@@ -18,7 +18,7 @@ steps:
         feedback: "Is est de trop : she wants to learn."
       - text: "wants"
         correct: true
-        feedback: "Avec she, want prend un -s, et to suit."
+        feedback: "Avec she, want prend un -s. Ensuite vient to."
 
   - id: book-a-table
     type: gap-choice

@@ -49,9 +49,7 @@ steps:
 
   - id: could-i
     type: explanation
-    text: >-
-      Et pour obtenir quelque chose pour vous-même, c’est could I ou can I. À plusieurs, could we ou
-      can we.
+    text: "Et quand c’est vous qui voulez avoir ou faire quelque chose, c’est could I ou can I. À plusieurs, could we ou can we."
     examples:
       - text: Can I sit here?
         translation: Je peux m’asseoir ici ?

@@ -14,7 +14,7 @@ steps:
       le participe passé.
     examples:
       - text: I have been to London twice.
-        translation: Je suis allé deux fois à Londres.
+        translation: "J’ai visité Londres deux fois."
       - text: She has finished two books this week.
         translation: Elle a terminé deux livres cette semaine.
       - text: This is the first time I have seen snow.
@@ -24,16 +24,14 @@ steps:
     type: gap-choice
     before: Have you ever
     after: to London?
-    translation: Êtes-vous déjà allé à Londres ?
+    translation: "Avez-vous déjà visité Londres ?"
     options:
       - text: went
         feedback: >-
           Went est le prétérit de go. Après have, il faut un participe passé : been.
       - text: been
         correct: true
-        feedback: >-
-          Have you ever been to : vous y êtes allé, et vous en êtes revenu. C’est pour cela qu’on
-          dit been, le participe de be.
+        feedback: "Have you ever been to parle d’un voyage terminé, retour compris. C’est pour cela qu’on dit been, le participe de be."
       - text: go
         feedback: >-
           Go n’a pas bougé. Après have, il faut un participe passé : been.

@@ -64,7 +64,7 @@ steps:
       - text: I’m a teacher.
         feedback: C’est votre métier. Omar demande where, « où ». Répondez I’m from Lyon.
       - text: I’m twenty-five.
-        feedback: C’est un âge. Avec where are you from, on vous demande d’où vous venez.
+        feedback: "C’est un âge. Avec where are you from, on vous demande d’où vous venez : I’m from Lyon."
 
   - id: your-job
     type: listening
@@ -76,14 +76,12 @@ steps:
     reply: true
     options:
       - text: I’m hungry.
-        feedback: Avoir faim, ce n’est pas un métier. What do you do? demande ce que vous faites dans la
-          vie.
+        feedback: "Avoir faim, ce n’est pas un métier. What do you do? demande ce que vous faites dans la vie : I’m a teacher."
       - text: I’m a teacher.
         correct: true
         feedback: What do you do? C’est bien votre métier qu’elle demande.
       - text: I live near the station.
-        feedback: Sofia ne demande pas où vous habitez. What do you do?, c’est « que faites-vous dans la
-          vie ? ».
+        feedback: "Sofia ne demande pas où vous habitez, mais ce que vous faites dans la vie. Répondez I’m a teacher."
 
   - id: spelling
     type: explanation

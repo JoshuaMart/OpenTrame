@@ -69,7 +69,7 @@ steps:
     options:
       - text: better
         correct: true
-        feedback: Good devient better. Pas de -er, pas de more.
+        feedback: "Good devient better : ni gooder, ni more good."
       - text: more good
         feedback: >-
           Good a son propre mot pour « meilleur » : better.

@@ -17,7 +17,7 @@ steps:
 
   - id: sign-up
     type: dialogue
-    context: Vous commencez un cours d’anglais à Londres. Vous vous appelez Camille Martin.
+    context: "Vous commencez un cours d’anglais. Vous vous appelez Camille Martin."
     lines:
       - speaker: Réceptionniste
         text: Good morning. Can I help you?
@@ -39,8 +39,7 @@ steps:
       - prompt: Répondez.
         options:
           - text: It’s Martin.
-            feedback: >-
-              Martin, c’est votre nom de famille. On vous demande le prénom : first name.
+            feedback: "Martin, c’est votre nom de famille. First name, c’est le prénom : it’s Camille."
           - text: He’s Camille.
             feedback: >-
               He parle d’une personne. Pour donner un nom, on dit it’s : it’s Camille.
@@ -56,10 +55,9 @@ steps:
             correct: true
             feedback: Surname, c’est le nom de famille. Et vous l’avez épelé, comme on vous le demandait.
           - text: Camille. C, A, M, I, L, L, E.
-            feedback: >-
-              Camille, c’est votre prénom. On vous demande le nom de famille : surname.
+            feedback: "Camille, c’est votre prénom. Surname, c’est le nom de famille : Martin. M, A, R, T, I, N."
           - text: Martin. Yes, I can.
-            feedback: « Oui, je peux »… et on attend toujours. Can you spell it? vous demande de l’épeler.
+            feedback: "« Oui, je peux »… et on attend toujours. Can you spell it? vous demande de l’épeler : M, A, R, T, I, N."
       - speaker: Réceptionniste
         text: Thank you. Do you live far from here?
         translation: Merci. Vous habitez loin d’ici ?

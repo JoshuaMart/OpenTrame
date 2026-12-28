@@ -68,7 +68,7 @@ steps:
         line: 2
         options:
           - text: "Dans la rue"
-            feedback: "Tom dit où il l’a trouvé, avec in my."
+            feedback: "Tom dit où est le chien, avec in my."
           - text: "Chez le vétérinaire"
             feedback: "Le chien va bien : he’s fine. Cherchez un lieu, après in my."
           - text: "Chez Tom"

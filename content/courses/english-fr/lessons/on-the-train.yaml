@@ -16,8 +16,8 @@ steps:
         translation: Cette place est prise.
       - text: We arrive in Leeds at noon.
         translation: Nous arrivons à Leeds à midi.
-      - text: Are you ready? Yes, I am.
-        translation: Vous êtes prêts ? Oui.
+      - text: "Are you at work? Yes, I am."
+        translation: "Vous êtes au travail ? Oui."
 
   - id: next-to-a-lady
     type: dialogue

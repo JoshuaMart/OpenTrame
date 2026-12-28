@@ -8,9 +8,7 @@ reviewers: []
 steps:
   - id: feelings
     type: explanation
-    text: >-
-      En français, on a trente ans, on a faim, on a froid, on a peur. En anglais, on « est » tout
-      cela : c’est be, jamais have.
+    text: "En français, on a trente ans, on a faim, on a froid, on a peur, on a raison. En anglais, on « est » tout cela : c’est be, jamais have."
     examples:
       - text: I am hungry.
         translation: J’ai faim.

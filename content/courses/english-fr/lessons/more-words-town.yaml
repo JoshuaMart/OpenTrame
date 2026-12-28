@@ -27,7 +27,7 @@ steps:
     translation: "Je vais au travail à pied."
     options:
       - text: "with foot"
-        feedback: "« À pied », c’est on foot."
+        feedback: "With, c’est « avec ». « À pied » se dit on foot."
       - text: "on foot"
         correct: true
         feedback: "On foot, l’exception : les transports prennent by."

@@ -35,7 +35,7 @@ steps:
 
   - id: feeling-ill
     type: dialogue
-    context: Vous ne vous sentez pas bien. Vous entrez dans une pharmacie, à Manchester.
+    context: "Vous ne vous sentez pas bien. Dans une pharmacie de Manchester, c’est enfin votre tour."
     lines:
       - speaker: Pharmacienne
         text: Hello. How can I help?

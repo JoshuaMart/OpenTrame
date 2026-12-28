@@ -28,7 +28,7 @@ steps:
           Quiet décrit une chose ou une personne : « a quiet street ». Ici, on dit comment il a
           fermé la porte : quietly.
       - text: silent
-        feedback: Silent est un adjectif, lui aussi. On pourrait dire silently.
+        feedback: "Silent est un adjectif, lui aussi. Pour dire comment il a fermé la porte, il faut -ly : quietly."
       - text: quietly
         correct: true
         feedback: On dit comment il a fermé la porte, donc -ly.

@@ -76,9 +76,9 @@ steps:
         line: 2
         options:
           - text: "À 11 h 30"
-            feedback: "À cette heure-là, l’avion part. Cherchez have to."
+            feedback: "À cette heure-là, l’avion part. Cherchez at the airport."
           - text: "À 10 h 30"
-            feedback: "Ce serait une heure avant. Relisez la ligne avec have to."
+            feedback: "Ce serait une heure avant. Relisez la ligne avec at the airport."
           - text: "À 9 h 30"
             correct: true
             feedback: "Two hours before, deux heures avant le vol."

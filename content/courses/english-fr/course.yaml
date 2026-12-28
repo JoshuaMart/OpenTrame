@@ -84,7 +84,7 @@ skills:
     lessons: [be-or-have]
     practice: [more-be-or-have]
   - id: there-is
-    title: There is et there are
+    title: Dire « il y a »
     theme: present
     level: A1
     requires: [be-present]
@@ -133,7 +133,7 @@ skills:
     lessons: [dont-or-doesnt]
     practice: [more-negation-do]
   - id: questions-do
-    title: Questions avec do et does
+    title: Poser une question au présent
     theme: questions
     level: A1
     requires: [present-simple]
@@ -181,7 +181,7 @@ skills:
     lessons: [emmas-brother]
     practice: [more-possessive-s]
   - id: some-any
-    title: Some et any
+    title: Du, de la, des
     theme: nouns
     level: A1
     requires: [plurals, negation-do, questions-do]
@@ -196,21 +196,21 @@ skills:
     cefrj: [8, 9, 11, 12]
     lessons: [this-or-that]
   - id: possessives
-    title: My, your, his, her
+    title: Mon, votre, son, leur
     theme: pronouns
     level: A1
     cefrj: [6]
     lessons: [his-or-her, its-or-it-is]
     practice: [more-possessives]
   - id: object-pronouns
-    title: Me, le, la, les, lui
+    title: Le, la, les, lui, nous
     theme: pronouns
     level: A1
     cefrj: [7]
     lessons: [call-me]
     practice: [more-object-pronouns]
   - id: frequency-adverbs
-    title: Always, often, never
+    title: Toujours, souvent, jamais
     theme: adverbs
     level: A1
     requires: [present-simple]
@@ -231,7 +231,7 @@ skills:
     cefrj: [21]
     lessons: [in-on-at-place]
   - id: can
-    title: Can et can’t
+    title: Pouvoir et savoir faire
     theme: modals
     level: A1
     requires: [present-simple]
@@ -246,7 +246,7 @@ skills:
     lessons: [go-and-dont]
     practice: [more-imperative]
   - id: want-to
-    title: Want to et would like to
+    title: Je veux, je voudrais
     theme: patterns
     level: A1
     requires: [present-simple]
@@ -429,7 +429,7 @@ skills:
     cefrj: [62]
     lessons: [past-and-now, still-true]
   - id: going-to
-    title: Be going to
+    title: Dire ce qui va se passer
     theme: future
     level: A2
     requires: [present-continuous]
@@ -444,7 +444,7 @@ skills:
     cefrj: [141]
     lessons: [decide-and-predict]
   - id: have-to
-    title: Have to et don’t have to
+    title: Obligé ou pas ?
     theme: modals
     level: A2
     requires: [present-simple, negation-do]
@@ -496,7 +496,7 @@ skills:
     requires: [should, like-ing, bored-boring, zero-conditional]
     lessons: [liam-cant-sleep, everyone-has-advice, sarah-needs-advice, advise-aloud]
   - id: polite-requests
-    title: Could you et would you
+    title: Demander poliment
     theme: modals
     level: A2
     requires: [can]
@@ -589,7 +589,7 @@ skills:
     cefrj: [22]
     lessons: [mine-or-yours]
   - id: somebody-anything
-    title: Somebody, anything, nobody
+    title: Quelqu’un, rien, nulle part
     theme: pronouns
     level: A2
     requires: [some-any]
@@ -603,7 +603,7 @@ skills:
     cefrj: [66]
     lessons: [what-were-you-doing]
   - id: movement-prepositions
-    title: To, into, from
+    title: Aller, venir, entrer, sortir
     theme: prepositions
     level: A2
     requires: [place-prepositions]

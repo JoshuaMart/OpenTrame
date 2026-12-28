@@ -72,9 +72,7 @@ steps:
         correct: true
         feedback: Ready est un adjectif, il va avec be. Une chambre, c’est it, donc isn’t.
       - text: doesn’t
-        feedback: >-
-          Doesn’t a besoin d’un verbe derrière lui. Ready est un adjectif : my room isn’t
-          ready.
+        feedback: "Dans une phrase complète, doesn’t va devant un verbe. Ready est un adjectif : my room isn’t ready."
       - text: not
         feedback: >-
           Il manque le verbe : my room is not ready, ou isn’t ready.

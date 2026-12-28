@@ -58,7 +58,7 @@ steps:
       - text: These trousers are too big.
         translation: Ce pantalon est trop grand.
       - text: Your jeans are on the chair.
-        translation: Ton jean est sur la chaise.
+        translation: "Votre jean est sur la chaise."
 
   - id: black-trousers
     type: gap-choice

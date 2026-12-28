@@ -63,7 +63,7 @@ steps:
       - text: are
         feedback: "« Cheveux » est un pluriel, mais pas hair : her hair is."
       - text: have
-        feedback: "Il s’agit de décrire, donc c’est be. Et hair est au singulier : her hair is."
+        feedback: "« Sont » se dit avec be, pas avec have. Et hair est au singulier : her hair is."
       - text: is
         correct: true
         feedback: Hair est au singulier, donc is.

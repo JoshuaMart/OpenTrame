@@ -8,9 +8,7 @@ reviewers: []
 steps:
   - id: first-place
     type: explanation
-    text: >-
-      Le mot qui pose la question passe en premier : where, « où », when, « quand », what time, « à
-      quelle heure ». Ensuite viennent do, does ou be. Et pour un prix, « combien » se dit how much.
+    text: "Le mot qui pose la question passe en premier : where, « où », when, « quand », what time, « à quelle heure ». Ensuite viennent do, does ou be. Et « combien » se dit how much pour un prix, how many pour compter des choses ou des personnes."
     examples:
       - text: Where do you live?
         translation: Où habitez-vous ?

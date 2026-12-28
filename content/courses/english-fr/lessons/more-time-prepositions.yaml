@@ -55,7 +55,7 @@ steps:
     translation: "Je n’arrive pas à dormir la nuit."
     options:
       - text: "on"
-        feedback: "On va avec un jour. « La nuit », c’est at night."
+        feedback: "On, c’est pour un jour. « La nuit », c’est at night."
       - text: "in"
         feedback: "In the morning, oui, mais at night, sans the."
       - text: "at"

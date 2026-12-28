@@ -42,9 +42,9 @@ steps:
         correct: true
         feedback: Un seul problème, donc there is.
       - text: It has
-        feedback: « Il y a » ne se traduit pas mot à mot. On dit there is, ou there are.
+        feedback: "« Il y a » ne se traduit pas mot à mot. Pour un seul problème, dites there is."
       - text: It is
-        feedback: It is veut dire « c’est ». Pour « il y a », dites there is, ou there are.
+        feedback: "It is veut dire « c’est ». Pour « il y a », avec un seul problème, dites there is."
 
   - id: ask-there
     type: explanation

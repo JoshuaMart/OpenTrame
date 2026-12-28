@@ -8,10 +8,7 @@ reviewers: []
 steps:
   - id: when-it-happened
     type: explanation
-    text: >-
-      Hier, l’an dernier, en 2019 : dès que vous dites quand c’est arrivé, l’anglais prend le
-      prétérit. Le piège vient du français. On dit « j’ai perdu mes clés », et on a envie de mettre
-      have. Ici, il ne faut pas.
+    text: "Hier, l’an dernier, en 2019 : dès que vous dites quand c’est arrivé, l’anglais prend le prétérit, sans have, même si le français dit « j’ai perdu mes clés ». Le plus souvent, on ajoute -ed, ou -d après un e : watch, watched, move, moved. Des verbes courants changent à leur façon : lose, lost, go, went. Pour dire non, c’est didn’t, puis le verbe tout simple."
     examples:
       - text: I lost my keys yesterday.
         translation: J’ai perdu mes clés hier.
@@ -57,7 +54,7 @@ steps:
     type: gap-choice
     before: I
     after: go out last night.
-    translation: Je ne suis pas sorti hier soir.
+    translation: "Je n’ai pas bougé de chez moi hier soir."
     options:
       - text: haven’t
         feedback: >-

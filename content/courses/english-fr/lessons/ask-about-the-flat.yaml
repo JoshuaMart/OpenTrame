@@ -8,7 +8,7 @@ reviewers: []
 steps:
   - id: a-fridge
     type: speaking
-    context: Vous entrez dans la cuisine.
+    context: "Vous êtes encore dans le salon."
     text: Is there a fridge?
     translation: Est-ce qu’il y a un frigo ?
     tip: "Pas de mot interrogatif au début : ici, en général, la voix monte à la fin."

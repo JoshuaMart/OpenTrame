@@ -8,9 +8,7 @@ reviewers: []
 steps:
   - id: before-the-verb
     type: explanation
-    text: >-
-      En français, on dit « je mange souvent ». En anglais, le petit mot passe en général avant le
-      verbe : I often eat. C’est pareil pour always, usually et never.
+    text: "En français, on dit « je mange souvent ». En anglais, le petit mot passe en général avant le verbe : I often eat. C’est pareil pour always, « toujours », usually, « d’habitude », et never, « jamais »."
     examples:
       - text: I often eat at home.
         translation: Je mange souvent à la maison.
@@ -68,8 +66,7 @@ steps:
     translation: Il est toujours en retard.
     options:
       - text: is all the time
-        feedback: >-
-          All the time se dit bien, mais à la fin : « He is late all the time ».
+        feedback: "All the time se dit bien, mais à la fin : « He is late all the time ». Ici, juste après is, c’est always : he is always late."
       - text: is ever
         feedback: >-
           Ever sert surtout à poser une question, comme « Are you ever late? ». Pour « toujours »,

@@ -12,7 +12,7 @@ steps:
     words:
       - text: mother
         translation: la mère
-        note: En famille, on dit plutôt mum.
+        note: "En famille, on dit plutôt mum, ou mom aux États-Unis."
       - text: father
         translation: le père
         note: En famille, on dit plutôt dad.

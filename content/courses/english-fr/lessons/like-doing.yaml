@@ -59,7 +59,7 @@ steps:
 
   - id: like-or-would-like
     type: explanation
-    text: "I like parle de vos goûts, en général. I’d like parle d’une envie, là, maintenant ou bientôt. Il est suivi de to, sans -ing."
+    text: "I like parle de vos goûts, en général. I’d like parle d’une envie, là, maintenant ou bientôt. Le verbe qui suit prend to, sans -ing."
     examples:
       - text: "I like watching films."
         translation: "J’aime regarder des films."

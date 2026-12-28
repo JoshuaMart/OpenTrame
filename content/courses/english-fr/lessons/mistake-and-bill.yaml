@@ -65,8 +65,7 @@ steps:
             correct: true
             feedback: It, c’est le plat.
           - text: Yes, I’m delicious, thank you.
-            feedback: >-
-              Vous venez de dire que vous êtes délicieux. Le plat, c’est it : it’s delicious.
+            feedback: "Avec I’m, vous parlez de vous, pas du plat. Le plat, c’est it : it’s delicious."
           - text: Yes, he’s delicious, thank you.
             feedback: He, c’est pour une personne. Un plat, c’est it.
       - speaker: Serveuse

@@ -26,7 +26,7 @@ steps:
         feedback: "La toux, oui : cough. Mais le dos, c’est the back, et il a dit headache, le mal de
           tête."
       - text: Il a mal aux dents
-        feedback: Les dents, ce sont les teeth. Dans headache, vous entendez head, la tête.
+        feedback: "Les dents, ce sont les teeth. Il a dit cough, la toux, et headache, le mal de tête."
       - text: Il tousse et il a mal à la tête
         correct: true
         feedback: Cough pour la toux, headache pour la tête.

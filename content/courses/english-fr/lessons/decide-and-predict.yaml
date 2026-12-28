@@ -73,7 +73,7 @@ steps:
         correct: true
         feedback: Won’t fait la négation, et be reste be.
       - text: don’t will be
-        feedback: Will se débrouille sans don’t. Pour dire non, c’est won’t.
+        feedback: "Will se débrouille sans don’t. Pour dire non : we won’t be late."
       - text: won’t
         feedback: >-
           Il manque le verbe. Late est un adjectif, il lui faut be : we won’t be late.

@@ -1,6 +1,6 @@
 # Recherche anglais : par quoi commencer, dans quel ordre
 
-**Le mainteneur a accepté le plan (P63) : et il est appliqué, voir [l’état](#le-plan-propose).** Recherche du 28 décembre 2026, à la demande du mainteneur, étonné « de ne pas avoir le cours de présentation en premier ». Les 158 leçons d’anglais ont été lues : textes, exemples, dialogues, questions et réponses proposées. **Les explications de chaque réponse et les indices n’ont pas été relus.** Aucun professeur n’a participé.
+**Le mainteneur a accepté le plan (P63) : et il est appliqué, voir [l’état](#le-plan-propose).** Recherche du 28 décembre 2026, à la demande du mainteneur, étonné « de ne pas avoir le cours de présentation en premier ». Les 158 leçons d’anglais ont été lues : textes, exemples, dialogues, questions et réponses proposées. Les explications et les indices ont été relus ensuite, voir [Relecture complète](#relecture-complete). Aucun professeur n’a participé.
 
 ## L’essentiel
 
@@ -111,6 +111,21 @@ Simulé avec `nextSession`, pour 4, 9, 21, 43, 76, 98 et 158 leçons déjà fait
 2. Une lecture pour « se présenter » : une fiche à remplir, avec prénom, nom, adresse, téléphone.
 3. Une situation d’urgence : perdre son téléphone, appeler de l’aide (n° 13 de l’[audit](./audit-cours)).
 4. Séparer *I live* et *he lives*. Il faudrait refaire une leçon publiée : à éviter sans preuve que cela gêne.
+
+## Relecture complète
+
+Faite le 28 décembre 2026 par six IA, à la demande du mainteneur : les 191 autres leçons d’anglais publiées, entraînement compris, lues en entier (textes, traductions, indices, explications de chaque réponse). Chaque défaut a été vérifié dans la leçon avant correction. **Aucun professeur n’a participé.**
+
+- **Aucune phrase anglaise fausse, aucune explication attachée à la mauvaise réponse.** 86 textes corrigés dans 61 leçons, sans toucher à un identifiant, à une réponse proposée ni à un exercice.
+- **Demandé avant d’être appris :** le *-ed* du passé et *didn’t* (`finished-past`), *how many* (`where-when-how`), *jumper* (`shop-signs`), *always* sans traduction (`always-often-never`).
+- **Titres qui donnaient la réponse :** 4 leçons, et 13 notions avec leurs leçons d’entraînement (« Some et any » devient « Du, de la, des »).
+- **Explications sans la bonne réponse**, surtout dans les écoutes, où l’on n’a qu’un essai.
+- **Histoire :** le cours d’anglais était à Londres alors que l’élève y disait habiter près de la gare, et vit à Manchester. La ville du cours n’est plus nommée.
+
+Laissés tels quels, car discutables :
+
+- `emma-comes-to-town/where-first` refuse *the oldest library of the city*, que certains anglophones accepteraient. L’explication le dit. Il faudrait changer une réponse publiée.
+- `am-is-are/engineer` traduit par « ingénieur », au masculin.
 
 ## Ce que la recherche ne tranche pas
 

@@ -8,9 +8,7 @@ reviewers: []
 steps:
   - id: keep-together
     type: explanation
-    text: >-
-      Le verbe et son complément n’aiment pas être séparés. On dit speak English well, jamais speak
-      well English. Le petit mot se met avant le verbe, ou après le complément.
+    text: "Le verbe et son complément n’aiment pas être séparés. On dit speak English well, jamais speak well English. Selon le mot, il se met avant le verbe, comme often, ou après le complément, comme well."
     examples:
       - text: I like coffee very much.
         translation: J’aime beaucoup le café.
@@ -56,9 +54,7 @@ steps:
     translation: J’ai acheté hier un vélo.
     options:
       - text: bought yesterday a bike
-        feedback: >-
-          Yesterday s’est glissé entre bought et a bike. Mettez-le à la fin, ou tout au début de la
-          phrase.
+        feedback: "Yesterday s’est glissé entre bought et a bike. Mettez-le à la fin : I bought a bike yesterday. Tout au début de la phrase, c’est possible aussi."
       - text: have bought a bike yesterday
         feedback: >-
           Les mots sont dans le bon ordre. Mais hier, c’est terminé, donc prétérit : I bought.
@@ -73,13 +69,9 @@ steps:
     translation: Elle fait tous les jours ses exercices.
     options:
       - text: does every day her exercises
-        feedback: >-
-          Every day s’est glissé entre does et her exercises. Mettez-le à la fin, ou tout au début
-          de la phrase.
+        feedback: "Every day s’est glissé entre does et her exercises. Mettez-le à la fin : she does her exercises every day. Tout au début de la phrase, c’est possible aussi."
       - text: does her exercises every day
         correct: true
         feedback: Does et her exercises restent ensemble, every day passe après.
       - text: every day does her exercises
-        feedback: >-
-          Often peut passer devant le verbe, every day non. Mettez-le à la fin, ou tout au début de
-          la phrase.
+        feedback: "Often peut passer devant le verbe, every day non. Mettez-le à la fin : she does her exercises every day. Tout au début de la phrase, c’est possible aussi."
