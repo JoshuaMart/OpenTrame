@@ -54,6 +54,7 @@ const agents = [
       { text: 'Choix mobile', link: '/agents/choix-mobile' },
       { text: 'Format des cours', link: '/agents/format-cours' },
       { text: 'Audit des cours', link: '/agents/audit-cours' },
+      { text: 'Conversation', link: '/agents/conversation' },
       { text: 'Modèle de progression', link: '/agents/progression' },
       { text: 'Niveau et lacunes', link: '/agents/niveau-et-lacunes' },
       { text: 'Échecs', link: '/agents/echecs' },

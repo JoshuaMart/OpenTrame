@@ -38,6 +38,7 @@ Une information a une seule place. Les autres pages font un lien.
 | Test de niveau et lacunes en anglais (proposé) | [Niveau et lacunes](./niveau-et-lacunes) |
 | Creux des cours, par utilité, et exercice de parole | [Audit des cours](./audit-cours) |
 | Comment les vrais cours d’anglais sont construits, nouvel ordre proposé | [Recherche anglais](./recherche-anglais) |
+| Où ajouter de la conversation, avec ou sans IA (proposé) | [Conversation](./conversation) |
 | Notation, exercices, banque de problèmes, moteur | [Échecs](./echecs) |
 | Pourquoi 0 à 800 et des problèmes adaptés | [Recherche échecs](./recherche-echecs) |
 | Présentation du projet pour un visiteur, avec son logo et ses écrans (`docs/assets`) | `README.md`, à la racine |
