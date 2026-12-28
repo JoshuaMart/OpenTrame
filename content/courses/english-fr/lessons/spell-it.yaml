@@ -18,7 +18,7 @@ steps:
 
   - id: first-guest
     type: listening
-    context: Vous arrivez à votre hôtel, à Dublin. À la réception, une femme donne son prénom, puis elle l’épelle.
+    context: Vous arrivez à votre hôtel, à Dublin. À la réception, une femme épelle son prénom.
     speaker: Femme
     text: K, A, T, E.
     translation: K, A, T, E.
@@ -34,7 +34,7 @@ steps:
 
   - id: second-guest
     type: listening
-    context: Son mari donne le sien.
+    context: Son mari épelle le sien.
     speaker: Homme
     text: M, I, K, E.
     translation: M, I, K, E.

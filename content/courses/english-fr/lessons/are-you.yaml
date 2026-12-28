@@ -1,6 +1,6 @@
 schema: 1
 id: are-you
-title: Are you…? I’m not…
+title: "Être : poser une question, dire non"
 authors: []
 ai: true
 reviewers: []
@@ -24,7 +24,7 @@ steps:
     translation: Vous venez de Dublin ?
     options:
       - text: Do you
-        feedback: "Il y a déjà un verbe, be, et il se débrouille seul : are you from Dublin?"
+        feedback: "From n’est pas un verbe. Il faut be, et il se passe de do : are you from Dublin?"
       - text: Is you
         feedback: "Avec you, c’est are : are you from Dublin?"
       - text: Are you

@@ -9,8 +9,8 @@ steps:
   - id: three-lifebelts
     type: explanation
     text: >-
-      On va vous parler trop vite, et c’est normal. Avec ces trois phrases, vous gardez la
-      conversation. Sorry, au début, fait passer la demande en douceur.
+      On va vous parler trop vite, et c’est normal. Avec ces trois phrases, vous gardez le
+      fil de la conversation. Sorry, au début, fait passer la demande en douceur.
     examples:
       - text: Sorry, I don’t understand.
         translation: Pardon, je ne comprends pas.
@@ -99,7 +99,7 @@ steps:
             correct: true
             feedback: Slowly, « lentement », vient à la fin.
           - text: Can you speak French, please?
-            feedback: "Bien essayé ! Mais là, vous demandez du français. « Lentement », c’est slowly."
+            feedback: "Bien essayé ! Mais là, vous demandez du français. « Lentement », c’est slowly : can you speak slowly, please?"
       - speaker: Réceptionniste
         text: Oh, sorry! Breakfast… is from seven… to ten.
         translation: Oh, pardon ! Le petit déjeuner… de sept heures… à dix heures.

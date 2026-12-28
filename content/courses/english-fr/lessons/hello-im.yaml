@@ -62,7 +62,7 @@ steps:
             correct: true
             feedback: I’m, puis votre prénom. C’est tout.
           - text: Goodbye! I’m Camille.
-            feedback: Goodbye, c’est « au revoir ». Nora vient d’arriver, dites hello.
+            feedback: "Goodbye, c’est « au revoir ». Vous venez de vous rencontrer : hello! I’m Camille."
       - speaker: Nora
         text: Nice to meet you, Camille.
         translation: C’est un plaisir de vous rencontrer, Camille.

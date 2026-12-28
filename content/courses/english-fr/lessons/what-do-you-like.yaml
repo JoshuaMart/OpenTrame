@@ -49,7 +49,7 @@ steps:
           - text: I like the music and the films.
             feedback: "En général, pas de the : I like music and films."
           - text: I’m like music and films.
-            feedback: "Like est déjà le verbe. Avec I’m, vous dites que vous ressemblez à un film."
+            feedback: "Like est déjà le verbe. Avec I’m, vous dites que vous ressemblez à un film. Dites I like music and films."
       - speaker: Sofia
         text: Me too! Do you play tennis?
         translation: Moi aussi ! Vous jouez au tennis ?

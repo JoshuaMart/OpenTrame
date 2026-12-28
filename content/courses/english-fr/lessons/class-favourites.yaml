@@ -29,7 +29,7 @@ steps:
         correct: true
         feedback: Love d’abord, puis but et don’t play.
       - text: Il n’aime pas la musique
-        feedback: "Don’t va avec play, pas avec la musique. Il a dit I love music."
+        feedback: "Don’t va avec play, pas avec la musique. Il a dit I love music, mais il ne joue pas de guitare."
 
   - id: omar-reading
     type: listening

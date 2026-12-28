@@ -89,7 +89,7 @@ steps:
             feedback: "Ici, « de » se dit from : I’m from France."
           - text: I’m from France.
             correct: true
-            feedback: I’m from, et le pays, sans rien devant.
+            feedback: I’m from, et le pays, en général sans rien devant.
       - speaker: Nora
         text: I love France! This is Pablo, my husband.
         translation: J’adore la France ! Voici Pablo, mon mari.
@@ -101,7 +101,7 @@ steps:
             correct: true
             feedback: La même question que Nora, mot pour mot.
           - text: Hello, Pablo! How are you?
-            feedback: How are you?, c’est « comment allez-vous ? ». Pour le lieu, commencez par where.
+            feedback: "How are you?, c’est « comment allez-vous ? ». Pour le lieu : where are you from?"
       - speaker: Pablo
         text: I’m from Spain. Nice to meet you!
         translation: Je viens d’Espagne. C’est un plaisir de vous rencontrer !

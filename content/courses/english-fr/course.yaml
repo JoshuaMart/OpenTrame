@@ -71,7 +71,7 @@ skills:
     lessons: [am-is-are]
     practice: [more-be-present]
   - id: be-questions
-    title: Are you…? et I’m not
+    title: "Être : poser une question, dire non"
     theme: questions
     level: A1
     requires: [be-present]
