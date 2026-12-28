@@ -38,8 +38,8 @@ La [liste complète](./notions-anglais) va de A1 à B2. **Toutes celles de nivea
 | 1 | Se présenter, parler de soi | *be*, *are you…?*, être ou avoir, nombres, présent simple | **Prêt** |
 | 2 | Au café, au restaurant | *could you*, *would you* | **Prêt** |
 | 3 | Demander son chemin, prendre le train | *in / on / at* pour les lieux, impératif | **Prêt** |
-| 4 | À l’hôtel, à l’aéroport | *there is*, *can*, *have to* | **Prêt** |
-| 5 | Faire des achats | *much / many*, comparatif | **Prêt** |
+| 4 | À l’hôtel, à l’aéroport | *have to*, *I work* ou *I’m working* | **Prêt** |
+| 5 | Faire des achats | *much / many*, *too / enough*, comparatif | **Prêt** |
 | 6 | Raconter son week-end, ses projets | questions au passé, *going to*, *will* | **Prêt** |
 | 7 | Présenter sa famille | *my / his / her*, *’s*, pluriel, adjectifs | **Prêt** |
 | 8 | Raconter sa journée | *in / on / at* pour l’heure et les jours, *always / never*, *be + -ing*, *because* | **Prêt** |
@@ -50,7 +50,7 @@ La [liste complète](./notions-anglais) va de A1 à B2. **Toutes celles de nivea
 
 **Le cours commence par parler.** Dans le premier épisode, on salue, on dit son nom et d’où l’on vient, on épelle, et on fait répéter. Les règles viennent dans l’épisode suivant.
 
-Les lots 7 à 12 sont de niveau A1 : l’application les propose avant l’hôtel et le restaurant. **Décidé :** on apprend à commander un thé dès le niveau A1.
+Les lots 7 à 12 sont de niveau A1 : l’application les propose avant l’hôtel et le restaurant. En A2, le week-end et les conseils passent avant le restaurant et les achats : on parle plus tôt au passé et au futur. **Décidé :** on apprend à commander un thé dès le niveau A1.
 
 Dans un **dialogue à compléter**, le serveur parle en anglais et on choisit sa réponse. Chaque mauvaise réponse a son explication : « addition » se dit *bill*, *plate* est une assiette. Les traductions s’affichent si on les demande.
 
