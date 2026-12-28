@@ -62,13 +62,13 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 - elle comprend un accent français, sinon une bonne phrase est refusée. Une phrase non reconnue ne doit jamais compter comme une faute ;
 - 20 démarrages et arrêts, un refus d’autorisation, un lieu bruyant.
 
-**L’essai est fait, et la réponse est non** (voir plus bas) : `apps/trial-speech`, une application séparée, « Essai reconnaissance ». Elle n’utilise que `createOnDeviceSpeechRecognizer` (Android 13 et plus dans l’essai), jamais la version en ligne. À supprimer une fois les mesures notées ici.
+**L’essai est fait, et la réponse est non** (voir plus bas) : `apps/trial-speech`, une application séparée, « Essai reconnaissance ». Elle n’utilise que `createOnDeviceSpeechRecognizer` (Android 13 et plus dans l’essai), jamais la version en ligne. Les mesures sont notées ici, et l’application a été supprimée le 28 décembre 2026. Pour la retrouver : `git checkout 14f9b34 -- apps/trial-speech`.
 
 - Douze phrases : huit normales, puis quatre avec une erreur faite exprès (*leave* pour *live*, *angry* pour *hungry*, *tree* pour *three*, *work* pour *works*). La reconnaissance peut deviner le bon mot : c’est ce que mesurent ces quatre-là.
 - « Contrôle sans parler » donne à la reconnaissance la voix du téléphone, dans un fichier, sans bruit. S’il échoue, le problème n’est pas l’accent.
 - Un même enregistrement sert à se réécouter **et** à être reconnu (`EXTRA_AUDIO_SOURCE`). La case « Laisser Android ouvrir le micro lui-même » permet de comparer.
 - L’application n’a pas l’accès à Internet, mais la reconnaissance tourne dans une autre, qui l’a. La documentation d’Android ne promet pas que le son reste sur le téléphone : **seul un essai en mode avion, Wi-Fi coupé, montre qu’elle s’en passe.**
-- « 9:30 » vaut *half past nine*, et *tee* vaut *tea* : voir `match.js` et son test.
+- « 9:30 » vaut *half past nine*, et *tee* vaut *tea* : voir `match.js` et son test, dans l’essai.
 - `createOnDeviceSpeechRecognizer` est annoncé comme déprécié pour une version future d’Android. À revoir avant de l’utiliser dans les leçons.
 
 **Contrôle du 26 décembre 2026**, Galaxy S23 Ultra, Android 17, avec réseau, voix du téléphone donnée par un fichier : 8 phrases comprises sur 8, et 3 erreurs remarquées sur 4. *Tree* est entendu *three* : la reconnaissance devine, elle ne dira donc rien d’un *th* raté. À retenir pour les leçons :
@@ -157,7 +157,7 @@ Astra seul, mis en difficulté :
 
 **Conclusion : seul Astra passe le seuil, avec des voix de synthèse.** Le mainteneur a demandé de l’ajouter directement à l’application, en option (D47). Premier essai avec sa voix, le 27 décembre : l’erreur faite exprès est trouvée. Restent à compter les fausses alertes, avec sa voix et d’autres.
 
-Relancer le contrôle de l’essai sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
+Une fois l’essai retrouvé, relancer son contrôle sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
 
 Construire : `cd apps/trial-speech && ./gradlew assembleDebug`, avec `ANDROID_HOME`. Tester la comparaison : `node --test apps/trial-speech/test/*.mjs`.
 
