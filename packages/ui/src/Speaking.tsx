@@ -230,12 +230,12 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
     <>
       {step.context && <p className="context">{step.context}</p>}
       <div>
-        {hidden ? <p className="prompt"><b>Dites-le en anglais</b></p> : <p className="sentence" lang={lang}>
+        {hidden ? <p className="prompt"><b>{step.tip ? 'Dites-le en anglais' : 'À vous, en anglais'}</b></p> : <p className="sentence" lang={lang}>
           {heardAs ? heardAs.words.map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span className={`heard-${w.state}`}>{w.text}</span></Fragment>) : step.text}
         </p>}
         <p className={hidden ? 'sentence' : 'muted'}>{step.translation}</p>
       </div>
-      {!heardAs && !hidden && <p className="hint"><Icon name="hint" />{step.tip}</p>}
+      {step.tip && !heardAs && !hidden && <p className="hint"><Icon name="hint" />{step.tip}</p>}
 
       {state === 'ask' ? (
         <div className="mic-ask">

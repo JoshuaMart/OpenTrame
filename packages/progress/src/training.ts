@@ -1,4 +1,4 @@
-import type { Step } from '@opentrame/schema'
+import { neededSteps, type Step } from '@opentrame/schema'
 import { attemptsOf, courseProgress, isPassed, key, review, taught, teaching, type Activity, type CourseContent } from './course.ts'
 import type { Attempt } from './attempt.ts'
 
@@ -42,14 +42,19 @@ export function trainingSession(content: CourseContent, attempts: readonly Attem
   return session
 }
 
-/** Exercises of one type already done in a lesson, the ones done longest ago first. `size`: how many at most. */
+/**
+ * Exercises of one type already done in a lesson, the ones done longest ago first. `size`: how many at most.
+ * A sentence to say can wait in a lesson already done: never said, it comes first.
+ */
 export function trainingByType(content: CourseContent, attempts: readonly Attempt[], type: Step['type'], size: number): Activity[] {
   const last = new Map<string, number>()
   for (const a of attemptsOf(attempts, content.course.id)) if (a.source !== 'placement') last.set(key(a.lessonId, a.stepId), Date.parse(a.at))
+  const done = taught(content, attempts)
+  const waits = (lessonId: string) => type === 'speaking' && neededSteps(content.lessons.find((l) => l.id === lessonId)!).every((s) => done.has(key(lessonId, s.id)))
   return content.course.skills
     .flatMap((s) => s.lessons.flatMap((id) => (content.lessons.find((l) => l.id === id)?.steps ?? []).map((step) => ({ skillId: s.id, lessonId: id, step }))))
-    .filter(({ lessonId, step }) => step.type === type && last.has(key(lessonId, step.id)))
-    .toSorted((a, b) => last.get(key(a.lessonId, a.step.id))! - last.get(key(b.lessonId, b.step.id))!)
+    .filter(({ lessonId, step }) => step.type === type && (last.has(key(lessonId, step.id)) || waits(lessonId)))
+    .toSorted((a, b) => (last.get(key(a.lessonId, a.step.id)) ?? 0) - (last.get(key(b.lessonId, b.step.id)) ?? 0))
     .slice(0, size)
     .map(({ skillId, lessonId, step }) => ({ type: 'review', skillId, steps: [{ lessonId, stepId: step.id }], reason: { kind: 'training' } }))
 }

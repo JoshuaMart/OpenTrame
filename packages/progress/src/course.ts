@@ -1,4 +1,4 @@
-import { isExercise, isScored, type Course, type Lesson, type Level, type Problem } from '@opentrame/schema'
+import { isExercise, isScored, neededSteps, type Course, type Lesson, type Level, type Problem } from '@opentrame/schema'
 import { dayNumber, dayOf, type Attempt } from './attempt.ts'
 import { chapterOf, chaptersOf, type Chapter } from './chapters.ts'
 import { checkpointSession } from './path.ts'
@@ -73,7 +73,8 @@ export const key = (lessonId: string, stepId: string) => `${lessonId}/${stepId}`
 
 /** Steps still to do in a lesson. The explanations before the next exercise are shown again. */
 function remainingSteps(lesson: Lesson, done: ReadonlySet<string>) {
-  const next = lesson.steps.findIndex((s) => isExercise(s) && !done.has(key(lesson.id, s.id)))
+  const needed = new Set(neededSteps(lesson))
+  const next = lesson.steps.findIndex((s) => needed.has(s) && !done.has(key(lesson.id, s.id)))
   if (next < 0) return []
   let from = next
   while (from > 0 && !isExercise(lesson.steps[from - 1]!)) from--
@@ -83,7 +84,7 @@ function remainingSteps(lesson: Lesson, done: ReadonlySet<string>) {
 /** Every lesson was done, or the skill was passed at the assessment: other sentences than the ones of the lessons are fair. */
 function isLearnt(content: CourseContent, attempts: readonly Attempt[], skillId: string): boolean {
   const done = taught(content, attempts)
-  return isPassed(content, attempts, skillId) || lessonsOf(content, skillId).every((l) => l.steps.every((s) => !isExercise(s) || done.has(key(l.id, s.id))))
+  return isPassed(content, attempts, skillId) || lessonsOf(content, skillId).every((l) => neededSteps(l).every((s) => done.has(key(l.id, s.id))))
 }
 
 /** Exercises of a skill, the ones answered longest ago first, so new sentences before known ones. `keep` chooses among the ones of the lessons. */

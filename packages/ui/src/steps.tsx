@@ -151,6 +151,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
   const [tried, setTried] = useState<string[]>([])
   /** One mistake anywhere is the answer that counts, as in a line of moves. */
   const failed = useRef(false)
+  const [replay, setReplay] = useState(false)
   const prompt = useRef<HTMLParagraphElement>(null)
   const first = useRef(true)
   useEffect(() => {
@@ -162,6 +163,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
     first.current = false
   }, [at])
 
+  if (replay) return <Replay step={step} lang={lang} nextLabel={nextLabel} staging={staging} onNext={onNext} />
   const line = lines[at]
   if (line?.kind !== 'reply') return null
   const option = line.options.find((o) => o.text === chosen)
@@ -210,7 +212,12 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
           title={option.correct ? 'C’est ça' : 'Pas tout à fait'}
           action={
             !option.correct ? <Next label="Le dire autrement" onNext={() => setChosen(null)} />
-            : isLast ? <Next label={nextLabel} onNext={onNext} />
+            : isLast ? (
+              <>
+                <Next label={nextLabel} onNext={onNext} />
+                <button type="button" className="secondary" onClick={() => setReplay(true)}><Icon name="mic" />Rejouer à voix haute</button>
+              </>
+            )
             : <Next label="Continuer la conversation" onNext={advance} />
           }
         >
@@ -248,6 +255,40 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
           </div>
         </div>
       )}
+    </>
+  )
+}
+
+/**
+ * The same scene, said this time: the other person speaks, the learner answers from memory, then sees the reply.
+ * Nothing is saved: the dialogue is already done. « Je ne peux pas parler maintenant » leaves the scene.
+ */
+function Replay({ step: { lines }, lang, nextLabel, staging, onNext }: Pick<StepProps<StepOf<'dialogue'>>, 'step' | 'lang' | 'nextLabel' | 'onNext'> & { staging: Staging }) {
+  const speech = useContext(SpeechContext)
+  const replies = lines.flatMap((l, i) => (l.kind === 'reply' ? [{ ...l, i }] : []))
+  const [turn, setTurn] = useState(0)
+  const left = useRef(false)
+  const reply = replies[turn]!
+  const heard = lines.slice(turn ? replies[turn - 1]!.i + 1 : 0, reply.i).flatMap((l) => (l.kind === 'said' ? [l] : []))
+  const speaker = (heard[0] ?? lines.find((l) => l.kind === 'said'))?.speaker ?? ''
+  const words = heard.map((l) => l.text).join(' ')
+  useEffect(() => {
+    scrollTo(0, 0)
+    if (words) speech?.say(words).catch(console.error)
+    return () => speech?.stop()
+  }, [turn])
+  const isLast = turn === replies.length - 1
+  return (
+    <>
+      <Stage small place={staging.place} look={staging.lookOf(speaker)} mood="talk" bubble={words ? { name: speaker, text: words, lang, action: <Listen text={words} lang={lang} brief /> } : null} />
+      <Speaking
+        key={turn}
+        step={{ id: String(turn), type: 'speaking', text: reply.options.find((o) => o.correct)!.text, translation: reply.prompt, tip: '', recall: true }}
+        lang={lang}
+        nextLabel={isLast ? nextLabel : 'Continuer la scène'}
+        onAnswer={(a) => (left.current = a.answer === 'skipped')}
+        onNext={() => (isLast || left.current ? onNext() : setTurn(turn + 1))}
+      />
     </>
   )
 }

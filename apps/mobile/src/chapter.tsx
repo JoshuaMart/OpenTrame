@@ -1,5 +1,5 @@
 import { canAssess, chapterOf, chaptersOf, checkpointOf, checkpointSession, courseProgress, lessonActivity, type CourseContent } from '@opentrame/progress'
-import type { Step } from '@opentrame/schema'
+import { isScored, type Step } from '@opentrame/schema'
 import { Stage } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, type AppState } from './app.ts'
@@ -9,7 +9,7 @@ import { plural, whenIs } from './words.ts'
 
 const kindOf = ({ lessons }: CourseContent, id: string) => {
   const has = (type: Step['type']) => lessons.find((l) => l.id === id)!.steps.some((s) => s.type === type)
-  return has('sounds') ? 'Prononciation' : has('dialogue') ? 'Dialogue' : has('listening') ? 'Écoute' : has('reading') ? 'Lecture' : has('speaking') ? 'À voix haute' : 'Leçon'
+  return has('sounds') ? 'Prononciation' : has('dialogue') ? 'Dialogue' : has('listening') ? 'Écoute' : has('reading') ? 'Lecture' : lessons.find((l) => l.id === id)!.steps.some(isScored) ? 'Leçon' : 'À voix haute'
 }
 
 /** « 3 leçons, puis 3 dialogues et 1 écoute » when the chapter has both. */

@@ -1,4 +1,4 @@
-import { isExercise, LEVELS, type Course } from '@opentrame/schema'
+import { LEVELS, neededSteps, type Course } from '@opentrame/schema'
 import type { Attempt } from './attempt.ts'
 import { courseProgress, isPassed, key, lessonsOf, taught, type CourseContent } from './course.ts'
 import type { SkillState } from './state.ts'
@@ -82,7 +82,7 @@ export function chapterSteps(content: CourseContent, attempts: readonly Attempt[
     return lessonsOf(content, skillId).map((l) => ({
       lessonId: l.id,
       skillId,
-      state: passed || l.steps.every((s) => !isExercise(s) || done.has(key(l.id, s.id))) ? progress.get(skillId)!.state : ('unseen' as const),
+      state: passed || neededSteps(l).every((s) => done.has(key(l.id, s.id))) ? progress.get(skillId)!.state : ('unseen' as const),
     }))
   })
 }

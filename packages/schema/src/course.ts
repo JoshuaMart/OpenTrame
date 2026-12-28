@@ -370,5 +370,13 @@ const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', '
 export const isExercise = (step: Step) => EXERCISES.includes(step.type)
 /** Has a right answer. A review made of sentences to repeat would never end: nothing in it counts. */
 export const isScored = (step: Step) => isExercise(step) && step.type !== 'speaking'
+/**
+ * What makes a lesson done. A sentence to say closes a lesson of exercises without holding it back:
+ * one added later never sends a finished lesson back to « to do ». A lesson made of sentences only needs them all.
+ */
+export const neededSteps = (lesson: { steps: readonly Step[] }) => {
+  const scored = lesson.steps.filter(isScored)
+  return scored.length ? scored : lesson.steps.filter(isExercise)
+}
 /** Can be asked in an assessment, which has no voice, and only ten short questions. */
 export const isAssessable = (step: Step) => isScored(step) && step.type !== 'listening' && step.type !== 'sounds' && step.type !== 'reading'

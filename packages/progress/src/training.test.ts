@@ -1,7 +1,7 @@
 import type { Course, Lesson } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { checkpointOf, courseProgress, dueReviews, trainable, trainingByType, trainingSession, type Attempt, type CourseContent } from './index.ts'
+import { activityFor, checkpointOf, courseProgress, dueReviews, trainable, trainingByType, trainingSession, type Attempt, type CourseContent } from './index.ts'
 
 const content: CourseContent = {
   course: { id: 'c', themes: [{ id: 't', title: 'T' }], skills: ['a', 'b', 'w', 'new'].map((id) => ({ id, title: id, theme: 't', requires: [], lessons: [`l-${id}`], practice: id === 'a' ? ['p-a'] : [] })) } as unknown as Course,
@@ -38,6 +38,15 @@ test('by type: only what was done, the oldest first', () => {
   assert.deepEqual(trainingByType(content, all, 'speaking', 5).map((p) => p.steps[0]!.stepId), ['3', '2'])
   assert.equal(trainingByType(content, all, 'speaking', 1).length, 1)
   assert.deepEqual(trainingByType(content, all, 'listening', 5), [])
+})
+test('a sentence added to a lesson already done waits in the training, and never sends the lesson back', () => {
+  const before = did('b', '1', D1)
+  assert.deepEqual(trainingByType(content, [...before, ...did('b', '3', D2, { source: 'review', assisted: true })], 'speaking', 5).map((p) => p.steps[0]!.stepId), ['2', '3'])
+  assert.deepEqual(trainingByType(content, [], 'speaking', 5), [])
+  assert.equal(activityFor(content, before, 'b', { kind: 'next' })!.type, 'review')
+  const all = [...did('a', '1 2', D1), ...before, ...did('w', '1 2 3 4', D1), ...did('new', '1', D1)]
+  const said = did('b', '2 3', D2, { source: 'review', assisted: true })
+  for (const { id } of content.course.skills) assert.deepEqual(checkpointOf(content, [...all, ...said], id)?.state, checkpointOf(content, all, id)?.state)
 })
 test('saying a sentence again never puts a review off, nor replaces one', () => {
   const learnt = [...did('a', '1 2', D1), ...did('b', '1 2 3', D1), ...did('w', '1 2 3 4', D1), ...did('new', '1', D1)]

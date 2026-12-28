@@ -58,9 +58,10 @@ export function checkpointOf(content: CourseContent, attempts: readonly Attempt[
   const first = new Map<string, number>()
   const onPath = new Set(own.flatMap((id) => lessonsOf(content, id).map((l) => l.id)))
   /* A practice sentence met for the first time is a review, not a lesson: it must not open the checkpoint again. */
-  for (const a of mine) if (onPath.has(a.lessonId)) first.set(key(a.lessonId, a.stepId), Math.min(first.get(key(a.lessonId, a.stepId)) ?? Infinity, Date.parse(a.at)))
-  const since = Math.max(...first.values())
   const repeated = isRepeated(content)
+  /* Nor a sentence said for the first time in a training. */
+  for (const a of mine) if (onPath.has(a.lessonId) && !repeated(a)) first.set(key(a.lessonId, a.stepId), Math.min(first.get(key(a.lessonId, a.stepId)) ?? Infinity, Date.parse(a.at)))
+  const since = Math.max(...first.values())
   const reviewed = new Set(mine.filter((a) => a.source === 'review' && !repeated(a) && Date.parse(a.at) > since).map((a) => a.skillId))
   const left = taught.filter((id) => !reviewed.has(id))
   if (!taught.length) return null
