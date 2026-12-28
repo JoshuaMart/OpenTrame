@@ -16,6 +16,7 @@ import { RatingForm } from './rating.tsx'
 import { LastResult } from './result.tsx'
 import { Progress } from './progress.tsx'
 import { Pronunciation } from './pronunciation.tsx'
+import { ScenePage, Scenes } from './scenes.tsx'
 import { Courses, Home, StartPoint, Tabs } from './screens.tsx'
 import { Settings } from './settings.tsx'
 import { playResult } from './sound.ts'
@@ -38,6 +39,8 @@ function Screens({ app }: { app: AppState }) {
   if (route.startsWith('chapter/')) return <div className="with-tabs">{problem}<ChapterPage key={route} route={route.slice(8)} app={app} /><Tabs route="" /></div>
   if (route.startsWith('theme/')) return <div className="with-tabs">{problem}<Theme key={route} route={route.slice(6)} app={app} /><Tabs route="practice" /></div>
   if (route.startsWith('talk/')) return <>{problem}<Conversation key={route} route={route.slice(5)} app={app} /></>
+  if (route.startsWith('scene/')) return <>{problem}<ScenePage key={route} route={route.slice(6)} app={app} /></>
+  if (route.startsWith('scenes/')) return <div className="with-tabs">{problem}<Scenes key={route} route={route.slice(7)} app={app} /><Tabs route="practice" /></div>
   if (route === 'courses') return <div className="with-tabs">{problem}<Courses app={app} />{app.followed.length > 0 && <Tabs route="" />}</div>
   if (route.startsWith('focus/')) return <>{problem}<Focus key={route} route={route.slice(6)} app={app} /></>
   if (route.startsWith('rating/')) return <>{problem}<RatingForm key={route} id={route.slice(7)} app={app} /></>

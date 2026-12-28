@@ -1,7 +1,7 @@
 import type { Course, Lesson } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { activityFor, checkpointOf, courseProgress, dueReviews, trainable, trainingByType, trainingSession, type Attempt, type CourseContent } from './index.ts'
+import { activityFor, checkpointOf, courseProgress, dueReviews, finishedDialogues, trainable, trainingByType, trainingSession, type Attempt, type CourseContent } from './index.ts'
 
 const content: CourseContent = {
   course: { id: 'c', themes: [{ id: 't', title: 'T' }], skills: ['a', 'b', 'w', 'new'].map((id) => ({ id, title: id, theme: 't', requires: [], lessons: [`l-${id}`], practice: id === 'a' ? ['p-a'] : [] })) } as unknown as Course,
@@ -55,4 +55,18 @@ test('saying a sentence again never puts a review off, nor replaces one', () => 
   assert.deepEqual(dueReviews(content, [...learnt, ...spoken], D2), dueReviews(content, learnt, D2))
   const id = checkpointOf(content, learnt, 'b') ?? checkpointOf(content, learnt, 'a')
   if (id) assert.deepEqual(checkpointOf(content, [...learnt, ...spoken], id.chapter)!.skills.toSorted(), id.skills.toSorted())
+})
+test('a dialogue can be said again once it was played to the end in a lesson', () => {
+  const scenes: CourseContent = {
+    course: { id: 'c', themes: [{ id: 't', title: 'T' }], skills: ['a', 'b'].map((id) => ({ id, title: id, theme: 't', requires: [], lessons: [`l-${id}`], practice: [] })) } as unknown as Course,
+    lessons: [
+      { id: 'l-a', steps: [{ id: '1', type: 'gap-choice' }, { id: '2', type: 'dialogue' }] },
+      { id: 'l-b', steps: [{ id: '1', type: 'dialogue' }, { id: '2', type: 'dialogue' }] },
+    ] as unknown as Lesson[],
+  }
+  const found = (all: Attempt[]) => finishedDialogues(scenes, all).map((d) => `${d.chapter.id}:${d.lessonId}/${d.stepId}`)
+  assert.deepEqual(found([...did('b', '2', D1), ...did('a', '1 2', D2)]), ['a:l-a/2', 'b:l-b/2'])
+  assert.deepEqual(found(did('a', '2', D1, { correct: false })), [])
+  assert.deepEqual(found([...did('a', '2', D1, { correct: false }), ...did('a', '2', D1, { retry: true })]), ['a:l-a/2'])
+  assert.deepEqual(found(did('a', '2', D1, { source: 'placement' })), [])
 })

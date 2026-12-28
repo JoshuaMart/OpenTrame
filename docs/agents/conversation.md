@@ -139,7 +139,9 @@ La page d’aide de Busuu refuse la lecture automatique. Ses deux autres pages s
 
 ### À corriger avant l’essai
 
-La scène de l’essai annonce **deux gâteaux à quatre livres**. Dans `busy-cafe`, le serveur dit que le gâteau au chocolat coûte **trois livres** ; quatre, c’est le gâteau aux carottes. Le prix des biscuits (une livre) n’est dans aucune leçon. À corriger dans `conversations.ts`.
+**Corrigé le 28 décembre 2026** pour le gâteau au chocolat. Le prix des biscuits reste inventé : aucune leçon ne le contredit.
+
+La scène de l’essai annonçait **deux gâteaux à quatre livres**. Dans `busy-cafe`, le serveur dit que le gâteau au chocolat coûte **trois livres** ; quatre, c’est le gâteau aux carottes. Le prix des biscuits (une livre) n’est dans aucune leçon. À corriger dans `conversations.ts`.
 
 ### Ce que l’essai doit dire
 
@@ -157,7 +159,7 @@ Il n’y a pas besoin d’attendre l’épisode 7 : d’après le code, tous les
 
 | Lot | Contenu | Attend l’essai ? |
 |---|---|---|
-| **1. Rejouer les scènes** | « Conversation » dans « S’entraîner » : les scènes des leçons déjà faites, rejouées à voix haute avec `Replay`, qui existe. Aucun texte à écrire. À la fin de l’épisode 1, trois scènes et 11 répliques seraient prêtes. Avec la correction du prix | **Non** |
+| **1. Rejouer les scènes. Fait** (P76) | « Conversation » dans « S’entraîner » : les scènes des leçons déjà faites, rejouées à voix haute avec `Replay`, qui existe. Aucun texte à écrire. À la fin de l’épisode 1, trois scènes et 11 répliques seraient prêtes. Avec la correction du prix | **Non** |
 | **2. Des scènes au début** | Une deuxième scène dans chacun des épisodes 3, 5, 4 et 6, dans cet ordre. L’élève y pose au moins deux questions. Relecture par une autre IA, comme les autres leçons | Non |
 | **3. L’IA, en court** | Nombre de réponses, personnage et phrases connues par scène, puis les épisodes 2, 4 et 11 | **Oui** |
 | **4. La fin du cours** | Une situation pour les épisodes 18 et 19, une pour les épisodes 20 et 21 | Non |
@@ -167,7 +169,7 @@ Si l’essai est mauvais, les lots 1, 2 et 4 gardent toute leur valeur.
 
 ## À trancher par le mainteneur
 
-1. **Commencer par le lot 1 ?** Recommandé : oui.
+1. **Commencer par le lot 1 ?** Accepté par le mainteneur le 28 décembre 2026, et fait (P76).
 2. **Ajouter une scène aux épisodes 3 à 6 ?** Recommandé : oui, même si le parcours s’allonge de quatre leçons.
 3. **Une conversation avec une IA dès l’épisode 2, ou seulement à partir du café ?** Recommandé : dès l’épisode 2, en cinq réponses, après l’essai.
 

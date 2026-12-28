@@ -1,5 +1,6 @@
 import { neededSteps, type Step } from '@opentrame/schema'
-import { attemptsOf, courseProgress, isPassed, key, review, taught, teaching, type Activity, type CourseContent } from './course.ts'
+import { chaptersOf, type Chapter } from './chapters.ts'
+import { attemptsOf, courseProgress, isPassed, key, lessonsOf, review, taught, teaching, type Activity, type CourseContent } from './course.ts'
 import type { Attempt } from './attempt.ts'
 
 /** About five minutes. A list of words or a dialogue is several questions. */
@@ -57,4 +58,15 @@ export function trainingByType(content: CourseContent, attempts: readonly Attemp
     .toSorted((a, b) => (last.get(key(a.lessonId, a.step.id)) ?? 0) - (last.get(key(b.lessonId, b.step.id)) ?? 0))
     .slice(0, size)
     .map(({ skillId, lessonId, step }) => ({ type: 'review', skillId, steps: [{ lessonId, stepId: step.id }], reason: { kind: 'training' } }))
+}
+
+/** Dialogues played to the end in a lesson, in the order of the path. They can be said aloud again: nothing is asked, so nothing is counted. */
+export function finishedDialogues(content: CourseContent, attempts: readonly Attempt[]): { chapter: Chapter; lessonId: string; stepId: string }[] {
+  /* An answer is right only once the last reply is found. */
+  const done = new Set(attemptsOf(attempts, content.course.id).filter((a) => a.source !== 'placement' && a.correct).map((a) => key(a.lessonId, a.stepId)))
+  return chaptersOf(content).flatMap((chapter) =>
+    chapter.skills
+      .flatMap((id) => lessonsOf(content, id))
+      .flatMap((l) => l.steps.flatMap((s) => (s.type === 'dialogue' && done.has(key(l.id, s.id)) ? [{ chapter, lessonId: l.id, stepId: s.id }] : []))),
+  )
 }

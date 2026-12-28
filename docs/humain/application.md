@@ -95,10 +95,13 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 | Partie | Ce qu’on y trouve |
 |---|---|
 | **À revoir aujourd’hui** | Ce qui revient ce jour-là. S’il n’y a rien : « Un peu de tout », en commençant par le moins sûr |
-| **Par exercice** | La grammaire, parler, reconnaître les sons, écouter, lire, ou les problèmes d’échecs |
+| **Par exercice** | La grammaire, la conversation, parler, reconnaître les sons, écouter, lire, ou les problèmes d’échecs |
 | **Par sujet** | Le présent, les adverbes, la vie courante, la tactique… En anglais, les sujets de grammaire sont rangés ensemble |
 
 **« Grammaire »** mélange huit exercices sur les règles déjà vues, en commençant par les moins sûres. Chaque règle a au moins sept exercices, dont quatre phrases gardées pour l’entraînement et les révisions. À force de s’entraîner sur une seule règle, les mêmes phrases finissent par revenir.
+
+**« Conversation »** liste les dialogues déjà terminés, par épisode. On en choisit un et on le rejoue à voix haute, de mémoire : l’autre personne parle, on répond, puis on voit la bonne réplique. C’est sans IA. Avec la [correction](./anglais#se-faire-corriger) activée, chaque réplique est écoutée comme dans une leçon. Rien ne compte dans la progression.
+
 Dans un sujet, on voit ce que l’on connaît déjà et ce qui reste à découvrir. On peut :
 
 - **s’entraîner sur tout le sujet,** environ huit exercices, avec des phrases nouvelles quand la règle est apprise ;

@@ -276,7 +276,8 @@ export function Replay({ step: { lines }, lang, nextLabel, staging, onNext }: Pi
     scrollTo(0, 0)
     if (words) speech?.say(words).catch(console.error)
     return () => speech?.stop()
-  }, [turn])
+    /* Opened directly, the voice may come after the scene. */
+  }, [turn, speech])
   const isLast = turn === replies.length - 1
   return (
     <>
