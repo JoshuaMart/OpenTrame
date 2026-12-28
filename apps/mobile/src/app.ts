@@ -160,7 +160,7 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
     },
     begin: (content, parts) => {
       const route = location.hash.slice(1)
-      setSession((s) => ({ id: (s?.id ?? 0) + 1, content, parts, from: route === 'do' ? (s?.from ?? '') : /^(chapter|theme)\/|^(practice|progress)$/.test(route) ? route : '' }))
+      setSession((s) => ({ id: (s?.id ?? 0) + 1, content, parts, from: route === 'do' ? (s?.from ?? '') : /^(chapter|theme)\/|^(practice|progress)$/.test(route) ? route : route.startsWith('talk/') ? route.replace('talk', 'chapter') : '' }))
       go('do')
     },
     next: (content, choices) => {

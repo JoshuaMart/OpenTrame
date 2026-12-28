@@ -62,7 +62,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 
 | N° | Choix | Alternative écartée |
 |---|---|---|
-| P1 | [Première version](/humain/premiere-version) sans serveur, compte, éditeur ni IA, sauf la correction de la prononciation (D47) | Tout construire d’un coup |
+| P1 | [Première version](/humain/premiere-version) sans serveur, compte, éditeur ni IA, sauf la correction de la prononciation (D47) et une conversation à l’essai (P75) | Tout construire d’un coup |
 | P2 | Un seul dépôt TypeScript, espaces de travail pnpm | Un dépôt par application |
 | P3 | Mobile avec Expo. **Remplacé par P12** | Application web installable. Écartée après D4 |
 | P4 | Éditeur avec React et Vite | Autre cadre que l’application : pas de composants partagés |
@@ -136,6 +136,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P72 | La phrase dite **de mémoire** est analysée aussi, et une leçon sur le *r* anglais s’ajoute (`the-english-r`), dans l’épisode du rhume. Le mainteneur croyait à une panne quand rien ne s’analysait, et disait *white* pour *right*. Voir [à voix haute](./format-cours#a-voix-haute) | Attendre le deuxième essai, comme avant : la règle ne se voyait pas. Compter une autre phrase comme fausse : elle peut être juste |
 | P73 | Le bouton pour parler **se maintient toujours**. Un appui court l’explique, puis propose « Parler sans rester appuyé ». Change P70 : le mainteneur est tombé sur « J’ai fini » et a cru que le bouton n’avait pas été changé. Voir [maintenir pour parler](./choix-mobile#maintenir-pour-parler) | Deux gestes sur le même bouton, comme avant : l’écran changeait sans prévenir. Un lien toujours visible : du bruit pour presque tout le monde |
 | P74 | « Grammaire » dans « S’entraîner », « Par exercice » : huit exercices mélangés sur toutes les règles déjà vues, les moins sûres d’abord. Les sujets de grammaire sont aussi rangés ensemble dans « Par sujet ». Le cours les réunit avec `groups`. Demande du mainteneur, détail de l’agent. Voir [entraînement](./progression#entrainement) | Une entrée écrite dans l’application : un nom de matière dans le code partagé. Un filtre sur les phrases à compléter : le vocabulaire en a aussi |
+| P75 | **Essai demandé par le mainteneur (28 décembre), détail proposé.** Une conversation avec une IA à la fin d’un seul épisode, « Le café du coin » : tour par tour, trois objectifs, dix réponses au plus, puis trois corrections au plus avec un lien vers la leçon. Sans clé, un dialogue écrit se rejoue à voix haute. Rien ne compte dans la progression (P25). Avance une partie de l’étape 8. Voir [IA](/humain/ia#la-conversation) et [la technique](./choix-mobile#la-conversation) | GPT-Live, en direct : environ 0,25 $ pour cinq minutes, une technique de plus, et moins de temps pour réfléchir en A1. Tous les épisodes d’un coup : rien ne dit encore que les répliques sont bonnes. Corriger pendant la conversation : cela coupe l’élan |
 
 P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 à D34. P36 répond à sa demande de mieux intégrer les cours d’échecs au thème. Ils restent « Proposé » jusqu’à son essai sur téléphone.
 

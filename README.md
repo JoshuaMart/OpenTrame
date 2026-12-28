@@ -35,7 +35,7 @@ Une erreur a une conséquence dans l’histoire, puis une explication qui parle 
 - **Progresser d’abord.** L’application montre ce qui est acquis, ce qui est fragile et ce qui reste à voir. Les révisions reviennent au bon moment.
 - **Rien pour vous retenir.** Ni pièces, ni classement, ni série quotidienne à tenir.
 - **Tout reste sur le téléphone.** Aucun compte, et les leçons fonctionnent sans réseau.
-- **L’IA est facultative.** Elle sert seulement à corriger la prononciation, si vous le demandez, avec votre propre clé OpenAI. Votre voix est alors envoyée à OpenAI.
+- **L’IA est facultative.** Si vous le demandez, avec votre propre clé OpenAI, elle corrige la prononciation et joue une conversation, à l’essai sur un épisode. Votre voix est alors envoyée à OpenAI.
 - **Les cours sont des fichiers texte.** On les corrige sans toucher à l’application.
 
 ## Démarrage rapide

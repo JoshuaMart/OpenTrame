@@ -3,6 +3,7 @@ import { isScored, type Step } from '@opentrame/schema'
 import { Stage } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, type AppState } from './app.ts'
+import { conversationOf } from './conversation.tsx'
 import { Back, chapterSummary, Home, LevelMark, stageName, stageReview, Steps, Title, usePlace } from './screens.tsx'
 import { episodeOf } from './staging.ts'
 import { plural, whenIs } from './words.ts'
@@ -35,6 +36,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
   const progress = courseProgress(content, app.attempts)
   const focus = app.profile.focus[courseId] ?? []
   const review = checkpointOf(content, app.attempts, chapter.id)
+  const conversation = conversationOf(content, chapter)
 
   /** The chapter becomes the current one: the home screen and the next sessions follow it. */
   const goOn = () => {
@@ -94,6 +96,15 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
             {review.state === 'ready' && (
               <div className="detail"><button type="button" className="primary" onClick={() => app.begin(content, checkpointSession(content, app.attempts, chapter.id))}>Réviser</button></div>
             )}
+          </li>
+        )}
+        {conversation && (
+          <li className="review">
+            <div className="step">
+              <b>{conversation.title}</b>
+              <small>Conversation à voix haute, facultative</small>
+            </div>
+            <div className="detail"><a className="secondary" href={`#talk/${courseId}/${chapter.id}`}>Ouvrir la conversation</a></div>
           </li>
         )}
       </ol>

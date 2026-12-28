@@ -4,6 +4,7 @@ import { CoachContext, Icon, MicContext, SpeechContext, Stage, StateMark, StepVi
 import { useMemo, useRef, useState } from 'react'
 import { REPOSITORY, type AppState, type Session } from './app.ts'
 import { coachWith } from './coach.ts'
+import { conversationOf } from './conversation.tsx'
 import { mic } from './mic.ts'
 import { CoachOffer } from './pronunciation.tsx'
 import { chapterFor, chapterSummary, nameOf, stageName, Steps, Title, usePlace } from './screens.tsx'
@@ -113,6 +114,8 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
   const training = main.reason.kind === 'training'
   const chapter = chapterFor(content, main)
   const review = main.reason.kind === 'checkpoint' ? checkpointOf(content, app.attempts, chapter.id) : null
+  /* The episode is over: time to use it for real. */
+  const conversation = review && conversationOf(content, chapter)
   const progress = courseProgress(content, app.attempts)
   const skills = [...new Set(parts.map((p) => p.skillId))].map((id) => ({ ...course.skills.find((s) => s.id === id)!, ...progress.get(id)! }))
   const { done, line, steps } = chapterSummary(content, app, chapter)
@@ -149,10 +152,14 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
                 <small>{nameOf(content, following)}</small>
                 <Icon name="go" />
               </button>
+              {conversation && <a className="secondary" href={`#talk/${course.id}/${chapter.id}`}><Icon name="mic" />{conversation.title}</a>}
               <a className="secondary" href="#">C’est tout pour aujourd’hui</a>
             </>
           ) : (
-            <a className="primary" href="#">Revenir au parcours</a>
+            <>
+              <a className="primary" href="#">Revenir au parcours</a>
+              {conversation && <a className="secondary" href={`#talk/${course.id}/${chapter.id}`}><Icon name="mic" />{conversation.title}</a>}
+            </>
           )}
         </div>
         <h2>Ce que vous avez travaillé</h2>

@@ -145,7 +145,7 @@ Non vérifié sur un téléphone : cet arrêt automatique refait, un lieu bruyan
 
 ### Maintenir pour parler
 
-P70. On reste appuyé pendant la phrase (`talk`, dans `Speaking.tsx`). L’application n’a plus à deviner le début ni la fin : pas d’arrêt automatique pendant l’appui (`held`).
+P70. On reste appuyé pendant la phrase (`useTalk`, dans `packages/ui/src/talk.ts`, partagé avec [la conversation](#la-conversation)). L’application n’a plus à deviner le début ni la fin : pas d’arrêt automatique pendant l’appui (`held`).
 
 - **Un bouton, un geste** (P73). Un appui de moins de 350 ms (`TAP_MS`) n’enregistre rien : « Restez appuyé pendant que vous parlez. » Le résultat précédent reste affiché.
 - **« Parler sans rester appuyé »** apparaît alors (`tapped`), avec l’arrêt automatique et « J’ai fini ». Il sert à ceux qui ne peuvent pas rester appuyés. Le clavier et les lecteurs d’écran n’envoient qu’un clic : il lance la prise directement. Ne retirer ni l’un ni l’autre.
@@ -192,6 +192,27 @@ D47 et P58. `ui` ne connaît que `CoachContext` ; il est vide sans clé ou hors 
 - La clé est vérifiée par une vraie petite question. Une clé peut exister sans crédit ni accès au modèle.
 
 Testé dans Chrome avec une fausse réponse d’OpenAI. Installé le 27 décembre 2026 sur le Galaxy S23 Ultra du mainteneur, par-dessus la version précédente : l’application s’ouvre, la progression est gardée. Le mainteneur a activé sa clé et dit une phrase avec une erreur exprès : elle est trouvée, et l’attente lui convient. **Non vérifié :** les fausses alertes avec de vraies voix, la clé après un redémarrage, un réseau lent.
+
+### La conversation
+
+P75, à l’essai sur `first-cafe`. Adresse : `#talk/<cours>/<notion>`.
+
+| Fichier | Rôle |
+|---|---|
+| `apps/mobile/src/conversations.ts` | La scène : rôle de l’IA, première réplique, objectifs, dialogue de repli. Un test vérifie le chapitre et le dialogue |
+| `apps/mobile/src/partner.ts` | Les deux questions à OpenAI et la lecture des réponses. Testé |
+| `apps/mobile/src/conversation.tsx` | Présentation, conversation, bilan |
+
+- **Une question par tour :** le son, plus le texte de ce qui précède. La réponse donne `heard`, `reply`, `translation`, `idea` et `done`. Même modèle et même effort que la correction. Les anciens sons ne repartent pas.
+- **L’application décide de la fin**, pas le modèle : tous les objectifs atteints, ou `TURNS` réponses. Un objectif atteint le reste.
+- `heard` vide : ni réplique, ni objectif, ni tour compté. Un silence n’est même pas envoyé.
+- Après une panne, le même son repart avec « Envoyer de nouveau ».
+- **Le bilan** est une deuxième question, sans son. Une correction n’est gardée que si la phrase a vraiment été dite, si elle change quelque chose et si l’IA est `sure`. Pas d’explication de règle (P25) : un lien vers une leçon déjà passée dans le parcours.
+- La première réplique est écrite dans l’application : pas d’attente ni de coût pour commencer.
+- Les prix et le lieu de la scène viennent des leçons de l’épisode : les vérifier avant d’en écrire une autre.
+- Rien n’est enregistré, donc l’épisode ne montre pas si la conversation a été faite.
+
+Testé dans Chrome avec un faux micro et de fausses réponses : fin normale, silence, phrase non comprise, panne, crédit épuisé, correction inventée. **Non vérifié :** une vraie réponse d’OpenAI, l’attente, le prix d’une conversation, la qualité des répliques et des corrections.
 
 ## Boutiques et licences
 

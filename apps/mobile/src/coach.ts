@@ -30,12 +30,13 @@ const SCHEMA = {
   additionalProperties: false,
 }
 
-const asking = (sound: string, question: string, name: string, schema: object) => ({
+/** `sound`: null for a question about a text only. */
+export const asking = (sound: string | null, question: string, name: string, schema: object) => ({
   model: MODEL,
   store: false,
   reasoning: { effort: 'low' },
   max_output_tokens: 3000,
-  input: [{ role: 'user', content: [{ type: 'input_audio', audio_url: `data:audio/wav;base64,${sound}` }, { type: 'input_text', text: question }] }],
+  input: [{ role: 'user', content: [...(sound === null ? [] : [{ type: 'input_audio', audio_url: `data:audio/wav;base64,${sound}` }]), { type: 'input_text', text: question }] }],
   text: { format: { type: 'json_schema', name, strict: true, schema } },
 })
 
@@ -54,7 +55,7 @@ export const requestFor = (sentence: string, sound: string) =>
 Listen as a patient English speaker would. A French accent is fine and must not be reported: a French r, vowels a little different, rhythm, stress or intonation. Normal connected speech is fine too: linked words, weak forms, contractions, a t or d that is not released, no h in an unstressed he, him, her, has or have.
 Report a word only if it sounds like another word or is hard to understand, or if one of these is clearly wrong: th said as s, z, t, d or f; h missing in a stressed word, or added; a final -s or -ed missing; a short i said as a long ee, or the reverse. If there is nothing of the kind, return an empty list. Set sure to false when you hesitate.`, 'verdict', SCHEMA)
 
-const plain = (s: string) => s.toLowerCase().replaceAll('’', "'").replace(/[^\p{L}\p{N}' ]/gu, '').trim()
+export const plain = (s: string) => s.toLowerCase().replaceAll('’', "'").replace(/[^\p{L}\p{N}' ]/gu, '').trim()
 /** Phonetic signs only. The model writes "omitted" or "dropped" for a sound that is missing. */
 const signs = (s: string) => (/omit|drop|miss|silent|none|absent/i.test(s) ? '' : s.replace(/[^\p{L}ː]/gu, ''))
 
@@ -129,7 +130,7 @@ export function misheardIn(sentence: string, heard: string): (string | null)[] {
   })
 }
 
-function read<T>(answer: unknown): T {
+export function read<T>(answer: unknown): T {
   const { status, output } = answer as { status?: string; output?: { type: string; content?: { type: string; text?: string }[] }[] }
   const written = output?.flatMap((o) => (o.type === 'message' ? (o.content ?? []) : [])).find((c) => c.type === 'output_text')?.text
   if (status !== 'completed' || !written) throw new Error(`No verdict: ${status}`)
@@ -178,7 +179,7 @@ export function problemFor(status: number, code?: string | null): string {
 /** Two answers out of fifty were a passing failure of the audio service. The same question then works. */
 const RETRY_MS = 600
 
-async function ask(key: string, body: object, signal?: AbortSignal): Promise<unknown> {
+export async function ask(key: string, body: object, signal?: AbortSignal): Promise<unknown> {
   const patience = AbortSignal.timeout(PATIENCE_MS)
   const send = () => fetch(ENDPOINT, {
     method: 'POST',
@@ -205,7 +206,7 @@ async function ask(key: string, body: object, signal?: AbortSignal): Promise<unk
 /** A real but tiny question: a key can exist and still have no credit or no access to the model. */
 export const checkKey = (key: string) => ask(key, { model: MODEL, store: false, reasoning: { effort: 'low' }, max_output_tokens: 16, input: 'ok' })
 
-const base64 = (sound: Blob) =>
+export const base64 = (sound: Blob) =>
   new Promise<string>((done, fail) => {
     const reader = new FileReader()
     reader.onload = () => done((reader.result as string).split(',')[1]!)

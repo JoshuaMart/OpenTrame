@@ -5,11 +5,11 @@ import { checkKey, CoachProblem } from './coach.ts'
 import { Back, Title } from './screens.tsx'
 
 /** What leaves the phone is said before the key is asked. */
-const Facts = () => (
+export const Facts = () => (
   <>
     <h2>Ce qui part du téléphone</h2>
     <ul className="facts">
-      <li>Vos phrases enregistrées vont directement à OpenAI, qui peut les garder jusqu’à 30 jours. <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noreferrer">Ses règles</a></li>
+      <li>Vos phrases enregistrées, et le texte de vos conversations, vont directement à OpenAI, qui peut les garder jusqu’à 30 jours. <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noreferrer">Ses règles</a></li>
       <li>Votre clé reste chiffrée sur ce téléphone.</li>
       <li>OpenAI facture l’usage sur votre compte. Vous pouvez y fixer une limite.</li>
     </ul>
@@ -17,7 +17,7 @@ const Facts = () => (
 )
 
 /** The key is tried before it is kept. Once kept, `app.voiceKey` changes and the screen with it. */
-function KeyForm({ app }: { app: AppState }) {
+export function KeyForm({ app }: { app: AppState }) {
   const [key, setKey] = useState('')
   const [agreed, setAgreed] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -102,7 +102,7 @@ export function Pronunciation({ app }: { app: AppState }) {
     <main className="page">
       <Back to="settings" />
       <Title>Correction de la prononciation</Title>
-      <p>Dans les phrases à voix haute, une IA vous écoute et signale les sons à reprendre. C’est facultatif : sans elle, vous comparez toujours votre voix au modèle.</p>
+      <p>Dans les phrases à voix haute, une IA vous écoute et signale les sons à reprendre. C’est facultatif : sans elle, vous comparez toujours votre voix au modèle. La même clé sert à la conversation avec une IA, à la fin de l’épisode « Le café du coin ».</p>
       <Facts />
       {app.voiceKey ? (
         <>

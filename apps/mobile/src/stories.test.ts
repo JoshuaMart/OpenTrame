@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { CONVERSATIONS } from './conversations.ts'
 import { STORIES } from './stories.ts'
 
 const root = join(import.meta.dirname, '../../../content/courses')
@@ -43,6 +44,11 @@ for (const [id, story] of Object.entries(STORIES))
         assert.ok(isAssessable(content.lessons.find((l) => l.id === q.lessonId)!.steps.find((s) => s.id === q.stepId)!))
         answers.push({ ...q, correct: true })
       }
+    }
+
+    for (const [chapter, scene] of Object.entries(CONVERSATIONS[id] ?? {})) {
+      assert.ok(chapters.includes(chapter), `no chapter for the conversation ${chapter}`)
+      assert.ok(dialogues.some((d) => d.key === scene.replay), `« ${scene.replay} » is not a dialogue`)
     }
 
     const stepOf = (at: { lesson: string; step: string }) => content.lessons.find((l) => l.id === at.lesson)?.steps.find((step) => step.id === at.step)

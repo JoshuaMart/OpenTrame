@@ -7,7 +7,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Prêt | Pas encore |
 |---|---|
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
-| Test rapide, « Je connais déjà », choix des priorités | Conversation libre à voix haute |
+| Test rapide, « Je connais déjà », choix des priorités | Conversation libre à voix haute : une première, guidée, est [à l’essai](./ia#la-conversation) |
 | Présentation en cinq écrans, parcours, progression, liste des cours | Autres réglages (rappels, taille du texte) |
 | Leçons d’anglais et d’échecs, dialogues à compléter, vocabulaire | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
@@ -120,6 +120,7 @@ Les thèmes prioritaires, qui changent l’ordre du parcours, sont dans les Rég
 
 - **Chaque leçon d’anglais affiche son niveau.** Les épisodes vont du plus facile au plus difficile.
 - **Un épisode se termine par une révision** qui mélange ses notions. Le dernier d’un niveau se termine par la révision de tout le niveau, dix questions au plus.
+- **« Le café du coin » se termine aussi par une [conversation avec une IA](./ia#la-conversation)**, facultative et à l’essai.
 - **Rien n’est bloqué.** On peut passer une révision : elle reste dans le parcours et revient plus tard.
 - **Finir les leçons A1 ne veut pas dire « avoir le niveau A1 ».** Il manque des leçons, et personne n’évalue votre prononciation. Aucun professeur n’a vérifié les niveaux. L’application le dit.
 

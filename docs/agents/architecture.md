@@ -63,7 +63,7 @@ Sans compte, la seule copie est le [fichier de sauvegarde](./progression#sauvega
 
 ## IA
 
-Une seule fonction : [la correction de la prononciation](./choix-mobile#la-correction-de-la-prononciation).
+Deux fonctions : [la correction de la prononciation](./choix-mobile#la-correction-de-la-prononciation) et [la conversation](./choix-mobile#la-conversation), à l’essai.
 
 - Avec la clé de l’utilisateur, l’appel part de l’appareil vers le fournisseur. La clé ne passe pas par un serveur OpenTrame.
 - **La clé ne va ni dans la base, ni dans la sauvegarde, ni dans les journaux.** `secret.ts` la confie à `SecretPlugin.java`, qui la chiffre avec Android Keystore. La remise à zéro l’efface aussi.
