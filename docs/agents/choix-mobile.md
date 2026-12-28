@@ -147,9 +147,12 @@ Non vérifié sur un téléphone : cet arrêt automatique refait, un lieu bruyan
 
 P70. On reste appuyé pendant la phrase (`talk`, dans `Speaking.tsx`). L’application n’a plus à deviner le début ni la fin : pas d’arrêt automatique pendant l’appui (`held`).
 
-- **Une touche simple marche toujours**, avec l’arrêt automatique : moins de 350 ms (`TAP_MS`). Elle sert à ceux qui ne peuvent pas rester appuyés, au clavier et aux lecteurs d’écran. Ne pas la retirer.
+- **Un bouton, un geste** (P73). Un appui de moins de 350 ms (`TAP_MS`) n’enregistre rien : « Restez appuyé pendant que vous parlez. » Le résultat précédent reste affiché.
+- **« Parler sans rester appuyé »** apparaît alors (`tapped`), avec l’arrêt automatique et « J’ai fini ». Il sert à ceux qui ne peuvent pas rester appuyés. Le clavier et les lecteurs d’écran n’envoient qu’un clic : il lance la prise directement. Ne retirer ni l’un ni l’autre.
+- L’écran change sous le doigt : le clic qui suit le relâchement est bloqué, une seule fois (`swallow`). Sinon il active le bouton arrivé à cette place.
 - La prise continue 250 ms après le relâchement (`TAIL_MS`) : le doigt part souvent avant la dernière consonne.
-- Relâché avant l’ouverture du micro : rien n’est gardé, un message l’explique.
+- Relâché avant l’ouverture du micro : comme un appui court.
+- Si Android retire le doigt (`pointercancel`), la prise continue et s’arrête seule.
 - La toute première fois, seulement la touche : la fenêtre d’autorisation d’Android prendrait le doigt.
 - Le relâchement s’écoute sur `window`, car « Maintenir pour réessayer » disparaît quand la prise commence. Le bouton principal, lui, ne doit pas bouger sous le doigt.
 - Testé dans Chrome avec un écran tactile simulé. Non vérifié : sur le téléphone, et avec TalkBack.

@@ -46,12 +46,12 @@ export const CoachContext = createContext<Coach | null>(null)
 
 type Advice = { wait: true } | { problem: string } | (Heard & { fixed: readonly string[]; otherwise: boolean })
 
-/** Shorter, it is a tap: the recording then ends by itself. */
+/** Shorter, it is a tap and not a sentence. */
 const TAP_MS = 350
 /** The finger often leaves before the last consonant. */
 const TAIL_MS = 250
 const HOLD = 'À vous. Relâchez à la fin.'
-const TAP = 'À vous. L’enregistrement s’arrête tout seul.'
+const AUTO = 'À vous. L’enregistrement s’arrête tout seul.'
 
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
@@ -84,6 +84,10 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
   const release = useRef<(() => void) | null>(null)
   /** The coming click is the end of a press. */
   const pressed = useRef(false)
+  /** Tapped instead of held: the other way to speak is offered then. */
+  const [tapped, setTapped] = useState(false)
+  /** The last take was said from memory. */
+  const memory = useRef(false)
   /** The microphone is open: what is said now is kept. */
   const started = useRef(false)
   /** Changes at each action: what was started before no longer writes on the screen. */
@@ -100,6 +104,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
     now.current.recording = null
     now.current.speech?.stop()
     now.current.take?.stop()
+    setTapped(false)
     return run.current
   }
   const forget = () => {
@@ -133,7 +138,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
   }
 
   /** Going on never has to wait for it. */
-  const correct = async (own: Take, memory = false) => {
+  const correct = async (own: Take) => {
     if (!coach) return
     asking.current?.abort()
     const mine = (asking.current = new AbortController())
@@ -143,7 +148,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
       const heard = await coach.correct(await own.sound(), step.text, mine.signal)
       /* From memory, a word not heard is another way to say it. Only one, with a wrong sound, is a word to say again. */
       const missed = heard.words.filter((w) => w.state === 'again' || w.state === 'unsure')
-      const otherwise = memory && (!heard.recognised || missed.length > 1 || missed.some((w) => w.state === 'unsure'))
+      const otherwise = memory.current && (!heard.recognised || missed.length > 1 || missed.some((w) => w.state === 'unsure'))
       const of = (state: string) => heard.words.flatMap((w) => (w.state === state ? [w.text] : []))
       result = { ...heard, fixed: before.current.filter((w) => of('good').includes(w)), otherwise }
       if (!mine.signal.aborted && heard.recognised) before.current = [...of('again'), ...of('work')]
@@ -194,8 +199,6 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
   const record = async () => {
     if (!mic) return
     const mine = hush()
-    forget()
-    setCompared(false)
     setLevel(0)
     started.current = false
     setMessage('Le micro s’ouvre…')
@@ -204,7 +207,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
       onStart: () => {
         if (mine !== run.current) return
         started.current = true
-        setMessage(holding.current ? HOLD : TAP)
+        setMessage(holding.current ? HOLD : AUTO)
         setState('record')
       },
       onLevel: (l) => mine === run.current && setLevel(l),
@@ -215,18 +218,23 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
       const own = await recording.take
       if (mine !== run.current) return own?.forget()
       now.current.recording = null
+      /* The last take stays until this one: a tap by mistake loses nothing. */
+      forget()
+      setCompared(false)
       setState('idle')
       if (!own) return setMessage('On n’a rien entendu. Parlez un peu plus près du téléphone.')
       now.current.take = own
       setTake(own)
+      memory.current = hidden
       setHidden(false)
       setMessage(coach ? '' : speech ? 'Écoutez le modèle, puis vous.' : 'C’est enregistré.')
-      if (coach) void correct(own, hidden)
+      if (coach) void correct(own)
       else answer('said')
     } catch (e) {
       console.warn(e)
       if (mine !== run.current) return
       now.current.recording = null
+      forget()
       setBlocked(true)
       setMessage('')
       setState('idle')
@@ -234,8 +242,9 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
   }
   const busy = state === 'opening' || state === 'record'
   /**
-   * Hold to speak: nothing to guess about where the sentence starts and ends. A tap still works, for those who cannot hold
-   * and for screen readers. The first time, the permission window would take the finger away: then only a tap.
+   * Hold to speak: nothing to guess about where the sentence starts and ends. One button, one gesture: a tap only explains it,
+   * and offers the other way to those who cannot hold. A keyboard or a screen reader gives a click alone.
+   * The first time, the permission window would take the finger away: then a tap.
    */
   const talk = {
     onPointerDown: (e: PointerEvent) => {
@@ -247,26 +256,40 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
       holding.current = true
       setHeld(true)
       const off = () => {
-        for (const kind of ['pointerup', 'pointercancel']) window.removeEventListener(kind, up)
+        window.removeEventListener('pointerup', up)
+        window.removeEventListener('pointercancel', lost)
         release.current = null
         holding.current = false
         setHeld(false)
       }
       const up = () => {
-        const tap = performance.now() - start < TAP_MS
         off()
-        if (mine !== run.current) return
-        if (tap) return setMessage((m) => (m === HOLD ? TAP : m))
-        const { recording } = now.current
-        if (started.current) void pause(TAIL_MS).then(() => recording?.finish())
-        else {
-          hush()
-          setState('idle')
-          setMessage('Restez appuyé pendant que vous parlez.')
+        /* The screen changed under the finger: its click must not reach what is there now. */
+        const swallow = (e: Event) => {
+          if ((e as globalThis.MouseEvent).detail === 0) return
+          e.stopPropagation()
+          e.preventDefault()
+          stopWaiting()
         }
+        const stopWaiting = () => window.removeEventListener('click', swallow, true)
+        window.addEventListener('click', swallow, true)
+        setTimeout(stopWaiting, 400)
+        if (mine !== run.current) return
+        const { recording } = now.current
+        if (started.current && performance.now() - start >= TAP_MS) return void pause(TAIL_MS).then(() => recording?.finish())
+        hush()
+        setState('idle')
+        setMessage('Restez appuyé pendant que vous parlez.')
+        setTapped(true)
+      }
+      /* The system took the finger away, and will not say when it leaves: the take ends by itself. */
+      const lost = () => {
+        off()
+        if (mine === run.current) setMessage((m) => (m === HOLD ? AUTO : m))
       }
       release.current = off
-      for (const kind of ['pointerup', 'pointercancel']) window.addEventListener(kind, up)
+      window.addEventListener('pointerup', up)
+      window.addEventListener('pointercancel', lost)
       pressed.current = true
     },
     /* A finger also ends with a click: it was already dealt with. A keyboard or a screen reader only gives the click. */
@@ -303,6 +326,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
     </button>
   )
   const redo = (label: string, primary = false) => <button type="button" className={`${primary ? 'primary' : 'secondary'} talk`} {...talk}><Icon name="mic" />{label}</button>
+  const unheld = tapped && !busy && !blocked && <button type="button" className="link" onClick={() => void record()}>Parler sans rester appuyé</button>
   const next = (primary: boolean) => <button type="button" className={primary ? 'primary' : 'secondary'} onClick={() => go('said')}>{nextLabel}</button>
   return (
     <>
@@ -334,6 +358,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
           ) : (
             <p className="muted" role="status">{blocked && !take ? (hidden ? 'Sans micro, dites la phrase à voix haute, puis regardez le modèle.' : 'Sans micro, dites la phrase à voix haute, puis continuez.') : message}</p>
           )}
+          {(lost || heardAs) && unheld}
           {shown && 'problem' in shown && (
             <div className="coach-problem" role="alert">
               <p>{shown.problem} Comparez votre voix au modèle.</p>
@@ -363,6 +388,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
               {hear(!compared || state === 'play')}
               {redo('Refaire')}
               {next(compared && state !== 'play')}
+              {unheld}
             </>
           ) : (
             <>
@@ -386,8 +412,8 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
                 </button>
               )}
               {state === 'record' && <div className="mic-level" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.sqrt(level) * 250)}%` }} /></div>}
-              {!busy && !blocked && mic?.known() && <p className="fine">Restez appuyé en parlant. Ou touchez une fois, et l’arrêt est automatique.</p>}
               {!busy && !blocked && hidden && <button type="button" className="secondary" onClick={() => setHidden(false)}><Icon name="show" />Voir la phrase</button>}
+              {unheld}
               {!busy && <button type="button" className="link" onClick={() => go('skipped')}>Je ne peux pas parler maintenant</button>}
             </>
           )}
