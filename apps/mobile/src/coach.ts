@@ -30,7 +30,10 @@ const SCHEMA = {
   additionalProperties: false,
 }
 
-/** These words and this effort are the ones that were measured. Measure again before changing them. */
+/**
+ * These words and this effort are the ones that were measured. Measure again before changing them.
+ * Asked for every wrong sound, the model lists the accent itself: 12 answers out of 14 corrected a sentence it understood.
+ */
 export const requestFor = (sentence: string, sound: string) => ({
   model: MODEL,
   store: false,
@@ -42,8 +45,9 @@ export const requestFor = (sentence: string, sound: string) => ({
       { type: 'input_audio', audio_url: `data:audio/wav;base64,${sound}` },
       {
         type: 'input_text',
-        text: `A French speaker learning English was asked to read this sentence aloud: "${sentence}"
-Listen to the sounds and list only the words whose pronunciation is wrong: a sound replaced, dropped or added (for example th, h, final -s or -ed, short and long vowels). British, American, Australian and other native accents are all correct, and so are normal weak forms. If everything is fine, return an empty list. Set sure to false when you hesitate.`,
+        text: `A French speaker learning English was asked to say this sentence at a normal speed: "${sentence}"
+Listen as a patient English speaker would. A French accent is fine and must not be reported: a French r, vowels a little different, rhythm, stress or intonation. Normal connected speech is fine too: linked words, weak forms, contractions, a t or d that is not released, no h in an unstressed he, him, her, has or have.
+Report a word only if it sounds like another word or is hard to understand, or if one of these is clearly wrong: th said as s, z, t, d or f; h missing in a stressed word, or added; a final -s or -ed missing; a short i said as a long ee, or the reverse. If there is nothing of the kind, return an empty list. Set sure to false when you hesitate.`,
       },
     ],
   }],
@@ -107,16 +111,24 @@ export function problemFor(status: number, code?: string | null): string {
   return 'OpenAI ne répond pas bien en ce moment.'
 }
 
+/** Two answers out of fifty were a passing failure of the audio service. The same question then works. */
+const RETRY_MS = 600
+
 async function ask(key: string, body: object, signal?: AbortSignal): Promise<unknown> {
   const patience = AbortSignal.timeout(PATIENCE_MS)
+  const send = () => fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: signal ? AbortSignal.any([signal, patience]) : patience,
+  })
   let response: Response
   try {
-    response = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      signal: signal ? AbortSignal.any([signal, patience]) : patience,
-    })
+    response = await send()
+    if (response.status >= 500) {
+      await new Promise((done) => setTimeout(done, RETRY_MS))
+      response = await send()
+    }
     if (response.ok) return await response.json()
   } catch (e) {
     if (signal?.aborted) throw e

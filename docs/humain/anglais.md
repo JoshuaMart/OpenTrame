@@ -101,7 +101,8 @@ On peut toujours continuer sans réussir.
 - **Ce n’est pas une note.** Rien ne change dans la progression.
 - **Elle ne corrige pas quand elle hésite**, car une fausse correction ferait plus de mal qu’un oubli.
 - **Prix :** environ 0,3 centime de dollar par phrase, payé à OpenAI.
-- **Limite :** les mesures sont très bonnes, mais avec des voix de synthèse. Un premier essai avec une vraie voix a bien trouvé l’erreur faite exprès. De vrais débutants restent à écouter.
+- **L’accent français est accepté.** Elle signale seulement un mot que l’on prendrait pour un autre, ou une erreur précise : le *th*, le *h*, un *-s* ou un *-ed* final oublié, un « i » trop long ou trop court. On peut être compris et avoir encore un *th* à travailler.
+- **Limite :** elle n’a été mesurée qu’avec des voix de synthèse et une seule vraie voix. D’autres débutants restent à écouter.
 
 Sans cette option, l’application ne dit pas si l’on prononce bien.
 

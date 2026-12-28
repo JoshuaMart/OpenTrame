@@ -157,6 +157,20 @@ Astra seul, mis en difficulté :
 
 **Conclusion : seul Astra passe le seuil, avec des voix de synthèse.** Le mainteneur a demandé de l’ajouter directement à l’application, en option (D47). Premier essai avec sa voix, le 27 décembre : l’erreur faite exprès est trouvée. Restent à compter les fausses alertes, avec sa voix et d’autres.
 
+**Mesure avec une vraie voix, 28 décembre 2026.** Le mainteneur, francophone, sur son Galaxy S23 Ultra, micro sans filtre (P66) : dix phrases à vitesse normale, dont trois avec une erreur faite exprès. Chaque question est posée deux fois. Page d’essai non gardée.
+
+| Question | Phrases normales avec un mot `sure` à reprendre | Mots à reprendre | Erreurs faites exprès, trouvées |
+|---|---|---|---|
+| « Tous les sons faux » (jusqu’ici) | 12 sur 14 | 22 | 5 sur 5 |
+| « Écoute patiente » (P68) | 7 sur 13 | 11 | 6 sur 6 |
+
+- **Il est compris :** sans connaître la phrase, l’IA a écrit les sept phrases normales. Un seul mot en trop, « walk at to work ».
+- **L’ancienne question corrigeait l’accent :** *work* avec un « r » français, *evening*, *people*, le *h* de *have* que l’on n’accentue pas.
+- **Ce qui reste est toujours la même chose :** *the*, *there* et *this* dits avec « z » ou « t », et *live* dit *leave*. Les deux questions le trouvent à chaque réponse valable. Ce sont sans doute de vraies habitudes françaises, pas de fausses alertes, mais aucun professeur ne l’a confirmé.
+- **Le son n’est plus en cause :** voix 45 à 63 dB au-dessus du bruit, consonnes présentes au-delà de 8 kHz.
+- **Deux appels sur 50 ont échoué** (503, `audio_processing_unavailable`). `coach.ts` repose maintenant la question une fois.
+- **Limite :** une seule voix, dix phrases, trois erreurs. La nouvelle question n’a pas été reposée aux voix de synthèse.
+
 Une fois l’essai retrouvé, relancer son contrôle sans toucher l’écran : `adb shell am start -n dev.opentrame.hear/.Main --ez self true`, résultats dans le journal `OTHEAR`.
 
 Construire : `cd apps/trial-speech && ./gradlew assembleDebug`, avec `ANDROID_HOME`. Tester la comparaison : `node --test apps/trial-speech/test/*.mjs`.

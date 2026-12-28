@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { adviceFor, problemFor, requestFor, verdictFrom } from './coach.ts'
+import { adviceFor, checkKey, problemFor, requestFor, verdictFrom } from './coach.ts'
 
 const advice = (word: string, expected_sound: string, heard_sound: string) => adviceFor({ word, expected_sound, heard_sound })
 const answer = (...errors: [word: string, expected: string, heard: string, sure?: boolean][]) => ({
@@ -52,6 +52,16 @@ test('nothing is stored at OpenAI by request, and the sentence is given', () => 
   const body = requestFor('We have three children.', 'AAAA')
   assert.equal(body.store, false)
   assert.match(JSON.stringify(body), /We have three children\./)
+})
+test('a passing failure is asked again once, a refused key is not', async (t) => {
+  const asked = (...statuses: number[]) => {
+    let calls = 0
+    t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status: statuses[calls++] ?? 500 }))
+    return checkKey('k').then(() => calls, () => -calls)
+  }
+  assert.equal(await asked(503, 200), 2)
+  assert.equal(await asked(503, 503, 200), -2)
+  assert.equal(await asked(401, 200), -1)
 })
 test('each refusal says what to do', () => {
   assert.match(problemFor(401), /clé/)

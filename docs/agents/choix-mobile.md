@@ -138,7 +138,7 @@ D39, D40, P50 et P51. `ui` ne connaît que `MicContext` (`packages/ui/src/Speaki
 - **Découpe :** sans volume automatique, une voix descend à 0,01. L’ancien seuil (0,008) coupait un bord de 9 ou 10 phrases sur 20 à ce niveau. Avec 0,003, et 250 ms gardées avant et 400 ms après, aucune sur 20, pour trois bruits et trois niveaux simulés.
 - **Limite :** dans un bruit fort qui varie, l’arrêt automatique ne vient pas. « J’ai fini » ou les 9 s y mettent fin. C’était déjà le cas.
 
-- **Essayé sur le téléphone, même jour :** trois prises en source `MIC`, 48 kHz, mono, sans mode « appel ». Le mainteneur trouve sa voix plus nette, « sans être super claire », et ses mots encore mal compris. Cause à chercher dans la question posée à l’IA : elle n’a jamais été mesurée avec un accent français ni une parole rapide.
+- **Essayé sur le téléphone, même jour :** trois prises en source `MIC`, 48 kHz, mono, sans mode « appel ». Le mainteneur trouve sa voix plus nette, « sans être super claire », et ses mots encore mal compris. La cause était la question posée à l’IA, trop sévère pour un accent : voir [la mesure](./audit-cours#corriger-les-sons) (P68).
 
 Non vérifié sur un téléphone : cet arrêt automatique refait, un lieu bruyant, 20 ouvertures de suite, un casque Bluetooth, TalkBack (sa voix peut entrer dans l’enregistrement), un appel reçu en pleine prise.
 
