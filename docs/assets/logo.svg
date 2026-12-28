@@ -1,0 +1,13 @@
+<!-- Même dessin que apps/mobile/android/app/src/main/res/drawable/ic_launcher_foreground.xml. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+<rect x="18" y="18" width="72" height="72" rx="17" fill="#23656b"/>
+<g transform="translate(7.56 7.39) scale(.86)"><path d="M54 27C71 27 82 37.5 82 53S71 79 54 79C50.8 79 47.7 78.6 44.9 77.8C41.2 81.5 36 84.3 30.5 85C33 81.5 34.3 77.5 34 72.8C28.8 68 26 61 26 53C26 37.5 37 27 54 27Z" fill="#ffce5a"/>
+<path d="M70 32C77.5 36.5 82 44 82 53C82 68.5 71 79 54 79C66 75 73 66 73.5 54C73.8 45 73 38 70 32Z" fill="#eea63f"/>
+<ellipse cx="38" cy="61.5" rx="4.8" ry="3" fill="#ff9480" opacity=".8"/>
+<g fill="#241a2e"><ellipse cx="45" cy="54" rx="2.7" ry="3.6"/><ellipse cx="63" cy="54" rx="2.7" ry="3.6"/></g>
+<path d="M54.8 54.5q4 6-1.6 7.6" fill="none" stroke="#b8702a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M46.5 67.5q8.5 6.8 17-1.6" fill="none" stroke="#241a2e" stroke-width="3" stroke-linecap="round"/>
+<path d="M26.2 56C22.5 38 33 22 53 22.5C58 18.5 68 19.5 71 24.5C81 29 86.5 41 81.8 56C80.5 50 77.5 45.5 73 42.5C61 45.5 48 43.5 40.5 36.5C38.5 44 33 49.5 26.2 56Z" fill="#5b2348"/>
+<path d="M71 24.5C81 29 86.5 41 81.8 56C80.5 50 77.5 45.5 73 42.5C75.5 36 75 29.5 71 24.5Z" fill="#3f1634"/>
+<path d="M39 31.5C47 38 57 39.5 67 37.5" fill="none" stroke="#3f1634" stroke-width="2" stroke-linecap="round"/></g>
+</svg>

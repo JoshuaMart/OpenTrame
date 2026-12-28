@@ -40,6 +40,7 @@ Une information a une seule place. Les autres pages font un lien.
 | Comment les vrais cours d’anglais sont construits, nouvel ordre proposé | [Recherche anglais](./recherche-anglais) |
 | Notation, exercices, banque de problèmes, moteur | [Échecs](./echecs) |
 | Pourquoi 0 à 800 et des problèmes adaptés | [Recherche échecs](./recherche-echecs) |
+| Présentation du projet pour un visiteur, avec son logo et ses écrans (`docs/assets`) | `README.md`, à la racine |
 | Scènes, traits, couleurs, géométrie | [Design et tracé](./design-trace) |
 
 En cas de contradiction, `decisions.md` l’emporte. Corriger l’autre page dans la même modification.

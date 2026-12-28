@@ -125,6 +125,7 @@ Les deux polices sont dans l’application (`@fontsource-variable`), sous licenc
 
 - Dessin vectoriel dans `android/app/src/main/res/drawable`, en couleur et en une seule couleur pour les icônes à thème. La pointe de la bulle reste à environ 33 unités du centre : plus loin, un téléphone peut la couper.
 - L’écran de démarrage montre le même dessin sur une forme vert canard, dont le contour dépend du téléphone (un carré arrondi sur celui du mainteneur), sur le bleu nuit de la première page (`values/colors.xml`). Sans elle, les cheveux se perdent dans le bleu.
+- Le même dessin est dans `docs/assets/logo.svg`, pour le README : changer les deux ensemble.
 - Changer ce bleu demande de changer aussi `backgroundColor` dans `capacitor.config.json`.
 
 ## Interaction
