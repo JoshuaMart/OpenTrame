@@ -1,0 +1,88 @@
+schema: 1
+id: silent-letters
+title: "Les lettres muettes"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: written-not-said
+    type: explanation
+    text: "L’anglais aussi écrit des lettres qui ne se disent pas. Au début d’un mot, kn se dit n, et wr se dit r : know, wrong. Le gh de right ne s’entend pas, ni le l de talk."
+    examples:
+      - text: "I know this street."
+        translation: "Je connais cette rue."
+      - text: "The kitchen is on the right."
+        translation: "La cuisine est à droite."
+
+  - id: knife
+    type: sounds
+    question: "Dans knife, laquelle de ces lettres ne s’entend pas ?"
+    text: "knife"
+    translation: "un couteau"
+    options:
+      - text: "Le k"
+        correct: true
+        feedback: "Au début d’un mot, kn se dit simplement n."
+      - text: "Le f"
+        feedback: "Le f s’entend à la fin. C’est le k qui se tait : kn se dit n."
+
+  - id: walk
+    type: sounds
+    question: "Dans walk, laquelle de ces lettres ne s’entend pas ?"
+    text: "walk"
+    translation: "marcher"
+    options:
+      - text: "Le k"
+        feedback: "Le k s’entend à la fin. C’est le l qui se tait, comme dans talk."
+      - text: "Le l"
+        correct: true
+        feedback: "Le l se tait, comme dans talk."
+
+  - id: write
+    type: sounds
+    question: "Dans write, laquelle de ces lettres ne s’entend pas ?"
+    text: "write"
+    translation: "écrire"
+    options:
+      - text: "Le w"
+        correct: true
+        feedback: "Au début d’un mot, wr se dit simplement r."
+      - text: "Le r"
+        feedback: "Le r s’entend au début. C’est le w qui se tait : wr se dit r."
+
+  - id: listen
+    type: sounds
+    question: "Dans listen, laquelle de ces lettres ne s’entend pas ?"
+    text: "listen"
+    translation: "écouter"
+    options:
+      - text: "Le s"
+        feedback: "Le s s’entend au milieu. C’est le t qui se tait."
+      - text: "Le t"
+        correct: true
+        feedback: "Le t se tait, comme dans castle, un château."
+      - text: "Le n"
+        feedback: "Le n s’entend à la fin. C’est le t qui se tait."
+
+  - id: walk-to-work
+    type: speaking
+    context: "Vous expliquez comment vous allez au bureau."
+    text: "I walk to work."
+    translation: "Je vais au travail à pied."
+    tip: "Walk et work se ressemblent. Walk n’a pas de l. La voyelle de work rappelle le « eu » de « peur »."
+
+  - id: the-right-key
+    type: speaking
+    context: "Vous essayez d’ouvrir une porte."
+    text: "Is this the right key?"
+    translation: "C’est la bonne clé ?"
+    tip: "Le gh de right ne s’entend pas. Devant key, le t s’entend à peine."
+
+  - id: i-dont-know
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande le nom de la rue. Vous n’en avez aucune idée."
+    text: "I don’t know."
+    translation: "Je ne sais pas."
+    tip: "Know commence par le son n. Le k ne s’entend pas."

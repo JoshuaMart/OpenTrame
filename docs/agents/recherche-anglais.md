@@ -127,6 +127,32 @@ Laissés tels quels, car discutables :
 - `emma-comes-to-town/where-first` refuse *the oldest library of the city*, que certains anglophones accepteraient. L’explication le dit. Il faudrait changer une réponse publiée.
 - `am-is-are/engineer` traduit par « ingénieur », au masculin.
 
+## Prononciation
+
+**Constaté le 28 décembre 2026 :** 52 phrases à dire dans 13 leçons, et aucune leçon sur un son. La relecture complète ne l’avait pas signalé. Quatre situations A2 n’avaient pas d’oral.
+
+Trouvé dans des résumés, pas dans les articles entiers :
+
+- Travailler un son précis donne de meilleurs résultats que viser l’accent en général ([Saito et Plonsky, 2019](https://discovery.ucl.ac.uk/10156232/1/OASIS_Summary_Saito_and_Plonsky_2019.pdf), 77 études).
+- S’entraîner à l’oreille semble aussi aider à prononcer ([revue de l’University College London](https://discovery-pp.ucl.ac.uk/10068780/1/LL2019.pdf), qui cite 18 études).
+
+| Notion | Épisode | Leçon |
+|---|---|---|
+| Le *h* | Se présenter | `breathe-the-h` |
+| Le *th* | Présenter sa famille | `tongue-and-teeth` |
+| Les deux *i* | Dire ce que l’on aime | `ship-or-sheep` |
+| Le *-s* final | Raconter sa journée | `hear-the-s` |
+| Les lettres muettes | Visiter un logement | `silent-letters` |
+| Les petits mots avalés | Commander dans un café | `small-words` |
+| La syllabe forte | Demander son chemin | `strong-syllable` |
+| Le *-ed* | Raconter son week-end | `say-the-ed` |
+
+**Supposé :** le choix de ces huit points vient des erreurs connues des francophones. Aucune étude trouvée ne les classe.
+
+Une IA qui n’avait pas écrit les leçons les a relues : 18 remarques, toutes suivies. Elle a trouvé une règle fausse (le *i* français ressemble au *i* long, il n’est pas entre les deux) et un exercice retiré (*they* ou *day*).
+
+**À faire :** écouter chaque paire avec la voix du téléphone. Une paire que la voix ne sépare pas doit changer.
+
 ## Ce que la recherche ne tranche pas
 
 - La meilleure place du café, de *can* et de *be + -ing* : les cours ne sont pas d’accord.

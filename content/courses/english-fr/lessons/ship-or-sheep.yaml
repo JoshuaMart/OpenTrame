@@ -1,0 +1,94 @@
+schema: 1
+id: ship-or-sheep
+title: "Le i court et le i long"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-sounds
+    type: explanation
+    text: "L’anglais a deux i. L’un est long, lèvres étirées, et ressemble au nôtre : see, sleep, meet. L’autre n’existe pas en français. Il est court et relâché, entre « i » et « é » : sit, live, this."
+    examples:
+      - text: "I sleep a lot."
+        translation: "Je dors beaucoup."
+      - text: "I live with my sister."
+        translation: "J’habite avec ma sœur."
+
+  - id: boat-or-animal
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "ship"
+    translation: "un bateau"
+    options:
+      - text: "ship"
+        translation: "un bateau"
+        correct: true
+        feedback: "Le i est court et relâché, presque « é »."
+      - text: "sheep"
+        translation: "un mouton"
+        feedback: "Ce i était court et relâché : c’est ship. Celui de sheep dure, lèvres étirées."
+
+  - id: sit-or-seat
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "seat"
+    translation: "un siège"
+    options:
+      - text: "sit"
+        translation: "s’asseoir"
+        feedback: "Ce i était net, comme en français : c’est seat. Celui de sit est relâché, presque « é »."
+      - text: "seat"
+        translation: "un siège"
+        correct: true
+        feedback: "Le i de seat est net, comme en français. Celui de sit est relâché, presque « é »."
+
+  - id: live-or-leave
+    type: sounds
+    question: "Quelle phrase entendez-vous ?"
+    text: "I want to leave."
+    translation: "Je veux partir."
+    options:
+      - text: "I want to live."
+        translation: "Je veux vivre."
+        feedback: "Le dernier i durait : c’est leave, partir. Celui de live est court."
+      - text: "I want to leave."
+        translation: "Je veux partir."
+        correct: true
+        feedback: "Le i de leave dure. Celui de live est court."
+
+  - id: this-or-these
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "this"
+    translation: "ce, cette"
+    options:
+      - text: "this"
+        translation: "ce, cette"
+        correct: true
+        feedback: "Le i est court, et la fin siffle."
+      - text: "these"
+        translation: "ces"
+        feedback: "Le i était court : c’est this. Celui de these dure, et la fin sonne comme un z."
+
+  - id: live-in-a-city
+    type: speaking
+    context: "Vous dites où vous habitez."
+    text: "I live in a big city."
+    translation: "J’habite dans une grande ville."
+    tip: "Live, in, big et le début de city ont le i court. Gardez les lèvres relâchées."
+
+  - id: see-my-sister
+    type: speaking
+    context: "Vous parlez de vos soirées."
+    text: "I see my sister in the evening."
+    translation: "Je vois ma sœur le soir."
+    tip: "See et le début de evening ont un i long. Celui de in et celui de sister sont courts."
+
+  - id: live-in-france
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande où vous habitez."
+    text: "I live in France."
+    translation: "J’habite en France."
+    tip: "Le i de live est court. S’il dure, votre phrase parle de partir."

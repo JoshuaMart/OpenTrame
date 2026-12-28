@@ -1,0 +1,80 @@
+schema: 1
+id: breathe-the-h
+title: "Souffler le h"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: a-breath
+    type: explanation
+    text: "En français, le h ne s’entend pas. En anglais, presque toujours : soufflez un peu d’air, comme pour faire de la buée sur une vitre. Sans lui, vous dites parfois un autre mot. Quelques mots seulement le gardent muet, comme hour, l’heure."
+    examples:
+      - text: "I have a house."
+        translation: "J’ai une maison."
+      - text: "He is at home."
+        translation: "Il est à la maison."
+
+  - id: hair-or-air
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "hair"
+    translation: "les cheveux"
+    options:
+      - text: "hair"
+        translation: "les cheveux"
+        correct: true
+        feedback: "Le mot commence par un souffle : c’est le h."
+      - text: "air"
+        translation: "l’air"
+        feedback: "Il y avait un souffle au début : c’est hair. Air commence tout de suite par la voyelle."
+
+  - id: heat-or-eat
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "eat"
+    translation: "manger"
+    options:
+      - text: "heat"
+        translation: "la chaleur"
+        feedback: "Aucun souffle au début : c’est eat. Dans heat, l’air sort avant la voyelle."
+      - text: "eat"
+        translation: "manger"
+        correct: true
+        feedback: "Aucun souffle : le mot commence tout de suite par la voyelle."
+
+  - id: old-or-hold
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "hold"
+    translation: "tenir"
+    options:
+      - text: "old"
+        translation: "vieux"
+        feedback: "L’air sortait avant la voyelle : c’est hold. Old commence tout de suite par le o."
+      - text: "hold"
+        translation: "tenir"
+        correct: true
+        feedback: "Le h s’entend avant le o : c’est hold."
+
+  - id: how-are-you
+    type: speaking
+    context: "Vous croisez quelqu’un que vous connaissez."
+    text: "Hello, how are you?"
+    translation: "Bonjour, comment allez-vous ?"
+    tip: "Il y a deux h à souffler, celui de hello et celui de how."
+
+  - id: a-big-house
+    type: speaking
+    context: "Vous montrez une photo de chez vous."
+    text: "I have a big house."
+    translation: "J’ai une grande maison."
+    tip: "Soufflez le h de have, puis celui de house. Devant I, rien à souffler."
+
+  - id: have-a-brother
+    type: speaking
+    recall: true
+    context: "Un voisin vous demande si vous avez des frères et sœurs."
+    text: "I have a brother."
+    translation: "J’ai un frère."
+    tip: "Soufflez le h de have, et enchaînez avec a."

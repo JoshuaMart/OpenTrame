@@ -11,7 +11,7 @@
 | **Vocabulaire** | la famille, la maison, le corps | [Listes à écouter et questions](#le-vocabulaire) | Mots de son métier |
 | **Écoute** | une annonce, un message, un prix | [Écouter, puis répondre](#l-ecoute) | Conversation libre |
 | **Lecture** | un message, une affiche, un courriel | [Lire, puis répondre](#la-lecture) | Textes sur ses centres d’intérêt |
-| **Prononciation** | les finales en *-ed* | Écouter et comparer | Retour sur sa voix |
+| **Prononciation** | le *h*, le *th*, les finales en *-ed* | [Reconnaître un son](#les-sons), puis le dire et comparer | Retour sur sa voix |
 | **Situations** | restaurant, hôtel, entretien | [Dialogue à compléter](#les-situations) | Conversation libre |
 
 ## La frise du temps
@@ -68,12 +68,23 @@ Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’u
 
 ## La parole
 
-**Décidé :** on écoute une phrase, on la répète, puis on compare sa voix au modèle. Une leçon de quatre phrases termine chaque situation de niveau A1, et quatre en A2 : « Conseiller un ami », « Faire visiter sa ville », « Retrouver un objet perdu » et « Préparer une fête ».
+**Décidé :** on écoute une phrase, on la répète, puis on compare sa voix au modèle. Une leçon à voix haute termine chaque situation, en A1 et en A2.
 
 - **Personne ne note.** C’est à vous d’entendre la différence. Un conseil dit quoi écouter : une lettre muette, un i long, le mot qui porte la voix.
+- **On parle aussi sans lire.** Certaines phrases ne s’affichent qu’en français : on les dit en anglais, puis on découvre le modèle. Celles que l’on a déjà dites reviennent toujours ainsi dans « S’entraîner ». « Voir la phrase » aide à tout moment.
 - **Votre voix reste dans le téléphone**, sauf si vous activez la correction. L’enregistrement s’efface à la phrase suivante.
 - **Le micro n’est pas obligatoire.** Sans lui, on répète à voix haute. « Je ne peux pas parler maintenant » passe la phrase.
 - Ces phrases ne reviennent pas en révision et ne rendent pas une notion acquise.
+
+### Les sons
+
+**Décidé** (D50), forme proposée. Huit leçons courtes, une par épisode : souffler le *h*, les deux *th*, *ship* ou *sheep*, le *-s* final, les lettres muettes, les petits mots avalés, la syllabe forte, le *-ed*.
+
+1. Une explication dit où mettre la langue, ou quoi écouter.
+2. La voix dit un mot, on choisit celui que l’on a entendu. Ensuite, on réécoute les deux.
+3. On dit deux ou trois phrases avec ce son, la dernière sans la lire.
+
+On peut les faire en avance : « S’entraîner », puis « Prononciation ».
 
 ### Se faire corriger
 

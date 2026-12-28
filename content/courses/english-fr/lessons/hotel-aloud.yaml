@@ -1,0 +1,51 @@
+schema: 1
+id: hotel-aloud
+title: "Arriver à l’hôtel à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: i-have-a-booking
+    type: speaking
+    context: "Vous arrivez à la réception."
+    text: "Hello, I have a booking."
+    translation: "Bonjour, j’ai une réservation."
+    tip: "Le « ou » de booking est court, et la fin reste dans le nez, sans g."
+
+  - id: time-of-breakfast
+    type: speaking
+    context: "Vous avez votre clé. Une dernière question."
+    text: "What time is breakfast?"
+    translation: "À quelle heure est le petit déjeuner ?"
+    tip: "Breakfast commence par « brek », avec un « è » court. La voix appuie dessus."
+
+  - id: pay-now
+    type: speaking
+    context: "Vous sortez déjà votre carte."
+    text: "Do I have to pay now?"
+    translation: "Est-ce que je dois payer maintenant ?"
+    tip: "Have to s’enchaîne : le v sonne presque comme un f, et to passe vite."
+
+  - id: no-hot-water
+    type: speaking
+    context: "Vous appelez la réception depuis votre chambre."
+    text: "There’s no hot water."
+    translation: "Il n’y a pas d’eau chaude."
+    tip: "Soufflez le h de hot. Sans lui, le mot est difficile à reconnaître."
+
+  - id: is-there-a-lift
+    type: speaking
+    recall: true
+    context: "Votre valise est lourde, et votre chambre est au troisième étage."
+    text: "Is there a lift?"
+    translation: "Il y a un ascenseur ?"
+    tip: "Is there a passe d’un trait. La voix appuie sur lift."
+
+  - id: suitcase-not-here
+    type: speaking
+    recall: true
+    context: "À l’aéroport, le tapis à bagages est vide. Quelqu’un vient vous aider."
+    text: "My suitcase isn’t here."
+    translation: "Ma valise n’est pas là."
+    tip: "Suitcase commence par « sout », et la voix appuie dessus."

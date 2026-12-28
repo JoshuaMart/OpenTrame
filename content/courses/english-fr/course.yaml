@@ -17,6 +17,8 @@ themes:
     title: Vie courante et voyage
   - id: words
     title: Vocabulaire
+  - id: pronunciation
+    title: Prononciation
   - id: present
     title: Présent
   - id: past
@@ -111,11 +113,16 @@ skills:
     theme: words
     level: A1
     lessons: [numbers, more-numbers]
+  - id: sound-h
+    title: Le h anglais
+    theme: pronunciation
+    level: A1
+    lessons: [breathe-the-h]
   - id: introduce-yourself
     title: Se présenter, parler de soi
     theme: situations
     level: A1
-    requires: [be-present, be-questions, be-or-have, words-numbers, present-simple]
+    requires: [be-present, be-questions, be-or-have, words-numbers, present-simple, sound-h]
     lessons: [first-meeting, talk-about-family, waiting-room, first-day, say-who-you-are]
   - id: present-continuous
     title: Dire ce qui se passe maintenant
@@ -351,35 +358,61 @@ skills:
     theme: words
     level: A1
     lessons: [right-or-wrong]
+  - id: sound-th
+    title: Le th
+    theme: pronunciation
+    level: A1
+    lessons: [tongue-and-teeth]
   - id: family-photos
     title: Présenter sa famille
     theme: situations
     level: A1
-    requires: [words-first, words-family, possessives, possessive-s, words-numbers, plurals, adjectives, words-people]
+    requires: [words-first, words-family, possessives, possessive-s, words-numbers, plurals, adjectives, words-people, sound-th]
     lessons: [kenjis-family, show-family-photos, say-who-is-who]
+  - id: sound-i
+    title: Les deux i
+    theme: pronunciation
+    level: A1
+    lessons: [ship-or-sheep]
   - id: likes
     title: Dire ce que l’on aime
     theme: situations
     level: A1
-    requires: [words-free-time, questions-do, negation-do, short-answers, question-words]
+    requires: [words-free-time, questions-do, negation-do, short-answers, question-words, sound-i]
     lessons: [what-do-you-like, class-favourites, likes-aloud]
+  - id: final-s
+    title: Le s final
+    theme: pronunciation
+    level: A1
+    requires: [present-simple, plurals]
+    lessons: [hear-the-s]
   - id: daily-life
     title: Raconter sa journée
     theme: situations
     level: A1
-    requires: [words-time, words-verbs, time-prepositions, frequency-adverbs, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors]
+    requires: [words-time, words-verbs, time-prepositions, frequency-adverbs, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors, final-s]
     lessons: [text-messages, voice-messages, talk-about-your-day, say-your-day]
+  - id: silent-letters
+    title: Les lettres muettes
+    theme: pronunciation
+    level: A1
+    lessons: [silent-letters]
   - id: find-a-flat
     title: Visiter un logement
     theme: situations
     level: A1
-    requires: [words-home, a-an-the, there-is, words-places, object-pronouns, can]
+    requires: [words-home, a-an-the, there-is, words-places, object-pronouns, can, silent-letters]
     lessons: [flat-adverts, flat-by-phone, visit-a-flat, ask-about-the-flat]
+  - id: weak-words
+    title: Les petits mots avalés
+    theme: pronunciation
+    level: A1
+    lessons: [small-words]
   - id: first-cafe
     title: Commander dans un café
     theme: situations
     level: A1
-    requires: [words-food, want-to, there-is, can, some-any, this-that]
+    requires: [words-food, want-to, there-is, can, some-any, this-that, weak-words]
     lessons: [the-menu, order-a-tea, busy-cafe, that-cake, order-aloud]
   - id: feeling-ill
     title: Dire ce qui ne va pas
@@ -387,11 +420,16 @@ skills:
     level: A1
     requires: [words-body, was-were, there-is, some-any, words-places, words-feelings, can]
     lessons: [chemists-notices, queue-at-the-chemists, at-the-chemists, emma-is-worried, say-what-is-wrong]
+  - id: word-stress
+    title: La syllabe forte
+    theme: pronunciation
+    level: A1
+    lessons: [strong-syllable]
   - id: getting-around
     title: Demander son chemin, prendre le train
     theme: situations
     level: A1
-    requires: [words-town, questions-do, question-words, words-opinions, place-prepositions, imperative]
+    requires: [words-town, questions-do, question-words, words-opinions, place-prepositions, imperative, word-stress]
     lessons: [signs-in-town, ask-the-way, at-the-station, station-announcements, on-the-train, ask-on-the-road]
 
   # A2
@@ -455,7 +493,7 @@ skills:
     theme: situations
     level: A2
     requires: [there-is, can, have-to, simple-or-continuous]
-    lessons: [travel-emails, at-the-hotel, at-the-airport, boarding-announcements, lost-suitcase]
+    lessons: [travel-emails, at-the-hotel, at-the-airport, boarding-announcements, lost-suitcase, hotel-aloud]
   - id: should
     title: Should
     theme: modals
@@ -463,12 +501,18 @@ skills:
     requires: [can]
     cefrj: [139]
     lessons: [good-advice, what-should-i-do]
+  - id: ed-endings
+    title: Dire le -ed
+    theme: pronunciation
+    level: A2
+    requires: [past-simple]
+    lessons: [say-the-ed]
   - id: weekend-and-plans
     title: Raconter son week-end, ses projets
     theme: situations
     level: A2
-    requires: [words-weather, past-simple, past-questions, going-to, will]
-    lessons: [monday-emails, talk-about-the-weekend, ask-about-a-trip, office-lunch, talk-about-plans, make-plans-together]
+    requires: [words-weather, past-simple, past-questions, going-to, will, ed-endings]
+    lessons: [monday-emails, talk-about-the-weekend, ask-about-a-trip, office-lunch, talk-about-plans, make-plans-together, weekend-aloud]
   - id: like-ing
     title: Dire ce qu’on aime faire
     theme: patterns
@@ -508,7 +552,7 @@ skills:
     theme: situations
     level: A2
     requires: [words-food, want-to, some-any, polite-requests]
-    lessons: [at-the-cafe, next-table, at-the-restaurant, mistake-and-bill]
+    lessons: [at-the-cafe, next-table, at-the-restaurant, mistake-and-bill, restaurant-aloud]
   - id: countable-nouns
     title: Noms dénombrables ou non
     theme: nouns
@@ -560,7 +604,7 @@ skills:
     theme: situations
     level: A2
     requires: [words-clothes, this-that, much-many, degree-adverbs, comparatives]
-    lessons: [shop-signs, at-the-clothes-shop, at-the-market, in-the-big-shop, compare-and-choose, take-it-back]
+    lessons: [shop-signs, at-the-clothes-shop, at-the-market, in-the-big-shop, compare-and-choose, take-it-back, shopping-aloud]
   - id: superlatives
     title: Superlatif
     theme: comparison

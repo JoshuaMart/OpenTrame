@@ -1,0 +1,99 @@
+schema: 1
+id: hear-the-s
+title: "Le s à la fin des mots"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: it-counts
+    type: explanation
+    text: "À la fin d’un mot français, le s se tait souvent. En anglais, celui de he works et de two books s’entend toujours. Après un t, un k ou un p, c’est un s : cats, works. Le plus souvent, il sonne comme un z : plays, friends."
+    examples:
+      - text: "She works at home."
+        translation: "Elle travaille à la maison."
+      - text: "He plays with his friends."
+        translation: "Il joue avec ses amis."
+
+  - id: friend-or-friends
+    type: sounds
+    question: "Qu’entendez-vous ?"
+    text: "my friends"
+    translation: "mes amis"
+    options:
+      - text: "my friend"
+        translation: "mon ami"
+        feedback: "Il y avait un petit z à la fin : plusieurs amis, my friends."
+      - text: "my friends"
+        translation: "mes amis"
+        correct: true
+        feedback: "Le petit z de la fin dit qu’ils sont plusieurs."
+
+  - id: key-or-keys
+    type: sounds
+    question: "Qu’entendez-vous ?"
+    text: "the key"
+    translation: "la clé"
+    options:
+      - text: "the key"
+        translation: "la clé"
+        correct: true
+        feedback: "Rien après la voyelle : il n’y a qu’une clé."
+      - text: "the keys"
+        translation: "les clés"
+        feedback: "Rien ne sonnait après la voyelle : une seule clé, the key."
+
+  - id: one-more-syllable
+    type: explanation
+    text: "Quand le mot finit déjà par un son proche du s, comme watch, finish ou bus, la fin s’écrit souvent -es et se dit comme une syllabe de plus : bus, buses."
+    examples:
+      - text: "He finishes at five."
+        translation: "Il finit à cinq heures."
+      - text: "Two buses go to the station."
+        translation: "Deux bus vont à la gare."
+
+  - id: watches
+    type: sounds
+    question: "Combien de syllabes entendez-vous ?"
+    text: "watches"
+    translation: "regarde, avec he ou she"
+    options:
+      - text: "Une"
+        feedback: "Deux : watch, puis une petite syllabe en plus pour le -es."
+      - text: "Deux"
+        correct: true
+        feedback: "Deux : watch, puis une petite syllabe en plus pour le -es."
+
+  - id: works
+    type: sounds
+    question: "Combien de syllabes entendez-vous ?"
+    text: "works"
+    translation: "travaille, avec he ou she"
+    options:
+      - text: "Une"
+        correct: true
+        feedback: "Une seule : le s se colle au k. Il s’entend, sans rien ajouter."
+      - text: "Deux"
+        feedback: "Une seule : le s se colle au k, sans rien ajouter."
+
+  - id: plays-tennis
+    type: speaking
+    context: "Vous parlez d’une amie."
+    text: "She plays tennis on Saturdays."
+    translation: "Elle joue au tennis le samedi."
+    tip: "Le s de plays et celui de Saturdays sonnent comme un z."
+
+  - id: watches-tv
+    type: speaking
+    context: "Vous parlez de votre frère."
+    text: "My brother watches TV every day."
+    translation: "Mon frère regarde la télévision tous les jours."
+    tip: "Watches a deux syllabes. Faites entendre la deuxième, même petite."
+
+  - id: works-at-home
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande où travaille votre père."
+    text: "He works at home."
+    translation: "Il travaille à la maison."
+    tip: "Le s de works s’entend, et s’enchaîne avec at."

@@ -45,6 +45,8 @@ const cases: Case[] = [
   { name: 'price in figures, to be heard', course: 'english-fr', path: 'lessons/next-table.yaml', edit: ['text: That’s eight twenty, please.', 'text: That’s £8.20, please.'], expect: /en lettres/, at: '£8.20' },
   { name: 'something to hear with two right answers', course: 'english-fr', path: 'lessons/station-announcements.yaml', edit: ['      - text: Quai 5\n', '      - text: Quai 5\n        correct: true\n'], expect: /une seule option correcte, il y en a 2/ },
   { name: 'something to hear with twice the same answer', course: 'english-fr', path: 'lessons/station-announcements.yaml', edit: ['text: Quai 5\n', 'text: Quai 10\n'], expect: /cette option existe déjà/ },
+  { name: 'words to compare, one without its meaning', course: 'english-fr', path: 'lessons/breathe-the-h.yaml', edit: ['        translation: "l’air"\n', ''], expect: /pour toutes les options, ou pour aucune/ },
+  { name: 'words to compare, another one is heard', course: 'english-fr', path: 'lessons/breathe-the-h.yaml', edit: ['    text: "hair"\n', '    text: "air"\n'], expect: /text est celui de la bonne option/, at: 'text: "air"' },
   { name: 'text to read, answered by a line that does not exist', course: 'english-fr', path: 'lessons/text-messages.yaml', edit: ['        line: 4\n', '        line: 5\n'], expect: /le texte a 4 lignes/, at: 'line: 5' },
   { name: 'text to read, with the same answer to two questions', course: 'english-fr', path: 'lessons/text-messages.yaml', edit: ['- text: "Tout de suite"', '- text: "Elle déjeune"'], expect: /déjà dans ce texte/ },
   { name: 'notice without a title', course: 'english-fr', path: 'lessons/text-messages.yaml', edit: ['    form: message\n    from: "Emma"\n', '    form: sign\n'], expect: /il manque title/ },

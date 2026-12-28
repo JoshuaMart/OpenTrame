@@ -1,0 +1,90 @@
+schema: 1
+id: say-the-ed
+title: "La fin des verbes au passé"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: three-ways
+    type: explanation
+    text: "Le -ed se dit de trois façons. Après un t ou un d, il ajoute une syllabe : wanted, needed. Partout ailleurs, il n’en ajoute pas : c’est un simple t dans worked, un simple d dans played. Le piège, c’est de prononcer le e à chaque fois."
+    examples:
+      - text: "I needed a taxi."
+        translation: "J’avais besoin d’un taxi."
+      - text: "We worked all day."
+        translation: "Nous avons travaillé toute la journée."
+
+  - id: started
+    type: sounds
+    question: "Combien de syllabes entendez-vous ?"
+    text: "started"
+    translation: "commencé"
+    options:
+      - text: "Une"
+        feedback: "Deux : start finit par un t, alors -ed s’entend en entier."
+      - text: "Deux"
+        correct: true
+        feedback: "Deux : start finit par un t, alors -ed s’entend en entier."
+
+  - id: cooked
+    type: sounds
+    question: "Combien de syllabes entendez-vous ?"
+    text: "cooked"
+    translation: "cuisiné"
+    options:
+      - text: "Une"
+        correct: true
+        feedback: "Une seule : le -ed n’est qu’un t, collé au k."
+      - text: "Deux"
+        feedback: "Une seule : le -ed n’est qu’un t, collé au k."
+
+  - id: play-or-played
+    type: sounds
+    question: "Quelle phrase entendez-vous ?"
+    text: "They played outside."
+    translation: "Ils ont joué dehors."
+    options:
+      - text: "They play outside."
+        translation: "Ils jouent dehors."
+        feedback: "Un petit d reliait les deux mots : played outside, c’est du passé."
+      - text: "They played outside."
+        translation: "Ils ont joué dehors."
+        correct: true
+        feedback: "Le petit d avant outside dit que c’est du passé."
+
+  - id: live-or-lived
+    type: sounds
+    question: "Quelle phrase entendez-vous ?"
+    text: "I live in York."
+    translation: "J’habite à York."
+    options:
+      - text: "I live in York."
+        translation: "J’habite à York."
+        correct: true
+        feedback: "Le v touche tout de suite in : c’est du présent."
+      - text: "I lived in York."
+        translation: "J’habitais à York."
+        feedback: "Aucun d entre live et in : c’est du présent, I live."
+
+  - id: watched-a-film
+    type: speaking
+    context: "Lundi, un collègue vous demande ce que vous avez fait."
+    text: "We watched a film."
+    translation: "Nous avons regardé un film."
+    tip: "Watched finit par un t, qui s’enchaîne avec a. Une seule syllabe."
+
+  - id: wanted-to-stay
+    type: speaking
+    context: "Des amis vous attendaient à une fête. Vous expliquez votre absence."
+    text: "I wanted to stay at home."
+    translation: "Je voulais rester à la maison."
+    tip: "Wanted a deux syllabes. C’est le cas après un t ou un d, et seulement là."
+
+  - id: cooked-at-home
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande si vous avez dîné au restaurant."
+    text: "No, we cooked at home."
+    translation: "Non, nous avons cuisiné à la maison."
+    tip: "Cooked n’a qu’une syllabe. Son t final s’enchaîne avec at."

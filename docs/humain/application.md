@@ -7,7 +7,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Prêt | Pas encore |
 |---|---|
 | Choisir un cours et son point de départ | [Tests de niveau d’anglais](./niveau) |
-| Test rapide, « Je connais déjà », choix des priorités | Phrases à voix haute dans les autres situations A2 |
+| Test rapide, « Je connais déjà », choix des priorités | Conversation libre à voix haute |
 | Présentation en cinq écrans, parcours, progression, liste des cours | Autres réglages (rappels, taille du texte) |
 | Leçons d’anglais et d’échecs, dialogues à compléter, vocabulaire | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
@@ -95,7 +95,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 | Partie | Ce qu’on y trouve |
 |---|---|
 | **À revoir aujourd’hui** | Ce qui revient ce jour-là. S’il n’y a rien : « Un peu de tout », en commençant par le moins sûr |
-| **Par exercice** | Parler, écouter, lire, ou les problèmes d’échecs |
+| **Par exercice** | Parler, reconnaître les sons, écouter, lire, ou les problèmes d’échecs |
 | **Par sujet** | Le présent, les adverbes, la vie courante, la tactique… |
 
 Dans un sujet, on voit ce que l’on connaît déjà et ce qui reste à découvrir. On peut :
@@ -104,7 +104,7 @@ Dans un sujet, on voit ce que l’on connaît déjà et ce qui reste à découvr
 - **s’entraîner sur une seule notion ;**
 - **faire une leçon en avance.** L’application dit s’il vaut mieux en faire une autre avant. Le parcours ne change pas.
 
-Les réponses comptent comme des révisions. **Redire une phrase à voix haute ne compte pas :** ce qui était à revoir le reste.
+Les réponses comptent comme des révisions. **Redire une phrase à voix haute, cette fois sans la lire, ne compte pas :** ce qui était à revoir le reste.
 
 Les thèmes prioritaires, qui changent l’ordre du parcours, sont dans les Réglages.
 

@@ -1,0 +1,51 @@
+schema: 1
+id: restaurant-aloud
+title: "Aller au restaurant à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: table-for-two
+    type: speaking
+    context: "Vous arrivez sans réservation."
+    text: "Could we have a table for two, please?"
+    translation: "Pourrions-nous avoir une table pour deux, s’il vous plaît ?"
+    tip: "Le l de could ne s’entend pas, et le « ou » est court."
+
+  - id: ill-have-the-soup
+    type: speaking
+    context: "Le serveur prend votre commande."
+    text: "I’ll have the soup, please."
+    translation: "Je vais prendre la soupe, s’il vous plaît."
+    tip: "Le l de I’ll s’entend à peine, mais il compte. La voix appuie sur soup."
+
+  - id: ordered-the-chicken
+    type: speaking
+    context: "On vous apporte du poisson."
+    text: "Sorry, I ordered the chicken."
+    translation: "Pardon, j’ai commandé le poulet."
+    tip: "Ordered finit par un simple d, sans syllabe en plus."
+
+  - id: pay-by-card
+    type: speaking
+    context: "C’est le moment de payer."
+    text: "Can I pay by card?"
+    translation: "Je peux payer par carte ?"
+    tip: "Can passe vite. La voix appuie sur pay et sur card."
+
+  - id: its-delicious
+    type: speaking
+    recall: true
+    context: "La serveuse vous demande si tout va bien. Vous vous régalez."
+    text: "Yes, it’s delicious, thank you."
+    translation: "Oui, c’est délicieux, merci."
+    tip: "La voix appuie au milieu de delicious, et ce i est court."
+
+  - id: the-bill
+    type: speaking
+    recall: true
+    context: "Vous avez fini, et vous êtes deux."
+    text: "Could we have the bill, please?"
+    translation: "Pourrions-nous avoir l’addition, s’il vous plaît ?"
+    tip: "Le i de bill est court et relâché, presque « é »."

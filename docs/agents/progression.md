@@ -15,6 +15,7 @@ Type `Attempt` : `packages/progress/src/attempt.ts`. Calcul : `state.ts` et `cou
 - Une réponse avec `assisted` ou `retry` est enregistrée, mais ne compte pas comme une réussite.
 - Lire une explication ne crée pas de réponse.
 - **Une écoute lue au lieu d’être entendue** est `assisted`, même fausse : ni réussite, ni erreur. La leçon est faite quand même, et le bilan de fin ne la compte pas.
+- **Un son que l’on n’a pas pu écouter** (`sounds`, réponse `skipped`) est `assisted` : ni réussite, ni erreur. Écouté, il compte comme les autres exercices, et revient en révision.
 - **Une phrase à voix haute** (`speaking`) est toujours `assisted` et n’est jamais proposée en révision (`isScored`) : rien n’y compte, la révision reviendrait sans fin. « À voix haute » compte dans l’onglet « Progression » les phrases dites, pas les phrases passées.
 
 ## Calcul de l’état

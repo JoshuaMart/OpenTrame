@@ -1,0 +1,51 @@
+schema: 1
+id: weekend-aloud
+title: "Raconter son week-end à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: how-was-it
+    type: speaking
+    context: "Lundi matin, vous croisez Ben."
+    text: "How was your weekend?"
+    translation: "Comment était votre week-end ?"
+    tip: "Was passe très vite. Le début de weekend a un i long, comme week."
+
+  - id: lunch-at-the-beach
+    type: speaking
+    context: "Ben vous retourne la question."
+    text: "I had lunch at the beach on Saturday."
+    translation: "J’ai déjeuné à la plage samedi."
+    tip: "Le i de beach dure, lèvres étirées. Un i court donnerait un gros mot."
+
+  - id: stayed-and-watched
+    type: speaking
+    context: "Vous racontez votre dimanche."
+    text: "We stayed at home and watched a film."
+    translation: "Nous sommes restés à la maison et nous avons regardé un film."
+    tip: "Stayed finit par un d, watched par un t. Aucun n’a de syllabe en plus."
+
+  - id: this-weekend
+    type: speaking
+    context: "Vendredi soir, vous parlez avec Sarah de son week-end."
+    text: "What are you going to do this weekend?"
+    translation: "Qu’est-ce que vous allez faire ce week-end ?"
+    tip: "Going to passe vite. À l’oral, vous entendrez souvent « gonna »."
+
+  - id: visit-my-parents
+    type: speaking
+    recall: true
+    context: "Sarah vous demande vos projets. Vous pensez à vos parents."
+    text: "I’m going to visit my parents."
+    translation: "Je vais rendre visite à mes parents."
+    tip: "La voix appuie sur le début de visit et sur celui de parents."
+
+  - id: at-the-bus-stop
+    type: speaking
+    recall: true
+    context: "Liam vous demande où vous retrouver."
+    text: "Let’s meet at the bus stop."
+    translation: "Retrouvons-nous à l’arrêt de bus."
+    tip: "Le i de meet dure. La voix appuie sur bus plus que sur stop."

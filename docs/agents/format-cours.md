@@ -32,6 +32,8 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 | `dialogue` | Conversation, avec des répliques à choisir | Oui |
 | `words` | Mots d’un thème : une liste à écouter, puis une question par mot | Oui |
 | `listening` | Phrase à entendre, puis une question sur ce qu’on a compris | Oui |
+| `speaking` | Phrase à répéter, ou à dire de mémoire | Oui, jamais noté |
+| `sounds` | Son à reconnaître à l’oreille | Oui |
 | `reading` | Message, courriel ou affiche, puis des questions sur ce qu’on a compris | Oui |
 | `chess-explanation` | Une idée et une position, voir [Échecs](./echecs#explications) | Non |
 | `chess-line` | Suite de coups à trouver, voir [Échecs](./echecs#etape-d-echecs) | Oui |
@@ -88,6 +90,34 @@ Exemple à copier : `english-fr/lessons/home-words.yaml`. Une étape `words` con
 - N’utiliser que des mots déjà vus dans le parcours, ou présentés juste avant.
 - Ces étapes ne servent jamais dans une évaluation (`isAssessable`). Elles ne comptent pas parmi les deux exercices qu’il faut à une notion.
 
+### Sons
+
+**Proposé** (P64). Exemple à copier : `english-fr/lessons/breathe-the-h.yaml`.
+
+```yaml
+- id: hair-or-air
+  type: sounds
+  question: Quel mot entendez-vous ?
+  text: hair            # ce que la voix dit
+  translation: les cheveux
+  options:              # deux ou trois
+    - text: hair
+      translation: les cheveux
+      correct: true
+      feedback: "Le mot commence par un souffle : c’est le h."
+    - text: air
+      translation: l’air
+      feedback: "Il y avait un souffle au début : c’est hair."
+```
+
+- **Avec `translation` sur chaque option**, ce sont des mots ou des phrases à comparer. `text` est alors celui de la bonne option, et chacun se réécoute après la réponse. **Sans**, l’option décrit ce qu’on entend : « Deux » syllabes, « mu-SE-um ».
+- Un seul essai. Chaque `feedback` donne la bonne réponse : celui de la bonne option s’affiche aussi à qui ne peut pas écouter.
+- « Je ne peux pas écouter maintenant » montre la réponse sans rien demander. Elle vaut `skipped`, et reste `assisted`.
+- Éviter les mots qui se lisent de deux façons : *live*, *read*, *use*, *close*. Les mettre dans une phrase qui tranche, comme *I want to live*.
+- L’accent change la réponse : *weekend* appuie au début aux États-Unis, plutôt à la fin au Royaume-Uni. Ne demander que ce qui est vrai des deux côtés.
+- Pas de *th* sonore en début de mot isolé (*they* et *day*) : un petit haut-parleur ne les sépare pas.
+- Jamais dans une évaluation, qui n’a pas de voix. Le contrôle ne réclame donc pas deux exercices à ces notions. Dans le parcours, une situation doit citer la notion dans `requires`, sinon elle forme un épisode à part.
+
 ### À voix haute
 
 **Proposé** (P51). Exemple à copier : `english-fr/lessons/order-aloud.yaml`.
@@ -104,6 +134,9 @@ Exemple à copier : `english-fr/lessons/home-words.yaml`. Une étape `words` con
 - **Rien n’est noté.** La réponse vaut `said` (avec le micro), `aloud` (sans) ou `skipped` (« Je ne peux pas parler maintenant »). Elle est toujours `assisted`, et finit l’exercice.
 - `tip` est la seule aide : un seul point à écouter, vrai avec une voix américaine **et** britannique, ou alors le dire.
 - Reprendre une phrase déjà rencontrée dans l’épisode, courte, sans chiffre.
+- **`recall: true`** : l’élève voit seulement `context` et `translation`, et dit la phrase avant de la lire. Le modèle et `tip` viennent après. Le français doit mener à **cette** phrase : pas de tournure que l’élève n’a jamais vue. Les mettre à la fin de la leçon.
+- Une phrase redite en entraînement, ou dans une leçon refaite, l’est toujours de mémoire. « Voir la phrase » la montre tout de suite.
+- La correction par IA ne porte pas sur l’essai de mémoire : une autre phrase peut être juste. Elle reprend à l’essai suivant.
 - Jamais dans une révision ni une évaluation (`isScored`, `isAssessable`). Une notion a donc besoin d’autres exercices.
 
 ### Lecture
@@ -201,7 +234,7 @@ Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichi
 
 ## Non couvert
 
-- Exercices de parole, voir [Audit des cours](./audit-cours#l-exercice-de-parole), et réponse écrite libre (O6). La notion « finales en *-ed* » attend un type d’exercice.
+- Conversation libre à l’oral, voir [Audit des cours](./audit-cours#l-exercice-de-parole), et réponse écrite libre (O6).
 - Écoute à deux voix, ou plus lente : l’extension de la voix n’a ni l’un ni l’autre.
 - Profils des auteurs et des relecteurs : `authors` et `reviewers` contiennent des identifiants qui ne pointent encore vers rien.
 - Mats en plus de deux coups.

@@ -1,0 +1,51 @@
+schema: 1
+id: shopping-aloud
+title: "Faire des achats à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: price-of-apples
+    type: speaking
+    context: "Vous êtes au marché, devant les fruits."
+    text: "How much are the apples?"
+    translation: "Combien coûtent les pommes ?"
+    tip: "Soufflez le h de how. Are the passe vite, et la voix appuie sur le début de apples."
+
+  - id: too-small
+    type: speaking
+    context: "Vous sortez de la cabine d’essayage."
+    text: "It’s too small."
+    translation: "C’est trop petit."
+    tip: "Too a un « ou » long. C’est lui qui dit « trop », alors faites-le durer."
+
+  - id: a-bigger-one
+    type: speaking
+    context: "Le pull vous serre un peu."
+    text: "Do you have a bigger one?"
+    translation: "Vous en avez un plus grand ?"
+    tip: "La voix appuie sur le début de bigger. One commence par le son w."
+
+  - id: the-blue-one
+    type: speaking
+    context: "La vendeuse vous montre deux couleurs."
+    text: "I’d like the blue one, please."
+    translation: "Je voudrais le bleu, s’il vous plaît."
+    tip: "La voix appuie sur blue. One reste discret."
+
+  - id: ill-take-it
+    type: speaking
+    recall: true
+    context: "Cette fois, le pull vous va très bien."
+    text: "I’ll take it."
+    translation: "Je le prends."
+    tip: "Take it s’enchaîne d’un trait, et la voix appuie sur take."
+
+  - id: thats-all
+    type: speaking
+    recall: true
+    context: "Au marché, le marchand vous demande s’il vous faut autre chose."
+    text: "That’s all, thank you."
+    translation: "C’est tout, merci."
+    tip: "Deux th : la voix vibre dans that’s, mais pas dans thank."

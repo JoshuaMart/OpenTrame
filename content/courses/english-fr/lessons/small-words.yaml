@@ -1,0 +1,80 @@
+schema: 1
+id: small-words
+title: "Les petits mots avalés"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: strong-and-weak
+    type: explanation
+    text: "En anglais, la voix appuie sur les mots qui portent le sens, et passe vite sur les autres. A, of, for, to et can perdent presque leur voyelle : il reste un son court, comme le e de « le ». Dans a cup of tea, vous entendez surtout cup et tea."
+    examples:
+      - text: "A cup of tea, please."
+        translation: "Une tasse de thé, s’il vous plaît."
+      - text: "Can I sit here?"
+        translation: "Je peux m’asseoir ici ?"
+
+  - id: fish-and-chips
+    type: sounds
+    question: "Quel mot s’entend le moins ?"
+    text: "fish and chips"
+    translation: "du poisson avec des frites"
+    options:
+      - text: "fish"
+        feedback: "Fish porte la voix. C’est and qui disparaît presque : il en reste un petit n."
+      - text: "and"
+        correct: true
+        feedback: "De and, il ne reste souvent qu’un petit n entre les deux autres mots."
+      - text: "chips"
+        feedback: "Chips porte la voix. C’est and qui disparaît presque : il en reste un petit n."
+
+  - id: glass-of-water
+    type: sounds
+    question: "Combien de mots entendez-vous ?"
+    text: "a glass of water"
+    translation: "un verre d’eau"
+    options:
+      - text: "Deux"
+        feedback: "Quatre : a glass of water. A et of passent si vite qu’on les oublie."
+      - text: "Trois"
+        feedback: "Quatre : a glass of water. A et of passent si vite qu’on en oublie un."
+      - text: "Quatre"
+        correct: true
+        feedback: "A, glass, of, water. Deux portent la voix, deux passent très vite."
+
+  - id: can-you-help-me
+    type: sounds
+    question: "Quel mot porte la voix ?"
+    text: "Can you help me?"
+    translation: "Vous pouvez m’aider ?"
+    options:
+      - text: "Can"
+        feedback: "Can passe très vite. La voix appuie sur help, le mot qui compte."
+      - text: "help"
+        correct: true
+        feedback: "La voix appuie sur help, le mot qui compte. Can you passe d’un trait."
+      - text: "me"
+        feedback: "Me reste discret. La voix appuie sur help, le mot qui compte."
+
+  - id: cup-of-tea
+    type: speaking
+    context: "C’est votre tour, au comptoir."
+    text: "A cup of tea, please."
+    translation: "Une tasse de thé, s’il vous plaît."
+    tip: "Appuyez sur cup et sur tea. Of se réduit presque à un « e »."
+
+  - id: table-for-two
+    type: speaking
+    context: "Vous entrez dans un café avec quelqu’un."
+    text: "A table for two, please."
+    translation: "Une table pour deux, s’il vous plaît."
+    tip: "Appuyez sur table et sur two. For passe très vite."
+
+  - id: cup-of-coffee
+    type: speaking
+    recall: true
+    context: "Le serveur attend votre commande."
+    text: "A cup of coffee, please."
+    translation: "Une tasse de café, s’il vous plaît."
+    tip: "La voix appuie sur cup et sur le début de coffee. Le reste passe vite."

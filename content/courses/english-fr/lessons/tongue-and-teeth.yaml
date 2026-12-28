@@ -1,0 +1,89 @@
+schema: 1
+id: tongue-and-teeth
+title: "Les deux sons du th"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: without-the-voice
+    type: explanation
+    text: "Le th n’existe pas en français. Mettez le bout de la langue entre les dents, et soufflez : three, thank you. Si la langue reste derrière les dents, three devient tree, un arbre."
+    examples:
+      - text: "Thank you very much."
+        translation: "Merci beaucoup."
+      - text: "I have three cousins."
+        translation: "J’ai trois cousins."
+
+  - id: three-or-tree
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "three"
+    translation: "trois"
+    options:
+      - text: "tree"
+        translation: "un arbre"
+        feedback: "Le début était un souffle doux, sans choc : c’est three. Le t de tree claque."
+      - text: "three"
+        translation: "trois"
+        correct: true
+        feedback: "Le début est un souffle doux. Le t de tree, lui, claque."
+
+  - id: think-or-sink
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "sink"
+    translation: "un évier"
+    options:
+      - text: "think"
+        translation: "penser"
+        feedback: "Ce début sifflait : c’est le s de sink. Le th de think souffle, sans siffler."
+      - text: "sink"
+        translation: "un évier"
+        correct: true
+        feedback: "Le s siffle. Le th de think souffle, sans siffler."
+
+  - id: mouth-or-mouse
+    type: sounds
+    question: "Quel mot entendez-vous ?"
+    text: "mouth"
+    translation: "la bouche"
+    options:
+      - text: "mouth"
+        translation: "la bouche"
+        correct: true
+        feedback: "La fin souffle sans siffler : c’est un th."
+      - text: "mouse"
+        translation: "une souris"
+        feedback: "La fin ne sifflait pas : c’est mouth. Mouse finit par un s bien net."
+
+  - id: with-the-voice
+    type: explanation
+    text: "Dans this, they ou brother, la langue est à la même place, mais la voix vibre. Posez un doigt sur votre gorge : elle tremble. Ce n’est ni un z, ni un d."
+    examples:
+      - text: "This is my mother."
+        translation: "Voici ma mère."
+      - text: "They are my parents."
+        translation: "Ce sont mes parents."
+
+  - id: three-sisters
+    type: speaking
+    context: "Vous parlez de votre famille."
+    text: "My mother has three sisters."
+    translation: "Ma mère a trois sœurs."
+    tip: "Deux th dans la phrase : la voix vibre dans mother, mais pas dans three."
+
+  - id: they-live-there
+    type: speaking
+    context: "Vous montrez une ville sur une carte."
+    text: "They live there."
+    translation: "Ils habitent là-bas."
+    tip: "They et there commencent pareil : la langue entre les dents, et la voix qui vibre."
+
+  - id: my-brother
+    type: speaking
+    recall: true
+    context: "Vous montrez la photo de votre frère."
+    text: "This is my brother."
+    translation: "Voici mon frère."
+    tip: "Pour this et brother, la langue sort à peine, et la voix vibre."

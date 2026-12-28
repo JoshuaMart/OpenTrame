@@ -1,0 +1,92 @@
+schema: 1
+id: strong-syllable
+title: "La syllabe qui porte la voix"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: one-stands-out
+    type: explanation
+    text: "En français, la voix appuie plutôt sur la fin. En anglais, chaque mot long a sa syllabe forte, plus longue et plus nette, et les autres sont plus discrètes. Station se dit STA-tion, et hotel, ho-TEL. Méfiez-vous des mots qui ressemblent au français."
+    examples:
+      - text: "Where is the station?"
+        translation: "Où est la gare ?"
+      - text: "My hotel is near here."
+        translation: "Mon hôtel est près d’ici."
+
+  - id: museum
+    type: sounds
+    question: "Où la voix appuie-t-elle ?"
+    text: "museum"
+    translation: "un musée"
+    options:
+      - text: "MU-se-um"
+        feedback: "Pas au début : mu-SE-um, avec un i long au milieu."
+      - text: "mu-SE-um"
+        correct: true
+        feedback: "Au milieu, avec un i long."
+      - text: "mu-se-UM"
+        feedback: "C’est l’habitude française. En anglais : mu-SE-um, avec un i long au milieu."
+
+  - id: hospital
+    type: sounds
+    question: "Où la voix appuie-t-elle ?"
+    text: "hospital"
+    translation: "un hôpital"
+    options:
+      - text: "HOS-pi-tal"
+        correct: true
+        feedback: "Au début. La fin s’efface presque."
+      - text: "hos-PI-tal"
+        feedback: "C’est le début qui ressort : HOS-pi-tal."
+      - text: "hos-pi-TAL"
+        feedback: "C’est l’habitude française. En anglais, le début ressort : HOS-pi-tal."
+
+  - id: information
+    type: sounds
+    question: "Où la voix appuie-t-elle ?"
+    text: "information"
+    translation: "des informations"
+    options:
+      - text: "IN-for-ma-tion"
+        feedback: "Le début ressort un peu, mais la syllabe la plus forte est juste avant la fin : in-for-MA-tion."
+      - text: "in-for-MA-tion"
+        correct: true
+        feedback: "Juste avant -tion, comme dans presque tous les mots en -tion."
+      - text: "in-for-ma-TION"
+        feedback: "La fin -tion ne porte jamais la voix : in-for-MA-tion."
+
+  - id: tomorrow
+    type: sounds
+    question: "Où la voix appuie-t-elle ?"
+    text: "tomorrow"
+    translation: "demain"
+    options:
+      - text: "TO-mor-row"
+        feedback: "Le début passe très vite : to-MOR-row."
+      - text: "to-MOR-row"
+        correct: true
+        feedback: "Au milieu. Le to du début s’entend à peine."
+
+  - id: hospital-near-station
+    type: speaking
+    context: "Vous montrez votre quartier sur un plan."
+    text: "The hospital is near the station."
+    translation: "L’hôpital est près de la gare."
+    tip: "Appuyez sur HOS et sur STA. La fin des deux mots s’efface."
+
+  - id: museum-tomorrow
+    type: speaking
+    context: "Vous préparez une sortie."
+    text: "Is the museum open tomorrow?"
+    translation: "Le musée est ouvert demain ?"
+    tip: "La voix appuie au milieu des deux mots : mu-SE-um, to-MOR-row."
+
+  - id: where-is-the-station
+    type: speaking
+    recall: true
+    context: "Vous arrêtez quelqu’un dans la rue. Vous avez un train à prendre."
+    text: "Excuse me, where is the station?"
+    translation: "Excusez-moi, où est la gare ?"
+    tip: "Appuyez sur le début de station. Le -tion s’entend à peine."
