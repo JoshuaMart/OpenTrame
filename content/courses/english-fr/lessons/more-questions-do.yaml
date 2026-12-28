@@ -1,0 +1,63 @@
+schema: 1
+id: more-questions-do
+title: "Poser une question au présent"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: museum-open
+    type: gap-choice
+    before: "What time"
+    after: "?"
+    translation: "À quelle heure ouvre le musée ?"
+    options:
+      - text: "opens the museum"
+        feedback: "« Ouvre le musée » ne se traduit pas dans le même ordre : what time does the museum open?"
+      - text: "does the museum open"
+        correct: true
+        feedback: "Does devant the museum, et open sans -s."
+      - text: "does the museum opens"
+        feedback: "Does a déjà pris le -s : what time does the museum open?"
+
+  - id: brother-football
+    type: gap-choice
+    before: ""
+    after: "your brother play football?"
+    translation: "Votre frère joue au football ?"
+    options:
+      - text: "Do"
+        feedback: "Votre frère, c’est he, et do devient does : does your brother play football?"
+      - text: "Is"
+        feedback: "Is et play ne vont pas ensemble. La question commence par does : does your brother play football?"
+      - text: "Does"
+        correct: true
+        feedback: "Votre frère, c’est he, donc does."
+
+  - id: where-do-you-work
+    type: gap-choice
+    before: "Where"
+    after: "?"
+    translation: "Où travaillez-vous ?"
+    options:
+      - text: "do you work"
+        correct: true
+        feedback: "Where, puis do you, puis le verbe."
+      - text: "work you"
+        feedback: "« Travaillez-vous » ne se traduit pas mot à mot : where do you work?"
+      - text: "you work"
+        feedback: "Il manque do, qui annonce la question : where do you work?"
+
+  - id: children-milk
+    type: gap-choice
+    before: "Do your children"
+    after: "milk?"
+    translation: "Vos enfants boivent du lait ?"
+    options:
+      - text: "drinks"
+        feedback: "Après do, le verbe ne prend jamais de -s : do your children drink milk?"
+      - text: "drink"
+        correct: true
+        feedback: "Do lance la question, drink ne change pas."
+      - text: "drinking"
+        feedback: "Drinking irait avec are. Avec do, le verbe reste tout simple : do your children drink milk?"

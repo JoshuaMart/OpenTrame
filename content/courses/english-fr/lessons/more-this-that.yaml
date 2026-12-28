@@ -1,0 +1,63 @@
+schema: 1
+id: more-this-that
+title: "This, that, these, those"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: this-is-my-bedroom
+    type: gap-choice
+    before: ""
+    after: "is my bedroom."
+    translation: "Voici ma chambre."
+    options:
+      - text: "These"
+        feedback: "These, c’est pour plusieurs choses. Une seule chambre : this is my bedroom."
+      - text: "This"
+        correct: true
+        feedback: "Une seule chambre, et tout près : this."
+      - text: "Those"
+        feedback: "Those, c’est pour plusieurs choses, plus loin. Une seule chambre, et tout près : this is my bedroom."
+
+  - id: these-are-my-keys
+    type: gap-choice
+    before: ""
+    after: "are my keys, here on the table."
+    translation: "Ce sont mes clés, ici, sur la table."
+    options:
+      - text: "This"
+        feedback: "« Ce » ne change pas en français, mais il y a plusieurs clés : these are my keys."
+      - text: "That"
+        feedback: "That, c’est pour une seule chose, plus loin. Il y a plusieurs clés, tout près : these are my keys."
+      - text: "These"
+        correct: true
+        feedback: "Plusieurs clés, et tout près : these."
+
+  - id: birds-in-the-sky
+    type: gap-choice
+    before: "Look at"
+    after: "birds in the sky!"
+    translation: "Regardez ces oiseaux, dans le ciel !"
+    options:
+      - text: "those"
+        correct: true
+        feedback: "Plusieurs oiseaux, et loin de vous : those."
+      - text: "that"
+        feedback: "Ils sont loin, mais ils sont plusieurs : that devient those."
+      - text: "this"
+        feedback: "This, c’est pour une seule chose, tout près. Ici, plusieurs oiseaux, et loin : those birds."
+
+  - id: that-seat
+    type: gap-choice
+    before: "This seat is free, but"
+    after: "one over there isn’t."
+    translation: "Cette place est libre, mais pas celle-là, là-bas."
+    options:
+      - text: "those"
+        feedback: "Those, c’est pour plusieurs places. Une seule : that one."
+      - text: "that"
+        correct: true
+        feedback: "Une seule place, plus loin que la première : that one."
+      - text: "these"
+        feedback: "These, c’est pour plusieurs choses, tout près. Une seule place, et plus loin : that one."

@@ -96,6 +96,7 @@ skills:
     level: A1
     requires: [be-present]
     lessons: [are-you]
+    practice: [more-be-questions]
   - id: be-or-have
     title: Être ou avoir
     theme: present
@@ -163,6 +164,7 @@ skills:
     level: A1
     requires: [present-simple]
     lessons: [do-or-does]
+    practice: [more-questions-do]
   - id: short-answers
     title: Réponses courtes
     theme: questions
@@ -220,6 +222,7 @@ skills:
     requires: [plurals]
     cefrj: [8, 9, 11, 12]
     lessons: [this-or-that]
+    practice: [more-this-that]
   - id: possessives
     title: Mon, votre, son, leur
     theme: pronouns
@@ -255,6 +258,7 @@ skills:
     level: A1
     cefrj: [21]
     lessons: [in-on-at-place]
+    practice: [more-place-prepositions]
   - id: can
     title: Pouvoir et savoir faire
     theme: modals
@@ -284,6 +288,7 @@ skills:
     level: A1
     cefrj: [150, 161]
     lessons: [because-or-so]
+    practice: [more-basic-connectors]
   - id: was-were
     title: Was et were
     theme: past

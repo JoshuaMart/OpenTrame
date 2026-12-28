@@ -1,0 +1,63 @@
+schema: 1
+id: more-place-prepositions
+title: "In, on, at pour le lieu"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: photo-on-the-wall
+    type: gap-choice
+    before: "There’s a nice photo"
+    after: "the wall."
+    translation: "Il y a une jolie photo au mur."
+    options:
+      - text: "at"
+        feedback: "« Au » fait penser à at. Mais la photo est accrochée sur une surface : on the wall."
+      - text: "in"
+        feedback: "In the wall, la photo serait à l’intérieur du mur. Elle est dessus : on the wall."
+      - text: "on"
+        correct: true
+        feedback: "Le mur est une surface, donc on."
+
+  - id: brother-in-spain
+    type: gap-choice
+    before: "My brother lives"
+    after: "Spain."
+    translation: "Mon frère habite en Espagne."
+    options:
+      - text: "in"
+        correct: true
+        feedback: "L’Espagne est un pays, et il est dedans : in."
+      - text: "at"
+        feedback: "At, c’est pour un endroit précis, comme un arrêt de bus. Pour un pays : in Spain."
+      - text: "to"
+        feedback: "To, c’est quand on y va. Il y habite déjà : in Spain."
+
+  - id: children-at-school
+    type: gap-choice
+    before: "The children are"
+    after: "school."
+    translation: "Les enfants sont à l’école."
+    options:
+      - text: "to"
+        feedback: "To, c’est quand on y va : they go to school. Ils y sont déjà : at school."
+      - text: "at"
+        correct: true
+        feedback: "L’école est un endroit précis, donc at."
+      - text: "on"
+        feedback: "On, c’est pour une surface ou un étage. Pour l’école : at school."
+
+  - id: at-home-today
+    type: gap-choice
+    before: "I’m"
+    after: "home today."
+    translation: "Je suis chez moi aujourd’hui."
+    options:
+      - text: "at"
+        correct: true
+        feedback: "« Chez moi », c’est at home, sans rien entre les deux."
+      - text: "in"
+        feedback: "Vous êtes bien dedans, mais avec home, c’est at : I’m at home."
+      - text: "to"
+        feedback: "To, c’est quand on va quelque part. Vous y êtes déjà : I’m at home."

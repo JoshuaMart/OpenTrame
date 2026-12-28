@@ -1,0 +1,63 @@
+schema: 1
+id: more-be-questions
+title: "Être : poser une question, dire non"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: parents-at-hotel
+    type: gap-choice
+    before: ""
+    after: "your parents at the hotel?"
+    translation: "Vos parents sont à l’hôtel ?"
+    options:
+      - text: "Is"
+        feedback: "Vos parents, c’est un pluriel, donc they : are your parents at the hotel?"
+      - text: "Are"
+        correct: true
+        feedback: "Vos parents, c’est they : they are, are they."
+      - text: "Do"
+        feedback: "Il n’y a pas de verbe après, seulement un lieu. « Sont », c’est are : are your parents at the hotel?"
+
+  - id: where-is-my-passport
+    type: gap-choice
+    before: "Where"
+    after: "?"
+    translation: "Où est mon passeport ?"
+    options:
+      - text: "is my passport"
+        correct: true
+        feedback: "Après where, is passe devant my passport."
+      - text: "my passport is"
+        feedback: "Dans une question, is passe devant : where is my passport?"
+      - text: "does my passport"
+        feedback: "« Est », c’est is, et il se passe de does : where is my passport?"
+
+  - id: not-a-doctor
+    type: gap-choice
+    before: "She"
+    after: "a doctor. She’s a teacher."
+    translation: "Elle n’est pas médecin. Elle est professeure."
+    options:
+      - text: "doesn’t"
+        feedback: "« N’est pas » se dit avec be : she isn’t a doctor."
+      - text: "not"
+        feedback: "Il manque is : she isn’t a doctor, ou she’s not a doctor."
+      - text: "isn’t"
+        correct: true
+        feedback: "Is, puis not, en un seul mot : isn’t."
+
+  - id: we-are-not-ready
+    type: gap-choice
+    before: "Wait! We"
+    after: "ready."
+    translation: "Attendez ! Nous ne sommes pas prêts."
+    options:
+      - text: "don’t"
+        feedback: "Ready est un adjectif, il va avec be : we aren’t ready."
+      - text: "aren’t"
+        correct: true
+        feedback: "We are, puis not : we aren’t."
+      - text: "isn’t"
+        feedback: "Isn’t va avec he, she ou it. Avec we : we aren’t ready."

@@ -1,0 +1,63 @@
+schema: 1
+id: more-basic-connectors
+title: "And, but, so, because"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: cold-so-coat
+    type: gap-choice
+    before: "It’s cold,"
+    after: "I’m wearing my coat."
+    translation: "Il fait froid, donc je porte mon manteau."
+    options:
+      - text: "because"
+        feedback: "Because dirait qu’il fait froid à cause de votre manteau. Le manteau est le résultat : so."
+      - text: "so"
+        correct: true
+        feedback: "Il fait froid, et voilà le résultat : so."
+      - text: "but"
+        feedback: "But, c’est « mais ». Ici, le manteau est le résultat du froid, « donc » : so."
+
+  - id: works-at-night
+    type: gap-choice
+    before: "He’s tired"
+    after: "he works at night."
+    translation: "Il est fatigué parce qu’il travaille la nuit."
+    options:
+      - text: "because"
+        correct: true
+        feedback: "Le travail de nuit est la raison, donc because."
+      - text: "because of"
+        feedback: "Because of va devant un nom : because of his job. Devant he works, dites because."
+      - text: "so"
+        feedback: "So donne le résultat : he works at night, so he’s tired. Pour la raison, dites because."
+
+  - id: noise-cannot-sleep
+    type: gap-choice
+    before: "I can’t sleep"
+    after: "the noise."
+    translation: "Je n’arrive pas à dormir à cause du bruit."
+    options:
+      - text: "because"
+        feedback: "Because va devant une phrase entière. Devant the noise, il faut because of."
+      - text: "so"
+        feedback: "So, c’est « donc ». Le bruit est la cause : because of the noise."
+      - text: "because of"
+        correct: true
+        feedback: "The noise est un nom tout seul, donc because of."
+
+  - id: old-hotel
+    type: gap-choice
+    before: "The hotel is old,"
+    after: "the rooms are very nice."
+    translation: "L’hôtel est vieux, mais les chambres sont très jolies."
+    options:
+      - text: "so"
+        feedback: "Avec so, les chambres seraient jolies grâce à l’âge de l’hôtel. Vous opposez les deux : but."
+      - text: "but"
+        correct: true
+        feedback: "Vieux d’un côté, joli de l’autre : but."
+      - text: "because"
+        feedback: "Because donnerait une raison. Ici, vous opposez deux idées : but."
