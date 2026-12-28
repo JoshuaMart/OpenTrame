@@ -47,6 +47,12 @@ export function correctionOf(step: Step, answer: string): Correction | null {
     if (!chosen) return null
     return { question: `${step.context} ${step.question}`, given, expected: right.text, why: `« ${step.text} » : ${step.translation} ${chosen.feedback}`, foreign: step.reply }
   }
+  if (step.type === 'sounds') {
+    const right = step.options.find((o) => o.correct)!
+    const chosen = given === null ? right : step.options.find((o) => o.text === given)
+    if (!chosen) return null
+    return { question: step.question, given, expected: right.text, why: `« ${step.text} » : ${step.translation}. ${chosen.feedback}`, foreign: Boolean(right.translation) }
+  }
   if (step.type === 'reading') {
     const asked = given === null ? step.questions[0] : step.questions.find((q) => q.options.some((o) => o.text === given))
     if (!asked) return null

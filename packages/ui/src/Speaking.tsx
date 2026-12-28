@@ -47,12 +47,14 @@ const pause = (ms: number) => new Promise((done) => setTimeout(done, ms))
 /**
  * Listen, repeat, compare. Nothing is judged: the answer is always `assisted`, so it never changes what is known.
  * With a coach, each word turns right or to say again after a take. Still nothing is counted.
+ * Said once already, or with `recall`, it is first said from memory: the sentence, its sound and its tip come after.
  * `said`: with the microphone. `aloud`: without. `skipped`: cannot speak now, the only one that is not `correct`.
  */
-export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<StepOf<'speaking'>>) {
+export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: StepProps<StepOf<'speaking'>>) {
   const speech = useContext(SpeechContext)
   const mic = useContext(MicContext)
   const coach = useContext(CoachContext)
+  const [hidden, setHidden] = useState(step.recall || known === true)
   const [state, setState] = useState<'idle' | 'ask' | 'opening' | 'record' | 'play'>('idle')
   const [message, setMessage] = useState('')
   const [take, setTake] = useState<Take | null>(null)
@@ -188,9 +190,11 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
       if (!own) return setMessage('On n’a rien entendu. Parlez un peu plus près du téléphone.')
       now.current.take = own
       setTake(own)
-      setMessage(coach ? '' : speech ? 'Écoutez le modèle, puis vous.' : 'C’est enregistré.')
+      setHidden(false)
+      setMessage(coach && !hidden ? '' : speech ? 'Écoutez le modèle, puis vous.' : 'C’est enregistré.')
       answer('said')
-      void correct(own)
+      /* From memory, another sentence can be right too: comparing is enough. The next take is corrected. */
+      if (!hidden) void correct(own)
     } catch (e) {
       console.warn(e)
       if (mine !== run.current) return
@@ -226,12 +230,12 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
     <>
       {step.context && <p className="context">{step.context}</p>}
       <div>
-        <p className="sentence" lang={lang}>
+        {hidden ? <p className="prompt"><b>Dites-le en anglais</b></p> : <p className="sentence" lang={lang}>
           {heardAs ? heardAs.words.map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span className={`heard-${w.state}`}>{w.text}</span></Fragment>) : step.text}
-        </p>
-        <p className="muted">{step.translation}</p>
+        </p>}
+        <p className={hidden ? 'sentence' : 'muted'}>{step.translation}</p>
       </div>
-      {!heardAs && <p className="hint"><Icon name="hint" />{step.tip}</p>}
+      {!heardAs && !hidden && <p className="hint"><Icon name="hint" />{step.tip}</p>}
 
       {state === 'ask' ? (
         <div className="mic-ask">
@@ -251,7 +255,7 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
           {waiting ? (
             <p className="analysing" role="status"><span className="spinner" aria-hidden="true" />Analyse de votre prononciation…</p>
           ) : (
-            <p className="muted" role="status">{blocked && !take ? 'Sans micro, dites la phrase à voix haute, puis continuez.' : message}</p>
+            <p className="muted" role="status">{blocked && !take ? (hidden ? 'Sans micro, dites la phrase à voix haute, puis regardez le modèle.' : 'Sans micro, dites la phrase à voix haute, puis continuez.') : message}</p>
           )}
           {shown && 'problem' in shown && (
             <div className="coach-problem" role="alert">
@@ -277,23 +281,26 @@ export function Speaking({ step, lang, nextLabel, onAnswer, onNext }: StepProps<
             </>
           ) : (
             <>
-              {speech && !busy && (
+              {speech && !busy && !hidden && (
                 <button type="button" className={heard ? 'secondary' : 'primary'} onClick={() => (state === 'play' ? stop() : play(step.text, null))}>
                   <Icon name={state === 'play' ? 'stop' : 'listen'} />{state === 'play' ? 'Arrêter' : heard ? 'Réécouter' : 'Écouter'}
                 </button>
               )}
-              {blocked ? (
+              {blocked && hidden ? (
+                <button type="button" className="primary" onClick={() => setHidden(false)}><Icon name="show" />Voir la phrase</button>
+              ) : blocked ? (
                 <button type="button" className={heard || !speech ? 'primary' : 'secondary'} onClick={() => go('aloud')}>Je l’ai dite</button>
               ) : (
                 <button
                   type="button"
-                  className={heard || !speech || busy ? 'primary' : 'secondary'}
+                  className={hidden || heard || !speech || busy ? 'primary' : 'secondary'}
                   disabled={state === 'opening'}
                   onClick={() => (state === 'record' ? now.current.recording?.finish() : coach || mic!.known() ? record() : (hush(), setMessage(''), setState('ask')))}
                 >
-                  <Icon name={state === 'record' ? 'stop' : 'mic'} />{state === 'record' ? 'J’ai fini' : 'Répéter'}
+                  <Icon name={state === 'record' ? 'stop' : 'mic'} />{state === 'record' ? 'J’ai fini' : hidden ? 'Parler' : 'Répéter'}
                 </button>
               )}
+              {!busy && !blocked && hidden && <button type="button" className="secondary" onClick={() => setHidden(false)}><Icon name="show" />Voir la phrase</button>}
               {!busy && <button type="button" className="link" onClick={() => go('skipped')}>Je ne peux pas parler maintenant</button>}
             </>
           )}

@@ -117,6 +117,7 @@ test('nothing to hear is asked: an assessment has no voice', () => {
     assert.deepEqual(answers, run(plain, ['a', 'b', 'c'], only).answers)
   }
   assert.equal(canAssess(heard(['listening', 'listening', 'gap-choice']), 'a'), false)
+  assert.equal(canAssess(heard(['sounds', 'sounds', 'gap-choice']), 'a'), false)
   assert.equal(nextQuestion(heard(['listening', 'listening']), []), null)
 })
 test('a sentence read instead of heard finishes the lesson, and is neither a success nor a mistake', () => {

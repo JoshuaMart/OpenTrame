@@ -131,8 +131,10 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
   if (course && lessons.length === files.length - 1)
     course.skills.forEach((s, i) => {
       const own = lessons.filter((l) => s.lessons.includes(l.lesson.id))
-      const exercises = own.flatMap((l) => l.lesson.steps).filter(isAssessable).length
-      if (own.length && exercises < MIN_EXERCISES)
+      const steps = own.flatMap((l) => l.lesson.steps)
+      const exercises = steps.filter(isAssessable).length
+      /* A sound is asked by ear only: it is never assessed. */
+      if (own.length && exercises < MIN_EXERCISES && !steps.some((s) => s.type === 'sounds'))
         issues.push(parsed.issue(['skills', i], `il faut ${MIN_EXERCISES} exercices pour évaluer cette notion, il y en a ${exercises}`, 'warning'))
     })
   return { course, lessons, issues }

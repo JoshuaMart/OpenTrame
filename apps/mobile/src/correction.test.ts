@@ -15,7 +15,7 @@ test('every wrong answer of the courses has a correction', () => {
   let n = 0
   for (const step of steps) {
     const wrong =
-      step.type === 'gap-choice' || step.type === 'listening' ? step.options.filter((o) => !o.correct).map((o) => o.text)
+      step.type === 'gap-choice' || step.type === 'listening' || step.type === 'sounds' ? step.options.filter((o) => !o.correct).map((o) => o.text)
       : step.type === 'reading' ? step.questions.flatMap((q) => q.options.filter((o) => !o.correct).map((o) => o.text))
       : step.type === 'dialogue' ? step.lines.flatMap((l) => (l.kind === 'reply' ? l.options.filter((o) => !o.correct).map((o) => o.text) : []))
       : step.type === 'words' ? step.words.flatMap((w, i) => { const other = step.words[(i + 1) % step.words.length]!; return [`${w.text} → ${other.text}`, `${w.text} → ${other.translation}`] })

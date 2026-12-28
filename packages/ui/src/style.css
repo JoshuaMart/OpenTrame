@@ -297,6 +297,11 @@ main > .stage::after { content: ''; position: absolute; inset: auto 0 0; height:
   @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
 }
 
+/* Two sounds side by side, once answered. */
+.compare { display: grid; gap: var(--s-2); margin-bottom: var(--s-3); }
+.compare > span { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.compare b { display: block; font: 500 var(--t-lg)/1.3 var(--title); overflow-wrap: anywhere; }
+
 /* Listen, repeat, compare. */
 .hint { display: flex; gap: var(--s-3); color: var(--hint); font-size: var(--t-sm); }
 .hint .icon { flex: none; width: 1.4em; height: 1.4em; }

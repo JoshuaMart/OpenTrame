@@ -10,6 +10,7 @@ import { HELD, heldOf, plural, shortDate, sourceOf, whenIs, type Held } from './
 const KINDS: readonly { name: string; types: readonly Step['type'][] }[] = [
   { name: 'Mots', types: ['words'] },
   { name: 'Écoutes', types: ['listening'] },
+  { name: 'Sons', types: ['sounds'] },
   { name: 'Lectures', types: ['reading'] },
   { name: 'À voix haute', types: ['speaking'] },
   { name: 'Conversations', types: ['dialogue'] },
@@ -52,11 +53,11 @@ export function Progress({ app }: { app: AppState }) {
   const states = inStage.map(held)
   const share = (h: Held[]) => states.filter((x) => h.includes(x)).length
 
-  /* A listening that was read was not heard, and a sentence that was skipped was not said. */
+  /* A listening or a sound that was read was not heard, and a sentence that was skipped was not said. */
   const typeOf = new Map(lessons.flatMap((l) => l.steps.map((x) => [`${l.id}/${x.id}`, x.type] as const)))
   const reallyDone = (a: (typeof own)[number]) => {
     const type = typeOf.get(`${a.lessonId}/${a.stepId}`)
-    return type === 'listening' ? !a.assisted : type !== 'speaking' || a.correct
+    return type === 'listening' || type === 'sounds' ? !a.assisted : type !== 'speaking' || a.correct
   }
   const done = new Set(own.filter((a) => a.source !== 'placement' && reallyDone(a)).map((a) => `${a.lessonId}/${a.stepId}`))
   const steps = lessons.filter((l) => course.skills.some((k) => inStage.includes(k.id) && k.lessons.includes(l.id))).flatMap((l) => l.steps.map((step) => ({ step, seen: done.has(`${l.id}/${step.id}`) })))

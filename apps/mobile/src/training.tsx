@@ -11,6 +11,7 @@ import { HELD, heldOf, plural } from './words.ts'
 const KINDS: readonly { type: Step['type']; name: string; icon: IconName; size: number; count: (n: number) => string }[] = [
   { type: 'speaking', name: 'Parler', icon: 'mic', size: 5, count: (n) => `${plural(n, 'phrase')} à dire à voix haute` },
   { type: 'listening', name: 'Écouter', icon: 'listen', size: 5, count: (n) => `${plural(n, 'phrase')} à comprendre` },
+  { type: 'sounds', name: 'Les sons', icon: 'listen', size: 5, count: (n) => `${plural(n, 'son')} à reconnaître` },
   { type: 'reading', name: 'Lire', icon: 'learn', size: 2, count: (n) => `${plural(n, 'texte')} à relire` },
 ]
 

@@ -9,15 +9,16 @@ import { plural, whenIs } from './words.ts'
 
 const kindOf = ({ lessons }: CourseContent, id: string) => {
   const has = (type: Step['type']) => lessons.find((l) => l.id === id)!.steps.some((s) => s.type === type)
-  return has('dialogue') ? 'Dialogue' : has('listening') ? 'Écoute' : has('reading') ? 'Lecture' : has('speaking') ? 'À voix haute' : 'Leçon'
+  return has('sounds') ? 'Prononciation' : has('dialogue') ? 'Dialogue' : has('listening') ? 'Écoute' : has('reading') ? 'Lecture' : has('speaking') ? 'À voix haute' : 'Leçon'
 }
 
 /** « 3 leçons, puis 3 dialogues et 1 écoute » when the chapter has both. */
 function contents(content: CourseContent, ids: string[]): string {
   const n = (kind: string) => ids.filter((id) => kindOf(content, id) === kind).length
+  const taught = n('Leçon') + n('Prononciation')
   const used = [n('Dialogue') && plural(n('Dialogue'), 'dialogue'), n('Écoute') && plural(n('Écoute'), 'écoute'), n('Lecture') && plural(n('Lecture'), 'lecture'), n('À voix haute') && `${n('À voix haute')} à voix haute`].filter(Boolean)
-  if (!used.length || !n('Leçon')) return `${plural(ids.length, 'leçon')}.`
-  return `${plural(n('Leçon'), 'leçon')} pour apprendre, puis ${used.join(', ').replace(/, ([^,]*)$/, ' et $1')} pour vous en servir.`
+  if (!used.length || !taught) return `${plural(ids.length, 'leçon')}.`
+  return `${plural(taught, 'leçon')} pour apprendre, puis ${used.join(', ').replace(/, ([^,]*)$/, ' et $1')} pour vous en servir.`
 }
 
 /** Address: `<course>/<skill>`, any skill of the chapter. */

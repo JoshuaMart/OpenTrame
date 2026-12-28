@@ -332,6 +332,92 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
   )
 }
 
+const SKIPPED = 'skipped'
+
+/**
+ * One sound to recognise, one try, then the words to compare as often as one likes.
+ * Reading would give the answer: without a voice, or on demand, nothing is asked. The answer is `assisted`, and only teaches.
+ */
+function Sounds({ step, lang, nextLabel, onAnswer, onNext }: StepProps<StepOf<'sounds'>>) {
+  const [begun, setBegun] = useState(false)
+  const [chosen, setChosen] = useState<string | null>(null)
+  const [failed, setFailed] = useState(false)
+  /** A voice can fail after the answer: only the first one counts. */
+  const answered = useRef(false)
+  const answer = (text: string, correct: boolean) => {
+    if (answered.current) return
+    answered.current = true
+    onAnswer({ answer: text, correct, assisted: text === SKIPPED, retry: false })
+    setChosen(text)
+  }
+  const skip = () => answer(SKIPPED, false)
+  const { speech, state, play } = usePlay(step.text, () => {
+    if (!answered.current) setFailed(true)
+    skip()
+  })
+  const right = step.options.find((o) => o.correct)!
+  const option = step.options.find((o) => o.text === chosen)
+  const words = step.options.every((o) => o.translation)
+  if (chosen)
+    return (
+      <>
+        <p className="prompt"><b>{step.question}</b></p>
+        <Verdict
+          {...(option && { mark: option.correct ? '✓' : '✕' })}
+          title={!option ? 'La réponse' : option.correct ? 'C’est ça' : 'Pas tout à fait'}
+          action={<Next label={nextLabel} onNext={onNext} />}
+        >
+          {/* The right one first: it is the one that was heard. */}
+          <span className="compare">
+            {(words ? [right, ...step.options.filter((o) => o !== right)] : [step]).map((o) => (
+              <span key={o.text}><span><b lang={lang}>{o.text}</b> {o.translation}</span><Listen text={o.text} lang={lang} /></span>
+            ))}
+          </span>
+          {(option ?? right).feedback}
+          {!option && <span className="aside">{failed ? 'La voix n’a pas marché.' : speech === null ? 'Cet appareil n’a pas de voix pour cette langue.' : 'Vous pourrez réécouter ces sons dans «\u00a0S’entraîner\u00a0».'} Cela ne change pas votre progression.</span>}
+        </Verdict>
+      </>
+    )
+  return (
+    <>
+      <p className="prompt"><b>{step.question}</b></p>
+      <div className="turn">
+        {speech === null ? (
+          <>
+            <p className="muted" role="status">Cet appareil n’a pas de voix pour cette langue.</p>
+            <button type="button" className="primary" onClick={skip}>Voir la réponse</button>
+          </>
+        ) : (
+          <>
+            <button type="button" className={begun ? 'secondary' : 'primary'} disabled={!speech} onClick={() => { setBegun(true); play() }}>
+              <Icon name={state === 'playing' ? 'stop' : 'listen'} />
+              {!speech ? 'On cherche la voix…' : state === 'playing' ? 'Arrêter' : begun ? 'Réécouter' : 'Écouter'}
+            </button>
+            {begun && (
+              <div className="choices" lang={words ? lang : undefined}>
+                {step.options.map((o) => (
+                  <button
+                    key={o.text}
+                    type="button"
+                    className="secondary"
+                    onClick={() => {
+                      speech?.stop()
+                      answer(o.text, o.correct)
+                    }}
+                  >
+                    {o.text}
+                  </button>
+                ))}
+              </div>
+            )}
+            <button type="button" className="link" onClick={() => { speech?.stop(); skip() }}>Je ne peux pas écouter maintenant</button>
+          </>
+        )}
+      </div>
+    </>
+  )
+}
+
 type Word = StepOf<'words'>['words'][number]
 interface WordQuestion {
   word: Word
@@ -680,6 +766,7 @@ const VIEWS: { [T in Step['type']]: ComponentType<StepProps<StepOf<T>>> } = {
   words: Words,
   listening: Listening,
   speaking: Speaking,
+  sounds: Sounds,
   reading: Reading,
   'chess-explanation': ChessExplanation,
   'chess-squares': ChessSquares,

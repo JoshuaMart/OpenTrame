@@ -86,7 +86,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
           onNext={() => setAt(at + 1)}
           onAnswer={(a) => {
             /* Read instead of heard, or only repeated: neither a success nor a mistake. */
-            const silent = step.type === 'speaking' || (step.type === 'listening' && a.assisted)
+            const silent = step.type === 'speaking' || ((step.type === 'listening' || step.type === 'sounds') && a.assisted)
             if (results[id] === undefined && !silent) setResults({ ...results, [id]: a.correct && !a.assisted })
             app.record({
               ...a,

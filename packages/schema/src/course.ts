@@ -234,7 +234,31 @@ const speaking = z.strictObject({
   translation: text,
   /** What to listen for, since nothing corrects the learner. */
   tip: text,
+  /** The learner says it from `context` and `translation`, before reading or hearing it. */
+  recall: flag.default(false),
 })
+
+/** One sound of the language, to recognise by ear. The options are words to compare, or, without `translation`, what one can hear in `text`. */
+const sounds = z
+  .strictObject({
+    id,
+    type: z.literal('sounds'),
+    question: text,
+    text: text.regex(/^[^\d£€$%]*$/, 'écrire les nombres et les prix en lettres : chaque voix les lit à sa façon'),
+    translation: text,
+    options: z.array(z.strictObject({ text, translation: text.optional(), correct: flag.default(false), feedback: text })).min(2).max(3, 'trois réponses au plus : au-delà, on oublie ce qu’on a entendu'),
+  })
+  .superRefine(({ text, options }, ctx) => {
+    const issue = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message })
+    const correct = options.filter((o) => o.correct)
+    if (correct.length !== 1) issue(['options'], `il faut une seule option correcte, il y en a ${correct.length}`)
+    const words = options.filter((o) => o.translation)
+    if (words.length && words.length < options.length) issue(['options'], 'translation : pour toutes les options, ou pour aucune')
+    if (words.length && correct[0] && correct[0].text !== text) issue(['text'], 'avec des mots à comparer, text est celui de la bonne option')
+    options.forEach((o, i) => {
+      if (options.findIndex((other) => other.text === o.text) !== i) issue(['options', i, 'text'], 'cette option existe déjà')
+    })
+  })
 
 /** Three lines above the board. More would push the board, or its button, off the screen. */
 export const MAX_BOARD_TEXT = 130
@@ -316,7 +340,7 @@ const chessLine = z
     })
   })
 
-export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, listening, speaking, reading, chessExplanation, chessSquares, chessLine])
+export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, listening, speaking, sounds, reading, chessExplanation, chessSquares, chessLine])
 
 export const lessonSchema = z
   .strictObject({
@@ -342,9 +366,9 @@ export type Lesson = z.output<typeof lessonSchema>
 export type Step = z.output<typeof stepSchema>
 export type StepOf<T extends Step['type']> = Extract<Step, { type: T }>
 
-const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'listening', 'speaking', 'reading', 'chess-squares', 'chess-line']
+const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'listening', 'speaking', 'sounds', 'reading', 'chess-squares', 'chess-line']
 export const isExercise = (step: Step) => EXERCISES.includes(step.type)
 /** Has a right answer. A review made of sentences to repeat would never end: nothing in it counts. */
 export const isScored = (step: Step) => isExercise(step) && step.type !== 'speaking'
 /** Can be asked in an assessment, which has no voice, and only ten short questions. */
-export const isAssessable = (step: Step) => isScored(step) && step.type !== 'listening' && step.type !== 'reading'
+export const isAssessable = (step: Step) => isScored(step) && step.type !== 'listening' && step.type !== 'sounds' && step.type !== 'reading'
