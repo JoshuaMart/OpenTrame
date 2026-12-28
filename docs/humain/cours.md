@@ -49,9 +49,9 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, le passé | Prétérit, present perfect, *since / for / ago*, verbes irréguliers | 7 | 20 |
 | **Anglais**, les adverbes | Fréquence, manière, place, *very / too / enough*, *still / already / yet* | 9 | 27 |
 | **Anglais**, se présenter | *Be*, être ou avoir, présent simple, premiers adjectifs, puis une écoute et quatre dialogues, et quatre phrases à voix haute | 9 | 24 |
-| **Anglais**, famille | Nombres, famille, *his / her / its*, *’s*, pluriel, adjectifs, décrire les gens, puis une écoute et un dialogue, et quatre phrases à voix haute | 12 | 39 |
-| **Anglais**, journée | Heure, travail, verbes courants, *don’t*, réponses courtes, *be + -ing*, *because / so*, puis une lecture, une écoute et un dialogue, et quatre phrases à voix haute | 11 | 34 |
-| **Anglais**, logement | Maison, décrire un lieu, *a / an / the*, *me / him / them*, puis une lecture, une écoute et un dialogue, et quatre phrases à voix haute | 8 | 24 |
+| **Anglais**, famille | Nombres, famille, *his / her / its*, *’s*, pluriel, adjectifs, décrire les gens, puis une écoute et deux dialogues, et quatre phrases à voix haute | 13 | 41 |
+| **Anglais**, journée | Heure, travail, verbes courants, *don’t*, réponses courtes, *be + -ing*, *because / so*, puis une lecture, une écoute et deux dialogues, et quatre phrases à voix haute | 12 | 36 |
+| **Anglais**, logement | Maison, décrire un lieu, *a / an / the*, *me / him / them*, puis une lecture, une écoute et deux dialogues, et quatre phrases à voix haute | 9 | 26 |
 | **Anglais**, pharmacie | Corps et santé, humeur, *was / were*, puis une lecture, une écoute et deux dialogues, et quatre phrases à voix haute | 9 | 24 |
 | **Anglais**, premier café | Nourriture et boissons, *would like*, *some / any*, *this / that*, puis une lecture, une écoute et deux dialogues, et quatre phrases à voix haute | 10 | 28 |
 | **Anglais**, chemin et train | Ville, *right / wrong*, questions, *who / why*, *in / on / at*, impératif, puis une lecture, une écoute et quatre dialogues, et quatre phrases à voix haute | 14 | 45 |

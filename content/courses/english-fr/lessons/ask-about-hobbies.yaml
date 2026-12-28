@@ -1,0 +1,100 @@
+schema: 1
+id: ask-about-hobbies
+title: S’intéresser à quelqu’un
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: one-more-question
+    type: explanation
+    text: >-
+      Pour faire parler quelqu’un, posez une question sur ce qu’il vient de dire. Une amie vous dit :
+      « I play the guitar. » Vous pouvez lui demander où, quand ou pourquoi.
+    examples:
+      - text: Where do you play?
+        translation: Où est-ce que vous jouez ?
+      - text: When do you play?
+        translation: Quand est-ce que vous jouez ?
+
+  - id: why-like-it
+    type: gap-choice
+    context: Un ami adore la cuisine. Vous voulez savoir pourquoi.
+    before: Why
+    after: it?
+    translation: Pourquoi est-ce que vous aimez ça ?
+    options:
+      - text: do you like
+        correct: true
+        feedback: Why, puis do, la personne et le verbe.
+      - text: you like
+        feedback: >-
+          Il manque do pour poser la question : why do you like it?
+      - text: are you like
+        feedback: >-
+          Like est un verbe, donc la question se fait avec do : why do you like it?
+
+  - id: omar-at-the-station
+    type: dialogue
+    context: >-
+      Le cours est fini. Devant la gare, vous retrouvez Omar, avec un livre à la main.
+    lines:
+      - speaker: Omar
+        text: Hi, Camille! Look, I have a new book. I love reading!
+        translation: Bonjour, Camille ! Regardez, j’ai un nouveau livre. J’adore lire !
+      - prompt: Demandez-lui ce qu’il lit, en général.
+        options:
+          - text: What you read?
+            feedback: >-
+              Il manque do : what do you read?
+          - text: What does you read?
+            feedback: >-
+              Does va avec he, she et it. Avec you, c’est do : what do you read?
+          - text: What do you read?
+            correct: true
+            feedback: What, do, la personne, puis le verbe.
+      - speaker: Omar
+        text: Books about Spain and Italy. I love travelling!
+        translation: Des livres sur l’Espagne et l’Italie. J’adore voyager !
+      - prompt: Demandez-lui à quelle fréquence il voyage.
+        options:
+          - text: How often do you travel?
+            correct: true
+            feedback: How often, c’est « tous les combien ».
+          - text: How many do you travel?
+            feedback: >-
+              How many compte des choses ou des personnes. Pour la fréquence : how often.
+          - text: How often are you travel?
+            feedback: >-
+              Avec un verbe comme travel, c’est do : how often do you travel?
+      - speaker: Omar
+        text: Twice a year, with my brothers.
+        translation: Deux fois par an, avec mes frères.
+      - prompt: Demandez-lui si ses frères aiment les musées.
+        options:
+          - text: Does they like museums?
+            feedback: >-
+              Does va avec he, she et it. Avec they, c’est do : do they like museums?
+          - text: Do they like museums?
+            correct: true
+            feedback: Do pour they, et museums sans the, puisque vous parlez des musées en général.
+          - text: Do they likes museums?
+            feedback: >-
+              Après do, le verbe ne change pas : do they like museums?
+      - speaker: Omar
+        text: No, they don’t. They like football!
+        translation: Non. Eux, ils aiment le football !
+      - prompt: Demandez-lui à quelle heure part le train.
+        options:
+          - text: What time leaves the train?
+            feedback: >-
+              C’est l’ordre du français. En anglais, il faut does : what time does the train leave?
+          - text: What time does the train leave?
+            correct: true
+            feedback: What time, does pour le train, puis leave.
+          - text: What time the train leaves?
+            feedback: >-
+              Il manque does, et leave perd alors son -s : what time does the train leave?
+      - speaker: Omar
+        text: At nine. Oh no, it’s nine now!
+        translation: À neuf heures. Oh non, il est neuf heures !

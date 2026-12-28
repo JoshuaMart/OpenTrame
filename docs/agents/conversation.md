@@ -1,6 +1,6 @@
 # Conversation
 
-**Proposé.** Analyse du 28 décembre 2026, à la demande du mainteneur : « Est-ce qu’il ne faudrait pas plus de conversation ? » Les 181 leçons du parcours d’anglais ont été comptées avec le code (`chaptersOf`), et leurs dialogues, écoutes et lectures relus. Aucune IA payante n’a été appelée, aucune leçon n’a changé.
+**Proposé.** Analyse du 28 décembre 2026, à la demande du mainteneur : « Est-ce qu’il ne faudrait pas plus de conversation ? » Les 181 leçons du parcours d’anglais ont été comptées avec le code (`chaptersOf`), et leurs dialogues, écoutes et lectures relus. Aucune IA payante n’a été appelée, aucune leçon n’a changé. **Les nombres datent d’avant le lot 2 :** depuis, le cours a 185 leçons, 49 scènes et 183 répliques.
 
 ## La réponse
 
@@ -160,7 +160,7 @@ Il n’y a pas besoin d’attendre l’épisode 7 : d’après le code, tous les
 | Lot | Contenu | Attend l’essai ? |
 |---|---|---|
 | **1. Rejouer les scènes. Fait** (P76) | « Conversation » dans « S’entraîner » : les scènes des leçons déjà faites, rejouées à voix haute avec `Replay`, qui existe. Aucun texte à écrire. À la fin de l’épisode 1, trois scènes et 11 répliques seraient prêtes. Avec la correction du prix | **Non** |
-| **2. Des scènes au début** | Une deuxième scène dans chacun des épisodes 3, 5, 4 et 6, dans cet ordre. L’élève y pose au moins deux questions. Relecture par une autre IA, comme les autres leçons | Non |
+| **2. Des scènes au début. Fait** (P77) | Une deuxième scène dans chacun des épisodes 3 à 6 : `ask-about-a-photo`, `ask-about-hobbies`, `lunch-with-ben` et `meet-the-neighbour`. L’élève y pose quatre questions. Relues par une autre IA, comme les autres leçons | Non |
 | **3. L’IA, en court** | Nombre de réponses, personnage et phrases connues par scène, puis les épisodes 2, 4 et 11 | **Oui** |
 | **4. La fin du cours** | Une situation pour les épisodes 18 et 19, une pour les épisodes 20 et 21 | Non |
 | **5. La suite de l’IA** | L’épisode 5, puis ceux marqués « Ensuite ». Les conversations dans « S’entraîner », puis la conversation libre | Oui, et le lot 3 |
@@ -170,7 +170,7 @@ Si l’essai est mauvais, les lots 1, 2 et 4 gardent toute leur valeur.
 ## À trancher par le mainteneur
 
 1. **Commencer par le lot 1 ?** Accepté par le mainteneur le 28 décembre 2026, et fait (P76).
-2. **Ajouter une scène aux épisodes 3 à 6 ?** Recommandé : oui, même si le parcours s’allonge de quatre leçons.
+2. **Ajouter une scène aux épisodes 3 à 6 ?** Accepté par le mainteneur le 28 décembre 2026, et fait (P77).
 3. **Une conversation avec une IA dès l’épisode 2, ou seulement à partir du café ?** Recommandé : dès l’épisode 2, en cinq réponses, après l’essai.
 
 ## Refaire le compte

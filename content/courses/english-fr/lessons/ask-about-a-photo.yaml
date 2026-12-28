@@ -1,0 +1,101 @@
+schema: 1
+id: ask-about-a-photo
+title: Demander qui est qui
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: change-one-word
+    type: explanation
+    text: >-
+      What’s your name, c’est « comment vous appelez-vous ». Pour parler de quelqu’un d’autre,
+      changez un seul mot : his pour un homme, her pour une femme.
+    examples:
+      - text: What’s his surname?
+        translation: Quel est son nom de famille ? (un homme)
+      - text: What’s her surname?
+        translation: Quel est son nom de famille ? (une femme)
+
+  - id: her-name
+    type: gap-choice
+    context: Une femme vous sourit, au cours d’anglais. Vous demandez son nom à Kenji.
+    before: What’s
+    after: name?
+    translation: Comment s’appelle-t-elle ?
+    options:
+      - text: she
+        feedback: >-
+          She, c’est « elle ». Ici, il faut « son » nom : her name.
+      - text: his
+        feedback: >-
+          His, c’est pour un homme. Pour une femme : her name.
+      - text: her
+        correct: true
+        feedback: C’est le nom d’une femme, donc her.
+
+  - id: photos-on-the-wall
+    type: dialogue
+    context: >-
+      Vous rentrez chez vous. La porte de Tom, votre voisin, est ouverte : il accroche des photos au
+      mur.
+    lines:
+      - speaker: Tom
+        text: Hi, Camille! Look, this is my family.
+        translation: Bonjour, Camille ! Regardez, voici ma famille.
+      - prompt: Il y a un homme sur la première photo. Demandez qui c’est.
+        options:
+          - text: Who this is?
+            feedback: >-
+              Dans une question, is passe devant this : who is this, ou who’s this.
+          - text: Who’s this?
+            correct: true
+            feedback: Who pour une personne, puis is et this.
+          - text: What’s this?
+            feedback: >-
+              What’s this, c’est pour une chose. Pour une personne : who’s this.
+      - speaker: Tom
+        text: This is my brother. He lives in Canada.
+        translation: C’est mon frère. Il habite au Canada.
+      - prompt: Demandez comment il s’appelle.
+        options:
+          - text: What’s his name?
+            correct: true
+            feedback: C’est le nom d’un homme, donc his.
+          - text: What’s her name?
+            feedback: >-
+              Her, c’est pour une femme. Pour son frère : what’s his name.
+          - text: What’s he name?
+            feedback: >-
+              He, c’est « il ». « Son » nom, pour un homme, c’est his name.
+      - speaker: Tom
+        text: Dan. And this is his wife, Laura.
+        translation: Dan. Et voici sa femme, Laura.
+      - prompt: Il y a deux enfants à côté d’eux. Demandez si ce sont leurs enfants.
+        options:
+          - text: Do they are their children?
+            feedback: >-
+              Avec are, pas de do. Are passe simplement devant : are they their children?
+          - text: Are they their childrens?
+            feedback: >-
+              Children est déjà un pluriel, sans -s : are they their children?
+          - text: Are they their children?
+            correct: true
+            feedback: Are devant, puis their pour « leurs ».
+      - speaker: Tom
+        text: No, they’re my children! It’s an old photo.
+        translation: Non, ce sont mes enfants ! C’est une vieille photo.
+      - prompt: Montrez la dame âgée, au milieu, et demandez si c’est sa grand-mère.
+        options:
+          - text: And is she you grandmother?
+            feedback: >-
+              You, c’est « vous ». « Votre » grand-mère, c’est your grandmother.
+          - text: And is she your grandmother?
+            correct: true
+            feedback: Is devant she, puis your.
+          - text: And is she your grandfather?
+            feedback: >-
+              Grandfather, c’est le grand-père. La grand-mère, c’est your grandmother.
+      - speaker: Tom
+        text: Yes, she is. She’s ninety, and she’s very funny!
+        translation: Oui. Elle a quatre-vingt-dix ans, et elle est très drôle !

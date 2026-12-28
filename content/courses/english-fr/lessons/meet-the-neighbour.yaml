@@ -1,0 +1,102 @@
+schema: 1
+id: meet-the-neighbour
+title: Rencontrer sa voisine
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: where-can-i
+    type: explanation
+    text: >-
+      Can I sert à demander si vous pouvez faire quelque chose, ou à proposer votre aide. Avec un mot
+      comme where, l’ordre ne change pas : where can I.
+    examples:
+      - text: Can I open the window?
+        translation: Est-ce que je peux ouvrir la fenêtre ?
+      - text: Where can I sit?
+        translation: Où est-ce que je peux m’asseoir ?
+
+  - id: leave-my-bag
+    type: gap-choice
+    context: Vous arrivez chez quelqu’un, avec un gros sac.
+    before: ""
+    after: leave my bag?
+    translation: Où est-ce que je peux laisser mon sac ?
+    options:
+      - text: Where I can
+        feedback: >-
+          Dans une question, can passe devant I : where can I.
+      - text: Where can I
+        correct: true
+        feedback: Where, puis can, puis I.
+      - text: Where do I can
+        feedback: >-
+          Can pose la question tout seul, sans do : where can I.
+
+  - id: grace-and-her-plant
+    type: dialogue
+    context: >-
+      Vous avez les clés de l’appartement. Dans l’escalier, une dame monte avec une très grande
+      plante dans les bras.
+    lines:
+      - speaker: Grace
+        text: Hello! I’m Grace, from flat three.
+        translation: Bonjour ! Je suis Grace, de l’appartement trois.
+      - prompt: Sa plante a l’air lourde. Dites votre prénom, et proposez-lui votre aide.
+        options:
+          - text: Hi, I’m Camille. Can I you help?
+            feedback: >-
+              C’est l’ordre du français. En anglais, you passe après le verbe : can I help you?
+          - text: Hi, I’m Camille. Can I help you?
+            correct: true
+            feedback: Can I, le verbe, puis you.
+          - text: Hi, I’m Camille. Can I to help you?
+            feedback: >-
+              Pas de to après can : can I help you?
+      - speaker: Grace
+        text: Oh, yes, please! This is my door.
+        translation: Oh oui, merci ! Voici ma porte.
+      - prompt: Vous entrez avec la plante. Demandez où vous pouvez la mettre.
+        options:
+          - text: Where I can put it?
+            feedback: >-
+              Dans une question, can passe devant I : where can I put it?
+          - text: Where can I put her?
+            feedback: >-
+              Her, c’est pour une femme. Une plante est une chose : it.
+          - text: Where can I put it?
+            correct: true
+            feedback: Where can I, puis it, puisqu’une plante est une chose.
+      - speaker: Grace
+        text: Next to the window, please. Thank you very much!
+        translation: À côté de la fenêtre, s’il vous plaît. Merci beaucoup !
+      - prompt: Par la fenêtre, vous voyez la rue. Demandez si elle est calme.
+        options:
+          - text: Is the street quiet?
+            correct: true
+            feedback: Is, puis the street, puis quiet.
+          - text: Is quiet the street?
+            feedback: >-
+              Is passe devant, mais the street vient juste après : is the street quiet?
+          - text: Does the street quiet?
+            feedback: >-
+              Ici, quiet dit comment est la rue. La question se fait donc avec is : is the street
+              quiet?
+      - speaker: Grace
+        text: Yes, it is. But the stairs are a bit noisy!
+        translation: Oui. Mais l’escalier est un peu bruyant !
+      - prompt: Demandez s’il y a des magasins près d’ici.
+        options:
+          - text: Are there any shop near here?
+            feedback: >-
+              Après are there any, le nom est au pluriel : are there any shops?
+          - text: Are they any shops near here?
+            feedback: >-
+              They, c’est « ils » ou « elles ». « Il y a », c’est there : are there any shops?
+          - text: Are there any shops near here?
+            correct: true
+            feedback: Plusieurs magasins, donc are there, et any dans la question.
+      - speaker: Grace
+        text: Yes, there are three, and there’s a nice café too.
+        translation: Oui, il y en a trois, et il y a aussi un café sympathique.

@@ -1,0 +1,100 @@
+schema: 1
+id: lunch-with-ben
+title: Interroger un collègue
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: do-or-doing
+    type: explanation
+    text: >-
+      Deux questions se ressemblent. What does she do demande son métier. What is she doing demande
+      ce qu’elle fait en ce moment.
+    examples:
+      - text: What does she do? She’s a doctor.
+        translation: Que fait-elle dans la vie ? Elle est médecin.
+      - text: What is she doing? She’s cooking.
+        translation: Qu’est-ce qu’elle fait ? Elle cuisine.
+
+  - id: often-work-late
+    type: gap-choice
+    before: Do you
+    after: late?
+    translation: Est-ce que vous travaillez souvent tard ?
+    options:
+      - text: work often
+        feedback: >-
+          C’est l’ordre du français. En anglais, often passe avant le verbe : often work.
+      - text: often works
+        feedback: >-
+          Often est à sa place, mais après do you, le verbe n’a pas de -s : often work.
+      - text: often work
+        correct: true
+        feedback: Même dans une question, often passe avant le verbe.
+
+  - id: at-his-desk
+    type: dialogue
+    context: >-
+      Le lendemain, au bureau, à l’heure du déjeuner. Votre collègue Ben mange un sandwich devant son
+      écran.
+    lines:
+      - speaker: Ben
+        text: Hi, Camille! Come in!
+        translation: Bonjour, Camille ! Entrez !
+      - prompt: Demandez-lui ce qu’il est en train de faire.
+        options:
+          - text: What do you do?
+            feedback: >-
+              Vous lui demandez son métier. Pour ce qu’il fait en ce moment : what are you doing?
+          - text: What are you doing?
+            correct: true
+            feedback: Are you, puis doing, pour ce qui se passe maintenant.
+          - text: What you are doing?
+            feedback: >-
+              Dans une question, are passe devant you : what are you doing?
+      - speaker: Ben
+        text: I’m writing to a client, and I’m having lunch.
+        translation: J’écris à un client, et je déjeune.
+      - prompt: Demandez-lui s’il mange toujours ici.
+        options:
+          - text: Do you always eat here?
+            correct: true
+            feedback: Always passe avant le verbe eat.
+          - text: Do you eat always here?
+            feedback: >-
+              C’est l’ordre du français. Always passe avant le verbe : do you always eat here?
+          - text: Are you always eat here?
+            feedback: >-
+              Avec un verbe comme eat, c’est do : do you always eat here?
+      - speaker: Ben
+        text: No, never! But today I have a meeting at half past one.
+        translation: Non, jamais ! Mais aujourd’hui, j’ai une réunion à une heure et demie.
+      - prompt: Demandez-lui à quelle heure il finit aujourd’hui.
+        options:
+          - text: What hour do you finish today?
+            feedback: >-
+              Hour, c’est une durée de soixante minutes. Pour demander l’heure : what time.
+          - text: What time you finish today?
+            feedback: >-
+              Il manque do : what time do you finish today?
+          - text: What time do you finish today?
+            correct: true
+            feedback: What time, puis do you et le verbe.
+      - speaker: Ben
+        text: At four. But I start at seven!
+        translation: À quatre heures. Mais je commence à sept heures !
+      - prompt: Demandez-lui pourquoi il commence si tôt.
+        options:
+          - text: Why do you start so late?
+            feedback: >-
+              Late, c’est « tard ». « Si tôt », c’est so early.
+          - text: Why do you start so early?
+            correct: true
+            feedback: Why, do you, puis so early à la fin.
+          - text: Because do you start so early?
+            feedback: >-
+              Because sert à répondre. Pour demander « pourquoi » : why.
+      - speaker: Ben
+        text: Because the boss isn’t here at seven!
+        translation: Parce que le chef n’est pas là à sept heures !

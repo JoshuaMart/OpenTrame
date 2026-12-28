@@ -391,7 +391,7 @@ skills:
     theme: situations
     level: A1
     requires: [words-first, words-family, possessives, possessive-s, words-numbers, plurals, adjectives, words-people, sound-th]
-    lessons: [kenjis-family, show-family-photos, say-who-is-who]
+    lessons: [kenjis-family, show-family-photos, ask-about-a-photo, say-who-is-who]
   - id: sound-i
     title: Les deux i
     theme: pronunciation
@@ -402,7 +402,7 @@ skills:
     theme: situations
     level: A1
     requires: [words-free-time, questions-do, negation-do, short-answers, question-words, sound-i]
-    lessons: [what-do-you-like, class-favourites, likes-aloud]
+    lessons: [what-do-you-like, class-favourites, ask-about-hobbies, likes-aloud]
   - id: final-s
     title: Le s final
     theme: pronunciation
@@ -414,7 +414,7 @@ skills:
     theme: situations
     level: A1
     requires: [words-time, words-verbs, time-prepositions, frequency-adverbs, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors, final-s]
-    lessons: [text-messages, voice-messages, talk-about-your-day, say-your-day]
+    lessons: [text-messages, voice-messages, talk-about-your-day, lunch-with-ben, say-your-day]
   - id: silent-letters
     title: Les lettres muettes
     theme: pronunciation
@@ -425,7 +425,7 @@ skills:
     theme: situations
     level: A1
     requires: [words-home, a-an-the, there-is, words-places, object-pronouns, can, silent-letters]
-    lessons: [flat-adverts, flat-by-phone, visit-a-flat, ask-about-the-flat]
+    lessons: [flat-adverts, flat-by-phone, visit-a-flat, meet-the-neighbour, ask-about-the-flat]
   - id: weak-words
     title: Les petits mots avalés
     theme: pronunciation
