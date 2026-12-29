@@ -45,7 +45,7 @@ export function Verdict({ mark, neutral = false, title, staging, quiet = false, 
   useEffect(() => {
     if (mark && !quiet) play?.(mark === '✓' ? 'right' : 'wrong')
     ref.current?.focus({ preventScroll: true })
-    ref.current?.closest('.verdict-box')?.scrollIntoView({ block: 'nearest' })
+    ref.current?.closest('.verdict-box')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }, [])
   return (
     <div className={`verdict-box ${neutral ? 'neutral' : mark === '✕' ? 'wrong' : 'right'}`}>
@@ -104,6 +104,7 @@ function GapChoice({ step, lang, nextLabel, exam, staging, onAnswer, onNext }: S
         before={step.before}
         answer={chosen}
         after={step.after}
+        widest={step.options.reduce((a, o) => (o.text.length > a.length ? o.text : a), '')}
         wrong={option ? !option.correct : false}
         tense={option?.tense ?? null}
         start={step.timeline?.from ?? null}
@@ -326,16 +327,18 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
   const written = read || speech === null
   const option = step.options.find((o) => o.text === chosen)
   const mood: Mood = option ? (option.correct ? 'grin' : 'huh') : 'talk'
+  const said = { name: speaker ?? 'Annonce', text: step.text, lang, action: <Listen text={step.text} lang={lang} by={voice} brief /> }
   return (
     <>
       <Stage
-        small
+        fit
         place={staging.place}
         look={speaker ? staging.lookOf(speaker) : null}
         mood={mood}
-        bubble={{ name: speaker ?? 'Annonce', text: written || option ? step.text : '…', lang, action: option && <Listen text={step.text} lang={lang} by={voice} brief /> }}
+        bubble={option ? said : { ...said, text: written ? step.text : '…', action: null }}
+        later={said}
       />
-      {!option && <p className="context">{step.context}</p>}
+      <p className="context">{step.context}</p>
       <p className="prompt" ref={question} tabIndex={-1}><b>{step.question}</b></p>
       {option ? (
         <Verdict

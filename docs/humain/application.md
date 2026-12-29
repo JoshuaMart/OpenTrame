@@ -87,6 +87,7 @@ On peut changer de chapitre à tout moment. Le chapitre choisi devient celui que
 - **On change de cours à un seul endroit :** « Changer », en haut de l’écran. Un onglet de plus ferait doublon.
 - **La position dans le parcours** (« Épisode 2 sur 8, leçon 4 sur 8 ») est sur l’accueil et à la fin de la leçon. **Pendant la leçon, on voit seulement où l’on en est dans la leçon :** « 3 sur 6 », et une barre avec une case par chose à répondre. Chaque réplique d’un dialogue compte.
 - **Dans un dialogue, la question et les réponses sont visibles ensemble**, sans défiler. L’image prend la place qui reste.
+- **Répondre ne fait rien bouger :** le mot, la phrase ou la question reste à sa place quand la correction s’affiche. Dans un dialogue, le personnage glisse sous sa nouvelle réplique au lieu de sauter. Un texte trop long pour l’écran défile doucement jusqu’à la correction.
 - Une raison n’est donnée que si la leçon proposée n’est pas simplement la suivante.
 
 ## S’entraîner

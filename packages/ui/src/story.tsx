@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 
 import { SETS, type Place } from './places.tsx'
 export { PLACES, tintOf, type Place } from './places.tsx'
@@ -23,12 +23,32 @@ export interface Bubble {
   action?: ReactNode
 }
 
+const Words = ({ bubble, later = false }: { bubble: Bubble; later?: boolean }) => (
+  <p className={`bubble${later ? ' later' : ''}`} aria-hidden={later || undefined}>
+    {bubble.name && <small>{bubble.name}</small>}
+    <span lang={bubble.lang}>{bubble.text}</span>
+    {bubble.action}
+  </p>
+)
+
 /** A place, a character, and what they say. The drawing is decorative: the words are real text. */
-export function Stage({ place, look, mood = 'smile', bubble, small = false, fit = false }: { place: Place; /** Null: nobody, as for an announcement. */ look: Look | null; mood?: Mood; bubble?: Bubble | null; small?: boolean; /** Takes only the height that the rest of the screen leaves: what has to be answered stays in sight. */ fit?: boolean }) {
+export function Stage({ place, look, mood = 'smile', bubble, later, small = false, fit = false }: { place: Place; /** Null: nobody, as for an announcement. */ look: Look | null; mood?: Mood; bubble?: Bubble | null; /** What will be said: its place is kept. */ later?: Bubble; small?: boolean; /** Takes only the height that the rest of the screen leaves: what has to be answered stays in sight. */ fit?: boolean }) {
   const { wall, back, front } = SETS[place]
+  const art = useRef<SVGSVGElement>(null)
+  const was = useRef<number | null>(null)
+  /* In a scene, the character stands under the words, and these have any length: they glide there instead of jumping. */
+  useLayoutEffect(() => {
+    if (!fit || !art.current?.animate) return
+    for (const a of art.current.getAnimations()) a.cancel()
+    const top = art.current.getBoundingClientRect().top + scrollY
+    const by = was.current === null ? 0 : was.current - top
+    was.current = top
+    if (Math.abs(by) > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      art.current.animate([{ transform: `translateY(${by}px)` }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' })
+  })
   return (
     <div className={`stage${small ? ' small-stage' : ''}${fit ? ' fit-stage' : ''}`} style={{ '--wall': wall } as CSSProperties}>
-      <svg className="art" viewBox="0 0 384 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <svg ref={art} className="art" viewBox="0 0 384 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         {back}
         <rect x="-600" y="-600" width="1600" height="1200" className="haze" />
         <radialGradient id="light"><stop stopColor="#fff" stopOpacity=".22" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
@@ -37,14 +57,9 @@ export function Stage({ place, look, mood = 'smile', bubble, small = false, fit 
         {look && <g transform={`translate(212 ${look.hair === 'bun' ? 174 : 160})`}><Person look={look} mood={mood} /></g>}
         {front}
       </svg>
-      <div aria-live="polite">
-        {bubble && (
-          <p className="bubble" key={bubble.text}>
-            {bubble.name && <small>{bubble.name}</small>}
-            <span lang={bubble.lang}>{bubble.text}</span>
-            {bubble.action}
-          </p>
-        )}
+      <div aria-live="polite" className={later && 'kept'}>
+        {later && <Words bubble={later} later />}
+        {bubble && <Words key={bubble.text} bubble={bubble} />}
       </div>
     </div>
   )

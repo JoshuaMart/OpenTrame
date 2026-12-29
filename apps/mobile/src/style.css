@@ -207,14 +207,15 @@ summary > .icon:last-child { width: 1.15em; height: 1.15em; }
 .answers .secondary { width: calc(100% - 2 * var(--s-4)); }
 
 
-/* Episode */
+/* Episode. The line and the marks share one axis, 9px from the left, and a mark is level with the first line of its title. */
 .way { padding: var(--s-2) var(--s-4); border-radius: var(--r-l); background: var(--surface); }
-.way li { position: relative; padding: 0 0 var(--s-1) 34px; }
-.way li::before { content: ''; position: absolute; left: 8px; top: 22px; bottom: -22px; border-left: 2px solid var(--accent); }
-.way .mastered::before { left: 5px; border-left-width: 7px; }
+.way li { --level: calc(var(--s-2) + 0.675em); position: relative; padding: 0 0 var(--s-1) 34px; }
+.way li::before, .way li::after { box-sizing: border-box; }
+.way li::before { content: ''; position: absolute; left: 8px; top: var(--level); bottom: calc(-1 * var(--level)); border-left: 2px solid var(--accent); }
+.way .mastered::before { left: 6px; border-left-width: 6px; }
 .way .fragile::before { left: 6px; width: 6px; border: 0; background: repeating-linear-gradient(var(--accent) 0 6px, transparent 6px 12px); }
 .way li:last-child::before { display: none; }
-.way li::after { content: ''; position: absolute; left: 1px; top: 16px; width: 16px; height: 16px; border: 2.5px solid var(--accent); border-radius: 50%; background: var(--surface); }
+.way li::after { content: ''; position: absolute; left: 0; top: calc(var(--level) - 9px); width: 18px; height: 18px; border: 2.5px solid var(--accent); border-radius: 50%; background: var(--surface); }
 .way .review.done::after, .way :is(.mastered, .fragile)::after { background: var(--accent); }
 .way .step { display: grid; width: 100%; min-height: 56px; padding: var(--s-2) 0; text-align: start; line-height: 1.35; }
 .way small { color: var(--muted); }

@@ -103,10 +103,12 @@ const DESCRIPTION: Record<Tense, string> = {
 const joint = (after: string) => (/^[.,!?]/.test(after) ? '' : ' ')
 export const fullSentence = (before: string, answer: string, after: string) => `${before} ${answer}${joint(after)}${after}`.trim()
 
-export function GapSentence({ before, answer, after, wrong = false, tense = null, start = null, lang, children }: {
+export function GapSentence({ before, answer, after, widest, wrong = false, tense = null, start = null, lang, children }: {
   before: string
   answer: string | null
   after: string
+  /** The longest answer. The gap has its width from the start: the sentence does not move once it is filled. */
+  widest: string
   wrong?: boolean
   tense?: Tense | null
   /** Label of the beginning of the time line. Null: no time line. */
@@ -153,6 +155,7 @@ export function GapSentence({ before, answer, after, wrong = false, tense = null
       <p className="sentence" lang={lang}>
         {before}{' '}
         <span className={`gap${answer === null && start === null ? ' empty' : ''}`} ref={gap}>
+          <span className="widest" aria-hidden="true">{widest}</span>
           {answer === null ? <span className="hidden" lang="fr">(mot à trouver)</span> : wrong ? <s>{answer}</s> : answer}
           {answer === null && '\u00a0'}
         </span>
