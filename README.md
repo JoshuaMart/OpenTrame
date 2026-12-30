@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="#installer-lapplication">Installer</a> ·
   <a href="#démarrage-rapide">Démarrage rapide</a> ·
   <a href="#ce-que-lon-peut-faire">Ce que l’on peut faire</a> ·
   <a href="#à-savoir-avant-de-commencer">À savoir</a> ·
@@ -38,7 +39,18 @@ Une erreur a une conséquence dans l’histoire, puis une explication qui parle 
 - **L’IA est facultative.** Si vous le demandez, avec votre propre clé OpenAI, elle corrige la prononciation et joue une conversation, à l’essai sur un épisode. Votre voix est alors envoyée à OpenAI.
 - **Les cours sont des fichiers texte.** On les corrige sans toucher à l’application.
 
+## Installer l’application
+
+Il faut un téléphone Android 8 ou plus récent.
+
+1. Sur le téléphone, télécharger le fichier `.apk` de la [dernière version](https://github.com/JoshuaMart/OpenTrame/releases/latest).
+2. L’ouvrir, puis autoriser l’installation depuis cette source quand Android le demande.
+
+Les mises à jour ne sont pas automatiques : il faut installer la nouvelle version par-dessus. La progression est gardée.
+
 ## Démarrage rapide
+
+Pour ceux qui veulent lire ou changer le code.
 
 Il faut Node.js 26 et pnpm.
 
@@ -84,7 +96,7 @@ L’iPhone est prévu, mais pas encore construit.
 
 - **Aucune personne n’a encore relu les leçons.** Elles sont écrites avec l’IA, et l’application le signale par un badge « IA ». Elles peuvent contenir des erreurs.
 - **Les niveaux affichés sont des estimations.** Aucun professeur ne les a vérifiés.
-- **Rien n’est publié sur les boutiques.** L’application est en développement et n’a été essayée que sur un seul téléphone Android.
+- **C’est une première version.** Elle n’est pas sur les boutiques, et n’a été essayée que sur un seul téléphone Android.
 
 ## Corriger un cours
 
