@@ -59,13 +59,23 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 4px
 .overall span { color: var(--muted); }
 /* The scene goes up to the top of the screen. Texts wait for the ground colour before they start. */
 .home { position: relative; padding-top: 0; }
-.top { position: absolute; z-index: 2; inset: 0 0 auto; padding: calc(var(--s-3) + var(--safe-t)) var(--s-5) var(--s-8); background: linear-gradient(color-mix(in srgb, var(--ground) 92%, transparent), color-mix(in srgb, var(--ground) 80%, transparent) 66%, transparent); --muted: var(--ink); }
-.now > .stage { margin: 0 calc(-1 * var(--s-5)); padding-top: calc(7.75rem + var(--safe-t)); padding-bottom: 64%; }
-.now > .stage .art { top: auto; bottom: 0; transform: none; }
-.now > .stage::after { content: ''; position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, var(--ground) 80%); }
+.top { position: absolute; z-index: 2; inset: 0 0 auto; padding: calc(var(--s-3) + var(--safe-t)) var(--s-5) var(--s-5); background: linear-gradient(color-mix(in srgb, var(--ground) 92%, transparent), color-mix(in srgb, var(--ground) 80%, transparent) 66%, transparent); --muted: var(--ink); }
+/* The button is always whole, just above the tabs (69 px): the drawing takes what the texts leave. */
+.now { --w: min(100vw, 560px); display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - 69px - var(--safe-b)); }
+.now > .stage { margin: 0 calc(-1 * var(--s-5)); padding-top: calc(7.25rem + var(--safe-t)); padding-bottom: 0; display: grid; grid-template-rows: auto minmax(calc(0.235 * var(--w)), 1fr); }
+/* The head stays right under the words. With more room, the drawing stands on the bottom edge. */
+.now > .stage .art { grid-area: 2 / 1; left: calc(-1 * var(--s-5)); width: calc(100% + 2 * var(--s-5)); bottom: auto; top: max(-0.27 * var(--w), 100% - 0.859 * var(--w)); transform: none; }
+.now > .stage::after { content: ''; position: absolute; grid-area: 2 / 1; inset: 0 calc(-1 * var(--s-5)); background: linear-gradient(transparent 25%, var(--ground) 88%); }
 .now > div:last-child { position: relative; display: grid; gap: var(--s-2); margin-top: -36px; padding-bottom: var(--s-3); }
 .now h1 { line-height: 1.08; }
-.now > div:last-child > p:not(.ep, .place) { color: var(--muted); font-size: var(--t-sm); }
+.now > div:last-child > p:not(.ep, .place) { color: var(--muted); font-size: var(--t-sm); line-height: 1.4; }
+/* One line, even for a long episode. */
+.now .place { flex-wrap: nowrap; }
+.now .place > span:last-child { flex: none; }
+.now .segments { flex: 0 1 auto; min-width: 0; }
+.now .segments i { flex: 0 1 16px; min-width: 4px; }
+/* The story of the episode is also on its page. On a short screen, the button comes first. */
+@media (max-height: 700px) { .now > div:last-child > p:not(.ep, .place, .muted) { display: none; } }
 .now .primary { margin-top: var(--s-2); }
 .place { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); font-size: var(--t-sm); }
 .segments { display: flex; gap: var(--s-1); }
