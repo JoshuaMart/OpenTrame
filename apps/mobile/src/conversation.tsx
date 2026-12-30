@@ -1,5 +1,5 @@
 import { chapterOf, chaptersOf, lessonActivity, type Chapter, type CourseContent } from '@opentrame/progress'
-import { CoachContext, Icon, Listen, MicContext, Replay, SpeechContext, Stage, useTalk, type Take } from '@opentrame/ui'
+import { CoachContext, Icon, Listen, MicContext, Replay, SpeechContext, Stage, Under, useTalk, type Take } from '@opentrame/ui'
 import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
 import { CoachProblem } from './coach.ts'
@@ -172,7 +172,7 @@ function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Sc
         setDone(reply.done)
         setHelp(unhelped)
         setOver(last || reply.done.length === scene.aims.length)
-      } else setMessage('On n’a rien compris. Parlez un peu plus près du téléphone.')
+      } else setMessage('On n’a rien compris. Parlez plus près.')
     } catch (e) {
       if (mine.signal.aborted) return
       setProblem(reasonOf(e))
@@ -186,7 +186,7 @@ function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Sc
       speech?.stop()
       setProblem('')
     },
-    onTake: (own) => (own ? void send(own) : setMessage('On n’a rien entendu. Parlez un peu plus près du téléphone.')),
+    onTake: (own) => (own ? void send(own) : setMessage('On n’a rien entendu. Parlez plus près.')),
     onFail: () => {
       setMessage('')
       setBlocked(true)
@@ -219,7 +219,7 @@ function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Sc
       <Aims scene={scene} done={done} />
       <div className="turn">
         {thinking ? (
-          <p className="analysing" role="status"><span className="spinner" aria-hidden="true" />On vous répond…</p>
+          <p className="muted" role="status"><span className="spinner" aria-hidden="true" />On vous répond…</p>
         ) : (
           <p className="muted" role="status">{blocked ? 'Le micro ne s’ouvre pas. Vérifiez l’autorisation dans les réglages du téléphone.' : message}</p>
         )}
@@ -234,22 +234,20 @@ function Talk({ scene, content, chapter, voiceKey, episode, onEnd }: { scene: Sc
         ) : (
           <>
             {help.idea && idea && <p className="hint"><Icon name="hint" /><span lang={lang}>{idea}</span></p>}
-            {!thinking && (
-              <button type="button" className={`primary talk${talk.held ? ' pressed' : ''}`} aria-disabled={talk.state === 'opening'} {...talk.button}>
-                <Icon name={talk.state === 'record' && !talk.held ? 'stop' : 'mic'} />{talk.label ?? (mic!.known() ? 'Maintenir pour parler' : 'Parler')}
-              </button>
-            )}
-            {talk.state === 'record' && <div className="mic-level" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.sqrt(talk.level) * 250)}%` }} /></div>}
-            {!talk.busy && !thinking && (
-              <>
+            <button type="button" className={`primary talk${talk.held ? ' pressed' : ''}`} disabled={thinking} aria-disabled={talk.state === 'opening'} {...talk.button}>
+              <Icon name={talk.state === 'record' && !talk.held ? 'stop' : 'mic'} />{talk.label ?? (mic!.known() ? 'Maintenir pour parler' : 'Parler')}
+            </button>
+            <Under still={talk.busy || thinking} level={talk.state === 'record' ? talk.level : null}>
+              <div className="pair">
+                <button type="button" className="secondary" disabled={help.translated} onClick={() => setHelp((h) => ({ ...h, translated: true }))}>Traduire</button>
+                <button type="button" className="secondary" disabled={help.idea} onClick={() => setHelp((h) => ({ ...h, idea: true }))}><Icon name="hint" />Une idée</button>
+              </div>
+              {/* Empty at the first turn: its place is kept, for the links that come. */}
+              <div className="links">
                 {talk.tapped && <button type="button" className="link" onClick={() => void talk.record()}>Parler sans rester appuyé</button>}
-                <div className="pair">
-                  <button type="button" className="secondary" disabled={help.translated} onClick={() => setHelp((h) => ({ ...h, translated: true }))}>Traduire</button>
-                  <button type="button" className="secondary" disabled={help.idea} onClick={() => setHelp((h) => ({ ...h, idea: true }))}><Icon name="hint" />Une idée</button>
-                </div>
-                {turns > 0 && <button type="button" className="link" onClick={end}>Arrêter et voir le bilan</button>}
-              </>
-            )}
+                {turns > 0 && <button type="button" className="link" onClick={end}>{talk.tapped ? 'Arrêter' : 'Arrêter et voir le bilan'}</button>}
+              </div>
+            </Under>
           </>
         )}
       </div>

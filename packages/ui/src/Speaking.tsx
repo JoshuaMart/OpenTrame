@@ -57,7 +57,9 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
   const speech = useContext(SpeechContext)
   const mic = useContext(MicContext)
   const coach = useContext(CoachContext)
-  const [hidden, setHidden] = useState(step.recall || known === true)
+  /** Said from memory first: speaking stays the thing to do, even once the sentence is shown. */
+  const recalled = step.recall || known === true
+  const [hidden, setHidden] = useState(recalled)
   const [screen, setScreen] = useState<'idle' | 'ask' | 'play'>('idle')
   const [message, setMessage] = useState('')
   const [take, setTake] = useState<Take | null>(null)
@@ -185,7 +187,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
       /* The last take stays until this one: a tap by mistake loses nothing. */
       forget()
       setCompared(false)
-      if (!own) return setMessage('On n’a rien entendu. Parlez un peu plus près du téléphone.')
+      if (!own) return setMessage('On n’a rien entendu. Parlez plus près.')
       now.current.take = own
       setTake(own)
       memory.current = hidden
@@ -232,6 +234,22 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
   )
   const redo = (label: string, primary = false) => <button type="button" className={`${primary ? 'primary' : 'secondary'} talk`} {...talk.button}><Icon name="mic" />{label}</button>
   const unheld = talk.tapped && !busy && !blocked && <button type="button" className="link" onClick={() => void record()}>Parler sans rester appuyé</button>
+  const model = speech && !hidden && (
+    <button key="model" type="button" className={recalled || heard || busy ? 'secondary' : 'primary'} disabled={busy} onClick={() => (state === 'play' ? stop() : play(step.text, null))}>
+      <Icon name={state === 'play' ? 'stop' : 'listen'} />{state === 'play' ? 'Arrêter' : heard ? 'Réécouter' : 'Écouter'}
+    </button>
+  )
+  const speak = !blocked && (
+    <button
+      key="speak"
+      type="button"
+      className={`${recalled || heard || !speech || busy ? 'primary' : 'secondary'} talk${talk.held ? ' pressed' : ''}`}
+      aria-disabled={state === 'opening'}
+      {...talk.button}
+    >
+      <Icon name={state === 'record' && !talk.held ? 'stop' : 'mic'} />{talk.label ?? (mic!.known() ? 'Maintenir pour parler' : hidden ? 'Parler' : 'Répéter')}
+    </button>
+  )
   const next = (primary: boolean) => <button type="button" className={primary ? 'primary' : 'secondary'} onClick={() => go('said')}>{nextLabel}</button>
   return (
     <>
@@ -252,7 +270,7 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
           <button type="button" className="secondary" onClick={() => { setBlocked(true); setScreen('idle') }}>Continuer sans micro</button>
         </div>
       ) : (
-        <div className="turn">
+        <div className="turn speak">
           {take && !busy && !heardAs && !lost && (
             <div className={waiting ? 'wave scanned' : 'wave'} aria-hidden="true">
               {take.bars.map((h, i) => <i key={i} style={{ height: `${Math.max(5, h * 100)}%`, animationDelay: `${i * 30}ms` }} />)}
@@ -291,35 +309,26 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
           ) : take && !busy ? (
             <>
               {hear(!compared || state === 'play')}
-              {redo('Refaire')}
-              {next(compared && state !== 'play')}
+              <div className="pair">{redo('Refaire')}{next(compared && state !== 'play')}</div>
               {unheld}
             </>
           ) : (
             <>
-              {speech && !hidden && (
-                <button type="button" className={heard || busy ? 'secondary' : 'primary'} disabled={busy} onClick={() => (state === 'play' ? stop() : play(step.text, null))}>
-                  <Icon name={state === 'play' ? 'stop' : 'listen'} />{state === 'play' ? 'Arrêter' : heard ? 'Réécouter' : 'Écouter'}
-                </button>
-              )}
+              {/* From memory, the button to speak keeps its place when the sentence is shown. */}
+              {recalled ? <>{speak}{model}</> : <>{model}{speak}</>}
               {blocked && hidden ? (
                 <button type="button" className="primary" onClick={() => setHidden(false)}><Icon name="show" />Voir la phrase</button>
               ) : blocked ? (
                 <button type="button" className={heard || !speech ? 'primary' : 'secondary'} onClick={() => go('aloud')}>Je l’ai dite</button>
-              ) : (
-                <button
-                  type="button"
-                  className={`${hidden || heard || !speech || busy ? 'primary' : 'secondary'} talk${talk.held ? ' pressed' : ''}`}
-                  aria-disabled={state === 'opening'}
-                  {...talk.button}
-                >
-                  <Icon name={state === 'record' && !talk.held ? 'stop' : 'mic'} />{talk.label ?? (mic!.known() ? 'Maintenir pour parler' : hidden ? 'Parler' : 'Répéter')}
-                </button>
+              ) : hidden && (
+                <button type="button" className="secondary" disabled={busy} onClick={() => setHidden(false)}><Icon name="show" />Voir la phrase</button>
               )}
-              {state === 'record' && <div className="mic-level" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.sqrt(talk.level) * 250)}%` }} /></div>}
-              {!busy && !blocked && hidden && <button type="button" className="secondary" onClick={() => setHidden(false)}><Icon name="show" />Voir la phrase</button>}
-              {unheld}
-              {!busy && <button type="button" className="link" onClick={() => go('skipped')}>Je ne peux pas parler maintenant</button>}
+              <Under still={busy} level={state === 'record' ? talk.level : null}>
+                <div className="links">
+                  {talk.tapped && !blocked && <button type="button" className="link" onClick={() => void record()}>Parler sans rester appuyé</button>}
+                  <button type="button" className="link" onClick={() => go('skipped')}>{talk.tapped && !blocked ? 'Passer' : 'Je ne peux pas parler maintenant'}</button>
+                </div>
+              </Under>
             </>
           )}
         </div>
@@ -327,6 +336,14 @@ export function Speaking({ step, lang, known, nextLabel, onAnswer, onNext }: Ste
     </>
   )
 }
+
+/** What is under the button to speak. It keeps its place while one speaks: the button must not move under the finger. */
+export const Under = ({ still, level, children }: { still: boolean; /** Null: the microphone is closed. */ level: number | null; children: ReactNode }) => (
+  <div className={`under${still ? ' still' : ''}`}>
+    {children}
+    {level !== null && <div className="mic-level" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.sqrt(level) * 250)}%` }} /></div>}
+  </div>
+)
 
 /** The same panel as the other exercises. It judges a take, never the learner: nothing is counted. */
 function Result({ heard: { words, remarks, fixed }, lang, say, actions }: { heard: Heard & { fixed: readonly string[] }; lang: string | undefined; say: ((word: string) => void) | null; actions: ReactNode }) {

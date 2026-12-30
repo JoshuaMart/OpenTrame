@@ -296,7 +296,7 @@ export function Replay({ step: { lines }, lang, nextLabel, staging, onNext, onPa
         key={turn}
         step={{ id: String(turn), type: 'speaking', text: reply.options.find((o) => o.correct)!.text, translation: reply.prompt, tip: '', recall: true }}
         lang={lang}
-        nextLabel={isLast ? nextLabel : 'Continuer la scène'}
+        nextLabel={isLast ? nextLabel : 'Continuer'}
         onAnswer={(a) => (left.current = a.answer === 'skipped')}
         onNext={() => (isLast || left.current ? onNext() : setTurn(turn + 1))}
       />

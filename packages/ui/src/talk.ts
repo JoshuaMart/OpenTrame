@@ -37,7 +37,7 @@ export function useTalk({ mic, say, onStart, onTake, onFail, ask }: Options) {
   const release = useRef<(() => void) | null>(null)
   /** The coming click is the end of a press. */
   const pressed = useRef(false)
-  /** Tapped instead of held: the other way to speak is offered then. */
+  /** Tapped instead of held: the other way to speak is offered then, until something was said. It must not leave while a button is pressed. */
   const [tapped, setTapped] = useState(false)
   /** The microphone is open: what is said now is kept. */
   const started = useRef(false)
@@ -50,7 +50,6 @@ export function useTalk({ mic, say, onStart, onTake, onFail, ask }: Options) {
     release.current?.()
     recording.current?.cancel()
     recording.current = null
-    setTapped(false)
     setState('idle')
   }
 
@@ -79,6 +78,7 @@ export function useTalk({ mic, say, onStart, onTake, onFail, ask }: Options) {
       if (mine !== run.current) return own?.forget()
       recording.current = null
       setState('idle')
+      if (own) setTapped(false)
       onTake(own)
     } catch (e) {
       console.warn(e)

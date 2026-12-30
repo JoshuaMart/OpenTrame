@@ -151,13 +151,13 @@ Non vérifié sur un téléphone : cet arrêt automatique refait, un lieu bruyan
 P70. On reste appuyé pendant la phrase (`useTalk`, dans `packages/ui/src/talk.ts`, partagé avec [la conversation](#la-conversation)). L’application n’a plus à deviner le début ni la fin : pas d’arrêt automatique pendant l’appui (`held`).
 
 - **Un bouton, un geste** (P73). Un appui de moins de 350 ms (`TAP_MS`) n’enregistre rien : « Restez appuyé pendant que vous parlez. » Le résultat précédent reste affiché.
-- **« Parler sans rester appuyé »** apparaît alors (`tapped`), avec l’arrêt automatique et « J’ai fini ». Il sert à ceux qui ne peuvent pas rester appuyés. Le clavier et les lecteurs d’écran n’envoient qu’un clic : il lance la prise directement. Ne retirer ni l’un ni l’autre.
+- **« Parler sans rester appuyé »** apparaît alors (`tapped`), avec l’arrêt automatique et « J’ai fini ». Il reste jusqu’à la prochaine prise réussie : s’il partait à l’appui, tout bougerait sous le doigt. Il sert à ceux qui ne peuvent pas rester appuyés. Le clavier et les lecteurs d’écran n’envoient qu’un clic : il lance la prise directement. Ne retirer ni l’un ni l’autre.
 - L’écran change sous le doigt : le clic qui suit le relâchement est bloqué, une seule fois (`swallow`). Sinon il active le bouton arrivé à cette place.
 - La prise continue 250 ms après le relâchement (`TAIL_MS`) : le doigt part souvent avant la dernière consonne.
 - Relâché avant l’ouverture du micro : comme un appui court.
 - Si Android retire le doigt (`pointercancel`), la prise continue et s’arrête seule.
 - La toute première fois, seulement la touche : la fenêtre d’autorisation d’Android prendrait le doigt.
-- Le relâchement s’écoute sur `window`, car « Maintenir pour réessayer » disparaît quand la prise commence. Le bouton principal, lui, ne doit pas bouger sous le doigt.
+- Le relâchement s’écoute sur `window`, car « Maintenir pour réessayer » disparaît quand la prise commence. Le bouton principal, lui, ne doit pas bouger sous le doigt (P84) : ne rien ajouter ni retirer autour de lui pendant la prise. Ce qui est dessous va dans `Under`, qui le cache sans rendre sa place. Un message tient sur une ligne.
 - Testé dans Chrome avec un écran tactile simulé. Non vérifié : sur le téléphone, et avec TalkBack.
 
 ### La correction de la prononciation
