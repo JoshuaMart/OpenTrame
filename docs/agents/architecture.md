@@ -61,6 +61,10 @@ Ne pas utiliser `localStorage` ni IndexedDB pour la progression : le système pe
 
 Sans compte, la seule copie est le [fichier de sauvegarde](./progression#sauvegarde).
 
+## Réseau
+
+L’application n’appelle que deux services : OpenAI, avec la clé de l’utilisateur, et GitHub, une fois par jour, pour [les mises à jour](./publier#prevenir-les-telephones). Le réglage `updates` du profil coupe le second. Un échec ne s’affiche que si l’on a demandé la recherche.
+
 ## IA
 
 Deux fonctions : [la correction de la prononciation](./choix-mobile#la-correction-de-la-prononciation) et [la conversation](./choix-mobile#la-conversation), à l’essai.

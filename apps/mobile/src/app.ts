@@ -6,9 +6,9 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import courses from 'virtual:courses'
 import { secret } from './secret.ts'
 import { NEW_PROFILE, openStorage, type Storage } from './storage.ts'
+import { useUpdate, type Update } from './update.ts'
 
 export { courses }
-export const REPOSITORY = 'https://github.com/JoshuaMart/OpenTrame'
 /** Applied each time something is read: the saved answers keep the course they were given in. */
 const moved = movedCourses(courses.map((c) => c.course))
 export const contentOf = (id: string) => courses.find((c) => c.course.id === id)
@@ -68,6 +68,9 @@ export interface AppState {
   /** Themes found hard. Also follows the course. */
   setFocus: (courseId: string, themes: string[]) => void
   setSounds: (on: boolean) => void
+  /** A new version of the app. Null where a store takes care of it. */
+  update: Update | null
+  setUpdates: (on: boolean) => void
   rate: (rating: Omit<Rating, 'id' | 'at'>) => void
   unrate: (id: string) => void
   backup: () => string
@@ -113,6 +116,9 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
   /* Apart from the progress: without its key, the app still opens. */
   useEffect(() => void secret.get().then(({ value }) => setKey(value), (e: unknown) => console.error(e)), [])
 
+  /* Not before the choices are read: the learner may have turned it off. */
+  const update = useUpdate(storage !== null && profile.updates, day)
+
   const save = useCallback((work: Promise<void>) => {
     work.catch((e: unknown) => {
       console.error(e)
@@ -140,7 +146,7 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
   const active = followed.find((c) => c.course.id === profile.active) ?? followed[0] ?? null
 
   return {
-    day, attempts, profile, followed, active, session, problem, record, voiceKey,
+    day, attempts, profile, followed, active, session, problem, record, voiceKey, update,
     setVoiceKey: async (value) => {
       await (value ? secret.set({ value }) : secret.clear())
       setKey(value)
@@ -179,6 +185,7 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
         chapter: themes.length ? Object.fromEntries(Object.entries(profile.chapter).filter(([course]) => course !== id)) : profile.chapter,
       }),
     setSounds: (sounds) => change({ ...profile, sounds }),
+    setUpdates: (updates) => change({ ...profile, updates }),
     rate: (r) => change({ ...profile, ratings: addRating(profile.ratings, { ...r, id: crypto.randomUUID(), at: localIso(new Date()) }) }),
     unrate: (id) => change({ ...profile, ratings: profile.ratings.filter((r) => r.id !== id) }),
     backup: () => writeBackup(attempts, profile),

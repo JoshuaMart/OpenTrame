@@ -35,7 +35,7 @@ Une erreur a une conséquence dans l’histoire, puis une explication qui parle 
 
 - **Progresser d’abord.** L’application montre ce qui est acquis, ce qui est fragile et ce qui reste à voir. Les révisions reviennent au bon moment.
 - **Rien pour vous retenir.** Ni pièces, ni classement, ni série quotidienne à tenir.
-- **Tout reste sur le téléphone.** Aucun compte, et les leçons fonctionnent sans réseau.
+- **Tout reste sur le téléphone.** Aucun compte, et les leçons fonctionnent sans réseau. Une fois par jour, l’application demande seulement à GitHub s’il y a une nouvelle version, et on peut le couper.
 - **L’IA est facultative.** Si vous le demandez, avec votre propre clé OpenAI, elle corrige la prononciation et joue une conversation, à l’essai sur un épisode. Votre voix est alors envoyée à OpenAI.
 - **Les cours sont des fichiers texte.** On les corrige sans toucher à l’application.
 
@@ -46,7 +46,7 @@ Il faut un téléphone Android 8 ou plus récent.
 1. Sur le téléphone, télécharger le fichier `.apk` de la [dernière version](https://github.com/JoshuaMart/OpenTrame/releases/latest).
 2. L’ouvrir, puis autoriser l’installation depuis cette source quand Android le demande.
 
-Les mises à jour ne sont pas automatiques : il faut installer la nouvelle version par-dessus. La progression est gardée.
+À partir de la 0.1.1, l’application prévient quand une nouvelle version existe : un point apparaît sur « Réglages », avec un bouton pour la télécharger. Elle s’installe par-dessus l’ancienne, et la progression est gardée.
 
 ## Démarrage rapide
 

@@ -28,6 +28,8 @@ const profile = z.object({
   chapter: z.record(z.string(), z.string()).default({}),
   /** A sound after each answer. */
   sounds: z.boolean().default(true),
+  /** Ask once a day if there is a new version of the app. */
+  updates: z.boolean().default(true),
   /** The correction of pronunciation was offered in a lesson, or set. */
   coachOffered: z.boolean().default(false),
 })
@@ -65,6 +67,7 @@ export function mergeBackup(
       focus: { ...file.profile.focus, ...here.profile.focus },
       chapter: { ...file.profile.chapter, ...here.profile.chapter },
       sounds: here.profile.sounds,
+      updates: here.profile.updates,
       /* The key is not in the file: on a new phone, it is offered again. */
       coachOffered: here.profile.coachOffered,
       ratings: [...here.profile.ratings, ...file.profile.ratings.filter((r) => !rated.has(r.id))],

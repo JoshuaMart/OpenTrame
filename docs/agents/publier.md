@@ -37,6 +37,16 @@ Il est seulement dans `apps/mobile/package.json`, sous la forme `0.1.0`. `build.
 4. Installer l’APK sur un téléphone et vérifier qu’il s’ouvre.
 5. Envoyer `main`, puis créer la release `v0.1.0` sur ce commit, avec l’APK nommé `opentrame-0.1.0.apk`. Le code source de la version est joint par GitHub, comme le demande l’AGPL.
 
+## Prévenir les téléphones
+
+Code : `apps/mobile/src/update.ts`, depuis la 0.1.1. L’application lit la dernière release une fois par jour. Pour qu’elle la propose :
+
+- le tag est `v` suivi du numéro (`v0.2.0`), et ce numéro est plus grand que celui installé ;
+- la release a un fichier `.apk` ;
+- elle n’est ni un brouillon ni une « pre-release » : GitHub ne les donne pas comme dernière version.
+
+**Le dépôt ne doit pas changer d’adresse sans une version qui connaît la nouvelle.** Seul un fichier de ce dépôt est proposé. Android vérifie ensuite la signature.
+
 ## Les licences
 
 L’APK contient `licences.md`. Vite y met la licence des paquets de la page, et `vite.config.ts` ajoute celles des icônes et des bibliothèques Android. Une nouvelle bibliothèque Android s’ajoute à la main dans `licences()`.

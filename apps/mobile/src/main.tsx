@@ -17,7 +17,7 @@ import { LastResult } from './result.tsx'
 import { Progress } from './progress.tsx'
 import { Pronunciation } from './pronunciation.tsx'
 import { ScenePage, Scenes } from './scenes.tsx'
-import { Courses, Home, StartPoint, Tabs } from './screens.tsx'
+import { Courses, Home, StartPoint, Tabs, UpdateContext } from './screens.tsx'
 import { Settings } from './settings.tsx'
 import { playResult } from './sound.ts'
 import { Theme, Training } from './training.tsx'
@@ -26,7 +26,7 @@ import './style.css'
 function App() {
   const app = useApp()
   if ('loading' in app) return app.problem ? <p className="problem" role="alert">{app.problem}</p> : null
-  return <SoundContext value={app.profile.sounds ? playResult : null}><Screens app={app} /></SoundContext>
+  return <SoundContext value={app.profile.sounds ? playResult : null}><UpdateContext value={app.profile.updates && Boolean(app.update?.release)}><Screens app={app} /></UpdateContext></SoundContext>
 }
 
 function Screens({ app }: { app: AppState }) {

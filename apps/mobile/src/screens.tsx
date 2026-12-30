@@ -4,7 +4,7 @@ import {
 } from '@opentrame/progress'
 import { isExercise, type Level } from '@opentrame/schema'
 import { Icon, Portrait, ProgressLine, Stage, tintOf, type IconName, type Place } from '@opentrame/ui'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { contentOf, courses, go, type AppState } from './app.ts'
 import { Welcome } from './onboarding.tsx'
 import { episodeOf, introOf, nextOf, pitchOf, sceneIn } from './staging.ts'
@@ -38,16 +38,25 @@ const TABS: readonly [string, string, IconName][] = [
 export const Back = ({ to, children = 'Retour' }: { to: string; children?: ReactNode }) => (
   <a className="back" href={`#${to}`}><Icon name="back" />{children}</a>
 )
-export const Tabs = ({ route }: { route: string }) => (
-  <nav className="tabs" aria-label="Navigation">
-    {TABS.map(([to, name, icon]) => (
-      <a key={to} href={`#${to}`} aria-current={route === to ? 'page' : undefined}>
-        <span className="spot"><Icon name={icon} /></span>
-        {name}
-      </a>
-    ))}
-  </nav>
-)
+/** Is there a new version? A dot on « Réglages » says so: nothing moves on the other screens. */
+export const UpdateContext = createContext(false)
+
+export const Tabs = ({ route }: { route: string }) => {
+  const update = useContext(UpdateContext)
+  return (
+    <nav className="tabs" aria-label="Navigation">
+      {TABS.map(([to, name, icon]) => {
+        const news = update && to === 'settings'
+        return (
+          <a key={to} href={`#${to}`} aria-current={route === to ? 'page' : undefined}>
+            <span className={news ? 'spot new' : 'spot'}><Icon name={icon} /></span>
+            {name}{news && <span className="hidden">, mise à jour disponible</span>}
+          </a>
+        )
+      })}
+    </nav>
+  )
+}
 
 /** Which course is shown, and the only way to change it. */
 export const CourseHeader = ({ content }: { content: CourseContent }) => (

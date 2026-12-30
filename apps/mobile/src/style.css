@@ -3,6 +3,8 @@
 .tabs a { display: grid; place-content: center; justify-items: center; gap: 3px; min-height: 60px; color: var(--muted); font-size: min(var(--t-xs), 3.6vw); font-weight: 500; text-decoration: none; }
 .tabs .icon { width: 25px; height: 25px; }
 .tabs .spot { display: grid; place-items: center; width: 56px; height: 30px; border-radius: var(--r-full); }
+.tabs .new { position: relative; }
+.tabs .new::after { content: ''; position: absolute; top: 0; right: 10px; width: 11px; height: 11px; border: 2px solid var(--bar); border-radius: 50%; background: var(--accent); }
 .tabs [aria-current] { color: var(--ink); font-weight: 600; }
 .tabs [aria-current] .icon { color: var(--accent); }
 
@@ -39,6 +41,7 @@
 .safe b { display: block; line-height: 1.3; }
 .safe p { color: var(--muted); font-size: var(--t-sm); line-height: 1.45; margin-top: 2px; }
 .safe > a { grid-column: 1 / -1; }
+.safe > .link { justify-self: center; }
 
 
 /* Home */

@@ -100,7 +100,7 @@ test('lessons added before the first one done come last', () => {
 })
 test('the stages of the course give the path', () => assert.deepEqual(stagesOf(content).map((s) => [s.level, s.chapters.map((c) => c.id)]), [['s1', ['a']], ['s2', ['b', 'c']]]))
 test('a backup keeps the problems, and the first version can still be read', () => {
-  const profile = { followed: ['c'], active: 'c', starts: {}, ratings: [], focus: {}, chapter: {}, sounds: true, coachOffered: false }
+  const profile = { followed: ['c'], active: 'c', starts: {}, ratings: [], focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false }
   const all = [lesson('a'), tried('a1', D(1), false)]
   const text = writeBackup(all, profile)
   assert.deepEqual(readBackup(text)!.attempts, all)
@@ -124,7 +124,7 @@ test('the progress of a course that became a part of another one is kept', () =>
   const answer = (id: string, courseId: string) => ({ id, courseId, skillId: 's', lessonId: 'l', stepId: '1', answer: 'x', correct: true, assisted: false, retry: false, source: 'lesson', at: '2026-12-30T10:00:00+01:00' }) as Attempt
   const saved = {
     attempts: [answer('1', 'old'), answer('2', 'c'), answer('3', 'other')],
-    profile: { followed: ['old', 'other', 'c'], active: 'old', starts: { c: 'kept', old: 'lost' }, chapter: { old: 'chosen' }, focus: { old: ['x'], c: ['y', 'x'] }, ratings: [], sounds: true, coachOffered: false },
+    profile: { followed: ['old', 'other', 'c'], active: 'old', starts: { c: 'kept', old: 'lost' }, chapter: { old: 'chosen' }, focus: { old: ['x'], c: ['y', 'x'] }, ratings: [], sounds: true, updates: true, coachOffered: false },
   }
   const now = moveCourses(saved, moved)
   assert.deepEqual(now.attempts.map((a) => [a.id, a.courseId]), [['1', 'c'], ['2', 'c'], ['3', 'other']])

@@ -34,7 +34,7 @@ pnpm run app:dev
 | **Progression** | Voir ce que l’on sait, ce qui revient et quand, son niveau |
 | **Épisode** | Voir ses leçons, en faire une, ou dire « Je connais déjà » |
 | **Changer de cours** | Changer de cours, en ajouter un, en mettre un en pause. On l’ouvre avec « Changer », en haut |
-| **Réglages** | Sauvegarder sa progression, choisir ses thèmes prioritaires, couper les sons, revoir la présentation, ou tout remettre à zéro |
+| **Réglages** | Sauvegarder sa progression, choisir ses thèmes prioritaires, couper les sons, chercher une mise à jour, revoir la présentation, ou tout remettre à zéro |
 | **Profs** | Découvrir les professeurs qui écrivent les cours. Absent de la première version |
 | **Problèmes** | Résoudre six positions d’échecs, puis voir ce qu’il fallait trouver |
 | **Exercice** | Répondre, comprendre son erreur, recommencer |
@@ -128,6 +128,17 @@ Les thèmes prioritaires, qui changent l’ordre du parcours, sont dans les Rég
 - **Chaque épisode d’anglais a aussi une [conversation avec une IA](./ia#la-conversation)**, facultative.
 - **Rien n’est bloqué.** On peut passer une révision : elle reste dans le parcours et revient plus tard.
 - **Finir les leçons A1 ne veut pas dire « avoir le niveau A1 ».** Il manque des leçons, et personne n’évalue votre prononciation. Aucun professeur n’a vérifié les niveaux. L’application le dit.
+
+## Les mises à jour
+
+**Demandé par le mainteneur, détail proposé.** L’application n’est pas sur une boutique, donc elle prévient elle-même.
+
+- **Une fois par jour,** elle demande à GitHub s’il y a une nouvelle version. Sans réseau, rien ne s’affiche et tout marche comme d’habitude.
+- **Un point apparaît sur « Réglages »,** et rien d’autre : aucune fenêtre n’interrompt une leçon.
+- **Dans « Réglages »,** « Télécharger » ouvre le navigateur. On ouvre ensuite le fichier pour l’installer. La progression est gardée.
+- **On peut couper cette recherche,** ou la lancer soi-même en touchant « Version ».
+
+GitHub voit une demande venant du téléphone, comme pour une page web. Ni la progression ni les réponses ne partent.
 
 ## Écouter les phrases
 
