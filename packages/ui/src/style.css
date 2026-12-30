@@ -306,19 +306,30 @@ main > .fit-stage:has(+ .transcript)::after { height: max(30%, 88px); }
 .board-traces .hollow .head { fill: var(--line-ink); stroke: var(--say); stroke-width: 0.07; }
 
 /* A lesson with a board fits in one screen. The board does not move from one screen to the next. */
-.on-board { gap: var(--s-2); padding-bottom: calc(var(--s-4) + var(--safe-b)); }
+.on-board { gap: var(--s-2); padding-top: calc(var(--s-1) + var(--safe-t)); padding-bottom: calc(var(--s-4) + var(--safe-b)); }
+/* Its links are 48 px high: that is space enough around them. */
+.on-board > .bar { margin-bottom: calc(-1 * var(--s-2)); }
 .on-board h1 { font: 500 var(--t-sm)/1.4 var(--text); color: var(--hint); letter-spacing: 0; }
 .brief { min-height: 3lh; line-height: 1.45; }
 .brief.task { font-weight: 600; font-size: 1.1875rem; line-height: 1.3; text-wrap: balance; min-height: calc(3 * 1.45 * var(--t-md)); }
 .brief small { display: flex; align-items: center; gap: var(--s-2); margin-bottom: 2px; color: var(--muted); font-weight: 500; }
+/* A problem has a line above, and its instruction fits in one: the board stays as high as in a lesson. */
+.on-board:has(> progress) > h1 { margin-bottom: -6px; }
+.on-board:has(> progress) .brief.task { min-height: 0; }
 .disc { width: 0.85em; height: 0.85em; border-radius: 50%; border: 1.5px solid var(--ink); flex: none; }
 .disc.w { background: #fffaf0; }
 .disc.b { background: #1b1222; }
-/* On a short screen, the board shrinks before the button leaves. */
-.on-board .board-frame { align-self: center; margin: 0; width: clamp(260px, 100svh - 330px, 100% + 2 * var(--s-5)); }
-.on-board > .hints { font-size: var(--t-sm); }
+/* On a short screen, the board shrinks before the button leaves. 338 px: all the rest, with a correction of four lines. */
+.on-board .board-frame { align-self: center; margin: 0; width: clamp(260px, 100svh - var(--safe-t) - var(--safe-b) - 338px, 100% + 2 * var(--s-5)); }
+.on-board > .hints { font-size: var(--t-sm); line-height: 1.35; }
+.on-board > .row button { min-height: 48px; }
 .on-board > .moves { margin-top: 0; }
-.on-board .verdict-box { margin-bottom: calc(-1 * (var(--s-4) + var(--safe-b))); }
+/* The correction fits under the board, so the page does not scroll and the board stays still: the button is beside the title, and no face. */
+.on-board .verdict-box { margin-bottom: calc(-1 * (var(--s-4) + var(--safe-b))); padding-block: var(--s-3) calc(var(--s-3) + var(--safe-b)); grid-template-columns: 1fr auto; gap: var(--s-1) var(--s-3); align-items: center; }
+.on-board .verdict-box > p { grid-area: 2 / 1 / auto / -1; font-size: var(--t-sm); line-height: 1.35; }
+.on-board .verdict h2 { font-size: var(--t-lg); gap: var(--s-2); }
+.on-board .verdict-box .primary { margin-top: 0; min-height: 48px; }
+.brief .moves { margin-top: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .bubble { animation: say 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 55% 100%; }

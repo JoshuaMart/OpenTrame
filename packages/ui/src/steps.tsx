@@ -616,7 +616,7 @@ const ChessExplanation = ({ step, nextLabel, onNext }: StepProps<StepOf<'chess-e
 const EMPTY: ReadonlySet<string> = new Set()
 
 /** Squares to touch, then one check: the rules give the answer. */
-function ChessSquares({ step, nextLabel, exam, staging, onAnswer, onNext }: StepProps<StepOf<'chess-squares'>>) {
+function ChessSquares({ step, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf<'chess-squares'>>) {
   const right = useMemo(() => squaresOf(step), [step])
   const { cells, checked } = useMemo(() => position(step.fen), [step.fen])
   const [marks, setMarks] = useState<ReadonlySet<string>>(EMPTY)
@@ -650,7 +650,6 @@ function ChessSquares({ step, nextLabel, exam, staging, onAnswer, onNext }: Step
       {verdict ? (
         <Verdict
           key={tries}
-          staging={staging}
           mark={wrong ? '✕' : '✓'}
           title={wrong ? 'Pas tout à fait' : 'C’est ça'}
           action={wrong ? <Next label="Réessayer" onNext={() => { setMarks(EMPTY); setVerdict(null) }} /> : <Next label={nextLabel} onNext={onNext} />}
@@ -675,7 +674,7 @@ function ChessSquares({ step, nextLabel, exam, staging, onAnswer, onNext }: Step
 
 const REPLY_MS = 1100
 
-function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepProps<StepOf<'chess-line'>>) {
+function ChessLine({ step, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf<'chess-line'>>) {
   const [played, setPlayed] = useState<string[]>([])
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [hints, setHints] = useState(0)
@@ -739,6 +738,13 @@ function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepPro
         animated: i === shown.length - 1,
       }))
 
+  const legend = traces.some((t) => t.hollow) && (
+    <span className="moves" aria-hidden="true">
+      <span><MoveMark />{names.player}</span>
+      <span><MoveMark hollow />{names.other}{wrong ? ', s’ils répondent' : ''}</span>
+    </span>
+  )
+
   return (
     <>
       {/* One place says what to do now: the goal, then what the reply changed. */}
@@ -747,7 +753,8 @@ function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepPro
           <p className="brief">{story}</p>
         ) : (
           <p className="brief task">
-            <small><i className={`disc ${side}`} />Vous avez les {side === 'w' ? 'Blancs' : 'Noirs'}</small>
+            {/* The correction needs the room under the board: what the arrows mean goes above it. */}
+            <small>{((wrong || solved) && legend) || <><i className={`disc ${side}`} />Vous avez les {side === 'w' ? 'Blancs' : 'Noirs'}</>}</small>
             {step.prompt}
           </p>
         )}
@@ -762,18 +769,13 @@ function ChessLine({ step, nextLabel, exam, staging, onAnswer, onNext }: StepPro
         checked={checked}
         traces={traces}
       />
-      {traces.some((t) => t.hollow) && (
-        <p className="moves" aria-hidden="true">
-          <span><MoveMark />{names.player}</span>
-          <span><MoveMark hollow />{names.other}{wrong ? ', s’ils répondent' : ''}</span>
-        </p>
-      )}
+      {!wrong && !solved && legend}
       {wrong ? (
-        <Verdict key={`${played.length}${wrong.move}`} staging={staging} mark="✕" title="Il y a mieux" action={<Next label="Reprendre le coup" onNext={back} />}>
+        <Verdict key={`${played.length}${wrong.move}`} mark="✕" title="Il y a mieux" action={<Next label="Reprendre le coup" onNext={back} />}>
           {wrong.feedback}
         </Verdict>
       ) : solved ? (
-        <Verdict staging={staging} mark="✓" quiet={!outcome} title={failed.current && !outcome ? 'La solution' : 'Bien vu'} action={<Next label={nextLabel} onNext={onNext} />}>
+        <Verdict mark="✓" quiet={!outcome} title={failed.current && !outcome ? 'La solution' : 'Bien vu'} action={<Next label={nextLabel} onNext={onNext} />}>
           {step.success}
         </Verdict>
       ) : !story && (

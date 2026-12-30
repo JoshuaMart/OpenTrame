@@ -64,7 +64,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   const quit = <a className="back" href={`#${session.from}`}><Icon name="close" />Quitter</a>
   if (step.type === 'speaking' && course.targetLanguage === 'en' && mic && !app.voiceKey && !app.profile.coachOffered)
     return <main className="page doing offer"><div className="bar">{quit}</div><CoachOffer app={app} staging={stagingOf(content, chapter, lesson.id, step.id)} /></main>
-  /* The board needs the room: the lesson is one small line, and the instruction is what stands out. */
+  /* The board and its correction need the room: the title of the lesson is only read aloud. */
   const onBoard = step.type.startsWith('chess-')
   return (
     <main className={`page doing${onBoard ? ' on-board' : ''}`}>
@@ -78,7 +78,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
       <Track at={here} total={total} />
       {/* A lesson was chosen a moment ago: its episode and its number take room, and help nobody answer. A review says why it asks. */}
       {!onBoard && isReview && step.type !== 'dialogue' && <p className="ep">{place.part.reason.kind === 'checkpoint' || place.part.reason.kind === 'training' ? nameOf(content, place.part) : 'Révision'}</p>}
-      <div className={step.type === 'dialogue' || step.type === 'listening' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
+      <div className={step.type === 'dialogue' || step.type === 'listening' || onBoard ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
       <MicContext value={mic}>
       <CoachContext value={coach}>
       <SpeechContext value={speech}>
