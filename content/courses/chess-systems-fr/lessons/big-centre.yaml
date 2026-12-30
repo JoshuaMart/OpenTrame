@@ -1,0 +1,105 @@
+schema: 1
+id: big-centre
+title: Le grand centre
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: four-pawns
+    type: chess-explanation
+    # Après 1. d4 Cf6 2. c4 g6 3. Cc3 Fg7 4. e4 d6 5. f4 O-O 6. Cf3
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/8/2PPPP2/2N2N2/PP4PP/R1BQKB1R b KQ - 2 6
+    look: [c4, d4, e4, f4]
+    view: b
+    text: >-
+      Quatre pions blancs au centre : c’est impressionnant. Mais pendant ce temps, peu de pièces
+      blanches sont sorties.
+
+  - id: hit-it-now
+    type: chess-explanation
+    # Après 1. d4 Cf6 2. c4 g6 3. Cc3 Fg7 4. e4 d6 5. f4 O-O 6. Cf3
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/8/2PPPP2/2N2N2/PP4PP/R1BQKB1R b KQ - 2 6
+    arrows: [e4e5]
+    view: b
+    text: >-
+      N’attendez pas : si vous laissez faire, ces pions avanceront et chasseront vos pièces.
+
+  - id: hit-the-centre
+    type: chess-line
+    prompt: Attaquez d4 avec un pion.
+    # Après 1. d4 Cf6 2. c4 g6 3. Cc3 Fg7 4. e4 d6 5. f4 O-O 6. Cf3
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/8/2PPPP2/2N2N2/PP4PP/R1BQKB1R b KQ - 2 6
+    goal: plan
+    hints:
+      - Attaquez par le côté.
+      - Le pion c avance de deux cases.
+    moves:
+      - play: c7c5
+        also: [e7e5]
+        mistakes:
+          - moves: [d6d5]
+            feedback: Ce pion attaque c4 et e4, pas d4.
+        fallback: Le pion c attaquait d4 par le côté. Le pion e pouvait aussi l’attaquer, en e5.
+    success: >-
+      Le pion c est le choix habituel. Ici, e5 marche aussi, avec des coups précis. Dans la Pirc, il
+      perdait un pion.
+
+  - id: open-the-e-file
+    type: chess-line
+    prompt: Les Blancs ont avancé. Attaquez le pion d5 avec un pion.
+    # Après 1. d4 Cf6 2. c4 g6 3. Cc3 Fg7 4. e4 d6 5. f4 O-O 6. Cf3 c5 7. d5
+    fen: rnbq1rk1/pp2ppbp/3p1np1/2pP4/2P1PP2/2N2N2/PP4PP/R1BQKB1R b KQ - 0 7
+    goal: plan
+    hints:
+      - Votre pion e n’a pas bougé.
+      - Il avance d’une case.
+    moves:
+      - play: e7e6
+        mistakes:
+          - moves: [b7b5]
+            feedback: Ce pion attaque c4, pas d5.
+        fallback: Le pion e, d’une case, attaquait d5.
+        reply: f1e2
+        after: >-
+          Dégagez la colonne e devant votre tour : échangez les pions.
+      - play: e6d5
+        fallback: Le pion e6 pouvait prendre en d5, et dégager la colonne e devant vous.
+        reply: c4d5
+        after: Le pion e4 et le roi blanc sont sur la colonne e. Placez-y votre tour.
+      - play: f8e8
+        mistakes:
+          - moves: [d8e7]
+            feedback: Votre dame occupe la colonne e, mais on cherchait la tour.
+        fallback: >-
+          La tour f8 allait en e8 : elle attaquait e4, et le roi blanc est plus loin sur la colonne.
+    success: >-
+      Votre tour attaque e4. Derrière ses grands pions, le roi blanc n’est pas encore à l’abri.
+
+  - id: answer-the-push
+    type: chess-line
+    prompt: Dans la Pirc aussi, le pion e peut avancer. Prenez-le avec un pion.
+    # Après 1. e4 d6 2. d4 Cf6 3. Cc3 g6 4. f4 Fg7 5. Cf3 O-O 6. e5
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/4P3/3P1P2/2N2N2/PPP3PP/R1BQKB1R b KQ - 0 6
+    goal: plan
+    hints:
+      - Votre pion d6 touche e5.
+      - Il prend en e5.
+    moves:
+      - play: d6e5
+        mistakes:
+          - moves: [f6d7]
+            feedback: Votre cavalier est à l’abri, mais il recule. Vous pouviez prendre ce pion.
+        fallback: Le pion d6 pouvait prendre en e5.
+        reply: f4e5
+        after: Votre cavalier est attaqué. Placez-le au centre, sur une case que votre dame protège.
+      - play: f6d5
+        mistakes:
+          - moves: [f6e4]
+            feedback: En e4, le cavalier c3 peut le prendre. En d5, votre dame le protège.
+          - moves: [f6g4, f6h5]
+            feedback: Votre cavalier part vers le bord. En d5, il occupe le centre.
+          - moves: [f6d7, f6e8]
+            feedback: Votre cavalier est à l’abri, mais il recule. En d5, il occupe le centre.
+        fallback: Le cavalier f6 allait en d5, au centre.
+    success: Le grand centre blanc a déjà perdu un pion, et votre cavalier est bien placé.

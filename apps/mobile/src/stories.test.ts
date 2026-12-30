@@ -53,8 +53,8 @@ for (const [id, story] of Object.entries(STORIES))
     }
 
     const stepOf = (at: { lesson: string; step: string }) => content.lessons.find((l) => l.id === at.lesson)?.steps.find((step) => step.id === at.step)
-    const shown = stepOf(story.tour)
-    assert.ok(shown?.type === 'chess-line' || (shown?.type === 'dialogue' && shown.lines[0]?.kind === 'said' && shown.lines[1]?.kind === 'reply'), 'an exercise that can be shown')
+    const shown = story.tour && stepOf(story.tour)
+    if (story.tour) assert.ok(shown?.type === 'chess-line' || (shown?.type === 'dialogue' && shown.lines[0]?.kind === 'said' && shown.lines[1]?.kind === 'reply'), 'an exercise that can be shown')
     if (story.mistake) {
       const { reply } = story.mistake
       const step = stepOf(story.mistake)

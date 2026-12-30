@@ -1,0 +1,82 @@
+schema: 1
+id: against-the-london
+title: Contre le système de Londres
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: you-know-it
+    type: chess-explanation
+    # Après 1. d4 Cf6 2. Ff4 g6 3. e3 Fg7 4. Cf3 O-O 5. Fe2 d6 6. O-O
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/8/3P1B2/4PN2/PPP1BPPP/RN1Q1RK1 b - - 1 6
+    look: [f4]
+    view: b
+    text: >-
+      Vous connaissez le système de Londres. Gardez votre mise en place, et visez le fou f4 : il n’a
+      pas de case de repli en h2.
+
+  - id: hunt-the-bishop
+    type: chess-line
+    prompt: Attaquez le fou f4 avec votre cavalier, depuis le bord.
+    # Après 1. d4 Cf6 2. Ff4 g6 3. e3 Fg7 4. Cf3 O-O 5. Fe2 d6 6. O-O
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/8/3P1B2/4PN2/PPP1BPPP/RN1Q1RK1 b - - 1 6
+    goal: plan
+    hints:
+      - La colonne h est au bord, et votre cavalier f6 est tout près.
+      - Il va en h5.
+    moves:
+      - play: f6h5
+        mistakes:
+          - moves: [f6d5]
+            feedback: >-
+              De d5, il attaque le fou aussi, mais un pion blanc peut le chasser en c4. Allez plutôt
+              en h5.
+        fallback: De h5, le cavalier f6 attaquait le fou f4.
+        reply: f4g5
+        after: Chassez-le avec votre pion h.
+      - play: h7h6
+        mistakes:
+          - moves: [f7f6]
+            feedback: Ce pion l’attaque aussi, mais il ferme la diagonale de votre fou g7.
+        fallback: Le pion h, d’une case, attaquait le fou g5.
+        reply: g5h4
+        after: Chassez-le encore, avec un autre pion.
+      - play: g6g5
+        fallback: >-
+          Le pion g6 avançait en g5 : il attaquait le fou h4.
+        reply: h4g3
+        after: Échangez votre cavalier contre ce fou.
+      - play: h5g3
+        fallback: Le cavalier h5 pouvait prendre le fou en g3.
+    success: >-
+      Vous avez échangé leur meilleur fou. Attention : vos pions ont avancé, et votre roi est moins
+      bien gardé.
+
+  - id: change-the-plan
+    type: chess-line
+    prompt: Le fou peut reculer en h2. Attaquez d4 par le côté, avec un pion.
+    # Après 1. d4 Cf6 2. Ff4 g6 3. e3 Fg7 4. Cf3 O-O 5. Fe2 d6 6. h3
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/8/3P1B2/4PN1P/PPP1BPP1/RN1QK2R b KQ - 0 6
+    goal: plan
+    hints:
+      - Le pion c n’a pas encore bougé.
+      - Il avance de deux cases.
+    moves:
+      - play: c7c5
+        mistakes:
+          - moves: [f6h5]
+            feedback: Le fou recule en h2, et votre cavalier reste au bord.
+          - moves: [e7e5]
+            feedback: Les Blancs prennent en e5, et vous perdez un pion.
+        fallback: Le pion c attaquait d4 par le côté, en avançant de deux cases.
+        reply: c2c3
+        after: Le fou f4 ne garde plus b2. Visez ce pion avec votre dame.
+      - play: d8b6
+        mistakes:
+          - moves: [d8a5]
+            feedback: Votre dame sort, mais de a5, elle ne vise pas b2.
+        fallback: >-
+          La dame allait en b6 : de là, elle visait b2.
+    success: >-
+      Le pion c5 et la dame en b6 : c’est une réponse gênante pour les Blancs.

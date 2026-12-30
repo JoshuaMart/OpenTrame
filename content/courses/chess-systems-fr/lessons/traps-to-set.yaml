@@ -1,0 +1,73 @@
+schema: 1
+id: traps-to-set
+title: Les pièges que vous tendez
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: good-anyway
+    type: chess-explanation
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6
+    fen: rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4
+    text: >-
+      Un bon piège ne coûte rien : votre coup reste utile, même si l’adversaire voit la menace.
+
+  - id: loose-knight
+    type: chess-line
+    prompt: Les Noirs attaquent votre fou trop vite. Gagnez une pièce.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 Ch5
+    fen: rnbqkb1r/ppp1pppp/8/3p3n/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4
+    goal: material
+    hints:
+      - Qui protège le cavalier h5 ?
+      - Votre dame voit h5 depuis d1.
+    moves:
+      - play: d1h5
+        mistakes:
+          - moves: [f4g3, f4g5, f4e5]
+            feedback: Votre fou est sauvé, mais vous pouviez prendre le cavalier h5 gratuitement.
+        fallback: >-
+          Le pion e3 avait ouvert la route de la dame jusqu’à h5. Rien ne protégeait ce cavalier.
+    success: En jouant le pion en e3, vous avez aussi ouvert la route de la dame.
+
+  - id: greedy-queen
+    type: chess-line
+    prompt: La dame noire a pris b2. Prenez un pion avec votre cavalier, et menacez d’aller en c7.
+    # Après 1. d4 d5 2. Ff4 c5 3. e3 Db6 4. Cc3 Dxb2
+    fen: rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5
+    goal: plan
+    hints:
+      - Votre cavalier c3 peut prendre un pion.
+      - En d5, il vise la case c7.
+    moves:
+      - play: c3d5
+        mistakes:
+          - moves: [c3b5]
+            feedback: >-
+              Ce cavalier menace c7 aussi. Mais en prenant d5, vous gagniez un pion en même temps.
+          - moves: [f1b5]
+            feedback: C’est fort aussi, mais on cherchait une prise avec le cavalier.
+        fallback: Le cavalier c3 pouvait prendre en d5, et menacer d’aller en c7.
+    success: De d5, le cavalier menace de sauter en c7 et d’attaquer le roi et la tour a8.
+
+  - id: blocked-guard
+    type: chess-line
+    prompt: Le cavalier d7 gêne la dame noire. Gagnez une pièce.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 Fd6 5. Fg3 O-O 6. Fd3 Cbd7 7. Cbd2 c5 8. c3 b6
+    fen: r1bq1rk1/p2n1ppp/1p1bpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 0 9
+    goal: material
+    hints:
+      - Quelle pièce noire la dame d8 ne protège-t-elle plus ?
+      - Regardez le fou d6.
+    moves:
+      - play: g3d6
+        mistakes:
+          - moves: [d3h7]
+            feedback: Le roi prend votre fou. Vous pouviez gagner le fou d6 sans rien donner.
+          - moves: [f3e5]
+            feedback: Votre cavalier est bien placé, mais il cache le fou d6 à votre fou g3.
+        fallback: Le cavalier d7 cachait le fou d6 à la dame noire. Votre fou g3 pouvait le prendre.
+    success: >-
+      Quand un cavalier se met entre la dame et une pièce, regardez si cette pièce est encore
+      protégée.

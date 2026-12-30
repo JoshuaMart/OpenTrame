@@ -1,0 +1,89 @@
+schema: 1
+id: pirc-or-kings-indian
+title: Pirc ou est-indienne ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: with-e4
+    type: chess-explanation
+    # Après 1. e4 d6 2. d4 Cf6 3. Cc3 g6 4. Cf3
+    fen: rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 4
+    look: [c2, e4, d4]
+    view: b
+    text: >-
+      Contre e4, c’est la Pirc. Le pion blanc c est encore en c2, et les pièces blanches sortent
+      vite.
+
+  - id: with-d4
+    type: chess-explanation
+    # Après 1. d4 Cf6 2. c4 g6 3. Cc3 Fg7 4. e4 d6 5. Cf3
+    fen: rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 1 5
+    look: [c4, d4, e4]
+    view: b
+    text: >-
+      Contre d4, c’est l’est-indienne. Le pion c est en c4 : les Blancs ont plus d’espace, mais plus
+      de cases à garder.
+
+  - id: against-d4
+    type: chess-line
+    prompt: Avec un cavalier, empêchez les Blancs d’avancer en e4.
+    # Après 1. d4
+    fen: rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1
+    goal: plan
+    hints:
+      - Quelle case permet au cavalier g8 de viser e4 ?
+      - Il va en f6.
+    moves:
+      - play: g8f6
+        mistakes:
+          - moves: [d7d5, f7f5]
+            feedback: Ce pion garde e4 aussi, mais on cherchait le cavalier de votre mise en place.
+          - moves: [d7d6]
+            feedback: Ce pion viendra plus tard. D’ici là, les Blancs avancent en e4.
+        fallback: En f6, le cavalier g8 visait la case e4.
+        reply: c2c4
+        after: Libérez la case g7 pour votre fou f8, avec un pion qui reste protégé.
+      - play: g7g6
+        mistakes:
+          - moves: [e7e6, e7e5]
+            feedback: Votre fou peut sortir, mais pas vers g7. De g7, il verra tout le centre.
+          - moves: [g7g5]
+            feedback: >-
+              Le fou c1 peut prendre ce pion. En g6, il est protégé, et la case g7 est libre aussi.
+        fallback: Le pion g, d’une case, laissait la place au fou en g7.
+        reply: b1c3
+        after: Placez votre fou sur la diagonale qui traverse le centre.
+      - play: f8g7
+        mistakes:
+          - moves: [d7d5]
+            feedback: >-
+              C’est une vraie ouverture aussi, la Grünfeld. Pour la nôtre, sortez d’abord le fou.
+        fallback: La case g7 était prête pour le fou f8.
+        reply: e2e4
+        after: Le pion blanc veut aller en e5. Gardez cette case avec un pion.
+      - play: d7d6
+        mistakes:
+          - moves: [e8g8]
+            feedback: Vous pouvez roquer, mais on cherchait un pion qui garde e5.
+        fallback: Le pion d, d’une case, gardait e5.
+        reply: g1f3
+        after: Mettez votre roi à l’abri.
+      - play: e8g8
+        fallback: Il n’y avait plus rien entre votre roi et la tour h8. Vous pouviez roquer.
+    success: >-
+      C’est la même mise en place. Contre d4, le cavalier sort en premier. Contre e4, c’est le pion
+      d6.
+
+  - id: who-guards-e5
+    type: chess-squares
+    prompt: >-
+      Vous avez avancé un pion en e5. Qui le protège ? Touchez toutes les pièces, pions compris.
+    # Après 1. d4 Cf6 2. c4 g6 3. Cc3 Fg7 4. e4 d6 5. Cf3 O-O 6. Fe2 e5 7. O-O Cc6 8. Fe3
+    fen: r1bq1rk1/ppp2pbp/2np1np1/4p3/2PPP3/2N1BN2/PP2BPPP/R2Q1RK1 b - - 3 8
+    ask: defenders
+    square: e5
+    view: b
+    hint: Il y a un pion et un cavalier. Le fou g7 est caché derrière le cavalier f6.
+    success: Le pion d6 et le cavalier c6. Si le cavalier f6 bouge, le fou g7 protégera e5 aussi.

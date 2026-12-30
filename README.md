@@ -74,6 +74,7 @@ L’iPhone est prévu, mais pas encore construit.
 | Apprendre l’anglais, surtout de A1 à A2 | 191 leçons en 19 épisodes : règles, vocabulaire, dialogues, écoute, lecture |
 | Parler à voix haute | Écouter une phrase, la répéter et comparer, avec une correction en option |
 | Apprendre les échecs à partir des règles | 33 leçons en 16 épisodes, des premiers déplacements aux mats en deux coups |
+| Apprendre une ouverture par couleur | 26 leçons en 11 épisodes : le système de Londres, la Pirc et l’est-indienne |
 | S’entraîner aux échecs | 792 problèmes, choisis selon votre niveau |
 | Commencer au bon endroit | Un test rapide, ou « Je connais déjà » |
 | Travailler un point précis | Un entraînement par exercice ou par sujet |

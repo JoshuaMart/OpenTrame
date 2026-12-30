@@ -1,0 +1,75 @@
+schema: 1
+id: which-break
+title: e5 ou c5 ?
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: count-first
+    type: chess-explanation
+    # Après 1. d4 Cf6 2. c4 g6 3. Cc3 Fg7 4. e4 d6 5. Cf3 O-O 6. Fe2
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6
+    arrows: [e7e5]
+    view: b
+    text: >-
+      Avant d’avancer en e5, regardez la suite : si les Blancs prennent et échangent les dames,
+      perdez-vous quelque chose ?
+
+  - id: bishop-changes-all
+    type: chess-explanation
+    # Après 1. d4 Cf6 2. c4 g6 3. Cc3 Fg7 4. e4 d6 5. Fe2 O-O 6. Fg5 e5 7. dxe5 dxe5 8. Dxd8 Txd8 9.
+    # Cd5
+    fen: rnbr2k1/ppp2pbp/5np1/3Np1B1/2P1P3/8/PP2BPPP/R3K1NR b KQ - 1 9
+    arrows: [d5f6, g5d8]
+    view: b
+    text: >-
+      Ici, le fou blanc est en g5. Après les échanges, un cavalier en d5 attaque f6. Derrière, le
+      fou g5 vise la tour d8.
+
+  - id: with-bishop-g5
+    type: chess-line
+    prompt: Attaquez d4 avec un pion, sans perdre de matériel.
+    # Après 1. d4 Cf6 2. c4 g6 3. Cc3 Fg7 4. e4 d6 5. Fe2 O-O 6. Fg5
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PPP3/2N5/PP2BPPP/R2QK1NR b KQ - 3 6
+    goal: plan
+    hints:
+      - Un fou blanc est en g5. Après l’échange des dames, votre tour d8 serait en danger.
+      - Choisissez le pion c.
+    moves:
+      - play: c7c5
+        mistakes:
+          - moves: [e7e5]
+            feedback: >-
+              Les Blancs échangent les dames, puis sautent en d5 : ils gagnent une tour contre un
+              cavalier.
+        fallback: Seuls les pions e et c peuvent attaquer d4, et le pion e perdait du matériel.
+    success: Avec un fou blanc en g5, regardez toujours ce qui se passe en f6 et en d8.
+
+  - id: knight-in-the-way
+    type: chess-line
+    prompt: Votre cavalier barre la route du pion c. Attaquez d4 avec l’autre pion.
+    # Après 1. e4 d6 2. d4 Cf6 3. Cc3 g6 4. Cf3 Fg7 5. Fe2 O-O 6. O-O Fg4 7. Fe3 Cc6 8. Dd2
+    fen: r2q1rk1/ppp1ppbp/2np1np1/8/3PP1b1/2N1BN2/PPPQBPPP/R4RK1 b - - 9 8
+    goal: plan
+    hints:
+      - Le pion e n’a pas bougé.
+      - Il avance de deux cases.
+    moves:
+      - play: e7e5
+        mistakes:
+          - moves: [d6d5]
+            feedback: Ce pion attaque e4, pas d4.
+        fallback: Le pion e attaquait d4, en avançant de deux cases.
+        reply: d4d5
+        after: Le pion attaque votre cavalier. Reculez-le du côté de votre roi.
+      - play: c6e7
+        mistakes:
+          - moves: [c6b8]
+            feedback: Votre cavalier est à l’abri, mais il revient à son point de départ.
+          - moves: [c6d4]
+            feedback: Les Blancs prennent ce cavalier, et vous perdez un pion.
+          - moves: [c6b4]
+            feedback: Votre cavalier est à l’abri pour l’instant, mais loin de votre roi.
+        fallback: De c6, le cavalier pouvait reculer en e7, près de votre roi.
+    success: Les pions se bloquent au centre. Votre cavalier aidera votre attaque, du côté du roi.

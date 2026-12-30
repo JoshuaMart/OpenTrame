@@ -1,0 +1,88 @@
+schema: 1
+id: same-five-moves
+title: Une seule mise en place
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: the-house
+    type: chess-explanation
+    # Après 1. e4 d6 2. d4 Cf6 3. Cc3 g6 4. Cf3 Fg7 5. Fe2 O-O 6. O-O
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1 b - - 5 6
+    look: [f6, d6, g6, g7, g8]
+    view: b
+    text: >-
+      Avec les Noirs, une mise en place sert presque partout : cavalier en f6, pions en d6 et g6,
+      fou en g7, petit roque.
+
+  - id: let-them-come
+    type: chess-explanation
+    # Après 1. e4 d6 2. d4 Cf6 3. Cc3 g6 4. Cf3 Fg7 5. Fe2 O-O 6. O-O
+    fen: rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1 b - - 5 6
+    look: [d4, e4]
+    view: b
+    text: >-
+      Vous laissez les pions blancs prendre le centre. Une fois votre roi à l’abri, vous les
+      attaquez.
+
+  - id: against-e4
+    type: chess-line
+    prompt: Avant de sortir votre cavalier en f6, gardez la case e5 avec un pion.
+    # Après 1. e4
+    fen: rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1
+    goal: plan
+    hints:
+      - Sinon, le pion blanc avance en e5 et chasse le cavalier.
+      - Le pion d avance d’une case.
+    moves:
+      - play: d7d6
+        mistakes:
+          - moves: [g8f6]
+            feedback: Le pion blanc avance en e5 et chasse votre cavalier tout de suite.
+          - moves: [f7f6]
+            feedback: >-
+              La case e5 est gardée, mais ce pion prend la place du cavalier et affaiblit votre roi.
+          - moves: [e7e5]
+            feedback: C’est une bonne ouverture, mais une autre. Ici, un pion garde e5 sans y aller.
+        fallback: Le pion d, d’une seule case, gardait e5.
+        reply: d2d4
+        after: Attaquez le pion e4 avec votre cavalier.
+      - play: g8f6
+        fallback: >-
+          Le cavalier g8 allait en f6 : de là, il attaque e4.
+        reply: b1c3
+        after: Libérez la case g7 pour votre fou f8, avec un pion qui reste protégé.
+      - play: g7g6
+        mistakes:
+          - moves: [e7e6, e7e5]
+            feedback: Votre fou peut sortir, mais pas vers g7. De g7, il verra tout le centre.
+          - moves: [g7g5]
+            feedback: >-
+              Le fou c1 peut prendre ce pion. En g6, il est protégé, et la case g7 est libre aussi.
+        fallback: Le pion g, d’une case, laissait la place au fou en g7.
+        reply: g1f3
+        after: Placez votre fou sur la diagonale qui traverse le centre.
+      - play: f8g7
+        mistakes:
+          - moves: [f8h6]
+            feedback: En h6, il n’est pas sur cette diagonale, et le fou c1 peut le prendre.
+        fallback: La case g7 était prête pour le fou f8.
+        reply: f1e2
+        after: Mettez votre roi à l’abri.
+      - play: e8g8
+        fallback: Il n’y avait plus rien entre votre roi et la tour h8. Vous pouviez roquer.
+    success: Contre e4, cette ouverture s’appelle la Pirc. Vos cinq coups sont prêts.
+
+  - id: long-diagonal
+    type: chess-squares
+    prompt: Où votre fou g7 peut-il aller ? Touchez toutes les cases.
+    # Après 1. e4 d6 2. d4 g6 3. Cc3 Fg7 4. Fe3
+    fen: rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR b KQkq - 3 4
+    ask: reach
+    square: g7
+    view: b
+    hint: Il va en diagonale, et peut prendre un pion blanc. Deux diagonales passent par g7.
+    success: >-
+      Il traverse le centre et touche le pion d4. En f6, votre cavalier cachera cette force, puis la
+      libérera.

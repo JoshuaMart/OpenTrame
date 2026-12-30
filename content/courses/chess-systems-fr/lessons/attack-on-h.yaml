@@ -1,0 +1,97 @@
+schema: 1
+id: attack-on-h
+title: L’attaque sur la colonne h
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: eyes-on-h6
+    type: chess-explanation
+    # Après 1. e4 d6 2. d4 Cf6 3. Cc3 g6 4. Fe3 Fg7 5. Dd2
+    fen: rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1B3/PPPQ1PPP/R3KBNR b KQkq - 3 5
+    arrows: [e3h6]
+    view: b
+    text: >-
+      Le fou e3 et la dame d2 visent h6. Les Blancs veulent échanger votre fou g7, le gardien de
+      votre roi.
+
+  - id: then-the-pawn
+    type: chess-explanation
+    # Après 1. e4 d6 2. d4 Cf6 3. Cc3 g6 4. Fe3 Fg7 5. f3 O-O 6. Dd2 c6 7. O-O-O b5 8. h4
+    fen: rnbq1rk1/p3ppbp/2pp1np1/1p6/3PP2P/2N1BP2/PPPQ2P1/2KR1BNR b - - 0 8
+    arrows: [h4h5]
+    view: b
+    text: Ensuite, ils avancent le pion h, pour ouvrir la colonne h, juste à côté de votre roi.
+
+  - id: do-not-hurry
+    type: chess-line
+    prompt: Ne roquez pas encore. Préparez l’avance du pion b en b5, avec un pion.
+    # Après 1. e4 d6 2. d4 Cf6 3. Cc3 g6 4. Fe3 Fg7 5. Dd2
+    fen: rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1B3/PPPQ1PPP/R3KBNR b KQkq - 3 5
+    goal: plan
+    hints:
+      - Deux pions peuvent garder b5.
+      - Le pion c ou le pion a avance d’une case.
+    moves:
+      - play: c7c6
+        also: [a7a6]
+        mistakes:
+          - moves: [e8g8]
+            feedback: >-
+              C’est jouable, mais les Blancs savent alors où attaquer. Avancez d’abord côté dame.
+          - moves: [b7b5]
+            feedback: >-
+              Trop tôt : le cavalier c3 et le fou f1 peuvent le prendre.
+        fallback: Le pion c ou le pion a, d’une case, gardait b5.
+    success: Tant que vous n’avez pas roqué, les Blancs ne savent pas où attaquer.
+
+  - id: trade-now
+    type: chess-line
+    prompt: >-
+      Les Blancs proposent un échange. Votre roi est au centre : acceptez.
+    # Après 1. e4 d6 2. d4 Cf6 3. Cc3 g6 4. Fe3 Fg7 5. Dd2 c6 6. Fh6
+    fen: rnbqk2r/pp2ppbp/2pp1npB/8/3PP3/2N5/PPPQ1PPP/R3KBNR b KQkq - 1 6
+    goal: plan
+    hints:
+      - Votre fou g7 touche h6.
+      - Il prend en h6.
+    moves:
+      - play: g7h6
+        mistakes:
+          - moves: [e8g8]
+            feedback: Votre roi va justement là où les Blancs attaquent. Échangez d’abord.
+        fallback: Le fou g7 pouvait prendre en h6, et attirer la dame loin du centre.
+        reply: d2h6
+        after: La dame blanche est partie loin. Clouez le cavalier c3 avec la vôtre.
+      - play: d8a5
+        mistakes:
+          - moves: [d8b6]
+            feedback: Votre dame vise b2 et d4, mais elle ne cloue pas le cavalier.
+        fallback: De a5, la dame voyait le cavalier c3, et le roi blanc derrière lui.
+    success: >-
+      Leur dame est partie en h6, loin de votre roi. Il pourra rester au centre, ou roquer de
+      l’autre côté.
+
+  - id: stop-the-pawn
+    type: chess-line
+    prompt: Le pion h veut avancer encore. Arrêtez-le avec un pion.
+    # Après 1. e4 d6 2. d4 Cf6 3. Cc3 g6 4. Fe3 Fg7 5. f3 O-O 6. Dd2 c6 7. O-O-O b5 8. h4
+    fen: rnbq1rk1/p3ppbp/2pp1np1/1p6/3PP2P/2N1BP2/PPPQ2P1/2KR1BNR b - - 0 8
+    goal: plan
+    hints:
+      - Votre pion h peut se mettre devant lui.
+      - Il avance de deux cases.
+    moves:
+      - play: h7h5
+        mistakes:
+          - moves: [h7h6]
+            feedback: Ce pion n’arrête pas le pion h4, et le fou e3 peut le prendre.
+          - moves: [b5b4]
+            feedback: >-
+              C’est un bon coup aussi : le cavalier doit partir. Mais on cherchait à arrêter le pion
+              h.
+        fallback: Le pion h, de deux cases, se mettait devant le pion h4.
+    success: >-
+      Pour ouvrir la colonne, les Blancs devront préparer une autre avance. Vous avez gagné du
+      temps.

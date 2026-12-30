@@ -1,0 +1,90 @@
+schema: 1
+id: attack-the-king
+title: Attaquer le roi
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-pieces
+    type: chess-explanation
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 c5 5. c3 Cc6 6. Cbd2 Fe7 7. Fd3 O-O 8. Ce5 Cxe5 9.
+    # dxe5 Ce8
+    fen: r1bqnrk1/pp2bppp/4p3/2ppP3/5B2/2PBP3/PP1N1PPP/R2QK2R w KQ - 1 10
+    arrows: [d3h7, d1h5]
+    text: >-
+      Le cavalier noir n’est plus en f6. Votre fou vise h7, et votre dame peut venir l’aider en h5.
+
+  - id: queen-joins
+    type: chess-line
+    prompt: Menacez mat en h7, avec votre dame et votre fou.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 c5 5. c3 Cc6 6. Cbd2 Fe7 7. Fd3 O-O 8. Ce5 Cxe5 9.
+    # dxe5 Ce8
+    fen: r1bqnrk1/pp2bppp/4p3/2ppP3/5B2/2PBP3/PP1N1PPP/R2QK2R w KQ - 1 10
+    goal: plan
+    hints:
+      - Votre fou d3 voit déjà h7.
+      - La dame va en h5.
+    moves:
+      - play: d1h5
+        mistakes:
+          - moves: [d3h7]
+            feedback: Le roi prend votre fou. Votre dame doit d’abord s’approcher.
+          - moves: [d1g4, d1f3]
+            feedback: Votre dame s’approche, mais d’ici, elle ne menace pas h7.
+        fallback: Depuis h5, la dame visait h7, comme le fou d3.
+        reply: b7b6
+        after: Les Noirs n’ont rien vu. Faites mat.
+      - play: h5h7
+        mistakes:
+          - moves: [d3h7]
+            feedback: Il y a échec, mais le roi s’échappe en h8. La dame, elle, faisait mat.
+        fallback: >-
+          La dame pouvait prendre en h7. Le fou d3 la protégeait : c’était mat.
+    success: Mat ! La dame prend h7, et le fou d3 empêche le roi de la reprendre.
+
+  - id: stay-close
+    type: chess-line
+    prompt: Le pion attaque votre dame. Gardez-la tout près du roi noir, sans la perdre.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 c5 5. c3 Cc6 6. Cbd2 Fe7 7. Fd3 O-O 8. Ce5 Cxe5 9.
+    # dxe5 Ce8 10. Dh5 g6
+    fen: r1bqnrk1/pp2bp1p/4p1p1/2ppP2Q/5B2/2PBP3/PP1N1PPP/R3K2R w KQ - 0 11
+    goal: plan
+    hints:
+      - >-
+        Le pion g vient de quitter g7 : une case s’est libérée.
+      - La dame va en h6.
+    moves:
+      - play: h5h6
+        mistakes:
+          - moves: [h5h3]
+            feedback: Votre dame est à l’abri, mais elle s’éloigne. En h6, elle reste à côté du roi.
+          - moves: [h5e2, h5f3, h5d1, h5g4]
+            feedback: Votre dame est à l’abri, mais elle s’éloigne du roi noir.
+          - moves: [h5g6, h5h7]
+            feedback: Vous perdez votre dame contre un pion.
+          - moves: [h5g5, h5h4]
+            feedback: Le fou e7 peut prendre votre dame.
+        fallback: La case h6 n’était plus gardée par le pion g. La dame y restait près du roi.
+    success: Le pion g6 a laissé des trous autour du roi, et votre dame s’y installe.
+
+  - id: pawn-support
+    type: chess-line
+    prompt: >-
+      Préparez l’arrivée d’un cavalier en g5 : soutenez cette case avec un pion.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 c5 5. c3 Cc6 6. Cbd2 Fe7 7. Fd3 O-O 8. Ce5 Cxe5 9.
+    # dxe5 Cd7
+    fen: r1bq1rk1/pp1nbppp/4p3/2ppP3/5B2/2PBP3/PP1N1PPP/R2QK2R w KQ - 1 10
+    goal: plan
+    hints:
+      - Quel pion peut garder g5 ?
+      - Le pion h avance de deux cases.
+    moves:
+      - play: h2h4
+        mistakes:
+          - moves: [d1h5]
+            feedback: C’est un bon coup aussi, mais on cherchait un pion pour soutenir g5.
+        fallback: Le pion h, de deux cases, gardait g5.
+    success: >-
+      Un cavalier pourra venir en g5. Si les Noirs l’y prennent, la colonne h s’ouvrira pour votre
+      tour.

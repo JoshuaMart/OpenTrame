@@ -74,6 +74,7 @@ Toutes les valeurs communes sont au début de `packages/ui/src/style.css`. Ne pa
 |---|---|---|---|---|
 | Anglais | `#5c1a49` | `#ffb0cf` | `#ffffff` | `#b81f69` |
 | Échecs | `#0b4f5e` | `#8fe3e6` | `#ffffff` | `#0b4f5e` |
+| Échecs : les systèmes | `#3a3a12` | `#e6d98f` | `#ffffff` | `#6b6420` |
 
 Un composant partagé lit ces valeurs. Il ne contient aucune couleur de matière.
 
@@ -145,7 +146,7 @@ Les deux polices sont dans l’application (`@fontsource-variable`), sous licenc
 
 | Cours suivis | Affichage |
 |---|---|
-| 0, sans aucune réponse | Présentation en cinq écrans, puis choix du cours en bannières (`onboarding.tsx`). Les textes et les images viennent de `pitch`, `tour` et `mistake` dans `stories.ts`, qui pointent vers de vrais exercices : un nouveau cours ajoute son écran sans toucher au code. Chaque écran a une scène ou un plateau, jamais une liste seule : le dernier reprend le personnage de `mistake`, avec sa réplique après la bonne réponse. Rien n’est enregistré |
+| 0, sans aucune réponse | Présentation en cinq écrans, puis choix du cours en bannières (`onboarding.tsx`). Les textes et les images viennent de `pitch`, `tour` et `mistake` dans `stories.ts`, qui pointent vers de vrais exercices : un nouveau cours ajoute son écran sans toucher au code. Sans `tour`, il n’est ni dans le titre ni dans les écrans : c’est pour un cours qui n’est pas fait pour débuter (P86). Chaque écran a une scène ou un plateau, jamais une liste seule : le dernier reprend le personnage de `mistake`, avec sa réplique après la bonne réponse. Rien n’est enregistré |
 | 0 | « Par quoi commencer ? » et une bannière par cours |
 | 1 ou plus | Le cours actif : son nom, les leçons faites, la leçon du moment dans sa scène, puis le parcours. « Changer » mène aux autres cours |
 

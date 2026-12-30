@@ -1,0 +1,77 @@
+schema: 1
+id: push-e4
+title: La poussée e4
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: second-step
+    type: chess-explanation
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 Fd6 5. Fg3 O-O 6. Fd3 c5 7. c3 Cc6 8. Cbd2 b6
+    fen: r1bq1rk1/p4ppp/1pnbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 0 9
+    arrows: [e3e4]
+    text: >-
+      Le pion e3 n’est pas obligé d’y rester. Bien préparé, il avance en e4, et menace d’aller en
+      e5.
+
+  - id: two-targets
+    type: chess-explanation
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 Fd6 5. Fg3 O-O 6. Fd3 c5 7. c3 Cc6 8. Cbd2 b6
+    fen: r1bq1rk1/p4ppp/1pnbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 0 9
+    look: [d6, f6]
+    text: >-
+      En e5, il attaquerait le fou d6 et le cavalier f6 en même temps : c’est une fourchette.
+
+  - id: push
+    type: chess-line
+    prompt: Préparez cette fourchette avec votre pion e.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 Fd6 5. Fg3 O-O 6. Fd3 c5 7. c3 Cc6 8. Cbd2 b6
+    fen: r1bq1rk1/p4ppp/1pnbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 0 9
+    goal: plan
+    hints:
+      - Il doit d’abord avancer d’une case.
+      - Le pion va en e4, soutenu par le cavalier et le fou.
+    moves:
+      - play: e3e4
+        mistakes:
+          - moves: [f3e5]
+            feedback: >-
+              Votre cavalier est bien placé, mais il occupe la case où votre pion voulait aller.
+        fallback: Le pion e avançait d’une case, avec la menace d’aller en e5.
+        reply: d6e7
+        after: Le fou d6 est parti. Avancez encore, et chassez le cavalier f6.
+      - play: e4e5
+        mistakes:
+          - moves: [e4d5]
+            feedback: Vous échangez les pions, et le cavalier f6 n’est plus menacé.
+          - moves: [f3e5]
+            feedback: Votre cavalier prend la place du pion, et le cavalier f6 peut rester.
+        fallback: Le pion pouvait avancer en e5 et attaquer le cavalier f6.
+    success: Vous gagnez de l’espace, et le cavalier doit quitter son roi.
+
+  - id: missed-fork
+    type: chess-line
+    prompt: Les Noirs n’ont pas vu la menace. Attaquez deux pièces avec un pion.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 Fd6 5. Fg3 O-O 6. Fd3 c5 7. c3 Cc6 8. Cbd2 b6 9. e4
+    # Fb7
+    fen: r2q1rk1/pb3ppp/1pnbpn2/2pp4/3PP3/2PB1NB1/PP1N1PPP/R2QK2R w KQ - 1 10
+    goal: plan
+    hints:
+      - Quelles pièces noires sont en d6 et en f6 ?
+      - Le pion avance en e5.
+    moves:
+      - play: e4e5
+        mistakes:
+          - moves: [e4d5, d4c5]
+            feedback: >-
+              Ce pion attaque une seule pièce, et un pion. En e5, il attaquait le fou et le
+              cavalier.
+          - moves: [g3d6]
+            feedback: C’est fort aussi, mais la fourchette était possible tout de suite.
+        fallback: En e5, le pion attaquait le fou d6 et le cavalier f6.
+        reply: d6e7
+        after: Le fou s’est sauvé. Prenez l’autre pièce.
+      - play: e5f6
+        fallback: Le cavalier était toujours attaqué en f6. Le pion pouvait le prendre.
+    success: Une seule des deux pièces pouvait se sauver.

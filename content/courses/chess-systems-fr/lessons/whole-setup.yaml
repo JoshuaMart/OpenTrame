@@ -1,0 +1,108 @@
+schema: 1
+id: whole-setup
+title: Toute la mise en place
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: knight-and-bishop
+    type: chess-explanation
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6
+    fen: rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4
+    arrows: [g1f3, f1d3]
+    text: Le fou f4 et le pion e3 sont en place. Il reste le cavalier en f3 et le fou en d3…
+
+  - id: pawn-then-knight
+    type: chess-explanation
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6
+    fen: rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4
+    arrows: [c2c3, b1d2]
+    text: … puis le pion en c3 et le cavalier en d2. En d2, ce cavalier ne bloque pas le pion c.
+
+  - id: build-it
+    type: chess-line
+    prompt: Sortez votre cavalier g1, sur une case d’où il surveille e5.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6
+    fen: rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4
+    goal: plan
+    hints:
+      - Un cavalier au bord a peu de cases.
+      - Il va en f3.
+    moves:
+      - play: g1f3
+        mistakes:
+          - moves: [g1e2]
+            feedback: En e2, il barre la route du fou f1 et ne surveille pas e5.
+          - moves: [g1h3]
+            feedback: Au bord, il a peu de cases. En f3, il surveille d4 et e5.
+        fallback: On commençait par le cavalier g1. En f3, il surveille d4 et e5.
+        reply: c7c5
+        after: Les Noirs attaquent d4. Soutenez-le avec un pion.
+      - play: c2c3
+        mistakes:
+          - moves: [d4c5]
+            feedback: >-
+              Vous échangez votre pion du centre, et le fou noir pourra reprendre. Soutenez plutôt
+              d4.
+        fallback: >-
+          Le pion c pouvait avancer en c3 : de là, il soutient d4.
+        reply: b8c6
+        after: Sortez le cavalier b1, sans le mettre au bord.
+      - play: b1d2
+        mistakes:
+          - moves: [b1a3]
+            feedback: Au bord, il a peu de cases. En d2, il soutient l’autre cavalier.
+          - moves: [f3d2]
+            feedback: C’est l’autre cavalier qui sort. Celui de f3 est déjà bien placé.
+        fallback: >-
+          On cherchait le cavalier b1. Votre pion occupe c3 : il va en d2.
+        reply: f8e7
+        after: Placez votre fou f1 sur la diagonale qui mène à h7.
+      - play: f1d3
+        mistakes:
+          - moves: [f1e2, f1b5]
+            feedback: >-
+              D’ici, votre fou ne voit pas h7. En d3, il vise cette case, près du futur abri du roi
+              noir.
+        fallback: >-
+          Le fou f1 va en d3 : de là, il voit h7.
+        reply: e8g8
+        after: Vos cavaliers et vos fous sont sortis. Mettez votre roi à l’abri.
+      - play: e1g1
+        fallback: La place était libre entre le roi et la tour h1. Vous pouviez roquer.
+    success: >-
+      Voilà la mise en place habituelle. Selon ce que jouent les Noirs, l’ordre change, et parfois
+      une case.
+
+  - id: open-the-file
+    type: chess-line
+    prompt: Les Noirs ont pris en d4. Reprenez en ouvrant la colonne e à vos tours.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 Fe7 5. Cbd2 O-O 6. Fd3 c5 7. c3 cxd4
+    fen: rnbq1rk1/pp2bppp/4pn2/3p4/3p1B2/2PBPN2/PP1N1PPP/R2QK2R w KQ - 0 8
+    goal: plan
+    hints:
+      - Deux pions et un cavalier peuvent reprendre.
+      - >-
+        Il faut que votre pion quitte la colonne e : prenez avec le pion e3.
+    moves:
+      - play: e3d4
+        mistakes:
+          - moves: [c3d4]
+            feedback: Vous reprenez bien le pion, mais la colonne e reste fermée.
+          - moves: [f3d4]
+            feedback: >-
+              Vous reprenez, mais vous n’avez plus de pion au centre, et la colonne e reste fermée.
+        fallback: Un pion noir est en d4. Votre pion e3 pouvait le prendre et ouvrir la colonne e.
+    success: Vos tours auront une colonne, et le pion c3 soutient toujours d4.
+
+  - id: who-guards-d4
+    type: chess-squares
+    prompt: Qui protège votre pion d4 ? Touchez toutes les pièces, pions compris.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 c5 5. c3 Cc6
+    fen: r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R w KQkq - 1 6
+    ask: defenders
+    square: d4
+    hint: Il y a deux pions, un cavalier, et une pièce plus loin sur la colonne d.
+    success: >-
+      Quatre défenseurs : les pions c3 et e3, le cavalier f3 et la dame. Ce centre est solide.

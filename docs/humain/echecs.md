@@ -22,10 +22,23 @@ Ceux qui savent déjà jouer passent la première étape avec le test rapide, ou
 | **Règles** | Déplacements, échec, mat et pat, roque, promotion | **Prêt** |
 | **Tactique** | Pièces en prise, mats simples, fourchettes, mat du couloir, clouages, enfilades | **Prêt** jusqu’à 800 |
 | **Finales** | Roi et pion contre roi | Les bases |
-| **Ouvertures** | Occuper le centre, protéger son roi | Les bases |
+| **Ouvertures** | Occuper le centre, protéger son roi, puis [deux ouvertures](#deux-ouvertures) | Les bases, et un cours à part |
 | **Stratégie** | Faire un plan. Utile plus tard | À écrire |
 
 Les leçons ne suffisent pas. Il faut aussi jouer de vraies parties et comprendre ses erreurs. **Proposé :** continuer à jouer sur Lichess ou Chess.com, et ajouter l’analyse de ses parties après la première version.
+
+## Deux ouvertures
+
+**Proposé.** Un deuxième cours, « Échecs : les systèmes », donne une ouverture pour chaque couleur. On joue presque toujours la même mise en place, et on apprend quoi en faire. Il s’adresse à ceux qui savent déjà jouer.
+
+| Étape | On apprend… | Leçons |
+|---|---|---|
+| **Avec les Blancs : le système de Londres** | Où va chaque pièce et dans quel ordre, garder le fou, installer un cavalier en e5, attaquer le roi, répondre aux Noirs, les pièges | 12 |
+| **Avec les Noirs : la Pirc et l’est-indienne** | La même mise en place contre e4 et contre d4, attaquer le centre en e5 ou en c5, les plans des deux côtés, les attaques des Blancs, les pièges | 14 |
+
+- **Des idées, pas de longues suites à apprendre.** Un exercice demande une idée, comme « Attaquez le pion d4 avec un pion ».
+- **Un autre bon coup n’est pas une faute.** L’application répond « Pas ce coup-là », et dit pourquoi on cherchait autre chose.
+- Un moteur d’échecs a vérifié les coups. **Aucun joueur n’a encore relu ces leçons**, écrites avec l’IA.
 
 ## Les exercices
 

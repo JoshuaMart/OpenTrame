@@ -1,0 +1,74 @@
+schema: 1
+id: knight-on-e5
+title: Le cavalier en e5
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: outpost
+    type: chess-explanation
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 c5 5. c3 Cc6 6. Cbd2 Fe7 7. Fd3 O-O
+    fen: r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2QK2R w KQ - 5 8
+    arrows: [f3e5]
+    look: [d4, f4]
+    text: >-
+      Votre pion d4 et votre fou f4 gardent la case e5. Un cavalier peut s’y installer, tout près du
+      roi noir.
+
+  - id: settle-in
+    type: chess-line
+    prompt: Installez un cavalier sur la case que gardent le pion d4 et le fou.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 c5 5. c3 Cc6 6. Cbd2 Fe7 7. Fd3 O-O
+    fen: r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2QK2R w KQ - 5 8
+    goal: plan
+    hints:
+      - Quelle case gardent-ils tous les deux ?
+      - Le cavalier f3 va en e5.
+    moves:
+      - play: f3e5
+        mistakes:
+          - moves: [e1g1, h2h3, h2h4]
+            feedback: C’est un bon coup aussi, mais on cherchait la case e5 pour votre cavalier.
+        fallback: >-
+          La case, c’est e5 : le pion d4 et le fou f4 la gardent.
+        reply: c6e5
+        after: Les Noirs échangent. Reprenez en chassant le cavalier f6.
+      - play: d4e5
+        mistakes:
+          - moves: [f4e5]
+            feedback: >-
+              Le cavalier f6 est attaqué, mais protégé : il peut rester. Un pion, lui, l’oblige à
+              partir.
+        fallback: Le cavalier noir est en e5. Le pion d4 le reprenait, puis attaquait f6.
+    success: Le cavalier f6 doit partir. C’était le meilleur gardien du roi noir.
+
+  - id: e5-guards
+    type: chess-squares
+    prompt: Qui protège votre cavalier e5 ? Touchez toutes les pièces, pions compris.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 c5 5. c3 Cc6 6. Cbd2 Fe7 7. Fd3 O-O 8. Ce5 Fd7
+    fen: r2q1rk1/pp1bbppp/2n1pn2/2ppN3/3P1B2/2PBP3/PP1N1PPP/R2QK2R w KQ - 7 9
+    ask: defenders
+    square: e5
+    hint: Il y a un pion et une pièce.
+    success: Le pion d4 et le fou f4. Si les Noirs prennent en e5, vous reprenez.
+
+  - id: pawn-instead
+    type: chess-line
+    prompt: >-
+      Reprenez le fou avec un pion : il gardera e5 à sa place.
+    # Après 1. d4 d5 2. Ff4 Cf6 3. e3 e6 4. Cf3 Fd6 5. Fd3 O-O 6. O-O Fxf4
+    fen: rnbq1rk1/ppp2ppp/4pn2/3p4/3P1b2/3BPN2/PPP2PPP/RN1Q1RK1 w - - 0 7
+    goal: plan
+    hints:
+      - Quel pion touche la case f4 ?
+      - Le pion e3 prend en f4.
+    moves:
+      - play: e3f4
+        fallback: Le fou noir est en f4. Votre pion e3 pouvait le reprendre.
+        reply: b7b6
+        after: Installez un cavalier sur la case gardée par d4 et f4.
+      - play: f3e5
+        fallback: Vos pions d4 et f4 gardent e5. Le cavalier f3 pouvait y aller.
+    success: >-
+      Le fou n’est plus là, mais l’idée reste la même : un cavalier en e5, bien soutenu.

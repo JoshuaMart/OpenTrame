@@ -1,0 +1,89 @@
+schema: 1
+id: against-g6
+title: Quand les Noirs jouent g6
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: a-wall
+    type: chess-explanation
+    # Après 1. d4 Cf6 2. Ff4 g6 3. e3 Fg7 4. Cf3 d6
+    fen: rnbqk2r/ppp1ppbp/3p1np1/8/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 0 5
+    look: [g6, h7]
+    text: >-
+      Avec un pion en g6, la diagonale de h7 est fermée. En d3, votre fou n’aurait presque rien à
+      viser.
+
+  - id: modest-bishop
+    type: chess-explanation
+    # Après 1. d4 Cf6 2. Ff4 g6 3. e3 Fg7 4. Cf3 d6
+    fen: rnbqk2r/ppp1ppbp/3p1np1/8/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 0 5
+    arrows: [f1e2]
+    text: Il va donc en e2, une case plus calme. Le pion c, lui, pourra avancer jusqu’en c4.
+
+  - id: calm-setup
+    type: chess-line
+    prompt: Sortez votre fou f1 d’une seule case.
+    # Après 1. d4 Cf6 2. Ff4 g6 3. e3 Fg7 4. Cf3 d6
+    fen: rnbqk2r/ppp1ppbp/3p1np1/8/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 0 5
+    goal: plan
+    hints:
+      - Il doit seulement laisser la place au roque.
+      - Il va en e2.
+    moves:
+      - play: f1e2
+        mistakes:
+          - moves: [f1d3, f1c4]
+            feedback: >-
+              C’est jouable, mais ici, on cherchait une case plus calme : e2.
+        fallback: >-
+          Le fou f1 allait en e2 : une case suffit pour pouvoir roquer.
+        reply: e8g8
+        after: Donnez une case de repli à votre fou f4, et gardez g4.
+      - play: h2h3
+        mistakes:
+          - moves: [h2h4]
+            feedback: Le fou aura la case h2, mais g4 reste libre pour les Noirs.
+          - moves: [e1g1]
+            feedback: Vous pouvez roquer, mais votre fou f4 n’a pas encore la case h2 pour reculer.
+        fallback: >-
+          Le pion h avançait d’une case : le fou aura h2, et g4 est gardée.
+        reply: b8d7
+        after: Mettez votre roi à l’abri.
+      - play: e1g1
+        fallback: >-
+          Le roi et la tour h1 étaient prêts : vous pouviez roquer.
+    success: Votre position est solide, et le fou f4 a toujours une case de repli.
+
+  - id: more-space
+    type: chess-line
+    prompt: >-
+      Prenez de l’espace : avancez votre pion c le plus loin possible.
+    # Après 1. d4 Cf6 2. Ff4 g6 3. e3 Fg7 4. Cf3 O-O 5. Fe2 d6 6. h3 Cbd7 7. O-O De8
+    fen: r1b1qrk1/pppnppbp/3p1np1/8/3P1B2/4PN1P/PPP1BPP1/RN1Q1RK1 w - - 3 8
+    goal: plan
+    hints:
+      - >-
+        Il n’a pas encore bougé : il peut faire deux pas.
+      - Il va en c4.
+    moves:
+      - play: c2c4
+        mistakes:
+          - moves: [c2c3]
+            feedback: >-
+              C’est solide, mais votre pion c pouvait faire un pas de plus et prendre de l’espace.
+        fallback: Le pion c pouvait avancer de deux cases, jusqu’en c4.
+        reply: e7e5
+        after: Le pion e5 attaque votre fou. Utilisez la case que vous aviez préparée.
+      - play: f4h2
+        mistakes:
+          - moves: [f4e5]
+            feedback: >-
+              Le pion d6 reprend : vous donnez un fou contre un pion.
+          - moves: [d4e5]
+            feedback: Les Noirs reprennent en e5, et votre fou est encore attaqué.
+          - moves: [f4g5]
+            feedback: Votre fou quitte sa diagonale, et les Noirs peuvent encore le chasser.
+        fallback: La case h2 était libre pour le fou, grâce au pion h3.
+    success: C’est pour ce moment-là que vous aviez joué le pion en h3.

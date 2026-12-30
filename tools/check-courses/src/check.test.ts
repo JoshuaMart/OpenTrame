@@ -8,8 +8,15 @@ import { startEngine } from './engine.ts'
 /* Each test breaks one thing in a real course, and expects exactly that error, at the right line. */
 const engine = startEngine()
 after(engine.stop)
+/* The engine gives the same answer every time for the same position: each one is analysed once for all the tests. */
+const known = new Map<string, ReturnType<typeof engine.analyse>>()
+const analyse: typeof engine.analyse = (fen, count) => {
+  const key = `${count} ${fen}`
+  if (!known.has(key)) known.set(key, engine.analyse(fen, count))
+  return known.get(key)!
+}
 const load = (id: string) => readCourse(join(import.meta.dirname, '../../../content/courses', id))
-const originals = { 'english-fr': await load('english-fr'), 'chess-fr': await load('chess-fr') }
+const originals = { 'english-fr': await load('english-fr'), 'chess-fr': await load('chess-fr'), 'chess-systems-fr': await load('chess-systems-fr') }
 
 type Edit = [from: string, to: string]
 interface Case {
@@ -71,10 +78,14 @@ const cases: Case[] = [
   { name: 'several mates', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['6k1/5ppp/8/8/8/8/r4PPP/4R1K1', '6k1/5ppp/8/8/8/3R4/r4PPP/4R1K1'], expect: /d’autres coups matent aussi : Td8#/ },
   { name: 'better move available', course: 'chess-fr', path: 'lessons/free-piece.yaml', edit: ['      - play: d1g4', '      - play: b3f7'], expect: /le moteur préfère Dxg4 à Fxf7\+/ },
   { name: 'missing reply', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['        reply: d8e8\n        after: La tour noire a dû quitter d8. En e8, personne ne la protège.\n', ''], expect: /il manque reply/ },
+  { name: 'plan played with a poor move', course: 'chess-systems-fr', path: 'lessons/black-traps.yaml', edit: ['      - play: d5e4\n', '      - play: a7a6\n'], expect: /a6 perd .* pions? par rapport à dxe4/, at: 'play: a7a6' },
+  { name: 'plan with an impossible move', course: 'chess-systems-fr', path: 'lessons/bishop-before-e3.yaml', edit: ['      - play: c1f4\n', '      - play: c1f4\n        also: [c1c5]\n'], expect: /c1c5 est un coup impossible/, at: 'also' },
+  { name: 'plan with two right moves before the end', course: 'chess-systems-fr', path: 'lessons/black-traps.yaml', edit: ['      - play: d6d5\n', '      - play: d6d5\n        also: [c7c5]\n'], expect: /also ne sert qu’au dernier coup/, at: 'also: [c7c5]' },
+  { name: 'board seen from an unknown side', course: 'chess-systems-fr', path: 'lessons/black-traps.yaml', edit: ['    view: b\n', '    view: black\n'], expect: /écrire w ou b/, at: 'view: black' },
 ]
 
 for (const [id, files] of Object.entries(originals))
-  test(`${id} has no error`, async () => assert.deepEqual((await checkAll(id, files, engine.analyse)).issues, []))
+  test(`${id} has no error`, async () => assert.deepEqual((await checkAll(id, files, analyse)).issues, []))
 
 for (const c of cases)
   test(c.name, async () => {
@@ -84,7 +95,7 @@ for (const c of cases)
       assert.ok(f.source.includes(from), `the lesson no longer contains: ${from}`)
       return { ...f, source: f.source.replace(from, to) }
     })
-    const { issues } = await checkAll(c.course, files, engine.analyse)
+    const { issues } = await checkAll(c.course, files, analyse)
     const found = issues.find((i) => i.level === 'error' && c.expect.test(i.message))
     assert.ok(found, `expected ${c.expect}, got ${JSON.stringify(issues, null, 1)}`)
     if (c.at) assert.equal(found.file, `${c.course}/${c.path}`)
@@ -98,13 +109,13 @@ test('a skill needs two exercises, but it is not an error', async () => {
   })
     .map((f) => (f.path === 'course.yaml' ? { ...f, source: f.source.replace('[past-and-now, still-true]', '[past-and-now]') } : f))
     .filter((f) => f.path !== 'lessons/still-true.yaml')
-  const { issues } = await checkAll('english-fr', files, engine.analyse)
+  const { issues } = await checkAll('english-fr', files, analyse)
   assert.deepEqual(issues.map((i) => [i.level, i.line]), [['warning', originals['english-fr'][0]!.source.split('\n').findIndex((l) => l.includes('id: present-perfect')) + 1]])
 })
 
 test('words that YAML usually changes stay words', async () => {
   const files = originals['english-fr'].map((f) => ({ ...f, source: f.source.replace('- text: saw\n', '- text: no\n') }))
-  const { lessons, issues } = await checkAll('english-fr', files, engine.analyse)
+  const { lessons, issues } = await checkAll('english-fr', files, analyse)
   assert.deepEqual(issues, [])
   const step = lessons.find((l) => l.lesson.id === 'finished-past')!.lesson.steps[1]!
   assert.ok(step.type === 'gap-choice' && step.options[0]!.text === 'no')
