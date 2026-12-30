@@ -1,8 +1,10 @@
 schema: 1
 id: chess-fr
+# « Échecs : les systèmes » était un cours à part dans la version 0.1.0.
+formerly: [chess-systems-fr]
 title: Échecs
 locale: fr
-description: Des premières règles à 800 Elo
+description: Des premières règles à 800 Elo, puis une ouverture par couleur
 goal: 800 Elo
 metric: rating
 rating:
@@ -28,6 +30,15 @@ stages:
   - id: finish-the-game
     title: Finir la partie
     text: Transformer un avantage en victoire
+  # Après l’objectif : une ouverture pour chaque couleur. Ces étapes supposent que l’on sait jouer.
+  - id: white-london
+    title: Avec les Blancs
+    text: Installer le système de Londres, puis savoir quoi en faire
+    beyond: true
+  - id: black-pirc-indian
+    title: Avec les Noirs
+    text: Jouer la Pirc et l’est-indienne avec la même mise en place, puis attaquer le centre
+    beyond: true
 
 themes:
   - id: rules
@@ -38,6 +49,14 @@ themes:
     title: Finales
   - id: openings
     title: Ouvertures
+  - id: london-plans
+    title: "Londres : mise en place et plans"
+  - id: london-games
+    title: "Londres : réponses et pièges"
+  - id: black-plans
+    title: "Pirc et est-indienne : mise en place et plans"
+  - id: black-games
+    title: "Pirc et est-indienne : dangers et pièges"
 
 # L’ordre des notions est l’ordre du parcours. L’ordre des leçons aussi.
 skills:
@@ -136,3 +155,67 @@ skills:
     stage: finish-the-game
     requires: [special-moves]
     lessons: [develop-your-pieces, castle-early]
+  - id: london-setup
+    title: Installer le système de Londres
+    theme: london-plans
+    stage: white-london
+    lessons: [bishop-before-e3, whole-setup]
+  - id: london-pieces
+    title: Le rôle du fou f4 et du cavalier e5
+    theme: london-plans
+    stage: white-london
+    requires: [london-setup]
+    lessons: [keep-the-bishop, knight-on-e5]
+  - id: london-attack
+    title: Attaquer avec le système de Londres
+    theme: london-plans
+    stage: white-london
+    requires: [london-pieces]
+    lessons: [attack-the-king, sacrifice-on-h7, push-e4]
+  - id: london-replies
+    title: Répondre aux Noirs
+    theme: london-games
+    stage: white-london
+    requires: [london-setup]
+    lessons: [queen-on-b6, bishop-on-f5, against-g6]
+  - id: london-traps
+    title: Pièges du système de Londres
+    theme: london-games
+    stage: white-london
+    requires: [london-replies]
+    lessons: [traps-to-set, traps-to-avoid]
+  - id: dark-setup
+    title: La mise en place des Noirs
+    theme: black-plans
+    stage: black-pirc-indian
+    lessons: [same-five-moves, pirc-or-kings-indian]
+  - id: pawn-breaks
+    title: Attaquer le centre en e5 ou en c5
+    theme: black-plans
+    stage: black-pirc-indian
+    requires: [dark-setup]
+    lessons: [push-e5, push-c5, which-break]
+  - id: pirc-plans
+    title: Les plans de la Pirc
+    theme: black-plans
+    stage: black-pirc-indian
+    requires: [pawn-breaks]
+    lessons: [pirc-centre, pirc-queenside]
+  - id: kings-indian-plans
+    title: Les plans de l’est-indienne
+    theme: black-plans
+    stage: black-pirc-indian
+    requires: [pawn-breaks]
+    lessons: [pawn-storm, win-back-the-pawn, against-the-london]
+  - id: white-attacks
+    title: Les plans blancs dangereux
+    theme: black-games
+    stage: black-pirc-indian
+    requires: [pawn-breaks]
+    lessons: [big-centre, attack-on-h, early-e5]
+  - id: black-traps
+    title: Pièges de la Pirc et de l’est-indienne
+    theme: black-games
+    stage: black-pirc-indian
+    requires: [dark-setup]
+    lessons: [black-traps]

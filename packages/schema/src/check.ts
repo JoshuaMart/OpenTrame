@@ -55,6 +55,7 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
   const course = parsed.data
   if (course) {
     if (course.id !== folder.split('/').at(-1)) issues.push(parsed.issue(['id'], 'l’identifiant doit être le nom du dossier'))
+    if (course.formerly.includes(course.id)) issues.push(parsed.issue(['formerly'], 'un cours ne peut pas se remplacer lui-même'))
     course.themes.forEach((t, i) => {
       if (course.themes.findIndex((other) => other.id === t.id) !== i) issues.push(parsed.issue(['themes', i, 'id'], 'cet identifiant existe déjà'))
       if (!course.skills.some((s) => s.theme === t.id)) issues.push(parsed.issue(['themes', i], 'aucune notion dans ce thème', 'warning'))
@@ -68,6 +69,7 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
     stages?.forEach((id, i) => {
       if (stages.indexOf(id) !== i) issues.push(parsed.issue(['stages', i, 'id'], 'cet identifiant existe déjà'))
       if (!course.skills.some((s) => s.stage === id)) issues.push(parsed.issue(['stages', i], 'aucune notion dans cette étape'))
+      if (i > 0 && course.stages![i - 1]!.beyond && !course.stages![i]!.beyond) issues.push(parsed.issue(['stages', i], 'une étape avec beyond vient après toutes les autres'))
     })
     const all = course.skills.flatMap((s) => [...s.lessons, ...s.practice])
     let before = 0

@@ -33,11 +33,14 @@ function verdictOf(answers: readonly PlacementAnswer[], skillId: string): Verdic
 /**
  * Next question, or null at the end. After a success it goes further in the course, after a mistake it comes back.
  * Every skill is tested if there is room: nothing is deduced from another skill.
+ * The stages beyond the goal are left out: ten questions are for the way to the goal.
  * `only`: a single skill, for « Je connais déjà ».
  */
 export function nextQuestion(content: CourseContent, answers: readonly PlacementAnswer[], only?: string): Question | null {
   if (answers.length >= MAX_QUESTIONS) return null
-  const skills = content.course.skills.map((s) => s.id).filter((id) => (only ? id === only : true) && canAssess(content, id))
+  const { skills: all, stages } = content.course
+  const beyond = new Set(stages?.filter((s) => s.beyond).map((s) => s.id))
+  const skills = all.filter((s) => (only ? s.id === only : !beyond.has(s.stage ?? '')) && canAssess(content, s.id)).map((s) => s.id)
   const verdicts = skills.map((id) => verdictOf(answers, id))
   let at = verdicts.indexOf('started')
   if (at < 0) {

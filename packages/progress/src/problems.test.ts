@@ -1,7 +1,7 @@
 import type { Course, Lesson, Problem } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { courseProgress, nextProblem, nextSession, openProblems, placementResult, problemLevel, readBackup, returningProblems, SERIES, stagesOf, stuckSkills, writeBackup, type Attempt, type CourseContent, type Series } from './index.ts'
+import { courseProgress, moveCourses, movedCourses, nextProblem, nextQuestion, nextSession, openProblems, placementResult, problemLevel, readBackup, returningProblems, SERIES, stagesOf, stuckSkills, writeBackup, type Attempt, type CourseContent, type PlacementAnswer, type Series } from './index.ts'
 
 const skills = ['a', 'b', 'c']
 const problems = skills.flatMap((skill) => Array.from({ length: 30 }, (_, i): Problem => ({ id: `${skill}${i}`, skill, fen: 'x', moves: ['x'], goal: 'mate', difficulty: 300 + i * 25 })))
@@ -105,4 +105,32 @@ test('a backup keeps the problems, and the first version can still be read', () 
   const text = writeBackup(all, profile)
   assert.deepEqual(readBackup(text)!.attempts, all)
   assert.equal(readBackup(JSON.stringify({ ...JSON.parse(text), version: 1, attempts: [all[0]] }))!.attempts.length, 1)
+})
+
+test('the quick test leaves out the stages beyond the goal, but « Je connais déjà » does not', () => {
+  const two = (id: string) => ({ id: `l-${id}`, title: id, steps: ['1', '2'].map((n) => ({ id: n, type: 'gap-choice' })) })
+  const beyond = { ...content, lessons: ['a', 'b', 'c'].map(two), course: { ...content.course, stages: [{ id: 's1' }, { id: 's2', beyond: true }] } } as unknown as CourseContent
+  const asked = (only?: string) => {
+    const answers: PlacementAnswer[] = []
+    for (let q = nextQuestion(beyond, answers, only); q; q = nextQuestion(beyond, answers, only)) answers.push({ ...q, correct: true })
+    return { skills: [...new Set(answers.map((a) => a.skillId))], start: placementResult(beyond, answers).start }
+  }
+  assert.deepEqual(asked(), { skills: ['a'], start: 'b' })
+  assert.deepEqual(asked('b').skills, ['b'])
+})
+
+test('the progress of a course that became a part of another one is kept', () => {
+  const moved = movedCourses([{ id: 'c', formerly: ['old'] }, { id: 'other', formerly: [] }])
+  const answer = (id: string, courseId: string) => ({ id, courseId, skillId: 's', lessonId: 'l', stepId: '1', answer: 'x', correct: true, assisted: false, retry: false, source: 'lesson', at: '2026-12-30T10:00:00+01:00' }) as Attempt
+  const saved = {
+    attempts: [answer('1', 'old'), answer('2', 'c'), answer('3', 'other')],
+    profile: { followed: ['old', 'other', 'c'], active: 'old', starts: { c: 'kept', old: 'lost' }, chapter: { old: 'chosen' }, focus: { old: ['x'], c: ['y', 'x'] }, ratings: [], sounds: true, coachOffered: false },
+  }
+  const now = moveCourses(saved, moved)
+  assert.deepEqual(now.attempts.map((a) => [a.id, a.courseId]), [['1', 'c'], ['2', 'c'], ['3', 'other']])
+  assert.deepEqual(now.profile, { ...saved.profile, followed: ['c', 'other'], active: 'c', starts: { c: 'kept' }, chapter: { c: 'chosen' }, focus: { c: ['x', 'y'] } })
+  assert.deepEqual(moveCourses(now, moved), now, 'nothing changes the second time')
+  /* A file saved by the old version. */
+  const { attempts, profile } = moveCourses(readBackup(writeBackup(saved.attempts, saved.profile))!, moved)
+  assert.deepEqual({ attempts, profile }, now)
 })

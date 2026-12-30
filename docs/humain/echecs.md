@@ -2,7 +2,7 @@
 
 **Objectif de départ :** passer de 500 à 1 800 Elo. C’est ambitieux, sans doute sur plusieurs années.
 
-**Décidé :** le cours commence à 0, avec les règles, et va jusqu’à 800. **Proposé :** viser ensuite 1 000. Le cours ne promet pas un Elo : c’est un repère.
+**Décidé :** le cours commence à 0, avec les règles, et va jusqu’à 800. Deux étapes d’[ouvertures](#deux-ouvertures) viennent après. **Proposé :** viser ensuite 1 000. Le cours ne promet pas un Elo : c’est un repère.
 
 ## Le parcours
 
@@ -12,6 +12,8 @@
 | **Ne plus rien donner** | Voir ce qui est attaqué avant de jouer | 10 |
 | **Gagner du matériel** | Attaquer deux choses à la fois | 7 |
 | **Finir la partie** | Transformer un avantage en victoire | 8 |
+| **Avec les Blancs** | Jouer le système de Londres, et savoir quoi faire ensuite | 12 |
+| **Avec les Noirs** | Jouer la Pirc et l’est-indienne, et attaquer le centre | 14 |
 
 Ceux qui savent déjà jouer passent la première étape avec le test rapide, ou choisissent leur épisode. **Aucun joueur n’a encore relu ces leçons**, écrites avec l’IA.
 
@@ -22,14 +24,16 @@ Ceux qui savent déjà jouer passent la première étape avec le test rapide, ou
 | **Règles** | Déplacements, échec, mat et pat, roque, promotion | **Prêt** |
 | **Tactique** | Pièces en prise, mats simples, fourchettes, mat du couloir, clouages, enfilades | **Prêt** jusqu’à 800 |
 | **Finales** | Roi et pion contre roi | Les bases |
-| **Ouvertures** | Occuper le centre, protéger son roi, puis [deux ouvertures](#deux-ouvertures) | Les bases, et un cours à part |
+| **Ouvertures** | Occuper le centre, protéger son roi, puis [deux ouvertures](#deux-ouvertures) | **Prêt** : les bases, et une ouverture par couleur |
 | **Stratégie** | Faire un plan. Utile plus tard | À écrire |
 
 Les leçons ne suffisent pas. Il faut aussi jouer de vraies parties et comprendre ses erreurs. **Proposé :** continuer à jouer sur Lichess ou Chess.com, et ajouter l’analyse de ses parties après la première version.
 
 ## Deux ouvertures
 
-**Proposé.** Un deuxième cours, « Échecs : les systèmes », donne une ouverture pour chaque couleur. On joue presque toujours la même mise en place, et on apprend quoi en faire. Il s’adresse à ceux qui savent déjà jouer.
+**Demandé par le mainteneur, détail proposé.** Les deux dernières étapes du cours donnent une ouverture pour chaque couleur. On joue presque toujours la même mise en place, et on apprend quoi en faire.
+
+Elles s’adressent à ceux qui savent déjà jouer, mais rien n’est bloqué : on peut choisir un de leurs épisodes dès le départ. Le test rapide ne pose pas de question sur elles, et l’objectif de 800 Elo ne les concerne pas.
 
 | Étape | On apprend… | Leçons |
 |---|---|---|

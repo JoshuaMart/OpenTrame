@@ -16,7 +16,7 @@ const analyse: typeof engine.analyse = (fen, count) => {
   return known.get(key)!
 }
 const load = (id: string) => readCourse(join(import.meta.dirname, '../../../content/courses', id))
-const originals = { 'english-fr': await load('english-fr'), 'chess-fr': await load('chess-fr'), 'chess-systems-fr': await load('chess-systems-fr') }
+const originals = { 'english-fr': await load('english-fr'), 'chess-fr': await load('chess-fr') }
 
 type Edit = [from: string, to: string]
 interface Case {
@@ -78,10 +78,12 @@ const cases: Case[] = [
   { name: 'several mates', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['6k1/5ppp/8/8/8/8/r4PPP/4R1K1', '6k1/5ppp/8/8/8/3R4/r4PPP/4R1K1'], expect: /d’autres coups matent aussi : Td8#/ },
   { name: 'better move available', course: 'chess-fr', path: 'lessons/free-piece.yaml', edit: ['      - play: d1g4', '      - play: b3f7'], expect: /le moteur préfère Dxg4 à Fxf7\+/ },
   { name: 'missing reply', course: 'chess-fr', path: 'lessons/back-rank.yaml', edit: ['        reply: d8e8\n        after: La tour noire a dû quitter d8. En e8, personne ne la protège.\n', ''], expect: /il manque reply/ },
-  { name: 'plan played with a poor move', course: 'chess-systems-fr', path: 'lessons/black-traps.yaml', edit: ['      - play: d5e4\n', '      - play: a7a6\n'], expect: /a6 perd .* pions? par rapport à dxe4/, at: 'play: a7a6' },
-  { name: 'plan with an impossible move', course: 'chess-systems-fr', path: 'lessons/bishop-before-e3.yaml', edit: ['      - play: c1f4\n', '      - play: c1f4\n        also: [c1c5]\n'], expect: /c1c5 est un coup impossible/, at: 'also' },
-  { name: 'plan with two right moves before the end', course: 'chess-systems-fr', path: 'lessons/black-traps.yaml', edit: ['      - play: d6d5\n', '      - play: d6d5\n        also: [c7c5]\n'], expect: /also ne sert qu’au dernier coup/, at: 'also: [c7c5]' },
-  { name: 'board seen from an unknown side', course: 'chess-systems-fr', path: 'lessons/black-traps.yaml', edit: ['    view: b\n', '    view: black\n'], expect: /écrire w ou b/, at: 'view: black' },
+  { name: 'plan played with a poor move', course: 'chess-fr', path: 'lessons/black-traps.yaml', edit: ['      - play: d5e4\n', '      - play: a7a6\n'], expect: /a6 perd .* pions? par rapport à dxe4/, at: 'play: a7a6' },
+  { name: 'plan with an impossible move', course: 'chess-fr', path: 'lessons/bishop-before-e3.yaml', edit: ['      - play: c1f4\n', '      - play: c1f4\n        also: [c1c5]\n'], expect: /c1c5 est un coup impossible/, at: 'also' },
+  { name: 'plan with two right moves before the end', course: 'chess-fr', path: 'lessons/black-traps.yaml', edit: ['      - play: d6d5\n', '      - play: d6d5\n        also: [c7c5]\n'], expect: /also ne sert qu’au dernier coup/, at: 'also: [c7c5]' },
+  { name: 'stage of the goal after one beyond it', course: 'chess-fr', path: 'course.yaml', edit: ['puis attaquer le centre\n    beyond: true\n', 'puis attaquer le centre\n'], expect: /une étape avec beyond vient après toutes les autres/, at: 'id: black-pirc-indian' },
+  { name: 'course that replaces itself', course: 'chess-fr', path: 'course.yaml', edit: ['formerly: [chess-systems-fr]', 'formerly: [chess-fr]'], expect: /un cours ne peut pas se remplacer lui-même/, at: 'formerly' },
+  { name: 'board seen from an unknown side', course: 'chess-fr', path: 'lessons/black-traps.yaml', edit: ['    view: b\n', '    view: black\n'], expect: /écrire w ou b/, at: 'view: black' },
 ]
 
 for (const [id, files] of Object.entries(originals))

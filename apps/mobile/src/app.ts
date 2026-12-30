@@ -1,5 +1,5 @@
 import {
-  addRating, dayOf, localIso, mergeBackup, nextSession, readBackup, writeBackup,
+  addRating, dayOf, localIso, mergeBackup, moveCourses, movedCourses, nextSession, readBackup, writeBackup,
   type Activity, type Attempt, type Choices, type CourseContent, type Profile, type Rating,
 } from '@opentrame/progress'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
@@ -9,6 +9,8 @@ import { NEW_PROFILE, openStorage, type Storage } from './storage.ts'
 
 export { courses }
 export const REPOSITORY = 'https://github.com/JoshuaMart/OpenTrame'
+/** Applied each time something is read: the saved answers keep the course they were given in. */
+const moved = movedCourses(courses.map((c) => c.course))
 export const contentOf = (id: string) => courses.find((c) => c.course.id === id)
 
 /* The address keeps the screen, so the back button of Android works. */
@@ -96,7 +98,7 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
     void (async () => {
       try {
         const opened = await openStorage()
-        const saved = await opened.load()
+        const saved = moveCourses(await opened.load(), moved)
         setAttempts(saved.attempts)
         setProfile(saved.profile)
         setStorage(opened)
@@ -183,7 +185,7 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
     restore: async (text) => {
       const file = readBackup(text)
       if (!file) return null
-      const merged = mergeBackup({ attempts, profile }, file)
+      const merged = mergeBackup({ attempts, profile }, moveCourses(file, moved))
       await storage.addAttempts(merged.added)
       await storage.saveProfile(merged.profile)
       setAttempts([...attempts, ...merged.added])

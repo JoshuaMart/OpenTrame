@@ -5,8 +5,6 @@ import { CourseCards, Title, usePlace } from './screens.tsx'
 import { byStory, introOf, mistakeOf, pitchOf, tourOf } from './staging.ts'
 
 const list = courses.toSorted(byStory)
-/** The tour is for someone new. A course for those who already know the subject is only in the list that follows. */
-const shown = list.some(tourOf) ? list.filter(tourOf) : list
 
 interface Slide {
   title: string
@@ -87,19 +85,19 @@ function known(): Slide {
 
 const SLIDES: Slide[] = [
   {
-    title: `Apprenez ${new Intl.ListFormat('fr').format(shown.map((c) => pitchOf(c).subject))}`,
+    title: `Apprenez ${new Intl.ListFormat('fr').format(list.map((c) => pitchOf(c).subject))}`,
     text: 'OpenTrame est une application gratuite, avec des leçons courtes à faire quand vous voulez. Il n’y a ni compte à créer, ni publicité.',
     place: null,
     picture: (
       <div className="duo">
-        {shown.slice(0, 2).map((c) => {
+        {list.slice(0, 2).map((c) => {
           const { place, look } = introOf(c)
           return <div key={c.course.id}><Stage place={place} look={look} mood="grin" /><b>{c.course.title}</b></div>
         })}
       </div>
     ),
   },
-  ...shown.flatMap(example),
+  ...list.flatMap(example),
   ...mistake(),
   known(),
 ]

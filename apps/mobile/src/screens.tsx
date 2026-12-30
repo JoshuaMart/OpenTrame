@@ -248,6 +248,7 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
   const at = all.findIndex((c) => c.chapter.id === chapter.id)
   const after = mixed ? [...all.slice(at + 1), ...all.slice(0, at)].find((c) => c.next) : undefined
   const about = (level: Chapter['level']) => course.stages?.find((s) => s.id === level)?.text ?? (level && LEVEL_NAMES[level as Level])
+  const beyond = course.stages?.filter((s) => s.beyond) ?? []
   const levels = stages.flatMap((s) => (s.level && !course.stages ? [{ level: s.level, ...missing(content, s.level) }] : []))
   return (
     <main className="page home" key={course.id}>
@@ -347,7 +348,10 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
               <ul>{levels.map((l) => <li key={l.level}>{l.level} : {plural(l.ready, 'notion prête', 'notions prêtes')} sur {l.total}</li>)}</ul>
             </>
           ) : (
-            <p>Les étapes suivent l’ordre du cours. L’objectif de {course.goal} est un repère : finir le cours ne garantit pas de l’atteindre. Il faut aussi jouer de vraies parties.</p>
+            <>
+              <p>Les étapes suivent l’ordre du cours. L’objectif de {course.goal} est un repère : finir le cours ne garantit pas de l’atteindre. Il faut aussi jouer de vraies parties.</p>
+              {beyond.length > 0 && <p>{beyond.length > 1 ? 'Ces étapes viennent après l’objectif' : 'Cette étape vient après l’objectif'}{'\u00a0'}: {beyond.map((s) => `«\u00a0${s.title}\u00a0»`).join(', ')}. Vous pouvez les commencer quand vous voulez, si vous savez déjà jouer.</p>}
+            </>
           )}
         </details>
       )}

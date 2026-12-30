@@ -7,8 +7,8 @@ import type { Look, Place } from '@opentrame/ui'
 export interface Story {
   /** For someone who does not know the app yet. `gain` follows « apprendre à ». */
   pitch: { subject: string; gain: string; level: string }
-  /** The course in one screen, before any choice. Its picture is a real exercise. Without one, the tour leaves the course out: it is not for a beginner. */
-  tour?: { title: string; text: string; lesson: string; step: string }
+  /** The course in one screen, before any choice. Its picture is a real exercise. */
+  tour: { title: string; text: string; lesson: string; step: string }
   /** A wrong reply worth showing, with its explanation. */
   mistake?: { lesson: string; step: string; reply: string }
   /** First words of the course, and who the learner is. */
@@ -661,15 +661,6 @@ const english: Story = {
   puzzled: ['Sorry, what was that?', 'Hm? Could you say that again?', 'Sorry, I didn’t catch that.'],
 }
 
-/** The people of the chess club, the same in every chess course. */
-const club: Record<string, Look> = {
-  Marcel: { skin: 1, hair: 'bald', colour: 'grey', shirt: VIOLET },
-  Nino: { skin: 2, hair: 'curly', colour: 'black', shirt: CORAL },
-  Rosa: { skin: 0, hair: 'bun', colour: 'grey', shirt: GREEN, glasses: true },
-  Idris: { skin: 4, hair: 'short', colour: 'black', shirt: YELLOW, beard: true },
-  Hana: { skin: 1, hair: 'bob', colour: 'black', shirt: BLUE },
-}
-
 const chess: Story = {
   pitch: { subject: 'les échecs', gain: 'jouer une partie, gagner des pièces et mater', level: 'Pour débuter ou reprendre' },
   tour: {
@@ -681,7 +672,13 @@ const chess: Story = {
   intro: { place: 'club', who: 'Marcel', line: 'La place est libre. Vous jouez ?', text: 'Vous poussez la porte du club d’échecs. Nino joue trop vite, Rosa n’abandonne jamais, et Marcel vous attend devant l’échiquier.' },
   cheers: ['Bienvenue ! On va commencer tranquillement.', 'Vous avez déjà joué, ça se voit.', 'Je vais devoir me méfier de vous.'],
   ends: ['Elle était dure, celle-là. On la reprendra.', 'Pas mal du tout. On en refait une ?', 'Bien joué !'],
-  cast: club,
+  cast: {
+    Marcel: { skin: 1, hair: 'bald', colour: 'grey', shirt: VIOLET },
+    Nino: { skin: 2, hair: 'curly', colour: 'black', shirt: CORAL },
+    Rosa: { skin: 0, hair: 'bun', colour: 'grey', shirt: GREEN, glasses: true },
+    Idris: { skin: 4, hair: 'short', colour: 'black', shirt: YELLOW, beard: true },
+    Hana: { skin: 1, hair: 'bob', colour: 'black', shirt: BLUE },
+  },
   episodes: {
     'piece-moves': { title: 'Le vieux plateau', place: 'club', who: 'Marcel', line: 'Asseyez-vous. On commence par la tour.', text: 'Marcel sort un vieux plateau du placard. Chaque pièce a sa façon d’avancer, et il a tout son temps.' },
     'check-and-mate': { title: 'Le premier « échec »', place: 'club', who: 'Rosa', line: 'Échec ! Alors, vous faites quoi ?', text: 'Rosa vous annonce « échec », et vous ne savez pas quoi répondre. Elle va vous l’apprendre.' },
@@ -699,21 +696,7 @@ const chess: Story = {
     forks: { title: 'Le cavalier d’Idris', place: 'club', who: 'Idris', line: 'Regardez bien mon cavalier.', text: 'Le cavalier d’Idris attaque toujours deux pièces à la fois, et vous ne pouvez en sauver qu’une. Apprenez à lui rendre la pareille.' },
     'back-rank-mate': { title: 'Le roi bien au chaud', place: 'club', who: 'Hana', line: 'Mon roi est bien, là, derrière ses pions.', text: 'Hana a bien rangé son roi derrière ses pions. Elle n’a pas vu qu’il ne pouvait plus en sortir.' },
     pins: { title: 'L’arme de Marcel', place: 'club', who: 'Marcel', line: 'Votre cavalier ? Il ne bougera plus.', text: 'Contre Marcel, vos pièces restent bloquées sur place, et ce n’est pas un hasard. Il va vous montrer comment il fait.' },
-  },
-  scenes: {},
-  next: {},
-  reactions: {},
-  puzzled: ['Hm…'],
-}
-
-const chessSystems: Story = {
-  pitch: { subject: 'les ouvertures', gain: 'bien commencer vos parties, avec les deux couleurs', level: 'Si vous savez déjà jouer' },
-  intro: { place: 'club', who: 'Idris', line: 'Une ouverture par couleur, et le tour est joué.', text: 'Le tournoi du club approche. Idris vous propose de toujours commencer de la même façon, pour savoir quoi faire ensuite.' },
-  cheers: ['On va tout reprendre, coup par coup.', 'Vous avez déjà de bonnes idées.', 'Le tournoi s’annonce bien !'],
-  ends: ['Elle était dure, celle-là. On la reprendra.', 'Pas mal du tout. On en refait une ?', 'Bien joué !'],
-  cast: club,
-  episodes: {
-    'london-setup': { title: 'Toujours le même début', place: 'club', who: 'Idris', line: 'Le fou d’abord. Le pion ensuite.', text: 'Idris commence toutes ses parties de la même façon. Il vous montre où va chaque pièce, et dans quel ordre.' },
+    'london-setup': { title: 'Toujours le même début', place: 'club', who: 'Idris', line: 'Le fou d’abord. Le pion ensuite.', text: 'Le tournoi du club approche. Idris commence toujours de la même façon : il vous montre où va chaque pièce, et dans quel ordre.' },
     'london-pieces': { title: 'Le fou d’Idris', place: 'club', who: 'Idris', line: 'Ce fou-là, j’y tiens.', text: 'Deux pièces font presque tout le travail : un fou que l’on garde, et un cavalier que l’on installe au centre.' },
     'london-attack': { title: 'Nino se croit à l’abri', place: 'club', who: 'Nino', line: 'Mon roi ? Il est très bien là.', text: 'Le roi de Nino a roqué, et tout a l’air calme. Vos pièces regardent déjà toutes du même côté.' },
     'london-replies': { title: 'Hana a une réponse', place: 'club', who: 'Hana', line: 'Encore Londres ? Je m’y attendais.', text: 'Hana connaît votre début par cœur. Elle a trois façons de vous gêner : à vous de trouver la réponse.' },
@@ -731,4 +714,4 @@ const chessSystems: Story = {
   puzzled: ['Hm…'],
 }
 
-export const STORIES: Record<string, Story> = { 'english-fr': english, 'chess-fr': chess, 'chess-systems-fr': chessSystems }
+export const STORIES: Record<string, Story> = { 'english-fr': english, 'chess-fr': chess }

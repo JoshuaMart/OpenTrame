@@ -75,7 +75,7 @@ Exemple complet : `content/courses/chess-fr/lessons/back-rank.yaml`.
 
 ## Plans
 
-**Proposé** (P87). Exemple à copier : `content/courses/chess-systems-fr/lessons/pirc-queenside.yaml`.
+**Proposé** (P87). Exemple à copier : `content/courses/chess-fr/lessons/pirc-queenside.yaml`.
 
 Dans une ouverture, plusieurs coups se valent : ni `material` ni `safe` ne convient. `goal: plan` demande **une idée précise**, et la consigne la dit : « Attaquez le pion d4 avec un pion. »
 

@@ -10,7 +10,7 @@
    - aux échecs, on cherche le bon coup ;
    - une erreur est expliquée, avec l’exemple de Tom et du chien ;
    - la même personne, contente cette fois, et ce qui est acquis, à confirmer ou à voir.
-2. **Choisir un cours.** Une bannière horizontale par cours. Les deux premières sont visibles ensemble sans faire défiler, et le haut de la troisième dépasse. Chacune dit à quoi sert le cours et à qui il s’adresse. Un cours pour ceux qui savent déjà, comme « Échecs : les systèmes », est dans cette liste mais pas dans la présentation.
+2. **Choisir un cours.** Une bannière horizontale par cours. Les deux sont visibles ensemble, sans faire défiler. Chacune dit à quoi sert le cours et à qui il s’adresse.
 3. **Choisir son point de départ** (voir ci-dessous). L’écran dit ce que l’on va apprendre, en combien d’épisodes et de leçons.
 4. **Faire une première leçon.** Elle s’ouvre tout de suite.
 

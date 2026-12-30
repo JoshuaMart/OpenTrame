@@ -46,7 +46,7 @@ pnpm run app:dev
 **Décidé.** On apprend en vivant une histoire. C’est ce qui donne envie de revenir : on veut connaître la suite.
 
 - **En anglais,** vous êtes Camille Martin. Emma, Ben, Grace et d’autres vous parlent, dans dix-neuf épisodes.
-- **Aux échecs,** vous entrez dans un club. Chaque habitué a son point fort ou son point faible. Vous le retrouvez dans le cours sur les systèmes, avant un tournoi.
+- **Aux échecs,** vous entrez dans un club. Chaque habitué a son point fort ou son point faible. Les deux dernières étapes préparent un tournoi.
 - **Une erreur a une conséquence.** Si vous dites *I’m a dog* au lieu de *I have a dog*, le voisin s’étonne. L’explication en français suit toujours.
 - **À la fin d’un dialogue,** une phrase annonce la suite. Rien n’est perdu si l’on revient dans un mois.
 
@@ -121,8 +121,7 @@ Les thèmes prioritaires, qui changent l’ordre du parcours, sont dans les Rég
 | Cours | Étapes |
 |---|---|
 | Anglais | A1 (9 épisodes), A2 (9 épisodes), B1 (1 épisode, en construction) |
-| Échecs | Première partie (3 épisodes), Ne plus rien donner (5), Gagner du matériel (4), Finir la partie (4) |
-| Échecs : les systèmes | Avec les Blancs (5 épisodes), Avec les Noirs (6) |
+| Échecs | Première partie (3 épisodes), Ne plus rien donner (5), Gagner du matériel (4), Finir la partie (4), puis deux étapes d’ouvertures : Avec les Blancs (5), Avec les Noirs (6) |
 
 - **Chaque leçon d’anglais affiche son niveau.** Les épisodes vont du plus facile au plus difficile.
 - **Un épisode se termine par une révision** qui mélange ses notions. Le dernier d’un niveau se termine par la révision de tout le niveau, dix questions au plus.

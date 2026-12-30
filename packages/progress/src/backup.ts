@@ -71,3 +71,31 @@ export function mergeBackup(
     },
   }
 }
+
+/** Courses that became a part of another one, with their new course. */
+export const movedCourses = (courses: readonly { id: string; formerly: readonly string[] }[]): ReadonlyMap<string, string> =>
+  new Map(courses.flatMap((c) => c.formerly.map((old) => [old, c.id] as const)))
+
+/** The same progress, with the courses of today. What was chosen in the course that stays comes first. */
+export function moveCourses<T extends { attempts: Attempt[]; profile: Profile }>(saved: T, moved: ReadonlyMap<string, string>): T {
+  const now = (id: string) => moved.get(id) ?? id
+  const p = saved.profile
+  /* The old courses are read first, so that the one that stays replaces them. */
+  const choices = <V>(all: Record<string, V>): Record<string, V> =>
+    Object.fromEntries(Object.entries(all).toSorted(([a], [b]) => Number(moved.has(b)) - Number(moved.has(a))).map(([id, v]) => [now(id), v]))
+  const focus: Record<string, string[]> = {}
+  for (const [id, themes] of Object.entries(p.focus)) focus[now(id)] = [...new Set([...(focus[now(id)] ?? []), ...themes])]
+  return {
+    ...saved,
+    attempts: saved.attempts.map((a) => (moved.has(a.courseId) ? { ...a, courseId: now(a.courseId) } : a)),
+    profile: {
+      ...p,
+      followed: [...new Set(p.followed.map(now))],
+      active: p.active && now(p.active),
+      starts: choices(p.starts),
+      chapter: choices(p.chapter),
+      focus,
+      ratings: p.ratings.map((r) => (moved.has(r.courseId) ? { ...r, courseId: now(r.courseId) } : r)),
+    },
+  }
+}

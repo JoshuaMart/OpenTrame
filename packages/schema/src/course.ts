@@ -39,6 +39,8 @@ const courseBase = {
   title: text,
   /** Language of the interface and explanations. */
   locale: z.string().regex(/^[a-z]{2}$/, 'écrire un code de langue, comme fr'),
+  /** Published courses that are now a part of this one. Their answers count here. */
+  formerly: z.array(id).default([]),
   /** Language being learnt, for pronunciation and screen readers. */
   targetLanguage: z.string().regex(/^[a-z]{2}$/, 'écrire un code de langue, comme en').optional(),
   description: text,
@@ -47,8 +49,11 @@ const courseBase = {
   themes: z.array(z.strictObject({ id, title: text, /** One of `groups`. */ group: id.optional() })).min(1),
   /** Themes that go together, such as grammar: shown under one title, and trained all at once. */
   groups: z.array(z.strictObject({ id, title: text })).min(1).optional(),
-  /** For a subject without a scale such as A1 to B2. In order. `text` says what one can do at the end. */
-  stages: z.array(z.strictObject({ id, title: text, text })).min(2).optional(),
+  /**
+   * For a subject without a scale such as A1 to B2. In order. `text` says what one can do at the end.
+   * `beyond`: after the goal of the course. The quick test leaves it out.
+   */
+  stages: z.array(z.strictObject({ id, title: text, text, beyond: flag.default(false) })).min(2).optional(),
   /** The order is the order of the course. */
   skills: z.array(skill).min(1),
 }
