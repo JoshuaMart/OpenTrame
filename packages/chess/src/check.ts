@@ -64,7 +64,7 @@ function open(fen: string): Chess | string {
 }
 
 /** Every legal move that applies a rule. `safe` has no rule: the engine decides. */
-export function movesFor(game: Chess, goal: Exclude<Line['goal'], 'mate' | 'material' | 'safe'>): string[] {
+export function movesFor(game: Chess, goal: Exclude<Line['goal'], 'mate' | 'material' | 'safe' | 'plan'>): string[] {
   return game
     .moves({ verbose: true })
     .filter((m) => {
@@ -80,6 +80,30 @@ export function movesFor(game: Chess, goal: Exclude<Line['goal'], 'mate' | 'mate
 /** A safe move is close to the best one. Between the two limits, nobody could say if it is right. */
 const SAFE = 80
 
+/** Beyond five points, more or less changes nothing: the game is won, or lost. */
+const capped = (all: Candidate[]) => all.map((c) => ({ ...c, score: Math.max(-500, Math.min(500, c.score)) }))
+
+/** The move of a plan must be sound. That the prompt leaves no other choice is for the reviewer: no engine reads a sentence. */
+async function checkPlan(move: Line['moves'][number], fen: string, legal: ReadonlySet<string>, path: (string | number)[], report: Report, analyse: Analyse): Promise<Issue[]> {
+  const best = capped(await analyse(fen, 1))[0]!
+  const issues: Issue[] = []
+  for (const uci of [move.play, ...move.also]) {
+    if (uci === best.move) continue
+    const where = [...path, uci === move.play ? 'play' : 'also']
+    if (!legal.has(uci)) {
+      issues.push(report(where, `${uci} est un coup impossible ici`))
+      continue
+    }
+    /* Looking at the position after the move is much faster than ranking every legal move. No candidate: mate, or stalemate. */
+    const after = new Chess(fen)
+    playUci(after, uci)
+    const reply = capped(await analyse(after.fen(), 1))[0]
+    const loss = best.score - (reply ? -reply.score : after.isCheckmate() ? 500 : 0)
+    if (loss > SAFE) issues.push(report(where, `${frenchLine(fen, [uci])} perd ${(loss / 100).toLocaleString('fr')} pion par rapport à ${frenchLine(fen, [best.move])} : un plan se joue avec un bon coup`))
+  }
+  return issues
+}
+
 async function checkRule(step: Line, game: Chess, path: (string | number)[], report: Report, analyse: Analyse): Promise<Issue[]> {
   const move = step.moves[0]!
   const given = [move.play, ...move.also]
@@ -89,8 +113,7 @@ async function checkRule(step: Line, game: Chess, path: (string | number)[], rep
   if (unknown.length) return [report([...path, 'also'], `coup impossible ici : ${unknown.join(', ')}`)]
   let right: string[]
   if (step.goal === 'safe') {
-    /* Beyond five points, more or less changes nothing: the game is won, or lost. */
-    const all = (await analyse(step.fen, legal.length)).map((c) => ({ ...c, score: Math.max(-500, Math.min(500, c.score)) }))
+    const all = capped(await analyse(step.fen, legal.length))
     const best = all[0]!.score
     const doubtful = all.filter((c) => best - c.score > SAFE && best - c.score < MIN_GAP).map((c) => c.move)
     if (doubtful.length) return [report([...path, 'play'], `ni sûr ni vraiment mauvais : ${doubtful.map(name).join(', ')}. Changer la position`)]
@@ -130,7 +153,7 @@ async function checkLine(step: Line, base: (string | number)[], report: Report, 
     )
 
     for (const uci of move.also) if (seen.has(uci)) issues.push(report([...path, 'mistakes'], `${uci} est aussi dans also`))
-    if (step.goal !== 'mate' && step.goal !== 'material') return [...issues, ...(await checkRule(step, game, path, report, analyse))]
+    if (step.goal !== 'mate' && step.goal !== 'material' && step.goal !== 'plan') return [...issues, ...(await checkRule(step, game, path, report, analyse))]
     if (!legal.has(move.play)) return [...issues, report([...path, 'play'], `${move.play} est un coup impossible ici`)]
     const name = (uci: string) => frenchLine(fen, [uci])
     if (step.goal === 'mate') {
@@ -139,7 +162,8 @@ async function checkLine(step: Line, base: (string | number)[], report: Report, 
       if (!winning.includes(move.play)) issues.push(report([...path, 'play'], `${name(move.play)} ne force pas le mat en ${left}`))
       const others = winning.filter((m) => m !== move.play)
       if (others.length) issues.push(report([...path, 'play'], `d’autres coups matent aussi : ${others.map(name).join(', ')}`))
-    } else {
+    } else if (step.goal === 'plan') issues.push(...(await checkPlan(move, fen, legal, path, report, analyse)))
+    else {
       const [best, second] = await analyse(fen, 2)
       if (best && best.move !== move.play)
         issues.push(report([...path, 'play'], `le moteur préfère ${name(best.move)} à ${name(move.play)}`))

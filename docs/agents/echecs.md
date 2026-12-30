@@ -29,7 +29,7 @@
 - Pas de teinte sur une case **interdite** : elle semblerait permise. Dessiner la flèche de la pièce qui la garde.
 - Deux flèches ne se croisent pas : le roque se montre en deux écrans.
 - Montrer la règle **avant** l’exercice qui la demande.
-
+- `view: b` met les Noirs en bas du plateau (P87), aussi pour `chess-squares`. Sans lui, les Blancs sont en bas. `chess-line` tourne le plateau tout seul, selon le trait : dans une leçon jouée avec les Noirs, mettre `view: b` partout, sinon le plateau se retourne d’un écran à l’autre.
 
 ## Étape d’échecs
 
@@ -67,10 +67,26 @@ Exemple complet : `content/courses/chess-fr/lessons/back-rank.yaml`.
 | `mate`, `material` | est le seul bon coup, voir [Contrôles](#controles) |
 | `capture`, `check`, `castle`, `promote`, `en-passant` | applique cette règle |
 | `safe` | garde la partie : à 0,8 pion au plus du meilleur coup |
+| `plan` | fait ce que demande la consigne, voir [Plans](#plans) |
 
 - Avec une règle ou `safe`, plusieurs coups peuvent convenir. `play` en donne un, `also` donne **tous les autres**. Le contrôle refuse un oubli. L’exercice n’a alors qu’un coup.
 - **Chaque coup a ses propres explications.** Une explication vraie au premier coup est souvent fausse au deuxième.
 - `fallback` s’affiche après tout mauvais coup sans explication propre. Il doit être vrai pour tous. Une phrase sur la position **avant** le coup convient presque toujours.
+
+## Plans
+
+**Proposé** (P87). Exemple à copier : `content/courses/chess-systems-fr/lessons/pirc-queenside.yaml`.
+
+Dans une ouverture, plusieurs coups se valent : ni `material` ni `safe` ne convient. `goal: plan` demande **une idée précise**, et la consigne la dit : « Attaquez le pion d4 avec un pion. »
+
+- **La consigne, puis chaque `after`, ne laisse qu’un coup possible**, ou deux avec `also`, au dernier coup seulement. Avant d’écrire, chercher tous les coups légaux qui répondent à la phrase, même mauvais.
+- Le contrôle vérifie que `play` et `also` sont de bons coups : à 0,8 pion au plus du meilleur. **Il ne lit pas la consigne** : qu’un seul coup y réponde reste à vérifier par la relecture.
+- Un bon coup refusé ne doit pas passer pour une faute. Le titre de la correction est « Pas ce coup-là », et l’explication dit : « Un bon coup aussi, mais il ne propose pas l’échange. »
+- Un mauvais coup qui répond à la phrase a sa propre explication, qui dit ce qu’il perd.
+- **Avec plusieurs coups, une consigne de deux lignes au plus**, environ 65 caractères. À la troisième, le plateau remonte de 21 px quand `after` la remplace. Aucun contrôle ne le voit : mesurer à 360 × 772.
+- Noter en commentaire les coups qui mènent à la position : `# Après 1. d4 d5 2. Ff4 Cf6`.
+
+Relecture des 26 premières leçons par deux agents : douze consignes laissaient un autre coup possible. « Sortez votre cavalier vers le centre » acceptait e2 autant que f3, et « Prenez ce pion » ne disait pas avec quelle pièce.
 
 ## Cases à toucher
 
@@ -98,7 +114,7 @@ Exemple complet : `content/courses/chess-fr/lessons/back-rank.yaml`.
 1. La position est valide et tous les coups cités sont légaux.
 2. `mate` : recherche complète, sans moteur. Le mat est forcé contre toute défense, et aucun autre coup ne mate aussi vite.
 3. `material` : Stockfish place la solution en tête, avec au moins 1,5 pion d’avance sur le deuxième coup, et l’élève gagne du matériel.
-4. Règles et `safe` : `play` et `also` donnent exactement les coups justes. Pour `safe`, un coup entre 0,8 et 1,5 pion du meilleur est douteux, et la position est refusée. Au-delà de cinq pions d’écart, plus rien ne compte : la partie est gagnée ou perdue.
+4. Règles et `safe` : `play` et `also` donnent exactement les coups justes. Pour `safe`, un coup entre 0,8 et 1,5 pion du meilleur est douteux, et la position est refusée. Au-delà de cinq pions d’écart, plus rien ne compte : la partie est gagnée ou perdue. Pour `plan`, `play` et `also` sont à 0,8 pion au plus du meilleur coup, sans regarder les autres.
 5. **La vérité des textes n’est pas contrôlée.** Lancer `pnpm run courses:facts <leçon>` et comparer chaque phrase aux faits avant de l’écrire.
 
 Le point 5 vient d’une erreur réelle : trois maquettes disaient que la dame était prise « sans rien en échange » en e5, e6 et e7. Les Blancs pouvaient reprendre, et en e5 c’était un échange de dames.

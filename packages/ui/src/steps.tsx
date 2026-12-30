@@ -585,7 +585,7 @@ function Words({ step, lang, nextLabel, exam, known, staging, onAnswer, onNext }
 type Squares = ReturnType<typeof squaresOf>
 
 /** A position to look at. Nothing can be played. */
-export function ChessPosition({ fen, arrows, moves, look, side = 'w' }: { fen: string; arrows: readonly string[]; /** A piece: its squares get a dot. */ moves?: string | undefined; look?: readonly string[] | undefined; side?: 'w' | 'b' }) {
+export function ChessPosition({ fen, arrows, moves, look, side = 'w' }: { fen: string; arrows: readonly string[]; /** A piece: its squares get a dot. */ moves?: string | undefined; look?: readonly string[] | undefined; side?: 'w' | 'b' | undefined }) {
   const shown = useMemo(() => (moves ? reachOf(fen, moves) : []), [fen, moves])
   const { cells, checked } = useMemo(() => position(fen), [fen])
   return (
@@ -608,7 +608,7 @@ export function ChessPosition({ fen, arrows, moves, look, side = 'w' }: { fen: s
 const ChessExplanation = ({ step, nextLabel, onNext }: StepProps<StepOf<'chess-explanation'>>) => (
   <>
     <p className="brief">{step.text}</p>
-    <ChessPosition fen={step.fen} arrows={step.arrows ?? []} moves={step.moves} look={step.look} />
+    <ChessPosition fen={step.fen} arrows={step.arrows ?? []} moves={step.moves} look={step.look} side={step.view} />
     <Next label={nextLabel} onNext={onNext} />
   </>
 )
@@ -637,6 +637,7 @@ function ChessSquares({ step, nextLabel, exam, onAnswer, onNext }: StepProps<Ste
       <p className="brief task">{step.prompt}</p>
       <Board
         cells={cells}
+        side={step.view ?? 'w'}
         turn={null}
         held={(step.square as Squares[number] | undefined) ?? null}
         targetsFrom={() => []}
@@ -771,7 +772,7 @@ function ChessLine({ step, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf
       />
       {!wrong && !solved && legend}
       {wrong ? (
-        <Verdict key={`${played.length}${wrong.move}`} mark="✕" title="Il y a mieux" action={<Next label="Reprendre le coup" onNext={back} />}>
+        <Verdict key={`${played.length}${wrong.move}`} mark="✕" title={step.goal === 'plan' ? 'Pas ce coup-là' : 'Il y a mieux'} action={<Next label="Reprendre le coup" onNext={back} />}>
           {wrong.feedback}
         </Verdict>
       ) : solved ? (

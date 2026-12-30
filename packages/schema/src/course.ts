@@ -265,6 +265,9 @@ const sounds = z
 /** Three lines above the board. More would push the board, or its button, off the screen. */
 export const MAX_BOARD_TEXT = 130
 
+/** The side at the bottom of the board. White, unless the lesson is played with Black. An exercise with moves turns the board by itself. */
+const view = z.enum(['w', 'b'], 'écrire w ou b').optional()
+
 /** One idea, and the board shows it. */
 const chessExplanation = z.strictObject({
   id,
@@ -277,6 +280,7 @@ const chessExplanation = z.strictObject({
   moves: square.optional(),
   /** Squares the text speaks about. */
   look: z.array(square).optional(),
+  view,
 })
 
 /** What a single move has to do, when a rule is learnt. Several moves can be right: the check compares them with the rules. */
@@ -293,6 +297,7 @@ const chessSquares = z
     ask: z.enum(['reach', 'defenders', 'hanging']),
     square: square.optional(),
     side: z.enum(['w', 'b']).optional(),
+    view,
     hint: text,
     success: text,
   })
@@ -308,13 +313,14 @@ const chessLine = z
     /** What to do. The app already says which side the learner plays. */
     prompt: text.max(MAX_BOARD_TEXT, `${MAX_BOARD_TEXT} caractères au plus`),
     fen: text,
-    goal: z.enum(['mate', 'material', ...RULES]),
+    /** `plan`: the prompt, then each `after`, asks for one idea. The move is sound, and others can be as good: they do not do what is asked. */
+    goal: z.enum(['mate', 'material', 'plan', ...RULES]),
     hints: z.array(text).max(2),
     moves: z
       .array(
         z.strictObject({
           play: uci,
-          /** Other right moves, for a rule. */
+          /** Other right moves, for a rule, or at the end of a plan. */
           also: z.array(uci).default([]),
           mistakes: z.array(z.strictObject({ moves: z.array(uci).min(1), feedback: text })).default([]),
           /** Shown after any other wrong move, so it must be true for all of them. */
@@ -328,11 +334,14 @@ const chessLine = z
     success: text,
   })
   .superRefine((step, ctx) => {
-    const rule = step.goal !== 'mate' && step.goal !== 'material'
+    const plan = step.goal === 'plan'
+    const rule = !plan && step.goal !== 'mate' && step.goal !== 'material'
     if (rule && step.moves.length > 1) ctx.addIssue({ code: 'custom', path: ['moves'], message: `${step.goal} se joue en un seul coup` })
     step.moves.forEach((move, i) => {
-      if (!rule && move.also.length) ctx.addIssue({ code: 'custom', path: ['moves', i, 'also'], message: `also ne sert pas avec ${step.goal}` })
       const last = i === step.moves.length - 1
+      if (!rule && !plan && move.also.length) ctx.addIssue({ code: 'custom', path: ['moves', i, 'also'], message: `also ne sert pas avec ${step.goal}` })
+      /* The reply and the next move are written for one position only. */
+      if (plan && !last && move.also.length) ctx.addIssue({ code: 'custom', path: ['moves', i, 'also'], message: 'avec plan, also ne sert qu’au dernier coup' })
       if (!last && !move.reply)
         ctx.addIssue({ code: 'custom', path: ['moves', i], message: 'il manque reply, la réponse de l’adversaire' })
       if (last && move.reply)
