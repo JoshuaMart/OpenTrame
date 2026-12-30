@@ -7,14 +7,23 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// One version number, in package.json: 0.1.0 gives the code 100, and 1.2.3 gives 10203.
+def appVersion = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def (major, minor, patch) = appVersion.tokenize('.')*.toInteger()
+
+// The key of the published app stays out of the repository. See docs/agents/publier.md.
+def keyFile = file("${System.getProperty('user.home')}/.android/opentrame-release.properties")
+def releaseKey = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { releaseKey.load(it) }
+
 android {
     namespace = "dev.opentrame.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "dev.opentrame.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode major * 10000 + minor * 100 + patch
+        versionName appVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,10 +31,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile file(releaseKey.storeFile)
+                storePassword releaseKey.storePassword
+                keyAlias releaseKey.keyAlias
+                keyPassword releaseKey.storePassword
+            }
+        }
+    }
     buildTypes {
         release {
-            // Test key, to install by hand. Replace it before any publication.
-            signingConfig signingConfigs.debug
+            // Without the key, a test key: enough to install by hand, never to publish.
+            signingConfig keyFile.exists() ? signingConfigs.release : signingConfigs.debug
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

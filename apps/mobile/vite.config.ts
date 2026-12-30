@@ -1,6 +1,6 @@
 import { checkCourse, planned, problemsSchema, published } from '@opentrame/schema'
 import react from '@vitejs/plugin-react'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 
@@ -39,4 +39,25 @@ function courses(): Plugin {
   }
 }
 
-export default defineConfig({ plugins: [react(), courses()] })
+const LICENCES = 'licences.md'
+
+/** Vite lists the packages of the page. The icons and the Android libraries are added here. */
+function licences(): Plugin {
+  const here = (path: string) => readFileSync(join(import.meta.dirname, path), 'utf8').trim()
+  return {
+    name: 'licences',
+    apply: 'build',
+    closeBundle() {
+      const parts = [
+        ['Phosphor', here('../../packages/ui/src/icons.LICENSE')],
+        ['Capacitor, Android libraries', here('node_modules/@capacitor/android/LICENSE')],
+        ['SQLite for Capacitor, Android library', here('node_modules/@capacitor-community/sqlite/LICENSE')],
+        ['SQLCipher', here('licences/sqlcipher.txt')],
+        ['AndroidX, Kotlin, Gson, Tink, Guava, JSpecify and OpenSSL', here('licences/apache-2.0.txt')],
+      ]
+      appendFileSync(join(import.meta.dirname, 'dist', LICENCES), parts.map(([name, text]) => `\n## ${name}\n\n${text}\n`).join(''))
+    },
+  }
+}
+
+export default defineConfig({ plugins: [react(), courses(), licences()], build: { license: { fileName: LICENCES } } })

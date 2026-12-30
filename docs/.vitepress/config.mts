@@ -52,6 +52,7 @@ const agents = [
     items: [
       { text: 'Architecture', link: '/agents/architecture' },
       { text: 'Choix mobile', link: '/agents/choix-mobile' },
+      { text: 'Publier une version', link: '/agents/publier' },
       { text: 'Format des cours', link: '/agents/format-cours' },
       { text: 'Audit des cours', link: '/agents/audit-cours' },
       { text: 'Conversation', link: '/agents/conversation' },
