@@ -1,6 +1,6 @@
 # Plan : vocabulaire et évaluation de niveau (anglais)
 
-**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et l’évaluation A1 → A2.** La suite n’est pas commencée.
+**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et les deux évaluations.** Restent les leçons B1.
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -25,7 +25,7 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 - [x] **3. Deuxième série, A1 :** V26 à V41, en 16 leçons courtes, dont huit avec une lecture, une par épisode (P95).
 - [x] **4. Évaluation A1 → A2 :** 82 questions, le calcul et l’écran (P96). Questions relues par une IA, par aucune personne. La durée et le seuil restent à vérifier avec de vrais élèves.
 - [x] **5. Deuxième série, A2 :** V42 à V63, en 22 leçons courtes, dont neuf avec une lecture, une par épisode (P97).
-- [ ] **6. Évaluation A2 → B1 :** les questions seulement, le code est le même.
+- [x] **6. Évaluation A2 → B1 :** 96 questions, avec le même calcul et le même écran (P98). Relues par une IA, par aucune personne.
 - [ ] **7. Leçons B1.** Un seul épisode existe. Avant cela, réussir l’évaluation A2 ne mène presque nulle part.
 
 À chaque série, réutiliser les mots dans les dialogues et les lectures de l’épisode : un mot vu une seule fois se retient mal.
@@ -77,7 +77,7 @@ Après la révision du niveau, une évaluation de **40 questions, environ 20 min
 **Fait.** Règles du calcul dans `docs/agents/progression.md`, forme des questions dans `docs/agents/format-cours.md`, choix en P96.
 
 - Rien ne nomme la matière : les échecs pourront s’en servir, avec un fichier de questions par étape.
-- Pour A2 → B1, il suffit d’écrire `content/courses/english-fr/questions/a2.yaml`.
+- Les questions sont dans `content/courses/english-fr/questions/` : `a1.yaml` et `a2.yaml`.
 - Cette banque servira aussi au test court et au test complet déjà prévus (P21).
 
 **Le seuil de 80 % est à vérifier après les premiers essais** : si des élèves à l’aise échouent souvent, les questions sont peut-être trop dures.

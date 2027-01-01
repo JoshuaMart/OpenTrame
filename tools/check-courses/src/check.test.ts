@@ -114,7 +114,8 @@ test('a skill needs two exercises, but it is not an error', async () => {
     return { ...f, source: f.source.slice(0, f.source.indexOf('  - id: first-time')) }
   })
     .map((f) => (f.path === 'course.yaml' ? { ...f, source: f.source.replace('[past-and-now, still-true]', '[past-and-now]') } : f))
-    .filter((f) => f.path !== 'lessons/still-true.yaml')
+    /* The questions of an assessment point at this lesson: they are not the subject here. */
+    .filter((f) => f.path !== 'lessons/still-true.yaml' && !f.path.startsWith('questions/'))
   const { issues } = await checkAll('english-fr', files, analyse)
   assert.deepEqual(issues.map((i) => [i.level, i.line]), [['warning', originals['english-fr'][0]!.source.split('\n').findIndex((l) => l.includes('id: present-perfect')) + 1]])
 })

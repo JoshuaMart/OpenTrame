@@ -12,7 +12,7 @@
 
 Les durées sont des estimations, à mesurer.
 
-Une quatrième évaluation, « suis-je prêt pour le niveau suivant ? », est décidée (D52) et codée pour A1 (P96). Voir [Évaluation de niveau](./progression#evaluation-de-niveau).
+Une quatrième évaluation, « suis-je prêt pour le niveau suivant ? », est décidée (D52) et codée, avec des questions pour A1 (P96) et A2 (P98). Voir [Évaluation de niveau](./progression#evaluation-de-niveau).
 
 ## Pourquoi pas 10 questions
 

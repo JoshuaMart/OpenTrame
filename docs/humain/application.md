@@ -11,7 +11,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Présentation en cinq écrans, parcours, progression, liste des cours | Autres réglages (rappels, taille du texte) |
 | Leçons d’anglais et d’échecs, dialogues à compléter, vocabulaire | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
-| [Évaluation du niveau A1](#les-niveaux-et-les-revisions) en anglais, avant de passer à A2 | Évaluation du niveau A2 |
+| [Évaluations des niveaux A1 et A2](#les-niveaux-et-les-revisions) en anglais, avant de passer au suivant | Leçons d’anglais B1 : un seul épisode existe |
 | Bouton pour écouter les phrases anglaises, exercices d’écoute, phrases à répéter et leur correction en option | |
 | Messages, affiches et courriels à lire, avec des questions | |
 | Notions acquises, à confirmer ou à retravailler, révisions | |
@@ -128,7 +128,7 @@ Les thèmes prioritaires, qui changent l’ordre du parcours, sont dans les Rég
 - **Un épisode se termine par une révision** qui mélange ses notions. Le dernier d’un niveau se termine par la révision de tout le niveau, dix questions au plus.
 - **Chaque épisode d’anglais a aussi une [conversation avec une IA](./ia#la-conversation)**, facultative.
 - **Rien n’est bloqué.** On peut passer une révision : elle reste dans le parcours et revient plus tard.
-- **Après la révision du niveau A1 vient une évaluation** de 40 questions nouvelles : grammaire, mots, écoute et lecture. Il faut 32 bonnes réponses, et un minimum dans chaque partie. Les corrections viennent à la fin, avec les épisodes à revoir. Le résultat ne bloque jamais : on peut continuer quand même, et réessayer dès le lendemain avec d’autres questions. Parler n’est pas évalué. Aucun professeur n’a encore relu les questions.
+- **Après la révision des niveaux A1 et A2 vient une évaluation** de 40 questions nouvelles : grammaire, mots, écoute et lecture. Il faut 32 bonnes réponses, et un minimum dans chaque partie. Les corrections viennent à la fin, avec les épisodes à revoir. Le résultat ne bloque jamais : on peut continuer quand même, et réessayer dès le lendemain avec d’autres questions. Parler n’est pas évalué. Aucun professeur n’a encore relu les questions.
 - **Finir les leçons A1 ne veut pas dire « avoir le niveau A1 ».** Il manque des leçons, et personne n’évalue votre prononciation. Aucun professeur n’a vérifié les niveaux. L’application le dit.
 
 ## Les mises à jour
