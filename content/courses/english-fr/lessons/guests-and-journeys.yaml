@@ -1,0 +1,113 @@
+schema: 1
+id: guests-and-journeys
+title: "En voyage"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: travel-words
+    type: words
+    text: "Du départ jusqu’à la piscine, si tout se passe bien."
+    words:
+      - text: "guest"
+        translation: "le client (d’un hôtel)"
+        note: "Se dit aussi d’un invité."
+      - text: "passenger"
+        translation: "le passager"
+      - text: "journey"
+        translation: "le trajet"
+        note: "La journée, c’est day. Aux États-Unis, on dit plutôt trip."
+      - text: "swimming pool"
+        translation: "la piscine"
+        note: "On dit souvent pool, tout court."
+      - text: "pillow"
+        translation: "l’oreiller"
+      - text: "view"
+        translation: "la vue"
+      - text: "tourist"
+        translation: "le touriste"
+      - text: "available"
+        translation: "disponible"
+        note: "Pour une chambre, une place ou une personne."
+
+  - id: two-hours
+    type: gap-choice
+    before: "The"
+    after: "is two hours."
+    translation: "Le trajet dure deux heures."
+    options:
+      - text: "day"
+        feedback: "Day, c’est la journée. Le trajet : the journey."
+      - text: "journey"
+        correct: true
+        feedback: "Du départ à l’arrivée."
+      - text: "travel"
+        feedback: "Travel, c’est surtout « voyager ». Un trajet précis : a journey."
+
+  - id: room-tonight
+    type: gap-choice
+    before: "Is there a room"
+    after: "tonight?"
+    translation: "Y a-t-il une chambre disponible ce soir ?"
+    options:
+      - text: "available"
+        correct: true
+        feedback: "Après le nom : a room available."
+      - text: "disposable"
+        feedback: "Disposable, c’est « jetable ». Une chambre libre : available."
+      - text: "comfortable"
+        feedback: "Comfortable, c’est confortable. Une chambre libre : available."
+
+  - id: hotel-page
+    type: reading
+    context: "Dans le train, vous retombez sur la page d’un autre hôtel."
+    form: sign
+    title:
+      text: "TO OUR GUESTS"
+      translation: "À NOS CLIENTS"
+    lines:
+      - text: "The swimming pool has a view of the city."
+        translation: "La piscine a vue sur la ville."
+      - text: "It closes at nine."
+        translation: "Elle ferme à neuf heures."
+      - text: "Do you need another pillow? Call reception."
+        translation: "Besoin d’un autre oreiller ? Appelez la réception."
+      - text: "Taxis to the airport are available all night."
+        translation: "Des taxis pour l’aéroport sont disponibles toute la nuit."
+    questions:
+      - question: "Que voit-on depuis la piscine ?"
+        line: 1
+        options:
+          - text: "La mer"
+            feedback: "Il n’y a pas de sea ici. Cherchez view."
+          - text: "L’aéroport"
+            feedback: "On y va en taxi, mais on ne le voit pas d’ici. Cherchez view."
+          - text: "La ville"
+            correct: true
+            feedback: "A view of the city."
+      - question: "Que peut-on avoir à trois heures du matin ?"
+        line: 4
+        options:
+          - text: "Un taxi"
+            correct: true
+            feedback: "Available all night : toute la nuit."
+          - text: "Un bain à la piscine"
+            feedback: "Elle ferme à neuf heures. Cherchez all night."
+          - text: "Un repas chaud"
+            feedback: "La page ne parle pas de repas. Cherchez all night."
+
+  - id: say-it
+    type: speaking
+    context: "Vous ouvrez les rideaux de votre chambre."
+    text: "The view is beautiful."
+    translation: "La vue est belle."
+    tip: "View se dit « viou »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous appelez la réception avant de dormir."
+    text: "I need another pillow."
+    translation: "J’ai besoin d’un autre oreiller."
+    tip: "La voix appuie sur le début de pillow."

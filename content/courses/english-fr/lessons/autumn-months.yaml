@@ -1,0 +1,74 @@
+schema: 1
+id: autumn-months
+title: "La fin de l’année"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: rest-of-the-year
+    type: words
+    text: "Les quatre derniers mois, et de quoi parler du reste de l’année."
+    words:
+      - text: "September"
+        translation: "septembre"
+        note: "Les mois prennent une majuscule."
+      - text: "October"
+        translation: "octobre"
+      - text: "November"
+        translation: "novembre"
+      - text: "December"
+        translation: "décembre"
+      - text: "spring"
+        translation: "le printemps"
+      - text: "autumn"
+        translation: "l’automne"
+        note: "Le n final ne se dit pas. Aux États-Unis : fall."
+      - text: "date"
+        translation: "la date"
+      - text: "holiday"
+        translation: "les vacances"
+        note: "En vacances : on holiday. Aux États-Unis : on vacation."
+
+  - id: on-holiday
+    type: gap-choice
+    before: "We’re on"
+    after: "in September."
+    translation: "Nous sommes en vacances en septembre."
+    options:
+      - text: "vacancy"
+        feedback: "Vacancy, c’est une chambre libre ou un poste à pourvoir. En vacances : on holiday."
+      - text: "holiday"
+        correct: true
+        feedback: "On holiday, sans the ni a."
+      - text: "date"
+        feedback: "Date, c’est la date. En vacances : on holiday."
+
+  - id: garden-in-spring
+    type: gap-choice
+    before: "The garden is beautiful in"
+    after: "."
+    translation: "Le jardin est beau au printemps."
+    options:
+      - text: "autumn"
+        feedback: "Autumn, c’est l’automne. Le printemps : spring."
+      - text: "October"
+        feedback: "October, c’est octobre. Le printemps : spring."
+      - text: "spring"
+        correct: true
+        feedback: "In spring, au printemps."
+
+  - id: say-it
+    type: speaking
+    context: "Vous remplissez un formulaire."
+    text: "What’s the date today?"
+    translation: "Quelle est la date aujourd’hui ?"
+    tip: "Date rime avec late."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande quand est votre anniversaire."
+    text: "It’s in December."
+    translation: "C’est en décembre."
+    tip: "La voix appuie sur le milieu de December."

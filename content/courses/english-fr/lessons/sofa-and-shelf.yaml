@@ -1,0 +1,113 @@
+schema: 1
+id: sofa-and-shelf
+title: "Meubles et pièces"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: furniture-words
+    type: words
+    text: "De quoi remplir un appartement vide, ou remarquer ce qui manque."
+    words:
+      - text: "cupboard"
+        translation: "le placard"
+        note: "Le p ne se dit pas."
+      - text: "shelf"
+        translation: "l’étagère"
+        note: "Au pluriel : shelves."
+      - text: "sofa"
+        translation: "le canapé"
+      - text: "mirror"
+        translation: "le miroir"
+      - text: "oven"
+        translation: "le four"
+      - text: "washing machine"
+        translation: "le lave-linge"
+      - text: "toilet"
+        translation: "les toilettes"
+        note: "Au Royaume-Uni. Aux États-Unis : bathroom."
+      - text: "rubbish"
+        translation: "les ordures"
+        note: "Au Royaume-Uni. Aux États-Unis : trash ou garbage."
+
+  - id: books-on-the-shelf
+    type: gap-choice
+    before: "The books are on the"
+    after: "."
+    translation: "Les livres sont sur l’étagère."
+    options:
+      - text: "mirror"
+        feedback: "Mirror, c’est le miroir. L’étagère : the shelf."
+      - text: "shelf"
+        correct: true
+        feedback: "Shelf, et shelves s’il y en a plusieurs."
+      - text: "oven"
+        feedback: "Oven, c’est le four. L’étagère : the shelf."
+
+  - id: we-need-one
+    type: gap-choice
+    before: "We need a"
+    after: "."
+    translation: "Nous avons besoin d’un lave-linge."
+    options:
+      - text: "machine to wash"
+        feedback: "C’est du mot à mot. En anglais, washing passe devant : a washing machine."
+      - text: "wash machine"
+        feedback: "Il manque -ing : a washing machine."
+      - text: "washing machine"
+        correct: true
+        feedback: "Washing d’abord, puis machine."
+
+  - id: free-furniture
+    type: reading
+    context: "En bas de l’immeuble, un voisin a laissé un mot."
+    form: sign
+    title:
+      text: "FREE!"
+      translation: "GRATUIT !"
+    lines:
+      - text: "We’re leaving on Sunday."
+        translation: "Nous partons dimanche."
+      - text: "Do you need a sofa or a mirror?"
+        translation: "Avez-vous besoin d’un canapé ou d’un miroir ?"
+      - text: "The oven works, but the washing machine doesn’t."
+        translation: "Le four marche, mais pas le lave-linge."
+      - text: "Please, no rubbish here!"
+        translation: "S’il vous plaît, pas d’ordures ici !"
+    questions:
+      - question: "Qu’est-ce qui ne marche pas ?"
+        line: 3
+        options:
+          - text: "Le four"
+            feedback: "The oven works : lui, il marche. Lisez la suite de la ligne."
+          - text: "Le miroir"
+            feedback: "Le miroir est à donner, et rien ne dit qu’il est cassé. Cherchez doesn’t."
+          - text: "Le lave-linge"
+            correct: true
+            feedback: "The washing machine doesn’t : il ne marche pas."
+      - question: "Que ne faut-il pas laisser ici ?"
+        line: 4
+        options:
+          - text: "Des ordures"
+            correct: true
+            feedback: "No rubbish here."
+          - text: "Des meubles"
+            feedback: "Au contraire, c’est là que sont les meubles. Cherchez no."
+          - text: "Des vélos"
+            feedback: "Le mot ne parle pas de vélos. Cherchez no."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami vous aide à porter les meubles."
+    text: "The sofa is for the living room."
+    translation: "Le canapé est pour le salon."
+    tip: "Living a deux « i » courts."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez beaucoup de choses à ranger."
+    text: "We need a big cupboard."
+    translation: "Nous avons besoin d’un grand placard."
+    tip: "Le p de cupboard ne s’entend pas."

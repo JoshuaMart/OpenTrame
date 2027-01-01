@@ -1,0 +1,76 @@
+schema: 1
+id: belts-and-boots
+title: "Vêtements et accessoires"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-to-wear
+    type: words
+    text: "Ce que l’on porte, et ce que l’on oublie dans un train."
+    words:
+      - text: "skirt"
+        translation: "la jupe"
+        note: "À ne pas confondre avec shirt, la chemise."
+      - text: "boots"
+        translation: "les bottes"
+        note: "Une seule : a boot."
+      - text: "belt"
+        translation: "la ceinture"
+      - text: "scarf"
+        translation: "l’écharpe"
+        note: "Au pluriel : scarves."
+      - text: "pocket"
+        translation: "la poche"
+      - text: "sunglasses"
+        translation: "les lunettes de soleil"
+        note: "Toujours au pluriel."
+      - text: "suit"
+        translation: "le costume"
+        note: "Le mot costume existe, mais c’est un déguisement."
+      - text: "wallet"
+        translation: "le portefeuille"
+
+  - id: black-suit
+    type: gap-choice
+    before: "He’s wearing a black"
+    after: "."
+    translation: "Il porte un costume noir."
+    options:
+      - text: "costume"
+        feedback: "Costume, c’est un déguisement. Pour le bureau ou un mariage : a suit."
+      - text: "skirt"
+        feedback: "Skirt, c’est la jupe. Le costume : a suit."
+      - text: "suit"
+        correct: true
+        feedback: "Veste et pantalon assortis."
+
+  - id: in-my-pocket
+    type: gap-choice
+    before: "The keys are in my"
+    after: "."
+    translation: "Les clés sont dans ma poche."
+    options:
+      - text: "pocket"
+        correct: true
+        feedback: "In my pocket, et non on."
+      - text: "wallet"
+        feedback: "Wallet, c’est le portefeuille. La poche : my pocket."
+      - text: "belt"
+        feedback: "Belt, c’est la ceinture. La poche : my pocket."
+
+  - id: say-it
+    type: speaking
+    context: "Dans un magasin, vous essayez des bottes."
+    text: "These boots are very comfortable."
+    translation: "Ces bottes sont très confortables."
+    tip: "La voix appuie sur le début de comfortable."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami cherche vos clés partout."
+    text: "They’re in my pocket."
+    translation: "Elles sont dans ma poche."
+    tip: "La voix appuie sur le début de pocket."

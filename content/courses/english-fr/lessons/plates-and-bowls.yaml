@@ -1,0 +1,113 @@
+schema: 1
+id: plates-and-bowls
+title: "À table"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-table
+    type: words
+    text: "De quoi mettre la table, et choisir ce qui va dessus."
+    words:
+      - text: "plate"
+        translation: "l’assiette"
+        note: "Le plat que l’on commande, c’est dish."
+      - text: "bowl"
+        translation: "le bol"
+      - text: "spoon"
+        translation: "la cuillère"
+      - text: "waiter"
+        translation: "le serveur"
+        note: "Pour une femme, on dit aussi waitress."
+      - text: "slice"
+        translation: "la tranche"
+        note: "Une tranche de pain : a slice of bread."
+      - text: "fresh"
+        translation: "frais"
+      - text: "sweet"
+        translation: "sucré"
+        note: "Au Royaume-Uni, a sweet, c’est aussi un bonbon."
+      - text: "fried"
+        translation: "frit"
+
+  - id: clean-plate
+    type: gap-choice
+    before: "Could I have a clean"
+    after: "?"
+    translation: "Pourrais-je avoir une assiette propre ?"
+    options:
+      - text: "bowl"
+        feedback: "Bowl, c’est le bol. L’assiette : a plate."
+      - text: "plate"
+        correct: true
+        feedback: "L’assiette, pas ce qu’il y a dedans."
+      - text: "spoon"
+        feedback: "Spoon, c’est la cuillère. L’assiette : a plate."
+
+  - id: slice-of-cake
+    type: gap-choice
+    before: "I’d like a"
+    after: "of cake, please."
+    translation: "Je voudrais une tranche de gâteau, s’il vous plaît."
+    options:
+      - text: "plate"
+        feedback: "A plate of cake, ce serait une assiette de gâteau. Une tranche : a slice."
+      - text: "bowl"
+        feedback: "Bowl, c’est le bol. Une tranche : a slice."
+      - text: "slice"
+        correct: true
+        feedback: "A slice of, pour le gâteau, le pain ou le jambon."
+
+  - id: on-the-board
+    type: reading
+    context: "Au comptoir d’un café, une ardoise."
+    form: sign
+    title:
+      text: "TODAY"
+      translation: "AUJOURD’HUI"
+    lines:
+      - text: "Fried fish with a slice of lemon: £9"
+        translation: "Poisson frit avec une tranche de citron : 9 £"
+      - text: "A bowl of soup and fresh bread: £5"
+        translation: "Un bol de soupe et du pain frais : 5 £"
+      - text: "Please take a plate and a spoon here."
+        translation: "Prenez une assiette et une cuillère ici, s’il vous plaît."
+      - text: "The waiter brings your drinks."
+        translation: "Le serveur apporte vos boissons."
+    questions:
+      - question: "Que mange-t-on pour 5 livres ?"
+        line: 2
+        options:
+          - text: "De la soupe et du pain"
+            correct: true
+            feedback: "A bowl of soup and fresh bread."
+          - text: "Du poisson frit"
+            feedback: "Le poisson coûte plus cher. Cherchez £5."
+          - text: "Une tranche de gâteau"
+            feedback: "Il n’y a pas de cake sur l’ardoise. Cherchez £5."
+      - question: "Que fait le serveur ?"
+        line: 4
+        options:
+          - text: "Il apporte les assiettes"
+            feedback: "Les assiettes, c’est à vous de les prendre. Cherchez waiter."
+          - text: "Il apporte les boissons"
+            correct: true
+            feedback: "The waiter brings your drinks."
+          - text: "Il prend les commandes"
+            feedback: "L’ardoise ne le dit pas. Cherchez waiter."
+
+  - id: say-it
+    type: speaking
+    context: "La soupe arrive, mais rien pour la manger."
+    text: "Could I have a spoon, please?"
+    translation: "Pourrais-je avoir une cuillère, s’il vous plaît ?"
+    tip: "Spoon se dit avec un « ou » long."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous goûtez un dessert plein de sucre."
+    text: "It’s very sweet."
+    translation: "C’est très sucré."
+    tip: "Sweet se dit avec un « i » long."

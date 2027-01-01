@@ -1,0 +1,113 @@
+schema: 1
+id: castles-and-villages
+title: "Visiter une région"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: places-to-see
+    type: words
+    text: "Pour jouer les guides, avec le plan à l’endroit."
+    words:
+      - text: "castle"
+        translation: "le château"
+        note: "Le t ne se dit pas."
+      - text: "famous"
+        translation: "célèbre"
+      - text: "village"
+        translation: "le village"
+      - text: "century"
+        translation: "le siècle"
+        note: "Au pluriel : centuries."
+      - text: "north"
+        translation: "le nord"
+        note: "Le th final se souffle."
+      - text: "south"
+        translation: "le sud"
+        note: "Le th final se souffle aussi."
+      - text: "east"
+        translation: "l’est"
+      - text: "west"
+        translation: "l’ouest"
+
+  - id: in-the-north
+    type: gap-choice
+    before: "The castle is in the"
+    after: "."
+    translation: "Le château est dans le nord."
+    options:
+      - text: "nord"
+        feedback: "En anglais, le mot finit par th : the north."
+      - text: "south"
+        feedback: "South, c’est le sud. Le nord : the north."
+      - text: "north"
+        correct: true
+        feedback: "In the north, avec the."
+
+  - id: most-famous
+    type: gap-choice
+    before: "It’s the most"
+    after: "castle in the country."
+    translation: "C’est le château le plus célèbre du pays."
+    options:
+      - text: "famous"
+        correct: true
+        feedback: "Famous, connu de tous."
+      - text: "expensive"
+        feedback: "Expensive, c’est cher. Célèbre : famous."
+      - text: "dangerous"
+        feedback: "Dangerous, c’est dangereux. Célèbre : famous."
+
+  - id: day-trips
+    type: reading
+    context: "Avant la visite d’Emma, vous ouvrez un dépliant."
+    form: sign
+    title:
+      text: "THREE DAY TRIPS"
+      translation: "TROIS SORTIES D’UNE JOURNÉE"
+    lines:
+      - text: "In the north: a castle from the twelfth century"
+        translation: "Au nord : un château du douzième siècle"
+      - text: "In the east: a small village, famous for its cakes"
+        translation: "À l’est : un petit village, célèbre pour ses gâteaux"
+      - text: "In the south: the oldest bridge in the country"
+        translation: "Au sud : le plus vieux pont du pays"
+      - text: "The castle is closed on Mondays."
+        translation: "Le château est fermé le lundi."
+    questions:
+      - question: "Où aller quand on aime les gâteaux ?"
+        line: 2
+        options:
+          - text: "Au nord"
+            feedback: "Au nord, il y a un château. Cherchez cakes."
+          - text: "À l’est"
+            correct: true
+            feedback: "A small village, famous for its cakes."
+          - text: "Au sud"
+            feedback: "Au sud, il y a un pont. Cherchez cakes."
+      - question: "Que ne peut-on pas visiter le lundi ?"
+        line: 4
+        options:
+          - text: "Le village"
+            feedback: "Rien ne dit qu’il est fermé. Cherchez Mondays."
+          - text: "Le pont"
+            feedback: "Un pont ferme rarement. Cherchez Mondays."
+          - text: "Le château"
+            correct: true
+            feedback: "Closed on Mondays : fermé le lundi."
+
+  - id: say-it
+    type: speaking
+    context: "Vous montrez une photo de vacances."
+    text: "It’s a very famous castle."
+    translation: "C’est un château très célèbre."
+    tip: "Le t de castle ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie cherche un village sur la carte."
+    text: "It’s in the south."
+    translation: "C’est dans le sud."
+    tip: "South finit par un th soufflé."

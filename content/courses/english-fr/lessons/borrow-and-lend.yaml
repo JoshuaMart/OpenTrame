@@ -1,0 +1,115 @@
+schema: 1
+id: borrow-and-lend
+title: "L’argent"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: money-words
+    type: words
+    text: "Pour payer, compter, et rendre ce que l’on vous a prêté."
+    words:
+      - text: "cash"
+        translation: "les espèces"
+        note: "Ne prend pas de -s."
+      - text: "credit card"
+        translation: "la carte de crédit"
+      - text: "cost"
+        translation: "coûter"
+        note: "Ne change pas au passé."
+      - text: "spend"
+        translation: "dépenser"
+        note: "Au passé : spent."
+      - text: "borrow"
+        translation: "emprunter"
+        note: "C’est vous qui recevez."
+      - text: "lend"
+        translation: "prêter"
+        note: "C’est vous qui donnez. Prêtez-moi dix livres : Lend me ten pounds."
+      - text: "pair"
+        translation: "la paire"
+        note: "Une paire de chaussures : a pair of shoes."
+      - text: "gift"
+        translation: "le cadeau"
+
+  - id: your-pen
+    type: gap-choice
+    before: "Can I"
+    after: "your pen?"
+    translation: "Puis-je emprunter votre stylo ?"
+    options:
+      - text: "lend"
+        feedback: "Lend, c’est prêter : c’est l’autre qui prête. Vous, vous empruntez : borrow."
+      - text: "borrow"
+        correct: true
+        feedback: "Vous le prenez, et vous le rendrez."
+      - text: "spend"
+        feedback: "Spend, c’est dépenser. Emprunter : borrow."
+
+  - id: how-much
+    type: gap-choice
+    before: "How much does it"
+    after: "?"
+    translation: "Combien est-ce que cela coûte ?"
+    options:
+      - text: "cost"
+        correct: true
+        feedback: "Does, puis le verbe tout simple."
+      - text: "costs"
+        feedback: "Does porte déjà le -s : How much does it cost?"
+      - text: "price"
+        feedback: "Price, c’est « le prix », un nom. Le verbe : cost."
+
+  - id: gift-shop
+    type: reading
+    context: "Avant d’entrer dans une boutique, vous lisez la vitrine."
+    form: sign
+    title:
+      text: "GIFTS FOR EVERYONE"
+      translation: "DES CADEAUX POUR TOUS"
+    lines:
+      - text: "Sunglasses: £12 a pair"
+        translation: "Lunettes de soleil : 12 £ la paire"
+      - text: "Buy a scarf and get a free belt."
+        translation: "Achetez une écharpe, et la ceinture est gratuite."
+      - text: "Spend £30 and choose a gift."
+        translation: "Dépensez 30 £ et choisissez un cadeau."
+      - text: "Credit cards only, no cash"
+        translation: "Cartes de crédit seulement, pas d’espèces"
+    questions:
+      - question: "Comment avoir une ceinture gratuite ?"
+        line: 2
+        options:
+          - text: "En dépensant 30 livres"
+            feedback: "Pour 30 livres, on choisit un cadeau. Cherchez belt."
+          - text: "En payant par carte"
+            feedback: "La carte ne donne rien de plus. Cherchez belt."
+          - text: "En achetant une écharpe"
+            correct: true
+            feedback: "Buy a scarf : la ceinture vient avec."
+      - question: "Comment faut-il payer ?"
+        line: 4
+        options:
+          - text: "En espèces"
+            feedback: "Regardez le petit mot devant cash."
+          - text: "Par carte"
+            correct: true
+            feedback: "Credit cards only."
+          - text: "Par chèque"
+            feedback: "La vitrine ne parle pas de chèque. Relisez la dernière ligne."
+
+  - id: say-it
+    type: speaking
+    context: "À la caisse, vous sortez un billet."
+    text: "Can I pay in cash?"
+    translation: "Puis-je payer en espèces ?"
+    tip: "Cash finit par le son « ch »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez oublié votre portefeuille, et un ami est là."
+    text: "Can you lend me ten pounds?"
+    translation: "Pouvez-vous me prêter dix livres ?"
+    tip: "Lend a le même « è » que ten."

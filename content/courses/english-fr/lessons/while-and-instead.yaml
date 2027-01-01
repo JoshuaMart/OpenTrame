@@ -1,0 +1,114 @@
+schema: 1
+id: while-and-instead
+title: "D’autres petits mots"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: link-words
+    type: words
+    text: "De quoi nuancer un conseil."
+    words:
+      - text: "perhaps"
+        translation: "peut-être"
+        note: "Comme maybe, en un peu plus soigné."
+      - text: "probably"
+        translation: "probablement"
+      - text: "instead"
+        translation: "à la place"
+        note: "Souvent à la fin : Drink water instead."
+      - text: "however"
+        translation: "cependant"
+        note: "Surtout à l’écrit. À l’oral, on dit plutôt but."
+      - text: "while"
+        translation: "pendant que"
+        note: "Devant une phrase : while I work. Devant un nom : during."
+      - text: "quite"
+        translation: "assez"
+        note: "Aux États-Unis, c’est plutôt « très ». À ne pas confondre avec quiet, calme."
+      - text: "especially"
+        translation: "surtout"
+      - text: "exactly"
+        translation: "exactement"
+
+  - id: water-instead
+    type: gap-choice
+    before: "Don’t drink coffee at night. Drink water"
+    after: "."
+    translation: "Ne buvez pas de café le soir. Buvez de l’eau à la place."
+    options:
+      - text: "instead"
+        correct: true
+        feedback: "À la fin, tout simplement."
+      - text: "at the place"
+        feedback: "C’est du mot à mot. « À la place » : instead."
+      - text: "however"
+        feedback: "However, c’est « cependant ». À la place : instead."
+
+  - id: while-she-works
+    type: gap-choice
+    before: "She listens to music"
+    after: "she works."
+    translation: "Elle écoute de la musique pendant qu’elle travaille."
+    options:
+      - text: "during"
+        feedback: "During va devant un nom, comme during lunch. Devant une phrase : while."
+      - text: "while"
+        correct: true
+        feedback: "Une phrase suit : she works."
+      - text: "instead"
+        feedback: "Instead, c’est « à la place ». Pendant que : while."
+
+  - id: save-money
+    type: reading
+    context: "À l’arrêt de bus, vous lisez l’affiche d’une banque."
+    form: sign
+    title:
+      text: "SAVE MONEY THIS MONTH"
+      translation: "ÉCONOMISEZ CE MOIS-CI"
+    lines:
+      - text: "Decide what you really need."
+        translation: "Décidez de ce dont vous avez vraiment besoin."
+      - text: "Share a car with a colleague."
+        translation: "Partagez une voiture avec un collègue."
+      - text: "Don’t buy your lunch. Make a sandwich instead."
+        translation: "N’achetez pas votre déjeuner. Préparez un sandwich à la place."
+      - text: "It’s quite easy, especially with a friend!"
+        translation: "C’est assez facile, surtout avec un ami !"
+    questions:
+      - question: "Que conseille l’affiche pour le midi ?"
+        line: 3
+        options:
+          - text: "Manger avec un collègue"
+            feedback: "Avec un collègue, on partage autre chose. Cherchez lunch."
+          - text: "Ne rien manger"
+            feedback: "Pas à ce point. Lisez la ligne jusqu’à instead."
+          - text: "Préparer un sandwich"
+            correct: true
+            feedback: "Make a sandwich instead."
+      - question: "Que peut-on partager ?"
+        line: 2
+        options:
+          - text: "Une voiture"
+            correct: true
+            feedback: "Share a car."
+          - text: "Un repas"
+            feedback: "Le repas, c’est une autre ligne. Cherchez share."
+          - text: "Un appartement"
+            feedback: "L’affiche ne parle pas de logement. Cherchez share."
+
+  - id: say-it
+    type: speaking
+    context: "Vous goûtez le plat d’un ami."
+    text: "It’s quite good."
+    translation: "C’est assez bon."
+    tip: "Quite a une seule syllabe. Quiet en a deux."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande quand vous viendrez, et vous ne savez pas encore."
+    text: "Perhaps tomorrow."
+    translation: "Peut-être demain."
+    tip: "La voix appuie sur la fin de perhaps."

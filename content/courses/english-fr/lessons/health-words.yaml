@@ -1,0 +1,115 @@
+schema: 1
+id: health-words
+title: "La santé"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: feeling-better
+    type: words
+    text: "Pour la pharmacie, le cabinet du dentiste, ou le canapé."
+    words:
+      - text: "body"
+        translation: "le corps"
+        note: "Au pluriel : bodies."
+      - text: "heart"
+        translation: "le cœur"
+        note: "Le h se souffle, et ea se dit « a » long."
+      - text: "neck"
+        translation: "le cou"
+      - text: "medicine"
+        translation: "le médicament"
+        note: "Le médecin, c’est doctor."
+      - text: "pain"
+        translation: "la douleur"
+        note: "Le pain que l’on mange, c’est bread."
+      - text: "nurse"
+        translation: "l’infirmier"
+        note: "Pour un homme comme pour une femme."
+      - text: "dentist"
+        translation: "le dentiste"
+      - text: "rest"
+        translation: "se reposer"
+        note: "Ce n’est pas « rester », qui se dit stay."
+
+  - id: pain-in-the-neck
+    type: gap-choice
+    before: "I have a"
+    after: "in my neck."
+    translation: "J’ai une douleur au cou."
+    options:
+      - text: "bread"
+        feedback: "Bread, c’est le pain que l’on mange. La douleur : a pain."
+      - text: "pain"
+        correct: true
+        feedback: "Une douleur, rien à voir avec la boulangerie."
+      - text: "cough"
+        feedback: "Cough, c’est la toux. La douleur : a pain."
+
+  - id: rest-on-sundays
+    type: gap-choice
+    before: "I"
+    after: "on Sundays."
+    translation: "Je me repose le dimanche."
+    options:
+      - text: "rest"
+        correct: true
+        feedback: "Sans « me », tout simplement."
+      - text: "rest me"
+        feedback: "« Me » ne se traduit pas : I rest."
+      - text: "stay"
+        feedback: "Stay, c’est rester. Se reposer : rest."
+
+  - id: cold-advice
+    type: reading
+    context: "Vous avez pris froid. En ligne, vous trouvez ces conseils."
+    form: sign
+    title:
+      text: "DO YOU HAVE A COLD?"
+      translation: "VOUS AVEZ UN RHUME ?"
+    lines:
+      - text: "Rest at home for two days."
+        translation: "Reposez-vous chez vous pendant deux jours."
+      - text: "Take your medicine after lunch."
+        translation: "Prenez votre médicament après le déjeuner."
+      - text: "Wash your hands often."
+        translation: "Lavez-vous souvent les mains."
+      - text: "Do you have a pain in your ears? Call a nurse."
+        translation: "Une douleur aux oreilles ? Appelez un infirmier."
+    questions:
+      - question: "Combien de temps faut-il se reposer ?"
+        line: 1
+        options:
+          - text: "Jusqu’au déjeuner"
+            feedback: "Lunch, c’est pour le médicament. Cherchez rest."
+          - text: "Deux jours"
+            correct: true
+            feedback: "Two days, à la maison."
+          - text: "Une semaine"
+            feedback: "Il n’y a pas de week ici. Cherchez rest."
+      - question: "Quand faut-il appeler un infirmier ?"
+        line: 4
+        options:
+          - text: "Si l’on tousse"
+            feedback: "Il n’y a pas de cough dans ces conseils. Cherchez call."
+          - text: "Après le repas"
+            feedback: "Après le repas, on prend son médicament. Cherchez call."
+          - text: "Si l’on a mal aux oreilles"
+            correct: true
+            feedback: "A pain in your ears : une douleur aux oreilles."
+
+  - id: say-it
+    type: speaking
+    context: "Vous êtes à la pharmacie."
+    text: "I need some medicine."
+    translation: "J’ai besoin d’un médicament."
+    tip: "La voix appuie sur le début de medicine."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez dormi dans une mauvaise position."
+    text: "I have a pain in my neck."
+    translation: "J’ai une douleur au cou."
+    tip: "Le ai de pain se dit « éï »."

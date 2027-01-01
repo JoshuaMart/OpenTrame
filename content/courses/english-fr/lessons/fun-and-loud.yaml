@@ -1,0 +1,113 @@
+schema: 1
+id: fun-and-loud
+title: "La fête"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: party-words
+    type: words
+    text: "De quoi organiser une soirée, et prévenir les voisins."
+    words:
+      - text: "invitation"
+        translation: "l’invitation"
+      - text: "celebrate"
+        translation: "fêter"
+      - text: "join"
+        translation: "rejoindre"
+        note: "Venez avec nous ! : Join us!"
+      - text: "prepare"
+        translation: "préparer"
+      - text: "offer"
+        translation: "proposer"
+        note: "Pour donner un cadeau, c’est give."
+      - text: "loud"
+        translation: "fort (un son)"
+        note: "Pour la musique, une voix ou un bruit."
+      - text: "fun"
+        translation: "amusant"
+        note: "Ce qui fait rire, c’est funny."
+      - text: "singer"
+        translation: "le chanteur"
+
+  - id: fun-party
+    type: gap-choice
+    before: "The party was really"
+    after: "."
+    translation: "Nous nous sommes vraiment bien amusés à la fête."
+    options:
+      - text: "funny"
+        feedback: "Funny, c’est drôle, qui fait rire. Un bon moment : fun."
+      - text: "fun"
+        correct: true
+        feedback: "Un bon moment, même sans blague."
+      - text: "loud"
+        feedback: "Loud, c’est fort, pour un bruit. Un bon moment : fun."
+
+  - id: too-loud
+    type: gap-choice
+    before: "The music is too"
+    after: "."
+    translation: "La musique est trop forte."
+    options:
+      - text: "strong"
+        feedback: "Strong, c’est fort comme un boxeur, ou comme un café. Pour un son : loud."
+      - text: "hard"
+        feedback: "Hard, c’est dur ou difficile. Pour un son : loud."
+      - text: "loud"
+        correct: true
+        feedback: "Fort, pour un son."
+
+  - id: party-on-friday
+    type: reading
+    context: "Dans l’escalier, un mot de nouveaux voisins."
+    form: sign
+    title:
+      text: "PARTY ON FRIDAY"
+      translation: "FÊTE VENDREDI"
+    lines:
+      - text: "We’re celebrating our new flat!"
+        translation: "Nous fêtons notre nouvel appartement !"
+      - text: "The music starts at eight. Is it too loud? Call us!"
+        translation: "La musique commence à huit heures. Trop forte ? Appelez-nous !"
+      - text: "My brother is the singer, and he’s very good."
+        translation: "Mon frère est le chanteur, et il est très bon."
+      - text: "Join us: this is your invitation."
+        translation: "Rejoignez-nous : voici votre invitation."
+    questions:
+      - question: "Que fêtent les voisins ?"
+        line: 1
+        options:
+          - text: "Un anniversaire"
+            feedback: "Il n’y a pas de birthday ici. Cherchez celebrating."
+          - text: "Un mariage"
+            feedback: "Il n’y a pas de wedding ici. Cherchez celebrating."
+          - text: "Leur nouvel appartement"
+            correct: true
+            feedback: "Our new flat."
+      - question: "Que faire si la musique est trop forte ?"
+        line: 2
+        options:
+          - text: "Les appeler"
+            correct: true
+            feedback: "Call us!"
+          - text: "Frapper au mur"
+            feedback: "Ils proposent plus poli. Cherchez loud."
+          - text: "Parler au chanteur"
+            feedback: "Le chanteur a une autre ligne. Cherchez loud."
+
+  - id: say-it
+    type: speaking
+    context: "À midi, une collègue mange seule."
+    text: "Would you like to join us?"
+    translation: "Voulez-vous vous joindre à nous ?"
+    tip: "Would you s’enchaîne en un seul élan."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous n’entendez plus votre voisin de table."
+    text: "The music is too loud."
+    translation: "La musique est trop forte."
+    tip: "Le d de loud s’entend."

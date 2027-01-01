@@ -1,0 +1,113 @@
+schema: 1
+id: salt-and-pepper
+title: "De quoi cuisiner"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-the-kitchen
+    type: words
+    text: "Pour faire les courses, ou sauver un plat qui n’a aucun goût."
+    words:
+      - text: "salt"
+        translation: "le sel"
+      - text: "pepper"
+        translation: "le poivre"
+      - text: "rice"
+        translation: "le riz"
+        note: "Ne prend pas de -s."
+      - text: "pasta"
+        translation: "les pâtes"
+        note: "Au singulier : the pasta is good."
+      - text: "onion"
+        translation: "l’oignon"
+      - text: "mushroom"
+        translation: "le champignon"
+      - text: "strawberry"
+        translation: "la fraise"
+        note: "Au pluriel : strawberries."
+      - text: "jam"
+        translation: "la confiture"
+        note: "À ne pas confondre avec ham, le jambon."
+
+  - id: good-pasta
+    type: gap-choice
+    before: "The"
+    after: "very good."
+    translation: "Les pâtes sont très bonnes."
+    options:
+      - text: "pasta is"
+        correct: true
+        feedback: "Pasta est au singulier en anglais."
+      - text: "pasta are"
+        feedback: "« Les pâtes » sont au pluriel en français, pas en anglais : the pasta is."
+      - text: "pastas are"
+        feedback: "Pas de -s pour le plat : the pasta is."
+
+  - id: butter-and-jam
+    type: gap-choice
+    before: "I like bread with butter and"
+    after: "."
+    translation: "J’aime le pain avec du beurre et de la confiture."
+    options:
+      - text: "ham"
+        feedback: "Ham, c’est le jambon. La confiture : jam."
+      - text: "jam"
+        correct: true
+        feedback: "Jam, avec un j."
+      - text: "salt"
+        feedback: "Salt, c’est le sel. La confiture : jam."
+
+  - id: shop-window
+    type: reading
+    context: "Sur la vitre de l’épicerie, une feuille."
+    form: sign
+    title:
+      text: "THIS WEEK"
+      translation: "CETTE SEMAINE"
+    lines:
+      - text: "Strawberries: £2 a box"
+        translation: "Fraises : 2 £ la barquette"
+      - text: "Rice and pasta: £1"
+        translation: "Riz et pâtes : 1 £"
+      - text: "Our jam is made without sugar."
+        translation: "Notre confiture est faite sans sucre."
+      - text: "No onions today, sorry!"
+        translation: "Pas d’oignons aujourd’hui, désolés !"
+    questions:
+      - question: "Que ne peut-on pas acheter aujourd’hui ?"
+        line: 4
+        options:
+          - text: "Des fraises"
+            feedback: "Elles sont là, avec leur prix. Cherchez today."
+          - text: "Du riz"
+            feedback: "Il est là, à une livre. Cherchez today."
+          - text: "Des oignons"
+            correct: true
+            feedback: "No onions today."
+      - question: "Qu’a la confiture de spécial ?"
+        line: 3
+        options:
+          - text: "Elle est sans sucre"
+            correct: true
+            feedback: "Without sugar : sans sucre."
+          - text: "Elle coûte 1 livre"
+            feedback: "Une livre, c’est le prix d’autre chose. Cherchez jam."
+          - text: "Elle est aux fraises"
+            feedback: "Les fraises se vendent à part. Cherchez jam."
+
+  - id: say-it
+    type: speaking
+    context: "Vous goûtez la soupe d’un ami."
+    text: "It needs salt."
+    translation: "Il manque du sel."
+    tip: "Le t de salt s’entend bien."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande ce que vous mangez souvent."
+    text: "I often eat rice."
+    translation: "Je mange souvent du riz."
+    tip: "Rice se dit « raïss »."

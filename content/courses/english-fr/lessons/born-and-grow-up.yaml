@@ -1,0 +1,115 @@
+schema: 1
+id: born-and-grow-up
+title: "Raconter une vie"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: a-whole-life
+    type: words
+    text: "Du premier jour jusqu’aux grands rêves."
+    words:
+      - text: "be born"
+        translation: "naître"
+        note: "Elle est née en mai : She was born in May."
+      - text: "grow up"
+        translation: "grandir"
+        note: "Au passé : grew up."
+      - text: "become"
+        translation: "devenir"
+        note: "Au passé : became."
+      - text: "discover"
+        translation: "découvrir"
+      - text: "foreign"
+        translation: "étranger"
+        note: "Le g ne se dit pas."
+      - text: "climb"
+        translation: "grimper"
+        note: "Le b ne se dit pas."
+      - text: "catch"
+        translation: "attraper"
+        note: "Un ballon, un poisson ou un bus. Au passé : caught."
+      - text: "dream"
+        translation: "rêver"
+
+  - id: born-in-lyon
+    type: gap-choice
+    before: "She"
+    after: "in Lyon."
+    translation: "Elle est née à Lyon."
+    options:
+      - text: "is born"
+        feedback: "La naissance est passée, donc was : she was born."
+      - text: "born"
+        feedback: "Il manque was : she was born."
+      - text: "was born"
+        correct: true
+        feedback: "Was, même si elle est toujours là."
+
+  - id: became-a-doctor
+    type: gap-choice
+    before: "He"
+    after: "a doctor."
+    translation: "Il est devenu médecin."
+    options:
+      - text: "became"
+        correct: true
+        feedback: "Le passé de become."
+      - text: "becomed"
+        feedback: "Become est irrégulier : became."
+      - text: "grew up"
+        feedback: "Grew up, c’est « a grandi ». Est devenu : became."
+
+  - id: the-portrait
+    type: reading
+    context: "Au musée, vous vous arrêtez devant un portrait."
+    form: sign
+    title:
+      text: "MARY WOOD"
+      translation: "MARY WOOD"
+    lines:
+      - text: "She was born in a poor village in 1870."
+        translation: "Elle est née dans un village pauvre en 1870."
+      - text: "She grew up near the sea, and she dreamed of foreign countries."
+        translation: "Elle a grandi près de la mer, et elle rêvait de pays étrangers."
+      - text: "At twenty, she climbed the highest mountain in Scotland."
+        translation: "À vingt ans, elle a gravi la plus haute montagne d’Écosse."
+      - text: "Later, she became a teacher."
+        translation: "Plus tard, elle est devenue professeure."
+    questions:
+      - question: "De quoi rêvait-elle ?"
+        line: 2
+        options:
+          - text: "De vivre près de la mer"
+            feedback: "Elle y vivait déjà. Cherchez dreamed."
+          - text: "De pays étrangers"
+            correct: true
+            feedback: "Foreign countries : des pays étrangers."
+          - text: "De devenir riche"
+            feedback: "Le texte ne parle pas d’argent. Cherchez dreamed."
+      - question: "Quel métier a-t-elle fait ?"
+        line: 4
+        options:
+          - text: "Guide de montagne"
+            feedback: "La montagne, c’était à vingt ans. Cherchez became."
+          - text: "Médecin"
+            feedback: "Il n’y a pas de doctor ici. Cherchez became."
+          - text: "Professeure"
+            correct: true
+            feedback: "She became a teacher."
+
+  - id: say-it
+    type: speaking
+    context: "Vous présentez une amie d’enfance."
+    text: "We grew up in the same street."
+    translation: "Nous avons grandi dans la même rue."
+    tip: "Grew se dit « grou »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous faites connaissance avec une voisine."
+    text: "Do you speak a foreign language?"
+    translation: "Parlez-vous une langue étrangère ?"
+    tip: "Le g de foreign ne s’entend pas."

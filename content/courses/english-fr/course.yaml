@@ -137,11 +137,16 @@ skills:
     theme: pronunciation
     level: A1
     lessons: [breathe-the-h]
+  - id: words-classroom
+    title: En cours d’anglais
+    theme: words
+    level: A1
+    lessons: [in-class]
   - id: introduce-yourself
     title: Se présenter, parler de soi
     theme: situations
     level: A1
-    requires: [be-present, be-questions, be-or-have, words-numbers, present-simple, sound-h]
+    requires: [be-present, be-questions, be-or-have, words-numbers, present-simple, words-classroom, sound-h]
     lessons: [first-meeting, talk-about-family, waiting-room, first-day, say-who-you-are]
   - id: present-continuous
     title: Dire ce qui se passe maintenant
@@ -301,7 +306,7 @@ skills:
     title: Famille
     theme: words
     level: A1
-    lessons: [family-words]
+    lessons: [family-words, close-family]
     practice: [more-words-family]
   - id: words-time
     title: Heure, jours et moments
@@ -314,25 +319,25 @@ skills:
     title: Travail
     theme: words
     level: A1
-    lessons: [work-words]
+    lessons: [work-words, computer-and-desk]
     practice: [more-words-work]
   - id: words-home
     title: Maison
     theme: words
     level: A1
-    lessons: [home-words]
+    lessons: [home-words, sofa-and-shelf]
     practice: [more-words-home]
   - id: words-body
     title: Corps et santé
     theme: words
     level: A1
-    lessons: [body-words]
+    lessons: [body-words, arms-and-legs, health-words]
     practice: [more-words-body]
   - id: words-food
     title: Nourriture et repas
     theme: words
     level: A1
-    lessons: [food-words, drinks-and-snacks]
+    lessons: [food-words, drinks-and-snacks, salt-and-pepper]
   - id: words-verbs
     title: Verbes de tous les jours
     theme: words
@@ -342,24 +347,24 @@ skills:
     title: Ville et transports
     theme: words
     level: A1
-    lessons: [town-words]
+    lessons: [town-words, corner-and-square]
     practice: [more-words-town]
   - id: words-clothes
     title: Vêtements et couleurs
     theme: words
     level: A1
-    lessons: [clothes-and-colours]
+    lessons: [clothes-and-colours, belts-and-boots]
     practice: [more-words-clothes]
   - id: words-weather
     title: Météo et mois
     theme: words
     level: A1
-    lessons: [weather-and-months]
+    lessons: [weather-and-months, autumn-months]
   - id: words-free-time
     title: Temps libre
     theme: words
     level: A1
-    lessons: [free-time]
+    lessons: [free-time, sport-and-stories]
   - id: words-people
     title: Décrire les gens
     theme: words
@@ -397,11 +402,16 @@ skills:
     theme: pronunciation
     level: A1
     lessons: [ship-or-sheep]
+  - id: words-actions
+    title: D’autres verbes utiles
+    theme: words
+    level: A1
+    lessons: [choose-and-remember]
   - id: likes
     title: Dire ce que l’on aime
     theme: situations
     level: A1
-    requires: [words-free-time, questions-do, negation-do, short-answers, question-words, sound-i]
+    requires: [words-free-time, questions-do, negation-do, short-answers, question-words, words-actions, sound-i]
     lessons: [what-do-you-like, class-favourites, ask-about-hobbies, likes-aloud]
   - id: final-s
     title: Le s final
@@ -409,11 +419,16 @@ skills:
     level: A1
     requires: [present-simple, plurals]
     lessons: [hear-the-s]
+  - id: words-small
+    title: Les petits mots utiles
+    theme: words
+    level: A1
+    lessons: [sometimes-also]
   - id: daily-life
     title: Raconter sa journée
     theme: situations
     level: A1
-    requires: [words-time, words-verbs, time-prepositions, frequency-adverbs, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors, final-s]
+    requires: [words-time, words-verbs, time-prepositions, frequency-adverbs, words-small, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors, final-s]
     lessons: [text-messages, voice-messages, talk-about-your-day, lunch-with-ben, say-your-day]
   - id: silent-letters
     title: Les lettres muettes
@@ -522,11 +537,16 @@ skills:
     cefrj: [127]
     lessons: [have-to-or-not]
     practice: [more-have-to]
+  - id: words-travel
+    title: En voyage
+    theme: words
+    level: A2
+    lessons: [guests-and-journeys]
   - id: hotel-airport
     title: À l’hôtel, à l’aéroport
     theme: situations
     level: A2
-    requires: [there-is, can, have-to, simple-or-continuous]
+    requires: [there-is, can, have-to, simple-or-continuous, words-travel]
     lessons: [travel-emails, at-the-hotel, at-the-airport, boarding-announcements, lost-suitcase, hotel-aloud]
   - id: should
     title: Should
@@ -542,11 +562,16 @@ skills:
     level: A2
     requires: [past-simple]
     lessons: [say-the-ed]
+  - id: words-nature
+    title: La nature
+    theme: words
+    level: A2
+    lessons: [lakes-and-mountains]
   - id: weekend-and-plans
     title: Raconter son week-end, ses projets
     theme: situations
     level: A2
-    requires: [words-weather, past-simple, past-questions, going-to, will, ed-endings]
+    requires: [words-weather, past-simple, past-questions, going-to, will, words-nature, ed-endings]
     lessons: [monday-emails, talk-about-the-weekend, ask-about-a-trip, office-lunch, talk-about-plans, make-plans-together, weekend-aloud]
   - id: like-ing
     title: Dire ce qu’on aime faire
@@ -571,11 +596,21 @@ skills:
     cefrj: [155, 156]
     lessons: [if-and-when]
     practice: [more-zero-conditional]
+  - id: words-thinking
+    title: Penser et décider
+    theme: words
+    level: A2
+    lessons: [agree-and-decide]
+  - id: words-linking
+    title: D’autres petits mots
+    theme: words
+    level: A2
+    lessons: [while-and-instead]
   - id: give-advice
     title: Conseiller un ami
     theme: situations
     level: A2
-    requires: [should, like-ing, bored-boring, zero-conditional]
+    requires: [should, like-ing, bored-boring, zero-conditional, words-thinking, words-linking]
     lessons: [liam-cant-sleep, everyone-has-advice, sarah-needs-advice, advise-aloud]
   - id: polite-requests
     title: Demander poliment
@@ -585,11 +620,16 @@ skills:
     cefrj: [250, 252]
     lessons: [ask-politely]
     practice: [more-polite-requests]
+  - id: words-table
+    title: À table
+    theme: words
+    level: A2
+    lessons: [plates-and-bowls]
   - id: cafe-restaurant
     title: Au café et au restaurant
     theme: situations
     level: A2
-    requires: [words-food, want-to, some-any, polite-requests]
+    requires: [words-food, want-to, some-any, polite-requests, words-table]
     lessons: [at-the-cafe, next-table, at-the-restaurant, mistake-and-bill, restaurant-aloud]
   - id: countable-nouns
     title: Noms dénombrables ou non
@@ -643,11 +683,16 @@ skills:
     cefrj: [38, 39]
     lessons: [cheaper-or-more]
     practice: [more-comparatives]
+  - id: words-money
+    title: L’argent
+    theme: words
+    level: A2
+    lessons: [borrow-and-lend]
   - id: shopping
     title: Faire des achats
     theme: situations
     level: A2
-    requires: [words-clothes, this-that, much-many, degree-adverbs, comparatives]
+    requires: [words-clothes, this-that, much-many, degree-adverbs, comparatives, words-money]
     lessons: [shop-signs, at-the-clothes-shop, at-the-market, in-the-big-shop, compare-and-choose, take-it-back, shopping-aloud]
   - id: superlatives
     title: Superlatif
@@ -665,11 +710,16 @@ skills:
     cefrj: [172, 173, 174]
     lessons: [the-woman-who, the-film-we-saw]
     practice: [more-relative-pronouns]
+  - id: words-sights
+    title: Visiter une région
+    theme: words
+    level: A2
+    lessons: [castles-and-villages]
   - id: show-around
     title: Faire visiter sa ville
     theme: situations
     level: A2
-    requires: [superlatives, relative-pronouns]
+    requires: [superlatives, relative-pronouns, words-sights]
     lessons: [emma-comes-to-town, city-tour, who-is-that, show-around-aloud]
   - id: possessive-pronouns
     title: À moi, à vous, à elle
@@ -703,11 +753,21 @@ skills:
     cefrj: [21]
     lessons: [to-from-into]
     practice: [more-movement-prepositions]
+  - id: words-objects
+    title: Décrire un objet
+    theme: words
+    level: A2
+    lessons: [leather-or-wood]
+  - id: words-trouble
+    title: Un problème urgent
+    theme: words
+    level: A2
+    lessons: [fire-and-accident]
   - id: lost-property
     title: Retrouver un objet perdu
     theme: situations
     level: A2
-    requires: [irregular-verbs, possessive-pronouns, somebody-anything, past-continuous, movement-prepositions]
+    requires: [irregular-verbs, possessive-pronouns, somebody-anything, past-continuous, movement-prepositions, words-objects, words-trouble]
     lessons: [lost-and-found, bag-on-the-bus, follow-the-bag, liam-has-it, say-what-you-lost]
   - id: present-for-future
     title: Ce qui est déjà prévu
@@ -747,17 +807,32 @@ skills:
     cefrj: [55]
     lessons: [turn-it-off]
     practice: [more-phrasal-verbs]
+  - id: words-party
+    title: La fête
+    theme: words
+    level: A2
+    lessons: [fun-and-loud]
   - id: plan-a-party
     title: Préparer une fête
     theme: situations
     level: A2
-    requires: [present-for-future, zero-article, two-objects, purpose-to, phrasal-verbs]
+    requires: [present-for-future, zero-article, two-objects, purpose-to, phrasal-verbs, words-party]
     lessons: [liams-idea, party-messages, the-surprise, party-aloud]
+  - id: words-impressions
+    title: Donner son impression
+    theme: words
+    level: A2
+    lessons: [strange-and-warm]
+  - id: words-life
+    title: Raconter une vie
+    theme: words
+    level: A2
+    lessons: [born-and-grow-up]
   - id: share-experiences
     title: Raconter ses expériences
     theme: situations
     level: A2
-    requires: [present-perfect, manner-adverbs, adverb-and-object, adverbs-with-auxiliaries]
+    requires: [present-perfect, words-impressions, words-life, manner-adverbs, adverb-and-object, adverbs-with-auxiliaries]
     lessons: [have-you-ever, help-ben-out, experiences-aloud]
 
   # B1

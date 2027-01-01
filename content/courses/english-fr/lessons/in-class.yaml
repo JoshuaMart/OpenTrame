@@ -1,0 +1,110 @@
+schema: 1
+id: in-class
+title: "En cours d’anglais"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: class-words
+    type: words
+    text: "De quoi suivre un cours, même au fond de la classe."
+    words:
+      - text: "lesson"
+        translation: "la leçon"
+      - text: "sentence"
+        translation: "la phrase"
+      - text: "mean"
+        translation: "vouloir dire"
+        note: "Pour demander un sens : What does it mean?"
+      - text: "homework"
+        translation: "les devoirs"
+        note: "Toujours au singulier, même quand il y en a beaucoup."
+      - text: "pencil"
+        translation: "le crayon"
+      - text: "notebook"
+        translation: "le cahier"
+      - text: "classroom"
+        translation: "la salle de classe"
+      - text: "dictionary"
+        translation: "le dictionnaire"
+        note: "Au pluriel : dictionaries."
+
+  - id: this-word
+    type: gap-choice
+    before: "What does this word"
+    after: "?"
+    translation: "Que veut dire ce mot ?"
+    options:
+      - text: "say"
+        feedback: "Say, c’est dire tout court. Pour le sens d’un mot : What does this word mean?"
+      - text: "mean"
+        correct: true
+        feedback: "Votre meilleure question en cours."
+      - text: "means"
+        feedback: "Does porte déjà le -s, donc le verbe n’en prend pas : mean."
+
+  - id: perfect-homework
+    type: gap-choice
+    before: "Your"
+    after: "is perfect."
+    translation: "Vos devoirs sont parfaits."
+    options:
+      - text: "homework"
+        correct: true
+        feedback: "Pas de -s, et is au singulier."
+      - text: "homeworks"
+        feedback: "Homework ne prend pas de -s, et le verbe is le confirme : your homework is perfect."
+      - text: "housework"
+        feedback: "Housework, c’est le ménage. Les devoirs : homework."
+
+  - id: school-notice
+    type: reading
+    context: "Votre future école d’anglais met cette feuille en ligne."
+    form: sign
+    title:
+      text: "ENGLISH CLASS"
+      translation: "COURS D’ANGLAIS"
+    lines:
+      - text: "Today, the lesson is in classroom four."
+        translation: "Aujourd’hui, la leçon est dans la salle quatre."
+      - text: "You need a notebook and a pencil."
+        translation: "Il vous faut un cahier et un crayon."
+      - text: "The homework is on page ten."
+        translation: "Les devoirs sont à la page dix."
+    questions:
+      - question: "Où a lieu le cours ?"
+        line: 1
+        options:
+          - text: "Au quatrième étage"
+            feedback: "Four est bien là, mais lisez le mot juste avant."
+          - text: "Dans la salle 4"
+            correct: true
+            feedback: "Classroom four, c’est la salle quatre."
+          - text: "Dans la salle 10"
+            feedback: "Dix, c’est le numéro d’une page. Relisez la première ligne."
+      - question: "Que faut-il avoir ?"
+        line: 2
+        options:
+          - text: "De quoi écrire"
+            correct: true
+            feedback: "A notebook and a pencil : un cahier et un crayon."
+          - text: "Un dictionnaire"
+            feedback: "Il n’y a pas de dictionary sur la feuille. Cherchez need."
+          - text: "Le livre du professeur"
+            feedback: "La feuille ne parle pas du professeur. Cherchez need."
+
+  - id: say-it
+    type: speaking
+    context: "Un mot vous échappe."
+    text: "What does it mean?"
+    translation: "Qu’est-ce que cela veut dire ?"
+    tip: "Mean se dit « mine », avec un « i » long."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "En classe, votre voisin cherche de quoi écrire."
+    text: "I have a pencil."
+    translation: "J’ai un crayon."
+    tip: "La voix appuie sur le début de pencil."

@@ -1,0 +1,113 @@
+schema: 1
+id: computer-and-desk
+title: "Au bureau"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-my-desk
+    type: words
+    text: "Tout ce qu’il y a autour de vous au travail, ou presque."
+    words:
+      - text: "computer"
+        translation: "l’ordinateur"
+      - text: "desk"
+        translation: "le bureau (le meuble)"
+        note: "La pièce ou l’entreprise, c’est office."
+      - text: "screen"
+        translation: "l’écran"
+      - text: "website"
+        translation: "le site web"
+      - text: "customer"
+        translation: "le client"
+        note: "Celui d’un magasin. Pour un avocat ou une agence, l’anglais dit plutôt client."
+      - text: "manager"
+        translation: "le responsable"
+      - text: "paper"
+        translation: "le papier"
+        note: "Sans -s pour la matière. A paper, c’est aussi un journal."
+      - text: "list"
+        translation: "la liste"
+
+  - id: on-the-desk
+    type: gap-choice
+    before: "The computer is on my"
+    after: "."
+    translation: "L’ordinateur est sur mon bureau."
+    options:
+      - text: "office"
+        feedback: "Office, c’est la pièce. Le meuble : my desk."
+      - text: "screen"
+        feedback: "Screen, c’est l’écran. Le meuble : my desk."
+      - text: "desk"
+        correct: true
+        feedback: "Le meuble, pas la pièce."
+
+  - id: new-customer
+    type: gap-choice
+    before: "The shop has a new"
+    after: "."
+    translation: "Le magasin a un nouveau client."
+    options:
+      - text: "customer"
+        correct: true
+        feedback: "Customer, la personne qui achète."
+      - text: "custom"
+        feedback: "Custom, c’est une coutume. Le client : a customer."
+      - text: "manager"
+        feedback: "Manager, c’est le responsable. Le client : a customer."
+
+  - id: black-screen
+    type: reading
+    context: "Au bureau, un courriel de Ben arrive."
+    form: email
+    from: "Ben"
+    title:
+      text: "Help!"
+      translation: "À l’aide !"
+    lines:
+      - text: "My screen is black again."
+        translation: "Mon écran est de nouveau noir."
+      - text: "Do you have another computer?"
+        translation: "Avez-vous un autre ordinateur ?"
+      - text: "The manager needs my list today."
+        translation: "Le responsable a besoin de ma liste aujourd’hui."
+      - text: "I also need a coffee!"
+        translation: "J’ai aussi besoin d’un café !"
+    questions:
+      - question: "Quel est le problème de Ben ?"
+        line: 1
+        options:
+          - text: "Son écran est noir"
+            correct: true
+            feedback: "My screen is black again."
+          - text: "Il a perdu sa liste"
+            feedback: "Quelqu’un attend la liste, mais elle n’est pas perdue. Relisez la première ligne."
+          - text: "Il est en retard"
+            feedback: "Il ne dit rien de l’heure. Relisez la première ligne."
+      - question: "Qui attend la liste ?"
+        line: 3
+        options:
+          - text: "Un client"
+            feedback: "Il n’y a pas de customer dans ce message. Cherchez list."
+          - text: "Le responsable"
+            correct: true
+            feedback: "The manager needs my list."
+          - text: "Ben"
+            feedback: "C’est lui qui doit la donner. Cherchez needs."
+
+  - id: say-it
+    type: speaking
+    context: "Un collègue regarde votre ordinateur avec pitié."
+    text: "My computer is very old."
+    translation: "Mon ordinateur est très vieux."
+    tip: "La voix appuie sur le milieu de computer."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un client demande à voir le responsable."
+    text: "The manager is in a meeting."
+    translation: "Le responsable est en réunion."
+    tip: "La voix appuie sur le début de manager."

@@ -1,0 +1,112 @@
+schema: 1
+id: lakes-and-mountains
+title: "La nature"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: out-of-town
+    type: words
+    text: "Pour raconter une sortie sans boutiques ni réseau."
+    words:
+      - text: "tree"
+        translation: "l’arbre"
+      - text: "mountain"
+        translation: "la montagne"
+      - text: "lake"
+        translation: "le lac"
+      - text: "forest"
+        translation: "la forêt"
+      - text: "hill"
+        translation: "la colline"
+      - text: "island"
+        translation: "l’île"
+        note: "Le s ne se dit pas."
+      - text: "countryside"
+        translation: "la campagne"
+        note: "Country tout seul veut surtout dire « pays »."
+      - text: "horse"
+        translation: "le cheval"
+        note: "À ne pas confondre avec house, la maison."
+
+  - id: live-in-the-countryside
+    type: gap-choice
+    before: "They live in the"
+    after: "."
+    translation: "Ils habitent à la campagne."
+    options:
+      - text: "countryside"
+        correct: true
+        feedback: "La campagne, avec ses champs et ses vaches."
+      - text: "campaign"
+        feedback: "Campaign, c’est une campagne électorale ou publicitaire. Celle des vaches : the countryside."
+      - text: "mountain"
+        feedback: "Mountain, c’est la montagne. La campagne : the countryside."
+
+  - id: small-island
+    type: gap-choice
+    before: "We went to a small"
+    after: "by boat."
+    translation: "Nous sommes allés sur une petite île en bateau."
+    options:
+      - text: "lake"
+        feedback: "Lake, c’est le lac. Une île : an island."
+      - text: "Ireland"
+        feedback: "Ireland, c’est l’Irlande. Une île : an island."
+      - text: "island"
+        correct: true
+        feedback: "Le s s’écrit, mais ne se dit pas."
+
+  - id: autumn-walks
+    type: reading
+    context: "À la bibliothèque, une affiche annonce des balades."
+    form: sign
+    title:
+      text: "AUTUMN WALKS"
+      translation: "BALADES D’AUTOMNE"
+    lines:
+      - text: "Saturday 14 October: the lake and the forest"
+        translation: "Samedi 14 octobre : le lac et la forêt"
+      - text: "Sunday 5 November: the island, by boat"
+        translation: "Dimanche 5 novembre : l’île, en bateau"
+      - text: "Bring water and good shoes."
+        translation: "Apportez de l’eau et de bonnes chaussures."
+      - text: "No walks in December"
+        translation: "Pas de balade en décembre"
+    questions:
+      - question: "Quand va-t-on sur l’île ?"
+        line: 2
+        options:
+          - text: "En octobre"
+            feedback: "En octobre, c’est le lac et la forêt. Cherchez island."
+          - text: "En novembre"
+            correct: true
+            feedback: "Sunday 5 November, en bateau."
+          - text: "En décembre"
+            feedback: "Ce mois-là, il n’y a rien. Cherchez island."
+      - question: "Que faut-il apporter ?"
+        line: 3
+        options:
+          - text: "De l’eau"
+            correct: true
+            feedback: "Water, et de bonnes chaussures."
+          - text: "Un pique-nique"
+            feedback: "L’affiche ne parle pas de nourriture. Cherchez bring."
+          - text: "Un parapluie"
+            feedback: "Il n’y a pas d’umbrella ici. Cherchez bring."
+
+  - id: say-it
+    type: speaking
+    context: "Vous racontez votre baignade."
+    text: "The lake was very cold."
+    translation: "Le lac était très froid."
+    tip: "Lake rime avec cake."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande ce que vous avez fait samedi."
+    text: "We walked in the forest."
+    translation: "Nous avons marché dans la forêt."
+    tip: "Walked a une seule syllabe, et le l ne se dit pas."

@@ -1,6 +1,6 @@
 # Plan : vocabulaire et évaluation de niveau (anglais)
 
-**Proposé le 1er janvier 2027, à valider par le mainteneur** (P92 et P93 dans `docs/agents/decisions.md`), sauf deux points de l’évaluation, décidés (D52) : 80 % pour réussir, et aucun blocage. Rien n’est commencé : aucune leçon écrite, aucun code.
+**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots.** La suite n’est pas commencée.
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -10,16 +10,16 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 
 | | Entrées couvertes |
 |---|---|
-| Aujourd’hui, niveaux A1 et A2 | 711, soit 41 % |
-| Avec la première série (200 mots) | 920, soit 54 % |
-| **Avec les deux séries (500 mots)** | **1 232, soit 72 %** |
+| Avant ce plan, niveaux A1 et A2 | 711, soit 41 % |
+| **Aujourd’hui, avec la première série** (200 mots) | **922, soit 54 %** |
+| Avec les deux séries (500 mots) | 1 232, soit 72 % |
 
 - Comptage automatique, à quelques points près. « Couvert » veut dire présent dans une liste ou une phrase juste, pas appris.
 - Il restera environ 490 entrées, volontairement laissées de côté : *kangaroo*, *octopus*, *CD player*, doublons américains (*elevator*, *movie*), variantes, mots que l’on devine.
 
 ## Étapes
 
-- [ ] **1. Première série :** V1 à V25, environ 17 leçons, une par épisode.
+- [x] **1. Première série :** V1 à V25, en 25 leçons courtes, une par liste. Le plan en prévoyait 17, une par épisode, mais une leçon n’appartient qu’à une notion : deux listes sur des thèmes différents se révisent mieux à part.
 - [ ] **2. Suivre chaque mot.** Aujourd’hui, une erreur compte pour toute la liste. Avec près de 800 mots, les révisions seraient trop imprécises.
 - [ ] **3. Deuxième série, A1 :** V26 à V41, environ 9 leçons.
 - [ ] **4. Évaluation A1 → A2 :** les questions, le calcul, l’écran.
@@ -38,16 +38,16 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 | **Test rapide** | Trouver par où commencer | 10 questions au plus, pas faites pour mesurer un niveau |
 | **Révision du niveau**, après la dernière leçon | Revoir dix notions | Les exercices sont déjà connus, avec la correction. Elle ne conclut rien |
 
-### Ce que je propose
+### La forme
 
 Après la révision du niveau, une évaluation de **40 questions, environ 20 minutes** (durée à mesurer) :
 
 | Partie | Questions | Minimum |
 |---|---|---|
-| Grammaire | 14 | 10 (proposé) |
-| Mots | 14 | 10 (proposé) |
-| Comprendre : écoute et lecture | 12 | 8 (proposé) |
-| **Total** | **40** | **32, soit 80 %** (décidé) |
+| Grammaire | 14 | 10 |
+| Mots | 14 | 10 |
+| Comprendre : écoute et lecture | 12 | 8 |
+| **Total** | **40** | **32, soit 80 %** |
 
 - **Pourquoi 40 :** avec 80 % demandés, quelqu’un qui sait répondre à 60 % des questions passerait 17 fois sur 100 avec 10 questions, et moins d’une fois sur 100 avec 40.
 - **80 % est exigeant :** il faut en savoir un peu plus. Avec ces minimums, celui qui sait 80 % des réponses passe environ 54 fois sur 100, celui qui en sait 85 %, 82 fois, et celui qui en sait 90 %, 97 fois. C’est un calcul, avec des questions de même difficulté.
@@ -78,16 +78,11 @@ Après la révision du niveau, une évaluation de **40 questions, environ 20 min
 - Nouvelle `source` pour ces réponses. Vérifier la sauvegarde et la lecture des anciens fichiers.
 - Cette banque servira aussi au test court et au test complet déjà prévus (P21).
 
-## À décider
-
-1. **Les mots :** retirer, remplacer ou déplacer, avec le numéro. Exemple : « V7 sans *oven* ».
-2. **Les minimums par partie :** 10, 10 et 8, au lieu de la moitié.
-
-Le seuil de 80 % est à vérifier après les premiers essais : si des élèves à l’aise échouent souvent, les questions sont peut-être trop dures.
+**Le seuil de 80 % est à vérifier après les premiers essais** : si des élèves à l’aise échouent souvent, les questions sont peut-être trop dures.
 
 ## Les 500 mots
 
-Tous sont dans la liste de Cambridge, et aucun n’apparaît aujourd’hui dans une liste ou une phrase juste du cours. Leur utilité est l’avis de l’agent : pas de mesure de fréquence, pas de relecture par un professeur. Les mots les plus utiles sont dans la première série.
+Tous sont dans la liste de Cambridge, et aucun n’apparaissait avant ce plan dans une liste ou une phrase juste du cours. Leur utilité est l’avis de l’agent : pas de mesure de fréquence, pas de relecture par un professeur. Les mots les plus utiles sont dans la première série.
 
 « Notion » dit où va la liste : une notion existante du cours, ou une nouvelle. L’épisode A1 1 ne reçoit rien : on y apprend des phrases entières.
 

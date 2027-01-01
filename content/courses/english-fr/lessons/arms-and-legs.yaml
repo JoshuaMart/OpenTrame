@@ -1,0 +1,73 @@
+schema: 1
+id: arms-and-legs
+title: "Du visage aux doigts"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: from-face-to-finger
+    type: words
+    text: "Pour montrer où vous avez mal, ou décrire quelqu’un."
+    words:
+      - text: "hand"
+        translation: "la main"
+      - text: "arm"
+        translation: "le bras"
+      - text: "leg"
+        translation: "la jambe"
+      - text: "eye"
+        translation: "l’œil"
+        note: "Se prononce comme I, « je »."
+      - text: "ear"
+        translation: "l’oreille"
+      - text: "nose"
+        translation: "le nez"
+      - text: "face"
+        translation: "le visage"
+      - text: "finger"
+        translation: "le doigt"
+        note: "Le pouce a son propre nom : thumb."
+
+  - id: wash-hands
+    type: gap-choice
+    before: "I wash"
+    after: "."
+    translation: "Je me lave les mains."
+    options:
+      - text: "the hands"
+        feedback: "On dirait celles de quelqu’un d’autre. Pour les vôtres : my hands."
+      - text: "me the hands"
+        feedback: "C’est du mot à mot. En anglais, pas de « me », et my au lieu de « les » : I wash my hands."
+      - text: "my hands"
+        correct: true
+        feedback: "En anglais, on précise à qui elles sont."
+
+  - id: green-eyes
+    type: gap-choice
+    before: "She has green"
+    after: "."
+    translation: "Elle a les yeux verts."
+    options:
+      - text: "eyes"
+        correct: true
+        feedback: "Eyes, et l’adjectif devant."
+      - text: "ears"
+        feedback: "Ears, ce sont les oreilles. Les yeux : eyes."
+      - text: "eye"
+        feedback: "Elle en a deux : eyes, avec un s."
+
+  - id: say-it
+    type: speaking
+    context: "Vous décrivez une amie."
+    text: "She has long legs."
+    translation: "Elle a de longues jambes."
+    tip: "Le s de legs se dit « z »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande ce que vous faites toujours avant de manger."
+    text: "I wash my hands."
+    translation: "Je me lave les mains."
+    tip: "Hands commence par un souffle."

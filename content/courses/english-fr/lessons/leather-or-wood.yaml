@@ -1,0 +1,76 @@
+schema: 1
+id: leather-or-wood
+title: "Décrire un objet"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-it-looks-like
+    type: words
+    text: "Pour retrouver un objet, il faut dire à quoi il ressemble."
+    words:
+      - text: "handbag"
+        translation: "le sac à main"
+        note: "Aux États-Unis, on dit plutôt purse."
+      - text: "camera"
+        translation: "l’appareil photo"
+        note: "Se dit aussi pour filmer."
+      - text: "laptop"
+        translation: "l’ordinateur portable"
+      - text: "leather"
+        translation: "en cuir"
+        note: "C’est aussi le nom : le cuir."
+      - text: "wooden"
+        translation: "en bois"
+        note: "Le bois, c’est wood."
+      - text: "gold"
+        translation: "en or"
+      - text: "silver"
+        translation: "en argent"
+        note: "L’argent que l’on dépense, c’est money."
+      - text: "round"
+        translation: "rond"
+
+  - id: leather-bag
+    type: gap-choice
+    before: "It’s a"
+    after: "."
+    translation: "C’est un sac en cuir."
+    options:
+      - text: "bag leather"
+        feedback: "C’est l’ordre du français. La matière passe devant : a leather bag."
+      - text: "leather bag"
+        correct: true
+        feedback: "La matière d’abord, l’objet ensuite."
+      - text: "bag in leather"
+        feedback: "« En cuir » se met devant, sans in : a leather bag."
+
+  - id: lost-camera
+    type: gap-choice
+    before: "I lost my"
+    after: "."
+    translation: "J’ai perdu mon appareil photo."
+    options:
+      - text: "photo"
+        feedback: "Photo, c’est l’image. L’appareil : my camera."
+      - text: "laptop"
+        feedback: "Laptop, c’est l’ordinateur portable. L’appareil photo : my camera."
+      - text: "camera"
+        correct: true
+        feedback: "Camera, pour les photos et pour les films."
+
+  - id: say-it
+    type: speaking
+    context: "Au guichet, vous décrivez une boîte perdue."
+    text: "It’s a round wooden box."
+    translation: "C’est une boîte ronde en bois."
+    tip: "Le d de round s’entend."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez laissé quelque chose dans le train."
+    text: "I lost my camera."
+    translation: "J’ai perdu mon appareil photo."
+    tip: "La voix appuie sur le début de camera."

@@ -1,0 +1,74 @@
+schema: 1
+id: agree-and-decide
+title: "Penser et décider"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: make-up-your-mind
+    type: words
+    text: "Pour donner votre avis, ou en changer."
+    words:
+      - text: "believe"
+        translation: "croire"
+      - text: "agree"
+        translation: "être d’accord"
+        note: "C’est un verbe : I agree, sans am."
+      - text: "decide"
+        translation: "décider"
+      - text: "hope"
+        translation: "espérer"
+      - text: "happen"
+        translation: "se passer"
+        note: "What happened? : « Que s’est-il passé ? »"
+      - text: "improve"
+        translation: "améliorer"
+      - text: "save"
+        translation: "économiser"
+        note: "Se dit aussi pour « sauver »."
+      - text: "share"
+        translation: "partager"
+
+  - id: agree-with-you
+    type: gap-choice
+    before: "I"
+    after: "with you."
+    translation: "Je suis d’accord avec vous."
+    options:
+      - text: "am agree"
+        feedback: "Le « suis » ne se traduit pas : I agree."
+      - text: "agree"
+        correct: true
+        feedback: "Agree est déjà le verbe."
+      - text: "believe"
+        feedback: "Believe, c’est croire. Être d’accord : I agree."
+
+  - id: what-happened
+    type: gap-choice
+    before: "What"
+    after: "?"
+    translation: "Que s’est-il passé ?"
+    options:
+      - text: "passed"
+        feedback: "Passed, c’est « passé devant » ou « réussi ». Pour un événement : What happened?"
+      - text: "arrived"
+        feedback: "Arrived, c’est arriver quelque part. Pour un événement : What happened?"
+      - text: "happened"
+        correct: true
+        feedback: "La question à poser quand quelqu’un arrive en larmes."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami trouve le film trop long, et vous aussi."
+    text: "I agree with you."
+    translation: "Je suis d’accord avec vous."
+    tip: "La voix appuie sur la fin de agree."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Deux films vous tentent, et la séance va commencer."
+    text: "I can’t decide."
+    translation: "Je n’arrive pas à décider."
+    tip: "La voix appuie sur la fin de decide."

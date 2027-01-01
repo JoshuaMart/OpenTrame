@@ -1,0 +1,77 @@
+schema: 1
+id: strange-and-warm
+title: "Donner son impression"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: more-than-good
+    type: words
+    text: "Pour dire plus que good et bad."
+    words:
+      - text: "amazing"
+        translation: "incroyable"
+        note: "Dans le bon sens."
+      - text: "awful"
+        translation: "affreux"
+        note: "Le contraire de amazing."
+      - text: "strange"
+        translation: "étrange"
+      - text: "frightened"
+        translation: "effrayé"
+        note: "Ce qui fait peur est frightening."
+      - text: "rich"
+        translation: "riche"
+      - text: "poor"
+        translation: "pauvre"
+        note: "Le pauvre Ben ! : Poor Ben!"
+      - text: "warm"
+        translation: "chaud (agréable)"
+        note: "Très chaud, c’est hot."
+      - text: "high"
+        translation: "haut"
+        note: "Pour une montagne, un mur ou un prix. Une personne est tall."
+
+  - id: of-dogs
+    type: gap-choice
+    before: "I’m"
+    after: "of dogs."
+    translation: "J’ai peur des chiens."
+    options:
+      - text: "frightening"
+        feedback: "Frightening, c’est ce qui fait peur. Vous, vous êtes frightened."
+      - text: "frightened"
+        correct: true
+        feedback: "Avec am, puis of."
+      - text: "fright"
+        feedback: "Fright, c’est une peur, un nom. Après am : frightened."
+
+  - id: awful-film
+    type: gap-choice
+    before: "The film was"
+    after: "."
+    translation: "Le film était affreux."
+    options:
+      - text: "awful"
+        correct: true
+        feedback: "Vraiment mauvais."
+      - text: "amazing"
+        feedback: "Amazing, c’est incroyable, dans le bon sens. Affreux : awful."
+      - text: "strange"
+        feedback: "Strange, c’est étrange. Affreux : awful."
+
+  - id: say-it
+    type: speaking
+    context: "Vous racontez une promenade en montagne."
+    text: "The view was amazing."
+    translation: "La vue était incroyable."
+    tip: "La voix appuie sur le milieu de amazing."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre porte est ouverte, et vous l’aviez fermée."
+    text: "That’s strange."
+    translation: "C’est étrange."
+    tip: "Strange a une seule syllabe."

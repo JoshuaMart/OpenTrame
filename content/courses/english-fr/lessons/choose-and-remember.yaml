@@ -1,0 +1,113 @@
+schema: 1
+id: choose-and-remember
+title: "D’autres verbes utiles"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: eight-verbs
+    type: words
+    text: "Huit verbes pour la classe, la maison et les bons moments."
+    words:
+      - text: "begin"
+        translation: "commencer"
+        note: "Comme start, en un peu plus soigné."
+      - text: "choose"
+        translation: "choisir"
+      - text: "remember"
+        translation: "se souvenir"
+      - text: "practise"
+        translation: "s’entraîner"
+        note: "Avec un s au Royaume-Uni. Aux États-Unis : practice."
+      - text: "get dressed"
+        translation: "s’habiller"
+        note: "Pas de « se » : I get dressed."
+      - text: "sit down"
+        translation: "s’asseoir"
+      - text: "laugh"
+        translation: "rire"
+      - text: "cry"
+        translation: "pleurer"
+        note: "Avec she : she cries."
+
+  - id: her-name
+    type: gap-choice
+    before: "I don’t"
+    after: "her name."
+    translation: "Je ne me souviens pas de son nom."
+    options:
+      - text: "remember me"
+        feedback: "« Me » ne se traduit pas : I don’t remember her name."
+      - text: "remember"
+        correct: true
+        feedback: "Un seul mot, sans « me » ni « de »."
+      - text: "remember of"
+        feedback: "Ce « de » ne se traduit pas : I don’t remember her name."
+
+  - id: please-sit
+    type: gap-choice
+    before: "Please"
+    after: "."
+    translation: "Asseyez-vous, s’il vous plaît."
+    options:
+      - text: "sit you"
+        feedback: "« Vous » ne se traduit pas ici : please sit down."
+      - text: "get dressed"
+        feedback: "Get dressed, c’est s’habiller. S’asseoir : sit down."
+      - text: "sit down"
+        correct: true
+        feedback: "Sit, puis down."
+
+  - id: drawing-class
+    type: reading
+    context: "Dans le couloir de l’école, une affiche."
+    form: sign
+    title:
+      text: "DRAWING CLASS"
+      translation: "COURS DE DESSIN"
+    lines:
+      - text: "We begin at ten."
+        translation: "Nous commençons à dix heures."
+      - text: "Choose a picture and sit down."
+        translation: "Choisissez une image et asseyez-vous."
+      - text: "At eleven, we read a story."
+        translation: "À onze heures, nous lisons une histoire."
+      - text: "Practise at home with your children!"
+        translation: "Entraînez-vous à la maison avec vos enfants !"
+    questions:
+      - question: "À quelle heure commence le cours ?"
+        line: 1
+        options:
+          - text: "À 9 heures"
+            feedback: "Cette heure n’est pas sur l’affiche. Cherchez begin."
+          - text: "À 10 heures"
+            correct: true
+            feedback: "We begin at ten."
+          - text: "À 11 heures"
+            feedback: "À onze heures, il se passe autre chose. Cherchez begin."
+      - question: "Que fait-on avant de s’asseoir ?"
+        line: 2
+        options:
+          - text: "On choisit une image"
+            correct: true
+            feedback: "Choose a picture, puis sit down."
+          - text: "On lit une histoire"
+            feedback: "La lecture vient plus tard. Cherchez sit down."
+          - text: "On s’entraîne"
+            feedback: "Cela, c’est pour la maison. Cherchez sit down."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande l’heure du cours."
+    text: "We begin at nine."
+    translation: "Nous commençons à neuf heures."
+    tip: "La voix appuie sur la deuxième syllabe de begin."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous croisez quelqu’un que vous connaissez, mais son nom vous échappe."
+    text: "I don’t remember your name."
+    translation: "Je ne me souviens pas de votre nom."
+    tip: "La voix appuie sur le milieu de remember."

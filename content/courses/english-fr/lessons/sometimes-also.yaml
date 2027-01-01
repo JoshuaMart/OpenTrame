@@ -1,0 +1,75 @@
+schema: 1
+id: sometimes-also
+title: "Les petits mots utiles"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: little-words
+    type: words
+    text: "Des petits mots qui servent dans presque toutes les conversations."
+    words:
+      - text: "sometimes"
+        translation: "parfois"
+        note: "Se met aussi au début de la phrase."
+      - text: "also"
+        translation: "aussi"
+        note: "Avant le verbe, mais après be, comme often."
+      - text: "almost"
+        translation: "presque"
+      - text: "soon"
+        translation: "bientôt"
+      - text: "another"
+        translation: "un autre"
+        note: "An et other, collés en un seul mot."
+      - text: "during"
+        translation: "pendant"
+        note: "Devant un nom : during lunch."
+      - text: "finally"
+        translation: "enfin"
+      - text: "quickly"
+        translation: "vite"
+
+  - id: on-saturdays
+    type: gap-choice
+    before: "I"
+    after: "work on Saturdays."
+    translation: "Je travaille parfois le samedi."
+    options:
+      - text: "some time"
+        feedback: "Some time, c’est « un peu de temps ». Parfois : sometimes, en un seul mot."
+      - text: "sometimes"
+        correct: true
+        feedback: "Devant le verbe, comme often et never."
+      - text: "soon"
+        feedback: "Soon, c’est bientôt. Parfois : sometimes."
+
+  - id: speaks-spanish
+    type: gap-choice
+    before: "She speaks English. She"
+    after: "Spanish."
+    translation: "Elle parle anglais. Elle parle aussi espagnol."
+    options:
+      - text: "also speaks"
+        correct: true
+        feedback: "Also passe devant le verbe."
+      - text: "speaks also"
+        feedback: "C’est l’ordre du français. En anglais, also passe devant : she also speaks Spanish."
+      - text: "too speaks"
+        feedback: "Too veut bien dire « aussi », mais il se met à la fin. Devant le verbe : also."
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez de vos soirées."
+    text: "I sometimes cook for friends."
+    translation: "Je cuisine parfois pour des amis."
+    tip: "Sometimes a deux syllabes, et la voix appuie sur la première."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous quittez une amie, mais pas pour longtemps."
+    text: "See you soon!"
+    translation: "À bientôt !"
+    tip: "Soon se dit avec un « ou » long."

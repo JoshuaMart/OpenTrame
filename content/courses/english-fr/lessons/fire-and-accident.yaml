@@ -1,0 +1,114 @@
+schema: 1
+id: fire-and-accident
+title: "Un problème urgent"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: when-it-goes-wrong
+    type: words
+    text: "À apprendre au calme, avant d’en avoir besoin."
+    words:
+      - text: "accident"
+        translation: "l’accident"
+      - text: "fire"
+        translation: "le feu"
+        note: "Pour alerter tout le monde : Fire!"
+      - text: "police station"
+        translation: "le commissariat"
+      - text: "steal"
+        translation: "voler (dérober)"
+        note: "Au passé : stole."
+      - text: "hit"
+        translation: "heurter"
+        note: "Ne change pas au passé."
+      - text: "break down"
+        translation: "tomber en panne"
+        note: "Au passé : broke down."
+      - text: "shout"
+        translation: "crier"
+      - text: "hurry"
+        translation: "se dépêcher"
+        note: "Dépêchez-vous ! : Hurry up!"
+
+  - id: stolen-bag
+    type: gap-choice
+    before: "Somebody"
+    after: "my bag."
+    translation: "Quelqu’un a volé mon sac."
+    options:
+      - text: "stole"
+        correct: true
+        feedback: "Stole, le passé de steal."
+      - text: "flew"
+        feedback: "Flew, c’est voler dans les airs. Prendre un sac : stole."
+      - text: "stealed"
+        feedback: "Steal est irrégulier : stole."
+
+  - id: car-trouble
+    type: gap-choice
+    before: "My car"
+    after: "yesterday."
+    translation: "Ma voiture est tombée en panne hier."
+    options:
+      - text: "fell down"
+        feedback: "Fell down, c’est tomber par terre. Tomber en panne : broke down."
+      - text: "broke up"
+        feedback: "Broke up, c’est se séparer, pour un couple. Tomber en panne : broke down."
+      - text: "broke down"
+        correct: true
+        feedback: "Broke, le passé de break, puis down."
+
+  - id: did-you-see-it
+    type: reading
+    context: "Près de la gare, une affiche sur un mur."
+    form: sign
+    title:
+      text: "HAVE YOU SEEN IT?"
+      translation: "L’AVEZ-VOUS VU ?"
+    lines:
+      - text: "On Saturday, somebody stole my handbag in this street."
+        translation: "Samedi, quelqu’un a volé mon sac à main dans cette rue."
+      - text: "It’s a small, round, brown leather bag."
+        translation: "C’est un petit sac rond en cuir marron."
+      - text: "My silver camera was in it."
+        translation: "Mon appareil photo argenté était dedans."
+      - text: "Please call me, or go to the police station."
+        translation: "Appelez-moi, ou allez au commissariat."
+    questions:
+      - question: "Que s’est-il passé samedi ?"
+        line: 1
+        options:
+          - text: "Un accident"
+            feedback: "Personne ne s’est fait mal. Relisez la première ligne."
+          - text: "Un vol"
+            correct: true
+            feedback: "Somebody stole my handbag."
+          - text: "Un incendie"
+            feedback: "Il n’y a pas de fire ici. Relisez la première ligne."
+      - question: "Qu’y avait-il dans le sac ?"
+        line: 3
+        options:
+          - text: "Un appareil photo"
+            correct: true
+            feedback: "My silver camera was in it."
+          - text: "De l’argent"
+            feedback: "Silver donne ici la couleur. Lisez le mot qui suit."
+          - text: "Un ordinateur"
+            feedback: "Il n’y a pas de laptop ici. Cherchez was in it."
+
+  - id: say-it
+    type: speaking
+    context: "Vous expliquez votre retard."
+    text: "There was an accident."
+    translation: "Il y a eu un accident."
+    tip: "La voix appuie sur le début de accident."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous a volé votre sac. Vous arrêtez un passant."
+    text: "Where is the police station?"
+    translation: "Où est le commissariat ?"
+    tip: "La voix appuie sur la fin de police."

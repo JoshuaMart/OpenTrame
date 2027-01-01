@@ -1,0 +1,75 @@
+schema: 1
+id: sport-and-stories
+title: "Loisirs et sport"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: free-time-words
+    type: words
+    text: "De quoi parler de votre temps libre, sur un terrain ou un livre à la main."
+    words:
+      - text: "hobby"
+        translation: "le loisir"
+      - text: "picture"
+        translation: "l’image"
+        note: "Se dit aussi d’une photo ou d’un tableau."
+      - text: "drawing"
+        translation: "le dessin"
+      - text: "story"
+        translation: "l’histoire"
+        note: "Au pluriel : stories."
+      - text: "team"
+        translation: "l’équipe"
+        note: "Au Royaume-Uni : in a team. Aux États-Unis : on a team."
+      - text: "player"
+        translation: "le joueur"
+      - text: "ball"
+        translation: "le ballon"
+        note: "Petite ou grosse : une balle ou un ballon."
+      - text: "win"
+        translation: "gagner"
+
+  - id: in-our-team
+    type: gap-choice
+    before: "He’s in our"
+    after: "."
+    translation: "Il est dans notre équipe."
+    options:
+      - text: "player"
+        feedback: "Player, c’est un joueur tout seul. L’équipe : our team."
+      - text: "team"
+        correct: true
+        feedback: "Pour le sport comme pour le travail."
+      - text: "ball"
+        feedback: "Ball, c’est le ballon. L’équipe : our team."
+
+  - id: this-story
+    type: gap-choice
+    before: "I love this"
+    after: "."
+    translation: "J’adore cette histoire."
+    options:
+      - text: "history"
+        feedback: "History, c’est l’histoire des livres d’école. Celle que l’on raconte : this story."
+      - text: "picture"
+        feedback: "Picture, c’est une image. L’histoire : this story."
+      - text: "story"
+        correct: true
+        feedback: "Story, l’histoire que l’on raconte."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande si vous faites du sport."
+    text: "I play in a team."
+    translation: "Je joue dans une équipe."
+    tip: "Team rime avec « victime »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande votre loisir."
+    text: "My hobby is music."
+    translation: "Mon loisir, c’est la musique."
+    tip: "Hobby commence par un souffle."

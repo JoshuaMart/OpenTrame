@@ -1,0 +1,112 @@
+schema: 1
+id: close-family
+title: "Les proches"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: close-people
+    type: words
+    text: "Ceux que l’on appelle, que l’on présente, ou que l’on console la nuit."
+    words:
+      - text: "boy"
+        translation: "le garçon"
+      - text: "baby"
+        translation: "le bébé"
+        note: "Au pluriel : babies."
+      - text: "teenager"
+        translation: "l’adolescent"
+        note: "De thirteen à nineteen, tous les âges qui finissent en -teen."
+      - text: "boyfriend"
+        translation: "le petit ami"
+      - text: "girlfriend"
+        translation: "la petite amie"
+      - text: "grandfather"
+        translation: "le grand-père"
+      - text: "mum"
+        translation: "maman"
+        note: "Au Royaume-Uni. Aux États-Unis : mom."
+      - text: "dad"
+        translation: "papa"
+
+  - id: he-is-eighty
+    type: gap-choice
+    before: "My"
+    after: "is eighty."
+    translation: "Mon grand-père a quatre-vingts ans."
+    options:
+      - text: "grandmother"
+        feedback: "Grandmother, c’est la grand-mère. Le grand-père : grandfather."
+      - text: "big father"
+        feedback: "« Grand » ne se traduit pas ici : grandfather, en un seul mot."
+      - text: "grandfather"
+        correct: true
+        feedback: "Grand, puis father, en un seul mot."
+
+  - id: he-is-fifteen
+    type: gap-choice
+    before: "He’s fifteen. He’s a"
+    after: "."
+    translation: "Il a quinze ans. C’est un adolescent."
+    options:
+      - text: "teenager"
+        correct: true
+        feedback: "Comme fifteen, l’âge finit en -teen."
+      - text: "baby"
+        feedback: "Baby, c’est le bébé. À quinze ans : a teenager."
+      - text: "boyfriend"
+        feedback: "Boyfriend, c’est le petit ami. Un adolescent : a teenager."
+
+  - id: family-day
+    type: reading
+    context: "Au café, une affiche près de la caisse."
+    form: sign
+    title:
+      text: "FAMILY DAY AT THE MUSEUM"
+      translation: "JOURNÉE EN FAMILLE AU MUSÉE"
+    lines:
+      - text: "Mums and dads: £5"
+        translation: "Mamans et papas : 5 £"
+      - text: "Teenagers: £2"
+        translation: "Adolescents : 2 £"
+      - text: "Babies: free"
+        translation: "Bébés : gratuit"
+      - text: "Hot chocolate for the children!"
+        translation: "Chocolat chaud pour les enfants !"
+    questions:
+      - question: "Combien paie une fille de quinze ans ?"
+        line: 2
+        options:
+          - text: "5 livres"
+            feedback: "C’est le prix pour les parents. Cherchez la ligne de son âge."
+          - text: "2 livres"
+            correct: true
+            feedback: "À quinze ans, c’est a teenager."
+          - text: "Rien"
+            feedback: "La ligne sans prix parle de babies. Cherchez celle de son âge."
+      - question: "Pour qui est-ce gratuit ?"
+        line: 3
+        options:
+          - text: "Les bébés"
+            correct: true
+            feedback: "Free veut dire « gratuit » ici."
+          - text: "Les mamans"
+            feedback: "Mums and dads paient leur entrée. Cherchez la ligne sans prix."
+          - text: "Les adolescents"
+            feedback: "Teenagers a un prix. Cherchez la ligne sans prix."
+
+  - id: say-it
+    type: speaking
+    context: "Au téléphone, vous reconnaissez la voix."
+    text: "Hi, Mum! How are you?"
+    translation: "Bonjour, maman ! Comment vas-tu ?"
+    tip: "Le u de mum est court, entre « a » et « e »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous montrez la photo d’un vieux monsieur."
+    text: "This is my grandfather."
+    translation: "C’est mon grand-père."
+    tip: "Le d de grand s’entend à peine."

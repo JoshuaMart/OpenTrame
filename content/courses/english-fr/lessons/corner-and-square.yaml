@@ -1,0 +1,112 @@
+schema: 1
+id: corner-and-square
+title: "Se repérer en ville"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: around-town
+    type: words
+    text: "Ces mots sont sur les panneaux, et dans la bouche des passants."
+    words:
+      - text: "corner"
+        translation: "le coin"
+      - text: "city centre"
+        translation: "le centre-ville"
+        note: "Aux États-Unis : downtown."
+      - text: "square"
+        translation: "la place"
+        note: "C’est aussi un carré. Le mot place désigne un endroit en général."
+      - text: "entrance"
+        translation: "l’entrée"
+      - text: "exit"
+        translation: "la sortie"
+      - text: "roundabout"
+        translation: "le rond-point"
+      - text: "along"
+        translation: "le long de"
+      - text: "through"
+        translation: "à travers"
+        note: "Il commence par un th soufflé, et finit par « ou »."
+
+  - id: bank-on-the-corner
+    type: gap-choice
+    before: "The bank is on the"
+    after: "."
+    translation: "La banque est au coin de la rue."
+    options:
+      - text: "coin"
+        feedback: "Coin, c’est une pièce de monnaie. Le coin de la rue : the corner."
+      - text: "square"
+        feedback: "Square, c’est la place. Le coin de la rue : the corner."
+      - text: "corner"
+        correct: true
+        feedback: "Là où deux rues se croisent."
+
+  - id: through-the-park
+    type: gap-choice
+    before: "We walk"
+    after: "the park."
+    translation: "Nous marchons à travers le parc."
+    options:
+      - text: "along"
+        feedback: "Along, c’est le long du parc, sans y entrer. À travers : through."
+      - text: "through"
+        correct: true
+        feedback: "On entre d’un côté, on sort de l’autre."
+      - text: "opposite"
+        feedback: "Opposite, c’est en face. À travers : through."
+
+  - id: town-map
+    type: reading
+    context: "Devant la gare, un plan de la ville."
+    form: sign
+    title:
+      text: "CITY CENTRE"
+      translation: "CENTRE-VILLE"
+    lines:
+      - text: "The museum is on the corner of Green Street."
+        translation: "Le musée est au coin de Green Street."
+      - text: "For the library, walk through the park."
+        translation: "Pour la bibliothèque, traversez le parc."
+      - text: "The entrance to the car park is on the square."
+        translation: "L’entrée du parking est sur la place."
+      - text: "The car park closes at eight."
+        translation: "Le parking ferme à huit heures."
+    questions:
+      - question: "Comment aller à la bibliothèque ?"
+        line: 2
+        options:
+          - text: "En traversant le parc"
+            correct: true
+            feedback: "Through the park : à travers le parc."
+          - text: "En longeant le parc"
+            feedback: "Pour longer, ce serait along. Cherchez library."
+          - text: "En passant par la place"
+            feedback: "La place, c’est pour les voitures. Cherchez library."
+      - question: "Où entre-t-on dans le parking ?"
+        line: 3
+        options:
+          - text: "Au coin de Green Street"
+            feedback: "À ce coin-là, il y a le musée. Cherchez car park."
+          - text: "Sur la place"
+            correct: true
+            feedback: "The entrance is on the square."
+          - text: "Derrière la gare"
+            feedback: "Le plan ne le dit pas. Cherchez car park."
+
+  - id: say-it
+    type: speaking
+    context: "Vous tournez en rond dans un grand magasin."
+    text: "Where is the exit, please?"
+    translation: "Où est la sortie, s’il vous plaît ?"
+    tip: "La voix appuie sur le début de exit."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un passant cherche la banque."
+    text: "It’s on the corner."
+    translation: "C’est au coin de la rue."
+    tip: "La voix appuie sur le début de corner."
