@@ -1,0 +1,112 @@
+schema: 1
+id: blame-and-apology
+title: "Le client a raison"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: at-the-counter
+    type: words
+    text: "Du coup de téléphone fâché à la poignée de main."
+    words:
+      - text: "service"
+        translation: "le service"
+        note: "La voix appuie sur le début."
+      - text: "urgent"
+        translation: "urgent"
+      - text: "request"
+        translation: "la demande"
+        note: "Pour obtenir quelque chose. Pour savoir quelque chose : a question."
+      - text: "apology"
+        translation: "les excuses"
+        note: "Le verbe : apologise. Aux États-Unis : apologize."
+      - text: "blame"
+        translation: "accuser"
+        note: "Blame somebody for something."
+      - text: "delivery"
+        translation: "la livraison"
+      - text: "solution"
+        translation: "la solution"
+      - text: "out of order"
+        translation: "hors service"
+        note: "Pour une machine, un ascenseur, des toilettes."
+
+  - id: take-the-stairs
+    type: gap-choice
+    before: "The lift is"
+    after: "."
+    translation: "L’ascenseur est hors service."
+    options:
+      - text: "out of work"
+        feedback: "Out of work, c’est « sans emploi », pour une personne. Hors service : out of order."
+      - text: "out of order"
+        correct: true
+        feedback: "Sur un papier, collé à la porte."
+      - text: "urgent"
+        feedback: "Urgent, c’est « urgent ». Hors service : out of order."
+
+  - id: not-the-dog
+    type: gap-choice
+    before: "Don’t"
+    after: "the dog! He was asleep."
+    translation: "N’accusez pas le chien ! Il dormait."
+    options:
+      - text: "blame"
+        correct: true
+        feedback: "Dire que c’est la faute de quelqu’un."
+      - text: "complain"
+        feedback: "Complain, c’est se plaindre. Accuser : blame."
+      - text: "solve"
+        feedback: "Solve, c’est résoudre. Accuser : blame."
+
+  - id: dear-customers
+    type: reading
+    context: "Sur la porte de la boulangerie, un papier. La file, elle, n’avance pas."
+    form: sign
+    title:
+      text: "DEAR CUSTOMERS"
+      translation: "CHERS CLIENTS"
+    lines:
+      - text: "Please accept our apologies. The oven is out of order."
+        translation: "Veuillez accepter nos excuses. Le four est hors service."
+      - text: "We have found a solution: cold sandwiches."
+        translation: "Nous avons trouvé une solution : des sandwichs froids."
+      - text: "Deliveries start again on Thursday. Please don’t blame the baker."
+        translation: "Les livraisons reprennent jeudi. N’accusez pas le boulanger, s’il vous plaît."
+    questions:
+      - question: "Pourquoi n’y a-t-il pas de pain ?"
+        line: 1
+        options:
+          - text: "Le boulanger est malade"
+            feedback: "Le papier donne une autre raison. Cherchez out of order."
+          - text: "La farine n’est pas arrivée"
+            feedback: "Le papier donne une autre raison. Cherchez out of order."
+          - text: "Le four ne marche plus"
+            correct: true
+            feedback: "The oven is out of order."
+      - question: "Que se passe-t-il jeudi ?"
+        line: 3
+        options:
+          - text: "Les livraisons reprennent"
+            correct: true
+            feedback: "Deliveries start again on Thursday."
+          - text: "Le four sera réparé"
+            feedback: "Le papier ne le dit pas. Cherchez Thursday."
+          - text: "Le magasin fermera"
+            feedback: "Le papier dit autre chose. Cherchez Thursday."
+
+  - id: say-it
+    type: speaking
+    context: "Vous appelez le dentiste un dimanche."
+    text: "Hello, it’s urgent."
+    translation: "Bonjour, c’est urgent."
+    tip: "La voix appuie sur le début de urgent."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "La réunion tourne en rond, et vous levez la main."
+    text: "I have a solution."
+    translation: "J’ai une solution."
+    tip: "La voix appuie sur « lou », au milieu de solution."

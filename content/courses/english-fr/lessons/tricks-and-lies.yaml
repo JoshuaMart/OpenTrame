@@ -1,0 +1,77 @@
+schema: 1
+id: tricks-and-lies
+title: "Franc, ou pas"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: true-or-false-friends
+    type: words
+    text: "Ce que l’on fait aux autres, et ce qu’on leur pardonne."
+    words:
+      - text: "lie"
+        translation: "mentir"
+        note: "Aussi un nom : tell a lie. Lie, lied, lied."
+      - text: "ignore"
+        translation: "ignorer"
+        note: "Faux ami : « j’ignore pourquoi », c’est I don’t know why."
+      - text: "trick"
+        translation: "la ruse"
+        note: "Play a trick on somebody : jouer un tour."
+      - text: "cheat"
+        translation: "tricher"
+        note: "Aux cartes, à un examen."
+      - text: "obvious"
+        translation: "évident"
+        note: "L’adverbe : obviously."
+      - text: "silence"
+        translation: "le silence"
+      - text: "forgive"
+        translation: "pardonner"
+        note: "Forgive, forgave, forgiven."
+      - text: "respect"
+        translation: "respecter"
+
+  - id: five-aces
+    type: gap-choice
+    before: "You"
+    after: "! I saw the card in your sleeve."
+    translation: "Vous avez triché ! J’ai vu la carte dans votre manche."
+    options:
+      - text: "cooked"
+        feedback: "Cook, c’est cuisiner. Tricher : cheat."
+      - text: "forgave"
+        feedback: "Forgive, c’est pardonner. Tricher : cheat."
+      - text: "cheated"
+        correct: true
+        feedback: "Ne pas suivre les règles du jeu."
+
+  - id: no-answer
+    type: gap-choice
+    before: "He saw her and"
+    after: "her."
+    translation: "Il l’a vue, et il l’a ignorée."
+    options:
+      - text: "ignored"
+        correct: true
+        feedback: "Faire comme si l’autre n’existait pas."
+      - text: "lied"
+        feedback: "Lie, c’est mentir. Ignorer : ignore."
+      - text: "identified"
+        feedback: "Identify, c’est identifier. Ignorer : ignore."
+
+  - id: say-it
+    type: speaking
+    context: "Un enfant a du chocolat partout sur la figure."
+    text: "Don’t lie to me!"
+    translation: "Ne me mens pas !"
+    tip: "Lie to me : to est à peine prononcé."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un enfant a cassé votre vase préféré, et il baisse les yeux."
+    text: "I forgive you."
+    translation: "Je te pardonne."
+    tip: "La voix appuie sur la fin de forgive."

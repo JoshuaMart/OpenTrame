@@ -1,0 +1,77 @@
+schema: 1
+id: pans-and-candles
+title: "Dans la cuisine, encore"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: under-the-sink
+    type: words
+    text: "Ce que vos voisins vous empruntent, et ne rendent pas toujours."
+    words:
+      - text: "saucepan"
+        translation: "la casserole"
+        note: "Pour l’eau des pâtes."
+      - text: "frying pan"
+        translation: "la poêle"
+        note: "Fry, frire."
+      - text: "candle"
+        translation: "la bougie"
+        note: "Sur la table, ou sur un gâteau."
+      - text: "jar"
+        translation: "le bocal"
+        note: "En verre, avec un couvercle."
+      - text: "tin"
+        translation: "la boîte de conserve"
+        note: "Au Royaume-Uni. Aux États-Unis : can."
+      - text: "bucket"
+        translation: "le seau"
+      - text: "tap"
+        translation: "le robinet"
+        note: "Au Royaume-Uni. Aux États-Unis : faucet."
+      - text: "microwave"
+        translation: "le micro-ondes"
+
+  - id: two-eggs
+    type: gap-choice
+    before: "I need a"
+    after: "to make an omelette."
+    translation: "Il me faut une poêle pour faire une omelette."
+    options:
+      - text: "bucket"
+        feedback: "Bucket, c’est le seau. La poêle : frying pan."
+      - text: "tap"
+        feedback: "Tap, c’est le robinet. La poêle : frying pan."
+      - text: "frying pan"
+        correct: true
+        feedback: "De fry : frire."
+
+  - id: no-more-light
+    type: gap-choice
+    before: "There’s no electricity. Do we have any"
+    after: "?"
+    translation: "Il n’y a plus d’électricité. Avons-nous des bougies ?"
+    options:
+      - text: "candles"
+        correct: true
+        feedback: "On les allume : light a candle."
+      - text: "tins"
+        feedback: "Tin, c’est la boîte de conserve. La bougie : candle."
+      - text: "jars"
+        feedback: "Jar, c’est le bocal. La bougie : candle."
+
+  - id: say-it
+    type: speaking
+    context: "Il pleut dans le salon, et il faut faire vite."
+    text: "Where’s the bucket?"
+    translation: "Où est le seau ?"
+    tip: "Le u de bucket se dit comme dans cup."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre soupe est froide, chez un ami."
+    text: "Do you have a microwave?"
+    translation: "Avez-vous un micro-ondes ?"
+    tip: "La voix appuie sur le début de microwave, « maï »."

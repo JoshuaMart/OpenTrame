@@ -1,0 +1,113 @@
+schema: 1
+id: leaves-and-nests
+title: "Dans la nature, encore"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: wild-places
+    type: words
+    text: "De l’arbre du coin à la forêt la plus lointaine."
+    words:
+      - text: "leaf"
+        translation: "la feuille (d’arbre)"
+        note: "Au pluriel : leaves."
+      - text: "rainforest"
+        translation: "la forêt tropicale"
+      - text: "species"
+        translation: "l’espèce"
+        note: "Même forme au pluriel."
+      - text: "wild"
+        translation: "sauvage"
+        note: "Rime avec child."
+      - text: "human"
+        translation: "humain"
+        note: "La voix appuie sur le début."
+      - text: "elephant"
+        translation: "l’éléphant"
+        note: "Le ph se dit « f »."
+      - text: "tiger"
+        translation: "le tigre"
+      - text: "nest"
+        translation: "le nid"
+        note: "Celui d’un oiseau."
+
+  - id: end-of-autumn
+    type: gap-choice
+    before: "It’s autumn. The"
+    after: "are falling."
+    translation: "C’est l’automne. Les feuilles tombent."
+    options:
+      - text: "lives"
+        feedback: "Lives, ce sont les vies. Les feuilles : leaves."
+      - text: "leaves"
+        correct: true
+        feedback: "A leaf, two leaves."
+      - text: "papers"
+        feedback: "Une feuille de papier : a sheet of paper. Celles d’un arbre : leaves."
+
+  - id: not-a-pet
+    type: gap-choice
+    before: "It’s a"
+    after: "cat. Don’t touch it."
+    translation: "C’est un chat sauvage. Ne le touchez pas."
+    options:
+      - text: "wide"
+        feedback: "Wide, c’est « large ». Sauvage : wild."
+      - text: "human"
+        feedback: "Human, c’est « humain ». Sauvage : wild."
+      - text: "wild"
+        correct: true
+        feedback: "Qui vit libre, dans la nature."
+
+  - id: the-old-tree
+    type: reading
+    context: "Dans le parc, un panneau protège un vieil arbre."
+    form: sign
+    title:
+      text: "PLEASE BE QUIET"
+      translation: "SILENCE, S’IL VOUS PLAÎT"
+    lines:
+      - text: "There’s a nest in this tree. The eggs are very small."
+        translation: "Il y a un nid dans cet arbre. Les œufs sont tout petits."
+      - text: "This species only comes back once a year."
+        translation: "Cette espèce ne revient qu’une fois par an."
+      - text: "Don’t climb. The last human who tried is still embarrassed."
+        translation: "Ne grimpez pas. Le dernier humain qui a essayé en est encore gêné."
+    questions:
+      - question: "Qu’y a-t-il dans l’arbre ?"
+        line: 1
+        options:
+          - text: "Un écureuil"
+            feedback: "Le panneau parle d’autre chose. Cherchez in this tree."
+          - text: "Un nid"
+            correct: true
+            feedback: "There’s a nest in this tree."
+          - text: "Une ruche"
+            feedback: "Le panneau parle d’autre chose. Cherchez in this tree."
+      - question: "Que sait-on du dernier grimpeur ?"
+        line: 3
+        options:
+          - text: "Il est tombé"
+            feedback: "Le panneau dit autre chose. Cherchez the last human."
+          - text: "Il a payé une amende"
+            feedback: "Le panneau dit autre chose. Cherchez the last human."
+          - text: "Il en est encore gêné"
+            correct: true
+            feedback: "The last human who tried is still embarrassed."
+
+  - id: say-it
+    type: speaking
+    context: "Au zoo, vous appelez vos amis."
+    text: "Look at the baby elephant!"
+    translation: "Regardez le bébé éléphant !"
+    tip: "La voix appuie sur le début de elephant."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous nettoyez la gouttière, et vous appelez votre voisin."
+    text: "There’s a nest on the roof!"
+    translation: "Il y a un nid sur le toit !"
+    tip: "Nest on s’enchaîne : le t glisse vers on."

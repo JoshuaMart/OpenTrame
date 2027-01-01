@@ -1,0 +1,77 @@
+schema: 1
+id: chapters-and-endings
+title: "Au fil des pages"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: from-cover-to-cover
+    type: words
+    text: "Pour parler d’un livre sans raconter la fin."
+    words:
+      - text: "chapter"
+        translation: "le chapitre"
+      - text: "poetry"
+        translation: "la poésie"
+        note: "Un texte, c’est a poem."
+      - text: "novelist"
+        translation: "le romancier"
+        note: "De novel, le roman. Faux ami : une nouvelle, c’est a short story."
+      - text: "biography"
+        translation: "la biographie"
+        note: "La voix appuie sur « o », au milieu."
+      - text: "science fiction"
+        translation: "la science-fiction"
+      - text: "thriller"
+        translation: "le roman à suspense"
+        note: "Aussi un film."
+      - text: "cover"
+        translation: "la couverture (d’un livre)"
+        note: "Celle du lit, c’est a blanket."
+      - text: "ending"
+        translation: "le dénouement"
+        note: "A happy ending : une fin heureuse."
+
+  - id: one-more-page
+    type: gap-choice
+    before: "I’ve only read the first"
+    after: "."
+    translation: "Je n’ai lu que le premier chapitre."
+    options:
+      - text: "cover"
+        feedback: "Cover, c’est la couverture. Le chapitre : chapter."
+      - text: "chapter"
+        correct: true
+        feedback: "Un livre en a plusieurs."
+      - text: "character"
+        feedback: "Character, c’est le personnage. Le chapitre : chapter."
+
+  - id: dont-tell-me
+    type: gap-choice
+    before: "Don’t tell me the"
+    after: "!"
+    translation: "Ne me racontez pas la fin !"
+    options:
+      - text: "ending"
+        correct: true
+        feedback: "La fin d’une histoire."
+      - text: "landing"
+        feedback: "Landing, c’est l’atterrissage. La fin : ending."
+      - text: "poetry"
+        feedback: "Poetry, c’est la poésie. La fin : ending."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie hésite entre deux livres, et vous regardez les images."
+    text: "I prefer this cover."
+    translation: "Je préfère cette couverture."
+    tip: "Le o de cover se dit comme le u de cup."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande quel genre de films aime votre voisin. Il rêve de fusées."
+    text: "He loves science fiction."
+    translation: "Il adore la science-fiction."
+    tip: "La voix appuie sur le début de science et de fiction."

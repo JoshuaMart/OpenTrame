@@ -1,0 +1,77 @@
+schema: 1
+id: ahead-and-beyond
+title: "Où, exactement ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: which-way
+    type: words
+    text: "Pour suivre quelqu’un qui vous guide au téléphone."
+    words:
+      - text: "below"
+        translation: "plus bas que"
+        note: "Sans contact, comme un étage plus bas. Le contraire : above."
+      - text: "beyond"
+        translation: "au-delà de"
+        note: "Plus loin que."
+      - text: "towards"
+        translation: "vers"
+        note: "Aux États-Unis, souvent toward, sans s."
+      - text: "ahead"
+        translation: "droit devant"
+        note: "Go straight ahead : allez tout droit."
+      - text: "backwards"
+        translation: "en arrière"
+      - text: "nearby"
+        translation: "tout près"
+      - text: "nowhere"
+        translation: "nulle part"
+        note: "Comme nobody, avec un lieu."
+      - text: "edge"
+        translation: "le bord"
+        note: "D’une table, d’une falaise, d’une ville."
+
+  - id: noisy-neighbours
+    type: gap-choice
+    before: "They live in the flat"
+    after: "us."
+    translation: "Ils habitent l’appartement en dessous du nôtre."
+    options:
+      - text: "below"
+        correct: true
+        feedback: "Plus bas : below. Plus haut : above."
+      - text: "beyond"
+        feedback: "Beyond, c’est « au-delà de ». En dessous : below."
+      - text: "towards"
+        feedback: "Towards, c’est « vers ». En dessous : below."
+
+  - id: careful-with-the-glass
+    type: gap-choice
+    before: "Your glass is on the"
+    after: "of the table!"
+    translation: "Votre verre est au bord de la table !"
+    options:
+      - text: "age"
+        feedback: "Age, c’est l’âge. Le bord : edge."
+      - text: "edge"
+        correct: true
+        feedback: "Là où la table s’arrête."
+      - text: "ahead"
+        feedback: "Ahead, c’est « droit devant ». Le bord : edge."
+
+  - id: say-it
+    type: speaking
+    context: "Le train est plein, et votre amie cherche encore une place."
+    text: "There’s nowhere to sit."
+    translation: "Il n’y a nulle part où s’asseoir."
+    tip: "La voix appuie sur le début de nowhere."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre neveu sort de l’école, et il vous reconnaît, votre amie et vous."
+    text: "He’s running towards us!"
+    translation: "Il court vers nous !"
+    tip: "La voix appuie sur le début de running."

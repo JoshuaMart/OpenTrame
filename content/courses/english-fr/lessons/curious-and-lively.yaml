@@ -1,0 +1,76 @@
+schema: 1
+id: curious-and-lively
+title: "Quel genre de personne ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: kinds-of-people
+    type: words
+    text: "Pour raconter quelqu’un en un mot, en bien ou en mal."
+    words:
+      - text: "charming"
+        translation: "charmant"
+      - text: "curious"
+        translation: "curieux"
+        note: "Qui pose des questions. Bizarre, c’est strange."
+      - text: "creative"
+        translation: "créatif"
+      - text: "sociable"
+        translation: "sociable"
+      - text: "easygoing"
+        translation: "facile à vivre"
+        note: "Easy, puis going : tout lui va."
+      - text: "lively"
+        translation: "plein de vie"
+        note: "Pour une personne, une rue, une fête."
+      - text: "rude"
+        translation: "impoli"
+        note: "Faux ami : un hiver rude, c’est a hard winter."
+      - text: "cruel"
+        translation: "cruel"
+        note: "Se dit en deux temps."
+
+  - id: no-hello
+    type: gap-choice
+    before: "He never says hello. He’s so"
+    after: "!"
+    translation: "Il ne dit jamais bonjour. Il est si impoli !"
+    options:
+      - text: "lively"
+        feedback: "Lively, c’est « plein de vie ». Impoli : rude."
+      - text: "curious"
+        feedback: "Curious, c’est « curieux ». Impoli : rude."
+      - text: "rude"
+        correct: true
+        feedback: "Sans politesse : rude."
+
+  - id: pleased-with-everything
+    type: gap-choice
+    before: "My flatmate is very"
+    after: ". Nothing bothers her."
+    translation: "Ma colocataire est très facile à vivre. Rien ne la dérange."
+    options:
+      - text: "easygoing"
+        correct: true
+        feedback: "Easy, puis going."
+      - text: "simple"
+        feedback: "Simple, c’est « simple », ou « naïf » pour une personne. Facile à vivre : easygoing."
+      - text: "cruel"
+        feedback: "Cruel, c’est « cruel ». Facile à vivre : easygoing."
+
+  - id: say-it
+    type: speaking
+    context: "Le fils de Sofia veut savoir comment marche chaque chose."
+    text: "He’s very curious."
+    translation: "Il est très curieux."
+    tip: "La voix appuie sur le début de curious."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande comment est votre nouvelle prof de dessin."
+    text: "She’s very creative."
+    translation: "Elle est très créative."
+    tip: "La voix appuie sur le milieu de creative, « éï »."

@@ -1,0 +1,77 @@
+schema: 1
+id: bandages-and-flu
+title: "Petits et grands maux"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: when-it-hurts
+    type: words
+    text: "Pour comprendre le médecin, et le rassurer."
+    words:
+      - text: "bandage"
+        translation: "le bandage"
+      - text: "bleed"
+        translation: "saigner"
+        note: "Blood, le sang."
+      - text: "flu"
+        translation: "la grippe"
+        note: "Souvent avec the. Au Royaume-Uni, aussi flu tout court."
+      - text: "cure"
+        translation: "guérir (quelqu’un)"
+        note: "Aussi un nom : a cure, un remède."
+      - text: "virus"
+        translation: "le virus"
+      - text: "painful"
+        translation: "douloureux"
+        note: "Pain, puis -ful."
+      - text: "breathe"
+        translation: "respirer"
+        note: "Le verbe. Le souffle, c’est breath, sans e à la fin."
+      - text: "pregnant"
+        translation: "enceinte"
+        note: "Faux ami : en français, prégnant veut dire « très présent »."
+
+  - id: cut-finger
+    type: gap-choice
+    before: "Your finger is"
+    after: "!"
+    translation: "Votre doigt saigne !"
+    options:
+      - text: "blooding"
+        feedback: "Blood, c’est le sang. Saigner : bleed."
+      - text: "bleeding"
+        correct: true
+        feedback: "Bleed, bled, bled."
+      - text: "breathing"
+        feedback: "Breathe, c’est respirer. Saigner : bleed."
+
+  - id: calm-down
+    type: gap-choice
+    before: "Sit down and"
+    after: "slowly."
+    translation: "Asseyez-vous et respirez lentement."
+    options:
+      - text: "breath"
+        feedback: "Breath est le nom, le souffle. Le verbe : breathe."
+      - text: "cure"
+        feedback: "Cure, c’est guérir. Respirer : breathe."
+      - text: "breathe"
+        correct: true
+        feedback: "Avec un e à la fin, et un long « i »."
+
+  - id: say-it
+    type: speaking
+    context: "Dans le bus, une dame reste debout, et vous tapez sur l’épaule d’un jeune homme assis."
+    text: "Excuse me, she’s pregnant."
+    translation: "Excusez-moi, elle est enceinte."
+    tip: "Le g de pregnant s’entend."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un collègue manque à la réunion, et on vous demande pourquoi."
+    text: "He has the flu."
+    translation: "Il a la grippe."
+    tip: "Flu se dit avec un long « ou »."

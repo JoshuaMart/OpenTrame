@@ -1,0 +1,77 @@
+schema: 1
+id: foggy-and-icy
+title: "Dehors"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: look-out-of-the-window
+    type: words
+    text: "Ce que l’on voit du ciel, et ce que l’on y envoie."
+    words:
+      - text: "sunset"
+        translation: "le coucher du soleil"
+      - text: "humid"
+        translation: "humide"
+        note: "Pour l’air, le climat. Un tissu humide : damp."
+      - text: "foggy"
+        translation: "brumeux"
+        note: "De fog, le brouillard."
+      - text: "icy"
+        translation: "verglacé"
+        note: "De ice, la glace."
+      - text: "windy"
+        translation: "venteux"
+        note: "De wind, le vent."
+      - text: "fuel"
+        translation: "le carburant"
+        note: "L’essence, le gaz, le bois."
+      - text: "recycling"
+        translation: "le recyclage"
+      - text: "earth"
+        translation: "la Terre"
+        note: "Au Royaume-Uni, aussi la terre d’un pot de fleurs. Aux États-Unis : soil, ou dirt."
+
+  - id: slow-drivers
+    type: gap-choice
+    before: "Drive slowly, the road is"
+    after: "."
+    translation: "Roulez lentement, la route est verglacée."
+    options:
+      - text: "ice"
+        feedback: "Ice, c’est la glace. Verglacé : icy."
+      - text: "humid"
+        feedback: "Humid, c’est « humide », pour l’air. Verglacé : icy."
+      - text: "icy"
+        correct: true
+        feedback: "Avec de la glace dessus."
+
+  - id: last-light
+    type: gap-choice
+    before: "We watched the"
+    after: "from the beach."
+    translation: "Nous avons regardé le coucher du soleil depuis la plage."
+    options:
+      - text: "sunset"
+        correct: true
+        feedback: "Sun, le soleil, et set, se coucher."
+      - text: "sunshine"
+        feedback: "Sunshine, c’est le soleil, la lumière. Le coucher : sunset."
+      - text: "earth"
+        feedback: "Earth, c’est la Terre. Le coucher du soleil : sunset."
+
+  - id: say-it
+    type: speaking
+    context: "Vous lisez à voix haute le début de votre roman policier."
+    text: "It was a foggy morning."
+    translation: "C’était un matin brumeux."
+    tip: "La voix appuie sur le début de foggy."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre parapluie vient de se retourner."
+    text: "It’s very windy today!"
+    translation: "Il y a beaucoup de vent aujourd’hui !"
+    tip: "Le i de windy est court."

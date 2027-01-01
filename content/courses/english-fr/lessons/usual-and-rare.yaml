@@ -1,0 +1,76 @@
+schema: 1
+id: usual-and-rare
+title: "Rien d’étonnant"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: ordinary-days
+    type: words
+    text: "Des mots qui ressemblent au français, mais pas à l’oreille."
+    words:
+      - text: "normal"
+        translation: "normal"
+      - text: "usual"
+        translation: "habituel"
+        note: "Le s se dit « j »."
+      - text: "regular"
+        translation: "régulier"
+        note: "Aussi la taille moyenne, pour un café."
+      - text: "rare"
+        translation: "rare"
+        note: "Aussi « saignant », pour une viande."
+      - text: "special"
+        translation: "spécial"
+      - text: "familiar"
+        translation: "familier"
+        note: "Faux ami : le langage familier, c’est informal English."
+      - text: "general"
+        translation: "général"
+        note: "In general : en général."
+      - text: "simple"
+        translation: "simple"
+
+  - id: same-table
+    type: gap-choice
+    before: "We’ll have our"
+    after: "table, please."
+    translation: "Nous prendrons notre table habituelle, s’il vous plaît."
+    options:
+      - text: "usual"
+        correct: true
+        feedback: "Celle de chaque fois : usual."
+      - text: "usually"
+        feedback: "Usually est l’adverbe : « d’habitude ». Devant table : usual."
+      - text: "rare"
+        feedback: "Rare, c’est « rare ». Habituel : usual."
+
+  - id: strange-face
+    type: gap-choice
+    before: "Her face is"
+    after: "."
+    translation: "Son visage m’est familier."
+    options:
+      - text: "family"
+        feedback: "Family, c’est la famille. Familier : familiar."
+      - text: "general"
+        feedback: "General, c’est « général ». Familier : familiar."
+      - text: "familiar"
+        correct: true
+        feedback: "On l’a déjà vu quelque part."
+
+  - id: say-it
+    type: speaking
+    context: "Le garagiste a écouté votre moteur, et votre amie attend la réponse."
+    text: "Everything’s normal."
+    translation: "Tout est normal."
+    tip: "La voix appuie sur le début de normal."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande pourquoi vous avez sorti les belles assiettes."
+    text: "It’s a special day."
+    translation: "C’est un jour spécial."
+    tip: "La voix appuie sur le début de special."

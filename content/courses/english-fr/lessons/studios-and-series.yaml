@@ -1,0 +1,113 @@
+schema: 1
+id: studios-and-series
+title: "Devant et derrière la caméra"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-set
+    type: words
+    text: "Du canapé au plateau, et retour."
+    words:
+      - text: "studio"
+        translation: "le studio"
+      - text: "series"
+        translation: "la série"
+        note: "Même forme au pluriel : two series."
+      - text: "episode"
+        translation: "l’épisode"
+      - text: "performance"
+        translation: "la représentation"
+        note: "Au théâtre ou en concert."
+      - text: "presenter"
+        translation: "le présentateur"
+        note: "Aux États-Unis : host."
+      - text: "remote control"
+        translation: "la télécommande"
+        note: "Aussi remote, tout court."
+      - text: "microphone"
+        translation: "le micro"
+        note: "Aussi mic, à l’oral, qui se dit « maïk »."
+      - text: "talent"
+        translation: "le talent"
+        note: "La voix appuie sur le début."
+
+  - id: on-the-sofa
+    type: gap-choice
+    before: "Who’s got the"
+    after: "?"
+    translation: "Qui a la télécommande ?"
+    options:
+      - text: "microphone"
+        feedback: "Microphone, c’est le micro. La télécommande : remote control."
+      - text: "remote control"
+        correct: true
+        feedback: "Elle est toujours sous un coussin."
+      - text: "presenter"
+        feedback: "Presenter, c’est le présentateur. La télécommande : remote control."
+
+  - id: one-more
+    type: gap-choice
+    before: "This"
+    after: "has sixty episodes!"
+    translation: "Cette série a soixante épisodes !"
+    options:
+      - text: "serious"
+        feedback: "Serious, c’est « sérieux ». La série : series."
+      - text: "studio"
+        feedback: "Studio, c’est le studio. La série : series."
+      - text: "series"
+        correct: true
+        feedback: "Avec un s, même au singulier."
+
+  - id: actors-wanted
+    type: reading
+    context: "Sur la porte du cinéma, une affiche promet la célébrité."
+    form: sign
+    title:
+      text: "ACTORS WANTED"
+      translation: "RECHERCHE ACTEURS"
+    lines:
+      - text: "Our short film needs a piano, two cats and a presenter."
+        translation: "Notre court métrage a besoin d’un piano, de deux chats et d’un présentateur."
+      - text: "You don’t need any talent. We don’t have any either."
+        translation: "Vous n’avez pas besoin de talent. Nous n’en avons pas non plus."
+      - text: "There’s one microphone, so please don’t all speak at once."
+        translation: "Il y a un seul micro, alors ne parlez pas tous en même temps, s’il vous plaît."
+    questions:
+      - question: "Que faut-il pour jouer dans le film ?"
+        line: 2
+        options:
+          - text: "Un peu d’expérience"
+            feedback: "L’affiche ne le demande pas. Cherchez need, à la deuxième ligne."
+          - text: "Un micro"
+            feedback: "Il y en a déjà un. Cherchez need, à la deuxième ligne."
+          - text: "Rien de spécial"
+            correct: true
+            feedback: "You don’t need any talent."
+      - question: "Pourquoi ne faut-il pas parler tous ensemble ?"
+        line: 3
+        options:
+          - text: "Il n’y a qu’un micro"
+            correct: true
+            feedback: "There’s one microphone."
+          - text: "Les chats ont peur"
+            feedback: "L’affiche ne le dit pas. Cherchez speak."
+          - text: "La salle est trop petite"
+            feedback: "L’affiche ne le dit pas. Cherchez speak."
+
+  - id: say-it
+    type: speaking
+    context: "Votre amie regarde déjà le deuxième, et vous ne comprenez rien."
+    text: "I missed the first episode."
+    translation: "J’ai raté le premier épisode."
+    tip: "La voix appuie sur le début de episode."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre cousine chante devant mille personnes, sans trembler."
+    text: "She has a lot of talent."
+    translation: "Elle a beaucoup de talent."
+    tip: "Lot of s’enchaîne : le t glisse vers of."

@@ -1,0 +1,77 @@
+schema: 1
+id: burn-and-tear
+title: "Des dégâts"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-went-wrong
+    type: words
+    text: "Pour expliquer ce qui s’est passé, sans montrer personne du doigt."
+    words:
+      - text: "damaged"
+        translation: "abîmé"
+        note: "De damage, les dégâts."
+      - text: "burn"
+        translation: "brûler"
+        note: "Burn, burnt ou burned."
+      - text: "explode"
+        translation: "exploser"
+      - text: "crash"
+        translation: "s’écraser"
+        note: "Pour un avion ou une voiture. Pour un ordinateur : planter."
+      - text: "flow"
+        translation: "couler"
+        note: "Pour une rivière, ou une fuite."
+      - text: "tear"
+        translation: "déchirer"
+        note: "Rime avec chair. Une larme, a tear, rime avec here."
+      - text: "dirt"
+        translation: "la saleté"
+        note: "L’adjectif : dirty."
+      - text: "ruin"
+        translation: "gâcher"
+
+  - id: smell-of-smoke
+    type: gap-choice
+    before: "I’ve"
+    after: "the toast again."
+    translation: "J’ai encore brûlé le pain grillé."
+    options:
+      - text: "born"
+        feedback: "Born, c’est « né ». Brûler : burn."
+      - text: "torn"
+        feedback: "Torn vient de tear, déchirer. Brûler : burn."
+      - text: "burnt"
+        correct: true
+        feedback: "Burn, burnt, burnt."
+
+  - id: rainy-wedding
+    type: gap-choice
+    before: "The rain"
+    after: "our picnic."
+    translation: "La pluie a gâché notre pique-nique."
+    options:
+      - text: "ruined"
+        correct: true
+        feedback: "Tout est perdu : ruined."
+      - text: "ran"
+        feedback: "Ran vient de run, courir. Gâcher : ruin."
+      - text: "exploded"
+        feedback: "Explode, c’est exploser. Gâcher : ruin."
+
+  - id: say-it
+    type: speaking
+    context: "Le livreur vous tend une boîte toute plate."
+    text: "This box is damaged."
+    translation: "Ce carton est abîmé."
+    tip: "La voix appuie sur le début de damaged."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un collègue vous demande pourquoi vous écrivez tout à la main."
+    text: "My computer crashes every day."
+    translation: "Mon ordinateur plante tous les jours."
+    tip: "Crashes a deux syllabes : le -es s’entend."

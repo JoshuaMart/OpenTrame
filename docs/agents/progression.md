@@ -70,7 +70,7 @@ Code : `packages/progress/src/placement.ts`. Sert au premier lancement d’un co
 - Les réponses, avec `source: 'placement'`, comptent comme les autres. La même règle donne `fragile`, puis `mastered` après une réussite un autre jour. **Aucun cas particulier dans le calcul de l’état.**
 - **Une question d’évaluation n’enseigne rien.** Elle ne marque pas l’exercice comme fait : une notion ratée commence par sa leçon et son explication.
 - « Je ne sais pas » est une réponse fausse, enregistrée avec `answer: 'unknown'`. Une notion jamais posée reste `unseen`.
-- Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Les étapes avec `beyond` ne sont jamais testées, sauf avec « Je connais déjà ». Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester. **Le cours d’anglais en a 254 avec des leçons (1er janvier 2027), dont 71 de niveau A1 :** la plupart restent « Pas évaluée ». À revoir avec le test court (P21).
+- Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Les étapes avec `beyond` ne sont jamais testées, sauf avec « Je connais déjà ». Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester. **Le cours d’anglais en a 302 avec des leçons (1er janvier 2027), dont 71 de niveau A1 :** la plupart restent « Pas évaluée ». À revoir avec le test court (P21).
 - Arrêter en cours de route garde les réponses déjà données. Une seule bonne réponse ne permet pas de conclure.
 
 Choisir un chapitre soi-même ne crée aucune réponse. On enregistre seulement le choix, et les chapitres sautés restent `unseen`. La séance part de ce point, puis revient aux chapitres sautés à la fin.
@@ -184,6 +184,7 @@ Une seule suite de tirages au hasard par cas : ne pas lire les petits écarts. U
 - Avec une séance par jour, le retard le plus long passe de 43 à 17 jours, pour 4 questions de plus par séance. Avec 60 % puis 85 % de réussite, de 49 à 20 jours.
 - Aux échecs, rien ne change : aucune révision n’attend plus de trois jours.
 - **Limite :** une séance sur dix dépasse 28 questions, contre 24 avant. La plus longue ne change presque pas, environ 40 : une leçon avec une liste de mots et une lecture, plus deux listes à revoir.
+- **Sur un an, les mots de P105 allongent l’attente** (un tirage, mêmes taux) : 27 jours au plus avec deux séances par jour, contre 19 avant ; 15 avec trois séances, contre 10. Sur 180 jours, rien ne change : 14 jours au plus.
 - Ces taux sont supposés, et aucun élève n’a été mesuré. Une notion « en attente » n’est pas oubliée : sa date est seulement passée.
 
 ## Entraînement

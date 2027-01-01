@@ -1,0 +1,77 @@
+schema: 1
+id: blind-and-awake
+title: "De la tête aux pieds"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: body-and-senses
+    type: words
+    text: "Le corps, et ce qu’il sent ou ne sent pas."
+    words:
+      - text: "cheek"
+        translation: "la joue"
+      - text: "heel"
+        translation: "le talon"
+        note: "Aussi le talon d’une chaussure : high heels."
+      - text: "tongue"
+        translation: "la langue (dans la bouche)"
+        note: "Le ue ne s’entend pas."
+      - text: "blind"
+        translation: "aveugle"
+        note: "Rime avec find."
+      - text: "deaf"
+        translation: "sourd"
+        note: "Le ea se dit comme dans head."
+      - text: "sleepy"
+        translation: "qui a sommeil"
+        note: "L’envie de dormir. Fatigué, c’est tired."
+      - text: "awake"
+        translation: "réveillé"
+        note: "Le contraire : asleep."
+      - text: "scream"
+        translation: "crier, hurler"
+
+  - id: three-in-the-morning
+    type: gap-choice
+    before: "Are you still"
+    after: "?"
+    translation: "Vous ne dormez pas encore ?"
+    options:
+      - text: "awake"
+        correct: true
+        feedback: "Le contraire de asleep."
+      - text: "asleep"
+        feedback: "Asleep, c’est « endormi ». Réveillé : awake."
+      - text: "aware"
+        feedback: "Aware, c’est « au courant ». Réveillé : awake."
+
+  - id: guide-dog
+    type: gap-choice
+    before: "Her dog helps her because she’s"
+    after: "."
+    translation: "Son chien l’aide, parce qu’elle est aveugle."
+    options:
+      - text: "deaf"
+        feedback: "Deaf, c’est « sourd ». Aveugle : blind."
+      - text: "blind"
+        correct: true
+        feedback: "Qui ne voit pas."
+      - text: "blonde"
+        feedback: "Blonde, c’est « blonde ». Aveugle : blind."
+
+  - id: say-it
+    type: speaking
+    context: "Après un long repas, le film est très lent."
+    text: "I’m sleepy."
+    translation: "J’ai sommeil."
+    tip: "Sleepy se dit avec un long « i »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vos chaussures neuves sont trop dures, à l’arrière."
+    text: "My heel hurts."
+    translation: "J’ai mal au talon."
+    tip: "Le h de heel se souffle."

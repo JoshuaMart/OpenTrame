@@ -172,13 +172,13 @@ Comparaison avec les listes des examens de Cambridge, le 1er janvier 2027 :
 
 | Liste | Avant les mots ajoutés | Aujourd’hui |
 |---|---|---|
-| [A2 Key](https://www.cambridgeenglish.org/tr/Images/506886-a2-key-2020-vocabulary-list.pdf), environ 1 720 entrées | 711, soit 41 % | **1 358, soit 79 %** |
-| [B1 Preliminary](https://www.cambridgeenglish.org/pl/Images/506887-b1-preliminary-vocabulary-list.pdf), environ 3 100 entrées | 1 267, soit 41 % | **1 769, soit 57 %** |
+| [A2 Key](https://www.cambridgeenglish.org/tr/Images/506886-a2-key-2020-vocabulary-list.pdf), environ 1 720 entrées | 711, soit 41 % | **1 436, soit 84 %** |
+| [B1 Preliminary](https://www.cambridgeenglish.org/pl/Images/506887-b1-preliminary-vocabulary-list.pdf), environ 3 100 entrées | 1 267, soit 41 % | **2 169, soit 70 %** |
 
 - Comptage automatique, à quelques points près. « Couvert » veut dire présent dans une liste ou une phrase juste, pas appris.
-- Les 931 mots ajoutés (499 en A1 et A2, 432 en B1) sont presque tous dans ces listes. Leur choix et leurs traductions sont de l’agent : pas de mesure de fréquence, pas de relecture par un professeur.
-- **En A2,** environ 360 entrées sont laissées de côté exprès : *kangaroo*, *CD player*, doublons américains (*elevator*, *movie*), mots que l’on devine.
-- **En B1, 57 % ne suffit pas pour dire « prêt pour B2 ».** Il faudrait environ 400 entrées de plus pour arriver à 70 %. Une [étude](https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&Alexiou.pdf) place le niveau B1 entre 2 750 et 3 250 mots connus, sur un test de 5 000 mots.
+- Les 1 315 mots ajoutés (499 en A1 et A2, 816 en B1) sont presque tous dans ces listes. Leur choix et leurs traductions sont de l’agent : pas de mesure de fréquence, pas de relecture par un professeur.
+- **En A2,** environ 280 entrées sont laissées de côté exprès : *kangaroo*, *CD player*, doublons américains (*elevator*, *movie*), mots que l’on devine.
+- **En B1, 70 % est un objectif choisi (D55), pas un seuil trouvé dans une source.** Les entrées laissées de côté sont surtout des mots transparents, des doublons américains et des mots datés (*fax*, *chatroom*). Une [étude](https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&Alexiou.pdf) place le niveau B1 entre 2 750 et 3 250 mots connus, sur un test de 5 000 mots.
 - **Sources des règles B1 :** [examenglish](https://www.examenglish.com/grammar/b1_grammar.html), [programme B1 de l’université Ca’ Foscari](https://www.unive.it/pag/fileadmin/user_upload/centri/CLA/documenti/Sillabi/Inglese/B1_syllabus.pdf) et la liste CEFR-J. Situations : [British Council](https://learnenglish.britishcouncil.org/level/understand-your-level/b1-intermediate).
 
 ## Ce que la recherche ne tranche pas

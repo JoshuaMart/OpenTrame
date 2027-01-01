@@ -1,0 +1,78 @@
+schema: 1
+id: deposits-and-tips
+title: "Au comptoir"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: at-the-desk
+    type: words
+    text: "À l’hôtel, à la banque, au port."
+    words:
+      - text: "deposit"
+        translation: "l’acompte"
+        note: "Une partie du prix, payée d’abord. Aussi la caution."
+      - text: "exchange"
+        translation: "échanger"
+        note: "Exchange money, exchange a jumper."
+      - text: "check out"
+        translation: "libérer la chambre"
+        note: "Le contraire : check in."
+      - text: "tip"
+        translation: "le pourboire"
+        note: "Aussi un conseil : a useful tip."
+      - text: "register"
+        translation: "s’inscrire"
+        note: "Pour un cours, un examen, un site."
+      - text: "opening hours"
+        translation: "les heures d’ouverture"
+      - text: "in advance"
+        translation: "à l’avance"
+        note: "Aussi ahead of time."
+      - text: "on board"
+        translation: "à bord"
+        note: "D’un bateau, d’un avion ou d’un train."
+
+  - id: before-eleven
+    type: gap-choice
+    before: "You have to"
+    after: "before eleven."
+    translation: "Vous devez libérer la chambre avant onze heures."
+    options:
+      - text: "check in"
+        feedback: "Check in, c’est à l’arrivée. Au départ : check out."
+      - text: "exchange"
+        feedback: "Exchange, c’est échanger. Libérer la chambre : check out."
+      - text: "check out"
+        correct: true
+        feedback: "Rendre la clé, et partir."
+
+  - id: wrong-size
+    type: gap-choice
+    before: "Can I"
+    after: "this jumper?"
+    translation: "Puis-je échanger ce pull ?"
+    options:
+      - text: "register"
+        feedback: "Register, c’est s’inscrire. Échanger : exchange."
+      - text: "exchange"
+        correct: true
+        feedback: "Contre une autre taille, par exemple."
+      - text: "change into"
+        feedback: "Change into, c’est se changer, pour mettre le pull. L’échanger : exchange."
+
+  - id: say-it
+    type: speaking
+    context: "Vous sortez du restaurant, et votre amie cherche encore sa monnaie."
+    text: "The tip is on the table."
+    translation: "Le pourboire est sur la table."
+    tip: "Tip se dit avec un « i » court."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous louez une maison pour l’été, et votre carte est déjà dans votre main."
+    text: "Can I pay in advance?"
+    translation: "Puis-je payer à l’avance ?"
+    tip: "La voix appuie sur la fin de advance."

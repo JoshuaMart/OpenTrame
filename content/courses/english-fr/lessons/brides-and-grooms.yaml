@@ -1,0 +1,76 @@
+schema: 1
+id: brides-and-grooms
+title: "Les étapes d’une vie"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: from-start-to-end
+    type: words
+    text: "Les grands jours d’une famille, heureux ou non."
+    words:
+      - text: "birth"
+        translation: "la naissance"
+        note: "Date of birth : la date de naissance."
+      - text: "death"
+        translation: "la mort"
+        note: "Le ea se dit comme dans head."
+      - text: "bride"
+        translation: "la mariée"
+      - text: "groom"
+        translation: "le marié"
+        note: "Aussi bridegroom."
+      - text: "honeymoon"
+        translation: "la lune de miel"
+        note: "Honey, le miel, et moon, la lune."
+      - text: "anniversary"
+        translation: "l’anniversaire de mariage"
+        note: "Faux ami : l’anniversaire de naissance, c’est birthday."
+      - text: "ceremony"
+        translation: "la cérémonie"
+      - text: "celebration"
+        translation: "la célébration"
+
+  - id: white-dress
+    type: gap-choice
+    before: "The"
+    after: "wore a long white dress."
+    translation: "La mariée portait une longue robe blanche."
+    options:
+      - text: "bride"
+        correct: true
+        feedback: "Le jour du mariage : the bride."
+      - text: "groom"
+        feedback: "Groom, c’est le marié. La mariée : bride."
+      - text: "bridge"
+        feedback: "Bridge, c’est le pont. La mariée : bride."
+
+  - id: ten-years-married
+    type: gap-choice
+    before: "It’s our tenth wedding"
+    after: "."
+    translation: "C’est notre dixième anniversaire de mariage."
+    options:
+      - text: "birthday"
+        feedback: "Birthday, c’est le jour où l’on est né. Pour un mariage : anniversary."
+      - text: "anniversary"
+        correct: true
+        feedback: "Chaque année, à la date du mariage."
+      - text: "ceremony"
+        feedback: "Ceremony, c’est la cérémonie. L’anniversaire de mariage : anniversary."
+
+  - id: say-it
+    type: speaking
+    context: "Vos voisins viennent de rentrer de Venise, et on vous demande des nouvelles."
+    text: "Their honeymoon was perfect."
+    translation: "Leur lune de miel était parfaite."
+    tip: "Le h de honeymoon se souffle, et la voix appuie sur le début."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "À la mairie, votre sœur fouille son sac. Le papier demandé est dans votre main."
+    text: "Here’s her birth certificate."
+    translation: "Voici son acte de naissance."
+    tip: "Birth finit par le th de think."

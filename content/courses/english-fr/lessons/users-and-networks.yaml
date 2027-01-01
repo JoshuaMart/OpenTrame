@@ -1,0 +1,77 @@
+schema: 1
+id: users-and-networks
+title: "En ligne"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: behind-the-screen
+    type: words
+    text: "Pour parler avec le service informatique, calmement."
+    words:
+      - text: "upload"
+        translation: "mettre en ligne"
+        note: "Le contraire : download."
+      - text: "podcast"
+        translation: "le podcast"
+      - text: "network"
+        translation: "le réseau"
+        note: "D’ordinateurs, ou de personnes."
+      - text: "user"
+        translation: "l’utilisateur"
+      - text: "printer"
+        translation: "l’imprimante"
+        note: "De print, imprimer."
+      - text: "digital"
+        translation: "numérique"
+        note: "Le g se dit « dj »."
+      - text: "data"
+        translation: "les données"
+        note: "Se dit « déï-ta »."
+      - text: "equipment"
+        translation: "l’équipement"
+        note: "Ne se compte pas."
+
+  - id: no-more-paper
+    type: gap-choice
+    before: "The"
+    after: "has run out of paper."
+    translation: "L’imprimante n’a plus de papier."
+    options:
+      - text: "painter"
+        feedback: "Painter, c’est le peintre. L’imprimante : printer."
+      - text: "user"
+        feedback: "User, c’est l’utilisateur. L’imprimante : printer."
+      - text: "printer"
+        correct: true
+        feedback: "De print, imprimer."
+
+  - id: holiday-photos
+    type: gap-choice
+    before: "I’ve"
+    after: "the photos for you."
+    translation: "J’ai mis les photos en ligne pour vous."
+    options:
+      - text: "uploaded"
+        correct: true
+        feedback: "Du téléphone vers Internet."
+      - text: "downloaded"
+        feedback: "Download, c’est télécharger, dans l’autre sens. Mettre en ligne : upload."
+      - text: "deleted"
+        feedback: "Delete, c’est supprimer. Mettre en ligne : upload."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande ce que vous écoutez dans le bus."
+    text: "It’s a podcast about history."
+    translation: "C’est un podcast sur l’histoire."
+    tip: "La voix appuie sur le début de podcast."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Plus rien ne marche au bureau, et vous appelez le service informatique."
+    text: "There’s a problem with the network."
+    translation: "Il y a un problème avec le réseau."
+    tip: "La voix appuie sur le début de network."

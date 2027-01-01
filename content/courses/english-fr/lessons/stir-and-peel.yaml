@@ -1,0 +1,76 @@
+schema: 1
+id: stir-and-peel
+title: "Aux fourneaux"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: step-by-step
+    type: words
+    text: "Les mots d’une recette, et de ses accidents."
+    words:
+      - text: "add"
+        translation: "ajouter"
+      - text: "stir"
+        translation: "remuer"
+      - text: "peel"
+        translation: "éplucher"
+        note: "Aussi la peau d’une orange."
+      - text: "raw"
+        translation: "cru"
+        note: "Pour la viande, le poisson, les légumes."
+      - text: "frozen"
+        translation: "surgelé"
+        note: "Du verbe freeze : geler."
+      - text: "wrap"
+        translation: "emballer"
+        note: "Le w ne s’entend pas."
+      - text: "spill"
+        translation: "renverser (un liquide)"
+      - text: "flavour"
+        translation: "le goût, le parfum"
+        note: "Aux États-Unis : flavor."
+
+  - id: red-meat
+    type: gap-choice
+    before: "This chicken is still"
+    after: "!"
+    translation: "Ce poulet est encore cru !"
+    options:
+      - text: "row"
+        feedback: "Row, c’est la rangée. Cru : raw."
+      - text: "raw"
+        correct: true
+        feedback: "Pas cuit : raw."
+      - text: "frozen"
+        feedback: "Frozen, c’est « surgelé ». Cru : raw."
+
+  - id: keep-moving-it
+    type: gap-choice
+    before: ""
+    after: "the sauce for five minutes."
+    translation: "Remuez la sauce pendant cinq minutes."
+    options:
+      - text: "Star"
+        feedback: "Star, c’est l’étoile. Remuer : stir."
+      - text: "Peel"
+        feedback: "Peel, c’est éplucher. Remuer : stir."
+      - text: "Stir"
+        correct: true
+        feedback: "Avec une cuillère, sans s’arrêter."
+
+  - id: say-it
+    type: speaking
+    context: "Votre collègue danse presque, une tasse pleine à la main."
+    text: "Don’t spill your coffee!"
+    translation: "Ne renversez pas votre café !"
+    tip: "Le i de spill est court."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Devant le marchand de glaces, un enfant hésite."
+    text: "What’s your favourite flavour?"
+    translation: "Quel est ton parfum préféré ?"
+    tip: "Dans favourite et flavour, la voix appuie sur le début."

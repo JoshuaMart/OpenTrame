@@ -1,0 +1,76 @@
+schema: 1
+id: bushes-and-noticeboards
+title: "Autour de la maison"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: around-the-corner
+    type: words
+    text: "Pour décrire l’endroit où l’on vit, et ce que l’on y ressent."
+    words:
+      - text: "cottage"
+        translation: "la petite maison de campagne"
+      - text: "yard"
+        translation: "la cour"
+        note: "Aux États-Unis, c’est aussi le jardin."
+      - text: "bush"
+        translation: "le buisson"
+      - text: "noticeboard"
+        translation: "le panneau d’affichage"
+        note: "Aux États-Unis : bulletin board."
+      - text: "roommate"
+        translation: "le colocataire"
+        note: "Aux États-Unis, pour un appartement partagé. Au Royaume-Uni : flatmate."
+      - text: "cosy"
+        translation: "douillet"
+        note: "Aux États-Unis : cozy."
+      - text: "lonely"
+        translation: "seul, qui souffre d’être seul"
+        note: "Ne dit pas seulement « sans personne », mais « triste de l’être »."
+      - text: "silent"
+        translation: "silencieux"
+
+  - id: first-weeks-in-town
+    type: gap-choice
+    before: "At first I was"
+    after: "here."
+    translation: "Au début, je souffrais de la solitude, ici."
+    options:
+      - text: "silent"
+        feedback: "Silent, c’est « silencieux ». Qui souffre d’être seul : lonely."
+      - text: "lonely"
+        correct: true
+        feedback: "On peut être lonely au milieu des gens."
+      - text: "lovely"
+        feedback: "Lovely, c’est « charmant ». Qui souffre d’être seul : lonely."
+
+  - id: small-and-warm
+    type: gap-choice
+    before: "What a"
+    after: "living room!"
+    translation: "Quel salon douillet !"
+    options:
+      - text: "busy"
+        feedback: "Busy, c’est « occupé ». Douillet : cosy."
+      - text: "cotton"
+        feedback: "Cotton, c’est le coton. Douillet : cosy."
+      - text: "cosy"
+        correct: true
+        feedback: "Petit, chaud et confortable."
+
+  - id: say-it
+    type: speaking
+    context: "Un voisin cherche son chat partout, et vous voyez une queue, au loin."
+    text: "Your cat is behind that bush!"
+    translation: "Votre chat est derrière ce buisson !"
+    tip: "Le u de bush se dit comme dans put."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande où vous avez vu l’annonce."
+    text: "It was on the noticeboard."
+    translation: "Elle était sur le panneau d’affichage."
+    tip: "La voix appuie sur le début de noticeboard."

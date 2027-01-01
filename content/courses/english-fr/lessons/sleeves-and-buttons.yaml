@@ -1,0 +1,77 @@
+schema: 1
+id: sleeves-and-buttons
+title: "Ce que l’on porte"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-the-drawer
+    type: words
+    text: "Les petits détails, et ce que l’on ne montre pas."
+    words:
+      - text: "button"
+        translation: "le bouton"
+        note: "Aussi le bouton d’une machine."
+      - text: "collar"
+        translation: "le col"
+      - text: "sleeve"
+        translation: "la manche"
+        note: "Short sleeves : manches courtes."
+      - text: "blouse"
+        translation: "le chemisier"
+        note: "Faux ami : la blouse du médecin, c’est a white coat."
+      - text: "sandal"
+        translation: "la sandale"
+      - text: "pyjamas"
+        translation: "le pyjama"
+        note: "Le vêtement est toujours au pluriel. Aux États-Unis : pajamas."
+      - text: "underwear"
+        translation: "les sous-vêtements"
+        note: "Ne se compte pas."
+      - text: "earring"
+        translation: "la boucle d’oreille"
+        note: "Ear, l’oreille, et ring, l’anneau."
+
+  - id: too-long
+    type: gap-choice
+    before: "The"
+    after: "are too long."
+    translation: "Les manches sont trop longues."
+    options:
+      - text: "collars"
+        feedback: "Collar, c’est le col. La manche : sleeve."
+      - text: "sleeves"
+        correct: true
+        feedback: "Là où passent les bras."
+      - text: "buttons"
+        feedback: "Button, c’est le bouton. La manche : sleeve."
+
+  - id: sunday-morning
+    type: gap-choice
+    before: "He was still in his"
+    after: "."
+    translation: "Il était encore en pyjama."
+    options:
+      - text: "sandals"
+        feedback: "Sandals, ce sont les sandales. Le pyjama : pyjamas."
+      - text: "underwear"
+        feedback: "Underwear, ce sont les sous-vêtements. Le pyjama : pyjamas."
+      - text: "pyjamas"
+        correct: true
+        feedback: "Un seul pyjama, mais un mot au pluriel."
+
+  - id: say-it
+    type: speaking
+    context: "Vous ramassez quelque chose qui brille, et une amie se touche l’oreille."
+    text: "Is this your earring?"
+    translation: "C’est votre boucle d’oreille ?"
+    tip: "La voix appuie sur le début de earring."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous essayez une chemise, et vous respirez mal."
+    text: "The collar is too tight."
+    translation: "Le col est trop serré."
+    tip: "La voix appuie sur le début de collar."

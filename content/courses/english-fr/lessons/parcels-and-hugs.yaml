@@ -1,0 +1,115 @@
+schema: 1
+id: parcels-and-hugs
+title: "Garder le contact"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: near-and-far
+    type: words
+    text: "Écrire, se revoir, et trouver quelque chose dans la boîte aux lettres."
+    words:
+      - text: "parcel"
+        translation: "le colis"
+        note: "Aux États-Unis, plutôt package."
+      - text: "postman"
+        translation: "le facteur"
+        note: "Aux États-Unis : mailman."
+      - text: "mail"
+        translation: "le courrier"
+        note: "Au Royaume-Uni, on dit surtout post."
+      - text: "signature"
+        translation: "la signature"
+        note: "Le verbe : sign."
+      - text: "greet"
+        translation: "saluer"
+        note: "Accueillir en disant bonjour."
+      - text: "hug"
+        translation: "serrer dans ses bras"
+        note: "Aussi un nom : a big hug."
+      - text: "get back"
+        translation: "rentrer"
+        note: "Revenir d’un voyage, ou à la maison."
+      - text: "hang out"
+        translation: "passer du temps (avec des amis)"
+        note: "Familier."
+
+  - id: something-for-you
+    type: gap-choice
+    before: "The"
+    after: "left something for you."
+    translation: "Le facteur a laissé quelque chose pour vous."
+    options:
+      - text: "parcel"
+        feedback: "Parcel, c’est le colis. Le facteur : postman."
+      - text: "mail"
+        feedback: "Mail, c’est le courrier. Le facteur : postman."
+      - text: "postman"
+        correct: true
+        feedback: "Il apporte the post, le courrier."
+
+  - id: end-of-the-trip
+    type: gap-choice
+    before: "When did you"
+    after: "from Spain?"
+    translation: "Quand êtes-vous rentrés d’Espagne ?"
+    options:
+      - text: "get back"
+        correct: true
+        feedback: "Revenir : get back."
+      - text: "hang out"
+        feedback: "Hang out, c’est passer du temps ensemble. Rentrer : get back."
+      - text: "greet"
+        feedback: "Greet, c’est saluer. Rentrer : get back."
+
+  - id: while-you-were-out
+    type: reading
+    context: "Un papier dépasse de votre boîte aux lettres."
+    form: sign
+    title:
+      text: "SORRY WE MISSED YOU"
+      translation: "DÉSOLÉS DE VOUS AVOIR MANQUÉ"
+    lines:
+      - text: "We tried to deliver a parcel today."
+        translation: "Nous avons essayé de livrer un colis aujourd’hui."
+      - text: "It’s with your neighbour in flat seven."
+        translation: "Il est chez votre voisin de l’appartement 7."
+      - text: "It smells of cheese. Please be quick."
+        translation: "Il sent le fromage. Faites vite, s’il vous plaît."
+    questions:
+      - question: "Où est le colis ?"
+        line: 2
+        options:
+          - text: "À la poste"
+            feedback: "Le papier donne un autre endroit. Cherchez with."
+          - text: "Chez un voisin"
+            correct: true
+            feedback: "With your neighbour in flat seven."
+          - text: "Devant votre porte"
+            feedback: "Le papier donne un autre endroit. Cherchez with."
+      - question: "Pourquoi faut-il faire vite ?"
+        line: 3
+        options:
+          - text: "Le colis sent fort"
+            correct: true
+            feedback: "It smells of cheese."
+          - text: "Le voisin s’en va"
+            feedback: "Le papier ne parle pas d’un départ. Cherchez quick."
+          - text: "La poste va fermer"
+            feedback: "Le papier ne parle pas d’horaires. Cherchez quick."
+
+  - id: say-it
+    type: speaking
+    context: "La journée a été longue, et votre meilleure amie ouvre les bras."
+    text: "I need a hug."
+    translation: "J’ai besoin d’un câlin."
+    tip: "Le h de hug se souffle."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Le livreur vous tend son écran, et attend."
+    text: "Do you need my signature?"
+    translation: "Avez-vous besoin de ma signature ?"
+    tip: "La voix appuie sur le début de signature."

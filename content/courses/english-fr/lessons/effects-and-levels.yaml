@@ -1,0 +1,76 @@
+schema: 1
+id: effects-and-levels
+title: "Avant de décider"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: think-it-through
+    type: words
+    text: "Pour mesurer ce qui pourrait changer."
+    words:
+      - text: "improvement"
+        translation: "l’amélioration"
+      - text: "imagine"
+        translation: "imaginer"
+        note: "La voix appuie sur le milieu."
+      - text: "predict"
+        translation: "prédire"
+        note: "La voix appuie sur la fin."
+      - text: "effect"
+        translation: "l’effet"
+        note: "Le nom. Le verbe : affect."
+      - text: "increase"
+        translation: "augmenter"
+        note: "Le contraire : decrease."
+      - text: "difficulty"
+        translation: "la difficulté"
+      - text: "situation"
+        translation: "la situation"
+      - text: "level"
+        translation: "le niveau"
+        note: "Même mot dans les deux sens de lecture."
+
+  - id: higher-rent
+    type: gap-choice
+    before: "They’re going to"
+    after: "the rent again."
+    translation: "Ils vont encore augmenter le loyer."
+    options:
+      - text: "imagine"
+        feedback: "Imagine, c’est imaginer. Augmenter : increase."
+      - text: "increase"
+        correct: true
+        feedback: "Devenir plus grand, ou rendre plus grand."
+      - text: "predict"
+        feedback: "Predict, c’est prédire. Augmenter : increase."
+
+  - id: no-more-coffee
+    type: gap-choice
+    before: "Coffee has no"
+    after: "on me."
+    translation: "Le café n’a aucun effet sur moi."
+    options:
+      - text: "affect"
+        feedback: "Affect est le verbe. L’effet : effect."
+      - text: "level"
+        feedback: "Level, c’est le niveau. L’effet : effect."
+      - text: "effect"
+        correct: true
+        feedback: "Have an effect on somebody."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie vous parle d’une maison au bord de la mer."
+    text: "Imagine the view!"
+    translation: "Imaginez la vue !"
+    tip: "La voix appuie sur le milieu de imagine, « ma »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "L’ascenseur est en panne, et les voisins ne se parlent plus. On vous demande des nouvelles de l’immeuble."
+    text: "The situation is difficult."
+    translation: "La situation est difficile."
+    tip: "La voix appuie sur « é », dans situation."

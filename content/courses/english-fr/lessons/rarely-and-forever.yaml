@@ -1,0 +1,114 @@
+schema: 1
+id: rarely-and-forever
+title: "Souvent ou jamais"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: when-and-how-often
+    type: words
+    text: "Pour placer un souvenir dans le temps, à peu près."
+    words:
+      - text: "previously"
+        translation: "auparavant"
+        note: "De previous, précédent."
+      - text: "shortly"
+        translation: "sous peu"
+        note: "Malgré short, ce n’est pas « brièvement »."
+      - text: "forever"
+        translation: "pour toujours"
+        note: "For, puis ever."
+      - text: "rarely"
+        translation: "rarement"
+        note: "Comme not often."
+      - text: "frequently"
+        translation: "fréquemment"
+      - text: "occasionally"
+        translation: "à l’occasion, de temps en temps"
+        note: "Moins souvent que sometimes."
+      - text: "overnight"
+        translation: "du jour au lendemain"
+        note: "Aussi « pendant la nuit »."
+      - text: "at once"
+        translation: "tout de suite"
+        note: "Immédiatement."
+
+  - id: old-car
+    type: gap-choice
+    before: "We"
+    after: "use the car."
+    translation: "Nous prenons rarement la voiture."
+    options:
+      - text: "forever"
+        feedback: "Forever, c’est « pour toujours ». Rarement : rarely."
+      - text: "rarely"
+        correct: true
+        feedback: "Presque jamais, et sans négation."
+      - text: "rare"
+        feedback: "Rare est l’adjectif. Rarement : rarely."
+
+  - id: famous-in-one-night
+    type: gap-choice
+    before: "She became famous"
+    after: "."
+    translation: "Elle est devenue célèbre du jour au lendemain."
+    options:
+      - text: "tonight"
+        feedback: "Tonight, c’est « ce soir ». Du jour au lendemain : overnight."
+      - text: "previously"
+        feedback: "Previously, c’est « auparavant ». Du jour au lendemain : overnight."
+      - text: "overnight"
+        correct: true
+        feedback: "En une nuit : overnight."
+
+  - id: back-shortly
+    type: reading
+    context: "Chez le libraire, un papier est coincé dans la porte."
+    form: sign
+    title:
+      text: "BACK SHORTLY"
+      translation: "DE RETOUR SOUS PEU"
+    lines:
+      - text: "I’m having a coffee next door. Come and get me."
+        translation: "Je prends un café à côté. Venez me chercher."
+      - text: "If it’s about a book, be patient. If it’s about cake, come at once."
+        translation: "Si c’est pour un livre, patientez. Si c’est pour du gâteau, venez tout de suite."
+      - text: "Yesterday’s note said the same. It wasn’t true."
+        translation: "Le mot d’hier disait la même chose. Ce n’était pas vrai."
+    questions:
+      - question: "Où est le libraire ?"
+        line: 1
+        options:
+          - text: "Chez lui"
+            feedback: "Le papier donne un autre endroit. Cherchez next door."
+          - text: "Au café d’à côté"
+            correct: true
+            feedback: "I’m having a coffee next door."
+          - text: "Dans sa réserve"
+            feedback: "Le papier donne un autre endroit. Cherchez next door."
+      - question: "Que s’est-il passé hier ?"
+        line: 3
+        options:
+          - text: "Il n’est pas revenu vite"
+            correct: true
+            feedback: "It wasn’t true : « back shortly » était faux."
+          - text: "Il a fermé toute la journée"
+            feedback: "Le papier ne le dit pas. Cherchez yesterday."
+          - text: "Il a vendu tous ses livres"
+            feedback: "Le papier ne le dit pas. Cherchez yesterday."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande si vous allez au cinéma."
+    text: "Occasionally, with friends."
+    translation: "À l’occasion, avec des amis."
+    tip: "La voix appuie sur « kéï », dans occasionally."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre grand-mère vous donne sa montre, et referme votre main dessus."
+    text: "I’ll keep it forever."
+    translation: "Je la garderai pour toujours."
+    tip: "La voix appuie sur la fin de forever, « è »."

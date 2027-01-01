@@ -1,0 +1,78 @@
+schema: 1
+id: pupils-and-terms
+title: "Sur les bancs de l’école"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: back-to-school
+    type: words
+    text: "Ce qui change d’un pays à l’autre, c’est surtout les mots."
+    words:
+      - text: "pupil"
+        translation: "l’élève"
+        note: "Surtout au Royaume-Uni. Aux États-Unis : student."
+      - text: "headteacher"
+        translation: "le directeur d’école"
+        note: "Aux États-Unis : principal."
+      - text: "classmate"
+        translation: "le camarade de classe"
+        note: "Mate, le copain."
+      - text: "revise"
+        translation: "réviser"
+        note: "Au Royaume-Uni, avant un examen. Aux États-Unis : review, ou study."
+      - text: "term"
+        translation: "le trimestre"
+        note: "Aux États-Unis, souvent semester."
+      - text: "knowledge"
+        translation: "les connaissances"
+        note: "Le k ne s’entend pas, et le nom ne se compte pas."
+      - text: "ruler"
+        translation: "la règle"
+        note: "Une règle du jeu, c’est a rule."
+      - text: "underline"
+        translation: "souligner"
+
+  - id: exam-tomorrow
+    type: gap-choice
+    before: "I can’t come, I have to"
+    after: "."
+    translation: "Je ne peux pas venir, je dois réviser."
+    options:
+      - text: "underline"
+        feedback: "Underline, c’est souligner. Réviser : revise."
+      - text: "revise"
+        correct: true
+        feedback: "Avant un examen, au Royaume-Uni."
+      - text: "reserve"
+        feedback: "Reserve, c’est réserver. Réviser : revise."
+
+  - id: straight-line
+    type: gap-choice
+    before: "You need a"
+    after: "to draw a straight line."
+    translation: "Il faut une règle pour tracer une ligne droite."
+    options:
+      - text: "rule"
+        feedback: "Rule, c’est la règle d’un jeu. Celle pour tracer : ruler."
+      - text: "term"
+        feedback: "Term, c’est le trimestre. La règle pour tracer : ruler."
+      - text: "ruler"
+        correct: true
+        feedback: "En plastique ou en bois : ruler."
+
+  - id: say-it
+    type: speaking
+    context: "Le professeur vous aide à lire une longue phrase."
+    text: "Underline the verb."
+    translation: "Soulignez le verbe."
+    tip: "La voix appuie sur la fin de underline."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous devez tracer une ligne, et vous videz votre trousse."
+    text: "Where’s my ruler?"
+    translation: "Où est ma règle ?"
+    tip: "La voix appuie sur le début de ruler."

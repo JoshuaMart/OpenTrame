@@ -1,0 +1,77 @@
+schema: 1
+id: mood-and-fear
+title: "Dans la tête"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: how-you-take-things
+    type: words
+    text: "Ce que le médecin demande, après la tension."
+    words:
+      - text: "relaxed"
+        translation: "détendu"
+      - text: "stressed"
+        translation: "stressé"
+        note: "Le travail, lui, est stressful."
+      - text: "concentrate"
+        translation: "se concentrer"
+        note: "La voix appuie sur le début."
+      - text: "mood"
+        translation: "l’humeur"
+        note: "In a good mood : de bonne humeur."
+      - text: "attitude"
+        translation: "l’attitude"
+      - text: "positive"
+        translation: "positif"
+        note: "La voix appuie sur le début."
+      - text: "happiness"
+        translation: "le bonheur"
+        note: "De happy."
+      - text: "fear"
+        translation: "la peur"
+        note: "Rime avec here."
+
+  - id: bad-news-first
+    type: gap-choice
+    before: "He’s in a bad"
+    after: "today."
+    translation: "Il est de mauvaise humeur aujourd’hui."
+    options:
+      - text: "mode"
+        feedback: "Mode, c’est le mode d’un appareil. L’humeur : mood."
+      - text: "mood"
+        correct: true
+        feedback: "In a bad mood."
+      - text: "attitude"
+        feedback: "Attitude, c’est une façon de se conduire. L’humeur : mood."
+
+  - id: exam-week
+    type: gap-choice
+    before: "She’s very"
+    after: "before exams."
+    translation: "Elle est très stressée avant les examens."
+    options:
+      - text: "stressful"
+        feedback: "Stressful se dit de l’examen. Pour la personne : stressed."
+      - text: "relaxed"
+        feedback: "Relaxed, c’est « détendu ». Stressé : stressed."
+      - text: "stressed"
+        correct: true
+        feedback: "Ce que ressent la personne prend -ed."
+
+  - id: say-it
+    type: speaking
+    context: "Un collègue chante à côté de vous, et vous avez un rapport à finir."
+    text: "Sorry, I can’t concentrate."
+    translation: "Pardon, je n’arrive pas à me concentrer."
+    tip: "La voix appuie sur le début de concentrate."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous revenez de vacances, et on vous demande comment va votre frère."
+    text: "He’s very relaxed."
+    translation: "Il est très détendu."
+    tip: "La voix appuie sur la fin de relaxed."

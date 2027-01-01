@@ -1,0 +1,76 @@
+schema: 1
+id: speeches-and-topics
+title: "Prendre la parole"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: who-has-the-floor
+    type: words
+    text: "Pour une réunion, un repas de famille ou un mariage."
+    words:
+      - text: "argument"
+        translation: "la dispute"
+        note: "Faux ami : souvent une dispute. Aussi un argument, dans un débat."
+      - text: "topic"
+        translation: "le sujet"
+        note: "Ce dont on parle."
+      - text: "comment"
+        translation: "le commentaire"
+        note: "La voix appuie sur le début."
+      - text: "conclusion"
+        translation: "la conclusion"
+      - text: "suggestion"
+        translation: "la suggestion"
+      - text: "speech"
+        translation: "le discours"
+        note: "Make a speech, ou give a speech."
+      - text: "conversation"
+        translation: "la conversation"
+      - text: "insist"
+        translation: "insister"
+        note: "Insist on something."
+
+  - id: angry-neighbours
+    type: gap-choice
+    before: "They had an"
+    after: "about the noise."
+    translation: "Ils se sont disputés à propos du bruit."
+    options:
+      - text: "agreement"
+        feedback: "Agreement, c’est l’accord. La dispute : argument."
+      - text: "argument"
+        correct: true
+        feedback: "Have an argument : se disputer."
+      - text: "interview"
+        feedback: "Interview, c’est l’entretien. La dispute : argument."
+
+  - id: wedding-guest
+    type: gap-choice
+    before: "My uncle made a long"
+    after: "."
+    translation: "Mon oncle a fait un long discours."
+    options:
+      - text: "speech"
+        correct: true
+        feedback: "Make a speech."
+      - text: "speak"
+        feedback: "Speak est le verbe : parler. Le discours : speech."
+      - text: "topic"
+        feedback: "Topic, c’est le sujet. Le discours : speech."
+
+  - id: say-it
+    type: speaking
+    context: "On débat d’une couleur pour les murs depuis une heure."
+    text: "Can I make a suggestion?"
+    translation: "Puis-je faire une suggestion ?"
+    tip: "Make a s’enchaîne. Le gg de suggestion se dit « dj », ou « g-dj » aux États-Unis."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande pourquoi vous rentrez si tard de chez la voisine."
+    text: "We had a long conversation."
+    translation: "Nous avons eu une longue conversation."
+    tip: "La voix appuie sur « sé », dans conversation."

@@ -1,0 +1,76 @@
+schema: 1
+id: butchers-and-sailors
+title: "Les métiers, encore"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: more-jobs
+    type: words
+    text: "Des métiers de la rue, de la mer et des films."
+    words:
+      - text: "butcher"
+        translation: "le boucher"
+        note: "Le u se dit comme dans put."
+      - text: "sailor"
+        translation: "le marin"
+        note: "De sail, la voile."
+      - text: "photographer"
+        translation: "le photographe"
+        note: "La voix appuie sur « to »."
+      - text: "programmer"
+        translation: "le programmeur"
+      - text: "detective"
+        translation: "le détective"
+      - text: "painter"
+        translation: "le peintre"
+      - text: "guard"
+        translation: "le gardien"
+        note: "Le u ne s’entend pas."
+      - text: "captain"
+        translation: "le capitaine"
+        note: "D’un bateau, d’un avion ou d’une équipe."
+
+  - id: sunday-roast
+    type: gap-choice
+    before: "Our"
+    after: "sells very good lamb."
+    translation: "Notre boucher vend du très bon agneau."
+    options:
+      - text: "butcher"
+        correct: true
+        feedback: "On y va pour la viande : the butcher’s."
+      - text: "baker"
+        feedback: "Baker, c’est le boulanger. Le boucher : butcher."
+      - text: "sailor"
+        feedback: "Sailor, c’est le marin. Le boucher : butcher."
+
+  - id: museum-at-night
+    type: gap-choice
+    before: "The"
+    after: "locked the museum doors."
+    translation: "Le gardien a fermé à clé les portes du musée."
+    options:
+      - text: "captain"
+        feedback: "Captain, c’est le capitaine. Le gardien : guard."
+      - text: "painter"
+        feedback: "Painter, c’est le peintre. Le gardien : guard."
+      - text: "guard"
+        correct: true
+        feedback: "Il surveille : guard."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande ce que fait votre cousin, toujours devant un écran."
+    text: "He’s a programmer."
+    translation: "Il est programmeur."
+    tip: "La voix appuie sur le début de programmer."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie regarde vos photos de mariage, et les trouve très réussies."
+    text: "We had a very good photographer."
+    translation: "Nous avions un très bon photographe."
+    tip: "Dans photographer, la voix appuie sur « to »."

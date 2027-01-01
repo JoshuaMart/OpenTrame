@@ -1,0 +1,114 @@
+schema: 1
+id: herbs-and-labels
+title: "Au fond du placard"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: read-before-you-eat
+    type: words
+    text: "Pour lire ce qui est écrit en tout petit."
+    words:
+      - text: "herb"
+        translation: "l’herbe aromatique"
+        note: "Le h s’entend au Royaume-Uni, pas aux États-Unis."
+      - text: "spice"
+        translation: "l’épice"
+      - text: "packet"
+        translation: "le paquet"
+        note: "Aux États-Unis, souvent package."
+      - text: "label"
+        translation: "l’étiquette"
+        note: "Se dit « léï-beul »."
+      - text: "contain"
+        translation: "contenir"
+        note: "Ce qu’il y a dedans. On dit it contains, pas it is containing."
+      - text: "less"
+        translation: "moins"
+        note: "Devant ce qui ne se compte pas : less sugar."
+      - text: "dozen"
+        translation: "la douzaine"
+        note: "A dozen eggs, sans of."
+      - text: "yoghurt"
+        translation: "le yaourt"
+        note: "S’écrit aussi yogurt."
+
+  - id: nut-allergy
+    type: gap-choice
+    before: "Does this cake"
+    after: "nuts?"
+    translation: "Ce gâteau contient-il des noix ?"
+    options:
+      - text: "contain"
+        correct: true
+        feedback: "Ce qu’il y a dedans."
+      - text: "content"
+        feedback: "Content, c’est le contenu. Contenir : contain."
+      - text: "label"
+        feedback: "Label, c’est l’étiquette. Contenir : contain."
+
+  - id: too-sweet
+    type: gap-choice
+    before: "You should eat"
+    after: "sugar."
+    translation: "Vous devriez manger moins de sucre."
+    options:
+      - text: "least"
+        feedback: "Least, c’est « le moins ». Moins de : less."
+      - text: "less"
+        correct: true
+        feedback: "Moins de, sans rien après : less sugar."
+      - text: "little"
+        feedback: "Little, c’est « peu de ». Moins de : less."
+
+  - id: the-back-of-the-packet
+    type: reading
+    context: "Au dos d’un paquet de biscuits, quelqu’un s’est amusé."
+    form: sign
+    title:
+      text: "PLEASE READ THE LABEL"
+      translation: "LISEZ L’ÉTIQUETTE, S’IL VOUS PLAÎT"
+    lines:
+      - text: "Contains butter, sugar and a little happiness"
+        translation: "Contient du beurre, du sucre et un peu de bonheur"
+      - text: "Less salt than before, because you wrote to us"
+        translation: "Moins de sel qu’avant, parce que vous nous avez écrit"
+      - text: "One packet is enough for six people, or for you."
+        translation: "Un paquet suffit pour six personnes, ou pour vous."
+    questions:
+      - question: "Qu’est-ce qui a changé ?"
+        line: 2
+        options:
+          - text: "Il y a moins de sucre"
+            feedback: "L’étiquette parle d’autre chose. Cherchez less."
+          - text: "Le paquet est plus petit"
+            feedback: "L’étiquette ne le dit pas. Cherchez less."
+          - text: "Il y a moins de sel"
+            correct: true
+            feedback: "Less salt than before."
+      - question: "Pour combien de personnes est le paquet, en principe ?"
+        line: 3
+        options:
+          - text: "Six"
+            correct: true
+            feedback: "Enough for six people."
+          - text: "Une"
+            feedback: "C’est une plaisanterie, à la fin de la ligne. Cherchez people."
+          - text: "Douze"
+            feedback: "Ce nombre n’est pas écrit. Cherchez people."
+
+  - id: say-it
+    type: speaking
+    context: "Le marchand vous demande combien d’œufs vous voulez."
+    text: "A dozen, please."
+    translation: "Une douzaine, s’il vous plaît."
+    tip: "Le o de dozen se dit comme le u de cup."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous demande ce qu’il y a dans votre soupe en boîte."
+    text: "I never read the label."
+    translation: "Je ne lis jamais l’étiquette."
+    tip: "La voix appuie sur le début de label, « léï »."

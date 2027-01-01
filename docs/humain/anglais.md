@@ -67,13 +67,13 @@ Pour les dialogues sur son métier, voir [IA](./ia#les-dialogues-sur-son-metier)
 
 ## Le vocabulaire
 
-Dix-sept thèmes : nombres, famille, heure et jours, verbes courants, travail, maison, corps et santé, ville et transports, nourriture, vêtements et couleurs, météo et mois, loisirs, puis cinq thèmes d’adjectifs : les plus simples, les gens, les lieux, l’humeur, donner son avis. Quatre-vingt-dix-neuf autres s’y ajoutent depuis le 1er janvier 2027, comme les petits mots (*sometimes*, *also*), la nature, l’argent, les problèmes urgents ou la recherche d’un emploi. Chaque thème sert dans une situation juste après.
+Dix-sept thèmes : nombres, famille, heure et jours, verbes courants, travail, maison, corps et santé, ville et transports, nourriture, vêtements et couleurs, météo et mois, loisirs, puis cinq thèmes d’adjectifs : les plus simples, les gens, les lieux, l’humeur, donner son avis. Cent quarante-sept autres s’y ajoutent depuis le 1er janvier 2027, comme les petits mots (*sometimes*, *also*), la nature, l’argent, les problèmes urgents ou la recherche d’un emploi. Chaque thème sert dans une situation juste après.
 
 1. On découvre une liste de quatre à huit mots, chacun avec son bouton « Écouter ».
 2. On répond à une question par mot, dans les deux sens. Certains mots s’entendent sans s’afficher.
 3. Un mot raté est expliqué, puis revient à la fin.
 
-Les mots reviennent ensuite en révision, [chacun à son rythme](./progression#quand-une-notion-est-elle-acquise) : seuls ceux qui sont à revoir sont demandés. **Ce n’est qu’un début :** le cours couvre environ 79 % des mots d’un examen A2, et 57 % de ceux d’un examen B1. Le détail est dans la [recherche sur les cours d’anglais](../agents/recherche-anglais#les-mots-couverts).
+Les mots reviennent ensuite en révision, [chacun à son rythme](./progression#quand-une-notion-est-elle-acquise) : seuls ceux qui sont à revoir sont demandés. **Ce n’est qu’un début :** le cours couvre environ 84 % des mots d’un examen A2, et 70 % de ceux d’un examen B1. Le détail est dans la [recherche sur les cours d’anglais](../agents/recherche-anglais#les-mots-couverts).
 
 ## La parole
 

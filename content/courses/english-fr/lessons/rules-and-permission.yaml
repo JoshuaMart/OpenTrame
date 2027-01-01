@@ -1,0 +1,113 @@
+schema: 1
+id: rules-and-permission
+title: "La loi et l’ordre"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-you-can-do
+    type: words
+    text: "Ce que disent les panneaux, et les séries policières."
+    words:
+      - text: "permission"
+        translation: "la permission, l’autorisation"
+        note: "Ne se compte pas : ask for permission."
+      - text: "forbidden"
+        translation: "interdit"
+        note: "Aussi not allowed, plus courant."
+      - text: "punish"
+        translation: "punir"
+        note: "Le nom : punishment."
+      - text: "criminal"
+        translation: "le criminel"
+      - text: "identify"
+        translation: "identifier"
+        note: "La voix appuie sur le milieu."
+      - text: "fight"
+        translation: "se battre"
+      - text: "shoot"
+        translation: "tirer (avec une arme)"
+        note: "Aussi filmer : shoot a film."
+      - text: "security"
+        translation: "la sécurité"
+        note: "La voix appuie sur le milieu."
+
+  - id: ask-first
+    type: gap-choice
+    before: "You need"
+    after: "to film here."
+    translation: "Il vous faut une autorisation pour filmer ici."
+    options:
+      - text: "security"
+        feedback: "Security, c’est la sécurité. La permission : permission."
+      - text: "permission"
+        correct: true
+        feedback: "Permission to do something."
+      - text: "forbidden"
+        feedback: "Forbidden, c’est « interdit ». La permission : permission."
+
+  - id: two-brothers
+    type: gap-choice
+    before: "Stop"
+    after: "! You’re brothers."
+    translation: "Arrêtez de vous battre ! Vous êtes frères."
+    options:
+      - text: "punishing"
+        feedback: "Punish, c’est punir. Se battre : fight."
+      - text: "lighting"
+        feedback: "Light, c’est allumer. Se battre : fight."
+      - text: "fighting"
+        correct: true
+        feedback: "Fight, fought, fought."
+
+  - id: museum-rules
+    type: reading
+    context: "Au musée, un panneau a dû être écrit un mauvais jour."
+    form: sign
+    title:
+      text: "A FEW RULES"
+      translation: "QUELQUES RÈGLES"
+    lines:
+      - text: "Food is forbidden. Yes, biscuits are food."
+        translation: "La nourriture est interdite. Oui, les biscuits sont de la nourriture."
+      - text: "You need permission to take photos of the king. He’s shy."
+        translation: "Il faut une autorisation pour photographier le roi. Il est timide."
+      - text: "If you touch the paintings, security will touch you."
+        translation: "Si vous touchez les tableaux, la sécurité vous touchera."
+    questions:
+      - question: "Pourquoi faut-il une autorisation pour photographier le roi ?"
+        line: 2
+        options:
+          - text: "Le flash abîme le tableau"
+            feedback: "Le panneau dit autre chose. Cherchez king."
+          - text: "Il est timide"
+            correct: true
+            feedback: "He’s shy."
+          - text: "Les photos sont payantes"
+            feedback: "Le panneau dit autre chose. Cherchez king."
+      - question: "Qu’arrive-t-il à ceux qui touchent les tableaux ?"
+        line: 3
+        options:
+          - text: "On les touche à leur tour"
+            correct: true
+            feedback: "Security will touch you."
+          - text: "Ils paient une amende"
+            feedback: "Le panneau dit autre chose. Cherchez touch."
+          - text: "Ils doivent sortir"
+            feedback: "Le panneau dit autre chose. Cherchez touch."
+
+  - id: say-it
+    type: speaking
+    context: "Vous cueillez des pommes chez la voisine, et un passant vous regarde de travers."
+    text: "I asked for permission."
+    translation: "J’ai demandé la permission."
+    tip: "La voix appuie sur le milieu de permission."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre valise a disparu, et le policier en aligne dix devant vous."
+    text: "I can identify my suitcase."
+    translation: "Je peux identifier ma valise."
+    tip: "La voix appuie sur le milieu de identify, « dèn »."

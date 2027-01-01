@@ -1,0 +1,79 @@
+schema: 1
+id: kites-and-dolls
+title: "Souvenirs d’enfance"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-years
+    type: words
+    text: "De quoi faire parler une grand-mère tout un après-midi."
+    words:
+      - text: "kid"
+        translation: "le gamin"
+        note: "Plus familier que child."
+      - text: "doll"
+        translation: "la poupée"
+        note: "Avec deux l. Le dollar, c’est autre chose."
+      - text: "kite"
+        translation: "le cerf-volant"
+        note: "Il vole au bout d’un fil."
+      - text: "youth"
+        translation: "la jeunesse"
+        note: "Avant l’âge adulte. Une auberge de jeunesse : a youth hostel."
+      - text: "bring up"
+        translation: "élever (un enfant)"
+        note: "Bring, brought : I was brought up in Lyon."
+      - text: "pocket money"
+        translation: "l’argent de poche"
+        note: "Au Royaume-Uni. Aux États-Unis, plutôt allowance."
+      - text: "nightmare"
+        translation: "le cauchemar"
+        note: "Night, la nuit."
+      - text: "granny"
+        translation: "mamie"
+        note: "Aussi grandma, ou gran."
+
+  - id: windy-day
+    type: gap-choice
+    before: "Let’s go to the beach and fly a"
+    after: "!"
+    translation: "Allons à la plage faire voler un cerf-volant !"
+    options:
+      - text: "kite"
+        correct: true
+        feedback: "Fly a kite."
+      - text: "kid"
+        feedback: "Kid, c’est le gamin. Le cerf-volant : kite."
+      - text: "doll"
+        feedback: "Doll, c’est la poupée. Le cerf-volant : kite."
+
+  - id: raised-by-granny
+    type: gap-choice
+    before: "My grandmother"
+    after: "three children alone."
+    translation: "Ma grand-mère a élevé trois enfants toute seule."
+    options:
+      - text: "brought back"
+        feedback: "Bring back, c’est rapporter. Élever : bring up."
+      - text: "grew up"
+        feedback: "Grow up, c’est grandir. Élever : bring up."
+      - text: "brought up"
+        correct: true
+        feedback: "Bring up children."
+
+  - id: say-it
+    type: speaking
+    context: "Au petit déjeuner, on vous demande pourquoi vous avez crié cette nuit."
+    text: "I had a nightmare."
+    translation: "J’ai fait un cauchemar."
+    tip: "La voix appuie sur le début de nightmare."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande comment vous aviez payé votre premier vélo."
+    text: "With my pocket money."
+    translation: "Avec mon argent de poche."
+    tip: "La voix appuie sur le début de pocket."

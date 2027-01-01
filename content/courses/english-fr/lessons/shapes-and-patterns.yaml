@@ -1,0 +1,77 @@
+schema: 1
+id: shapes-and-patterns
+title: "À quoi ça ressemble"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: describe-it
+    type: words
+    text: "Pour décrire un objet perdu, ou une chemise que l’on regrette."
+    words:
+      - text: "shape"
+        translation: "la forme"
+        note: "Aussi la forme physique : in good shape."
+      - text: "pattern"
+        translation: "le motif"
+        note: "Des fleurs, des lignes, des carrés."
+      - text: "plain"
+        translation: "uni"
+        note: "Sans motif. Pour un aliment : nature."
+      - text: "colourful"
+        translation: "coloré"
+        note: "Aux États-Unis : colorful."
+      - text: "shiny"
+        translation: "brillant"
+        note: "Quelqu’un de brillant : brilliant, ou bright."
+      - text: "fashionable"
+        translation: "à la mode"
+      - text: "silk"
+        translation: "la soie"
+        note: "Le i est court."
+      - text: "cotton"
+        translation: "le coton"
+
+  - id: no-flowers
+    type: gap-choice
+    before: "I’d prefer a"
+    after: "shirt."
+    translation: "Je préférerais une chemise unie."
+    options:
+      - text: "plane"
+        feedback: "Plane, c’est l’avion. Uni : plain."
+      - text: "shiny"
+        feedback: "Shiny, c’est « brillant ». Uni : plain."
+      - text: "plain"
+        correct: true
+        feedback: "Une seule couleur, sans motif."
+
+  - id: clean-shoes
+    type: gap-choice
+    before: "His shoes were clean and"
+    after: "."
+    translation: "Ses chaussures étaient propres et brillantes."
+    options:
+      - text: "shiny"
+        correct: true
+        feedback: "Qui reflète la lumière."
+      - text: "sunny"
+        feedback: "Sunny, c’est « ensoleillé ». Brillant : shiny."
+      - text: "fashionable"
+        feedback: "Fashionable, c’est « à la mode ». Brillant : shiny."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami a perdu un bouton, et vous l’aidez à chercher."
+    text: "What shape is it?"
+    translation: "Quelle forme a-t-il ?"
+    tip: "Shape commence par « ch »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Le vendeur vous demande ce que vous pensez du motif."
+    text: "I like the pattern."
+    translation: "J’aime bien le motif."
+    tip: "La voix appuie sur le début de pattern."

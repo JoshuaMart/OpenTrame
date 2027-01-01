@@ -1,0 +1,113 @@
+schema: 1
+id: skills-and-contracts
+title: "Un bon profil"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-paper
+    type: words
+    text: "Ce qu’une responsable cherche, et ce qu’elle signe."
+    words:
+      - text: "qualified"
+        translation: "qualifié"
+        note: "Qui a le diplôme, ou la formation."
+      - text: "experienced"
+        translation: "expérimenté"
+        note: "Après des années de pratique."
+      - text: "talented"
+        translation: "doué"
+        note: "De talent, le talent."
+      - text: "professional"
+        translation: "professionnel"
+      - text: "beginner"
+        translation: "le débutant"
+        note: "Le verbe : begin."
+      - text: "employment"
+        translation: "l’emploi"
+      - text: "contract"
+        translation: "le contrat"
+        note: "La voix appuie sur le début."
+      - text: "retirement"
+        translation: "la retraite"
+        note: "Le verbe : retire."
+
+  - id: first-lesson
+    type: gap-choice
+    before: "This class is for"
+    after: "."
+    translation: "Ce cours est pour les débutants."
+    options:
+      - text: "professionals"
+        feedback: "Professional, c’est le professionnel. Les débutants : beginners."
+      - text: "beginners"
+        correct: true
+        feedback: "Ceux qui commencent : beginners."
+      - text: "contracts"
+        feedback: "Contract, c’est le contrat. Les débutants : beginners."
+
+  - id: twenty-years-of-work
+    type: gap-choice
+    before: "She’s a very"
+    after: "nurse."
+    translation: "C’est une infirmière très expérimentée."
+    options:
+      - text: "talented"
+        feedback: "Talented, c’est « doué ». Expérimenté : experienced."
+      - text: "qualified"
+        feedback: "Qualified, c’est « qualifié » : le diplôme. Expérimenté : experienced."
+      - text: "experienced"
+        correct: true
+        feedback: "Qui a de l’expérience."
+
+  - id: the-right-person
+    type: reading
+    context: "Dans le hall, une petite annonce fait sourire tout le monde."
+    form: sign
+    title:
+      text: "WE NEED A COOK"
+      translation: "NOUS CHERCHONS UN CUISINIER"
+    lines:
+      - text: "You’re experienced, or very fast. No beginners, please."
+        translation: "Vous avez de l’expérience, ou vous êtes très rapide. Pas de débutants, s’il vous plaît."
+      - text: "We offer a one-year contract, and lunch every day."
+        translation: "Nous proposons un contrat d’un an, et le déjeuner tous les jours."
+      - text: "Our last cook has opened a restaurant across the street."
+        translation: "Notre dernier cuisinier a ouvert un restaurant en face."
+    questions:
+      - question: "Que propose l’annonce, en plus du contrat ?"
+        line: 2
+        options:
+          - text: "Un logement"
+            feedback: "L’annonce ne parle pas de logement. Cherchez offer."
+          - text: "Le dîner"
+            feedback: "Ce n’est pas ce repas-là. Cherchez offer."
+          - text: "Le déjeuner"
+            correct: true
+            feedback: "Lunch every day."
+      - question: "Où est parti le dernier cuisinier ?"
+        line: 3
+        options:
+          - text: "À la retraite"
+            feedback: "L’annonce dit autre chose. Cherchez last cook."
+          - text: "De l’autre côté de la rue"
+            correct: true
+            feedback: "He’s opened a restaurant across the street."
+          - text: "Dans une autre ville"
+            feedback: "L’annonce dit autre chose. Cherchez last cook."
+
+  - id: say-it
+    type: speaking
+    context: "Votre oncle ne travaille plus, et il pêche tous les matins."
+    text: "He’s enjoying his retirement."
+    translation: "Il profite de sa retraite."
+    tip: "La voix appuie sur le milieu de retirement, « taï »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "La directrice cherche un papier important."
+    text: "The contract is on your desk."
+    translation: "Le contrat est sur votre bureau."
+    tip: "La voix appuie sur le début de contract."

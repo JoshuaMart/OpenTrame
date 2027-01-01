@@ -1,0 +1,76 @@
+schema: 1
+id: bays-and-shores
+title: "Sur la carte"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: north-and-south
+    type: words
+    text: "Pour dire d’où l’on vient, et où l’on passe ses étés."
+    words:
+      - text: "northern"
+        translation: "du nord"
+        note: "De north. Le th se dit comme dans this."
+      - text: "southern"
+        translation: "du sud"
+        note: "South, mais le ou de southern se dit comme dans cup."
+      - text: "eastern"
+        translation: "de l’est"
+      - text: "western"
+        translation: "de l’ouest"
+      - text: "region"
+        translation: "la région"
+      - text: "canal"
+        translation: "le canal"
+        note: "La voix appuie sur la fin."
+      - text: "bay"
+        translation: "la baie"
+        note: "La mer y entre dans la terre."
+      - text: "shore"
+        translation: "le rivage"
+        note: "De la mer ou d’un lac."
+
+  - id: cold-winters
+    type: gap-choice
+    before: "Winters are long in"
+    after: "Sweden."
+    translation: "Les hivers sont longs dans le nord de la Suède."
+    options:
+      - text: "eastern"
+        feedback: "Eastern, c’est « de l’est ». Du nord : northern."
+      - text: "southern"
+        feedback: "Southern, c’est « du sud ». Du nord : northern."
+      - text: "northern"
+        correct: true
+        feedback: "De north, le nord : northern."
+
+  - id: boats-in-the-evening
+    type: gap-choice
+    before: "Three boats were sleeping in the"
+    after: "."
+    translation: "Trois bateaux dormaient dans la baie."
+    options:
+      - text: "bay"
+        correct: true
+        feedback: "La mer y est calme."
+      - text: "region"
+        feedback: "Region, c’est la région. La baie : bay."
+      - text: "bag"
+        feedback: "Bag, c’est le sac. La baie : bay."
+
+  - id: say-it
+    type: speaking
+    context: "Vous montrez sur la carte l’endroit où vous avez grandi."
+    text: "It’s a very small region."
+    translation: "C’est une très petite région."
+    tip: "La voix appuie sur le début de region, « ri »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande où vous étiez tout l’après-midi. C’était plat, et tout droit."
+    text: "We walked along the canal."
+    translation: "Nous avons marché le long du canal."
+    tip: "La voix appuie sur la fin de canal."

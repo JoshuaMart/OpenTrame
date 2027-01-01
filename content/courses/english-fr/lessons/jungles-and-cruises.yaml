@@ -1,0 +1,112 @@
+schema: 1
+id: jungles-and-cruises
+title: "Partir loin"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: far-from-home
+    type: words
+    text: "Pour les grandes vacances, et ceux qui ne reviennent jamais."
+    words:
+      - text: "continent"
+        translation: "le continent"
+      - text: "jungle"
+        translation: "la jungle"
+      - text: "campsite"
+        translation: "le camping"
+        note: "Faux ami : camping, c’est l’activité. Aux États-Unis, plutôt campground."
+      - text: "hostel"
+        translation: "l’auberge de jeunesse"
+        note: "Une lettre de plus que hotel, et bien moins cher."
+      - text: "cruise"
+        translation: "la croisière"
+        note: "Rime avec news."
+      - text: "souvenir"
+        translation: "le souvenir (l’objet)"
+        note: "L’objet que l’on rapporte. Ce dont on se souvient : a memory."
+      - text: "backpacker"
+        translation: "le routard"
+        note: "De backpack, le sac à dos."
+      - text: "expedition"
+        translation: "l’expédition"
+
+  - id: cheap-beds
+    type: gap-choice
+    before: "We stayed in a youth"
+    after: "."
+    translation: "Nous avons dormi dans une auberge de jeunesse."
+    options:
+      - text: "cruise"
+        feedback: "Cruise, c’est la croisière. L’auberge de jeunesse : hostel."
+      - text: "hospital"
+        feedback: "Hospital, c’est l’hôpital. L’auberge de jeunesse : hostel."
+      - text: "hostel"
+        correct: true
+        feedback: "Avec un s : hostel."
+
+  - id: tent-by-the-lake
+    type: gap-choice
+    before: "The"
+    after: "is next to the lake."
+    translation: "Le camping est à côté du lac."
+    options:
+      - text: "camping"
+        feedback: "Faux ami : camping, c’est l’activité. L’endroit : campsite."
+      - text: "campsite"
+        correct: true
+        feedback: "Camp, puis site, le lieu."
+      - text: "continent"
+        feedback: "Continent, c’est le continent. Le camping : campsite."
+
+  - id: the-last-hostel
+    type: reading
+    context: "Dans une brochure, une adresse vous amuse."
+    form: sign
+    title:
+      text: "THE LAST HOSTEL"
+      translation: "LA DERNIÈRE AUBERGE"
+    lines:
+      - text: "Twelve beds, one shower, and the best view in the country"
+        translation: "Douze lits, une douche, et la plus belle vue du pays"
+      - text: "There’s no bus. Backpackers usually walk from the station."
+        translation: "Il n’y a pas de bus. Les routards viennent d’habitude à pied de la gare."
+      - text: "Breakfast is free if you can find the eggs."
+        translation: "Le petit déjeuner est gratuit, si vous trouvez les œufs."
+    questions:
+      - question: "Comment y va-t-on, d’habitude ?"
+        line: 2
+        options:
+          - text: "En bus"
+            feedback: "C’est impossible. Cherchez usually."
+          - text: "À pied"
+            correct: true
+            feedback: "Backpackers usually walk."
+          - text: "En train"
+            feedback: "La gare n’est que le point de départ. Cherchez usually."
+      - question: "Que faut-il faire pour avoir un petit déjeuner gratuit ?"
+        line: 3
+        options:
+          - text: "Trouver les œufs"
+            correct: true
+            feedback: "If you can find the eggs."
+          - text: "Arriver tôt"
+            feedback: "La brochure ne parle pas d’heure. Cherchez free."
+          - text: "Rester deux nuits"
+            feedback: "La brochure ne parle pas de durée. Cherchez free."
+
+  - id: say-it
+    type: speaking
+    context: "Votre tante vous montre un très grand bateau, sur son téléphone."
+    text: "I’ve never been on a cruise."
+    translation: "Je n’ai jamais fait de croisière."
+    tip: "Been on a : tout s’enchaîne."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "À l’aéroport, vous tenez une petite tour Eiffel en plastique."
+    text: "It’s a souvenir for my sister."
+    translation: "C’est un souvenir pour ma sœur."
+    tip: "En anglais, la voix appuie sur la fin de souvenir, « nir »."

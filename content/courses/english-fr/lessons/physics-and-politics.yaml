@@ -1,0 +1,76 @@
+schema: 1
+id: physics-and-politics
+title: "Les matières"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-timetable
+    type: words
+    text: "Presque comme en français, mais attention aux terminaisons."
+    words:
+      - text: "biology"
+        translation: "la biologie"
+        note: "La voix appuie sur « o », au milieu."
+      - text: "chemistry"
+        translation: "la chimie"
+        note: "Le ch se dit « k »."
+      - text: "physics"
+        translation: "la physique"
+        note: "Avec un s, mais physics is difficult."
+      - text: "geography"
+        translation: "la géographie"
+      - text: "literature"
+        translation: "la littérature"
+      - text: "politics"
+        translation: "la politique"
+        note: "Avec un s : politics is complicated."
+      - text: "economics"
+        translation: "l’économie"
+        note: "La matière. Faire des économies, c’est save money."
+      - text: "technology"
+        translation: "la technologie"
+
+  - id: small-and-big-things
+    type: gap-choice
+    before: ""
+    after: "was my favourite subject."
+    translation: "La physique était ma matière préférée."
+    options:
+      - text: "Physics"
+        correct: true
+        feedback: "Avec un s, et pourtant was."
+      - text: "Physical"
+        feedback: "Physical, c’est l’adjectif « physique ». La matière : physics."
+      - text: "Politics"
+        feedback: "Politics, c’est la politique. La physique : physics."
+
+  - id: never-at-dinner
+    type: gap-choice
+    before: "We never talk about"
+    after: "at dinner."
+    translation: "Nous ne parlons jamais de politique à table."
+    options:
+      - text: "politicians"
+        feedback: "Politicians, ce sont les hommes et femmes politiques. La politique : politics."
+      - text: "police"
+        feedback: "Police, c’est la police. La politique : politics."
+      - text: "politics"
+        correct: true
+        feedback: "Toujours avec un s."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande ce que fait votre sœur, au lycée."
+    text: "My sister teaches geography."
+    translation: "Ma sœur enseigne la géographie."
+    tip: "La voix appuie sur « o », dans geography."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Au supermarché, une amie lit les étiquettes, et sourit devant les formules."
+    text: "Do you like chemistry?"
+    translation: "Aimez-vous la chimie ?"
+    tip: "Chemistry commence par « k »."

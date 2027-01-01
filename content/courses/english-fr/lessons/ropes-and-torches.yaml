@@ -1,0 +1,77 @@
+schema: 1
+id: ropes-and-torches
+title: "Bricoler"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-the-toolbox
+    type: words
+    text: "Ce qui manque toujours, le jour où l’on en a besoin."
+    words:
+      - text: "rope"
+        translation: "la corde"
+        note: "Plus gros qu’une ficelle : string."
+      - text: "handle"
+        translation: "la poignée"
+        note: "D’une porte, d’une tasse, d’une valise."
+      - text: "pump"
+        translation: "la pompe"
+      - text: "cable"
+        translation: "le câble"
+      - text: "torch"
+        translation: "la lampe de poche"
+        note: "Au Royaume-Uni. Aux États-Unis : flashlight."
+      - text: "pin"
+        translation: "l’épingle"
+        note: "Aussi un code secret, en majuscules : PIN."
+      - text: "sew"
+        translation: "coudre"
+        note: "Se dit comme so."
+      - text: "stick"
+        translation: "coller"
+        note: "Aussi un nom : un bâton."
+
+  - id: lights-out
+    type: gap-choice
+    before: "It’s dark down there. Take the"
+    after: "."
+    translation: "Il fait noir, en bas. Prenez la lampe de poche."
+    options:
+      - text: "torch"
+        correct: true
+        feedback: "Au Royaume-Uni. Aux États-Unis : flashlight."
+      - text: "touch"
+        feedback: "Touch, c’est toucher. La lampe de poche : torch."
+      - text: "handle"
+        feedback: "Handle, c’est la poignée. La lampe de poche : torch."
+
+  - id: lost-button
+    type: gap-choice
+    before: "Can you"
+    after: "this button on?"
+    translation: "Pouvez-vous recoudre ce bouton ?"
+    options:
+      - text: "stick"
+        feedback: "Stick, c’est coller. Coudre : sew."
+      - text: "saw"
+        feedback: "Saw, c’est scier, ou « j’ai vu ». Coudre : sew."
+      - text: "sew"
+        correct: true
+        feedback: "Avec une aiguille et du fil."
+
+  - id: say-it
+    type: speaking
+    context: "La porte de la cuisine refuse de s’ouvrir."
+    text: "The handle is broken."
+    translation: "La poignée est cassée."
+    tip: "Le h de handle se souffle."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre vélo avance mal, et un cycliste s’arrête près de vous."
+    text: "Do you have a pump?"
+    translation: "Avez-vous une pompe ?"
+    tip: "Pump se dit avec le son de cup."

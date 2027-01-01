@@ -1,0 +1,76 @@
+schema: 1
+id: flutes-and-violins
+title: "De la musique avant tout"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-programme
+    type: words
+    text: "Pour parler du concert, ou du voisin qui s’entraîne."
+    words:
+      - text: "orchestra"
+        translation: "l’orchestre"
+        note: "Le ch se dit « k »."
+      - text: "trumpet"
+        translation: "la trompette"
+      - text: "flute"
+        translation: "la flûte"
+      - text: "violin"
+        translation: "le violon"
+        note: "La voix appuie sur la fin."
+      - text: "opera"
+        translation: "l’opéra"
+        note: "La voix appuie sur le début."
+      - text: "voice"
+        translation: "la voix"
+        note: "Pour parler comme pour chanter."
+      - text: "classical"
+        translation: "classique"
+        note: "Classical music. Un grand classique : a classic."
+      - text: "album"
+        translation: "l’album"
+
+  - id: beautiful-singer
+    type: gap-choice
+    before: "She has a beautiful"
+    after: "."
+    translation: "Elle a une belle voix."
+    options:
+      - text: "voice"
+        correct: true
+        feedback: "Pour parler et pour chanter."
+      - text: "vice"
+        feedback: "Vice, c’est le vice. La voix : voice."
+      - text: "flute"
+        feedback: "Flute, c’est la flûte. La voix : voice."
+
+  - id: evening-concert
+    type: gap-choice
+    before: "I love"
+    after: "music."
+    translation: "J’adore la musique classique."
+    options:
+      - text: "classic"
+        feedback: "Classic se dit d’un grand classique, comme un film. La musique : classical."
+      - text: "orchestra"
+        feedback: "Orchestra, c’est l’orchestre. Classique : classical."
+      - text: "classical"
+        correct: true
+        feedback: "Avec -al : classical music."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande de quel instrument joue votre voisin du dessus."
+    text: "He plays the trumpet."
+    translation: "Il joue de la trompette."
+    tip: "La voix appuie sur le début de trumpet."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande votre disque préféré de ce groupe."
+    text: "I love their first album."
+    translation: "J’adore leur premier album."
+    tip: "La voix appuie sur le début de album."

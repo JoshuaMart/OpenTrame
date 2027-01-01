@@ -1,0 +1,78 @@
+schema: 1
+id: rows-and-limits
+title: "Tout compter"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: the-last-sums
+    type: words
+    text: "Pour finir une liste, un budget ou une dispute."
+    words:
+      - text: "average"
+        translation: "la moyenne"
+        note: "Aussi un adjectif : « moyen »."
+      - text: "plenty"
+        translation: "largement assez"
+        note: "Plenty of time : largement assez de temps."
+      - text: "none"
+        translation: "aucun"
+        note: "Se dit comme nun, avec le son de cup."
+      - text: "row"
+        translation: "la rangée"
+        note: "Au cinéma, à l’école. In a row : d’affilée."
+      - text: "value"
+        translation: "la valeur"
+        note: "Le prix que ça vaut, ou ce qui compte pour vous."
+      - text: "limit"
+        translation: "la limite"
+        note: "Aussi un verbe : limiter."
+      - text: "total"
+        translation: "le total"
+      - text: "bunch"
+        translation: "le bouquet"
+        note: "Aussi un trousseau de clés, ou une grappe de raisin."
+
+  - id: no-hurry
+    type: gap-choice
+    before: "We have"
+    after: "of time."
+    translation: "Nous avons largement assez de temps."
+    options:
+      - text: "plenty"
+        correct: true
+        feedback: "Plenty of : plus qu’il n’en faut."
+      - text: "none"
+        feedback: "None, c’est « aucun ». Largement assez : plenty."
+      - text: "enough"
+        feedback: "Enough se place devant le nom, sans of : enough time. Ici : plenty of time."
+
+  - id: good-seats
+    type: gap-choice
+    before: "We’re in the third"
+    after: "."
+    translation: "Nous sommes au troisième rang."
+    options:
+      - text: "raw"
+        feedback: "Raw, c’est « cru ». Le rang : row."
+      - text: "row"
+        correct: true
+        feedback: "Des sièges côte à côte."
+      - text: "limit"
+        feedback: "Limit, c’est la limite. Le rang : row."
+
+  - id: say-it
+    type: speaking
+    context: "Vous conduisez une voiture de location, et vous n’avez vu aucun panneau."
+    text: "What’s the speed limit here?"
+    translation: "Quelle est la limitation de vitesse, ici ?"
+    tip: "La voix appuie surtout sur speed."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Au théâtre, une amie compare vos deux billets."
+    text: "We’re in the same row."
+    translation: "Nous sommes dans la même rangée."
+    tip: "Row rime avec go."

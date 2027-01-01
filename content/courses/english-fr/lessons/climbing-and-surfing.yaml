@@ -1,0 +1,77 @@
+schema: 1
+id: climbing-and-surfing
+title: "À chacun son sport"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: try-something-new
+    type: words
+    text: "De quoi remplir un été, ou une salle de sport."
+    words:
+      - text: "climbing"
+        translation: "l’escalade"
+        note: "Le b ne s’entend pas."
+      - text: "diving"
+        translation: "la plongée"
+        note: "Aussi le plongeon, à la piscine."
+      - text: "boxing"
+        translation: "la boxe"
+      - text: "table tennis"
+        translation: "le tennis de table"
+        note: "Aussi ping-pong."
+      - text: "gymnastics"
+        translation: "la gymnastique"
+        note: "Toujours avec un s."
+      - text: "athletics"
+        translation: "l’athlétisme"
+        note: "Aux États-Unis : track and field."
+      - text: "skateboarding"
+        translation: "le skate"
+        note: "La voix appuie sur le début."
+      - text: "surfing"
+        translation: "le surf"
+
+  - id: no-fear-of-heights
+    type: gap-choice
+    before: "We went"
+    after: "in the mountains."
+    translation: "Nous avons fait de l’escalade en montagne."
+    options:
+      - text: "climbing"
+        correct: true
+        feedback: "Go climbing, sans article."
+      - text: "diving"
+        feedback: "Diving, c’est la plongée. L’escalade : climbing."
+      - text: "boxing"
+        feedback: "Boxing, c’est la boxe. L’escalade : climbing."
+
+  - id: running-and-jumping
+    type: gap-choice
+    before: "My favourite Olympic sport is"
+    after: "."
+    translation: "Mon sport olympique préféré est l’athlétisme."
+    options:
+      - text: "athlete"
+        feedback: "Athlete, c’est l’athlète. L’athlétisme : athletics."
+      - text: "gymnastics"
+        feedback: "Gymnastics, c’est la gymnastique. L’athlétisme : athletics."
+      - text: "athletics"
+        correct: true
+        feedback: "Courir, sauter, lancer."
+
+  - id: say-it
+    type: speaking
+    context: "La mer est belle, et les vagues aussi."
+    text: "Let’s go surfing!"
+    translation: "Allons faire du surf !"
+    tip: "Go surfing s’enchaîne, et la voix appuie sur surf."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Au bureau, une table verte attend dans la cuisine, avec un filet."
+    text: "Do you play table tennis?"
+    translation: "Jouez-vous au tennis de table ?"
+    tip: "La voix appuie sur le début de table."

@@ -1150,11 +1150,41 @@ skills:
     requires: [present-perfect]
     lessons: [still-or-always, already-or-yet]
     practice: [more-still-already-yet]
+  - id: words-milestones
+    title: Naître, se marier
+    theme: words
+    level: B1
+    lessons: [brides-and-grooms]
+  - id: words-mail
+    title: Courrier et retrouvailles
+    theme: words
+    level: B1
+    lessons: [parcels-and-hugs]
+  - id: words-manners
+    title: Les qualités et les défauts
+    theme: words
+    level: B1
+    lessons: [curious-and-lively]
+  - id: words-frequency
+    title: Tous les combien ?
+    theme: words
+    level: B1
+    lessons: [daily-and-weekly]
+  - id: words-garments
+    title: Les vêtements, de près
+    theme: words
+    level: B1
+    lessons: [sleeves-and-buttons]
+  - id: words-ordinary
+    title: Ordinaire ou rare
+    theme: words
+    level: B1
+    lessons: [usual-and-rare]
   - id: catch-up
     title: Prendre des nouvelles
     theme: situations
     level: B1
-    requires: [since-for-ago, still-already-yet]
+    requires: [words-milestones, words-mail, since-for-ago, words-manners, words-frequency, still-already-yet, words-garments, words-ordinary]
     lessons: [sofia-at-the-market, sarahs-news, catch-up-aloud]
   - id: probably-not
     title: Probablement pas, vraiment pas
@@ -1364,11 +1394,31 @@ skills:
     theme: words
     level: B1
     lessons: [degrees-and-essays]
+  - id: words-experience
+    title: L’expérience
+    theme: words
+    level: B1
+    lessons: [skills-and-contracts]
+  - id: words-school
+    title: À l’école
+    theme: words
+    level: B1
+    lessons: [pupils-and-terms]
+  - id: words-occupations
+    title: D’autres professions
+    theme: words
+    level: B1
+    lessons: [butchers-and-sailors]
+  - id: words-subjects
+    title: Ce que l’on étudie
+    theme: words
+    level: B1
+    lessons: [physics-and-politics]
   - id: career
     title: Parler de son parcours
     theme: situations
     level: B1
-    requires: [words-job-hunting, words-professions, present-perfect-or-past, words-success, present-perfect-continuous, words-contracts, dependent-prepositions, words-company, preposition-ing, words-university]
+    requires: [words-job-hunting, words-professions, present-perfect-or-past, words-success, words-experience, present-perfect-continuous, words-contracts, words-school, dependent-prepositions, words-company, words-occupations, preposition-ing, words-university, words-subjects]
     lessons: [job-advert, how-they-started, ben-asks-why, the-interview, interview-aloud]
   - id: words-departure
     title: Avant le départ
@@ -1400,11 +1450,36 @@ skills:
     theme: words
     level: B1
     lessons: [miles-and-metres]
+  - id: words-far-away
+    title: Voyager loin
+    theme: words
+    level: B1
+    lessons: [jungles-and-cruises]
+  - id: words-directions
+    title: Se repérer
+    theme: words
+    level: B1
+    lessons: [ahead-and-beyond]
+  - id: words-front-desk
+    title: Arriver et payer
+    theme: words
+    level: B1
+    lessons: [deposits-and-tips]
+  - id: words-driving
+    title: Conduire
+    theme: words
+    level: B1
+    lessons: [brakes-and-wheels]
+  - id: words-map
+    title: Nord et sud
+    theme: words
+    level: B1
+    lessons: [bays-and-shores]
   - id: travel-information
     title: Organiser un voyage, se renseigner
     theme: situations
     level: B1
-    requires: [words-departure, indirect-questions, words-border, must, words-transport, might-may, words-landmarks, going-to-or-will, words-choosing, stronger-comparatives, words-measures]
+    requires: [words-departure, words-far-away, indirect-questions, words-border, words-directions, must, words-transport, words-front-desk, might-may, words-landmarks, going-to-or-will, words-choosing, words-driving, stronger-comparatives, words-measures, words-map]
     lessons: [no-trains-today, eleven-at-the-station, at-the-information-desk, change-the-plan, london-aloud]
   - id: words-relationships
     title: Les relations
@@ -1436,11 +1511,36 @@ skills:
     theme: words
     level: B1
     lessons: [chess-and-knitting]
+  - id: words-groceries
+    title: Faire les courses
+    theme: words
+    level: B1
+    lessons: [peaches-and-tuna]
+  - id: words-kitchen
+    title: Les ustensiles
+    theme: words
+    level: B1
+    lessons: [pans-and-candles]
+  - id: words-surroundings
+    title: Là où l’on vit
+    theme: words
+    level: B1
+    lessons: [bushes-and-noticeboards]
+  - id: words-recipes
+    title: Suivre une recette
+    theme: words
+    level: B1
+    lessons: [stir-and-peel]
+  - id: words-instruments
+    title: Les instruments
+    theme: words
+    level: B1
+    lessons: [flutes-and-violins]
   - id: get-to-know
     title: Faire connaissance, trouver des points communs
     theme: situations
     level: B1
-    requires: [words-relationships, so-do-i, words-relatives, tag-questions, words-character, subject-questions, reflexive-pronouns, words-looks, each-other, words-talking, both-either-neither, words-hobbies]
+    requires: [words-relationships, words-groceries, so-do-i, words-relatives, tag-questions, words-character, words-kitchen, subject-questions, words-surroundings, reflexive-pronouns, words-looks, words-recipes, each-other, words-talking, both-either-neither, words-hobbies, words-instruments]
     lessons: [note-in-the-hall, grace-wants-to-know, boxes-on-the-stairs, dinner-for-three, neighbours-aloud]
   - id: words-broken
     title: Ce qui ne marche plus
@@ -1472,11 +1572,31 @@ skills:
     theme: words
     level: B1
     lessons: [sharp-and-smooth]
+  - id: words-customers
+    title: Le service client
+    theme: words
+    level: B1
+    lessons: [blame-and-apology]
+  - id: words-tools
+    title: Petites réparations
+    theme: words
+    level: B1
+    lessons: [ropes-and-torches]
+  - id: words-bathroom
+    title: La toilette
+    theme: words
+    level: B1
+    lessons: [tissues-and-laundry]
+  - id: words-damage
+    title: Ce qui s’abîme
+    theme: words
+    level: B1
+    lessons: [burn-and-tear]
   - id: report-a-problem
     title: Signaler un problème, réclamer
     theme: situations
     level: B1
-    requires: [words-broken, words-equipment, simple-passive, words-computer, so-such, words-complaining, present-deduction, words-housework, particle-position, words-textures]
+    requires: [words-broken, words-equipment, simple-passive, words-computer, words-customers, so-such, words-complaining, words-tools, present-deduction, words-housework, words-bathroom, particle-position, words-textures, words-damage]
     lessons: [water-on-the-floor, the-plumber-calls, call-the-landlady, nobody-came, complain-aloud]
   - id: words-old-days
     title: Autrefois
@@ -1508,11 +1628,31 @@ skills:
     theme: words
     level: B1
     lessons: [knock-and-pour]
+  - id: words-timing
+    title: À quel moment ?
+    theme: words
+    level: B1
+    lessons: [rarely-and-forever]
+  - id: words-tales
+    title: Contes et légendes
+    theme: words
+    level: B1
+    lessons: [pirates-and-princesses]
+  - id: words-childhood
+    title: L’enfance
+    theme: words
+    level: B1
+    lessons: [kites-and-dolls]
+  - id: words-history
+    title: L’histoire
+    theme: words
+    level: B1
+    lessons: [explorers-and-presidents]
   - id: share-a-memory
     title: Raconter un souvenir
     theme: situations
     level: B1
-    requires: [words-old-days, words-castles, used-to, words-crime, could-past, words-adventure, past-perfect, words-signposts, for-during-while, words-gestures]
+    requires: [words-old-days, words-castles, used-to, words-crime, words-timing, could-past, words-adventure, words-tales, past-perfect, words-signposts, words-childhood, for-during-while, words-gestures, words-history]
     lessons: [behind-the-cupboard, rose-remembers, tea-with-rose, tell-emma, memories-aloud]
   - id: words-habits
     title: Ses habitudes
@@ -1544,11 +1684,36 @@ skills:
     theme: words
     level: B1
     lessons: [salmon-and-peas]
+  - id: words-packaging
+    title: Ce qu’il y a dedans
+    theme: words
+    level: B1
+    lessons: [herbs-and-labels]
+  - id: words-illness
+    title: Être malade
+    theme: words
+    level: B1
+    lessons: [bandages-and-flu]
+  - id: words-senses
+    title: Le corps et les sens
+    theme: words
+    level: B1
+    lessons: [blind-and-awake]
+  - id: words-activities
+    title: D’autres sports
+    theme: words
+    level: B1
+    lessons: [climbing-and-surfing]
+  - id: words-mind
+    title: Le moral
+    theme: words
+    level: B1
+    lessons: [mood-and-fear]
   - id: health-and-habits
     title: Parler de sa santé et de ses habitudes
     theme: situations
     level: B1
-    requires: [words-habits, to-or-ing, words-body-more, few-little, words-doctor, make-let, words-sport-more, as-as, words-advising, want-someone-to, words-food-more]
+    requires: [words-habits, words-packaging, to-or-ing, words-body-more, words-illness, few-little, words-doctor, words-senses, make-let, words-sport-more, as-as, words-advising, words-activities, want-someone-to, words-food-more, words-mind]
     lessons: [liam-signs-you-up, the-coachs-advice, see-the-doctor, slow-liam-down, healthy-aloud]
   - id: words-cinema
     title: Une soirée au cinéma
@@ -1580,11 +1745,41 @@ skills:
     theme: words
     level: B1
     lessons: [relieved-and-delighted]
+  - id: words-television
+    title: La télévision
+    theme: words
+    level: B1
+    lessons: [studios-and-series]
+  - id: words-strong-adjectives
+    title: Des adjectifs forts
+    theme: words
+    level: B1
+    lessons: [gorgeous-or-dull]
+  - id: words-books
+    title: Les livres
+    theme: words
+    level: B1
+    lessons: [chapters-and-endings]
+  - id: words-adverbs
+    title: Des adverbes en -ly
+    theme: words
+    level: B1
+    lessons: [easily-and-seriously]
+  - id: words-proud
+    title: Fier ou stupéfait
+    theme: words
+    level: B1
+    lessons: [proud-and-grateful]
+  - id: words-shapes
+    title: Formes et tissus
+    theme: words
+    level: B1
+    lessons: [shapes-and-patterns]
   - id: defend-an-opinion
     title: Défendre son avis
     theme: situations
     level: B1
-    requires: [words-cinema, although-however, words-reactions, opinion-adverbs, words-press, false-friend-adverbs, words-degrees, probably-not, words-performance, as-or-like, words-emotions]
+    requires: [words-cinema, words-television, although-however, words-reactions, words-strong-adjectives, opinion-adverbs, words-press, words-books, false-friend-adverbs, words-degrees, words-adverbs, probably-not, words-performance, words-proud, as-or-like, words-emotions, words-shapes]
     lessons: [bens-invitation, after-the-film, be-honest-with-ben, choose-a-film, opinion-aloud]
   - id: words-messages
     title: Faire passer un message
@@ -1616,11 +1811,36 @@ skills:
     theme: words
     level: B1
     lessons: [depend-and-deserve]
+  - id: words-rules
+    title: Règles et sécurité
+    theme: words
+    level: B1
+    lessons: [rules-and-permission]
+  - id: words-debate
+    title: Débattre
+    theme: words
+    level: B1
+    lessons: [speeches-and-topics]
+  - id: words-networks
+    title: Ordinateurs et réseaux
+    theme: words
+    level: B1
+    lessons: [users-and-networks]
+  - id: words-world
+    title: Pays et cultures
+    theme: words
+    level: B1
+    lessons: [foreigners-and-cultures]
+  - id: words-honesty
+    title: Vérité et mensonge
+    theme: words
+    level: B1
+    lessons: [tricks-and-lies]
   - id: report-what-was-said
     title: Rapporter ce que quelqu’un a dit
     theme: situations
     level: B1
-    requires: [words-messages, reported-speech, words-society, reported-questions, words-truth, relative-omitted, words-money-more, final-preposition, words-meeting, what-whose-where, words-commitment]
+    requires: [words-messages, words-rules, reported-speech, words-society, words-debate, reported-questions, words-truth, words-networks, relative-omitted, words-money-more, final-preposition, words-meeting, words-world, what-whose-where, words-commitment, words-honesty]
     lessons: [steves-message, three-versions, who-said-what, call-sarah-back, reported-aloud]
   - id: words-chances
     title: Ce qui pourrait arriver
@@ -1652,11 +1872,31 @@ skills:
     theme: words
     level: B1
     lessons: [thunder-and-breeze]
+  - id: words-wildlife
+    title: La vie sauvage
+    theme: words
+    level: B1
+    lessons: [leaves-and-nests]
+  - id: words-consequences
+    title: Mesurer les effets
+    theme: words
+    level: B1
+    lessons: [effects-and-levels]
+  - id: words-climate
+    title: Le climat
+    theme: words
+    level: B1
+    lessons: [foggy-and-icy]
+  - id: words-quantities
+    title: Les quantités
+    theme: words
+    level: B1
+    lessons: [rows-and-limits]
   - id: weigh-a-decision
     title: Peser une décision
     theme: situations
     level: B1
-    requires: [words-chances, words-landscapes, time-clauses, words-animals-more, first-conditional, words-planet, second-conditional, words-links, stative-verbs, words-forecast]
+    requires: [words-chances, words-landscapes, time-clauses, words-animals-more, words-wildlife, first-conditional, words-planet, words-consequences, second-conditional, words-links, words-climate, stative-verbs, words-forecast, words-quantities]
     lessons: [helens-offer, everyone-has-a-view, weigh-it-with-grace, announce-your-choice, decide-aloud]
 
   # B2

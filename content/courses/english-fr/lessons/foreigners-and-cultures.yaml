@@ -1,0 +1,77 @@
+schema: 1
+id: foreigners-and-cultures
+title: "Le vaste monde"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: living-side-by-side
+    type: words
+    text: "Pour parler des autres, et avec eux."
+    words:
+      - text: "religion"
+        translation: "la religion"
+      - text: "culture"
+        translation: "la culture"
+      - text: "support"
+        translation: "soutenir"
+        note: "Faux ami : « je ne supporte pas », c’est I can’t stand."
+      - text: "organisation"
+        translation: "l’organisation"
+        note: "S’écrit aussi organization."
+      - text: "national"
+        translation: "national"
+        note: "La voix appuie sur le début."
+      - text: "foreigner"
+        translation: "l’étranger (la personne)"
+        note: "Quelqu’un d’un autre pays. Un inconnu, c’est a stranger."
+      - text: "equal"
+        translation: "égal"
+        note: "La voix appuie sur le début."
+      - text: "independent"
+        translation: "indépendant"
+        note: "Se termine par -ent, en anglais."
+
+  - id: far-from-home-again
+    type: gap-choice
+    before: "A lot of"
+    after: "work in London."
+    translation: "Beaucoup d’étrangers travaillent à Londres."
+    options:
+      - text: "strangers"
+        feedback: "Stranger, c’est un inconnu. Quelqu’un d’un autre pays : foreigner."
+      - text: "foreigners"
+        correct: true
+        feedback: "De foreign, étranger."
+      - text: "foreign"
+        feedback: "Foreign est l’adjectif. La personne : foreigner."
+
+  - id: same-rights
+    type: gap-choice
+    before: "We’re all"
+    after: "here."
+    translation: "Nous sommes tous égaux, ici."
+    options:
+      - text: "equal"
+        correct: true
+        feedback: "Ni plus, ni moins."
+      - text: "national"
+        feedback: "National, c’est « national ». Égal : equal."
+      - text: "usual"
+        feedback: "Usual, c’est « habituel ». Égal : equal."
+
+  - id: say-it
+    type: speaking
+    context: "Votre cousine a seize ans, et elle voyage déjà seule."
+    text: "She’s very independent."
+    translation: "Elle est très indépendante."
+    tip: "La voix appuie sur « pèn », dans independent."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande pourquoi vous donnez dix livres à ces gens."
+    text: "I support this organisation."
+    translation: "Je soutiens cette organisation."
+    tip: "La voix appuie sur la fin de support."

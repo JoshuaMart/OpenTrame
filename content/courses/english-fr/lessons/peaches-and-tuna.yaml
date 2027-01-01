@@ -1,0 +1,112 @@
+schema: 1
+id: peaches-and-tuna
+title: "Dans le panier"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: market-day
+    type: words
+    text: "Pour faire les courses de toute la cage d’escalier."
+    words:
+      - text: "pineapple"
+        translation: "l’ananas"
+        note: "Rien à voir avec apple, à part le nom."
+      - text: "peach"
+        translation: "la pêche (le fruit)"
+      - text: "coconut"
+        translation: "la noix de coco"
+      - text: "lettuce"
+        translation: "la laitue"
+        note: "Se dit « lé-tis »."
+      - text: "spinach"
+        translation: "les épinards"
+        note: "Ne se compte pas."
+      - text: "olive"
+        translation: "l’olive"
+      - text: "beef"
+        translation: "le bœuf"
+        note: "La viande. L’animal : cow."
+      - text: "tuna"
+        translation: "le thon"
+        note: "Le u se dit « iou » au Royaume-Uni, « ou » aux États-Unis."
+
+  - id: fruit-salad
+    type: gap-choice
+    before: "Cut the"
+    after: "into small pieces."
+    translation: "Coupez l’ananas en petits morceaux."
+    options:
+      - text: "pineapple"
+        correct: true
+        feedback: "Sucré, avec des feuilles piquantes."
+      - text: "apple"
+        feedback: "Apple, c’est la pomme. L’ananas : pineapple."
+      - text: "peach"
+        feedback: "Peach, c’est la pêche. L’ananas : pineapple."
+
+  - id: sunday-dinner
+    type: gap-choice
+    before: "We’re having roast"
+    after: "on Sunday."
+    translation: "Dimanche, nous mangeons du bœuf rôti."
+    options:
+      - text: "cow"
+        feedback: "Cow, c’est l’animal. La viande : beef."
+      - text: "bees"
+        feedback: "Bees, ce sont les abeilles. Le bœuf : beef."
+      - text: "beef"
+        correct: true
+        feedback: "La viande : beef. L’animal : cow."
+
+  - id: graces-soup
+    type: reading
+    context: "Grace a scotché une liste sur la porte de Liam."
+    form: sign
+    title:
+      text: "FOR MY SOUP, LIAM"
+      translation: "POUR MA SOUPE, LIAM"
+    lines:
+      - text: "One lettuce, two tins of tuna and some olives"
+        translation: "Une laitue, deux boîtes de thon et des olives"
+      - text: "No spinach. Last time, you bought grass."
+        translation: "Pas d’épinards. La dernière fois, vous avez acheté de l’herbe."
+      - text: "If they have peaches, buy six. I’ll count them."
+        translation: "S’ils ont des pêches, achetez-en six. Je les compterai."
+    questions:
+      - question: "Que Liam ne doit-il pas acheter ?"
+        line: 2
+        options:
+          - text: "Des olives"
+            feedback: "Elles sont sur la liste. Cherchez no."
+          - text: "Des épinards"
+            correct: true
+            feedback: "No spinach."
+          - text: "Du thon"
+            feedback: "Il est sur la liste. Cherchez no."
+      - question: "Combien de pêches Liam doit-il prendre ?"
+        line: 3
+        options:
+          - text: "Une"
+            feedback: "Ce nombre est pour autre chose. Cherchez peaches."
+          - text: "Deux"
+            feedback: "Ce nombre est pour autre chose. Cherchez peaches."
+          - text: "Six"
+            correct: true
+            feedback: "Buy six."
+
+  - id: say-it
+    type: speaking
+    context: "Le serveur vous demande ce que vous voulez dans votre sandwich."
+    text: "Tuna and lettuce, please."
+    translation: "Thon et laitue, s’il vous plaît."
+    tip: "Lettuce se dit « lé-tis »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous tend un petit bol rond, avant le repas."
+    text: "I don’t like olives."
+    translation: "Je n’aime pas les olives."
+    tip: "La voix appuie sur le début de olives, « o »."

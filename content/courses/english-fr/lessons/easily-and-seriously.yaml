@@ -1,0 +1,77 @@
+schema: 1
+id: easily-and-seriously
+title: "Plus ou moins"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-adverbs
+    type: words
+    text: "Un mot en -ly, et la phrase devient plus précise."
+    words:
+      - text: "partly"
+        translation: "en partie"
+        note: "De part, une partie."
+      - text: "perfectly"
+        translation: "parfaitement"
+        note: "Perfectly clear : parfaitement clair."
+      - text: "particularly"
+        translation: "particulièrement"
+      - text: "normally"
+        translation: "normalement"
+      - text: "seriously"
+        translation: "sérieusement"
+        note: "Aussi pour s’étonner : Seriously?"
+      - text: "easily"
+        translation: "facilement"
+        note: "De easy : le y devient i."
+      - text: "safely"
+        translation: "en toute sécurité"
+        note: "De safe, sans danger."
+      - text: "approximately"
+        translation: "environ"
+        note: "Plus formel que about."
+
+  - id: back-on-the-ground
+    type: gap-choice
+    before: "The plane landed"
+    after: "."
+    translation: "L’avion a atterri en toute sécurité."
+    options:
+      - text: "approximately"
+        feedback: "Approximately, c’est « environ ». En toute sécurité : safely."
+      - text: "safely"
+        correct: true
+        feedback: "Sans danger pour personne."
+      - text: "partly"
+        feedback: "Partly, c’est « en partie ». En toute sécurité : safely."
+
+  - id: not-a-hard-book
+    type: gap-choice
+    before: "You can"
+    after: "read it in a day."
+    translation: "Vous pouvez facilement le lire en une journée."
+    options:
+      - text: "easily"
+        correct: true
+        feedback: "De easy : easily."
+      - text: "easy"
+        feedback: "Easy est l’adjectif. Devant read, il faut l’adverbe : easily."
+      - text: "normally"
+        feedback: "Normally, c’est « normalement ». Facilement : easily."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami vous annonce qu’il va traverser l’océan à la rame."
+    text: "Seriously?"
+    translation: "Sérieusement ?"
+    tip: "La voix appuie sur le début, et monte à la fin."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un verre est cassé. Vous l’aviez posé tout au bord de la table."
+    text: "It’s partly my fault."
+    translation: "C’est en partie ma faute."
+    tip: "La voix appuie sur le début de partly."

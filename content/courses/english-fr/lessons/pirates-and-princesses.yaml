@@ -1,0 +1,75 @@
+schema: 1
+id: pirates-and-princesses
+title: "Il était une fois"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: once-upon-a-time
+    type: words
+    text: "Les personnages que l’on n’oublie jamais."
+    words:
+      - text: "princess"
+        translation: "la princesse"
+      - text: "magic"
+        translation: "la magie"
+        note: "Aussi un adjectif : a magic word."
+      - text: "monster"
+        translation: "le monstre"
+      - text: "hero"
+        translation: "le héros"
+        note: "Au pluriel : heroes."
+      - text: "giant"
+        translation: "le géant"
+        note: "Aussi un adjectif : a giant spider."
+      - text: "pirate"
+        translation: "le pirate"
+      - text: "mystery"
+        translation: "le mystère"
+      - text: "spy"
+        translation: "l’espion"
+        note: "Aussi un verbe : spy on somebody."
+
+  - id: secret-life
+    type: gap-choice
+    before: "He was a"
+    after: "during the war."
+    translation: "C’était un espion pendant la guerre."
+    options:
+      - text: "spy"
+        correct: true
+        feedback: "Il écoute aux portes, pour un pays."
+      - text: "spicy"
+        feedback: "Spicy, c’est « épicé ». L’espion : spy."
+      - text: "giant"
+        feedback: "Giant, c’est le géant. L’espion : spy."
+
+  - id: nobody-knows-why
+    type: gap-choice
+    before: "Why she left is a"
+    after: "."
+    translation: "Pourquoi elle est partie reste un mystère."
+    options:
+      - text: "monster"
+        feedback: "Monster, c’est le monstre. Le mystère : mystery."
+      - text: "mystery"
+        correct: true
+        feedback: "Personne ne connaît la réponse."
+      - text: "magic"
+        feedback: "Magic, c’est la magie. Le mystère : mystery."
+
+  - id: say-it
+    type: speaking
+    context: "Un enfant refuse d’éteindre la lumière."
+    text: "There’s a monster under my bed!"
+    translation: "Il y a un monstre sous mon lit !"
+    tip: "La voix appuie sur le début de monster."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Liam redescend de l’arbre avec un chat dans les bras."
+    text: "You’re a hero!"
+    translation: "Vous êtes un héros !"
+    tip: "Le h de hero se souffle."

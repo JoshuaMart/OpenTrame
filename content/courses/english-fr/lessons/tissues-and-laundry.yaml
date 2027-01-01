@@ -1,0 +1,78 @@
+schema: 1
+id: tissues-and-laundry
+title: "Dans la salle de bains"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: by-the-mirror
+    type: words
+    text: "Ce que l’on oublie toujours de mettre dans la valise."
+    words:
+      - text: "basin"
+        translation: "le lavabo"
+        note: "Aux États-Unis : sink."
+      - text: "laundry"
+        translation: "le linge"
+        note: "Do the laundry : faire la lessive."
+      - text: "toothpaste"
+        translation: "le dentifrice"
+        note: "Ne se compte pas."
+      - text: "tissue"
+        translation: "le mouchoir en papier"
+        note: "Le ss se dit « ch »."
+      - text: "hairdryer"
+        translation: "le sèche-cheveux"
+      - text: "shave"
+        translation: "se raser"
+        note: "Shave your beard, ou shave, tout seul."
+      - text: "perfume"
+        translation: "le parfum (à porter)"
+        note: "Le goût d’une glace, c’est flavour."
+      - text: "bathtub"
+        translation: "la baignoire"
+        note: "Au Royaume-Uni, souvent bath."
+
+  - id: minty-white
+    type: gap-choice
+    before: "We’ve run out of"
+    after: "."
+    translation: "Nous n’avons plus de dentifrice."
+    options:
+      - text: "toothbrushes"
+        feedback: "Toothbrush, c’est la brosse à dents. Le dentifrice : toothpaste."
+      - text: "toothpaste"
+        correct: true
+        feedback: "Tooth, la dent, et paste, la pâte."
+      - text: "tissues"
+        feedback: "Tissue, c’est le mouchoir en papier. Le dentifrice : toothpaste."
+
+  - id: saturday-morning
+    type: gap-choice
+    before: "I do the"
+    after: "on Saturdays."
+    translation: "Je fais la lessive le samedi."
+    options:
+      - text: "perfume"
+        feedback: "Perfume, c’est le parfum. La lessive : laundry."
+      - text: "lawyer"
+        feedback: "Lawyer, c’est l’avocat. La lessive : laundry."
+      - text: "laundry"
+        correct: true
+        feedback: "Do the laundry."
+
+  - id: say-it
+    type: speaking
+    context: "Une collègue éternue trois fois de suite."
+    text: "Do you need a tissue?"
+    translation: "Avez-vous besoin d’un mouchoir ?"
+    tip: "Le ss de tissue se dit « ch »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "À l’hôtel, vos cheveux sont trempés, et vous appelez la réception."
+    text: "Is there a hairdryer in the room?"
+    translation: "Y a-t-il un sèche-cheveux dans la chambre ?"
+    tip: "La voix appuie sur le début de hairdryer."

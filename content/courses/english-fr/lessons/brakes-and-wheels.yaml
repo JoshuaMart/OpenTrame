@@ -1,0 +1,76 @@
+schema: 1
+id: brakes-and-wheels
+title: "Au volant"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-road
+    type: words
+    text: "Avant de louer une voiture, et de rouler à gauche."
+    words:
+      - text: "brake"
+        translation: "le frein"
+        note: "Se dit exactement comme break."
+      - text: "wheel"
+        translation: "la roue"
+      - text: "seat belt"
+        translation: "la ceinture de sécurité"
+        note: "Seat, le siège, et belt, la ceinture."
+      - text: "petrol station"
+        translation: "la station-service"
+        note: "Aux États-Unis : gas station."
+      - text: "driving licence"
+        translation: "le permis de conduire"
+        note: "Aux États-Unis : driver’s license."
+      - text: "windscreen"
+        translation: "le pare-brise"
+        note: "Aux États-Unis : windshield."
+      - text: "tunnel"
+        translation: "le tunnel"
+      - text: "pedestrian"
+        translation: "le piéton"
+
+  - id: before-we-leave
+    type: gap-choice
+    before: "Put your"
+    after: "on, please."
+    translation: "Mettez votre ceinture, s’il vous plaît."
+    options:
+      - text: "seat belt"
+        correct: true
+        feedback: "Dans une voiture ou un avion."
+      - text: "windscreen"
+        feedback: "Windscreen, c’est le pare-brise. La ceinture : seat belt."
+      - text: "seat"
+        feedback: "Seat, c’est le siège. La ceinture : seat belt."
+
+  - id: strange-noise
+    type: gap-choice
+    before: "The"
+    after: "are making a strange noise."
+    translation: "Les freins font un bruit étrange."
+    options:
+      - text: "breaks"
+        feedback: "Même son, mais break, c’est une pause. Les freins : brakes."
+      - text: "tunnels"
+        feedback: "Tunnel, c’est le tunnel. Les freins : brakes."
+      - text: "brakes"
+        correct: true
+        feedback: "Avec ake : brakes."
+
+  - id: say-it
+    type: speaking
+    context: "Il n’y a presque plus d’essence, et toutes les lumières sont éteintes."
+    text: "The petrol station is closed."
+    translation: "La station-service est fermée."
+    tip: "La voix appuie sur le début de petrol."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Au comptoir, on veut vous louer une voiture, et vous fouillez votre sac."
+    text: "My driving licence is at home."
+    translation: "Mon permis de conduire est à la maison."
+    tip: "La voix appuie sur le début de driving."

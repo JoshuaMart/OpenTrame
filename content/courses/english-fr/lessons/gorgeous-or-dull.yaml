@@ -1,0 +1,77 @@
+schema: 1
+id: gorgeous-or-dull
+title: "Sans nuances"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: strong-opinions
+    type: words
+    text: "Quand good et bad ne suffisent plus."
+    words:
+      - text: "gorgeous"
+        translation: "splendide"
+        note: "Pour une personne, un lieu ou un temps superbe."
+      - text: "marvellous"
+        translation: "merveilleux"
+        note: "Aux États-Unis : marvelous."
+      - text: "disgusting"
+        translation: "dégoûtant"
+        note: "À ne pas confondre avec disappointing, « décevant »."
+      - text: "spectacular"
+        translation: "spectaculaire"
+      - text: "dull"
+        translation: "terne"
+        note: "Sans couleur, sans intérêt."
+      - text: "silly"
+        translation: "bête"
+        note: "Plus gentil que stupid."
+      - text: "original"
+        translation: "original"
+        note: "La voix appuie sur « ri »."
+      - text: "realistic"
+        translation: "réaliste"
+
+  - id: old-sandwich
+    type: gap-choice
+    before: "This sandwich is"
+    after: "!"
+    translation: "Ce sandwich est dégoûtant !"
+    options:
+      - text: "disappointing"
+        feedback: "Disappointing, c’est « décevant ». Dégoûtant : disgusting."
+      - text: "disgusting"
+        correct: true
+        feedback: "On ne peut pas l’avaler."
+      - text: "marvellous"
+        feedback: "Marvellous, c’est « merveilleux ». Dégoûtant : disgusting."
+
+  - id: funny-question
+    type: gap-choice
+    before: "That was a"
+    after: "question. Sorry."
+    translation: "C’était une question bête. Pardon."
+    options:
+      - text: "dull"
+        feedback: "Dull, c’est « terne ». Bête : silly."
+      - text: "original"
+        feedback: "Original, c’est « original ». Bête : silly."
+      - text: "silly"
+        correct: true
+        feedback: "Sans méchanceté."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie arrive à la fête, tout en vert."
+    text: "Your dress is gorgeous!"
+    translation: "Votre robe est splendide !"
+    tip: "Le deuxième g de gorgeous se dit « dj »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Le soleil se couche sur la mer, et tout devient rouge."
+    text: "The view is spectacular!"
+    translation: "La vue est spectaculaire !"
+    tip: "La voix appuie sur « ta », au milieu de spectacular."

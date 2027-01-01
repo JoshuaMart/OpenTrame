@@ -1,0 +1,77 @@
+schema: 1
+id: proud-and-grateful
+title: "Ce que ça fait"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: strong-feelings
+    type: words
+    text: "Ce que l’on ressent devant une surprise, un film ou une bonne note."
+    words:
+      - text: "amazed"
+        translation: "stupéfait"
+        note: "Ce qui étonne est amazing."
+      - text: "shocked"
+        translation: "choqué"
+        note: "Ce qui choque est shocking."
+      - text: "confused"
+        translation: "désorienté"
+        note: "Ce qui embrouille est confusing."
+      - text: "terrified"
+        translation: "terrifié"
+      - text: "depressed"
+        translation: "déprimé"
+      - text: "impressed"
+        translation: "impressionné"
+        note: "Impressed by, ou with."
+      - text: "proud"
+        translation: "fier"
+        note: "Proud of somebody."
+      - text: "grateful"
+        translation: "reconnaissant"
+        note: "Grateful to somebody, for something."
+
+  - id: first-prize
+    type: gap-choice
+    before: "We’re very"
+    after: "of you."
+    translation: "Nous sommes très fiers de vous."
+    options:
+      - text: "proud"
+        correct: true
+        feedback: "Proud of."
+      - text: "grateful"
+        feedback: "Grateful, c’est « reconnaissant ». Fier : proud."
+      - text: "loud"
+        feedback: "Loud, c’est « bruyant ». Fier : proud."
+
+  - id: three-maps
+    type: gap-choice
+    before: "He was completely"
+    after: "by the map."
+    translation: "Il était complètement désorienté par le plan."
+    options:
+      - text: "confusing"
+        feedback: "Confusing se dit du plan. Pour la personne : confused."
+      - text: "impressed"
+        feedback: "Impressed, c’est « impressionné ». Désorienté : confused."
+      - text: "confused"
+        correct: true
+        feedback: "Ce que ressent la personne prend -ed."
+
+  - id: say-it
+    type: speaking
+    context: "Une araignée descend devant votre cousin."
+    text: "He’s terrified!"
+    translation: "Il est terrifié !"
+    tip: "La voix appuie sur le début de terrified."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre cousine a gagné la course. On vous demande ce que ressent son père."
+    text: "He’s very proud of her."
+    translation: "Il est très fier d’elle."
+    tip: "Proud of her s’enchaîne, et le h de her disparaît souvent."

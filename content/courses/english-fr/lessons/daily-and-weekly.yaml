@@ -1,0 +1,76 @@
+schema: 1
+id: daily-and-weekly
+title: "À quel rythme ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: how-often-it-comes
+    type: words
+    text: "Du journal du matin à la fête de l’année."
+    words:
+      - text: "daily"
+        translation: "quotidien"
+        note: "Day, puis -ly."
+      - text: "weekly"
+        translation: "hebdomadaire"
+        note: "Aussi un adverbe : we meet weekly."
+      - text: "monthly"
+        translation: "mensuel"
+      - text: "annual"
+        translation: "annuel"
+        note: "Aussi yearly."
+      - text: "fortnight"
+        translation: "quinze jours"
+        note: "Très britannique. Aux États-Unis : two weeks."
+      - text: "recent"
+        translation: "récent"
+      - text: "lately"
+        translation: "ces derniers temps"
+        note: "Faux ami de late : rien à voir avec le retard."
+      - text: "at the same time"
+        translation: "en même temps"
+
+  - id: two-weeks-in-wales
+    type: gap-choice
+    before: "We spent a"
+    after: "in Wales."
+    translation: "Nous avons passé quinze jours au pays de Galles."
+    options:
+      - text: "weekend"
+        feedback: "Weekend, c’est le week-end. Quinze jours : a fortnight."
+      - text: "fortnight"
+        correct: true
+        feedback: "Fourteen nights : quatorze nuits."
+      - text: "fortune"
+        feedback: "Spend a fortune, c’est dépenser une fortune. Quinze jours : a fortnight."
+
+  - id: no-news
+    type: gap-choice
+    before: "I haven’t seen him"
+    after: "."
+    translation: "Je ne l’ai pas vu ces derniers temps."
+    options:
+      - text: "late"
+        feedback: "Late, c’est « tard ». Ces derniers temps : lately."
+      - text: "recent"
+        feedback: "Recent est un adjectif. Ces derniers temps : lately."
+      - text: "lately"
+        correct: true
+        feedback: "Presque toujours avec have : I haven’t seen him lately."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande combien de fois vous voyez votre équipe."
+    text: "We have a weekly meeting."
+    translation: "Nous avons une réunion hebdomadaire."
+    tip: "Weekly se dit avec un long « i », comme week."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous parle, tout en lisant ses messages."
+    text: "You can’t do both at the same time."
+    translation: "Vous ne pouvez pas faire les deux en même temps."
+    tip: "At the same time : la voix appuie sur same."

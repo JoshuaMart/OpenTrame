@@ -1,0 +1,77 @@
+schema: 1
+id: explorers-and-presidents
+title: "Dans les livres d’histoire"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: big-names
+    type: words
+    text: "Ceux qui partent, ceux qui décident, ceux qui résistent."
+    words:
+      - text: "president"
+        translation: "le président"
+        note: "La voix appuie sur le début."
+      - text: "attack"
+        translation: "attaquer"
+        note: "Aussi un nom : an attack."
+      - text: "defend"
+        translation: "défendre"
+        note: "La voix appuie sur la fin."
+      - text: "prisoner"
+        translation: "le prisonnier"
+      - text: "courage"
+        translation: "le courage"
+        note: "Courageux se dit surtout brave, parfois courageous."
+      - text: "invention"
+        translation: "l’invention"
+        note: "Ce qui n’existait pas avant."
+      - text: "discovery"
+        translation: "la découverte"
+        note: "Ce qui existait déjà, mais que personne ne connaissait."
+      - text: "explorer"
+        translation: "l’explorateur"
+
+  - id: warm-at-night
+    type: gap-choice
+    before: "Fire was a great"
+    after: "."
+    translation: "Le feu a été une grande découverte."
+    options:
+      - text: "invention"
+        feedback: "Une invention n’existait pas avant. Le feu, si. La découverte : discovery."
+      - text: "discovery"
+        correct: true
+        feedback: "Le feu existait déjà : discovery."
+      - text: "explorer"
+        feedback: "Explorer, c’est l’explorateur. La découverte : discovery."
+
+  - id: long-way-from-home
+    type: gap-choice
+    before: "The"
+    after: "never came back."
+    translation: "L’explorateur n’est jamais revenu."
+    options:
+      - text: "prisoner"
+        feedback: "Prisoner, c’est le prisonnier. L’explorateur : explorer."
+      - text: "president"
+        feedback: "President, c’est le président. L’explorateur : explorer."
+      - text: "explorer"
+        correct: true
+        feedback: "De explore : explorer."
+
+  - id: say-it
+    type: speaking
+    context: "Devant le palais, les caméras attendent depuis une heure."
+    text: "The president is late."
+    translation: "Le président est en retard."
+    tip: "La voix appuie sur le début de president."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre sœur a dit la vérité devant tout le monde."
+    text: "She has a lot of courage."
+    translation: "Elle a beaucoup de courage."
+    tip: "En anglais, la voix appuie sur le début de courage."
