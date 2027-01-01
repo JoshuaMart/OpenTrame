@@ -1,7 +1,7 @@
 import type { Course, Lesson, StepOf } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { courseProgress, dueReviews, lessonActivity, missedWords, readBackup, trainingSession, wordProgress, writeBackup, type Attempt, type CourseContent, type Profile } from './index.ts'
+import { courseProgress, dueReviews, lessonActivity, missedWords, nextSession, readBackup, trainingSession, wordProgress, writeBackup, type Attempt, type CourseContent, type Profile } from './index.ts'
 
 const words = (id: string, ...list: string[]) => ({ id, type: 'words', words: list.map((text) => ({ text, translation: `fr-${text}` })) })
 const gap = (id: string) => ({ id, type: 'gap-choice' })
@@ -84,6 +84,18 @@ test('a few late words join the two skills of the day, a whole rule does not', (
   const late = [...run('b', D2), ...run('b', D3, ['red'])]
   assert.deepEqual(asks([...rules, ...late], D4), ['g:1 2', 'h:1 2', 'b:red'])
   assert.deepEqual(asks([...run('b', D1), ...run('d', D1), ...rules.map((a) => ({ ...a, at: a.at.replace(D1, D2) }))], D4), ['b:red+blue+pink+grey', 'd:one+two+six+ten'])
+})
+test('after a week of waiting, four skills come back instead of two', () => {
+  const rules = ['g', 'h', 'a'].flatMap((s) => [one(s, '1', D1), one(s, '2', D1)])
+  const all = [...rules, ...run('b', D2)]
+  assert.deepEqual(asks(all, '2026-12-08'), ['a:1 2', 'g:1 2', 'b:red+blue+pink+grey'])
+  assert.deepEqual(asks(all, '2026-12-09'), ['a:1 2', 'g:1 2', 'h:1 2', 'b:red+blue+pink+grey'])
+  const five = [...all, ...run('d', D2)]
+  assert.equal(asks(five, '2026-12-09').length, 5, 'words still join while there is room')
+})
+test('late reviews never replace the lesson', () => {
+  const session = nextSession(content, [...run('a', D1), ...run('b', D1), one('g', '1', D1), one('g', '2', D1)], '2026-12-20')
+  assert.deepEqual([session.at(-1)!.type, session.at(-1)!.skillId, session.length], ['lesson', 'a', 4])
 })
 test('the longest awaited comes first', () => assert.deepEqual(asks([...run('d', D2), ...run('b', D1)], D3).map((a) => a[0]), ['b', 'd']))
 test('a training asks the least sure words of a list, and a lesson done again asks them all', () => {

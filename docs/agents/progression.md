@@ -1,6 +1,6 @@
 # Modèle de progression
 
-**Proposé** (P9, P10, P13, P14, P19, P26, P27, P94). **Le code est la référence :** `packages/progress`.
+**Proposé** (P9, P10, P13, P14, P19, P26, P27, P94, P99). **Le code est la référence :** `packages/progress`.
 
 ## Principe
 
@@ -139,9 +139,9 @@ L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leç
 
 ## Prochaine séance
 
-**Proposé** (P27). `nextSession` renvoie une liste d’activités :
+**Proposé** (P27, P99). `nextSession` renvoie une liste d’activités :
 
-1. les révisions dues, celles qui attendent depuis le plus longtemps d’abord : 2 notions, 2 exercices chacune. D’autres s’y ajoutent si elles ne posent que des mots, tant que les révisions font 8 questions au plus ;
+1. les révisions dues, celles qui attendent depuis le plus longtemps d’abord : 2 notions, 2 exercices chacune. D’autres s’y ajoutent si elles ne posent que des mots, tant que les révisions font 8 questions au plus. **Dès qu’une révision attend depuis 7 jours** (`LATE`) : 4 notions, et 16 questions au lieu de 8 ;
 2. **une** leçon : la première qui a encore des exercices à faire, dans cet ordre : chapitre choisi (`chapter`), thèmes prioritaires (`focus`), puis les chapitres à partir de celui du point de départ (`start`). Quand les leçons d’un chapitre sont finies, sa [révision](#revisions-du-parcours) passe avant la leçon suivante, seule dans la séance ;
 3. sans leçon ni révision, un entraînement facultatif.
 
@@ -170,6 +170,21 @@ L’interface affiche le contenu de la séance et la raison du choix, issus de c
 | Retard le plus long d’une révision | 11 jours | 10 jours |
 
 Une seule suite de tirages au hasard par cas : ne pas lire les petits écarts. Une partie du gain vient du nouvel ordre des révisions, qui vaut pour tous les cours.
+
+**Simulation de P99** (1er janvier 2027, `pnpm run courses:simulate --seeds 6`) : cours d’anglais de 254 leçons, 180 jours, deux séances par jour, 75 % de réussite la première fois puis 92 %. Moyenne de six tirages. « En attente » : notions dues le matin, du 121e au 180e jour.
+
+| Règle | Retard le plus long (pire tirage) | En attente | Questions par séance, pendant les leçons | Cours fini au jour | Acquises |
+|---|---|---|---|---|---|
+| Avant : 2 notions, 8 questions | 34 jours | 98 | 16,6 | 136 | 112 |
+| 3 notions, 12 questions, toujours | 18 jours | 78 | 19,0 | 136 | 129 |
+| 4 notions, 16 questions, toujours | 10 jours | 52 | 21,7 | 136 | 143 |
+| **4 notions, 16 questions, après 7 jours d’attente** | **11 jours** | **59** | **19,6** | **136** | **137** |
+| Une séance sur deux en révision seule, après 7 jours d’attente (6 notions, 20 questions) | 9 jours | 57 | 17,2 | 173 | 129 |
+
+- Avec une séance par jour, le retard le plus long passe de 43 à 17 jours, pour 4 questions de plus par séance. Avec 60 % puis 85 % de réussite, de 49 à 20 jours.
+- Aux échecs, rien ne change : aucune révision n’attend plus de trois jours.
+- **Limite :** une séance sur dix dépasse 28 questions, contre 24 avant. La plus longue ne change presque pas, environ 40 : une leçon avec une liste de mots et une lecture, plus deux listes à revoir.
+- Ces taux sont supposés, et aucun élève n’a été mesuré. Une notion « en attente » n’est pas oubliée : sa date est seulement passée.
 
 ## Entraînement
 

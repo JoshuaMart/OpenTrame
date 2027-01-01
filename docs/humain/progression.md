@@ -27,7 +27,7 @@ Revoir une notion après un délai aide à la retenir. L’application choisit l
 
 **Proposé.** Une séance contient :
 
-1. Quatre exercices à revoir en général, si des révisions sont prévues. Quelques mots en retard peuvent s’y ajouter.
+1. Quatre exercices à revoir en général, si des révisions sont prévues. Quelques mots en retard peuvent s’y ajouter. Si une révision attend depuis une semaine, il y en a environ deux fois plus, le temps de rattraper le retard.
 2. Une leçon : la suite du chapitre en cours, puis des thèmes prioritaires, puis du parcours.
 
 Les révisions ne remplissent jamais toute la séance : on apprend toujours quelque chose de nouveau. Une notion ratée n’est pas reposée aussitôt. Elle revient le lendemain.

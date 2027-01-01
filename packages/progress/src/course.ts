@@ -20,11 +20,13 @@ export interface CourseContent {
 
 const REVIEW_SIZE = 3
 const STREAK_TODAY = 3
-/** A session starts with a few exercises already seen, never more: something new must follow. */
+/** A session starts with a few exercises already seen: something new must follow. */
 const DUE_SKILLS = 2
 const DUE_EXERCISES = 2
 /** A few words alone are short. They join the two skills while the reviews ask this many questions at most, or late words would wait for weeks. */
 const DUE_QUESTIONS = 8
+/** Once a review has waited for a week, more of them come before the lesson. In a long course, two skills a session are fewer than what comes back. */
+const LATE = { days: 7, skills: 4, questions: 16 }
 
 export type Reason =
   | { kind: 'due'; lastDay: string }
@@ -244,7 +246,7 @@ export function teaching(content: CourseContent, attempts: readonly Attempt[]) {
 
 /**
  * What comes back today, the longest awaited first: a few exercises already seen, or new sentences on a rule already learnt.
- * Two skills, then a few more if all they ask is some late words.
+ * Two skills, or four when the first one is late, then a few more if all they ask is some words.
  */
 export function dueReviews(content: CourseContent, attempts: readonly Attempt[], today: string): Activity[] {
   const answered = lastAnswers(content, attempts)
@@ -253,11 +255,12 @@ export function dueReviews(content: CourseContent, attempts: readonly Attempt[],
     .map(([id, p]) => ({ id, ...p }))
     .filter((s) => s.state !== 'unseen' && s.due! <= today && !toTeach(s))
     .toSorted((a, b) => dayNumber(a.due!) - dayNumber(b.due!))
+  const late = due.length > 0 && dayNumber(today) - dayNumber(due[0]!.due!) >= LATE.days
   const session: Activity[] = []
-  let left = DUE_QUESTIONS
+  let left = late ? LATE.questions : DUE_QUESTIONS
   for (const s of due) {
-    const more = session.length >= DUE_SKILLS
-    if (more && left <= 0) break
+    if (session.length >= DUE_SKILLS && left <= 0) break
+    const more = session.length >= (late ? LATE.skills : DUE_SKILLS)
     if (more && !hasWords(content, s.id)) continue
     const steps = review(content, attempts, s.id, (id) => answered.has(id), DUE_EXERCISES, today)
     const size = steps.reduce((n, step) => n + (step.words?.length ?? 1), 0)
