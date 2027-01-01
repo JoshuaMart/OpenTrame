@@ -12,6 +12,8 @@
 
 Les durées sont des estimations, à mesurer.
 
+Une quatrième évaluation, « suis-je prêt pour le niveau suivant ? », est proposée dans `PLAN.md`, à la racine (P93).
+
 ## Pourquoi pas 10 questions
 
 Simulation du 26 décembre 2026 : test adaptatif, 3 réponses au choix, cinq niveaux de A1 à C1 également répartis, 4 000 personnes par cas.

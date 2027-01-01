@@ -64,7 +64,7 @@ Dix-sept thèmes : nombres, famille, heure et jours, verbes courants, travail, m
 2. On répond à une question par mot, dans les deux sens. Certains mots s’entendent sans s’afficher.
 3. Un mot raté est expliqué, puis revient à la fin.
 
-Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’un début :** le cours couvre environ 41 % des mots d’un examen A2. Une [liste de 200 mots à ajouter](/agents/vocabulaire-anglais) est proposée.
+Les mots reviennent ensuite en révision, comme les règles. **Ce n’est qu’un début :** le cours couvre environ 41 % des mots d’un examen A2. Une liste de 500 mots à ajouter est proposée dans `PLAN.md`, à la racine du projet.
 
 ## La parole
 
