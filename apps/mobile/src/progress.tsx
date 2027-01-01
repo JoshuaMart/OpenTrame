@@ -1,10 +1,10 @@
-import { canAssess, courseProgress, dayOf, dueReviews, estimateLevel, hasWords, lastTest, missedWords, stagesOf, type CourseContent } from '@opentrame/progress'
+import { assessmentResult, assessmentRuns, finishedRun, isTest, canAssess, courseProgress, dayOf, dueReviews, estimateLevel, hasWords, lastTest, missedWords, stagesOf, type CourseContent } from '@opentrame/progress'
 import type { Step } from '@opentrame/schema'
 import { Icon } from '@opentrame/ui'
 import type { AppState } from './app.ts'
 import { Missed } from './doing.tsx'
 import { Welcome } from './onboarding.tsx'
-import { CourseHeader, CourseLine, stageName, summary, Title } from './screens.tsx'
+import { assessmentName, CourseHeader, CourseLine, stageName, summary, Title } from './screens.tsx'
 import { HELD, heldOf, plural, shortDate, sourceOf, whenIs, type Held } from './words.ts'
 
 /** What an exercise trains, in the words of a learner. A new type of step needs a line here to be counted. */
@@ -43,7 +43,7 @@ export function Progress({ app }: { app: AppState }) {
   const own = app.attempts.filter((a) => a.courseId === course.id && a.source !== 'problem')
 
   /* A skill failed at the quick test and never taught gets a lesson, not a review. */
-  const met = new Set(own.filter((a) => a.source !== 'placement' || a.correct).map((a) => a.skillId))
+  const met = new Set(own.filter((a) => !isTest(a) || a.correct).map((a) => a.skillId))
   const held = (id: string): Held => (met.has(id) ? heldOf(progress.get(id)!) : 'unseen')
   const titleOf = (id: string) => course.skills.find((k) => k.id === id)!.title
 
@@ -60,7 +60,7 @@ export function Progress({ app }: { app: AppState }) {
     const type = typeOf.get(`${a.lessonId}/${a.stepId}`)
     return type === 'listening' || type === 'sounds' ? !a.assisted : type !== 'speaking' || a.correct
   }
-  const done = new Set(own.filter((a) => a.source !== 'placement' && reallyDone(a)).map((a) => `${a.lessonId}/${a.stepId}`))
+  const done = new Set(own.filter((a) => !isTest(a) && reallyDone(a)).map((a) => `${a.lessonId}/${a.stepId}`))
   const steps = lessons.filter((l) => course.skills.some((k) => inStage.includes(k.id) && k.lessons.includes(l.id))).flatMap((l) => l.steps.map((step) => ({ step, seen: done.has(`${l.id}/${step.id}`) })))
   const kinds = KINDS.flatMap(({ name, types }) => {
     const mine = steps.filter((x) => types.includes(x.step.type))
@@ -159,6 +159,8 @@ export function Progress({ app }: { app: AppState }) {
   )
 }
 
+const VERDICTS = { ready: 'Réussie', close: 'Presque', later: 'Pas encore' }
+
 /** The level found by the last quick test, with a way back to its answers. */
 function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
   const { course } = content
@@ -167,6 +169,21 @@ function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
   const possible = course.skills.some((k) => canAssess(content, k.id))
   return (
     <>
+      {content.assessments?.map((bank) => {
+        const run = finishedRun(bank, assessmentRuns(app.attempts, course.id, bank.level))
+        const result = run && assessmentResult(bank, run)
+        return (
+          <li key={bank.level}>
+            <a href={`#level/${course.id}/${bank.level}`}>
+              <span>
+                <b>{assessmentName(content, bank.level)}</b>
+                <small>{result ? `${VERDICTS[result.verdict]}, ${result.right} sur ${result.asked}, ${shortDate(dayOf(run.answers.at(-1)!.at))}` : `${bank.parts.reduce((n, p) => n + p.ask, 0)} questions, pour savoir si vous pouvez passer à la suite`}</small>
+              </span>
+              <Icon name="next" />
+            </a>
+          </li>
+        )
+      })}
       {test.length > 0 && (
         <li>
           <a href={`#result/${course.id}`}>

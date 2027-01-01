@@ -202,6 +202,19 @@ Une seule suite de tirages au hasard par cas : ne pas lire les petits écarts. U
 
 Cette mesure sert au tracé de « Progression » pour un cours suivi avec un Elo. Sans Elo, l’écran n’a plus de tracé : la ligne montait vers un but que rien ne mesurait. Dans le code, l’état reste `fragile`. À l’écran, il devient « à retravailler » si la dernière réponse comptée est fausse (`missed`), sinon « à confirmer », voir `heldOf` dans `apps/mobile/src/words.ts`. « Apprendre » compte des leçons (P33). La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
 
+## Évaluation de niveau
+
+**Décidé** (D52) pour le principe, 80 % et l’absence de blocage, **proposé** (P93, P96) pour le reste. Code : `packages/progress/src/assessment.ts`, écran `apps/mobile/src/assessment.tsx` (`#level/<cours>/<niveau>`). Seuils et raisons dans `PLAN.md`, à la racine. À ne pas confondre avec l’[évaluation de départ](#evaluation-de-depart), appelée « Test rapide ».
+
+- **Les questions ne sont dans aucune leçon**, voir [Questions d’évaluation](./format-cours#questions-d-evaluation). Un cours sans fichier de questions n’a pas d’évaluation.
+- **Tirage** (`drawAssessment`) : d’abord les questions jamais posées, puis les plus anciennes. Dans une partie, chaque type d’exercice a la même part, et une notion ne revient que si les autres sont passées.
+- **Un essai n’est pas enregistré à part.** Sa première réponse porte le tirage (`drawn`), et `assessmentRuns` retrouve les essais dans les réponses. On le reprend le jour même ou le lendemain. Ensuite, c’est un nouvel essai.
+- **Un essai terminé par jour** (`canRetry`).
+- **Ni correction ni aide** (`exam` dans `StepView`), et le texte d’une écoute n’est jamais montré.
+- **Sans écoute** (pas de voix, ou « Je ne peux pas écouter maintenant »), toutes les écoutes restantes sont retirées ensemble : réponse `skipped`, avec `assisted`, qui ne compte nulle part. Les seuils gardent leurs proportions, arrondis au-dessus.
+- Les réponses, avec `source: 'assessment'`, comptent dans l’état de la notion, sous la leçon citée par la question. Une question sur un mot (`words`) ne compte que pour ce mot, si sa liste a été vue. Une erreur sur une notion jamais apprise mène à sa leçon, pas à une révision. **Comme le test rapide, elle ne marque aucune leçon comme faite** (`isTest`).
+- **Place dans le parcours** (`assessmentDue`) : proposée après les leçons et la révision du niveau, tant que rien n’est commencé ni choisi plus loin. Elle reste ensuite dans le parcours et dans « Progression ». On peut la passer à tout moment.
+
 ## Sauvegarde
 
 Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis, les priorités, le chapitre choisi, les Elo saisis et le réglage des sons.
@@ -209,7 +222,7 @@ Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, le
 - L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
 - Un fichier non reconnu ne change rien.
 - Le réglage des sons et le choix de la correction restent ceux du téléphone. Absents d’un ancien fichier, les sons sont actifs.
-- Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne. La version 2 ajoute les réponses aux problèmes. La version 1 se lit toujours. Un champ facultatif qu’une ancienne application peut ignorer, comme `words`, ne demande pas de nouvelle version.
+- Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne. La version 2 ajoute les réponses aux problèmes. La version 3 ajoute les réponses aux évaluations de niveau. Les versions 1 et 2 se lisent toujours. Un champ facultatif qu’une ancienne application peut ignorer, comme `words`, ne demande pas de nouvelle version.
 
 ## Mémoire
 

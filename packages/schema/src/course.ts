@@ -1,13 +1,6 @@
 import { z } from 'zod'
+import { flag, id, integer, text, version } from './fields.ts'
 
-z.config(z.locales.fr())
-
-/* Files are read with every value as text (see parse.ts), so numbers and booleans are converted here. */
-const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'un identifiant contient des minuscules, des chiffres et des tirets simples')
-const text = z.string().trim().min(1, 'ce texte est vide')
-const flag = z.enum(['true', 'false'], 'écrire true ou false').transform((v) => v === 'true')
-const integer = z.string().regex(/^\d+$/, 'écrire un nombre entier').transform(Number)
-const version = z.literal('1', 'la version du format est 1').transform(() => 1 as const)
 const colour = z.string().regex(/^#[0-9a-f]{6}$/i, 'écrire une couleur comme "#5c1a49", entre guillemets')
 const square = z.string().regex(/^[a-h][1-8]$/, 'écrire une case, comme e4')
 const uci = z.string().regex(/^[a-h][1-8][a-h][1-8][qrbn]?$/, 'écrire un coup avec ses deux cases, comme e3e8')

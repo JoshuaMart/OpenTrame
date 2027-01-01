@@ -26,13 +26,13 @@ function courses(): Plugin {
             .sort()
             .map((path) => ({ path, source: readFileSync(join(folder, path), 'utf8') }))
           for (const f of files) this.addWatchFile(join(folder, f.path))
-          const { course, lessons, issues } = checkCourse(name, files)
+          const { course, lessons, assessments, issues } = checkCourse(name, files)
           const errors = issues.filter((i) => i.level === 'error')
           if (errors.length || !course) this.error(errors.map((e) => `${e.file}:${e.line ?? 1} ${e.place ?? ''} ${e.message}`).join('\n'))
           const bank = join(root, '../problems', `${name}.json`)
           if (existsSync(bank)) this.addWatchFile(bank)
           const problems = existsSync(bank) ? problemsSchema.parse(JSON.parse(readFileSync(bank, 'utf8'))) : []
-          return { course: published(course), lessons: lessons.map((l) => l.lesson), planned: planned(course), problems }
+          return { course: published(course), lessons: lessons.map((l) => l.lesson), assessments, planned: planned(course), problems }
         })
       return `export default ${JSON.stringify(all, (_, v: unknown) => (typeof v === 'string' ? glue(v) : v))}`
     },

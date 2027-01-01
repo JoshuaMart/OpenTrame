@@ -312,7 +312,7 @@ export function Replay({ step: { lines }, lang, nextLabel, staging, onNext, onPa
  * One sentence to hear, one question, one try: the text is shown right after.
  * Without a voice, or on demand, the text is shown first. The answer is then `assisted`: never a listening mistake.
  */
-function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }: StepProps<StepOf<'listening'>>) {
+function Listening({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNext }: StepProps<StepOf<'listening'>>) {
   const [read, setRead] = useState(false)
   const [failed, setFailed] = useState(false)
   const [begun, setBegun] = useState(false)
@@ -329,6 +329,12 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
     if (speech === null) setRead(true)
   }, [speech])
   const written = read || speech === null
+  /* An assessment never shows the text: reading is another question. */
+  const skip = () => {
+    speech?.stop()
+    onAnswer({ answer: SKIPPED, correct: false, assisted: true, retry: false })
+    onNext()
+  }
   const option = step.options.find((o) => o.text === chosen)
   const mood: Mood = option ? (option.correct ? 'grin' : 'huh') : 'talk'
   const said = { name: speaker ?? 'Annonce', text: step.text, lang, action: <Listen text={step.text} lang={lang} by={voice} brief /> }
@@ -339,7 +345,7 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
         place={staging.place}
         look={speaker ? staging.lookOf(speaker) : null}
         mood={mood}
-        bubble={option ? said : { ...said, text: written ? step.text : '…', action: null }}
+        bubble={option ? said : { ...said, text: written && !exam ? step.text : '…', action: null }}
         later={said}
       />
       <p className="context">{step.context}</p>
@@ -356,7 +362,12 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
         </Verdict>
       ) : (
         <div className="turn">
-          {written ? (
+          {written && exam ? (
+            <>
+              <p className="muted" role="status">{failed ? 'La voix n’a pas marché.' : 'Cet appareil n’a pas de voix pour cette langue.'} Les questions à écouter ne compteront pas.</p>
+              <button type="button" className="primary" onClick={skip}>Passer l’écoute</button>
+            </>
+          ) : written ? (
             <p className="muted" role="status">{failed ? 'La voix n’a pas marché. Voici le texte.' : speech === null ? 'Cet appareil n’a pas de voix pour cette langue. Voici le texte.' : 'Voici le texte. Vous pourrez l’écouter après votre réponse.'}</p>
           ) : (
             <button type="button" className={begun ? 'secondary' : 'primary'} disabled={!speech} onClick={() => { setBegun(true); play() }}>
@@ -365,7 +376,7 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
             </button>
           )}
           {/* The question comes first: it says what to listen for. The answers come once there is something to answer. */}
-          {(begun || written) && (
+          {(exam ? begun && !written : begun || written) && (
             <div className={`choices${step.reply ? ' long' : ''}`} lang={step.reply ? lang : undefined}>
               {step.options.map((o) => (
                 <button
@@ -374,6 +385,10 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
                   className="secondary"
                   onClick={() => {
                     onAnswer({ answer: o.text, correct: o.correct, assisted: written, retry: false })
+                    if (exam) {
+                      speech?.stop()
+                      return onNext()
+                    }
                     setChosen(o.text)
                   }}
                 >
@@ -383,7 +398,7 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
             </div>
           )}
           {!written && (
-            <button type="button" className="link" onClick={() => { speech?.stop(); setRead(true); question.current?.focus({ preventScroll: true }) }}>Je ne peux pas écouter maintenant</button>
+            <button type="button" className="link" onClick={exam ? skip : () => { speech?.stop(); setRead(true); question.current?.focus({ preventScroll: true }) }}>Je ne peux pas écouter maintenant</button>
           )}
         </div>
       )}
@@ -391,7 +406,8 @@ function Listening({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext }:
   )
 }
 
-const SKIPPED = 'skipped'
+/** Answer to something that could not be heard: neither right nor wrong. */
+export const SKIPPED = 'skipped'
 
 /**
  * One sound to recognise, one try, then the words to compare as often as one likes.

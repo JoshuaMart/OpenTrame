@@ -1,5 +1,5 @@
-import { isExercise, isScored, neededSteps, type Course, type Lesson, type Level, type Problem, type StepOf } from '@opentrame/schema'
-import { dayNumber, dayOf, groupBy, type Attempt } from './attempt.ts'
+import { isExercise, isScored, neededSteps, type Assessment, type Course, type Lesson, type Level, type Problem, type StepOf } from '@opentrame/schema'
+import { dayNumber, dayOf, groupBy, isTest, type Attempt } from './attempt.ts'
 import { chapterOf, chaptersOf, type Chapter } from './chapters.ts'
 import { checkpointSession } from './path.ts'
 import { PASS } from './placement.ts'
@@ -13,6 +13,8 @@ export interface CourseContent {
   planned?: Partial<Record<Level, number>>
   /** Positions to solve alone, next to the lessons. */
   problems?: readonly Problem[]
+  /** Questions that are in no lesson, to check a whole level. */
+  assessments?: readonly Assessment[]
 }
 
 const REVIEW_SIZE = 3
@@ -74,15 +76,20 @@ interface SkillParts {
 
 function partsOfSkill(content: CourseContent, skillId: string, own: readonly Attempt[]): SkillParts {
   const byStep = groupBy(own, (a) => key(a.lessonId, a.stepId))
+  /* A question of an assessment on one word counts for this word, if its list was met. */
+  const onWord = new Set<Attempt>()
   const lists = new Map(
     [...lessonsOf(content, skillId), ...practiceOf(content, skillId)].flatMap((l) =>
       l.steps.flatMap((s) => {
         const id = key(l.id, s.id)
-        return s.type === 'words' && byStep.has(id) ? [[id, wordProgress(s as StepOf<'words'>, byStep.get(id)!)] as const] : []
+        if (s.type !== 'words' || !byStep.has(id)) return []
+        const asked = own.filter((a) => a.source === 'assessment' && s.words.some((w) => a.words?.includes(w.text)))
+        for (const a of asked) onWord.add(a)
+        return [[id, wordProgress(s as StepOf<'words'>, [...byStep.get(id)!, ...asked])] as const]
       }),
     ),
   )
-  return { rest: skillProgress(own.filter((a) => !lists.has(key(a.lessonId, a.stepId)))), lists }
+  return { rest: skillProgress(own.filter((a) => !lists.has(key(a.lessonId, a.stepId)) && !onWord.has(a))), lists }
 }
 
 /** A skill with words is as sure as its least sure part: each word, and the other exercises together. It comes back with the first one that is due, and its last day is the one of this part. */
@@ -164,7 +171,7 @@ export function review(content: CourseContent, attempts: readonly Attempt[], ski
 
 /** Exercises met with their explanations. An assessment question teaches nothing: its lesson is still to do. */
 export const taught = ({ course }: CourseContent, attempts: readonly Attempt[]) =>
-  new Set(attemptsOf(attempts, course.id).filter((a) => a.source !== 'placement').map((a) => key(a.lessonId, a.stepId)))
+  new Set(attemptsOf(attempts, course.id).filter((a) => !isTest(a)).map((a) => key(a.lessonId, a.stepId)))
 
 /** The first lesson of a skill that is not done. Null if there is none. */
 function lessonLeft(content: CourseContent, done: ReadonlySet<string>, skillId: string, reason: Reason): Activity | null {

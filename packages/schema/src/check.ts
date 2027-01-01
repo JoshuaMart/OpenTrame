@@ -1,3 +1,4 @@
+import { checkAssessment, type Assessment } from './assessment.ts'
 import { courseSchema, isAssessable, isExercise, isScored, lessonSchema, type Course, type Lesson, type Level } from './course.ts'
 import { parseFile, type Issue, type ParsedFile } from './parse.ts'
 
@@ -10,6 +11,8 @@ export interface SourceFile {
 export interface CheckedCourse {
   course: Course | null
   lessons: { path: string; lesson: Lesson; issue: ParsedFile<Lesson>['issue'] }[]
+  /** One file of questions for each level that can be checked. */
+  assessments: Assessment[]
   issues: Issue[]
 }
 
@@ -43,12 +46,14 @@ export function planned(course: Course): Partial<Record<Level, number>> {
   return counts
 }
 
+const QUESTIONS = /^questions\/[^/]+\.yaml$/
+
 /** Checks everything that does not depend on a subject. */
 export function checkCourse(folder: string, files: readonly SourceFile[]): CheckedCourse {
   const issues: Issue[] = []
   const at = (path: string) => `${folder}/${path}`
   const main = files.find((f) => f.path === 'course.yaml')
-  if (!main) return { course: null, lessons: [], issues: [{ level: 'error', file: at('course.yaml'), message: 'ce fichier manque' }] }
+  if (!main) return { course: null, lessons: [], assessments: [], issues: [{ level: 'error', file: at('course.yaml'), message: 'ce fichier manque' }] }
 
   const parsed = parseFile(at(main.path), main.source, courseSchema)
   issues.push(...parsed.issues)
@@ -115,9 +120,9 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
 
   const lessons: CheckedCourse['lessons'] = []
   for (const file of files) {
-    if (file === main) continue
+    if (file === main || QUESTIONS.test(file.path)) continue
     if (!/^lessons\/[^/]+\.yaml$/.test(file.path)) {
-      issues.push({ level: 'error', file: at(file.path), message: 'fichier inattendu : une leçon va dans lessons/ et finit par .yaml' })
+      issues.push({ level: 'error', file: at(file.path), message: 'fichier inattendu : une leçon va dans lessons/, les questions d’un niveau dans questions/, et les deux finissent par .yaml' })
       continue
     }
     const { data: lesson, issues: found, issue } = parseFile(at(file.path), file.source, lessonSchema)
@@ -136,7 +141,7 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
   }
 
   /* With a broken lesson, these counts would be wrong. */
-  if (course && lessons.length === files.length - 1)
+  if (course && lessons.length === files.filter((f) => f !== main && !QUESTIONS.test(f.path)).length)
     course.skills.forEach((s, i) => {
       const own = lessons.filter((l) => s.lessons.includes(l.lesson.id))
       const steps = own.flatMap((l) => l.lesson.steps)
@@ -145,5 +150,14 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
       if (own.length && exercises < MIN_EXERCISES && !steps.some((s) => s.type === 'sounds'))
         issues.push(parsed.issue(['skills', i], `il faut ${MIN_EXERCISES} exercices pour évaluer cette notion, il y en a ${exercises}`, 'warning'))
     })
-  return { course, lessons, issues }
+
+  const assessments: Assessment[] = []
+  for (const file of files.filter((f) => course && QUESTIONS.test(f.path))) {
+    const { data, issues: found } = checkAssessment(at(file.path), file.source, course!, lessons.map((l) => l.lesson))
+    issues.push(...found)
+    if (!data) continue
+    assessments.push(data)
+    if (`questions/${data.level.toLowerCase()}.yaml` !== file.path) issues.push({ level: 'error', file: at(file.path), place: 'level', message: 'le nom du fichier doit être le niveau' })
+  }
+  return { course, lessons, assessments, issues }
 }

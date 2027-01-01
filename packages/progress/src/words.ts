@@ -1,5 +1,5 @@
 import type { StepOf } from '@opentrame/schema'
-import { type Attempt } from './attempt.ts'
+import type { Attempt } from './attempt.ts'
 import { byDate, skillProgress, type SkillProgress } from './state.ts'
 
 /** A word is one small thing: two right answers in a row, on two days. */
@@ -28,7 +28,7 @@ export function wordProgress(step: StepOf<'words'>, attempts: readonly Attempt[]
   const answers = new Map<string, Attempt[]>(all.map((w) => [w, []]))
   for (const run of runs) {
     const first = run[0]!
-    const missed = new Set(run.filter((a) => !a.correct).map(wordOf))
+    const missed = new Set(run.filter((a) => !a.correct).flatMap((a) => (a.source === 'assessment' ? a.words! : wordOf(a))))
     const finished = run.some((a) => a.correct)
     /* Before `words` was saved, a lesson or a review asked the whole list, and the quick test only a few words: one is known. */
     const asked = first.words ?? (first.source === 'placement' ? [wordOf(first)] : all)

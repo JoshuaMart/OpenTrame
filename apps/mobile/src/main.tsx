@@ -4,6 +4,7 @@ import '@opentrame/ui/style.css'
 import { SoundContext } from '@opentrame/ui'
 import { createRoot } from 'react-dom/client'
 import { useApp, useRoute, type AppState } from './app.ts'
+import { Assessment } from './assessment.tsx'
 import { Backup } from './backup.tsx'
 import { ChapterPage } from './chapter.tsx'
 import { Conversation } from './conversation.tsx'
@@ -35,6 +36,7 @@ function Screens({ app }: { app: AppState }) {
   if (route === 'do' && app.session) return <>{problem}<Doing key={app.session.id} session={app.session} app={app} /></>
   if (route.startsWith('start/')) return <>{problem}<StartPoint id={route.slice(6)} app={app} /></>
   if (route.startsWith('test/')) return <>{problem}<Placement key={route} route={route.slice(5)} app={app} /></>
+  if (route.startsWith('level/')) return <>{problem}<Assessment key={route} route={route.slice(6)} app={app} /></>
   if (route.startsWith('result/')) return <>{problem}<LastResult key={route} id={route.slice(7)} app={app} /></>
   if (route.startsWith('chapter/')) return <div className="with-tabs">{problem}<ChapterPage key={route} route={route.slice(8)} app={app} /><Tabs route="" /></div>
   if (route.startsWith('theme/')) return <div className="with-tabs">{problem}<Theme key={route} route={route.slice(6)} app={app} /><Tabs route="practice" /></div>

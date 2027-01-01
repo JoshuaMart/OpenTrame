@@ -22,7 +22,7 @@ export function correctionOf(step: Step, answer: string): Correction | null {
     const right = step.options.find((o) => o.correct)!
     const chosen = given === null ? right : step.options.find((o) => o.text === given)
     if (!chosen) return null
-    return { question: step.translation, sentence: `${step.before} ____ ${step.after}`.replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim(), given, expected: right.text, why: chosen.feedback, foreign: true }
+    return { question: [step.context, step.translation].filter(Boolean).join(' '), sentence: `${step.before} ____ ${step.after}`.replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim(), given, expected: right.text, why: chosen.feedback, foreign: true }
   }
   if (step.type === 'dialogue') {
     const replies = step.lines.flatMap((l) => (l.kind === 'reply' ? [l] : []))

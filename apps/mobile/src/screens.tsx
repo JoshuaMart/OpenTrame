@@ -1,5 +1,5 @@
 import {
-  canAssess, chapterOf, chaptersOf, chapterSteps, checkpointOf, checkpointSession, courseProgress, dayNumber, dayOf, masteredHistory, ratingHistory, ratingOnLine, stagesOf,
+  assessmentDue, assessmentRuns, canAssess, chapterOf, chaptersOf, chapterSteps, checkpointOf, checkpointSession, courseProgress, dayNumber, dayOf, finishedRun, openRun, stageAfter, masteredHistory, ratingHistory, ratingOnLine, stagesOf,
   type Activity, type Chapter, type ChapterStep, type CourseContent,
 } from '@opentrame/progress'
 import { isExercise, type Level } from '@opentrame/schema'
@@ -137,6 +137,9 @@ export function CourseLine({ content, app }: { content: CourseContent; app: AppS
 export const stageName = ({ course }: CourseContent, level: Chapter['level']) =>
   course.stages ? course.stages.find((s) => s.id === level)?.title ?? null : level ? `Niveau ${level}` : course.metric === 'rating' ? `De ${course.rating.start} à ${course.rating.target} Elo` : null
 export const stageReview = ({ course }: CourseContent, level: Chapter['level']) => (course.stages ? 'Révision de l’étape' : level ? `Révision du niveau ${level}` : 'Révision du cours')
+export const assessmentName = ({ course }: CourseContent, level: string) => (course.stages ? 'Évaluation de l’étape' : `Évaluation du niveau ${level}`)
+/** « le niveau A2 », in a sentence. */
+export const stageIn = ({ course }: CourseContent, level: string) => (course.stages ? `l’étape «\u00a0${course.stages.find((s) => s.id === level)?.title}\u00a0»` : `le niveau ${level}`)
 export const LevelMark = ({ content, skillId }: { content: CourseContent; skillId: string }) => {
   const level = content.course.skills.find((s) => s.id === skillId)?.level
   return level ? <span className="level"><span className="hidden">Niveau </span>{level}</span> : null
@@ -245,7 +248,8 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
   const all = stages.flatMap((s) => s.chapters)
   const done = stages.reduce((n, s) => n + s.done, 0)
   const total = stages.reduce((n, s) => n + s.total, 0)
-  const chapter = main ? chapterFor(content, main) : all[0]!.chapter
+  const check = assessmentDue(content, app.attempts, app.profile.chapter[course.id])
+  const chapter = check ? stages.find((s) => s.level === check.level)!.chapters.at(-1)!.chapter : main ? chapterFor(content, main) : all[0]!.chapter
   const stage = stages.find((s) => s.chapters.some((c) => c.chapter.id === chapter.id))!
   const { episode, scene, text } = waiting(content, app, chapter)
   usePlace(scene.place)
@@ -257,6 +261,8 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
   const at = all.findIndex((c) => c.chapter.id === chapter.id)
   const after = mixed ? [...all.slice(at + 1), ...all.slice(0, at)].find((c) => c.next) : undefined
   const about = (level: Chapter['level']) => course.stages?.find((s) => s.id === level)?.text ?? (level && LEVEL_NAMES[level as Level])
+  const going = check && openRun(check, assessmentRuns(app.attempts, course.id, check.level), app.day)
+  const later = check && stageAfter(content, check.level)
   const beyond = course.stages?.filter((s) => s.beyond) ?? []
   const levels = stages.flatMap((s) => (s.level && !course.stages ? [{ level: s.level, ...missing(content, s.level) }] : []))
   return (
@@ -268,7 +274,18 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
           <progress max={stage.total} value={stage.done} aria-label="Leçons faites" />
         </div>
       </div>
-      {main && (
+      {check && (
+        <section className="now">
+          <Stage small {...scene} />
+          <div>
+            <Title key={check.level}>{assessmentName(content, check.level)}</Title>
+            <p>Toutes les leçons sont faites. {check.parts.reduce((n, p) => n + p.ask, 0)} nouvelles questions vous disent si vous pouvez passer à la suite.</p>
+            <a className="primary" href={`#level/${course.id}/${check.level}`}><span>{going ? 'Reprendre' : 'Commencer'}</span><Icon name="go" /></a>
+            {later && <button type="button" className="link" onClick={() => app.follow(course.id, { chapter: later.chapters[0]!.id })}>Plus tard, commencer {stageIn(content, later.level!)}</button>}
+          </div>
+        </section>
+      )}
+      {main && !check && (
         <section className="now">
           <Stage small {...scene} />
           <div>
@@ -303,10 +320,10 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
           )}
           <ol className="trail">
             {s.chapters.flatMap((c) => {
-              const here = c.chapter.id === chapter.id && done < total && !mixed
+              const here = c.chapter.id === chapter.id && done < total && !mixed && !check
               const finished = c.done === c.line.total
               const { review } = c
-              const hereToo = mixed && c.chapter.id === chapter.id
+              const hereToo = mixed && !check && c.chapter.id === chapter.id
               const row = (
                 <li key={c.chapter.id} className={here ? 'here' : finished ? 'finished' : undefined}>
                   <a href={`#chapter/${course.id}/${c.chapter.id}`} aria-current={here ? 'step' : undefined}>
@@ -342,6 +359,21 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
                   )}
                 </li>,
               ]
+            })}
+            {content.assessments?.filter((a) => a.level === s.level).map((a) => {
+              const passed = finishedRun(a, assessmentRuns(app.attempts, course.id, a.level))
+              return (
+                <li key={a.level} className={`review ${check === a ? 'here' : passed ? 'finished' : ''}`}>
+                  <a href={`#level/${course.id}/${a.level}`} aria-current={check === a ? 'step' : undefined}>
+                    <span className="face"><Icon name={passed ? 'check' : 'focus'} /></span>
+                    <span>
+                      {check === a && <em>Vous êtes ici</em>}
+                      <b>{assessmentName(content, a.level)}</b>
+                      {passed && <small>Faite</small>}
+                    </span>
+                  </a>
+                </li>
+              )
             })}
           </ol>
         </section>

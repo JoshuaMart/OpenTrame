@@ -6,7 +6,7 @@
 
 | Élément | Emplacement |
 |---|---|
-| Cours | `content/courses/<course-id>/course.yaml` et `lessons/<lesson-id>.yaml` |
+| Cours | `content/courses/<course-id>/course.yaml`, `lessons/<lesson-id>.yaml` et `questions/<niveau>.yaml` |
 | Forme des fichiers, lecture du YAML | `packages/schema` |
 | Contrôles d’échecs | `packages/chess` |
 | Moteur et commande | `tools/check-courses` |
@@ -190,6 +190,21 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 - **`practice`** est une liste de leçons faites d’exercices notés seulement, pour les [révisions](./progression#revisions). Le contrôle refuse une explication ou une phrase à voix haute. Chaque phrase se comprend seule, sans la leçon, et n’y figure pas déjà. Le titre est celui de la notion : il s’affiche au-dessus de l’exercice. Exemple : `english-fr/lessons/more-there-is.yaml`.
 - **`groups`** (facultatif, P74) réunit des thèmes sous un titre : `id` et `title`, puis `group` sur chaque thème concerné. L’application les range ensemble dans « S’entraîner » et propose de les travailler d’un coup. Un groupe sans thème est une erreur.
 - L’identifiant d’un thème ne change jamais non plus : les priorités y sont attachées.
+
+## Questions d’évaluation
+
+**Proposé** (P96). Code : `packages/schema/src/assessment.ts`. Exemple : `english-fr/questions/a1.yaml`. Calcul : [Évaluation de niveau](./progression#evaluation-de-niveau).
+
+Un fichier par niveau (ou par étape, avec `stages`) : `level`, `pass` et `close` (bonnes réponses pour réussir, puis pour « Presque »), `parts` (`ask`, questions par essai, et `min`), puis `questions`. Chaque question a sa partie, sa notion, la leçon où mène une erreur, et une étape `gap-choice`, `listening` ou `reading` ordinaire.
+
+- **Jamais une phrase d’une leçon**, entraînement compris : le contrôle la refuse à partir de quatre mots. Il ne voit pas une phrase presque pareille.
+- **Au moins deux essais sans question commune :** le double de `ask` dans chaque partie.
+- `word` nomme le mot demandé, tel qu’il est écrit dans la liste de la leçon. Sans lui, une erreur compterait pour toute la notion.
+- Une lecture n’a qu’une question.
+- **Chaque question se comprend seule :** elles sont tirées au hasard. Pas de « deuxième message », ni de « elle » sans nom.
+- **Aucune question ne donne la réponse d’une autre**, même dans sa traduction. C’est un défaut fréquent, trouvé à la relecture.
+- Pas de mot transparent à trouver, ni d’option qui s’élimine par sa forme. Seulement des mots et des règles du niveau.
+- Le `feedback` n’est lu qu’à la fin : il donne toujours la bonne réponse, même pour une lecture.
 
 ## Règles non évidentes
 

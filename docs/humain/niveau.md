@@ -12,6 +12,8 @@
 
 Le **test rapide** déjà présent est différent : il cherche surtout par où commencer un cours. Il donne aussi un niveau estimé, moins fiable que ces deux tests.
 
+L’**évaluation du niveau A1** existe aussi. Elle répond à une autre question : [puis-je passer au niveau suivant ?](./application#les-niveaux-et-les-revisions)
+
 ## Pourquoi plus de dix questions ?
 
 D’après notre simulation, 10 questions donnent le bon niveau environ 6 fois sur 10, et 60 questions plus de 8 fois sur 10. C’est une estimation dans de bonnes conditions, pas une promesse.

@@ -12,7 +12,7 @@
 
 Les durées sont des estimations, à mesurer.
 
-Une quatrième évaluation, « suis-je prêt pour le niveau suivant ? », est décidée (D52) mais pas codée. Le détail est dans `PLAN.md`, à la racine (P93).
+Une quatrième évaluation, « suis-je prêt pour le niveau suivant ? », est décidée (D52) et codée pour A1 (P96). Voir [Évaluation de niveau](./progression#evaluation-de-niveau).
 
 ## Pourquoi pas 10 questions
 

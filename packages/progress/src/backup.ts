@@ -12,9 +12,10 @@ const attempt = z.object({
   correct: z.boolean(),
   assisted: z.boolean(),
   retry: z.boolean(),
-  source: z.enum(['lesson', 'review', 'placement', 'problem']),
+  source: z.enum(['lesson', 'review', 'placement', 'problem', 'assessment']),
   difficulty: z.number().optional(),
   words: z.array(z.string()).optional(),
+  drawn: z.object({ level: z.string(), questions: z.array(z.string()) }).optional(),
   at: z.iso.datetime({ offset: true }),
 })
 const profile = z.object({
@@ -34,13 +35,13 @@ const profile = z.object({
   /** The correction of pronunciation was offered in a lesson, or set. */
   coachOffered: z.boolean().default(false),
 })
-/** Version 2 has answers to problems, that an older app would refuse. */
-const backup = z.object({ format: z.literal('opentrame-progress'), version: z.union([z.literal(1), z.literal(2)]), attempts: z.array(attempt), profile })
+/** Version 2 has answers to problems, and version 3 answers to assessments, that an older app would refuse. */
+const backup = z.object({ format: z.literal('opentrame-progress'), version: z.union([z.literal(1), z.literal(2), z.literal(3)]), attempts: z.array(attempt), profile })
 
 export type Profile = z.output<typeof profile>
 
 export const writeBackup = (attempts: readonly Attempt[], p: Profile) =>
-  JSON.stringify({ format: 'opentrame-progress', version: 2, attempts: [...attempts], profile: p } satisfies z.input<typeof backup>, null, 1)
+  JSON.stringify({ format: 'opentrame-progress', version: 3, attempts: [...attempts], profile: p } satisfies z.input<typeof backup>, null, 1)
 
 /** Null if the file is not a backup: nothing must be changed then. */
 export function readBackup(text: string): { attempts: Attempt[]; profile: Profile } | null {

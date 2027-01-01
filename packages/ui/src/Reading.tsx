@@ -4,7 +4,7 @@ import { Next, Verdict, type StepProps } from './steps.tsx'
 import { PLAIN, Portrait } from './story.tsx'
 
 /** A message, an e-mail or a notice, then questions on it. The text stays, and the line that answers is marked. */
-export function Reading({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNext, onPart }: StepProps<StepOf<'reading'>>) {
+export function Reading({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNext, onPart }: StepProps<StepOf<'reading'>>) {
   const { form, from, title, lines, questions } = step
   const [at, setAt] = useState(0)
   const [chosen, setChosen] = useState<string | null>(null)
@@ -69,6 +69,8 @@ export function Reading({ step, lang, nextLabel, staging = PLAIN, onAnswer, onNe
               onClick={() => {
                 if (!o.correct || isLast) onAnswer({ answer: o.text, correct: o.correct, assisted: false, retry: failed.current })
                 if (!o.correct) failed.current = true
+                if (exam && (isLast || !o.correct)) return onNext()
+                if (exam) return setAt(at + 1)
                 setTried([...tried, o.text])
                 setChosen(o.text)
               }}

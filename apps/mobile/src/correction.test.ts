@@ -8,7 +8,8 @@ import { correctionOf } from './correction.ts'
 const root = join(import.meta.dirname, '../../../content/courses')
 const steps = readdirSync(root).flatMap((id) => {
   const files = (readdirSync(join(root, id), { recursive: true }) as string[]).filter((f) => f.endsWith('.yaml')).map((path) => ({ path, source: readFileSync(join(root, id, path), 'utf8') }))
-  return checkCourse(id, files).lessons.flatMap((l) => l.lesson.steps)
+  const { lessons, assessments } = checkCourse(id, files)
+  return [...lessons.flatMap((l) => l.lesson.steps), ...assessments.flatMap((a) => a.questions.map((q) => q.step))]
 })
 
 test('every wrong answer of the courses has a correction', () => {

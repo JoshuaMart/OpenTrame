@@ -1,4 +1,5 @@
 import { chapterOf, estimateLevel, lastTest, lessonActivity, placementResult, type Attempt, type CourseContent } from '@opentrame/progress'
+import type { Step } from '@opentrame/schema'
 import { Icon, Stage } from '@opentrame/ui'
 import { contentOf, go, type AppState } from './app.ts'
 import { correctionOf } from './correction.ts'
@@ -32,10 +33,11 @@ function Level({ content, test }: { content: CourseContent; test: Attempt[] }) {
   )
 }
 
-function Answers({ content, app, test }: { content: CourseContent; app: AppState; test: Attempt[] }) {
+/** `stepOf`: what was asked, when it is not in the lesson. */
+export function Answers({ content, app, test, stepOf }: { content: CourseContent; app: AppState; test: Attempt[]; stepOf?: (a: Attempt) => Step | undefined }) {
   const { course, lessons } = content
   const list = test.flatMap((a) => {
-    const step = lessons.find((l) => l.id === a.lessonId)?.steps.find((s) => s.id === a.stepId)
+    const step = stepOf ? stepOf(a) : lessons.find((l) => l.id === a.lessonId)?.steps.find((s) => s.id === a.stepId)
     const correction = step && correctionOf(step, a.answer)
     return correction ? [{ a, correction }] : []
   })

@@ -1,4 +1,4 @@
-import { checkpointOf, courseProgress, hasWords, missedWords, wordOf } from '@opentrame/progress'
+import { assessmentDue, checkpointOf, courseProgress, hasWords, missedWords, wordOf } from '@opentrame/progress'
 import type { Lesson } from '@opentrame/schema'
 import { CoachContext, Icon, MicContext, partsOf, SpeechContext, Stage, StateMark, StepView } from '@opentrame/ui'
 import { useMemo, useRef, useState } from 'react'
@@ -7,7 +7,7 @@ import { coachWith } from './coach.ts'
 import { conversationOf } from './conversation.tsx'
 import { mic } from './mic.ts'
 import { CoachOffer } from './pronunciation.tsx'
-import { chapterFor, chapterSummary, nameOf, stageName, Steps, Title, Track, usePlace } from './screens.tsx'
+import { assessmentName, chapterFor, chapterSummary, nameOf, stageName, Steps, Title, Track, usePlace } from './screens.tsx'
 import { useSpeech } from './speech.ts'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
 import { REPOSITORY } from './update.ts'
@@ -138,6 +138,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
   const next = app.next(content)
   const following = next.at(-1)
   const goesOn = following && (following.type === 'lesson' || following.reason.kind === 'due' || following.reason.kind === 'checkpoint')
+  const check = assessmentDue(content, app.attempts, app.profile.chapter[course.id])
   const right = results.filter(Boolean).length
   const last = main.steps.at(-1)!.lessonId
   const episode = episodeOf(content, chapter)
@@ -160,6 +161,11 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
             <>
               <a className="primary" href={`#${session.from}`}>Choisir un autre exercice</a>
               <a className="secondary" href="#">Revenir au parcours</a>
+            </>
+          ) : check ? (
+            <>
+              <a className="primary" href={`#level/${course.id}/${check.level}`}><span>{assessmentName(content, check.level)}</span><Icon name="go" /></a>
+              <a className="secondary" href="#">C’est tout pour aujourd’hui</a>
             </>
           ) : goesOn ? (
             <>

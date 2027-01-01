@@ -1,6 +1,6 @@
 import { attemptsOf, courseProgress, isPassed, isRepeated, key, lessonsOf, review, type Activity, type CourseContent } from './course.ts'
 import { chaptersOf, chapterSteps, type Chapter } from './chapters.ts'
-import type { Attempt } from './attempt.ts'
+import { isTest, type Attempt } from './attempt.ts'
 
 /** Chapters of one level, or of one stage of the course, in order. A course without either has one. */
 export interface Stage {
@@ -53,7 +53,7 @@ export function checkpointOf(content: CourseContent, attempts: readonly Attempt[
 
   /* A skill passed at the assessment was just asked. It comes back the next day, like any other. */
   const taught = own.filter((id) => !isPassed(content, attempts, id))
-  const mine = attemptsOf(attempts, content.course.id).filter((a) => taught.includes(a.skillId) && a.source !== 'placement')
+  const mine = attemptsOf(attempts, content.course.id).filter((a) => taught.includes(a.skillId) && !isTest(a))
   /** When the last exercise was done for the first time. A lesson done again later changes nothing. */
   const first = new Map<string, number>()
   const onPath = new Set(own.flatMap((id) => lessonsOf(content, id).map((l) => l.id)))

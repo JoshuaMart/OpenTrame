@@ -1,6 +1,6 @@
 # Plan : vocabulaire et évaluation de niveau (anglais)
 
-**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot et la deuxième série A1.** La suite n’est pas commencée.
+**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, la deuxième série A1 et l’évaluation A1 → A2.** La suite n’est pas commencée.
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -23,7 +23,7 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 - [x] **1. Première série :** V1 à V25, en 25 leçons courtes, une par liste. Le plan en prévoyait 17, une par épisode, mais une leçon n’appartient qu’à une notion : deux listes sur des thèmes différents se révisent mieux à part.
 - [x] **2. Suivre chaque mot.** Une erreur ne compte plus pour toute la liste : seul le mot raté revient. Règles dans `docs/agents/progression.md`, choix en P94.
 - [x] **3. Deuxième série, A1 :** V26 à V41, en 16 leçons courtes, dont huit avec une lecture, une par épisode (P95).
-- [ ] **4. Évaluation A1 → A2 :** les questions, le calcul, l’écran.
+- [x] **4. Évaluation A1 → A2 :** 82 questions, le calcul et l’écran (P96). Questions relues par une IA, par aucune personne. La durée et le seuil restent à vérifier avec de vrais élèves.
 - [ ] **5. Deuxième série, A2 :** V42 à V63, 22 leçons courtes.
 - [ ] **6. Évaluation A2 → B1 :** les questions seulement, le code est le même.
 - [ ] **7. Leçons B1.** Un seul épisode existe. Avant cela, réussir l’évaluation A2 ne mène presque nulle part.
@@ -56,27 +56,28 @@ Après la révision du niveau, une évaluation de **40 questions, environ 20 min
 - **Questions jamais vues dans les leçons.** Sinon, on mesure la mémoire. Il en faut au moins 80 par niveau, pour deux essais différents.
 - **Pas de correction pendant l’évaluation.** À la fin, chaque erreur mène à sa leçon.
 - **L’oral n’est pas noté**, et l’écran le dit.
-- **Sans voix sur le téléphone,** l’écoute est retirée et le résultat le signale.
+- **Sans voix sur le téléphone,** ou si l’on ne peut pas écouter, toute l’écoute est retirée. Les mêmes proportions sont demandées sur le reste, et le résultat le signale.
 
 ### Le résultat
 
 | Résultat | Condition | Ce que l’application propose |
 |---|---|---|
-| **Prêt pour A2** | 32 sur 40, et le minimum partout | Commencer A2 |
+| **« Vous pouvez commencer le niveau A2 »** | 32 sur 40, et le minimum partout | Commencer A2 |
 | **Presque** | 28 à 31, ou une partie sous le minimum | Les leçons à revoir, puis un nouvel essai |
 | **Pas encore** | Moins de 28 | Les épisodes à reprendre |
 
 - **L’évaluation ne bloque jamais (décidé).** « Presque » et « Pas encore » proposent aussi « Continuer quand même ». Elle reste disponible plus tard.
-- On dit « prêt pour A2 », jamais « vous avez le niveau A1 » : aucun professeur n’a relu les niveaux.
+- On dit que l’on peut commencer A2, jamais « vous avez le niveau A1 » : aucun professeur n’a relu les niveaux.
 - Un nouvel essai est possible dès le lendemain, avec d’autres questions.
 - On peut la passer sans avoir fait les leçons, si l’on connaît déjà le niveau.
 - Une erreur rend la notion « à retravailler » : elle revient en révision.
 
 ### Côté code
 
-- Calcul dans `packages/progress`, **par étape et sans nom de matière** : les échecs pourront s’en servir.
-- Questions dans un dossier à part du cours, avec leur niveau et leur notion. `pnpm run check` refuse une question déjà présente dans une leçon.
-- Nouvelle `source` pour ces réponses. Vérifier la sauvegarde et la lecture des anciens fichiers.
+**Fait.** Règles du calcul dans `docs/agents/progression.md`, forme des questions dans `docs/agents/format-cours.md`, choix en P96.
+
+- Rien ne nomme la matière : les échecs pourront s’en servir, avec un fichier de questions par étape.
+- Pour A2 → B1, il suffit d’écrire `content/courses/english-fr/questions/a2.yaml`.
 - Cette banque servira aussi au test court et au test complet déjà prévus (P21).
 
 **Le seuil de 80 % est à vérifier après les premiers essais** : si des élèves à l’aise échouent souvent, les questions sont peut-être trop dures.

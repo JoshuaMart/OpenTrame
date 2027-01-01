@@ -36,10 +36,11 @@ Une information a une seule place. Les autres pages font un lien.
 | Structure des fichiers de cours, commandes de contrôle | [Format des cours](./format-cours) |
 | Calcul des états et des révisions | [Modèle de progression](./progression) |
 | Calcul du point de départ | [Modèle de progression](./progression#evaluation-de-depart) |
+| Évaluation entre deux niveaux : calcul, puis forme des questions | [Modèle de progression](./progression#evaluation-de-niveau) et [Format des cours](./format-cours#questions-d-evaluation) |
 | Test de niveau et lacunes en anglais (proposé) | [Niveau et lacunes](./niveau-et-lacunes) |
 | Creux des cours, par utilité, et exercice de parole | [Audit des cours](./audit-cours) |
 | Comment les vrais cours d’anglais sont construits, nouvel ordre proposé | [Recherche anglais](./recherche-anglais) |
-| 500 mots d’anglais, dont 328 écrits, et évaluation entre les niveaux (proposé) | `PLAN.md`, à la racine |
+| 500 mots d’anglais, dont 328 écrits, et seuils de l’évaluation entre les niveaux | `PLAN.md`, à la racine |
 | Où ajouter de la conversation, avec ou sans IA (proposé) | [Conversation](./conversation) |
 | Notation, exercices, banque de problèmes, moteur | [Échecs](./echecs) |
 | Pourquoi 0 à 800 et des problèmes adaptés | [Recherche échecs](./recherche-echecs) |
