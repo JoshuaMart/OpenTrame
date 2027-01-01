@@ -1,0 +1,114 @@
+schema: 1
+id: jams-and-ferries
+title: "Se déplacer"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-move
+    type: words
+    text: "Pour choisir comment y aller, et expliquer un retard."
+    words:
+      - text: "public transport"
+        translation: "les transports en commun"
+        note: "Pas de -s. Aux États-Unis : public transportation."
+      - text: "traffic jam"
+        translation: "l’embouteillage"
+      - text: "crossroads"
+        translation: "le carrefour"
+        note: "Un seul carrefour prend déjà un -s : a crossroads. Aux États-Unis : intersection."
+      - text: "pavement"
+        translation: "le trottoir"
+        note: "Aux États-Unis : sidewalk."
+      - text: "route"
+        translation: "l’itinéraire"
+        note: "Faux ami : la route, c’est road."
+      - text: "destination"
+        translation: "la destination"
+      - text: "fare"
+        translation: "le prix du trajet"
+        note: "En bus, en train, en avion ou en ferry."
+      - text: "vehicle"
+        translation: "le véhicule"
+
+  - id: an-hour-late
+    type: gap-choice
+    before: "Sorry, there was a"
+    after: "on the bridge."
+    translation: "Pardon, il y avait un embouteillage sur le pont."
+    options:
+      - text: "crossroads"
+        feedback: "Crossroads, c’est le carrefour. L’embouteillage : traffic jam."
+      - text: "traffic"
+        feedback: "Après a, traffic ne suffit pas, car il ne se compte pas : a traffic jam."
+      - text: "traffic jam"
+        correct: true
+        feedback: "Traffic, la circulation, puis jam."
+
+  - id: on-foot
+    type: gap-choice
+    before: "Please walk on the"
+    after: "."
+    translation: "Marchez sur le trottoir, s’il vous plaît."
+    options:
+      - text: "pavement"
+        correct: true
+        feedback: "Le mot britannique. Aux États-Unis : sidewalk."
+      - text: "route"
+        feedback: "Route, c’est l’itinéraire. Le trottoir : pavement."
+      - text: "road"
+        feedback: "Road, c’est la route, où passent les voitures. Le trottoir : pavement."
+
+  - id: ferry-to-the-island
+    type: reading
+    context: "Sur un port, un panneau indique comment aller sur l’île."
+    form: sign
+    title:
+      text: "FERRY TO GREEN ISLAND"
+      translation: "FERRY POUR GREEN ISLAND"
+    lines:
+      - text: "There’s a ferry every hour, from eight to six."
+        translation: "Il y a un ferry toutes les heures, de huit heures à dix-huit heures."
+      - text: "The fare is £12. Children travel free."
+        translation: "Le trajet coûte 12 £. Les enfants voyagent gratuitement."
+      - text: "Vehicles can’t go on the island."
+        translation: "Les véhicules ne peuvent pas aller sur l’île."
+      - text: "Please leave your car in the car park."
+        translation: "Laissez votre voiture au parking, s’il vous plaît."
+    questions:
+      - question: "Combien paie un enfant ?"
+        line: 2
+        options:
+          - text: "12 £"
+            feedback: "C’est le prix pour un adulte. Lisez la phrase suivante."
+          - text: "Rien"
+            correct: true
+            feedback: "Children travel free."
+          - text: "6 £"
+            feedback: "Six est bien sur le panneau, mais c’est une heure. Cherchez children."
+      - question: "Que faire de sa voiture ?"
+        line: 4
+        options:
+          - text: "La mettre sur le ferry"
+            feedback: "Vehicles can’t go on the island. Cherchez car."
+          - text: "Revenir avant six heures"
+            feedback: "Six heures, c’est l’heure du dernier ferry. Cherchez car."
+          - text: "La laisser au parking"
+            correct: true
+            feedback: "Please leave your car in the car park."
+
+  - id: say-it
+    type: speaking
+    context: "Vous arrivez en retard au bureau."
+    text: "There was a big traffic jam."
+    translation: "Il y avait un gros embouteillage."
+    tip: "La voix appuie sur le début de traffic."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une collègue vous demande comment vous venez au travail."
+    text: "I take public transport."
+    translation: "Je prends les transports en commun."
+    tip: "La voix appuie sur le début de public, puis de transport."

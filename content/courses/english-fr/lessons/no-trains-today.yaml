@@ -1,0 +1,90 @@
+schema: 1
+id: no-trains-today
+title: "Lire un avis de travaux"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: words-on-notices
+    type: explanation
+    text: "Sur les avis, closed dit que c’est fermé, et instead, « à la place » : a bus instead of the train, ou a bus instead, tout court. Until donne la fin : until Sunday, « jusqu’à dimanche »."
+    examples:
+      - text: "There is a bus instead of the train."
+        translation: "Il y a un bus à la place du train."
+
+  - id: works-on-the-line
+    type: reading
+    context: "Samedi matin, à la gare de Manchester. Vous partez voir Sarah à Londres, et un avis attire tous les regards."
+    form: sign
+    title:
+      text: "TRAVELLING TO LONDON TODAY?"
+      translation: "VOUS ALLEZ À LONDRES AUJOURD’HUI ?"
+    lines:
+      - text: "There are no trains to London before eleven."
+        translation: "Il n’y a pas de train pour Londres avant onze heures."
+      - text: "You can take a bus instead. It’s much slower."
+        translation: "Vous pouvez prendre un bus à la place. C’est beaucoup plus lent."
+      - text: "You don’t have to buy another ticket."
+        translation: "Vous n’avez pas besoin d’acheter un autre billet."
+      - text: "You mustn’t take bikes on the bus."
+        translation: "Les vélos sont interdits dans le bus."
+      - text: "Platform three is closed until Monday."
+        translation: "Le quai 3 est fermé jusqu’à lundi."
+    questions:
+      - question: "Vous avez déjà un billet de train. Que faut-il pour prendre le bus ?"
+        line: 3
+        options:
+          - text: "Un autre billet"
+            feedback: "Relisez la négation dans la phrase sur le billet."
+          - text: "Attendre onze heures"
+            feedback: "C’est pour les trains. Cherchez ticket."
+          - text: "Rien de plus"
+            correct: true
+            feedback: "You don’t have to buy another ticket."
+      - question: "Qu’est-ce qui est interdit ?"
+        line: 4
+        options:
+          - text: "Les gros sacs dans le bus"
+            feedback: "L’avis ne parle pas de sacs. Cherchez mustn’t."
+          - text: "Les vélos dans le bus"
+            correct: true
+            feedback: "You mustn’t take bikes on the bus."
+          - text: "Manger sur le quai"
+            feedback: "Le quai est dans l’avis, mais pour autre chose. Cherchez mustn’t."
+
+  - id: sarah-is-waiting
+    type: reading
+    context: "Vous écrivez à Sarah que vous prendrez le premier train. Elle répond aussitôt."
+    form: message
+    from: "Sarah"
+    lines:
+      - text: "Don’t worry! Eleven is a bit late, but the train is much more comfortable than the bus."
+        translation: "Ne vous inquiétez pas ! Onze heures, c’est un peu tard, mais le train est beaucoup plus confortable que le bus."
+      - text: "I’ll wait for you in front of my station at two."
+        translation: "Je vous attendrai devant ma station à deux heures."
+      - text: "We might go to the park."
+        translation: "Nous irons peut-être au parc."
+      - text: "I hope you have a coat. My flat is cold!"
+        translation: "J’espère que vous avez un manteau. Mon appartement est froid !"
+    questions:
+      - question: "Où Sarah vous attend-elle ?"
+        line: 2
+        options:
+          - text: "Chez elle"
+            feedback: "Son appartement est dans le message, mais pour autre chose. Cherchez wait."
+          - text: "Au parc"
+            feedback: "Le parc viendra peut-être après. Cherchez wait."
+          - text: "Devant sa station"
+            correct: true
+            feedback: "In front of my station."
+      - question: "Le programme de l’après-midi est-il fixé ?"
+        line: 3
+        options:
+          - text: "Non, pas encore"
+            correct: true
+            feedback: "We might go : ce n’est pas sûr."
+          - text: "Oui, ce sera le parc"
+            feedback: "Regardez bien le mot juste avant go."
+          - text: "Oui, ce sera un musée"
+            feedback: "Sarah ne parle pas de musée. Cherchez go."

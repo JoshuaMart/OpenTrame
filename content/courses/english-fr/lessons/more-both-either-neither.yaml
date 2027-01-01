@@ -1,0 +1,63 @@
+schema: 1
+id: more-both-either-neither
+title: "Les deux, ou aucun des deux"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: my-parents-work
+    type: gap-choice
+    before: "Both of my parents"
+    after: "teachers."
+    translation: "Mes deux parents sont professeurs."
+    options:
+      - text: "is"
+        feedback: "Both va avec un pluriel : are."
+      - text: "are"
+        correct: true
+        feedback: "Ils sont deux, donc un pluriel."
+      - text: "be"
+        feedback: "Be doit s’accorder. Ils sont deux : are."
+
+  - id: cat-or-dog
+    type: gap-choice
+    before: ""
+    after: "of us has a car."
+    translation: "Aucun de nous deux n’a de voiture."
+    options:
+      - text: "Both"
+        feedback: "Both of us, c’est « nous deux », avec have. Aucun des deux : neither of us."
+      - text: "Either"
+        feedback: "Either, c’est « l’un ou l’autre ». Aucun des deux : neither of us."
+      - text: "Neither"
+        correct: true
+        feedback: "Neither of us, avec un verbe au singulier."
+
+  - id: two-good-films
+    type: gap-choice
+    before: "I’ve seen"
+    after: "films."
+    translation: "J’ai vu les deux films."
+    options:
+      - text: "both"
+        correct: true
+        feedback: "Both, puis un pluriel."
+      - text: "neither"
+        feedback: "Neither, c’est « aucun des deux ». Les deux : both films."
+      - text: "either"
+        feedback: "Either, c’est « l’un ou l’autre », avec un singulier. Les deux : both films."
+
+  - id: two-trains
+    type: gap-choice
+    before: "You can take"
+    after: "train. They both go to Leeds."
+    translation: "Vous pouvez prendre l’un ou l’autre train. Les deux vont à Leeds."
+    options:
+      - text: "both"
+        feedback: "Both demande un pluriel, et prendrait les deux à la fois. L’un ou l’autre : either train."
+      - text: "neither"
+        feedback: "Neither, c’est « aucun des deux ». L’un ou l’autre : either train."
+      - text: "either"
+        correct: true
+        feedback: "L’un ou l’autre, avec un singulier."

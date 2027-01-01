@@ -1,0 +1,79 @@
+schema: 1
+id: chat-and-argue
+title: "Parler ensemble"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: talking-together
+    type: words
+    text: "Bavarder, s’excuser, ne pas être d’accord : il y a un verbe pour chacun."
+    words:
+      - text: "joke"
+        translation: "la blague"
+        note: "Je plaisante : I’m joking."
+      - text: "opinion"
+        translation: "l’avis"
+        note: "À mon avis : in my opinion."
+      - text: "chat"
+        translation: "bavarder"
+        note: "Se dit aussi pour les messages sur Internet."
+      - text: "mention"
+        translation: "mentionner"
+        note: "Sans about : she mentioned you."
+      - text: "promise"
+        translation: "promettre"
+        note: "Une promesse, c’est aussi a promise."
+      - text: "apologise"
+        translation: "s’excuser"
+        note: "S’excuser de : apologise for. Aux États-Unis : apologize."
+      - text: "argue"
+        translation: "se disputer"
+        note: "Une dispute, c’est an argument."
+      - text: "disagree"
+        translation: "ne pas être d’accord"
+        note: "Sans be : I disagree."
+
+  - id: noisy-neighbours
+    type: gap-choice
+    before: "They"
+    after: "every evening. Everybody can hear them!"
+    translation: "Ils se disputent tous les soirs. Tout le monde les entend !"
+    options:
+      - text: "discuss"
+        feedback: "Discuss, c’est parler d’un sujet, et il faut dire lequel. Se disputer : argue."
+      - text: "argue"
+        correct: true
+        feedback: "Se disputer, avec des mots."
+      - text: "chat"
+        feedback: "Chat, c’est bavarder gentiment. Se disputer : argue."
+
+  - id: not-my-opinion
+    type: gap-choice
+    before: "I’m sorry, but I"
+    after: "."
+    translation: "Je regrette, mais je ne suis pas d’accord."
+    options:
+      - text: "am disagree"
+        feedback: "Disagree est un verbe, il se passe de am : I disagree."
+      - text: "don’t disagree"
+        feedback: "Cela voudrait dire que vous êtes d’accord. Le contraire : I disagree."
+      - text: "disagree"
+        correct: true
+        feedback: "Un verbe à lui seul, sans be."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami vous demande ce que vous pensez d’un film."
+    text: "In my opinion, it’s too long."
+    translation: "À mon avis, il est trop long."
+    tip: "In my opinion s’enchaîne, et la voix appuie sur « pi »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une collègue a peur que vous oubliiez de l’appeler."
+    text: "I’ll call you, I promise."
+    translation: "Je vous appellerai, c’est promis."
+    tip: "Promise se dit « promiss », avec un i court."

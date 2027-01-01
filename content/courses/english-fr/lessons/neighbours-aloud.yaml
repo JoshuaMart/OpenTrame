@@ -1,0 +1,35 @@
+schema: 1
+id: neighbours-aloud
+title: "Faire connaissance, à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: moved-in
+    type: speaking
+    context: "Un inconnu porte une lampe dans votre escalier."
+    text: "You’ve just moved in, haven’t you?"
+    translation: "Vous venez d’emménager, n’est-ce pas ?"
+    tip: "La voix appuie sur in, puis sur haven’t."
+
+  - id: love-it-too
+    type: speaking
+    context: "Votre voisin vous dit : « I love cheese! » Répondez avec so."
+    text: "So do I!"
+    translation: "Moi aussi !"
+    tip: "Ces trois mots s’enchaînent, avec la voix sur so et sur I."
+
+  - id: about-this-flat
+    type: speaking
+    context: "Une amie a trouvé un bel appartement."
+    text: "Who told you about this flat?"
+    translation: "Qui vous a parlé de cet appartement ?"
+    tip: "Told you s’enchaîne : le d glisse vers le y."
+
+  - id: good-neighbours
+    type: speaking
+    context: "Un collègue vous demande comment sont vos voisins."
+    text: "We always help each other."
+    translation: "Nous nous aidons toujours."
+    tip: "La voix appuie sur help."

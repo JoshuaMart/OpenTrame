@@ -1,0 +1,63 @@
+schema: 1
+id: more-must
+title: "Must et mustn’t"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: last-day-to-pay
+    type: gap-choice
+    before: "We"
+    after: "pay before Friday."
+    translation: "Nous devons payer avant vendredi."
+    options:
+      - text: "must"
+        correct: true
+        feedback: "Must, puis le verbe tout simple."
+      - text: "must to"
+        feedback: "Must se passe de to : we must pay."
+      - text: "mustn’t"
+        feedback: "Mustn’t interdit. Ici, il faut payer : must."
+
+  - id: phones-in-the-library
+    type: gap-choice
+    before: "You"
+    after: "use your phone in the library."
+    translation: "Il est interdit d’utiliser son téléphone dans la bibliothèque."
+    options:
+      - text: "must"
+        feedback: "Must oblige à le faire. Pour interdire : mustn’t."
+      - text: "mustn’t"
+        correct: true
+        feedback: "Mustn’t interdit."
+      - text: "don’t have to"
+        feedback: "Don’t have to laisse le choix. Ici, c’est interdit : mustn’t."
+
+  - id: free-to-stay
+    type: gap-choice
+    before: "You"
+    after: "leave. There’s no hurry."
+    translation: "Ce n’est pas la peine de partir. Rien ne presse."
+    options:
+      - text: "mustn’t"
+        feedback: "Mustn’t interdit de partir. Ici, vous avez le choix : don’t have to."
+      - text: "must not to"
+        feedback: "Must se passe de to, et il interdirait de partir. Pour laisser le choix : don’t have to."
+      - text: "don’t have to"
+        correct: true
+        feedback: "Vous êtes libre : don’t have to."
+
+  - id: wear-it-on-a-bike
+    type: gap-choice
+    before: "He"
+    after: "wear a helmet."
+    translation: "Il doit porter un casque."
+    options:
+      - text: "musts"
+        feedback: "Must ne prend jamais de -s : he must."
+      - text: "must"
+        correct: true
+        feedback: "Must ne change pas avec he."
+      - text: "must to"
+        feedback: "Must se passe de to : he must wear."

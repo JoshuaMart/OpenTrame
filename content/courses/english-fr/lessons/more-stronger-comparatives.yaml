@@ -1,0 +1,63 @@
+schema: 1
+id: more-stronger-comparatives
+title: "Beaucoup plus, un peu plus"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: new-flat
+    type: gap-choice
+    before: "Her new flat is"
+    after: "than the old one."
+    translation: "Son nouvel appartement est beaucoup plus grand que l’ancien."
+    options:
+      - text: "more bigger"
+        feedback: "Bigger dit déjà « plus grand », more est de trop. Pour renforcer : much bigger."
+      - text: "much bigger"
+        correct: true
+        feedback: "Much, puis bigger."
+      - text: "very bigger"
+        feedback: "Very ne va pas devant bigger : much bigger."
+
+  - id: two-hotels
+    type: gap-choice
+    before: "This hotel is"
+    after: "."
+    translation: "Cet hôtel est un peu plus cher."
+    options:
+      - text: "a bit more expensive"
+        correct: true
+        feedback: "A bit, puis la comparaison entière."
+      - text: "a bit expensive"
+        feedback: "Cela veut dire « un peu cher ». Pour comparer, il faut more : a bit more expensive."
+      - text: "bit more expensive"
+        feedback: "Il manque a : a bit more expensive."
+
+  - id: quiet-sunday
+    type: gap-choice
+    before: "It’s"
+    after: "on Sundays."
+    translation: "C’est beaucoup plus calme le dimanche."
+    options:
+      - text: "a lot quiet"
+        feedback: "Il manque -er : a lot quieter."
+      - text: "very quieter"
+        feedback: "Very ne va pas devant quieter : a lot quieter."
+      - text: "a lot quieter"
+        correct: true
+        feedback: "A lot, comme much, renforce une comparaison."
+
+  - id: two-brothers
+    type: gap-choice
+    before: "My brother is"
+    after: "than me."
+    translation: "Mon frère est un peu plus jeune que moi."
+    options:
+      - text: "a little young"
+        feedback: "Il manque -er, à cause de than : a little younger."
+      - text: "a little younger"
+        correct: true
+        feedback: "A little veut dire la même chose que a bit."
+      - text: "little younger"
+        feedback: "Il manque a : a little younger."

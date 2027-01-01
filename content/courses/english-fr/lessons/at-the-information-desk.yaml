@@ -1,0 +1,84 @@
+schema: 1
+id: at-the-information-desk
+title: "Se renseigner au guichet"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: i-was-wondering
+    type: explanation
+    text: "Au guichet, commencez par Could you tell me ou Do you know. Et si la réponse est trop rapide : Could you say that again, please?"
+    examples:
+      - text: "Could you tell me which bus goes to the park?"
+        translation: "Pourriez-vous me dire quel bus va au parc ?"
+
+  - id: last-train-home
+    type: gap-choice
+    before: "Do you know"
+    after: "?"
+    translation: "Savez-vous à quelle heure part le dernier train ?"
+    options:
+      - text: "what time does the last train leave"
+        feedback: "Après do you know, pas de does : what time the last train leaves."
+      - text: "what time the last train leaves"
+        correct: true
+        feedback: "Le train d’abord, le verbe ensuite, avec son -s."
+      - text: "what time leaves the last train"
+        feedback: "Le français peut mettre le verbe avant. Ici, le train passe d’abord : the last train leaves."
+
+  - id: ticket-for-the-weekend
+    type: dialogue
+    context: "Une heure et demie, gare de Londres. Sarah habite à l’autre bout de la ville. Vous allez au guichet."
+    lines:
+      - speaker: "Guichetier"
+        text: "Hello! How can I help you?"
+        translation: "Bonjour ! Que puis-je faire pour vous ?"
+      - prompt: "Demandez-lui poliment où est l’arrêt de bus."
+        options:
+          - text: "Could you tell me where is the bus stop?"
+            feedback: "C’est l’ordre d’une question directe. Après could you tell me : where the bus stop is."
+          - text: "Could you tell me where the bus stop is?"
+            correct: true
+            feedback: "Le verbe passe à la fin, comme dans une phrase simple."
+          - text: "Could you tell me where does the bus stop is?"
+            feedback: "Après could you tell me, pas de does : where the bus stop is."
+      - speaker: "Guichetier"
+        text: "It’s outside, on the left. But there’s a traffic jam. The Underground is much faster."
+        translation: "Dehors, à gauche. Mais il y a un embouteillage. Le métro est beaucoup plus rapide."
+      - prompt: "Demandez-lui s’il sait combien coûte un billet pour le week-end."
+        options:
+          - text: "Do you know how much a weekend ticket is?"
+            correct: true
+            feedback: "Le billet d’abord, is à la fin."
+          - text: "Do you know how much is a weekend ticket?"
+            feedback: "Après do you know, is passe à la fin : how much a weekend ticket is."
+          - text: "Do you know how much does a weekend ticket cost?"
+            feedback: "Après do you know, pas de does, et cost prend un -s : how much a weekend ticket costs, ou how much a weekend ticket is."
+      - speaker: "Guichetier"
+        text: "Eighteen pounds. It’s a bit more expensive than a single, but you can use it on the buses too."
+        translation: "Dix-huit livres. C’est un peu plus cher qu’un aller simple, mais il marche aussi dans les bus."
+      - prompt: "Décidez-vous : dites que vous le prenez."
+        options:
+          - text: "OK, I take it."
+            feedback: "Le français met le présent. Pour une décision prise à l’instant : I’ll take it."
+          - text: "OK, I’m going to take it."
+            feedback: "Cela voudrait dire que c’était déjà prévu. Vous décidez maintenant : I’ll take it."
+          - text: "OK, I’ll take it."
+            correct: true
+            feedback: "Vous décidez en parlant : will."
+      - speaker: "Guichetier"
+        text: "Here you are. You must keep it until Sunday night."
+        translation: "Voilà. Vous devez le garder jusqu’à dimanche soir."
+      - prompt: "Demandez-lui si vous devez le montrer dans le bus."
+        options:
+          - text: "Do you know if do I have to show it on the bus?"
+            feedback: "Après if, pas de do : if I have to show it."
+          - text: "Do you know if I have to show it on the bus?"
+            correct: true
+            feedback: "If, puis l’ordre d’une phrase simple."
+          - text: "Do you know that I have to show it on the bus?"
+            feedback: "That, c’est « que ». Pour une question à laquelle on répond oui ou non : if I have to."
+      - speaker: "Guichetier"
+        text: "Yes, every time. So don’t lose it. I lost mine this morning!"
+        translation: "Oui, à chaque fois. Alors ne le perdez pas. J’ai perdu le mien ce matin !"

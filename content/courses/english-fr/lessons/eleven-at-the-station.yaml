@@ -1,0 +1,76 @@
+schema: 1
+id: eleven-at-the-station
+title: "Écouter les annonces"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: for-passengers
+    type: explanation
+    text: "Une annonce commence souvent par passengers, « voyageurs ». Change, tout seul, veut dire « changer de train »."
+    examples:
+      - text: "Passengers for Oxford must change here."
+        translation: "Les voyageurs pour Oxford doivent changer ici."
+
+  - id: new-platform
+    type: listening
+    context: "Onze heures moins dix. Tout le monde regarde vers le haut-parleur."
+    text: "Passengers for London: your train leaves from platform six. The train to York leaves from platform ten."
+    translation: "Voyageurs pour Londres : votre train part du quai six. Le train pour York part du quai dix."
+    question: "De quel quai part le train pour Londres ?"
+    options:
+      - text: "Quai 3"
+        feedback: "L’annonce n’en parle pas. Le train part du quai six, platform six."
+      - text: "Quai 6"
+        correct: true
+        feedback: "Platform six : quai six."
+      - text: "Quai 10"
+        feedback: "Platform ten, c’est pour York. Le train pour Londres part du quai six, platform six."
+
+  - id: bus-to-the-airport
+    type: listening
+    context: "Une autre annonce, pour ceux qui vont à l’aéroport."
+    text: "There is a traffic jam in the city centre. The bus to the airport might be late."
+    translation: "Il y a un embouteillage dans le centre-ville. Le bus pour l’aéroport sera peut-être en retard."
+    question: "Que dit l’annonce sur le bus ?"
+    options:
+      - text: "Il est annulé"
+        feedback: "L’annonce dit seulement might be late : « il sera peut-être en retard »."
+      - text: "Il est déjà parti"
+        feedback: "L’annonce dit might be late : « il sera peut-être en retard »."
+      - text: "Il sera peut-être en retard"
+        correct: true
+        feedback: "Might be late : c’est possible, pas sûr."
+
+  - id: stay-on-this-train
+    type: listening
+    context: "Vous voilà dans le train. Il s’arrête, et la moitié des gens se lèvent."
+    text: "This is Birmingham. Passengers for London don’t have to change. Passengers for Bristol must change here."
+    translation: "Birmingham. Les voyageurs pour Londres n’ont pas besoin de changer. Les voyageurs pour Bristol doivent changer ici."
+    question: "Vous allez à Londres. Que faites-vous ?"
+    options:
+      - text: "Vous restez dans le train"
+        correct: true
+        feedback: "Don’t have to change : vous n’avez pas besoin de changer."
+      - text: "Vous changez de train"
+        feedback: "Ce sont les voyageurs pour Bristol qui changent. Pour Londres : don’t have to change, « pas besoin de changer »."
+      - text: "Vous prenez un bus"
+        feedback: "Il n’y a pas de bus dans cette annonce. Pour Londres : don’t have to change, « pas besoin de changer »."
+
+  - id: another-traveller
+    type: listening
+    context: "Votre voisine lève les yeux de son livre."
+    speaker: "Voyageuse"
+    text: "Excuse me, do you know what time we arrive in London?"
+    translation: "Excusez-moi, savez-vous à quelle heure nous arrivons à Londres ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "Yes, platform six."
+        feedback: "Elle demande l’heure, what time, pas le quai. « Yes, at quarter past one. »"
+      - text: "Yes, at quarter past one."
+        correct: true
+        feedback: "What time we arrive : elle demande l’heure."
+      - text: "Yes, for two hours."
+        feedback: "For two hours dit combien de temps. Elle demande l’heure, what time : « Yes, at quarter past one. »"

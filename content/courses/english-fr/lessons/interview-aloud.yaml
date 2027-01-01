@@ -1,0 +1,35 @@
+schema: 1
+id: interview-aloud
+title: "Passer un entretien à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: here-for-a-year
+    type: speaking
+    context: "Vous commencez par votre travail actuel."
+    text: "I’ve been working here for a year."
+    translation: "Je travaille ici depuis un an."
+    tip: "For a year s’enchaîne, comme un seul mot."
+
+  - id: years-in-madrid
+    type: speaking
+    context: "La responsable vous demande où vous avez appris l’espagnol."
+    text: "I lived in Madrid for two years."
+    translation: "J’ai vécu deux ans à Madrid."
+    tip: "Le -ed de lived se dit d, sans syllabe de plus."
+
+  - id: why-this-job
+    type: speaking
+    context: "Un collègue vous demande pourquoi vous avez postulé."
+    text: "I’m interested in working in Spanish."
+    translation: "Travailler en espagnol m’intéresse."
+    tip: "La voix appuie sur le début de interested."
+
+  - id: your-question
+    type: speaking
+    context: "C’est à vous de poser une question."
+    text: "How long have you known these clients?"
+    translation: "Depuis combien de temps connaissez-vous ces clients ?"
+    tip: "Le k de known ne s’entend pas."

@@ -1,0 +1,66 @@
+schema: 1
+id: both-or-neither
+title: "Les deux, ou aucun des deux"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-things
+    type: explanation
+    text: "Quand il y a deux choses ou deux personnes. Both, « les deux », avec un pluriel : both hotels are full. Neither, « aucun des deux », et either, « l’un ou l’autre », avec un singulier : neither hotel is free, either day is fine."
+    examples:
+      - text: "I like both shirts."
+        translation: "J’aime les deux chemises."
+      - text: "Tea or coffee? Either, thanks."
+        translation: "Thé ou café ? L’un ou l’autre, merci."
+
+  - id: two-sisters
+    type: gap-choice
+    before: ""
+    after: "sisters live in Spain."
+    translation: "Les deux sœurs vivent en Espagne."
+    options:
+      - text: "All the two"
+        feedback: "C’est du mot à mot. Les deux, en un seul mot : both sisters."
+      - text: "Both"
+        correct: true
+        feedback: "Both, puis un pluriel."
+      - text: "Either"
+        feedback: "Either, c’est « l’une ou l’autre », avec un singulier. Les deux : both sisters."
+
+  - id: two-bad-restaurants
+    type: gap-choice
+    before: ""
+    after: "restaurant is open on Monday."
+    translation: "Aucun des deux restaurants n’est ouvert le lundi."
+    options:
+      - text: "Neither"
+        correct: true
+        feedback: "Aucun des deux, avec un singulier."
+      - text: "Both"
+        feedback: "Both, c’est « les deux », avec un pluriel. Aucun des deux : neither restaurant."
+      - text: "None"
+        feedback: "None s’emploie pour trois ou plus, et jamais juste devant un nom. Pour deux : neither restaurant."
+
+  - id: both-of-them
+    type: explanation
+    text: "Devant them, us ou you, ajoutez of : both of them, « tous les deux », neither of us, « aucun de nous deux »."
+    examples:
+      - text: "Both of us work here."
+        translation: "Nous travaillons ici tous les deux."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie vous montre deux chemises. Elle hésite."
+    text: "I like both of them."
+    translation: "J’aime les deux."
+    tip: "Both finit par le th de three, la langue entre les dents."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Samedi ou dimanche ? Cela vous est égal."
+    text: "Either day is fine."
+    translation: "L’un ou l’autre jour me convient."
+    tip: "Either commence par « aï » au Royaume-Uni, souvent par « i » aux États-Unis."

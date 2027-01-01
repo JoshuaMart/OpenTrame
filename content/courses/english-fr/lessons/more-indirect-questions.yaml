@@ -1,0 +1,63 @@
+schema: 1
+id: more-indirect-questions
+title: "Questions indirectes"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: where-she-works
+    type: gap-choice
+    before: "Do you know"
+    after: "?"
+    translation: "Savez-vous où elle travaille ?"
+    options:
+      - text: "where does she work"
+        feedback: "Après do you know, pas de does : where she works."
+      - text: "where she work"
+        feedback: "Sans does, le -s revient sur le verbe : where she works."
+      - text: "where she works"
+        correct: true
+        feedback: "L’ordre d’une phrase simple, avec le -s."
+
+  - id: cost-of-the-room
+    type: gap-choice
+    before: "Could you tell me how much"
+    after: "?"
+    translation: "Pourriez-vous me dire combien coûte la chambre ?"
+    options:
+      - text: "the room is"
+        correct: true
+        feedback: "La chambre d’abord, is ensuite."
+      - text: "is the room"
+        feedback: "C’est l’ordre d’une question directe. Ici : how much the room is."
+      - text: "does the room cost"
+        feedback: "Après could you tell me, pas de does, et cost prend un -s : how much the room costs, ou how much the room is."
+
+  - id: train-already-gone
+    type: gap-choice
+    before: "Do you know"
+    after: "?"
+    translation: "Savez-vous si le train est parti ?"
+    options:
+      - text: "if has the train left"
+        feedback: "Après if, le sujet passe devant : if the train has left."
+      - text: "if the train has left"
+        correct: true
+        feedback: "If, le train, puis has left."
+      - text: "the train has left"
+        feedback: "Il manque le mot qui relie, if : if the train has left."
+
+  - id: what-she-said
+    type: gap-choice
+    before: "I don’t know what"
+    after: "."
+    translation: "Je ne sais pas ce qu’elle a dit."
+    options:
+      - text: "did she say"
+        feedback: "Après I don’t know, pas de did : what she said."
+      - text: "she say"
+        feedback: "Il manque le passé : what she said."
+      - text: "she said"
+        correct: true
+        feedback: "L’ordre d’une phrase simple, avec le verbe au passé."

@@ -1,0 +1,59 @@
+schema: 1
+id: me-too-me-neither
+title: "Moi aussi, moi non plus"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: echo-the-verb
+    type: explanation
+    text: "Pour dire « moi aussi », so reprend be, can ou le have de I’ve been, puis la personne : I’m tired. So am I! Avec un verbe ordinaire, c’est do : I like tea. So do I! Pour dire « moi non plus », neither remplace so : I don’t like tea. Neither do I. Le temps ne change pas : I went. So did I. À l’oral, me too et me neither marchent aussi."
+    examples:
+      - text: "I’m thirsty. So am I."
+        translation: "« J’ai soif. — Moi aussi. »"
+      - text: "I can’t swim. Neither can I."
+        translation: "« Je ne sais pas nager. — Moi non plus. »"
+
+  - id: we-both-love-music
+    type: gap-choice
+    before: "I love music."
+    after: "I!"
+    translation: "« J’adore la musique. — Moi aussi ! »"
+    options:
+      - text: "So am"
+        feedback: "Am irait après « I’m… ». Love est un verbe ordinaire : so do I."
+      - text: "So do"
+        correct: true
+        feedback: "Love est un verbe ordinaire : do le reprend."
+      - text: "So love"
+        feedback: "Le verbe ne se répète pas, do le remplace : so do I."
+
+  - id: nobody-slept
+    type: gap-choice
+    before: "I didn’t sleep well."
+    after: "I."
+    translation: "« Je n’ai pas bien dormi. — Moi non plus. »"
+    options:
+      - text: "Neither did"
+        correct: true
+        feedback: "Didn’t est négatif et au passé : neither did I."
+      - text: "So did"
+        feedback: "So répond à une phrase affirmative. Après didn’t : neither did I."
+      - text: "Neither do"
+        feedback: "Le temps ne change pas, et didn’t est au passé : neither did I."
+
+  - id: say-it
+    type: speaking
+    context: "Une collègue vous dit : « I love this song! » Répondez avec so."
+    text: "So do I!"
+    translation: "Moi aussi !"
+    tip: "La voix appuie sur so, puis sur I."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un voisin vous dit : « I can’t swim. » Répondez en reprenant can."
+    text: "Neither can I."
+    translation: "Moi non plus."
+    tip: "Le début de neither se dit « naï » au Royaume-Uni, souvent « ni » aux États-Unis."

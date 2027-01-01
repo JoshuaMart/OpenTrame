@@ -1,0 +1,66 @@
+schema: 1
+id: do-you-know-where
+title: "Poser une question avec tact"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: back-to-normal-order
+    type: explanation
+    text: "Could you tell me et Do you know rendent une question plus polie. Après eux, l’ordre redevient celui d’une phrase simple, sans do ni did : Where is the station? devient Do you know where the station is?"
+    examples:
+      - text: "Could you tell me where the lift is?"
+        translation: "Pourriez-vous me dire où est l’ascenseur ?"
+      - text: "Do you know what time it opens?"
+        translation: "Savez-vous à quelle heure ça ouvre ?"
+
+  - id: find-the-ticket-office
+    type: gap-choice
+    before: "Could you tell me"
+    after: "?"
+    translation: "Pourriez-vous me dire où est le guichet ?"
+    options:
+      - text: "where is the ticket office"
+        feedback: "C’est l’ordre d’une question directe. Après could you tell me : where the ticket office is."
+      - text: "where the ticket office is"
+        correct: true
+        feedback: "Le verbe passe après le guichet, comme dans une phrase simple."
+      - text: "where the ticket office"
+        feedback: "Il manque le verbe, à la fin : where the ticket office is."
+
+  - id: if-for-yes-or-no
+    type: explanation
+    text: "Quand la réponse est oui ou non, if relie les deux parties, comme « si » en français."
+    examples:
+      - text: "Do you know if this bus goes to the station?"
+        translation: "Savez-vous si ce bus va à la gare ?"
+
+  - id: open-on-sunday
+    type: gap-choice
+    before: "Do you know"
+    after: "on Sundays?"
+    translation: "Savez-vous si le musée est ouvert le dimanche ?"
+    options:
+      - text: "that the museum is open"
+        feedback: "That, c’est « que ». Pour une question à laquelle on répond oui ou non : if the museum is open."
+      - text: "if is the museum open"
+        feedback: "Après if, l’ordre est celui d’une phrase simple : if the museum is open."
+      - text: "if the museum is open"
+        correct: true
+        feedback: "If, puis l’ordre d’une phrase simple."
+
+  - id: say-it
+    type: speaking
+    context: "Dans un grand magasin, vous cherchez l’ascenseur."
+    text: "Could you tell me where the lift is?"
+    translation: "Pourriez-vous me dire où est l’ascenseur ?"
+    tip: "Le l de could ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous attendez devant une banque fermée, à côté d’un passant."
+    text: "Do you know what time it opens?"
+    translation: "Savez-vous à quelle heure elle ouvre ?"
+    tip: "What time s’enchaîne : un seul t s’entend."

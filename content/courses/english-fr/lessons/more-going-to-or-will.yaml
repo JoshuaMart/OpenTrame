@@ -1,0 +1,66 @@
+schema: 1
+id: more-going-to-or-will
+title: "Be going to ou will"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: waiter-is-waiting
+    type: gap-choice
+    context: "Le serveur attend votre réponse."
+    before: "Mmm, everything looks good."
+    after: "the soup, please."
+    translation: "Mmm, tout a l’air bon. Je vais prendre la soupe, s’il vous plaît."
+    options:
+      - text: "I take"
+        feedback: "« Je prends la soupe » ne se dit pas I take. Vous choisissez à l’instant : I’ll have."
+      - text: "I’ll have"
+        correct: true
+        feedback: "Vous choisissez à l’instant : will."
+      - text: "I have"
+        feedback: "Le présent ne va pas pour une décision : I’ll have."
+
+  - id: suitcases-in-the-hall
+    type: gap-choice
+    before: "Her suitcases are ready."
+    after: "tomorrow."
+    translation: "Ses valises sont prêtes. Elle va partir demain."
+    options:
+      - text: "She leave"
+        feedback: "Il manque le futur. Les valises sont prêtes, c’est décidé : she’s going to leave."
+      - text: "She’s going leave"
+        feedback: "Going garde son to : she’s going to leave."
+      - text: "She’s going to leave"
+        correct: true
+        feedback: "Tout est décidé, les valises sont prêtes."
+
+  - id: too-many-plates
+    type: gap-choice
+    context: "Un serveur porte une pile d’assiettes qui penche."
+    before: "Be careful! Those plates"
+    after: "!"
+    translation: "Attention ! Ces assiettes vont tomber !"
+    options:
+      - text: "are going to fall"
+        correct: true
+        feedback: "Vous voyez la chose arriver : be going to."
+      - text: "will to fall"
+        feedback: "Will se passe de to. Et quand vous voyez la chose arriver : are going to fall."
+      - text: "fall"
+        feedback: "Fall tout seul parle d’une habitude. Vous le voyez arriver : are going to fall."
+
+  - id: forgot-your-money
+    type: gap-choice
+    context: "Votre ami cherche son porte-monnaie."
+    before: "Don’t worry,"
+    after: "for your coffee."
+    translation: "Ne vous inquiétez pas, je vais payer votre café."
+    options:
+      - text: "I pay"
+        feedback: "Le français peut mettre le présent. Pour proposer : I’ll pay."
+      - text: "I’ll pay"
+        correct: true
+        feedback: "Vous le proposez à l’instant : will."
+      - text: "I’ll to pay"
+        feedback: "Will se passe de to : I’ll pay."

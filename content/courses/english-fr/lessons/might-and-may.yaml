@@ -1,0 +1,59 @@
+schema: 1
+id: might-and-may
+title: "Dire que c’est possible"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: not-sure
+    type: explanation
+    text: "Might et may annoncent une chose possible, sans certitude. Ils vont devant le verbe tout simple, sans to ni -s. À l’oral, on entend surtout might. Le français, lui, dit souvent « peut-être »."
+    examples:
+      - text: "I might be late."
+        translation: "Je serai peut-être en retard."
+      - text: "It may rain tonight."
+        translation: "Il pleuvra peut-être ce soir."
+
+  - id: take-your-umbrella
+    type: gap-choice
+    before: "Take your umbrella, it"
+    after: "."
+    translation: "Prenez votre parapluie, il va peut-être pleuvoir."
+    options:
+      - text: "might rains"
+        feedback: "Après might, le verbe ne prend pas de -s : might rain."
+      - text: "might to rain"
+        feedback: "Might se passe de to : might rain."
+      - text: "might rain"
+        correct: true
+        feedback: "Might, puis le verbe tout simple."
+
+  - id: maybe-not-tonight
+    type: gap-choice
+    before: "He’s tired. He"
+    after: "tonight."
+    translation: "Il est fatigué. Il ne viendra peut-être pas ce soir."
+    options:
+      - text: "doesn’t might come"
+        feedback: "Might se passe de do. Not vient juste après lui : might not come."
+      - text: "might not come"
+        correct: true
+        feedback: "Might, not, puis le verbe."
+      - text: "might not comes"
+        feedback: "Après might not, le verbe ne change pas : might not come."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami vous attend à huit heures, et votre bus est bloqué."
+    text: "I might be late."
+    translation: "Je serai peut-être en retard."
+    tip: "Le gh de might ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous organisez un pique-nique. Quelqu’un demande si Emma sera là."
+    text: "She might come with us."
+    translation: "Elle viendra peut-être avec nous."
+    tip: "With us s’enchaîne, comme un seul mot."

@@ -1,0 +1,97 @@
+schema: 1
+id: job-advert
+title: "Lire une offre d’emploi"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: will-and-need
+    type: explanation
+    text: "Dans une offre d’emploi, you will dit ce que vous ferez, et you need, ce qu’il faut avoir. Regardez aussi la date limite. Before Monday : lundi, c’est trop tard. Until Monday : lundi compte encore."
+    examples:
+      - text: "You will work with our clients."
+        translation: "Vous travaillerez avec nos clients."
+      - text: "You need two years of experience."
+        translation: "Il faut deux ans d’expérience."
+
+  - id: sarahs-job
+    type: reading
+    context: "Lundi matin. Sarah vide ses tiroirs, et une annonce est affichée près de la machine à café."
+    form: sign
+    title:
+      text: "A NEW JOB FOR YOU?"
+      translation: "UN NOUVEAU POSTE POUR VOUS ?"
+    lines:
+      - text: "Sarah is leaving us, and we need somebody for her job."
+        translation: "Sarah nous quitte, et nous cherchons quelqu’un pour son poste."
+      - text: "You will be responsible for our Spanish clients."
+        translation: "Vous serez responsable de nos clients espagnols."
+      - text: "You need good Spanish and a year of experience in an office."
+        translation: "Il faut bien parler espagnol et avoir un an d’expérience dans un bureau."
+      - text: "You will go to Madrid four times a year."
+        translation: "Vous irez à Madrid quatre fois par an."
+      - text: "Apply before Wednesday. Contact: Helen, first floor."
+        translation: "Postulez avant mercredi. Contact : Helen, premier étage."
+    questions:
+      - question: "Que faut-il avoir, en plus de l’espagnol ?"
+        line: 3
+        options:
+          - text: "Un diplôme de commerce"
+            feedback: "L’annonce ne parle pas de qualification. Cherchez you need."
+          - text: "Un an d’expérience"
+            correct: true
+            feedback: "A year of experience in an office."
+          - text: "Un appartement à Madrid"
+            feedback: "Madrid est dans l’annonce, mais pour autre chose. Cherchez you need."
+      - question: "Quel est le dernier jour pour postuler ?"
+        line: 5
+        options:
+          - text: "Mercredi"
+            feedback: "Regardez bien le mot juste avant Wednesday."
+          - text: "Lundi"
+            feedback: "Lundi, c’est aujourd’hui. Cherchez apply."
+          - text: "Mardi"
+            correct: true
+            feedback: "Before Wednesday : mercredi, il est trop tard."
+
+  - id: helens-email
+    type: reading
+    context: "Vous avez postulé le jour même. Mardi matin, Helen vous répond."
+    form: email
+    from: "Helen"
+    title:
+      text: "Your interview"
+      translation: "Votre entretien"
+    lines:
+      - text: "Dear Camille,"
+        translation: "Bonjour Camille,"
+      - text: "Thank you for applying for Sarah’s job."
+        translation: "Merci d’avoir postulé au poste de Sarah."
+      - text: "I’d like to meet you on Thursday at ten, in my office."
+        translation: "J’aimerais vous voir jeudi à dix heures, dans mon bureau."
+      - text: "Please prepare a short presentation: why this job, and why you?"
+        translation: "Préparez une courte présentation, s’il vous plaît : pourquoi ce poste, et pourquoi vous ?"
+      - text: "You don’t need to bring your CV. I already have it."
+        translation: "Inutile d’apporter votre CV. Je l’ai déjà."
+    questions:
+      - question: "Que devez-vous préparer ?"
+        line: 4
+        options:
+          - text: "Une courte présentation"
+            correct: true
+            feedback: "Please prepare a short presentation."
+          - text: "Votre CV"
+            feedback: "Helen en parle, mais relisez la négation. Cherchez prepare."
+          - text: "Des questions pour les clients"
+            feedback: "Le courriel ne parle pas des clients. Cherchez prepare."
+      - question: "Où Helen vous donne-t-elle rendez-vous ?"
+        line: 3
+        options:
+          - text: "Près de la machine à café"
+            feedback: "C’est là qu’était l’annonce. Cherchez Thursday."
+          - text: "Dans son bureau"
+            correct: true
+            feedback: "In my office : c’est Helen qui écrit."
+          - text: "Dans l’ancien bureau de Sarah"
+            feedback: "Helen parle du poste de Sarah, pas de son bureau. Cherchez Thursday."

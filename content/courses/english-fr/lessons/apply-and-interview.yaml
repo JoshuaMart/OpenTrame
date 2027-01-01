@@ -1,0 +1,78 @@
+schema: 1
+id: apply-and-interview
+title: "Chercher un emploi"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: job-hunting
+    type: words
+    text: "Les mots d’une recherche d’emploi, de l’annonce au contrat."
+    words:
+      - text: "apply"
+        translation: "postuler"
+        note: "Pour un poste : apply for a job."
+      - text: "interview"
+        translation: "l’entretien"
+        note: "Se dit aussi d’une interview dans un journal."
+      - text: "employer"
+        translation: "l’employeur"
+      - text: "contact"
+        translation: "contacter"
+        note: "Sans to : contact an employer."
+      - text: "salary"
+        translation: "le salaire"
+        note: "Le plus souvent, pour une année entière."
+      - text: "skill"
+        translation: "la compétence"
+        note: "Ce que l’on sait faire."
+      - text: "qualification"
+        translation: "le diplôme"
+        note: "Au Royaume-Uni, un diplôme ou un examen réussi. Aux États-Unis, plutôt ce qui rend apte à un poste."
+      - text: "experience"
+        translation: "l’expérience"
+        note: "Dans le travail, ne se compte pas : pas de -s."
+
+  - id: send-my-cv
+    type: gap-choice
+    before: "I’d like to"
+    after: "for this job."
+    translation: "Je voudrais postuler à cet emploi."
+    options:
+      - text: "postulate"
+        feedback: "Postulate existe, mais ne parle pas de travail. Postuler : apply."
+      - text: "apply"
+        correct: true
+        feedback: "Apply, puis for et le poste."
+      - text: "employ"
+        feedback: "Employ, c’est embaucher quelqu’un. Postuler : apply."
+
+  - id: monday-morning
+    type: gap-choice
+    before: "My job"
+    after: "is on Monday."
+    translation: "Mon entretien d’embauche est lundi."
+    options:
+      - text: "interview"
+        correct: true
+        feedback: "La rencontre qui décide : job interview."
+      - text: "meeting"
+        feedback: "Meeting, c’est une réunion. Pour obtenir un emploi : interview."
+      - text: "skill"
+        feedback: "Skill, c’est la compétence. L’entretien : interview."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami vous propose un déjeuner lundi."
+    text: "I have a job interview on Monday."
+    translation: "J’ai un entretien d’embauche lundi."
+    tip: "La voix appuie sur le début de interview."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous téléphonez à une entreprise qui cherche quelqu’un."
+    text: "I’d like to apply for this job."
+    translation: "Je voudrais postuler à cet emploi."
+    tip: "Apply finit par « aï »."

@@ -1,0 +1,59 @@
+schema: 1
+id: much-better
+title: "Beaucoup mieux, un peu moins cher"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: much-not-very
+    type: explanation
+    text: "Pour renforcer une comparaison, on met much ou a lot devant : much cheaper, « beaucoup moins cher ». Pour une petite différence : a bit older, « un peu plus vieux ». Very ne va jamais devant better ou cheaper."
+    examples:
+      - text: "The train is much faster."
+        translation: "Le train est beaucoup plus rapide."
+      - text: "This room is a bit bigger."
+        translation: "Cette chambre est un peu plus grande."
+
+  - id: by-coach
+    type: gap-choice
+    before: "The bus is"
+    after: "than the train."
+    translation: "Le bus est beaucoup moins cher que le train."
+    options:
+      - text: "very cheaper"
+        feedback: "Very va avec cheap, pas avec cheaper : much cheaper."
+      - text: "much cheaper"
+        correct: true
+        feedback: "Much, devant une comparaison."
+      - text: "much cheap"
+        feedback: "Il manque -er, à cause de than : much cheaper."
+
+  - id: after-a-rest
+    type: gap-choice
+    before: "I feel"
+    after: "today."
+    translation: "Je me sens un peu mieux aujourd’hui."
+    options:
+      - text: "a bit good"
+        feedback: "Pour comparer, good devient better : a bit better."
+      - text: "a few better"
+        feedback: "A few va avec des choses que l’on compte. Un peu mieux : a bit better."
+      - text: "a bit better"
+        correct: true
+        feedback: "A bit, puis la comparaison."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami hésite entre le bus et le train."
+    text: "The train is much faster."
+    translation: "Le train est beaucoup plus rapide."
+    tip: "Much finit par « tch »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Hier, vous étiez malade. Un collègue prend de vos nouvelles."
+    text: "I feel a bit better today."
+    translation: "Je me sens un peu mieux aujourd’hui."
+    tip: "Bit better s’enchaîne : le t de bit s’entend à peine."

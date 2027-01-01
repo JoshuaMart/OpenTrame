@@ -1,0 +1,75 @@
+schema: 1
+id: pros-and-cons
+title: "Peser le pour et le contre"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-options
+    type: words
+    text: "Pour choisir entre deux hôtels, deux trains ou deux idées."
+    words:
+      - text: "choice"
+        translation: "le choix"
+      - text: "compare"
+        translation: "comparer"
+      - text: "avoid"
+        translation: "éviter"
+        note: "Suivi du verbe en -ing : avoid driving."
+      - text: "include"
+        translation: "comprendre (inclure)"
+        note: "Breakfast is included : « le petit déjeuner est compris »."
+      - text: "advantage"
+        translation: "l’avantage"
+      - text: "disadvantage"
+        translation: "l’inconvénient"
+        note: "Dis-, le contraire, devant advantage."
+      - text: "convenient"
+        translation: "pratique"
+        note: "Faux ami : pas « convenable », mais « qui vous arrange »."
+      - text: "necessary"
+        translation: "nécessaire"
+
+  - id: rush-hour
+    type: gap-choice
+    before: "I try to avoid"
+    after: "at night."
+    translation: "J’essaie d’éviter de conduire la nuit."
+    options:
+      - text: "to drive"
+        feedback: "Après avoid, pas de to, mais -ing : avoid driving."
+      - text: "driving"
+        correct: true
+        feedback: "Avoid, puis le verbe en -ing."
+      - text: "drive"
+        feedback: "Après avoid, le verbe prend -ing : driving."
+
+  - id: breakfast-too
+    type: gap-choice
+    before: "Does the price"
+    after: "breakfast?"
+    translation: "Le prix comprend-il le petit déjeuner ?"
+    options:
+      - text: "understand"
+        feedback: "Understand, c’est comprendre une idée. Comprendre, au sens de contenir : include."
+      - text: "compare"
+        feedback: "Compare, c’est comparer. Contenir : include."
+      - text: "include"
+        correct: true
+        feedback: "Ce qui est dans le prix : include."
+
+  - id: say-it
+    type: speaking
+    context: "Vous expliquez pourquoi vous aimez votre quartier."
+    text: "It’s very convenient."
+    translation: "C’est très pratique."
+    tip: "La voix appuie sur le milieu de convenient, « vi »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami prend la voiture tous les matins. Vous préférez le train."
+    text: "I try to avoid driving."
+    translation: "J’essaie d’éviter de conduire."
+    tip: "La voix appuie sur la fin de avoid."

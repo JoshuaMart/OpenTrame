@@ -1,0 +1,63 @@
+schema: 1
+id: more-dependent-prepositions
+title: "Le petit mot après un adjectif ou un verbe"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: no-answer-yet
+    type: gap-choice
+    before: "I’m waiting"
+    after: "an answer."
+    translation: "J’attends une réponse."
+    options:
+      - text: "for"
+        correct: true
+        feedback: "Le français n’a pas de petit mot ici. En anglais : wait for."
+      - text: "after"
+        feedback: "After, c’est « après ». Attendre quelque chose : wait for."
+      - text: "at"
+        feedback: "At dit où vous attendez. Ce que vous attendez : wait for."
+
+  - id: before-the-exam
+    type: gap-choice
+    before: "She’s worried"
+    after: "her exam."
+    translation: "Elle est inquiète pour son examen."
+    options:
+      - text: "of"
+        feedback: "Worried ne va pas avec of : worried about her exam."
+      - text: "from"
+        feedback: "From dit d’où l’on vient. Inquiet pour : worried about."
+      - text: "about"
+        correct: true
+        feedback: "Inquiet pour : worried about."
+
+  - id: the-whole-question
+    type: gap-choice
+    before: "Please listen"
+    after: "the question."
+    translation: "Écoutez la question, s’il vous plaît."
+    options:
+      - text: "at"
+        feedback: "At va avec look : look at. Avec listen, c’est to."
+      - text: "to"
+        correct: true
+        feedback: "Écouter quelque chose : listen to."
+      - text: "for"
+        feedback: "Listen for, c’est guetter un son. Écouter : listen to."
+
+  - id: big-dog
+    type: gap-choice
+    before: "Are you afraid"
+    after: "dogs?"
+    translation: "Avez-vous peur des chiens ?"
+    options:
+      - text: "from"
+        feedback: "From dit d’où l’on vient. Avoir peur de : afraid of."
+      - text: "of"
+        correct: true
+        feedback: "Avoir peur de : be afraid of."
+      - text: "by"
+        feedback: "By ne va pas avec afraid : afraid of dogs."

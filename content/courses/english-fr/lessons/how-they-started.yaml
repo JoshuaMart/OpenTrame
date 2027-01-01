@@ -1,0 +1,81 @@
+schema: 1
+id: how-they-started
+title: "Écouter des parcours"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: listen-for-the-time
+    type: explanation
+    text: "Quand quelqu’un raconte son parcours, guettez le verbe. I worked there : c’est fini. I’ve been working here : cela continue. For donne la durée dans les deux cas, et then annonce la suite."
+    examples:
+      - text: "I worked in a bank, then I came here."
+        translation: "J’ai travaillé dans une banque avant de venir ici."
+      - text: "I’ve been working here for six years."
+        translation: "Je travaille ici depuis six ans."
+
+  - id: bens-first-job
+    type: listening
+    context: "Mardi midi, tout le bureau déjeune avec Sarah. Chacun raconte ses débuts."
+    speaker: "Ben"
+    text: "I worked in a hospital for two years, then I came here."
+    translation: "J’ai travaillé dans un hôpital pendant deux ans, puis je suis venu ici."
+    question: "Où Ben travaillait-il avant ?"
+    options:
+      - text: "Dans une banque"
+        feedback: "Ben ne parle pas de banque, bank. Il dit hospital, « hôpital »."
+      - text: "Dans un hôpital"
+        correct: true
+        feedback: "I worked in a hospital, then I came here : avant, c’était l’hôpital."
+      - text: "Dans une école"
+        feedback: "Ben ne parle pas d’école, school. Il dit hospital, « hôpital »."
+
+  - id: helens-long-career
+    type: listening
+    context: "Ben baisse la voix et vous parle de Helen."
+    speaker: "Ben"
+    text: "Helen has been working here for twenty years. She knows everybody."
+    translation: "Helen travaille ici depuis vingt ans. Elle connaît tout le monde."
+    question: "Que dit Ben au sujet de Helen ?"
+    options:
+      - text: "Elle a travaillé vingt ans ailleurs"
+        feedback: "Here, c’est ici, et has been working dit que cela continue : elle travaille ici depuis vingt ans."
+      - text: "Elle part dans vingt jours"
+        feedback: "Ben dit years, des années, et elle est toujours là : has been working, « elle travaille depuis »."
+      - text: "Elle travaille ici depuis vingt ans"
+        correct: true
+        feedback: "Has been working here for twenty years : cela continue."
+
+  - id: no-answer
+    type: listening
+    context: "Sarah se souvient de sa première recherche d’emploi."
+    speaker: "Sarah"
+    text: "I applied for six jobs before this one. Nobody answered me!"
+    translation: "J’ai postulé à six emplois avant celui-ci. Personne ne m’a répondu !"
+    question: "Qu’est-il arrivé à Sarah ?"
+    options:
+      - text: "Personne ne lui a répondu"
+        correct: true
+        feedback: "Nobody answered me : « personne ne m’a répondu »."
+      - text: "Elle a refusé six emplois"
+        feedback: "Elle a postulé, applied, à six emplois. C’est elle qui n’a reçu aucune réponse : nobody answered me."
+      - text: "Elle a changé six fois d’emploi"
+        feedback: "Six, c’est le nombre de candidatures, pas d’emplois. Personne n’a répondu : nobody answered me."
+
+  - id: your-turn
+    type: listening
+    context: "Sarah se tourne vers vous."
+    speaker: "Sarah"
+    text: "And you? I can’t remember. How long have you been working here?"
+    translation: "Et vous ? Je ne sais plus. Depuis combien de temps travaillez-vous ici ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "A year ago."
+        feedback: "A year ago dit quand une chose est arrivée. Pour une durée qui continue : « For about a year. »"
+      - text: "Until five o’clock."
+        feedback: "Until five, c’est « jusqu’à cinq heures ». Sarah demande depuis combien de temps : « For about a year. »"
+      - text: "For about a year."
+        correct: true
+        feedback: "How long demande une durée : « depuis un an environ »."

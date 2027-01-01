@@ -1,0 +1,86 @@
+schema: 1
+id: change-the-plan
+title: "Changer de programme"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: how-about
+    type: explanation
+    text: "Pour proposer autre chose : How about, puis un nom ou un verbe en -ing. How about going to the museum? « Et si nous allions au musée ? »"
+    examples:
+      - text: "How about a coffee?"
+        translation: "Et si nous prenions un café ?"
+      - text: "How about staying here?"
+        translation: "Et si nous restions ici ?"
+
+  - id: something-else
+    type: gap-choice
+    before: "It’s raining. How about"
+    after: "to the cinema?"
+    translation: "Il pleut. Et si nous allions au cinéma ?"
+    options:
+      - text: "go"
+        feedback: "Après how about, le verbe prend -ing : going."
+      - text: "to go"
+        feedback: "Après how about, pas de to, mais -ing : going."
+      - text: "going"
+        correct: true
+        feedback: "How about, puis -ing."
+
+  - id: rain-in-london
+    type: dialogue
+    context: "Deux heures. Devant sa station, Sarah vous attend avec un tout petit parapluie."
+    lines:
+      - speaker: "Sarah"
+        text: "You’re here! I wanted to show you the park, but look at that sky."
+        translation: "Vous voilà ! Je voulais vous montrer le parc, mais regardez ce ciel."
+      - prompt: "Dites qu’il va pleuvoir."
+        options:
+          - text: "Yes, it’s going rain."
+            feedback: "Going garde son to : it’s going to rain."
+          - text: "Yes, it’s going to rain."
+            correct: true
+            feedback: "Vous le voyez arriver : be going to."
+          - text: "Yes, it goes to rain."
+            feedback: "C’est du mot à mot. En anglais, avec be et -ing : it’s going to rain."
+      - speaker: "Sarah"
+        text: "How about the market? Or there’s a museum near here."
+        translation: "Et si nous allions au marché ? Ou alors, il y a un musée près d’ici."
+      - prompt: "Dites que le marché sera peut-être bondé."
+        options:
+          - text: "The market might be crowded."
+            correct: true
+            feedback: "Might, puis be."
+          - text: "The market might is crowded."
+            feedback: "Après might, be reste be : might be crowded."
+          - text: "The market might to be crowded."
+            feedback: "Might se passe de to : might be crowded."
+      - speaker: "Sarah"
+        text: "You’re right. The museum is free, and it’s much quieter."
+        translation: "Vous avez raison. Le musée est gratuit, et c’est beaucoup plus calme."
+      - prompt: "Demandez-lui si elle sait à quelle heure il ferme."
+        options:
+          - text: "Do you know what time does it close?"
+            feedback: "Après do you know, pas de does : what time it closes."
+          - text: "Do you know what time closes it?"
+            feedback: "Le sujet passe avant le verbe : what time it closes."
+          - text: "Do you know what time it closes?"
+            correct: true
+            feedback: "L’ordre d’une phrase simple, avec le -s."
+      - speaker: "Sarah"
+        text: "At five. And tonight, I’m going to cook for you. But I only have one chair!"
+        translation: "À cinq heures. Et ce soir, je vais vous faire à manger. Mais je n’ai qu’une chaise !"
+      - prompt: "Proposez de vous asseoir par terre."
+        options:
+          - text: "No problem, I sit on the floor."
+            feedback: "Le français peut mettre le présent. Pour proposer : I’ll sit."
+          - text: "No problem, I’ll sit on the floor."
+            correct: true
+            feedback: "Vous le proposez à l’instant : will."
+          - text: "No problem, I’ll to sit on the floor."
+            feedback: "Will se passe de to : I’ll sit."
+      - speaker: "Sarah"
+        text: "Me too! The chair is for the plates."
+        translation: "Moi aussi ! La chaise, c’est pour les assiettes."

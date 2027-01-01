@@ -1,0 +1,70 @@
+schema: 1
+id: dinner-for-three
+title: "Dîner à trois"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: help-yourself
+    type: explanation
+    text: "À table, help yourself invite une personne à se servir. À plusieurs, c’est help yourselves."
+    examples:
+      - text: "Help yourselves, there’s a lot!"
+        translation: "Servez-vous, il y en a beaucoup !"
+
+  - id: dinner-at-daniels
+    type: dialogue
+    context: "Dimanche soir, chez Daniel. Il y a des cartons partout, trois assiettes, et Grace raconte déjà ses voyages."
+    lines:
+      - speaker: "Daniel"
+        text: "Here you are. Camille, would you like rice or potatoes?"
+        translation: "Voilà. Camille, du riz ou des pommes de terre ?"
+      - prompt: "Cela sent très bon. Dites que vous prenez les deux."
+        options:
+          - text: "All the two, please!"
+            feedback: "C’est du mot à mot. Les deux, en un seul mot : both."
+          - text: "Both, please!"
+            correct: true
+            feedback: "Un seul mot pour les deux."
+          - text: "Either, please!"
+            feedback: "Either, c’est « l’un ou l’autre ». Pour avoir les deux : both."
+      - speaker: "Grace"
+        text: "You know, Daniel, Camille helped me with my plant the day we met."
+        translation: "Vous savez, Daniel, Camille m’a aidée avec ma plante, le jour de notre rencontre."
+      - prompt: "Dites que maintenant, vous vous aidez toujours."
+        options:
+          - text: "Yes, and now we always help ourselves."
+            feedback: "Ce serait chacun pour soi, ou « nous nous servons toujours ». L’un l’autre : each other."
+          - text: "Yes, and now we always help us."
+            feedback: "Us ne va pas ici, puisque nous faisons l’action : each other."
+          - text: "Yes, and now we always help each other."
+            correct: true
+            feedback: "L’un aide l’autre : each other."
+      - speaker: "Daniel"
+        text: "I’m lucky! Nobody spoke to me in my old building."
+        translation: "J’ai de la chance ! Personne ne me parlait dans mon ancien immeuble."
+      - prompt: "Demandez-lui qui lui a parlé de cet appartement."
+        options:
+          - text: "Who told you about this flat?"
+            correct: true
+            feedback: "Who fait l’action, donc pas de did."
+          - text: "Who did tell you about this flat?"
+            feedback: "Who fait l’action, donc pas de did : who told you."
+          - text: "Who did you tell about this flat?"
+            feedback: "Cela demande à qui Daniel en a parlé. Ici : who told you."
+      - speaker: "Daniel"
+        text: "My dance teacher, Sofia. You know her, don’t you?"
+        translation: "Ma professeure de danse, Sofia. Vous la connaissez, n’est-ce pas ?"
+      - prompt: "Dites que oui, et que vous vous connaissez depuis longtemps."
+        options:
+          - text: "Yes, we’ve known us for a long time."
+            feedback: "Us ne va pas ici, puisque nous faisons l’action : each other."
+          - text: "Yes, we’ve known each other for a long time."
+            correct: true
+            feedback: "L’un connaît l’autre, et cela dure : we’ve known each other."
+          - text: "Yes, we know each other for a long time."
+            feedback: "Cela dure depuis un moment : we’ve known each other."
+      - speaker: "Daniel"
+        text: "She says I’m her worst student. She’s right: I danced with a box this morning, and the box was better!"
+        translation: "Elle dit que je suis son pire élève. Elle a raison : ce matin, j’ai dansé avec un carton, et le carton dansait mieux !"

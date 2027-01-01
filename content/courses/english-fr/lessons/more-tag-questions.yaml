@@ -1,0 +1,63 @@
+schema: 1
+id: more-tag-questions
+title: "N’est-ce pas ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sofia-can-dance
+    type: gap-choice
+    before: "She can dance,"
+    after: "?"
+    translation: "Elle sait danser, n’est-ce pas ?"
+    options:
+      - text: "can’t she"
+        correct: true
+        feedback: "Can revient, à l’envers."
+      - text: "doesn’t she"
+        feedback: "Do ne sert pas quand il y a can : can’t she."
+      - text: "isn’t she"
+        feedback: "Isn’t irait avec she’s. Ici, c’est can : can’t she."
+
+  - id: you-arent-angry
+    type: gap-choice
+    before: "You aren’t angry,"
+    after: "?"
+    translation: "Vous n’êtes pas en colère, si ?"
+    options:
+      - text: "aren’t you"
+        feedback: "La phrase est déjà négative, la petite question ne l’est donc plus : are you."
+      - text: "are you"
+        correct: true
+        feedback: "Après aren’t, la petite question est affirmative."
+      - text: "do you"
+        feedback: "Aren’t vient de be : are you."
+
+  - id: they-left-early
+    type: gap-choice
+    before: "They left early,"
+    after: "?"
+    translation: "Ils sont partis tôt, n’est-ce pas ?"
+    options:
+      - text: "weren’t they"
+        feedback: "Le français dit « sont partis », mais left est un prétérit ordinaire : didn’t they."
+      - text: "don’t they"
+        feedback: "Left est au passé : didn’t they."
+      - text: "didn’t they"
+        correct: true
+        feedback: "Left est un prétérit : did, à l’envers."
+
+  - id: seen-this-film
+    type: gap-choice
+    before: "You’ve seen this film,"
+    after: "?"
+    translation: "Vous avez vu ce film, n’est-ce pas ?"
+    options:
+      - text: "don’t you"
+        feedback: "You’ve seen se dit avec have : haven’t you."
+      - text: "haven’t you"
+        correct: true
+        feedback: "Have revient, à l’envers."
+      - text: "didn’t you"
+        feedback: "Didn’t irait après you saw. Ici, c’est you’ve : haven’t you."

@@ -1,0 +1,63 @@
+schema: 1
+id: more-so-do-i
+title: "Moi aussi, moi non plus"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: both-hungry
+    type: gap-choice
+    before: "I’m hungry."
+    after: "I."
+    translation: "« J’ai faim. — Moi aussi. »"
+    options:
+      - text: "So do"
+        feedback: "Do reprend un verbe ordinaire. Après I’m : so am I."
+      - text: "So have"
+        feedback: "Le français dit « avoir faim », l’anglais be hungry : so am I."
+      - text: "So am"
+        correct: true
+        feedback: "Am reprend I’m."
+
+  - id: no-car
+    type: gap-choice
+    before: "I don’t have a car."
+    after: "I."
+    translation: "« Je n’ai pas de voiture. — Moi non plus. »"
+    options:
+      - text: "So do"
+        feedback: "So répond à une phrase affirmative. Après don’t : neither do I."
+      - text: "Neither do"
+        correct: true
+        feedback: "Do reprend don’t, et neither porte déjà la négation."
+      - text: "Neither don’t"
+        feedback: "Neither est déjà négatif : neither do I."
+
+  - id: same-museum
+    type: gap-choice
+    before: "I’ve been to that museum."
+    after: "I."
+    translation: "« J’ai déjà visité ce musée. — Moi aussi. »"
+    options:
+      - text: "So have"
+        correct: true
+        feedback: "Have reprend I’ve."
+      - text: "So am"
+        feedback: "Am irait après I’m. Ici, have reprend I’ve been : so have I."
+      - text: "So did"
+        feedback: "Did reprendrait un prétérit, comme I went. Après I’ve been : so have I."
+
+  - id: same-train
+    type: gap-choice
+    before: "I took the train."
+    after: "I."
+    translation: "« J’ai pris le train. — Moi aussi. »"
+    options:
+      - text: "So do"
+        feedback: "Le temps ne change pas, et took est au passé : so did I."
+      - text: "So took"
+        feedback: "Le verbe ne se répète pas : so did I."
+      - text: "So did"
+        correct: true
+        feedback: "Took est un prétérit : did le reprend."

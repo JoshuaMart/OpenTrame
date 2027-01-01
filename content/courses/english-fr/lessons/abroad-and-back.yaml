@@ -1,0 +1,76 @@
+schema: 1
+id: abroad-and-back
+title: "Avant le départ"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: before-the-trip
+    type: words
+    text: "Les mots d’un voyage que l’on prépare, et des écrans d’une gare."
+    words:
+      - text: "abroad"
+        translation: "à l’étranger"
+        note: "Sans to : go abroad, live abroad."
+      - text: "arrange"
+        translation: "prévoir (un rendez-vous)"
+        note: "Faux ami : ranger une chambre, c’est tidy."
+      - text: "confirm"
+        translation: "confirmer"
+      - text: "reserve"
+        translation: "réserver"
+        note: "Pour un hôtel ou un billet, on dit plus souvent book."
+      - text: "departure"
+        translation: "le départ"
+        note: "Au pluriel sur les écrans : departures."
+      - text: "arrival"
+        translation: "l’arrivée"
+        note: "Au pluriel sur les écrans : arrivals."
+      - text: "ferry"
+        translation: "le ferry"
+      - text: "brochure"
+        translation: "la brochure"
+
+  - id: a-year-away
+    type: gap-choice
+    before: "She wants to work"
+    after: "for a year."
+    translation: "Elle veut travailler un an à l’étranger."
+    options:
+      - text: "in abroad"
+        feedback: "Abroad se passe de in : work abroad."
+      - text: "abroad"
+        correct: true
+        feedback: "Un seul mot, sans préposition."
+      - text: "strange"
+        feedback: "Strange, c’est « bizarre ». À l’étranger : abroad."
+
+  - id: meet-the-client
+    type: gap-choice
+    before: "I’d like to"
+    after: "a meeting with your boss."
+    translation: "Je voudrais prévoir une réunion avec votre chef."
+    options:
+      - text: "arrange"
+        correct: true
+        feedback: "Choisir le jour et l’heure avec quelqu’un : arrange a meeting."
+      - text: "confirm"
+        feedback: "Confirm, c’est confirmer une réunion déjà prévue. La prévoir : arrange."
+      - text: "tidy"
+        feedback: "Tidy, c’est ranger une pièce. Prévoir une réunion : arrange."
+
+  - id: say-it
+    type: speaking
+    context: "L’hôtel vous demande pourquoi vous appelez."
+    text: "I’d like to confirm my reservation."
+    translation: "Je voudrais confirmer ma réservation."
+    tip: "La voix appuie sur la fin de confirm."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande ce que fait votre sœur."
+    text: "She works abroad."
+    translation: "Elle travaille à l’étranger."
+    tip: "La voix appuie sur la fin de abroad."

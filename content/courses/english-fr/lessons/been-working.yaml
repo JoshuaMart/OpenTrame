@@ -1,0 +1,59 @@
+schema: 1
+id: been-working
+title: "Dire ce que vous faites depuis un moment"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: started-and-still-going
+    type: explanation
+    text: "Une action qui a commencé avant et qui continue : have been, puis le verbe en -ing. I have been waiting for an hour. Le français garde le présent : « j’attends depuis une heure ». Avec be, know, ou have au sens d’« avoir », pas de -ing : I have known her for years. Et avec work ou live, les deux se disent : I have worked here for a year."
+    examples:
+      - text: "I’ve been waiting for an hour."
+        translation: "J’attends depuis une heure."
+      - text: "It has been raining since this morning."
+        translation: "Il pleut depuis ce matin."
+
+  - id: two-years-of-english
+    type: gap-choice
+    before: "I"
+    after: "English for two years."
+    translation: "J’apprends l’anglais depuis deux ans."
+    options:
+      - text: "am learning"
+        feedback: "Am learning dit seulement ce qui se passe en ce moment. Avec for two years : have been learning."
+      - text: "have been learning"
+        correct: true
+        feedback: "Cela a commencé il y a deux ans, et cela continue."
+      - text: "learn"
+        feedback: "Le présent ne va pas avec une durée qui continue : have been learning."
+
+  - id: a-long-wait
+    type: gap-choice
+    before: "How long"
+    after: "here?"
+    translation: "Depuis combien de temps attendez-vous ici ?"
+    options:
+      - text: "are you waiting"
+        feedback: "Le français met le présent, pas l’anglais. Cela dure depuis un moment : have you been waiting."
+      - text: "have you been wait"
+        feedback: "Il manque -ing : have you been waiting."
+      - text: "have you been waiting"
+        correct: true
+        feedback: "Have passe devant you, puis been et waiting."
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un trouve que vous parlez bien anglais."
+    text: "I’ve been learning English for two years."
+    translation: "J’apprends l’anglais depuis deux ans."
+    tip: "Been est long au Royaume-Uni, et court aux États-Unis."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un collègue arrive au bureau, les cheveux mouillés."
+    text: "It has been raining since this morning."
+    translation: "Il pleut depuis ce matin."
+    tip: "It has se dit souvent en une fois : « its »."

@@ -1,0 +1,68 @@
+schema: 1
+id: by-yourself
+title: "Moi-même, tout seul"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: same-person
+    type: explanation
+    text: "Myself, yourself, himself, herself, ourselves, themselves : la même personne fait et reçoit l’action. I cut myself, « je me suis coupé ». Mais beaucoup de verbes français en « se » s’en passent : I get up, « je me lève », I remember, « je me souviens »."
+    examples:
+      - text: "She’s looking at herself."
+        translation: "Elle se regarde."
+      - text: "Help yourself!"
+        translation: "Servez-vous !"
+
+  - id: cooking-accident
+    type: gap-choice
+    before: "He cut"
+    after: "with a knife."
+    translation: "Il s’est coupé avec un couteau."
+    options:
+      - text: "him"
+        feedback: "Cut him, c’est couper quelqu’un d’autre. Lui-même : himself."
+      - text: "hisself"
+        feedback: "Hisself ne fait pas partie de l’anglais standard : himself."
+      - text: "himself"
+        correct: true
+        feedback: "Il fait l’action et la reçoit : himself."
+
+  - id: early-morning
+    type: gap-choice
+    before: "I"
+    after: "at six every day."
+    translation: "Je me lève à six heures tous les jours."
+    options:
+      - text: "get up"
+        correct: true
+        feedback: "Get up se passe de myself."
+      - text: "get up myself"
+        feedback: "Le français dit « je me lève », mais get up se passe de myself."
+      - text: "get me up"
+        feedback: "Me traduit « me » mot à mot. Se lever, c’est simplement get up."
+
+  - id: by-myself
+    type: explanation
+    text: "By myself veut dire « sans personne avec moi » ou « sans aide » : I live by myself. Et à la fin d’une phrase, myself insiste : I made it myself, « je l’ai fait moi-même »."
+    examples:
+      - text: "She travels by herself."
+        translation: "Elle voyage toute seule."
+      - text: "She made it herself."
+        translation: "Elle l’a fait elle-même."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie arrive, et le repas est prêt."
+    text: "Help yourself!"
+    translation: "Servez-vous !"
+    tip: "La voix appuie sur la fin de yourself."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande si votre frère partage son appartement. Dites-le sans alone."
+    text: "No, he lives by himself."
+    translation: "Non, il vit tout seul."
+    tip: "La voix appuie sur la fin de himself."

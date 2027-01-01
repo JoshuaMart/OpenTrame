@@ -1,0 +1,63 @@
+schema: 1
+id: more-reflexive-pronouns
+title: "Moi-même, tout seul"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: proud-of-her-work
+    type: gap-choice
+    before: "She made this dress"
+    after: "."
+    translation: "Elle a fait cette robe elle-même."
+    options:
+      - text: "her"
+        feedback: "Her, c’est « la » ou « lui ». Elle-même : herself."
+      - text: "herself"
+        correct: true
+        feedback: "Elle, et personne d’autre : herself."
+      - text: "himself"
+        feedback: "Himself va avec he. Avec she : herself."
+
+  - id: great-evening
+    type: gap-choice
+    before: "They enjoyed"
+    after: "at the party."
+    translation: "Ils se sont bien amusés à la soirée."
+    options:
+      - text: "them"
+        feedback: "Them, ce serait d’autres personnes. Eux-mêmes : themselves."
+      - text: "theirselves"
+        feedback: "Theirselves ne fait pas partie de l’anglais standard : themselves."
+      - text: "themselves"
+        correct: true
+        feedback: "Enjoy, puis themselves : s’amuser."
+
+  - id: after-a-long-day
+    type: gap-choice
+    before: "After work, I"
+    after: "on the sofa."
+    translation: "Après le travail, je me détends sur le canapé."
+    options:
+      - text: "relax me"
+        feedback: "Le français dit « je me détends ». Relax se passe de me : I relax."
+      - text: "relax"
+        correct: true
+        feedback: "Relax se suffit à lui-même."
+      - text: "relax myself"
+        feedback: "Relax se passe de myself : I relax."
+
+  - id: two-good-cooks
+    type: gap-choice
+    before: "We painted the kitchen"
+    after: "."
+    translation: "Nous avons peint la cuisine nous-mêmes."
+    options:
+      - text: "ourselves"
+        correct: true
+        feedback: "Nous, et personne d’autre : ourselves."
+      - text: "ourself"
+        feedback: "Nous sommes plusieurs : -self devient -selves, ourselves."
+      - text: "us"
+        feedback: "Us, c’est « nous » après un verbe. Nous-mêmes : ourselves."

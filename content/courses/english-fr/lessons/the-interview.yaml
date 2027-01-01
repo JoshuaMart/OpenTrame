@@ -1,0 +1,72 @@
+schema: 1
+id: the-interview
+title: "Passer un entretien"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: tell-me-about-yourself
+    type: explanation
+    text: "Tell me about yourself, « parlez-moi de vous », ouvre presque tous les entretiens. Deux ou trois phrases suffisent : votre travail, depuis quand, et ce que vous avez fait avant."
+    examples:
+      - text: "I’ve been working here for a year."
+        translation: "Je travaille ici depuis un an."
+      - text: "Before that, I lived in Spain."
+        translation: "Avant cela, j’ai vécu en Espagne."
+
+  - id: in-helens-office
+    type: dialogue
+    context: "Jeudi matin, dans le bureau de Helen. Vous venez de finir votre présentation."
+    lines:
+      - speaker: "Helen"
+        text: "Thank you, that was very clear. Now, tell me about yourself."
+        translation: "Merci, c’était très clair. Maintenant, parlez-moi de vous."
+      - prompt: "Dites que vous travaillez ici depuis un an."
+        options:
+          - text: "I work here since a year."
+            feedback: "Il y a deux erreurs. Cela continue, donc I’ve been working, et un an est une durée : for a year."
+          - text: "I’ve been working here for a year."
+            correct: true
+            feedback: "Have been et -ing, puis for et la durée."
+          - text: "I’ve been working here since a year."
+            feedback: "Since attend un début, comme since March. Un an est une durée : for a year."
+      - speaker: "Helen"
+        text: "And where did you learn Spanish?"
+        translation: "Et où avez-vous appris l’espagnol ?"
+      - prompt: "C’était avant Lyon. Dites que vous avez vécu deux ans à Madrid."
+        options:
+          - text: "I lived in Madrid for two years."
+            correct: true
+            feedback: "C’est fini : prétérit."
+          - text: "I’ve lived in Madrid for two years."
+            feedback: "Cela voudrait dire que vous y vivez encore. C’est fini : I lived."
+          - text: "I’m living in Madrid for two years."
+            feedback: "Cela parle d’aujourd’hui. C’est fini : I lived."
+      - speaker: "Helen"
+        text: "Good. Some clients are difficult. What do you do when somebody is angry?"
+        translation: "Bien. Certains clients sont difficiles. Que faites-vous quand quelqu’un est en colère ?"
+      - prompt: "Dites que vous écoutez, sans répondre trop vite."
+        options:
+          - text: "I listen, without to answer too quickly."
+            feedback: "Après without, pas de to : without answering."
+          - text: "I listen, without answer too quickly."
+            feedback: "Après without, le verbe prend -ing : without answering."
+          - text: "I listen, without answering too quickly."
+            correct: true
+            feedback: "Without, puis -ing."
+      - speaker: "Helen"
+        text: "That’s a good answer. Do you have any questions for me?"
+        translation: "C’est une bonne réponse. Avez-vous des questions à me poser ?"
+      - prompt: "Demandez-lui depuis combien de temps elle connaît ces clients."
+        options:
+          - text: "How long do you know these clients?"
+            feedback: "Le français met le présent. Pour ce qui dure depuis un moment : have you known."
+          - text: "How long have you known these clients?"
+            correct: true
+            feedback: "Know n’a pas de forme en -ing ici : have you known."
+          - text: "How long have you been knowing these clients?"
+            feedback: "Après have been, know ne se met pas en -ing : have you known."
+      - speaker: "Helen"
+        text: "For twenty years. And they still call me Elena!"
+        translation: "Depuis vingt ans. Et ils m’appellent toujours Elena !"

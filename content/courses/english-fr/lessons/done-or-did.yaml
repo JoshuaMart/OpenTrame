@@ -1,0 +1,59 @@
+schema: 1
+id: done-or-did
+title: "Present perfect ou prétérit ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: when-or-not
+    type: explanation
+    text: "Le français dit « j’ai travaillé » dans les deux cas. En anglais, si vous dites quand, ou si la période est finie : prétérit, I worked there in 2019. Si vous parlez de votre expérience jusqu’à aujourd’hui, sans dire quand : have, I have worked in a hotel."
+    examples:
+      - text: "I’ve worked in a hotel."
+        translation: "J’ai travaillé dans un hôtel."
+      - text: "I worked there in 2019."
+        translation: "J’y ai travaillé en 2019."
+
+  - id: a-year-in-spain
+    type: gap-choice
+    before: "She"
+    after: "in Spain for a year. Then she came back."
+    translation: "Elle a travaillé en Espagne pendant un an. Puis elle est revenue."
+    options:
+      - text: "has worked"
+        feedback: "Elle est revenue : cette année en Espagne est finie. Prétérit : worked."
+      - text: "worked"
+        correct: true
+        feedback: "Elle est revenue, donc c’est fini : prétérit."
+      - text: "works"
+        feedback: "Works est au présent. Cette année est finie : worked."
+
+  - id: five-countries
+    type: gap-choice
+    before: "He"
+    after: "in five countries so far."
+    translation: "Jusqu’ici, il a travaillé dans cinq pays."
+    options:
+      - text: "worked"
+        feedback: "So far, c’est « jusqu’ici » : la liste peut encore s’allonger. Donc has worked."
+      - text: "works"
+        feedback: "Works parle d’aujourd’hui. De son passé à maintenant : has worked."
+      - text: "has worked"
+        correct: true
+        feedback: "So far relie le passé à aujourd’hui : has, puis worked."
+
+  - id: say-it
+    type: speaking
+    context: "Pendant un entretien, la responsable vous demande si vous connaissez l’hôtellerie."
+    text: "I’ve worked in a hotel."
+    translation: "J’ai travaillé dans un hôtel."
+    tip: "Le ’ve s’entend à peine, mais il compte."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "La responsable vous demande quand."
+    text: "I worked there three years ago."
+    translation: "J’y ai travaillé il y a trois ans."
+    tip: "Le -ed de worked se dit t, sans syllabe de plus."

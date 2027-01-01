@@ -1,0 +1,35 @@
+schema: 1
+id: london-aloud
+title: "Un week-end à Londres, à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: find-the-bus-stop
+    type: speaking
+    context: "Vous arrêtez un passant."
+    text: "Could you tell me where the bus stop is?"
+    translation: "Pourriez-vous me dire où est l’arrêt de bus ?"
+    tip: "La voix appuie sur bus, pas sur stop."
+
+  - id: closing-time
+    type: speaking
+    context: "Vous entrez dans un musée, tard dans l’après-midi."
+    text: "Do you know what time it closes?"
+    translation: "Savez-vous à quelle heure il ferme ?"
+    tip: "Closes a deux syllabes, et le s du milieu se dit z."
+
+  - id: too-many-people
+    type: speaking
+    context: "Une amie propose d’aller au marché."
+    text: "The market might be crowded."
+    translation: "Le marché sera peut-être bondé."
+    tip: "Le -ed de crowded est une vraie syllabe : « id »."
+
+  - id: on-the-floor
+    type: speaking
+    context: "Il manque une chaise à table."
+    text: "No problem, I’ll sit on the floor."
+    translation: "Pas de problème, je vais m’asseoir par terre."
+    tip: "Sit a un i court. Avec un i long, c’est seat, le siège."

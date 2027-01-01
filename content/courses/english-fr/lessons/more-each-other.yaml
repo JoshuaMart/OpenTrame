@@ -1,0 +1,63 @@
+schema: 1
+id: more-each-other
+title: "L’un l’autre, ou soi-même"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: every-weekend
+    type: gap-choice
+    before: "We see"
+    after: "every weekend."
+    translation: "Nous nous voyons tous les week-ends."
+    options:
+      - text: "ourselves"
+        feedback: "Ce serait chacun soi-même, dans un miroir. L’un l’autre : each other."
+      - text: "each other"
+        correct: true
+        feedback: "L’un voit l’autre."
+      - text: "us"
+        feedback: "Us ne va pas ici, puisque nous faisons l’action : each other."
+
+  - id: angry-brothers
+    type: gap-choice
+    before: "They’re not speaking to"
+    after: "."
+    translation: "Ils ne se parlent plus."
+    options:
+      - text: "each other"
+        correct: true
+        feedback: "Aucun des deux ne parle à l’autre."
+      - text: "themselves"
+        feedback: "Ce serait parler tout seul. L’un à l’autre : each other."
+      - text: "each others"
+        feedback: "Each other ne prend pas de -s ici."
+
+  - id: happy-in-the-mirror
+    type: gap-choice
+    before: "He’s looking at"
+    after: "in the mirror."
+    translation: "Il se regarde dans le miroir."
+    options:
+      - text: "each other"
+        feedback: "Each other demande deux personnes au moins. Il est seul : himself."
+      - text: "him"
+        feedback: "Him, ce serait quelqu’un d’autre. Lui-même : himself."
+      - text: "himself"
+        correct: true
+        feedback: "Une seule personne, qui se regarde : himself."
+
+  - id: same-gift
+    type: gap-choice
+    before: "They gave"
+    after: "the same present!"
+    translation: "Ils se sont offert le même cadeau !"
+    options:
+      - text: "themselves"
+        feedback: "Ce serait un cadeau chacun pour soi. L’un à l’autre : each other."
+      - text: "each other"
+        correct: true
+        feedback: "Give, la personne, puis la chose."
+      - text: "to each other"
+        feedback: "Give, la personne, puis la chose : pas de to dans cet ordre, gave each other."

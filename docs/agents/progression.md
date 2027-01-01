@@ -70,7 +70,7 @@ Code : `packages/progress/src/placement.ts`. Sert au premier lancement d’un co
 - Les réponses, avec `source: 'placement'`, comptent comme les autres. La même règle donne `fragile`, puis `mastered` après une réussite un autre jour. **Aucun cas particulier dans le calcul de l’état.**
 - **Une question d’évaluation n’enseigne rien.** Elle ne marque pas l’exercice comme fait : une notion ratée commence par sa leçon et son explication.
 - « Je ne sais pas » est une réponse fausse, enregistrée avec `answer: 'unknown'`. Une notion jamais posée reste `unseen`.
-- Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Les étapes avec `beyond` ne sont jamais testées, sauf avec « Je connais déjà ». Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester. **Le cours d’anglais en a 149 avec des leçons (1er janvier 2027), dont 71 de niveau A1 :** la plupart restent « Pas évaluée ». À revoir avec le test court (P21).
+- Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Les étapes avec `beyond` ne sont jamais testées, sauf avec « Je connais déjà ». Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester. **Le cours d’anglais en a 176 avec des leçons (1er janvier 2027), dont 71 de niveau A1 :** la plupart restent « Pas évaluée ». À revoir avec le test court (P21).
 - Arrêter en cours de route garde les réponses déjà données. Une seule bonne réponse ne permet pas de conclure.
 
 Choisir un chapitre soi-même ne crée aucune réponse. On enregistre seulement le choix, et les chapitres sautés restent `unseen`. La séance part de ce point, puis revient aux chapitres sautés à la fin.

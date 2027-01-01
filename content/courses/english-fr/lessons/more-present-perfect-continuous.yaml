@@ -1,0 +1,63 @@
+schema: 1
+id: more-present-perfect-continuous
+title: "Une action qui dure encore"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: since-march
+    type: gap-choice
+    before: "She"
+    after: "for this company since March."
+    translation: "Elle travaille pour cette entreprise depuis mars."
+    options:
+      - text: "is working"
+        feedback: "Is working parle du moment présent. Depuis mars : has been working."
+      - text: "works"
+        feedback: "Le français met le présent. Avec since March : has been working."
+      - text: "has been working"
+        correct: true
+        feedback: "Cela a commencé en mars, et cela continue."
+
+  - id: sorry-im-late
+    type: gap-choice
+    before: "I’m late!"
+    after: "long?"
+    translation: "Je suis en retard ! Vous attendez depuis longtemps ?"
+    options:
+      - text: "Have you been waiting"
+        correct: true
+        feedback: "L’attente a commencé avant, et elle dure encore."
+      - text: "Are you waiting"
+        feedback: "Are you waiting ne dit rien de la durée. Avec long : have you been waiting."
+      - text: "Do you wait"
+        feedback: "Do you wait parle d’une habitude. Ici, l’attente dure : have you been waiting."
+
+  - id: old-friend
+    type: gap-choice
+    before: "I"
+    after: "him for ten years."
+    translation: "Je le connais depuis dix ans."
+    options:
+      - text: "have been knowing"
+        feedback: "Après have been, know ne se met pas en -ing : have known."
+      - text: "have known"
+        correct: true
+        feedback: "Know garde la forme simple, même quand cela dure."
+      - text: "know"
+        feedback: "Avec for ten years, le présent ne suffit pas : have known."
+
+  - id: lost-keys-again
+    type: gap-choice
+    before: "They"
+    after: "for their keys since nine o’clock."
+    translation: "Ils cherchent leurs clés depuis neuf heures."
+    options:
+      - text: "are looking"
+        feedback: "Are looking dit le moment présent. Depuis neuf heures : have been looking."
+      - text: "have been look"
+        feedback: "Il manque -ing : have been looking."
+      - text: "have been looking"
+        correct: true
+        feedback: "Ils cherchent encore : have been, puis looking."

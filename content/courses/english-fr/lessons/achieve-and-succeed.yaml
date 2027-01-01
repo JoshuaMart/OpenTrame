@@ -1,0 +1,78 @@
+schema: 1
+id: achieve-and-succeed
+title: "Réussir"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: doing-well
+    type: words
+    text: "Pour parler de ce qui avance, et de ceux sur qui compter."
+    words:
+      - text: "achieve"
+        translation: "atteindre (un but)"
+        note: "Avec un but ou un résultat : achieve a goal."
+      - text: "succeed"
+        translation: "réussir (à faire)"
+        note: "Suivi de in, puis du verbe en -ing : succeed in finding a job."
+      - text: "success"
+        translation: "la réussite"
+        note: "Qui réussit : successful."
+      - text: "progress"
+        translation: "les progrès"
+        note: "Ne se compte pas : pas de -s."
+      - text: "ability"
+        translation: "la capacité"
+      - text: "responsible"
+        translation: "responsable"
+        note: "Responsable de : responsible for."
+      - text: "reliable"
+        translation: "fiable"
+        note: "Pour une personne, une voiture ou une information."
+      - text: "confident"
+        translation: "sûr de soi"
+        note: "Faux ami : rien à voir avec un confident."
+
+  - id: well-done
+    type: gap-choice
+    before: "You’re making good"
+    after: "."
+    translation: "Vous faites de bons progrès."
+    options:
+      - text: "progresses"
+        feedback: "Comme nom, progress ne prend jamais de pluriel : good progress."
+      - text: "success"
+        feedback: "Success, c’est la réussite. Les progrès : progress."
+      - text: "progress"
+        correct: true
+        feedback: "Toujours au singulier en anglais."
+
+  - id: always-on-time
+    type: gap-choice
+    before: "We need somebody"
+    after: "."
+    translation: "Il nous faut quelqu’un de fiable."
+    options:
+      - text: "successful"
+        feedback: "Successful, c’est « qui réussit ». Fiable : reliable."
+      - text: "reliable"
+        correct: true
+        feedback: "Quelqu’un qui fait toujours ce qu’il a dit."
+      - text: "confident"
+        feedback: "Confident, c’est « sûr de soi ». Fiable : reliable."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie apprend le français avec vous."
+    text: "You’re making progress!"
+    translation: "Vous faites des progrès !"
+    tip: "La voix appuie sur le début de progress."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous demande pourquoi vous travaillez autant avant l’examen."
+    text: "I want to succeed."
+    translation: "Je veux réussir."
+    tip: "La voix appuie sur la fin de succeed."

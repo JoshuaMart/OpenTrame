@@ -1,0 +1,63 @@
+schema: 1
+id: more-preposition-ing
+title: "Un verbe après un petit mot"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: dirty-hands
+    type: gap-choice
+    before: "Wash your hands before"
+    after: "."
+    translation: "Lavez-vous les mains avant de manger."
+    options:
+      - text: "eating"
+        correct: true
+        feedback: "Après before, le verbe prend -ing."
+      - text: "eat"
+        feedback: "Il manque -ing après before : eating."
+      - text: "to eat"
+        feedback: "Après before, pas de to : before eating."
+
+  - id: kind-help
+    type: gap-choice
+    before: "Thank you for"
+    after: "me."
+    translation: "Merci de m’aider."
+    options:
+      - text: "help"
+        feedback: "Après for, le verbe prend -ing : for helping."
+      - text: "to help"
+        feedback: "Le français met l’infinitif. Après for : helping."
+      - text: "helping"
+        correct: true
+        feedback: "Thank you for, puis -ing."
+
+  - id: enough-of-it
+    type: gap-choice
+    before: "I’m tired of"
+    after: "."
+    translation: "J’en ai assez d’attendre."
+    options:
+      - text: "wait"
+        feedback: "Après of, le verbe prend -ing : waiting."
+      - text: "waiting"
+        correct: true
+        feedback: "Tired of, puis -ing."
+      - text: "to wait"
+        feedback: "Après of, pas de to : tired of waiting."
+
+  - id: after-work
+    type: gap-choice
+    before: "After"
+    after: "work, we had dinner together."
+    translation: "Après avoir fini le travail, nous avons dîné ensemble."
+    options:
+      - text: "finish"
+        feedback: "Après after, le verbe prend -ing : after finishing."
+      - text: "to finish"
+        feedback: "Après after, pas de to : after finishing."
+      - text: "finishing"
+        correct: true
+        feedback: "Le français dit « après avoir fini ». L’anglais, plus simple : after finishing."

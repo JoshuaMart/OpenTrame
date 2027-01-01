@@ -1,0 +1,84 @@
+schema: 1
+id: boxes-on-the-stairs
+title: "Rencontrer le voisin"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: just-arrived
+    type: explanation
+    text: "Just, entre have et le participe passé, c’est « venir de » : He has just arrived, « il vient d’arriver »."
+    examples:
+      - text: "I’ve just seen him."
+        translation: "Je viens de le voir."
+
+  - id: fresh-bread
+    type: gap-choice
+    before: "I"
+    after: "some bread."
+    translation: "Je viens d’acheter du pain."
+    options:
+      - text: "come from buying"
+        feedback: "C’est « venir de » mot à mot. En anglais, c’est just : I have just bought."
+      - text: "have just bought"
+        correct: true
+        feedback: "Have, just, puis le participe passé."
+      - text: "have bought just"
+        feedback: "Just se met entre have et le participe passé : have just bought."
+
+  - id: first-words-with-daniel
+    type: dialogue
+    context: "Samedi, dix heures. Un carton monte l’escalier. Derrière, il y a quelqu’un. Grace lui a déjà dit bonjour, puis elle est remontée, en laissant une assiette de sandwichs sur une marche."
+    lines:
+      - speaker: "Daniel"
+        text: "Oh, sorry! I can’t see anything. I’m Daniel."
+        translation: "Oh, pardon ! Je ne vois rien. Je suis Daniel."
+      - prompt: "Présentez-vous, et vérifiez qu’il vient d’emménager."
+        options:
+          - text: "I’m Camille. You’ve just moved in, isn’t it?"
+            feedback: "La petite question reprend le début de la phrase, you’ve : haven’t you."
+          - text: "I’m Camille. You’ve just moved in, don’t you?"
+            feedback: "You’ve se dit avec have : haven’t you."
+          - text: "I’m Camille. You’ve just moved in, haven’t you?"
+            correct: true
+            feedback: "You’ve, à l’envers : haven’t you."
+      - speaker: "Daniel"
+        text: "Yes, this morning. I don’t know many people here."
+        translation: "Oui, ce matin. Je ne connais pas grand monde ici."
+      - prompt: "Dites que vous non plus, au début."
+        options:
+          - text: "So did I, at first."
+            feedback: "So répond à une phrase affirmative. Après don’t : neither did I."
+          - text: "Neither did I, at first."
+            correct: true
+            feedback: "Neither, puis did, puisque c’était au début."
+          - text: "Neither do I, at first."
+            feedback: "Do parle d’aujourd’hui. Au début, c’est passé : neither did I."
+      - speaker: "Daniel"
+        text: "That’s good to know! Hey, who made these sandwiches?"
+        translation: "C’est bon à savoir ! Dites, qui a fait ces sandwichs ?"
+      - prompt: "Dites que c’est Grace."
+        options:
+          - text: "Grace did."
+            correct: true
+            feedback: "Did reprend made : « c’est Grace »."
+          - text: "Grace is."
+            feedback: "Is ne reprend pas made, qui est au passé : Grace did."
+          - text: "It’s Grace who did."
+            feedback: "C’est du mot à mot. En anglais, la réponse est toute courte : Grace did."
+      - speaker: "Daniel"
+        text: "They’re great. I love cheese!"
+        translation: "Ils sont très bons. J’adore le fromage !"
+      - prompt: "Dites que vous aussi."
+        options:
+          - text: "So am I!"
+            feedback: "Love est un verbe ordinaire : so do I."
+          - text: "So I do!"
+            feedback: "L’ordre compte. Pour « moi aussi », do passe avant I : so do I."
+          - text: "So do I!"
+            correct: true
+            feedback: "Do reprend love, puis la personne."
+      - speaker: "Daniel"
+        text: "Then come to dinner tomorrow, you and Grace! I cook better than I carry boxes."
+        translation: "Alors venez dîner demain, Grace et vous ! Je cuisine mieux que je ne porte les cartons."

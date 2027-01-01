@@ -1,0 +1,63 @@
+schema: 1
+id: more-present-perfect-or-past
+title: "Present perfect ou prétérit"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sent-yesterday
+    type: gap-choice
+    before: "I"
+    after: "the email yesterday afternoon."
+    translation: "J’ai envoyé le courriel hier après-midi."
+    options:
+      - text: "have sent"
+        feedback: "Yesterday afternoon dit quand : pas de have, mais sent."
+      - text: "sent"
+        correct: true
+        feedback: "Yesterday afternoon dit quand : prétérit."
+      - text: "send"
+        feedback: "Send est au présent. Hier, c’est passé : sent."
+
+  - id: three-jobs
+    type: gap-choice
+    before: "He"
+    after: "three jobs so far."
+    translation: "Il a eu trois emplois jusqu’ici."
+    options:
+      - text: "has had"
+        correct: true
+        feedback: "So far relie le passé à aujourd’hui : has, puis had."
+      - text: "had"
+        feedback: "Had tout seul raconte une période finie. Avec so far : has had."
+      - text: "has"
+        feedback: "Has parle d’aujourd’hui seulement. Jusqu’ici : has had."
+
+  - id: this-morning-at-work
+    type: gap-choice
+    before: "What time"
+    after: "this morning?"
+    translation: "À quelle heure a-t-elle commencé ce matin ?"
+    options:
+      - text: "has she started"
+        feedback: "What time demande un moment précis : did she start."
+      - text: "she started"
+        feedback: "Pour une question au passé, il faut did : did she start."
+      - text: "did she start"
+        correct: true
+        feedback: "What time demande un moment précis : prétérit, avec did."
+
+  - id: thirty-years
+    type: gap-choice
+    before: "My grandfather"
+    after: "in that factory for thirty years. He died in 2010."
+    translation: "Mon grand-père a travaillé trente ans dans cette usine. Il est mort en 2010."
+    options:
+      - text: "has worked"
+        feedback: "Sa vie est finie, donc pas de have : worked."
+      - text: "works"
+        feedback: "Works est au présent. Ici, c’est fini : worked."
+      - text: "worked"
+        correct: true
+        feedback: "La période est finie : prétérit."

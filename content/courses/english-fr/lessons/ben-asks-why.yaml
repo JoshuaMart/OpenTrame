@@ -1,0 +1,84 @@
+schema: 1
+id: ben-asks-why
+title: "Expliquer un choix"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: because-of
+    type: explanation
+    text: "Pour donner une raison, because est suivi d’une phrase : because it was late. Devant un nom, il faut because of : because of the rain, « à cause de la pluie »."
+    examples:
+      - text: "I’m late because of the bus."
+        translation: "Je suis en retard à cause du bus."
+
+  - id: bad-night
+    type: gap-choice
+    before: "I slept badly"
+    after: "the heat."
+    translation: "J’ai mal dormi à cause de la chaleur."
+    options:
+      - text: "because"
+        feedback: "Because est suivi d’une phrase, avec un verbe. Devant the heat : because of."
+      - text: "because of"
+        correct: true
+        feedback: "Devant un nom : because of."
+      - text: "why"
+        feedback: "Why demande la raison. Pour la donner, devant un nom : because of."
+
+  - id: coffee-with-ben
+    type: dialogue
+    context: "Mercredi, dans la cuisine du bureau. Ben fait du café, et il a entendu quelque chose."
+    lines:
+      - speaker: "Ben"
+        text: "Is it true? Did you apply for Sarah’s job?"
+        translation: "C’est vrai ? Vous avez postulé au poste de Sarah ?"
+      - prompt: "Dites que oui, et que c’était lundi."
+        options:
+          - text: "Yes, I’ve applied on Monday."
+            feedback: "On Monday dit quand, donc pas de have : I applied."
+          - text: "Yes, I apply on Monday."
+            feedback: "Apply est au présent. Lundi, c’est passé : I applied."
+          - text: "Yes, I applied on Monday."
+            correct: true
+            feedback: "On Monday dit quand : prétérit."
+      - speaker: "Ben"
+        text: "Why? Don’t you like working with me?"
+        translation: "Pourquoi ? Vous n’aimez pas travailler avec moi ?"
+      - prompt: "Rassurez-le, et dites que travailler en espagnol vous intéresse."
+        options:
+          - text: "Of course I do! But I’m interested by working in Spanish."
+            feedback: "Le français dit « intéressé par ». En anglais : interested in."
+          - text: "Of course I do! But I’m interested in working in Spanish."
+            correct: true
+            feedback: "Interested in, puis le verbe en -ing."
+          - text: "Of course I do! But I’m interested in work in Spanish."
+            feedback: "Après in, le verbe prend -ing : interested in working."
+      - speaker: "Ben"
+        text: "OK. But Helen always asks for a presentation! I hate presentations."
+        translation: "D’accord. Mais Helen demande toujours une présentation ! Moi, je déteste les présentations."
+      - prompt: "Dites que vous la préparez depuis hier."
+        options:
+          - text: "I’m preparing it since yesterday."
+            feedback: "Cela a commencé hier et cela continue : I’ve been preparing it."
+          - text: "I prepare it since yesterday."
+            feedback: "Le français met le présent. Avec since : I’ve been preparing it."
+          - text: "I’ve been preparing it since yesterday."
+            correct: true
+            feedback: "Have been et -ing : cela a commencé hier, et cela continue."
+      - speaker: "Ben"
+        text: "Then you’ll get the job. But who’s going to finish my emails?"
+        translation: "Alors vous aurez le poste. Mais qui va finir mes courriels ?"
+      - prompt: "Dites que cela dépend du café."
+        options:
+          - text: "It depends on the coffee!"
+            correct: true
+            feedback: "Depend garde on."
+          - text: "It depends of the coffee!"
+            feedback: "Le français dit « dépend de ». En anglais : depends on."
+          - text: "It depends the coffee!"
+            feedback: "Il manque le petit mot : depends on."
+      - speaker: "Ben"
+        text: "Right. I’m making you the best coffee in Manchester!"
+        translation: "Compris. Je vous fais le meilleur café de Manchester !"

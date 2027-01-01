@@ -1,0 +1,59 @@
+schema: 1
+id: who-called
+title: "Qui a appelé ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: who-does-it
+    type: explanation
+    text: "Quand who ou what fait l’action, pas de do ni de did : Who called? « Qui a appelé ? ». Quand la question porte sur la personne qui reçoit l’action, did revient : Who did you call? « Qui avez-vous appelé ? »"
+    examples:
+      - text: "Who lives upstairs?"
+        translation: "Qui habite au-dessus ?"
+      - text: "What happened?"
+        translation: "Que s’est-il passé ?"
+
+  - id: empty-plate
+    type: gap-choice
+    before: "Who"
+    after: "my sandwich?"
+    translation: "Qui a mangé mon sandwich ?"
+    options:
+      - text: "did eat"
+        feedback: "Who fait l’action, donc pas de did : who ate."
+      - text: "ate"
+        correct: true
+        feedback: "Who, puis le verbe au passé, comme dans une phrase."
+      - text: "did ate"
+        feedback: "Did est de trop : who fait l’action, donc who ate."
+
+  - id: your-friend-at-the-party
+    type: gap-choice
+    before: "Who"
+    after: "at the party?"
+    translation: "Qui avez-vous rencontré à la soirée ?"
+    options:
+      - text: "you met"
+        feedback: "Ici, c’est vous qui faites l’action : il faut did, who did you meet."
+      - text: "met you"
+        feedback: "Cela voudrait dire « qui vous a rencontré ? ». Ici : who did you meet."
+      - text: "did you meet"
+        correct: true
+        feedback: "C’est vous qui faites l’action : did revient."
+
+  - id: say-it
+    type: speaking
+    context: "Vous entendez un grand bruit dans la cuisine."
+    text: "What happened?"
+    translation: "Que s’est-il passé ?"
+    tip: "Le -ed de happened se dit d, sans syllabe de plus."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous entendez des pas au-dessus de votre tête."
+    text: "Who lives upstairs?"
+    translation: "Qui habite au-dessus ?"
+    tip: "La voix appuie sur la fin de upstairs."

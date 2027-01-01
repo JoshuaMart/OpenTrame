@@ -1,0 +1,59 @@
+schema: 1
+id: isnt-it
+title: "N’est-ce pas ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-question-at-the-end
+    type: explanation
+    text: "Le français ajoute « non ? » ou « n’est-ce pas ? ». L’anglais reprend le début de la phrase, à l’envers : It’s cold, isn’t it? Avec un verbe ordinaire, c’est do, does ou did : You live here, don’t you? C’est aussi le cas de have au sens d’« avoir » : He has a car, doesn’t he? Et si la phrase est négative, la petite question ne l’est plus : You aren’t tired, are you?"
+    examples:
+      - text: "You’re from Lyon, aren’t you?"
+        translation: "Vous êtes de Lyon, n’est-ce pas ?"
+      - text: "She didn’t call, did she?"
+        translation: "Elle n’a pas appelé, si ?"
+
+  - id: nice-weather
+    type: gap-choice
+    before: "It’s a beautiful day,"
+    after: "?"
+    translation: "Quelle belle journée, n’est-ce pas ?"
+    options:
+      - text: "is it"
+        feedback: "La phrase est affirmative, la petite question est donc négative : isn’t it."
+      - text: "doesn’t it"
+        feedback: "Doesn’t irait avec un verbe ordinaire. Ici, c’est it’s : isn’t it."
+      - text: "isn’t it"
+        correct: true
+        feedback: "It’s devient isn’t it."
+
+  - id: works-with-you
+    type: gap-choice
+    before: "Ben works with you,"
+    after: "?"
+    translation: "Ben travaille avec vous, n’est-ce pas ?"
+    options:
+      - text: "isn’t he"
+        feedback: "Isn’t irait avec he’s. Works est un verbe ordinaire : doesn’t he."
+      - text: "doesn’t he"
+        correct: true
+        feedback: "Works appelle does, à l’envers : doesn’t."
+      - text: "doesn’t Ben"
+        feedback: "Le nom ne se répète pas, he le remplace : doesn’t he."
+
+  - id: say-it
+    type: speaking
+    context: "À l’arrêt de bus, vous engagez la conversation."
+    text: "It’s cold, isn’t it?"
+    translation: "Il fait froid, n’est-ce pas ?"
+    tip: "La voix descend à la fin : ce n’est pas une vraie question."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous croisez quelqu’un de l’immeuble, mais vous avez un doute."
+    text: "You live here, don’t you?"
+    translation: "Vous habitez ici, n’est-ce pas ?"
+    tip: "La voix monte à la fin, parce que vous avez un doute."

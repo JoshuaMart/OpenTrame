@@ -1,0 +1,61 @@
+schema: 1
+id: must-and-mustnt
+title: "Obligatoire, interdit, ou au choix ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: rule-or-choice
+    type: explanation
+    text: "Must annonce une règle ou une obligation forte, sans to : you must show your ticket. Mustn’t interdit : you mustn’t smoke here. Il ne veut pas dire que rien n’oblige : pour cela, gardez don’t have to."
+    examples:
+      - text: "You must be on time."
+        translation: "Il faut être à l’heure."
+      - text: "You mustn’t park here."
+        translation: "Il est interdit de se garer ici."
+      - text: "You don’t have to come."
+        translation: "Rien ne vous oblige à venir."
+
+  - id: ticket-please
+    type: gap-choice
+    before: "Passengers"
+    after: "a ticket before the journey."
+    translation: "Les voyageurs doivent acheter un billet avant le trajet."
+    options:
+      - text: "must to buy"
+        feedback: "Must se passe de to : must buy."
+      - text: "must buy"
+        correct: true
+        feedback: "Must, puis le verbe tout simple."
+      - text: "must buying"
+        feedback: "Après must, le verbe reste simple : must buy."
+
+  - id: old-painting
+    type: gap-choice
+    before: "It’s very old. You"
+    after: "touch it."
+    translation: "C’est très ancien. Il est interdit d’y toucher."
+    options:
+      - text: "don’t have to"
+        feedback: "Don’t have to laisse le choix. Pour interdire : mustn’t."
+      - text: "don’t must"
+        feedback: "Must se passe de do : mustn’t."
+      - text: "mustn’t"
+        correct: true
+        feedback: "Mustn’t interdit."
+
+  - id: say-it
+    type: speaking
+    context: "Devant un garage, quelqu’un arrête sa voiture."
+    text: "You mustn’t park here."
+    translation: "Il est interdit de se garer ici."
+    tip: "Le premier t de mustn’t ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami a un entretien demain, et il arrive toujours en retard. Dites-le avec must."
+    text: "You must be on time."
+    translation: "Vous devez absolument être à l’heure."
+    tip: "Must be se dit vite : le t s’entend à peine."

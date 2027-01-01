@@ -1,0 +1,59 @@
+schema: 1
+id: good-at-it
+title: "Le petit mot qui va avec"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: one-small-word
+    type: explanation
+    text: "Beaucoup d’adjectifs et de verbes ont leur petit mot, à apprendre avec eux : il change souvent d’une langue à l’autre. Good at, « bon en ». Interested in, « intéressé par ». Responsible for, « responsable de ». It depends on, « cela dépend de »."
+    examples:
+      - text: "She’s interested in history."
+        translation: "L’histoire l’intéresse."
+      - text: "It depends on the price."
+        translation: "Cela dépend du prix."
+
+  - id: ben-in-the-kitchen
+    type: gap-choice
+    before: "Ben is good"
+    after: "cooking."
+    translation: "Ben est doué en cuisine."
+    options:
+      - text: "in"
+        feedback: "Le français dit « en », mais good garde at : good at cooking."
+      - text: "at"
+        correct: true
+        feedback: "Doué en : good at."
+      - text: "for"
+        feedback: "Good for, c’est « bon pour », comme good for your health. Doué en : good at."
+
+  - id: spanish-clients
+    type: gap-choice
+    before: "Sarah is responsible"
+    after: "the Spanish clients."
+    translation: "Sarah est responsable des clients espagnols."
+    options:
+      - text: "for"
+        correct: true
+        feedback: "Responsable de : responsible for."
+      - text: "of"
+        feedback: "C’est le « de » français, mot à mot. En anglais : responsible for."
+      - text: "to"
+        feedback: "Responsible to nomme le chef à qui vous rendez des comptes. Responsable de : responsible for."
+
+  - id: say-it
+    type: speaking
+    context: "Pendant un entretien, la responsable vous demande pourquoi vous êtes là."
+    text: "I’m interested in this job."
+    translation: "Ce travail m’intéresse."
+    tip: "Interested in s’enchaîne : le d glisse vers in."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous demande si vous allez accepter un nouveau travail."
+    text: "It depends on the salary."
+    translation: "Cela dépend du salaire."
+    tip: "La voix appuie sur la fin de depends."

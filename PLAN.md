@@ -1,6 +1,6 @@
 # Plan : vocabulaire, évaluation et niveau B1 (anglais)
 
-**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et les deux évaluations.** Restent les leçons B1, [à valider](#niveau-b1--proposition-à-valider).
+**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et les deux évaluations.** **Validé aussi, le même jour** (D54) : les neuf épisodes B1, leur ordre, la première série de mots avant la deuxième, et la règle *both, either, neither*. Les épisodes 20 à 22 sont écrits. La suite est [plus bas](#niveau-b1).
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -13,10 +13,11 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 | Avant ce plan, niveaux A1 et A2 | 711, soit 41 % |
 | Avec la première série (200 mots) | 922, soit 54 % |
 | Avec la deuxième série A1 (328 mots) | 1 061, soit 62 % |
-| **Aujourd’hui, avec les deux séries** (499 mots) | **1 237, soit 72 %** |
+| Avec les deux séries (499 mots) | 1 237, soit 72 % |
+| **Aujourd’hui, avec les épisodes 20 à 22** | **1 269, soit 74 %** |
 
 - Comptage automatique, à quelques points près. « Couvert » veut dire présent dans une liste ou une phrase juste, pas appris.
-- Il reste environ 490 entrées, volontairement laissées de côté : *kangaroo*, *octopus*, *CD player*, doublons américains (*elevator*, *movie*), variantes, mots que l’on devine.
+- Il reste environ 450 entrées, volontairement laissées de côté : *kangaroo*, *octopus*, *CD player*, doublons américains (*elevator*, *movie*), variantes, mots que l’on devine.
 
 ## Étapes
 
@@ -26,7 +27,7 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 - [x] **4. Évaluation A1 → A2 :** 82 questions, le calcul et l’écran (P96). Questions relues par une IA, par aucune personne. La durée et le seuil restent à vérifier avec de vrais élèves.
 - [x] **5. Deuxième série, A2 :** V42 à V63, en 22 leçons courtes, dont neuf avec une lecture, une par épisode (P97).
 - [x] **6. Évaluation A2 → B1 :** 96 questions, avec le même calcul et le même écran (P98). Relues par une IA, par aucune personne.
-- [ ] **7. Leçons B1.** Un seul épisode existe : réussir l’évaluation A2 ne mène presque nulle part. Neuf épisodes sont proposés plus bas (P100), à valider avant d’écrire.
+- [ ] **7. Leçons B1.** Quatre épisodes sur dix existent : « Quoi de neuf ? » (19) et les trois premiers des neuf prévus (D54, P101). Détail dans [l’ordre de travail](#l-ordre-de-travail).
 
 À chaque série, réutiliser les mots dans les dialogues et les lectures de l’épisode : un mot vu une seule fois se retient mal.
 
@@ -175,13 +176,13 @@ Tous sont dans la liste de Cambridge, et aucun n’apparaissait avant ce plan da
 | V62 | 9 · Expériences | **Verbes pour raconter** | *die* mourir · *draw* dessiner · *invent* inventer · *explore* explorer · *complete* terminer · *enter* entrer dans · *ride* monter à (cheval, vélo) · *collect* collectionner | nouvelle | *Enter the room*, sans *in* |
 | V63 | 9 · Expériences | **Petits mots, 3** | *actually* en fait · *recently* récemment · *suddenly* soudain · *unfortunately* malheureusement · *luckily* heureusement · *immediately* immédiatement · *except* sauf · *several* plusieurs | nouvelle | Faux ami : *actually* n’est pas « actuellement » |
 
-## Niveau B1 : proposition à valider
+## Niveau B1
 
-**Proposé** (P100) le 1er janvier 2027, rien n’est écrit. Après l’évaluation A2, l’élève ne trouve qu’un épisode B1, « Quoi de neuf ? » (épisode 19). Cette proposition en ajoute **neuf, comme en A1 et en A2**.
+**Décidé** (D54) le 1er janvier 2027, sur la proposition P100 : neuf épisodes après « Quoi de neuf ? » (épisode 19), **comme en A1 et en A2**. Les histoires et les mots peuvent encore changer au moment d’écrire.
 
 | | Leçons |
 |---|---|
-| Règles : les 41 notions B1 sans leçon, et une nouvelle | 42 |
+| Règles : les 41 notions B1 alors sans leçon, et une nouvelle | 42 |
 | Scènes : par épisode, une lecture, une écoute, deux dialogues et une leçon à voix haute | 45 |
 | Mots, première série : trois listes par épisode, 216 mots | 27 |
 | Mots, deuxième série : trois autres listes par épisode, 216 mots | 27 |
@@ -197,7 +198,7 @@ La personne habite toujours Manchester, avec les mêmes voisins et collègues. L
 |---|---|---|---|
 | 20 | **Le poste de Sarah** | Parler de son parcours | Sarah part pour Londres, et son poste est libre. Vous vous présentez : ce que vous avez fait, depuis quand, et pourquoi vous. |
 | 21 | **Un week-end à Londres** | Organiser un voyage, se renseigner | Sarah vous invite. Il faut choisir un train, demander poliment, et changer de plan quand la ligne est fermée. |
-| 22 | **Le nouveau voisin** | Faire connaissance, trouver des points communs | Quelqu’un s’installe au deuxième étage. Grace veut tout savoir, et c’est vous qui posez les questions. |
+| 22 | **Le nouveau voisin** | Faire connaissance, trouver des points communs | Daniel s’installe dans l’appartement 5. Grace veut tout savoir, et c’est vous qui faites sa connaissance. |
 | 23 | **De l’eau au plafond** | Signaler un problème, réclamer | Une tache grandit dans votre salon. D’où vient l’eau ? Il faut appeler, expliquer, puis réclamer. |
 | 24 | **La vieille photo** | Raconter un souvenir | Derrière un meuble, vous trouvez une photo de l’immeuble. Une voisine âgée se souvient de tout, ou presque. |
 | 25 | **Une bonne résolution** | Parler de sa santé et de ses habitudes | Liam vous inscrit à une course. Le médecin, lui, voudrait d’abord que vous dormiez. |
@@ -209,8 +210,8 @@ La personne habite toujours Manchester, avec les mêmes voisins et collègues. L
 
 | Épisode | Règles | Scènes |
 |---|---|---|
-| 20 | Present perfect ou prétérit · Have been + -ing · Verbe ou adjectif + préposition · Without speaking, préposition + -ing | Lire une offre d’emploi · écouter des collègues parler de leur parcours · expliquer à Ben pourquoi ce poste · passer l’entretien |
-| 21 | Questions indirectes · Must et mustn’t · Might et may · Be going to ou will · Much better, a bit older | Lire un avis de travaux · écouter des annonces de gare · se renseigner au guichet · changer le plan avec Sarah |
+| 20 | Present perfect ou prétérit · *have been + -ing* · *good at* et les autres petits mots · *without asking* | Lire une offre d’emploi · écouter des collègues parler de leur parcours · expliquer à Ben pourquoi ce poste · passer l’entretien |
+| 21 | Questions indirectes · Must et mustn’t · Might et may · Be going to ou will · *much better, a bit older* | Lire un avis de travaux · écouter des annonces de gare · se renseigner au guichet · changer le plan avec Sarah |
 | 22 | So do I, neither do I · Isn’t it, don’t you · Who called? Questions sans do ni did · Myself, yourself · Each other · Both, either, neither | Lire le mot du voisin dans l’entrée · écouter Grace et ses questions · le rencontrer dans l’escalier · dîner à trois |
 | 23 | Passif au présent et au prétérit · So et such · Must be et can’t be · Turn it off, où placer la particule | Lire le contrat d’entretien · écouter le répondeur du plombier · appeler la propriétaire · réclamer, parce que personne n’est venu |
 | 24 | Used to · Could et was able to · Had + participe passé · For, during, while | Lire le dos de la photo et un vieil article · écouter la voisine raconter · lui poser des questions · raconter l’histoire à Emma |
@@ -219,7 +220,7 @@ La personne habite toujours Manchester, avec les mêmes voisins et collègues. L
 | 27 | Discours indirect · He asked where I was, told me to wait · Quand supprimer who, which, that · The person I talked to, préposition à la fin · What, whose, where pour relier | Lire les messages de l’équipe · écouter trois versions de la même histoire · demander qui a dit quoi · rapporter la réunion à Sarah, au téléphone |
 | 28 | When et as soon as pour le futur · If + présent, will · If + prétérit, would · Know, want, believe sans -ing | Lire l’offre de Dublin · écouter les avis de chacun · peser le pour et le contre avec Grace · annoncer votre choix, quel qu’il soit |
 
-- **Une règle nouvelle :** *both, either, neither*. Elle manque au cours, et une des sources la place en B1.
+- **Une règle nouvelle :** *both, either, neither*. Elle manquait au cours, et une des sources la place en B1.
 - **Quatre règles déjà aperçues en A2**, à traiter plus vite : *who, which, that* supprimés (« the photos you took »), la place de la particule (*turn it off*), *fortunately* et les mots proches, *actually*.
 - **Restent en B2 :** le troisième conditionnel, *should have*, *must have* et *will be + -ing*. Une des sources les met en B1, le cours les a déjà classés en B2.
 
@@ -229,11 +230,12 @@ Comparaison avec la [liste de l’examen B1 Preliminary](https://www.cambridgeen
 
 | | Entrées couvertes |
 |---|---|
-| Aujourd’hui | 1 267, soit 41 % |
-| Avec la première série B1 (216 mots) | 1 493, soit 48 % |
-| Avec les deux séries B1 (432 mots) | 1 715, soit 55 % |
+| Avant les leçons B1 | 1 267, soit 41 % |
+| **Aujourd’hui, avec les épisodes 20 à 22** (72 mots) | **1 366, soit 44 %** |
+| Avec la première série B1 (216 mots) | environ 1 510, soit 49 % |
+| Avec les deux séries B1 (432 mots) | environ 1 730, soit 56 % |
 
-- **55 %, ce n’est pas assez pour dire « prêt pour B2 ».** Pour arriver à 70 %, il faudrait environ 450 entrées de plus. Une [étude](https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&Alexiou.pdf) place le niveau B1 entre 2 750 et 3 250 mots connus en anglais, sur un test de 5 000 mots : le cours en aurait environ 1 700.
+- **56 %, ce n’est pas assez pour dire « prêt pour B2 ».** Pour arriver à 70 %, il faudrait environ 450 entrées de plus. Une [étude](https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&Alexiou.pdf) place le niveau B1 entre 2 750 et 3 250 mots connus en anglais, sur un test de 5 000 mots : le cours en aurait environ 1 700.
 - Les 432 mots sont tous dans la liste de Cambridge, et aucun n’est dans une liste ou une phrase juste du cours. Un script l’a vérifié, et chacun n’apparaît qu’une fois. 76 manquaient aussi pour A2.
 - Le choix et les traductions sont de l’agent : pas de mesure de fréquence, pas de relecture par un professeur.
 - Une liste, une notion, une leçon courte, comme pour les séries précédentes. Une lecture par épisode et par série.
@@ -242,15 +244,15 @@ Comparaison avec la [liste de l’examen B1 Preliminary](https://www.cambridgeen
 
 | N° | Épisode | Liste | Mots | À signaler |
 |---|---|---|---|---|
-| V64 | 20 | **Chercher un emploi** | *apply* postuler · *interview* l’entretien · *employer* l’employeur · *employee* le salarié · *salary* le salaire · *skill* la compétence · *qualification* le diplôme · *experience* l’expérience | *Apply for a job* |
-| V65 | 20 | **Réussir** | *achieve* atteindre (un but) · *succeed* réussir · *success* la réussite · *progress* les progrès · *ability* la capacité · *responsible* responsable · *reliable* fiable · *confident* sûr de soi | *Progress* n’a pas de pluriel |
-| V66 | 20 | **Dans l’entreprise** | *organise* organiser · *deal with* s’occuper de · *attend* assister à · *contact* contacter · *produce* produire · *product* le produit · *industry* l’industrie · *presentation* la présentation | Faux ami : *attend* n’est pas « attendre » |
-| V67 | 21 | **Avant le départ** | *abroad* à l’étranger · *arrange* prévoir (un rendez-vous) · *confirm* confirmer · *reserve* réserver · *departure* le départ · *arrival* l’arrivée · *destination* la destination · *brochure* la brochure |  |
-| V68 | 21 | **Se déplacer** | *public transport* les transports en commun · *traffic jam* l’embouteillage · *crossroads* le carrefour · *pavement* le trottoir · *route* l’itinéraire · *ferry* le ferry · *fare* le prix du trajet · *vehicle* le véhicule | *Pavement* : *sidewalk* aux États-Unis. Faux ami : *route* |
+| V64 | 20 | **Chercher un emploi** | *apply* postuler · *interview* l’entretien · *employer* l’employeur · *contact* contacter · *salary* le salaire · *skill* la compétence · *qualification* le diplôme · *experience* l’expérience | *Apply for a job* |
+| V65 | 20 | **Réussir** | *achieve* atteindre (un but) · *succeed* réussir (à faire) · *success* la réussite · *progress* les progrès · *ability* la capacité · *responsible* responsable · *reliable* fiable · *confident* sûr de soi | *Progress* n’a pas de pluriel |
+| V66 | 20 | **Dans l’entreprise** | *organise* organiser · *deal with* s’occuper de · *attend* assister à · *employee* le salarié · *produce* produire · *product* le produit · *industry* l’industrie · *presentation* la présentation | Faux ami : *attend* n’est pas « attendre » |
+| V67 | 21 | **Avant le départ** | *abroad* à l’étranger · *arrange* prévoir (un rendez-vous) · *confirm* confirmer · *reserve* réserver · *departure* le départ · *arrival* l’arrivée · *ferry* le ferry · *brochure* la brochure |  |
+| V68 | 21 | **Se déplacer** | *public transport* les transports en commun · *traffic jam* l’embouteillage · *crossroads* le carrefour · *pavement* le trottoir · *route* l’itinéraire · *destination* la destination · *fare* le prix du trajet · *vehicle* le véhicule | *Pavement* : *sidewalk* aux États-Unis. Faux ami : *route* |
 | V69 | 21 | **Comparer, choisir** | *choice* le choix · *compare* comparer · *avoid* éviter · *include* comprendre (inclure) · *advantage* l’avantage · *disadvantage* l’inconvénient · *convenient* pratique · *necessary* nécessaire | *Avoid* est suivi de *-ing* |
 | V70 | 22 | **Les relations** | *relationship* la relation · *friendship* l’amitié · *get on* s’entendre · *trust* faire confiance à · *introduce* présenter (quelqu’un) · *stranger* l’inconnu · *neighbourhood* le quartier · *belong* appartenir | Faux amis : *stranger* n’est pas « étranger », *introduce* n’est pas « introduire » |
-| V71 | 22 | **Le caractère** | *generous* généreux · *honest* honnête · *selfish* égoïste · *sensible* raisonnable · *cheerful* joyeux · *strict* strict · *jealous* jaloux · *bossy* autoritaire | Faux ami : *sensible* |
-| V72 | 22 | **Parler ensemble** | *conversation* la conversation · *opinion* l’avis · *chat* bavarder · *mention* mentionner · *promise* promettre · *apologise* s’excuser · *argue* se disputer · *disagree* ne pas être d’accord | Faux ami : *argue* |
+| V71 | 22 | **Le caractère** | *generous* généreux · *honest* honnête · *selfish* égoïste · *sensible* raisonnable · *cheerful* joyeux · *strict* strict · *jealous* jaloux · *bossy* qui commande tout le monde | Faux ami : *sensible* |
+| V72 | 22 | **Parler ensemble** | *joke* la blague · *opinion* l’avis · *chat* bavarder · *mention* mentionner · *promise* promettre · *apologise* s’excuser · *argue* se disputer · *disagree* ne pas être d’accord | Faux ami : *argue* |
 | V73 | 23 | **Ce qui ne marche plus** | *fix* réparer · *replace* remplacer · *damage* abîmer · *pipe* le tuyau · *plug* la prise · *switch* l’interrupteur · *lock* fermer à clé · *hole* le trou | *Repair* est déjà dans V43 : *fix* est plus familier |
 | V74 | 23 | **Se plaindre** | *complain* se plaindre · *complaint* la réclamation · *reply* répondre · *refuse* refuser · *reason* la raison · *fault* la faute · *solve* résoudre · *deliver* livrer | Faux ami : *deliver* n’est pas « délivrer » |
 | V75 | 23 | **Le ménage** | *tidy* ranger · *housework* le ménage · *messy* en désordre · *dust* la poussière · *iron* repasser · *dishwasher* le lave-vaisselle · *throw away* jeter · *waste* gaspiller | *Housework* ne se compte pas ; le *r* de *iron* ne s’entend pas au Royaume-Uni |
@@ -306,17 +308,11 @@ Comparaison avec la [liste de l’examen B1 Preliminary](https://www.cambridgeen
 
 Trois épisodes à la fois : règles, première série de mots et scènes ensemble, avec relecture par une IA et essai à chaque lot.
 
-- [ ] **7a.** Épisodes 20 à 22 : 15 règles, 9 listes, 15 scènes, soit 39 leçons.
+- [x] **7a.** Épisodes 20 à 22 : 15 règles, 9 listes, 15 scènes, soit 39 leçons (P101). Relues par une IA, par aucune personne.
 - [ ] **7b.** Épisodes 23 à 25 : 13 règles, 9 listes, 15 scènes, soit 37 leçons.
 - [ ] **7c.** Épisodes 26 à 28 : 14 règles, 9 listes, 15 scènes, soit 38 leçons.
 - [ ] **7d.** Deuxième série de mots : 27 leçons.
 
 À chaque lot, quatre phrases d’entraînement par règle, comme en A1 et A2 (P56). **Pas d’évaluation B1 pour l’instant :** elle ouvrirait un niveau B2 vide, avec trop peu de mots pour avoir un sens.
-
-### À décider
-
-1. **Les neuf épisodes**, leur ordre et leur histoire.
-2. **La taille :** les deux séries de mots, ou la première seulement pour commencer.
-3. ***Both, either, neither*** : l’ajouter, ou non.
 
 Sources des règles : [examenglish](https://www.examenglish.com/grammar/b1_grammar.html), [programme B1 de l’université Ca’ Foscari](https://www.unive.it/pag/fileadmin/user_upload/centri/CLA/documenti/Sillabi/Inglese/B1_syllabus.pdf) et la liste CEFR-J déjà suivie par le cours. Situations : [British Council](https://learnenglish.britishcouncil.org/level/understand-your-level/b1-intermediate), qui cite les voyages, les projets, les souvenirs, le travail et le fait de justifier un avis.

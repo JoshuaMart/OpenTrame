@@ -1,0 +1,79 @@
+schema: 1
+id: grace-wants-to-know
+title: "Écouter Grace et ses questions"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: checking-or-asking
+    type: explanation
+    text: "Grace vérifie ce qu’elle croit savoir avec une petite question à la fin : He’s nice, isn’t he? Et quand elle cherche qui a fait quelque chose, pas de did : Who told you?"
+    examples:
+      - text: "Who gave you my number?"
+        translation: "Qui vous a donné mon numéro ?"
+
+  - id: two-cats
+    type: listening
+    context: "Samedi matin, dans l’escalier. Grace parle tout bas, la main sur la rampe."
+    speaker: "Grace"
+    text: "He has two cats, doesn’t he? Liam told me."
+    translation: "Il a deux chats, n’est-ce pas ? C’est Liam qui me l’a dit."
+    question: "Que veut vérifier Grace ?"
+    options:
+      - text: "S’il a des enfants"
+        feedback: "Grace parle de cats, des chats : he has two cats, doesn’t he?"
+      - text: "S’il a des chats"
+        correct: true
+        feedback: "He has two cats, doesn’t he? : elle veut en être sûre."
+      - text: "S’il a deux voitures"
+        feedback: "Two est bien là, mais avec cats, des chats : he has two cats, doesn’t he?"
+
+  - id: who-had-the-keys
+    type: listening
+    context: "Elle réfléchit un moment."
+    speaker: "Grace"
+    text: "Who gave him the keys? I didn’t see anybody."
+    translation: "Qui lui a donné les clés ? Je n’ai vu personne."
+    question: "Que se demande Grace ?"
+    options:
+      - text: "À qui il a donné ses clés"
+        feedback: "Who gave him : who fait l’action. Elle cherche qui lui a donné les clés."
+      - text: "Où il a perdu ses clés"
+        feedback: "Gave, c’est « a donné ». Elle cherche qui lui a donné les clés : who gave him the keys."
+      - text: "Qui lui a donné les clés"
+        correct: true
+        feedback: "Who gave him, sans did : who fait l’action."
+
+  - id: talking-on-the-stairs
+    type: listening
+    context: "Grace se penche encore un peu vers vous."
+    speaker: "Grace"
+    text: "I saw him yesterday. He was talking to himself!"
+    translation: "Je l’ai vu hier. Il parlait tout seul !"
+    question: "Que faisait Daniel, hier ?"
+    options:
+      - text: "Il parlait tout seul"
+        correct: true
+        feedback: "Talking to himself : il se parlait à lui-même."
+      - text: "Il parlait au téléphone"
+        feedback: "Grace ne parle pas de téléphone. To himself, « à lui-même » : il parlait tout seul."
+      - text: "Il parlait à une voisine"
+        feedback: "Himself, c’est « lui-même ». Il parlait tout seul : talking to himself."
+
+  - id: guitar-at-nine
+    type: listening
+    context: "En bas, dans l’entrée, quelqu’un joue trois notes de guitare."
+    speaker: "Grace"
+    text: "Oh, that’s him! You like music, don’t you?"
+    translation: "Oh, c’est lui ! Vous aimez la musique, n’est-ce pas ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "Yes, I am."
+        feedback: "Am répondrait à aren’t you? Grace a dit don’t you? : « Yes, I do. »"
+      - text: "Yes, I do."
+        correct: true
+        feedback: "Don’t you? : do revient dans la réponse."
+      - text: "Yes, it is."
+        feedback: "It is répondrait à isn’t it? Grace a dit don’t you? : « Yes, I do. »"

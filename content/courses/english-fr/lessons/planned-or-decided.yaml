@@ -1,0 +1,62 @@
+schema: 1
+id: planned-or-decided
+title: "Déjà prévu, ou décidé à l’instant ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: before-or-now
+    type: explanation
+    text: "Be going to, pour ce qui est déjà décidé : I’m going to visit Sarah. Will, pour ce que vous décidez en parlant, ou ce que vous proposez : I’ll help you. Et quand vous voyez la chose arriver : it’s going to rain."
+    examples:
+      - text: "I’m going to stay with a friend."
+        translation: "Je vais loger chez une amie."
+      - text: "That bag looks heavy. I’ll help you."
+        translation: "Ce sac a l’air lourd. Je vais vous aider."
+      - text: "Look at the sky! It’s going to rain."
+        translation: "Regardez le ciel ! Il va pleuvoir."
+
+  - id: someone-knocks
+    type: gap-choice
+    context: "On frappe à la porte. Vous vous levez."
+    before: "Someone’s at the door."
+    after: "."
+    translation: "Il y a quelqu’un à la porte. J’y vais."
+    options:
+      - text: "I go"
+        feedback: "Le français met le présent. Pour une décision prise à l’instant : I’ll go."
+      - text: "I’m going to go"
+        feedback: "Cela voudrait dire que c’était déjà prévu. Vous décidez maintenant : I’ll go."
+      - text: "I’ll go"
+        correct: true
+        feedback: "Vous décidez en parlant : will."
+
+  - id: tickets-bought
+    type: gap-choice
+    before: "I’ve bought the tickets."
+    after: "my sister in Spain."
+    translation: "J’ai acheté les billets. Je vais voir ma sœur en Espagne."
+    options:
+      - text: "I’m going to visit"
+        correct: true
+        feedback: "Les billets sont achetés : tout est déjà décidé."
+      - text: "I’ll visit"
+        feedback: "Will irait si vous décidiez à l’instant. Les billets sont déjà achetés : I’m going to visit."
+      - text: "I visit"
+        feedback: "Visit tout seul parle d’une habitude. Pour un projet : I’m going to visit."
+
+  - id: say-it
+    type: speaking
+    context: "Dans l’escalier, quelqu’un porte trois gros sacs."
+    text: "I’ll help you."
+    translation: "Je vais vous aider."
+    tip: "I’ll se dit presque « aïl »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous sortez avec un ami. Le ciel devient tout noir."
+    text: "It’s going to rain."
+    translation: "Il va pleuvoir."
+    tip: "À l’oral, going to se dit souvent « gonna »."

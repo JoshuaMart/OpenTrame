@@ -1,0 +1,60 @@
+schema: 1
+id: each-other-or-ourselves
+title: "L’un l’autre"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: both-ways
+    type: explanation
+    text: "They love each other : chacun aime l’autre. They love themselves : chacun s’aime soi-même. Le français dit « ils s’aiment » dans les deux cas. Each other reste le même avec we, you et they."
+    examples:
+      - text: "We help each other."
+        translation: "Nous nous aidons."
+      - text: "They’ve known each other for years."
+        translation: "Ils se connaissent depuis des années."
+
+  - id: wedding-in-june
+    type: gap-choice
+    context: "Anna et Paul se marient en juin."
+    before: "Anna and Paul love"
+    after: "."
+    translation: "Anna et Paul s’aiment."
+    options:
+      - text: "themselves"
+        feedback: "Ce serait chacun soi-même. L’un aime l’autre : each other."
+      - text: "each other"
+        correct: true
+        feedback: "Anna aime Paul, et Paul aime Anna."
+      - text: "them"
+        feedback: "Them, ce serait d’autres personnes. L’un l’autre : each other."
+
+  - id: every-sunday
+    type: gap-choice
+    before: "My sister and I talk"
+    after: "every Sunday."
+    translation: "Ma sœur et moi, nous nous parlons tous les dimanches."
+    options:
+      - text: "each other"
+        feedback: "Talk garde son to : talk to each other."
+      - text: "to ourselves"
+        feedback: "Ce serait chacun tout seul, à voix haute. L’un à l’autre : to each other."
+      - text: "to each other"
+        correct: true
+        feedback: "Talk to, puis each other."
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un trouve que vous avez de bons voisins."
+    text: "Yes, we help each other."
+    translation: "Oui, nous nous aidons."
+    tip: "Each other s’enchaîne, comme un seul mot."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous demande si Ben et Sarah se connaissent bien."
+    text: "They’ve known each other for years."
+    translation: "Ils se connaissent depuis des années."
+    tip: "Le ’ve s’entend à peine, mais il compte."

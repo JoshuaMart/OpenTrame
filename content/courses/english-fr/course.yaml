@@ -994,7 +994,8 @@ skills:
     theme: past
     level: B1
     requires: [present-perfect, past-simple]
-    lessons: []
+    lessons: [done-or-did]
+    practice: [more-present-perfect-or-past]
   - id: stative-verbs
     title: Know, want, believe sans -ing
     theme: present
@@ -1009,12 +1010,13 @@ skills:
     lessons: [since-or-for, how-long-ago]
     practice: [more-since-for-ago]
   - id: present-perfect-continuous
-    title: Have been + -ing
+    title: Une action qui dure encore
     theme: past
     level: B1
     requires: [present-perfect, present-continuous]
     cefrj: [63]
-    lessons: []
+    lessons: [been-working]
+    practice: [more-present-perfect-continuous]
   - id: past-perfect
     title: Had + participe passé
     theme: past
@@ -1034,7 +1036,8 @@ skills:
     theme: future
     level: B1
     requires: [going-to, will]
-    lessons: []
+    lessons: [planned-or-decided]
+    practice: [more-going-to-or-will]
   - id: time-clauses
     title: When et as soon as pour le futur
     theme: future
@@ -1055,14 +1058,16 @@ skills:
     level: B1
     requires: [have-to]
     cefrj: [135]
-    lessons: []
+    lessons: [must-and-mustnt]
+    practice: [more-must]
   - id: might-may
     title: Might et may
     theme: modals
     level: B1
     requires: [can]
     cefrj: [129, 132]
-    lessons: []
+    lessons: [might-and-may]
+    practice: [more-might-may]
   - id: present-deduction
     title: Must be et can’t be
     theme: modals
@@ -1070,33 +1075,37 @@ skills:
     requires: [must, might-may]
     lessons: []
   - id: subject-questions
-    title: Who called? Questions sans do ni did
+    title: Qui fait l’action ?
     theme: questions
     level: B1
     requires: [past-questions]
     cefrj: [237]
-    lessons: []
+    lessons: [who-called]
+    practice: [more-subject-questions]
   - id: tag-questions
-    title: Isn’t it, don’t you
+    title: N’est-ce pas ?
     theme: questions
     level: B1
     requires: [short-answers, past-questions, can]
     cefrj: [193]
-    lessons: []
+    lessons: [isnt-it]
+    practice: [more-tag-questions]
   - id: so-do-i
-    title: So do I, neither do I
+    title: Moi aussi, moi non plus
     theme: questions
     level: B1
     requires: [short-answers]
     cefrj: [232, 233]
-    lessons: []
+    lessons: [me-too-me-neither]
+    practice: [more-so-do-i]
   - id: indirect-questions
     title: Questions indirectes
     theme: questions
     level: B1
     requires: [question-words]
     cefrj: [202, 203]
-    lessons: []
+    lessons: [do-you-know-where]
+    practice: [more-indirect-questions]
   - id: few-little
     title: Few, a few, little, a little
     theme: nouns
@@ -1105,19 +1114,28 @@ skills:
     cefrj: [19, 20]
     lessons: []
   - id: reflexive-pronouns
-    title: Myself, yourself
+    title: Moi-même, tout seul
     theme: pronouns
     level: B1
     requires: [object-pronouns]
     cefrj: [23]
-    lessons: []
+    lessons: [by-yourself]
+    practice: [more-reflexive-pronouns]
   - id: each-other
-    title: Each other
+    title: L’un l’autre, ou soi-même
     theme: pronouns
     level: B1
     requires: [reflexive-pronouns]
     cefrj: [27]
-    lessons: []
+    lessons: [each-other-or-ourselves]
+    practice: [more-each-other]
+  - id: both-either-neither
+    title: Les deux, ou aucun des deux
+    theme: pronouns
+    level: B1
+    requires: [object-pronouns]
+    lessons: [both-or-neither]
+    practice: [more-both-either-neither]
   - id: still-already-yet
     title: Still, already, yet
     theme: adverbs
@@ -1171,12 +1189,13 @@ skills:
     requires: [comparatives]
     lessons: []
   - id: stronger-comparatives
-    title: Much better, a bit older
+    title: Beaucoup plus, un peu plus
     theme: comparison
     level: B1
     requires: [comparatives]
     cefrj: [51]
-    lessons: []
+    lessons: [much-better]
+    practice: [more-stronger-comparatives]
   - id: for-during-while
     title: For, during, while
     theme: prepositions
@@ -1184,11 +1203,12 @@ skills:
     requires: [time-prepositions, past-continuous]
     lessons: []
   - id: dependent-prepositions
-    title: Verbe ou adjectif + préposition
+    title: Le petit mot après un adjectif ou un verbe
     theme: prepositions
     level: B1
     requires: [place-prepositions]
-    lessons: []
+    lessons: [good-at-it]
+    practice: [more-dependent-prepositions]
   - id: to-or-ing
     title: To ou -ing après un verbe
     theme: patterns
@@ -1197,12 +1217,13 @@ skills:
     cefrj: [101, 112]
     lessons: []
   - id: preposition-ing
-    title: Without speaking, préposition + -ing
+    title: Un verbe après un petit mot
     theme: patterns
     level: B1
     requires: [like-ing]
     cefrj: [110]
-    lessons: []
+    lessons: [without-asking]
+    practice: [more-preposition-ing]
   - id: want-someone-to
     title: Vouloir ou demander que quelqu’un fasse
     theme: patterns
@@ -1286,6 +1307,69 @@ skills:
     requires: [was-were, irregular-verbs]
     cefrj: [73, 76]
     lessons: []
+  - id: words-job-hunting
+    title: Chercher un emploi
+    theme: words
+    level: B1
+    lessons: [apply-and-interview]
+  - id: words-success
+    title: Réussir
+    theme: words
+    level: B1
+    lessons: [achieve-and-succeed]
+  - id: words-company
+    title: Dans l’entreprise
+    theme: words
+    level: B1
+    lessons: [organise-and-attend]
+  - id: career
+    title: Parler de son parcours
+    theme: situations
+    level: B1
+    requires: [words-job-hunting, present-perfect-or-past, words-success, present-perfect-continuous, dependent-prepositions, words-company, preposition-ing]
+    lessons: [job-advert, how-they-started, ben-asks-why, the-interview, interview-aloud]
+  - id: words-departure
+    title: Avant le départ
+    theme: words
+    level: B1
+    lessons: [abroad-and-back]
+  - id: words-transport
+    title: Se déplacer
+    theme: words
+    level: B1
+    lessons: [jams-and-ferries]
+  - id: words-choosing
+    title: Comparer, choisir
+    theme: words
+    level: B1
+    lessons: [pros-and-cons]
+  - id: travel-information
+    title: Organiser un voyage, se renseigner
+    theme: situations
+    level: B1
+    requires: [words-departure, indirect-questions, must, words-transport, might-may, going-to-or-will, words-choosing, stronger-comparatives]
+    lessons: [no-trains-today, eleven-at-the-station, at-the-information-desk, change-the-plan, london-aloud]
+  - id: words-relationships
+    title: Les relations
+    theme: words
+    level: B1
+    lessons: [friends-and-strangers]
+  - id: words-character
+    title: Le caractère
+    theme: words
+    level: B1
+    lessons: [kind-or-selfish]
+  - id: words-talking
+    title: Parler ensemble
+    theme: words
+    level: B1
+    lessons: [chat-and-argue]
+  - id: get-to-know
+    title: Faire connaissance, trouver des points communs
+    theme: situations
+    level: B1
+    requires: [words-relationships, so-do-i, tag-questions, words-character, subject-questions, reflexive-pronouns, each-other, words-talking, both-either-neither]
+    lessons: [note-in-the-hall, grace-wants-to-know, boxes-on-the-stairs, dinner-for-three, neighbours-aloud]
 
   # B2
   - id: past-perfect-continuous

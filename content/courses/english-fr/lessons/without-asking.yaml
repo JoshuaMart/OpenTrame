@@ -1,0 +1,59 @@
+schema: 1
+id: without-asking
+title: "Un verbe après in, without ou before"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: ing-after-a-small-word
+    type: explanation
+    text: "Après un petit mot comme in, at, without ou before, le verbe prend -ing : without asking, « sans demander ». Le français met l’infinitif, l’anglais met -ing."
+    examples:
+      - text: "He left without paying."
+        translation: "Il est parti sans payer."
+      - text: "Call me before leaving."
+        translation: "Appelez-moi avant de partir."
+
+  - id: no-breakfast
+    type: gap-choice
+    before: "She went to work without"
+    after: "."
+    translation: "Elle est allée au travail sans manger."
+    options:
+      - text: "to eat"
+        feedback: "Après without, pas de to, mais -ing : without eating."
+      - text: "eating"
+        correct: true
+        feedback: "Après without, le verbe prend -ing."
+      - text: "eat"
+        feedback: "Il manque -ing après without : eating."
+
+  - id: nice-to-clients
+    type: gap-choice
+    before: "He’s good at"
+    after: "to clients."
+    translation: "Il sait bien parler aux clients."
+    options:
+      - text: "talk"
+        feedback: "Après at, le verbe prend -ing : good at talking."
+      - text: "to talk"
+        feedback: "Après at, pas de to, mais -ing : good at talking."
+      - text: "talking"
+        correct: true
+        feedback: "Après at, comme après tout petit mot de ce genre : -ing."
+
+  - id: say-it
+    type: speaking
+    context: "Vous arrivez en retard, et une collègue vous attend depuis un moment."
+    text: "Thank you for waiting."
+    translation: "Merci d’avoir attendu."
+    tip: "Waiting a deux syllabes, et le g final ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Ben cherche Sarah, mais elle a quitté le bureau il y a dix minutes, très vite."
+    text: "She left without saying goodbye."
+    translation: "Elle est partie sans dire au revoir."
+    tip: "La voix appuie sur la fin de without."

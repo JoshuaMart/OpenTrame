@@ -1,0 +1,90 @@
+schema: 1
+id: note-in-the-hall
+title: "Lire le mot du nouveau voisin"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: moving-in
+    type: explanation
+    text: "Move in, c’est emménager. Et sur un petit mot, le sujet disparaît souvent : Sorry about the noise! pour « je suis désolé pour le bruit »."
+    examples:
+      - text: "I’m moving in on Saturday."
+        translation: "J’emménage samedi."
+
+  - id: hello-from-flat-five
+    type: reading
+    context: "Jeudi soir. Dans l’entrée de votre immeuble, quelqu’un a collé une feuille sur le mur."
+    form: sign
+    title:
+      text: "HELLO, NEIGHBOURS!"
+      translation: "BONJOUR, CHERS VOISINS !"
+    lines:
+      - text: "I’m Daniel, and I’m moving into flat five on Saturday."
+        translation: "Je m’appelle Daniel, et j’emménage samedi dans l’appartement 5."
+      - text: "Sorry about the noise! I’m doing it all by myself."
+        translation: "Désolé pour le bruit ! Je fais tout, tout seul."
+      - text: "I play the guitar, but never after nine."
+        translation: "Je joue de la guitare, mais jamais après neuf heures du soir."
+      - text: "I don’t know anybody in the building yet."
+        translation: "Je ne connais encore personne dans l’immeuble."
+      - text: "So please knock on my door and say hello!"
+        translation: "Alors frappez à ma porte et venez me dire bonjour !"
+    questions:
+      - question: "Qui aide Daniel à emménager ?"
+        line: 2
+        options:
+          - text: "Ses amis"
+            feedback: "Daniel ne parle pas d’amis. Cherchez by myself."
+          - text: "Personne"
+            correct: true
+            feedback: "By myself : il fait tout sans aide."
+          - text: "Ses voisins"
+            feedback: "Il leur écrit, mais ne leur demande pas cela. Cherchez by myself."
+      - question: "Que demande-t-il à ses voisins ?"
+        line: 5
+        options:
+          - text: "De venir le voir"
+            correct: true
+            feedback: "Knock on my door and say hello."
+          - text: "De ne pas faire de bruit"
+            feedback: "Le bruit, c’est lui. Cherchez please."
+          - text: "De porter ses meubles"
+            feedback: "Il ne demande pas d’aide. Cherchez please."
+
+  - id: graces-plan
+    type: reading
+    context: "Votre téléphone sonne. C’est Grace, et elle a déjà un plan."
+    form: message
+    from: "Grace"
+    lines:
+      - text: "You’ve seen the note in the hall, haven’t you?"
+        translation: "Vous avez vu le mot dans l’entrée, n’est-ce pas ?"
+      - text: "By himself! Poor man. We have to help him."
+        translation: "Tout seul ! Le pauvre. Il faut l’aider."
+      - text: "Liam is working on Saturday, but I’m free all day."
+        translation: "Liam travaille samedi, mais je suis libre toute la journée."
+      - text: "I’ll make sandwiches. Can you carry a few boxes?"
+        translation: "Je ferai des sandwichs. Pouvez-vous porter quelques cartons ?"
+    questions:
+      - question: "Pourquoi Liam ne viendra-t-il pas samedi ?"
+        line: 3
+        options:
+          - text: "Il est malade"
+            feedback: "Grace ne parle pas de santé. Cherchez Liam."
+          - text: "Il est en voyage"
+            feedback: "Grace ne parle pas de voyage. Cherchez Liam."
+          - text: "Il travaille"
+            correct: true
+            feedback: "Liam is working on Saturday."
+      - question: "Que vous demande Grace ?"
+        line: 4
+        options:
+          - text: "De faire des sandwichs"
+            feedback: "Regardez qui s’en occupe. Cherchez can you."
+          - text: "De porter des cartons"
+            correct: true
+            feedback: "Can you carry a few boxes?"
+          - text: "De prêter votre voiture"
+            feedback: "Grace ne parle pas de voiture. Cherchez can you."

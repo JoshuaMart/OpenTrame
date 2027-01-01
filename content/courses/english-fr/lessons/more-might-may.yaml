@@ -1,0 +1,63 @@
+schema: 1
+id: more-might-may
+title: "Might et may"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: keys-at-work
+    type: gap-choice
+    before: "My keys"
+    after: "at the office."
+    translation: "Mes clés sont peut-être au bureau."
+    options:
+      - text: "might are"
+        feedback: "Après might, be reste be : might be."
+      - text: "might be"
+        correct: true
+        feedback: "Might, puis be."
+      - text: "maybe"
+        feedback: "Maybe, en un mot, n’est pas un verbe. Ici, il en faut un : might be."
+
+  - id: sunday-opening
+    type: gap-choice
+    before: "The shop"
+    after: "open on Sundays."
+    translation: "Le magasin n’est peut-être pas ouvert le dimanche."
+    options:
+      - text: "doesn’t may be"
+        feedback: "May se passe de do : may not be."
+      - text: "may not is"
+        feedback: "Après may not, be reste be : may not be."
+      - text: "may not be"
+        correct: true
+        feedback: "May, not, puis be."
+
+  - id: change-of-job
+    type: gap-choice
+    before: "She"
+    after: "jobs next year."
+    translation: "Elle va peut-être changer de travail l’année prochaine."
+    options:
+      - text: "might change"
+        correct: true
+        feedback: "Might, puis le verbe tout simple."
+      - text: "mights change"
+        feedback: "Might ne prend jamais de -s : she might change."
+      - text: "must change"
+        feedback: "Must, c’est une obligation. Ici, c’est seulement possible : might change."
+
+  - id: no-answer-at-the-door
+    type: gap-choice
+    before: "Nobody’s answering. They"
+    after: "in the garden."
+    translation: "Personne ne répond. Ils sont peut-être dans le jardin."
+    options:
+      - text: "may to be"
+        feedback: "May se passe de to : may be."
+      - text: "may be"
+        correct: true
+        feedback: "En deux mots, c’est may et le verbe be."
+      - text: "may are"
+        feedback: "Après may, be reste be : may be."

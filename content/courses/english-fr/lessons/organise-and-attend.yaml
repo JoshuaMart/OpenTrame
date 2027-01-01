@@ -1,0 +1,114 @@
+schema: 1
+id: organise-and-attend
+title: "Dans l’entreprise"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: office-life
+    type: words
+    text: "Ce qui remplit une semaine de bureau."
+    words:
+      - text: "organise"
+        translation: "organiser"
+        note: "Aux États-Unis, avec un z : organize."
+      - text: "deal with"
+        translation: "s’occuper de"
+        note: "Pour un problème, un client ou un dossier."
+      - text: "attend"
+        translation: "assister à"
+        note: "Faux ami : attendre, c’est wait. Sans préposition : attend a meeting."
+      - text: "employee"
+        translation: "le salarié"
+        note: "Employer, c’est celui qui embauche."
+      - text: "produce"
+        translation: "produire"
+      - text: "product"
+        translation: "le produit"
+      - text: "industry"
+        translation: "l’industrie"
+      - text: "presentation"
+        translation: "la présentation"
+        note: "Faire une présentation : give a presentation."
+
+  - id: monday-meeting
+    type: gap-choice
+    before: "I"
+    after: "a meeting every Monday."
+    translation: "J’assiste à une réunion tous les lundis."
+    options:
+      - text: "assist"
+        feedback: "Assist, c’est aider. Être présent à une réunion : attend."
+      - text: "wait"
+        feedback: "Wait, c’est attendre. Assister à : attend."
+      - text: "attend"
+        correct: true
+        feedback: "Être présent, sans préposition : attend a meeting."
+
+  - id: angry-client
+    type: gap-choice
+    before: "Can you"
+    after: "this client?"
+    translation: "Pouvez-vous vous occuper de ce client ?"
+    options:
+      - text: "deal with"
+        correct: true
+        feedback: "S’occuper de : deal with."
+      - text: "deal"
+        feedback: "Il manque with : deal with this client."
+      - text: "produce"
+        feedback: "Produce, c’est produire. S’occuper de : deal with."
+
+  - id: this-week-at-work
+    type: reading
+    context: "Dans le couloir du bureau, une feuille est affichée."
+    form: sign
+    title:
+      text: "THIS WEEK"
+      translation: "CETTE SEMAINE"
+    lines:
+      - text: "Tuesday: we’re organising a lunch for Sarah."
+        translation: "Mardi : nous organisons un déjeuner pour Sarah."
+      - text: "Wednesday: Ben is giving a presentation on our new product."
+        translation: "Mercredi : Ben présente notre nouveau produit."
+      - text: "Friday: everybody has to attend the meeting at ten."
+        translation: "Vendredi : tout le monde doit assister à la réunion de dix heures."
+      - text: "Any problems? Contact Helen."
+        translation: "Un problème ? Contactez Helen."
+    questions:
+      - question: "Que fait Ben mercredi ?"
+        line: 2
+        options:
+          - text: "Il organise un déjeuner"
+            feedback: "Le déjeuner, c’est un autre jour. Cherchez Wednesday."
+          - text: "Il présente un produit"
+            correct: true
+            feedback: "Ben is giving a presentation on our new product."
+          - text: "Il rencontre un client"
+            feedback: "L’affiche ne parle pas de client. Cherchez Wednesday."
+      - question: "À quoi tout le monde doit-il assister ?"
+        line: 3
+        options:
+          - text: "À la réunion de vendredi"
+            correct: true
+            feedback: "Everybody has to attend the meeting."
+          - text: "Au déjeuner de Sarah"
+            feedback: "Rien ne dit que c’est obligatoire. Cherchez has to."
+          - text: "À la présentation de Ben"
+            feedback: "Rien ne dit que c’est obligatoire. Cherchez has to."
+
+  - id: say-it
+    type: speaking
+    context: "Un client voudrait vous voir vendredi à dix heures."
+    text: "I have to attend a meeting."
+    translation: "Je dois assister à une réunion."
+    tip: "Attend a s’enchaîne : le d glisse vers le a."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "L’imprimante du bureau ne marche plus. Vous rassurez tout le monde."
+    text: "I’ll deal with it."
+    translation: "Je m’en occupe."
+    tip: "Deal with it se dit presque comme un seul mot."

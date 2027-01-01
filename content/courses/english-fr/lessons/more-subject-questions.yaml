@@ -1,0 +1,63 @@
+schema: 1
+id: more-subject-questions
+title: "Qui fait l’action ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: new-pictures
+    type: gap-choice
+    before: "Who"
+    after: "these photos?"
+    translation: "Qui a pris ces photos ?"
+    options:
+      - text: "took"
+        correct: true
+        feedback: "Who fait l’action : who, puis le prétérit."
+      - text: "did take"
+        feedback: "Who fait l’action, donc pas de did : who took."
+      - text: "take"
+        feedback: "Take est au présent. Les photos sont déjà prises : who took."
+
+  - id: strange-noise
+    type: gap-choice
+    before: "What"
+    after: "that noise?"
+    translation: "Qu’est-ce qui fait ce bruit ?"
+    options:
+      - text: "does make"
+        feedback: "What fait l’action, donc pas de does : what makes."
+      - text: "make"
+        feedback: "What est un singulier : il faut un -s, what makes."
+      - text: "makes"
+        correct: true
+        feedback: "What fait l’action, et le verbe prend -s."
+
+  - id: present-for-her
+    type: gap-choice
+    before: "What"
+    after: "for her birthday?"
+    translation: "Qu’avez-vous acheté pour son anniversaire ?"
+    options:
+      - text: "bought you"
+        feedback: "C’est vous qui faites l’action : did vient avant you, what did you buy."
+      - text: "did you buy"
+        correct: true
+        feedback: "C’est vous qui faites l’action : did revient."
+      - text: "you bought"
+        feedback: "Il manque did, puisque l’action, c’est vous : what did you buy."
+
+  - id: how-many-guests
+    type: gap-choice
+    before: "How many people"
+    after: "to the party?"
+    translation: "Combien de personnes sont venues à la fête ?"
+    options:
+      - text: "did come"
+        feedback: "Ces personnes font l’action, donc pas de did : how many people came."
+      - text: "did they come"
+        feedback: "How many people est déjà le sujet, they et did sont de trop : came."
+      - text: "came"
+        correct: true
+        feedback: "How many people fait l’action : le prétérit suffit."

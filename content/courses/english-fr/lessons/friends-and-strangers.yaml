@@ -1,0 +1,78 @@
+schema: 1
+id: friends-and-strangers
+title: "Les relations"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: people-around-you
+    type: words
+    text: "Pour parler des gens, de l’inconnu croisé dans la rue à l’ami de toujours."
+    words:
+      - text: "relationship"
+        translation: "la relation"
+        note: "Avec quelqu’un : a relationship with."
+      - text: "friendship"
+        translation: "l’amitié"
+      - text: "get on"
+        translation: "s’entendre"
+        note: "S’entendre bien avec : get on well with. Aux États-Unis : get along."
+      - text: "trust"
+        translation: "faire confiance à"
+        note: "Sans préposition : I trust you."
+      - text: "introduce"
+        translation: "présenter (quelqu’un)"
+        note: "Faux ami : introduire une clé, c’est put in."
+      - text: "stranger"
+        translation: "l’inconnu"
+        note: "Faux ami : une personne étrangère, c’est foreigner."
+      - text: "neighbourhood"
+        translation: "le quartier"
+        note: "Aux États-Unis : neighborhood."
+      - text: "belong"
+        translation: "appartenir"
+        note: "Devant une personne, avec to : it belongs to me."
+
+  - id: my-sister-and-me
+    type: gap-choice
+    before: "I"
+    after: "well with my sister."
+    translation: "Je m’entends bien avec ma sœur."
+    options:
+      - text: "hear"
+        feedback: "Hear, c’est entendre un bruit. S’entendre avec quelqu’un : get on with."
+      - text: "get on"
+        correct: true
+        feedback: "Get on well with, pour une bonne relation."
+      - text: "trust"
+        feedback: "Trust, c’est faire confiance à. S’entendre : get on."
+
+  - id: whose-bike
+    type: gap-choice
+    before: "Does this bike"
+    after: "you?"
+    translation: "Ce vélo vous appartient-il ?"
+    options:
+      - text: "belong"
+        feedback: "Devant la personne, belong prend to : belong to you."
+      - text: "trust"
+        feedback: "Trust, c’est faire confiance à. Appartenir à : belong to."
+      - text: "belong to"
+        correct: true
+        feedback: "Belong, puis to et la personne."
+
+  - id: say-it
+    type: speaking
+    context: "Vous êtes avec deux amis qui ne se connaissent pas."
+    text: "Let me introduce you."
+    translation: "Je vais vous présenter."
+    tip: "La voix appuie sur la fin de introduce."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie vous demande comment cela se passe avec vos voisins."
+    text: "We get on very well."
+    translation: "Nous nous entendons très bien."
+    tip: "Get on s’enchaîne : le t glisse vers on."

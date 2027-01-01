@@ -1,0 +1,115 @@
+schema: 1
+id: kind-or-selfish
+title: "Le caractère"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-they-are-like
+    type: words
+    text: "Pour dire comment est quelqu’un, avec ses qualités et ses défauts."
+    words:
+      - text: "generous"
+        translation: "généreux"
+      - text: "honest"
+        translation: "honnête"
+        note: "Le h ne s’entend pas : an honest man."
+      - text: "selfish"
+        translation: "égoïste"
+        note: "Dans self, il y a « soi-même »."
+      - text: "sensible"
+        translation: "raisonnable"
+        note: "Faux ami : « sensible » se dit sensitive."
+      - text: "cheerful"
+        translation: "joyeux"
+        note: "Cheer, puis -ful."
+      - text: "strict"
+        translation: "strict"
+      - text: "jealous"
+        translation: "jaloux"
+        note: "Jaloux de : jealous of."
+      - text: "bossy"
+        translation: "qui commande tout le monde"
+        note: "De boss, le chef."
+
+  - id: no-coat-in-winter
+    type: gap-choice
+    before: "Be"
+    after: "! Take a coat."
+    translation: "Soyez raisonnable ! Prenez un manteau."
+    options:
+      - text: "sensitive"
+        feedback: "Sensitive, c’est « sensible ». Raisonnable : sensible."
+      - text: "sensible"
+        correct: true
+        feedback: "Faux ami : sensible, c’est « raisonnable »."
+      - text: "cheerful"
+        feedback: "Cheerful, c’est « joyeux ». Raisonnable : sensible."
+
+  - id: my-big-brother
+    type: gap-choice
+    before: "My brother is a bit"
+    after: "."
+    translation: "Mon frère commande un peu tout le monde."
+    options:
+      - text: "boss"
+        feedback: "Boss, c’est le chef. Pour le caractère : bossy."
+      - text: "selfish"
+        feedback: "Selfish, c’est « égoïste ». Qui commande tout le monde : bossy."
+      - text: "bossy"
+        correct: true
+        feedback: "Boss, avec un y : il commande tout le monde."
+
+  - id: room-to-rent
+    type: reading
+    context: "Dans un café, une petite annonce est collée au mur."
+    form: sign
+    title:
+      text: "ROOM TO RENT"
+      translation: "CHAMBRE À LOUER"
+    lines:
+      - text: "We’re three cheerful students, and we have a spare room."
+        translation: "Nous sommes trois étudiants joyeux, et nous avons une chambre libre."
+      - text: "We’re looking for somebody honest and sensible."
+        translation: "Nous cherchons quelqu’un d’honnête et de raisonnable."
+      - text: "We aren’t strict, but everybody has to clean the kitchen."
+        translation: "Nous ne sommes pas stricts, mais tout le monde doit nettoyer la cuisine."
+      - text: "Do you hate cats? Then this isn’t the flat for you!"
+        translation: "Vous détestez les chats ? Alors, cet appartement n’est pas pour vous !"
+    questions:
+      - question: "Quel genre de personne cherchent-ils ?"
+        line: 2
+        options:
+          - text: "Quelqu’un de sensible"
+            feedback: "Attention au faux ami. Cherchez looking for."
+          - text: "Quelqu’un de raisonnable"
+            correct: true
+            feedback: "Sensible, c’est « raisonnable »."
+          - text: "Quelqu’un de strict"
+            feedback: "Le mot strict parle d’eux, avec une négation. Cherchez looking for."
+      - question: "Que doit faire tout le monde ?"
+        line: 3
+        options:
+          - text: "Nettoyer la cuisine"
+            correct: true
+            feedback: "Everybody has to clean the kitchen."
+          - text: "Nourrir les chats"
+            feedback: "Les chats sont dans l’annonce, mais personne ne parle de les nourrir. Cherchez everybody."
+          - text: "Être étudiant"
+            feedback: "Ce sont eux, les étudiants. Cherchez everybody."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie vous offre son dernier chocolat."
+    text: "That’s very generous of you."
+    translation: "C’est très généreux de votre part."
+    tip: "La voix appuie sur le début de generous."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un vous demande comment est votre professeure."
+    text: "She’s strict, but honest."
+    translation: "Elle est stricte, mais honnête."
+    tip: "Honest commence par un o : le h ne s’entend pas."
