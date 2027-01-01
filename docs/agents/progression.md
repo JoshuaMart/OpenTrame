@@ -232,8 +232,20 @@ Cette mesure sert au tracé de « Progression » pour un cours suivi avec un Elo
 
 ## Évaluation de niveau
 
-**Décidé** (D52) pour le principe, 80 % et l’absence de blocage, **proposé** (P93, P96) pour le reste. Code : `packages/progress/src/assessment.ts`, écran `apps/mobile/src/assessment.tsx` (`#level/<cours>/<niveau>`). Seuils et raisons dans `PLAN.md`, à la racine. À ne pas confondre avec l’[évaluation de départ](#evaluation-de-depart), appelée « Test rapide ».
+**Décidé** (D52) pour le principe, 80 % et l’absence de blocage, **proposé** (P93, P96) pour le reste. Code : `packages/progress/src/assessment.ts`, écran `apps/mobile/src/assessment.tsx` (`#level/<cours>/<niveau>`). À ne pas confondre avec l’[évaluation de départ](#evaluation-de-depart), appelée « Test rapide ».
 
+| Partie | Questions | Minimum (D53) |
+|---|---|---|
+| Grammaire | 14 | 10 |
+| Mots | 14 | 10 |
+| Comprendre : écoute et lecture | 12 | 8 |
+| **Total** | **40** | **32, soit 80 %** |
+
+- **Résultat :** de 28 à 31, ou une partie sous son minimum, c’est « Presque ». Moins de 28, « Pas encore ». On peut toujours continuer quand même.
+- **Pourquoi 40 questions :** avec 10, quelqu’un qui sait répondre à 60 % passerait 17 fois sur 100. Avec 40, moins d’une fois.
+- **Pourquoi un minimum par partie :** sans lui, une bonne grammaire cacherait un manque de mots. Avec ces minimums, celui qui sait 80 % des réponses passe environ 54 fois sur 100, celui qui en sait 90 %, 97 fois. C’est un calcul, avec des questions de même difficulté.
+- **À vérifier avec de vrais élèves :** le seuil de 80 %, et la durée, environ 20 minutes.
+- **Pas d’évaluation B1 pour l’instant :** elle mènerait à un niveau B2 vide.
 - **Les questions ne sont dans aucune leçon**, voir [Questions d’évaluation](./format-cours#questions-d-evaluation). Un cours sans fichier de questions n’a pas d’évaluation.
 - **Tirage** (`drawAssessment`) : d’abord les questions jamais posées, puis les plus anciennes. Dans une partie, chaque type d’exercice a la même part, et une notion ne revient que si les autres sont passées.
 - **Un essai n’est pas enregistré à part.** Sa première réponse porte le tirage (`drawn`), et `assessmentRuns` retrouve les essais dans les réponses. On le reprend le jour même ou le lendemain. Ensuite, c’est un nouvel essai.

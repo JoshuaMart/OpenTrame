@@ -73,7 +73,7 @@ Dix-sept thèmes : nombres, famille, heure et jours, verbes courants, travail, m
 2. On répond à une question par mot, dans les deux sens. Certains mots s’entendent sans s’afficher.
 3. Un mot raté est expliqué, puis revient à la fin.
 
-Les mots reviennent ensuite en révision, [chacun à son rythme](./progression#quand-une-notion-est-elle-acquise) : seuls ceux qui sont à revoir sont demandés. **Ce n’est qu’un début :** le cours couvre environ 79 % des mots d’un examen A2, et 57 % de ceux d’un examen B1. Le détail est dans `PLAN.md`, à la racine du projet.
+Les mots reviennent ensuite en révision, [chacun à son rythme](./progression#quand-une-notion-est-elle-acquise) : seuls ceux qui sont à revoir sont demandés. **Ce n’est qu’un début :** le cours couvre environ 79 % des mots d’un examen A2, et 57 % de ceux d’un examen B1. Le détail est dans la [recherche sur les cours d’anglais](../agents/recherche-anglais#les-mots-couverts).
 
 ## La parole
 

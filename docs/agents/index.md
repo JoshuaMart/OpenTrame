@@ -40,7 +40,7 @@ Une information a une seule place. Les autres pages font un lien.
 | Test de niveau et lacunes en anglais (proposé) | [Niveau et lacunes](./niveau-et-lacunes) |
 | Creux des cours, par utilité, et exercice de parole | [Audit des cours](./audit-cours) |
 | Comment les vrais cours d’anglais sont construits, nouvel ordre proposé | [Recherche anglais](./recherche-anglais) |
-| Les mots d’anglais ajoutés depuis le 1er janvier 2027, seuils de l’évaluation entre les niveaux, et niveau B1 | `PLAN.md`, à la racine |
+| Part des mots des examens A2 et B1 couverte par le cours, et sources du niveau B1 | [Recherche anglais](./recherche-anglais#les-mots-couverts) |
 | Où ajouter de la conversation, avec ou sans IA (proposé) | [Conversation](./conversation) |
 | Notation, exercices, banque de problèmes, moteur | [Échecs](./echecs) |
 | Pourquoi 0 à 800 et des problèmes adaptés | [Recherche échecs](./recherche-echecs) |
