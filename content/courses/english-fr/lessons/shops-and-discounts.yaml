@@ -1,0 +1,115 @@
+schema: 1
+id: shops-and-discounts
+title: "Au magasin"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-the-shops
+    type: words
+    text: "Pour acheter au bon prix, ou ne rien acheter du tout."
+    words:
+      - text: "shopping"
+        translation: "les courses"
+        note: "Go shopping, c’est aussi faire les boutiques."
+      - text: "shop assistant"
+        translation: "le vendeur"
+      - text: "discount"
+        translation: "la remise"
+      - text: "department store"
+        translation: "le grand magasin"
+        note: "Plusieurs rayons, souvent sur plusieurs étages."
+      - text: "purse"
+        translation: "le porte-monnaie"
+        note: "Aux États-Unis, c’est un sac à main."
+      - text: "try on"
+        translation: "essayer (un vêtement)"
+        note: "Essayez-le : try it on."
+      - text: "for sale"
+        translation: "à vendre"
+        note: "En solde : in the sale. Aux États-Unis : on sale."
+      - text: "cheque"
+        translation: "le chèque"
+        note: "Aux États-Unis : check."
+
+  - id: house-for-sale
+    type: gap-choice
+    before: "This house is"
+    after: "."
+    translation: "Cette maison est à vendre."
+    options:
+      - text: "for sale"
+        correct: true
+        feedback: "Ce qu’on lit sur la pancarte."
+      - text: "in the sale"
+        feedback: "In the sale, c’est « en solde ». À vendre : for sale."
+      - text: "to sell"
+        feedback: "C’est du mot à mot. À vendre : for sale."
+
+  - id: this-jacket
+    type: gap-choice
+    before: "Can I"
+    after: "this jacket?"
+    translation: "Puis-je essayer cette veste ?"
+    options:
+      - text: "prove"
+        feedback: "Prove, c’est prouver. Essayer un vêtement : try on."
+      - text: "wear"
+        feedback: "Wear, c’est porter. Essayer un vêtement : try on."
+      - text: "try on"
+        correct: true
+        feedback: "Essayer un vêtement, devant un miroir."
+
+  - id: department-store
+    type: reading
+    context: "Vous avez froid, et il vous manque un pull. Sur la porte d’un grand magasin, une affiche."
+    form: sign
+    title:
+      text: "TODAY AT BAXTER’S"
+      translation: "AUJOURD’HUI CHEZ BAXTER"
+    lines:
+      - text: "A £10 discount on all coats"
+        translation: "Une remise de 10 £ sur tous les manteaux"
+      - text: "Our shop assistants speak French and Spanish."
+        translation: "Nos vendeurs parlent français et espagnol."
+      - text: "You can try on dresses on the first floor."
+        translation: "Vous pouvez essayer les robes au premier étage."
+      - text: "Sorry, we don’t take cheques."
+        translation: "Désolés, nous ne prenons pas les chèques."
+    questions:
+      - question: "Qu’est-ce qui est moins cher aujourd’hui ?"
+        line: 1
+        options:
+          - text: "Les robes"
+            feedback: "On peut les essayer, c’est tout. Cherchez discount."
+          - text: "Les manteaux"
+            correct: true
+            feedback: "A discount on all coats."
+          - text: "Les chaussures"
+            feedback: "Il n’y a pas de shoes sur l’affiche. Cherchez discount."
+      - question: "Quel moyen de paiement le magasin refuse-t-il ?"
+        line: 4
+        options:
+          - text: "Le chèque"
+            correct: true
+            feedback: "We don’t take cheques."
+          - text: "La carte"
+            feedback: "L’affiche n’en dit rien. Cherchez don’t."
+          - text: "Les espèces"
+            feedback: "L’affiche n’en dit rien. Cherchez don’t."
+
+  - id: say-it
+    type: speaking
+    context: "Le pull a un petit trou."
+    text: "Is there a discount?"
+    translation: "Y a-t-il une remise ?"
+    tip: "La voix appuie sur le début de discount."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande ce que vous faites samedi."
+    text: "I’m going shopping."
+    translation: "Je vais faire des courses."
+    tip: "Shopping commence par le son « ch »."

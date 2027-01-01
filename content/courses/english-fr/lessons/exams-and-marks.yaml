@@ -1,0 +1,115 @@
+schema: 1
+id: exams-and-marks
+title: "Les études"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: school-words
+    type: words
+    text: "Pour parler de l’école, et de ce qu’on y apprend."
+    words:
+      - text: "exam"
+        translation: "l’examen"
+        note: "Le passer : take an exam. Le réussir : pass an exam."
+      - text: "subject"
+        translation: "la matière"
+        note: "Se dit aussi de l’objet d’un courriel."
+      - text: "mark"
+        translation: "la note"
+        note: "Aux États-Unis : grade."
+      - text: "history"
+        translation: "l’histoire (la matière)"
+        note: "Une histoire que l’on raconte, c’est story."
+      - text: "science"
+        translation: "les sciences"
+      - text: "maths"
+        translation: "les maths"
+        note: "Aux États-Unis : math, sans -s."
+      - text: "textbook"
+        translation: "le manuel"
+      - text: "fail"
+        translation: "échouer"
+        note: "Le contraire de pass."
+
+  - id: all-her-exams
+    type: gap-choice
+    before: "She"
+    after: "all her exams."
+    translation: "Elle a réussi tous ses examens."
+    options:
+      - text: "passed"
+        correct: true
+        feedback: "Un faux ami : pass, c’est réussir."
+      - text: "took"
+        feedback: "Took, c’est « a passé », sans dire le résultat. Réussir : passed."
+      - text: "failed"
+        feedback: "Failed, c’est « a raté ». Réussir : passed."
+
+  - id: favourite-subject
+    type: gap-choice
+    before: "My favourite"
+    after: "is history."
+    translation: "Ma matière préférée est l’histoire."
+    options:
+      - text: "matter"
+        feedback: "Matter, c’est une affaire, un problème. À l’école : subject."
+      - text: "story"
+        feedback: "Story, c’est une histoire que l’on raconte. La matière : subject."
+      - text: "subject"
+        correct: true
+        feedback: "Tout ce que l’on étudie : l’histoire, les maths, l’anglais."
+
+  - id: exams-soon
+    type: reading
+    context: "Vous attendez Liam à l’arrêt de bus. Derrière vous, une affiche."
+    form: sign
+    title:
+      text: "EXAMS SOON?"
+      translation: "BIENTÔT DES EXAMENS ?"
+    lines:
+      - text: "Three exams in one week? We can help you."
+        translation: "Trois examens en une semaine ? Nous pouvons vous aider."
+      - text: "History, science and maths: one-hour lessons"
+        translation: "Histoire, sciences et maths : des leçons d’une heure"
+      - text: "Bring your textbook and a pen."
+        translation: "Apportez votre manuel et un stylo."
+      - text: "Bad marks? Don’t be sad!"
+        translation: "De mauvaises notes ? Ne soyez pas triste !"
+    questions:
+      - question: "Combien de temps dure une leçon ?"
+        line: 2
+        options:
+          - text: "Trois heures"
+            feedback: "Three, c’est le nombre d’examens. Cherchez lessons."
+          - text: "Une heure"
+            correct: true
+            feedback: "One-hour lessons."
+          - text: "Une semaine"
+            feedback: "One week, c’est pour les examens. Cherchez lessons."
+      - question: "Que faut-il apporter ?"
+        line: 3
+        options:
+          - text: "Son manuel et un stylo"
+            correct: true
+            feedback: "Your textbook and a pen."
+          - text: "Ses dernières notes"
+            feedback: "Marks est sur une autre ligne. Cherchez bring."
+          - text: "Un dictionnaire"
+            feedback: "Il n’y a pas de dictionary ici. Cherchez bring."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande ce que vous aimiez à l’école."
+    text: "I liked science."
+    translation: "J’aimais les sciences."
+    tip: "Le c de science ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous propose de sortir, mais vos livres sont ouverts."
+    text: "I have an exam tomorrow."
+    translation: "J’ai un examen demain."
+    tip: "Le x de exam se dit « gz »."

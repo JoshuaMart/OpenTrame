@@ -1,0 +1,114 @@
+schema: 1
+id: theatres-and-galleries
+title: "La culture"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: going-out-in-town
+    type: words
+    text: "Pour proposer une sortie, même un jour de pluie."
+    words:
+      - text: "theatre"
+        translation: "le théâtre"
+        note: "Aux États-Unis : theater. Pour voir un film : cinema."
+      - text: "gallery"
+        translation: "la galerie"
+      - text: "exhibition"
+        translation: "l’exposition"
+      - text: "painting"
+        translation: "le tableau"
+        note: "Se dit aussi de l’activité, la peinture."
+      - text: "art"
+        translation: "l’art"
+      - text: "capital"
+        translation: "la capitale"
+        note: "Se dit aussi d’une lettre majuscule."
+      - text: "harbour"
+        translation: "le port"
+        note: "Aux États-Unis : harbor."
+      - text: "playground"
+        translation: "l’aire de jeux"
+        note: "Play, jouer, et ground, le sol."
+
+  - id: old-photos
+    type: gap-choice
+    before: "There’s an"
+    after: "of old photos."
+    translation: "Il y a une exposition de vieilles photos."
+    options:
+      - text: "exhibition"
+        correct: true
+        feedback: "Dans un musée ou une galerie."
+      - text: "exposition"
+        feedback: "Exposition existe, mais presque jamais dans ce sens. Dans un musée : an exhibition."
+      - text: "exit"
+        feedback: "Exit, c’est la sortie. L’exposition : an exhibition."
+
+  - id: capital-of-scotland
+    type: gap-choice
+    before: "Edinburgh is the"
+    after: "of Scotland."
+    translation: "Édimbourg est la capitale de l’Écosse."
+    options:
+      - text: "centre"
+        feedback: "Centre, c’est le centre. La capitale : the capital."
+      - text: "city"
+        feedback: "City, c’est une ville. La capitale : the capital."
+      - text: "capital"
+        correct: true
+        feedback: "Et Londres, celle du Royaume-Uni."
+
+  - id: weekend-programme
+    type: reading
+    context: "Emma arrive bientôt. À l’arrêt de bus, une affiche vous donne des idées."
+    form: sign
+    title:
+      text: "THIS WEEKEND IN MANCHESTER"
+      translation: "CE WEEK-END À MANCHESTER"
+    lines:
+      - text: "Gallery: an exhibition of French paintings, free"
+        translation: "Galerie : une exposition de tableaux français, gratuite"
+      - text: "Theatre: two tickets for the price of one on Sunday"
+        translation: "Théâtre : dimanche, deux billets pour le prix d’un"
+      - text: "Park: a new playground, open from 9 to 7"
+        translation: "Parc : une nouvelle aire de jeux, ouverte de 9 h à 19 h"
+      - text: "Library: an art lesson for children on Saturday"
+        translation: "Bibliothèque : un cours d’art pour les enfants samedi"
+    questions:
+      - question: "Où peut-on voir des tableaux ?"
+        line: 1
+        options:
+          - text: "À la bibliothèque"
+            feedback: "Là-bas, c’est un cours pour les enfants. Cherchez paintings."
+          - text: "À la galerie"
+            correct: true
+            feedback: "An exhibition of French paintings."
+          - text: "Au théâtre"
+            feedback: "Le théâtre est sur une autre ligne. Cherchez paintings."
+      - question: "Que peut-on faire dimanche pour moins cher ?"
+        line: 2
+        options:
+          - text: "Aller au théâtre"
+            correct: true
+            feedback: "Two tickets for the price of one."
+          - text: "Prendre un cours d’art"
+            feedback: "Le cours est un autre jour. Cherchez Sunday."
+          - text: "Aller au parc"
+            feedback: "Le parc est ouvert, mais sans prix spécial. Cherchez Sunday."
+
+  - id: say-it
+    type: speaking
+    context: "Devant un tableau, votre amie vous demande votre avis."
+    text: "I like this painting."
+    translation: "J’aime bien ce tableau."
+    tip: "La voix appuie sur le début de painting."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez deux billets pour ce soir."
+    text: "Would you like to go to the theatre?"
+    translation: "Voulez-vous aller au théâtre ?"
+    tip: "Theatre commence par un th soufflé."

@@ -1,0 +1,77 @@
+schema: 1
+id: suggest-and-guess
+title: "Dire et supposer"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: talking-verbs
+    type: words
+    text: "Des verbes pour raconter une conversation, ou la faire avancer."
+    words:
+      - text: "suggest"
+        translation: "suggérer"
+        note: "Suggérer quelque chose à quelqu’un : suggest something to somebody."
+      - text: "allow"
+        translation: "permettre"
+        note: "C’est permis : it’s allowed."
+      - text: "continue"
+        translation: "continuer"
+      - text: "discuss"
+        translation: "discuter de"
+        note: "Sans about : discuss a problem."
+      - text: "describe"
+        translation: "décrire"
+      - text: "guess"
+        translation: "deviner"
+        note: "Devinez ! : Guess!"
+      - text: "suppose"
+        translation: "supposer"
+        note: "Je suppose que oui : I suppose so."
+      - text: "receive"
+        translation: "recevoir"
+        note: "À l’oral, on dit plutôt get."
+
+  - id: this-problem
+    type: gap-choice
+    before: "We need to"
+    after: "this problem."
+    translation: "Nous avons besoin de discuter de ce problème."
+    options:
+      - text: "discuss about"
+        feedback: "Le « de » ne se traduit pas : discuss this problem."
+      - text: "describe"
+        feedback: "Describe, c’est décrire. Discuter de : discuss."
+      - text: "discuss"
+        correct: true
+        feedback: "Sans rien entre le verbe et le problème."
+
+  - id: no-smoking
+    type: gap-choice
+    before: "Smoking isn’t"
+    after: "here."
+    translation: "Il n’est pas permis de fumer ici."
+    options:
+      - text: "allow"
+        feedback: "Allow, c’est permettre. Pour dire « permis » : allowed."
+      - text: "allowed"
+        correct: true
+        feedback: "Isn’t allowed : ce n’est pas permis."
+      - text: "agreed"
+        feedback: "Agreed, c’est « convenu ». Permis : allowed."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami cache quelque chose derrière son dos."
+    text: "Can I guess?"
+    translation: "Puis-je deviner ?"
+    tip: "Le u de guess ne se dit pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande s’il va pleuvoir. Le ciel est gris."
+    text: "I suppose so."
+    translation: "Je suppose que oui."
+    tip: "La voix appuie sur la fin de suppose."

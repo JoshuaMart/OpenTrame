@@ -585,11 +585,21 @@ skills:
     theme: words
     level: A2
     lessons: [guests-and-journeys]
+  - id: words-packing
+    title: Préparer son voyage
+    theme: words
+    level: A2
+    lessons: [pack-and-fly]
+  - id: words-hotel-room
+    title: La chambre d’hôtel
+    theme: words
+    level: A2
+    lessons: [sheets-and-shampoo]
   - id: hotel-airport
     title: À l’hôtel, à l’aéroport
     theme: situations
     level: A2
-    requires: [there-is, can, have-to, simple-or-continuous, words-travel]
+    requires: [there-is, can, words-packing, have-to, words-travel, simple-or-continuous, words-hotel-room]
     lessons: [travel-emails, at-the-hotel, at-the-airport, boarding-announcements, lost-suitcase, hotel-aloud]
   - id: should
     title: Should
@@ -610,11 +620,26 @@ skills:
     theme: words
     level: A2
     lessons: [lakes-and-mountains]
+  - id: words-sky
+    title: Ciel et saisons
+    theme: words
+    level: A2
+    lessons: [fog-and-storms]
+  - id: words-outdoors
+    title: En plein air
+    theme: words
+    level: A2
+    lessons: [tents-and-fields]
+  - id: words-competition
+    title: La compétition
+    theme: words
+    level: A2
+    lessons: [goals-and-prizes]
   - id: weekend-and-plans
     title: Raconter son week-end, ses projets
     theme: situations
     level: A2
-    requires: [words-weather, past-simple, past-questions, going-to, will, words-nature, ed-endings]
+    requires: [words-weather, past-simple, words-sky, past-questions, words-outdoors, going-to, words-nature, will, words-competition, ed-endings]
     lessons: [monday-emails, talk-about-the-weekend, ask-about-a-trip, office-lunch, talk-about-plans, make-plans-together, weekend-aloud]
   - id: like-ing
     title: Dire ce qu’on aime faire
@@ -649,11 +674,21 @@ skills:
     theme: words
     level: A2
     lessons: [while-and-instead]
+  - id: words-studies
+    title: Les études
+    theme: words
+    level: A2
+    lessons: [exams-and-marks]
+  - id: words-saying
+    title: Dire et supposer
+    theme: words
+    level: A2
+    lessons: [suggest-and-guess]
   - id: give-advice
     title: Conseiller un ami
     theme: situations
     level: A2
-    requires: [should, like-ing, bored-boring, zero-conditional, words-thinking, words-linking]
+    requires: [should, words-studies, like-ing, words-thinking, bored-boring, words-saying, zero-conditional, words-linking]
     lessons: [liam-cant-sleep, everyone-has-advice, sarah-needs-advice, advise-aloud]
   - id: polite-requests
     title: Demander poliment
@@ -668,11 +703,21 @@ skills:
     theme: words
     level: A2
     lessons: [plates-and-bowls]
+  - id: words-cooking
+    title: Cuisiner
+    theme: words
+    level: A2
+    lessons: [bake-and-boil]
+  - id: words-snacks
+    title: Boire et grignoter
+    theme: words
+    level: A2
+    lessons: [snacks-and-mugs]
   - id: cafe-restaurant
     title: Au café et au restaurant
     theme: situations
     level: A2
-    requires: [words-food, want-to, some-any, polite-requests, words-table]
+    requires: [words-food, want-to, some-any, words-cooking, polite-requests, words-table, words-snacks]
     lessons: [at-the-cafe, next-table, at-the-restaurant, mistake-and-bill, restaurant-aloud]
   - id: countable-nouns
     title: Noms dénombrables ou non
@@ -731,11 +776,21 @@ skills:
     theme: words
     level: A2
     lessons: [borrow-and-lend]
+  - id: words-shops
+    title: Au magasin
+    theme: words
+    level: A2
+    lessons: [shops-and-discounts]
+  - id: words-outfits
+    title: D’autres vêtements
+    theme: words
+    level: A2
+    lessons: [shorts-and-trainers]
   - id: shopping
     title: Faire des achats
     theme: situations
     level: A2
-    requires: [words-clothes, this-that, much-many, degree-adverbs, comparatives, words-money]
+    requires: [words-clothes, this-that, countable-nouns, much-many, words-shops, degree-adverbs, words-outfits, comparatives, words-money]
     lessons: [shop-signs, at-the-clothes-shop, at-the-market, in-the-big-shop, compare-and-choose, take-it-back, shopping-aloud]
   - id: superlatives
     title: Superlatif
@@ -758,11 +813,26 @@ skills:
     theme: words
     level: A2
     lessons: [castles-and-villages]
+  - id: words-culture
+    title: La culture
+    theme: words
+    level: A2
+    lessons: [theatres-and-galleries]
+  - id: words-wild
+    title: La nature, de près et de loin
+    theme: words
+    level: A2
+    lessons: [coast-and-desert]
+  - id: words-places-more
+    title: Décrire un endroit
+    theme: words
+    level: A2
+    lessons: [crowded-and-huge]
   - id: show-around
     title: Faire visiter sa ville
     theme: situations
     level: A2
-    requires: [superlatives, relative-pronouns, words-sights]
+    requires: [words-culture, superlatives, words-sights, words-wild, relative-pronouns, words-places-more]
     lessons: [emma-comes-to-town, city-tour, who-is-that, show-around-aloud]
   - id: possessive-pronouns
     title: À moi, à vous, à elle
@@ -806,11 +876,26 @@ skills:
     theme: words
     level: A2
     lessons: [fire-and-accident]
+  - id: words-small-things
+    title: Petits objets
+    theme: words
+    level: A2
+    lessons: [stamps-and-scissors]
+  - id: words-materials
+    title: Matière et aspect
+    theme: words
+    level: A2
+    lessons: [wool-and-plastic]
+  - id: words-breakdown
+    title: Ennuis et voiture
+    theme: words
+    level: A2
+    lessons: [petrol-and-tyres]
   - id: lost-property
     title: Retrouver un objet perdu
     theme: situations
     level: A2
-    requires: [irregular-verbs, possessive-pronouns, somebody-anything, past-continuous, movement-prepositions, words-objects, words-trouble]
+    requires: [irregular-verbs, words-small-things, possessive-pronouns, words-objects, somebody-anything, words-materials, past-continuous, words-trouble, movement-prepositions, words-breakdown]
     lessons: [lost-and-found, bag-on-the-bus, follow-the-bag, liam-has-it, say-what-you-lost]
   - id: present-for-future
     title: Ce qui est déjà prévu
@@ -855,11 +940,21 @@ skills:
     theme: words
     level: A2
     lessons: [fun-and-loud]
+  - id: words-online
+    title: En ligne
+    theme: words
+    level: A2
+    lessons: [links-and-videos]
+  - id: words-events
+    title: Les grands soirs
+    theme: words
+    level: A2
+    lessons: [costumes-and-balloons]
   - id: plan-a-party
     title: Préparer une fête
     theme: situations
     level: A2
-    requires: [present-for-future, zero-article, two-objects, purpose-to, phrasal-verbs, words-party]
+    requires: [present-for-future, zero-article, words-party, two-objects, words-online, purpose-to, words-events, phrasal-verbs]
     lessons: [liams-idea, party-messages, the-surprise, party-aloud]
   - id: words-impressions
     title: Donner son impression
@@ -871,11 +966,26 @@ skills:
     theme: words
     level: A2
     lessons: [born-and-grow-up]
+  - id: words-stories
+    title: Verbes pour raconter
+    theme: words
+    level: A2
+    lessons: [draw-and-explore]
+  - id: words-nuances
+    title: Raconter avec des nuances
+    theme: words
+    level: A2
+    lessons: [actually-and-suddenly]
+  - id: words-strong
+    title: Des impressions fortes
+    theme: words
+    level: A2
+    lessons: [scary-and-deep]
   - id: share-experiences
     title: Raconter ses expériences
     theme: situations
     level: A2
-    requires: [present-perfect, words-impressions, words-life, manner-adverbs, adverb-and-object, adverbs-with-auxiliaries]
+    requires: [words-stories, present-perfect, words-impressions, manner-adverbs, words-life, adverb-and-object, words-nuances, adverbs-with-auxiliaries, words-strong]
     lessons: [have-you-ever, help-ben-out, experiences-aloud]
 
   # B1

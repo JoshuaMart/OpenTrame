@@ -1,0 +1,76 @@
+schema: 1
+id: stamps-and-scissors
+title: "Petits objets"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-things
+    type: words
+    text: "Tout ce qui se cache au fond d’un tiroir."
+    words:
+      - text: "scissors"
+        translation: "les ciseaux"
+        note: "Toujours au pluriel. Le c ne se dit pas."
+      - text: "envelope"
+        translation: "l’enveloppe"
+      - text: "stamp"
+        translation: "le timbre"
+      - text: "headphones"
+        translation: "le casque audio"
+        note: "Toujours au pluriel."
+      - text: "battery"
+        translation: "la batterie"
+        note: "Se dit aussi d’une pile."
+      - text: "toy"
+        translation: "le jouet"
+      - text: "comb"
+        translation: "le peigne"
+        note: "Le b ne se dit pas."
+      - text: "keyboard"
+        translation: "le clavier"
+        note: "Key, la touche, et board, la planche."
+
+  - id: where-scissors
+    type: gap-choice
+    before: "Where are the"
+    after: "?"
+    translation: "Où sont les ciseaux ?"
+    options:
+      - text: "scissor"
+        feedback: "Il y a deux lames, donc toujours un -s : scissors."
+      - text: "stamps"
+        feedback: "Stamps, ce sont les timbres. Les ciseaux : the scissors."
+      - text: "scissors"
+        correct: true
+        feedback: "Au pluriel, même pour un seul objet."
+
+  - id: phone-battery
+    type: gap-choice
+    before: "I need a new"
+    after: "for my phone."
+    translation: "J’ai besoin d’une nouvelle batterie pour mon téléphone."
+    options:
+      - text: "drums"
+        feedback: "Drums, c’est la batterie d’un groupe de musique. Celle d’un téléphone : a battery."
+      - text: "battery"
+        correct: true
+        feedback: "La même chose pour une montre ou une voiture."
+      - text: "comb"
+        feedback: "Comb, c’est le peigne. La batterie : a battery."
+
+  - id: say-it
+    type: speaking
+    context: "À la poste, votre carte est écrite."
+    text: "I’d like a stamp, please."
+    translation: "Je voudrais un timbre, s’il vous plaît."
+    tip: "Le p final de stamp est léger, mais il est là."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous voulez écouter de la musique dans le bus."
+    text: "I can’t find my headphones."
+    translation: "Je ne trouve pas mon casque."
+    tip: "Le ph de headphones se dit « f »."

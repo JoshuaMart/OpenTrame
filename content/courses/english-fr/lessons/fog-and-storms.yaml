@@ -1,0 +1,72 @@
+schema: 1
+id: fog-and-storms
+title: "Ciel et saisons"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-the-sky
+    type: words
+    text: "Pour parler du ciel, de jour comme de nuit."
+    words:
+      - text: "fog"
+        translation: "le brouillard"
+      - text: "thunderstorm"
+        translation: "l’orage"
+        note: "Avec des éclairs et du tonnerre. On dit aussi storm, qui peut être une tempête."
+      - text: "cloudy"
+        translation: "nuageux"
+        note: "Cloud, le nuage, avec un y."
+      - text: "season"
+        translation: "la saison"
+      - text: "moon"
+        translation: "la lune"
+      - text: "star"
+        translation: "l’étoile"
+        note: "Se dit aussi d’une vedette."
+      - text: "air"
+        translation: "l’air"
+
+  - id: grey-sky
+    type: gap-choice
+    before: "It’s"
+    after: "today."
+    translation: "Le temps est nuageux aujourd’hui."
+    options:
+      - text: "cloud"
+        feedback: "Cloud, c’est le nuage. Pour le temps qu’il fait : cloudy."
+      - text: "cloudy"
+        correct: true
+        feedback: "It’s, puis le mot en -y."
+      - text: "cold"
+        feedback: "Cold, c’est froid. Nuageux : cloudy."
+
+  - id: last-night
+    type: gap-choice
+    before: "There was a"
+    after: "last night."
+    translation: "Il y a eu un orage la nuit dernière."
+    options:
+      - text: "thunderstorm"
+        correct: true
+        feedback: "En un seul mot."
+      - text: "star"
+        feedback: "Star, c’est l’étoile. Un orage : a thunderstorm."
+      - text: "season"
+        feedback: "Season, c’est la saison. Un orage : a thunderstorm."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande si vous avez bien dormi."
+    text: "No, there was a big storm."
+    translation: "Non, il y a eu un gros orage."
+    tip: "Storm se dit avec un o long."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande pourquoi vous êtes en retard. Ce matin, on ne voyait rien."
+    text: "There was a lot of fog."
+    translation: "Il y avait beaucoup de brouillard."
+    tip: "Fog se dit avec un o court."

@@ -1,0 +1,74 @@
+schema: 1
+id: links-and-videos
+title: "En ligne"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-internet
+    type: words
+    text: "Pour tout ce qui se passe sur un écran."
+    words:
+      - text: "online"
+        translation: "en ligne"
+      - text: "app"
+        translation: "l’application"
+        note: "Le début de application. Se dit en une syllabe."
+      - text: "download"
+        translation: "télécharger"
+      - text: "click"
+        translation: "cliquer"
+        note: "Cliquez ici : click here."
+      - text: "link"
+        translation: "le lien"
+      - text: "video"
+        translation: "la vidéo"
+      - text: "social media"
+        translation: "les réseaux sociaux"
+        note: "Sans -s."
+      - text: "print"
+        translation: "imprimer"
+
+  - id: on-the-link
+    type: gap-choice
+    before: "Click on the"
+    after: "."
+    translation: "Cliquez sur le lien."
+    options:
+      - text: "line"
+        feedback: "Line, c’est la ligne. Le lien : the link."
+      - text: "link"
+        correct: true
+        feedback: "Avec un k à la fin."
+      - text: "app"
+        feedback: "App, c’est l’application. Le lien : the link."
+
+  - id: bought-online
+    type: gap-choice
+    before: "I bought it"
+    after: "."
+    translation: "Je l’ai acheté en ligne."
+    options:
+      - text: "online"
+        correct: true
+        feedback: "En un seul mot, sans in ni on devant."
+      - text: "in line"
+        feedback: "In line, aux États-Unis, c’est « dans la file d’attente ». Sur Internet : online."
+      - text: "offline"
+        feedback: "Offline, c’est « hors ligne ». En ligne : online."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie veut voir votre vidéo de vacances."
+    text: "I can send you the link."
+    translation: "Je peux vous envoyer le lien."
+    tip: "Le k de link s’entend."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous voulez votre billet sur papier."
+    text: "Can you print this, please?"
+    translation: "Pouvez-vous imprimer ceci, s’il vous plaît ?"
+    tip: "Le t de print s’entend."

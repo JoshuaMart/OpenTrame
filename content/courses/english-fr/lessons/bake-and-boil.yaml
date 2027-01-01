@@ -1,0 +1,114 @@
+schema: 1
+id: bake-and-boil
+title: "Cuisiner"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-the-kitchen
+    type: words
+    text: "Pour suivre une recette sans tout brûler."
+    words:
+      - text: "recipe"
+        translation: "la recette"
+        note: "Trois syllabes : le e final se dit « i »."
+      - text: "ingredient"
+        translation: "l’ingrédient"
+      - text: "boil"
+        translation: "faire bouillir"
+        note: "De l’eau qui bout : boiling water."
+      - text: "bake"
+        translation: "cuire au four"
+        note: "Pour un gâteau ou du pain."
+      - text: "mix"
+        translation: "mélanger"
+      - text: "roast"
+        translation: "rôti"
+        note: "Au four, pour la viande et les légumes : roast chicken."
+      - text: "grilled"
+        translation: "grillé"
+        note: "Comme roast, avant le nom : grilled fish."
+      - text: "sauce"
+        translation: "la sauce"
+
+  - id: cake-recipe
+    type: gap-choice
+    before: "Can I have the"
+    after: "for this cake?"
+    translation: "Puis-je avoir la recette de ce gâteau ?"
+    options:
+      - text: "receipt"
+        feedback: "Receipt, c’est le ticket de caisse. Pour cuisiner : a recipe."
+      - text: "recipe"
+        correct: true
+        feedback: "La liste des ingrédients et des étapes."
+      - text: "ingredient"
+        feedback: "Ingredient, c’est un seul ingrédient. La recette : the recipe."
+
+  - id: pasta-water
+    type: gap-choice
+    before: ""
+    after: "some water for the pasta."
+    translation: "Faites bouillir de l’eau pour les pâtes."
+    options:
+      - text: "Boil"
+        correct: true
+        feedback: "Jusqu’aux grosses bulles."
+      - text: "Bake"
+        feedback: "Bake, c’est cuire au four. Faire bouillir : boil."
+      - text: "Mix"
+        feedback: "Mix, c’est mélanger. Faire bouillir : boil."
+
+  - id: chocolate-cake
+    type: reading
+    context: "Samedi, dans le train pour Londres, vous ouvrez un magazine."
+    form: sign
+    title:
+      text: "CHOCOLATE CAKE"
+      translation: "GÂTEAU AU CHOCOLAT"
+    lines:
+      - text: "Ingredients: chocolate, butter, sugar and four eggs"
+        translation: "Ingrédients : du chocolat, du beurre, du sucre et quatre œufs"
+      - text: "Mix the eggs and the sugar."
+        translation: "Mélangez les œufs et le sucre."
+      - text: "Don’t boil the butter!"
+        translation: "Ne faites pas bouillir le beurre !"
+      - text: "Bake the cake for thirty minutes."
+        translation: "Faites cuire le gâteau au four pendant trente minutes."
+    questions:
+      - question: "Que faut-il mélanger ?"
+        line: 2
+        options:
+          - text: "Le beurre et le chocolat"
+            feedback: "Ils sont dans la liste, mais pas dans cette étape. Cherchez mix."
+          - text: "Le beurre et les œufs"
+            feedback: "Pour le beurre, il y a une autre consigne. Cherchez mix."
+          - text: "Les œufs et le sucre"
+            correct: true
+            feedback: "Mix the eggs and the sugar."
+      - question: "Combien de temps le gâteau reste-t-il au four ?"
+        line: 4
+        options:
+          - text: "Quatre minutes"
+            feedback: "Four, c’est le nombre d’œufs. Cherchez bake."
+          - text: "Trente minutes"
+            correct: true
+            feedback: "Bake the cake for thirty minutes."
+          - text: "Treize minutes"
+            feedback: "Treize, c’est thirteen. Relisez la ligne de bake."
+
+  - id: say-it
+    type: speaking
+    context: "Le serveur attend votre commande."
+    text: "I’d like the grilled fish."
+    translation: "Je voudrais le poisson grillé."
+    tip: "Grilled a une seule syllabe."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vos pâtes arrivent sans rien dessus."
+    text: "Is there any sauce?"
+    translation: "Est-ce qu’il y a de la sauce ?"
+    tip: "Sauce se dit avec un o long."

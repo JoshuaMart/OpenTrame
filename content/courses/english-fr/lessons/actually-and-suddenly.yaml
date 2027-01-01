@@ -1,0 +1,75 @@
+schema: 1
+id: actually-and-suddenly
+title: "Raconter avec des nuances"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: story-words
+    type: words
+    text: "De petits mots qui changent toute une histoire."
+    words:
+      - text: "actually"
+        translation: "en fait"
+        note: "Un faux ami : « actuellement », c’est now ou currently."
+      - text: "recently"
+        translation: "récemment"
+        note: "Il y a quelques jours ou quelques semaines."
+      - text: "suddenly"
+        translation: "soudain"
+      - text: "unfortunately"
+        translation: "malheureusement"
+      - text: "luckily"
+        translation: "heureusement"
+        note: "Lucky, chanceux, avec un i et -ly."
+      - text: "immediately"
+        translation: "immédiatement"
+      - text: "except"
+        translation: "sauf"
+      - text: "several"
+        translation: "plusieurs"
+        note: "Toujours avec un pluriel : several days."
+
+  - id: live-in-manchester
+    type: gap-choice
+    before: ""
+    after: ", I live in Manchester."
+    translation: "En fait, j’habite à Manchester."
+    options:
+      - text: "Currently"
+        feedback: "Currently, c’est « actuellement ». En fait : actually."
+      - text: "Immediately"
+        feedback: "Immediately, c’est « immédiatement ». En fait : actually."
+      - text: "Actually"
+        correct: true
+        feedback: "Pour corriger doucement quelqu’un."
+
+  - id: every-day-except
+    type: gap-choice
+    before: "The shop is open every day"
+    after: "Sunday."
+    translation: "La boutique est ouverte tous les jours sauf le dimanche."
+    options:
+      - text: "accept"
+        feedback: "Accept, c’est accepter. Sauf : except."
+      - text: "except"
+        correct: true
+        feedback: "Avec ex-, comme exit."
+      - text: "several"
+        feedback: "Several, c’est « plusieurs ». Sauf : except."
+
+  - id: say-it
+    type: speaking
+    context: "Ce matin, vos clés étaient introuvables."
+    text: "Luckily, I found my keys."
+    translation: "Heureusement, j’ai trouvé mes clés."
+    tip: "La voix appuie sur le début de luckily."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous invite samedi, mais vous travaillez."
+    text: "Unfortunately, I can’t come."
+    translation: "Malheureusement, je ne peux pas venir."
+    tip: "La voix appuie sur « for », dans unfortunately."

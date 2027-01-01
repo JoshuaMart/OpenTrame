@@ -1,0 +1,116 @@
+schema: 1
+id: wool-and-plastic
+title: "Matière et aspect"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: touch-and-look
+    type: words
+    text: "Pour décrire un objet à quelqu’un qui ne l’a jamais vu."
+    words:
+      - text: "wool"
+        translation: "la laine"
+        note: "Une écharpe en laine : a wool scarf."
+      - text: "metal"
+        translation: "le métal"
+        note: "Une boîte en métal : a metal box."
+      - text: "plastic"
+        translation: "le plastique"
+        note: "Un sac en plastique : a plastic bag."
+      - text: "striped"
+        translation: "à rayures"
+        note: "Les rayures : stripes."
+      - text: "pale"
+        translation: "pâle"
+        note: "Bleu pâle : pale blue."
+      - text: "soft"
+        translation: "doux"
+      - text: "thin"
+        translation: "fin"
+        note: "Pour une personne, c’est mince ou maigre."
+      - text: "wide"
+        translation: "large"
+        note: "Large, en anglais, veut dire « grand »."
+
+  - id: wide-street
+    type: gap-choice
+    before: "The street is very"
+    after: "."
+    translation: "La rue est très large."
+    options:
+      - text: "large"
+        feedback: "Large, c’est « grand ». D’un bord à l’autre : wide."
+      - text: "long"
+        feedback: "Long, c’est « long ». D’un bord à l’autre : wide."
+      - text: "wide"
+        correct: true
+        feedback: "D’un bord à l’autre."
+
+  - id: striped-shirt
+    type: gap-choice
+    before: "He has a"
+    after: "shirt."
+    translation: "Il a une chemise à rayures."
+    options:
+      - text: "striped"
+        correct: true
+        feedback: "Avant le nom, comme une couleur."
+      - text: "stripes"
+        feedback: "Stripes, ce sont les rayures. Devant le nom : a striped shirt."
+      - text: "soft"
+        feedback: "Soft, c’est doux. À rayures : striped."
+
+  - id: my-scarf
+    type: reading
+    context: "Votre sac vert a disparu. À l’arrêt de bus, quelqu’un d’autre cherche quelque chose."
+    form: sign
+    title:
+      text: "MY SCARF!"
+      translation: "MON ÉCHARPE !"
+    lines:
+      - text: "I lost a striped wool scarf on Friday."
+        translation: "J’ai perdu une écharpe en laine à rayures vendredi."
+      - text: "It’s blue and white, and very soft."
+        translation: "Elle est bleue et blanche, et très douce."
+      - text: "It was in a plastic bag, with a thin metal box."
+        translation: "Elle était dans un sac en plastique, avec une boîte plate en métal."
+      - text: "Did you find it? Please call me!"
+        translation: "Vous l’avez trouvée ? Appelez-moi, s’il vous plaît !"
+    questions:
+      - question: "De quelle couleur est l’écharpe ?"
+        line: 2
+        options:
+          - text: "Bleue et blanche"
+            correct: true
+            feedback: "Blue and white."
+          - text: "Rouge et blanche"
+            feedback: "Red n’est pas sur l’affiche. Cherchez les deux couleurs."
+          - text: "Bleu pâle"
+            feedback: "Il y a bien du bleu, mais pas le mot pale. Lisez la couleur qui suit."
+      - question: "Où était l’écharpe ?"
+        line: 3
+        options:
+          - text: "Dans une boîte en métal"
+            feedback: "La boîte était à côté d’elle. Cherchez in."
+          - text: "Dans un sac en plastique"
+            correct: true
+            feedback: "In a plastic bag."
+          - text: "Dans un bus"
+            feedback: "L’affiche ne le dit pas. Cherchez it was in."
+
+  - id: say-it
+    type: speaking
+    context: "Dans une boutique, vous touchez un pull."
+    text: "It’s very soft."
+    translation: "C’est très doux."
+    tip: "Le t de soft s’entend."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous avez perdu votre boîte à biscuits. On vous demande comment elle est."
+    text: "It’s a metal box."
+    translation: "C’est une boîte en métal."
+    tip: "La voix appuie sur le début de metal."

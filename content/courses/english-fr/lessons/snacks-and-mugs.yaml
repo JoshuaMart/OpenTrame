@@ -1,0 +1,75 @@
+schema: 1
+id: snacks-and-mugs
+title: "Boire et grignoter"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-hunger
+    type: words
+    text: "Pour une petite faim, ou une grande soif."
+    words:
+      - text: "waitress"
+        translation: "la serveuse"
+        note: "Pour un homme : waiter."
+      - text: "snack"
+        translation: "l’en-cas"
+      - text: "tasty"
+        translation: "savoureux"
+      - text: "oil"
+        translation: "l’huile"
+      - text: "mineral water"
+        translation: "l’eau minérale"
+        note: "Avec des bulles : sparkling. Sans bulles : still."
+      - text: "lemonade"
+        translation: "la limonade"
+        note: "Au Royaume-Uni, souvent avec des bulles. Aux États-Unis, sans bulles."
+      - text: "mug"
+        translation: "la grande tasse"
+        note: "Avec une anse, et sans soucoupe."
+      - text: "serve"
+        translation: "servir"
+
+  - id: good-soup
+    type: gap-choice
+    before: "This soup is very"
+    after: "."
+    translation: "Cette soupe est très savoureuse."
+    options:
+      - text: "taste"
+        feedback: "Taste, c’est le goût, ou goûter. Savoureux : tasty."
+      - text: "tasty"
+        correct: true
+        feedback: "Avec un y, comme cloudy."
+      - text: "salty"
+        feedback: "Salty, c’est salé. Savoureux : tasty."
+
+  - id: mug-of-tea
+    type: gap-choice
+    before: "I’d like a"
+    after: "of tea, please."
+    translation: "Je voudrais une grande tasse de thé, s’il vous plaît."
+    options:
+      - text: "plate"
+        feedback: "Plate, c’est l’assiette. La grande tasse : a mug."
+      - text: "snack"
+        feedback: "Snack, c’est l’en-cas. La grande tasse : a mug."
+      - text: "mug"
+        correct: true
+        feedback: "Plus grand que a cup."
+
+  - id: say-it
+    type: speaking
+    context: "Le serveur vous demande ce que vous voulez boire."
+    text: "Can I have some mineral water?"
+    translation: "Puis-je avoir de l’eau minérale ?"
+    tip: "La voix appuie sur le début de mineral."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Il est quatre heures, et le dîner est encore loin."
+    text: "I’d like a snack."
+    translation: "Je voudrais un en-cas."
+    tip: "Le a de snack est entre « a » et « è »."

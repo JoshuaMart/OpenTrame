@@ -1,0 +1,77 @@
+schema: 1
+id: pack-and-fly
+title: "Préparer son voyage"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: before-leaving
+    type: words
+    text: "De quoi remplir une valise, et un programme."
+    words:
+      - text: "pack"
+        translation: "faire sa valise"
+        note: "Pour une valise ou un sac. Tout seul : I’m packing, « je fais mes bagages »."
+      - text: "fly"
+        translation: "prendre l’avion"
+        note: "Se dit aussi d’un oiseau. Au passé : flew."
+      - text: "guidebook"
+        translation: "le guide (le livre)"
+        note: "La personne qui guide, c’est guide."
+      - text: "accommodation"
+        translation: "l’hébergement"
+        note: "Deux c et deux m. Pas de -s au Royaume-Uni."
+      - text: "sightseeing"
+        translation: "le tourisme"
+        note: "Faire du tourisme : go sightseeing."
+      - text: "postcard"
+        translation: "la carte postale"
+      - text: "tour"
+        translation: "la visite guidée"
+      - text: "licence"
+        translation: "le permis"
+        note: "Le permis de conduire : a driving licence. Aux États-Unis : license."
+
+  - id: every-weekend
+    type: gap-choice
+    before: "They go"
+    after: "every weekend."
+    translation: "Ils font du tourisme tous les week-ends."
+    options:
+      - text: "tourism"
+        feedback: "Tourism, c’est le tourisme comme secteur d’activité. Visiter des lieux : go sightseeing."
+      - text: "sightseeing"
+        correct: true
+        feedback: "Go, puis le mot en -ing, comme go swimming."
+      - text: "tourists"
+        feedback: "Tourists, ce sont les touristes. Visiter des lieux : go sightseeing."
+
+  - id: pack-my-bag
+    type: gap-choice
+    before: "I need to"
+    after: "my bag."
+    translation: "J’ai besoin de faire mon sac."
+    options:
+      - text: "pack"
+        correct: true
+        feedback: "Un seul verbe pour une valise ou un sac."
+      - text: "make"
+        feedback: "C’est du mot à mot. Mettre ses affaires dans un sac : pack."
+      - text: "fly"
+        feedback: "Fly, c’est prendre l’avion. Faire son sac : pack."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande comment vous allez à Dublin."
+    text: "I’m flying to Dublin."
+    translation: "Je prends l’avion pour Dublin."
+    tip: "Le y de flying se dit « aï »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "À l’accueil d’un musée, vous préférez être avec un guide."
+    text: "Is there a tour today?"
+    translation: "Y a-t-il une visite guidée aujourd’hui ?"
+    tip: "Au Royaume-Uni, le r de tour ne s’entend pas. Aux États-Unis, si."

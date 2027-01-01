@@ -1,0 +1,75 @@
+schema: 1
+id: goals-and-prizes
+title: "La compétition"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-field
+    type: words
+    text: "Pour suivre un match, ou faire semblant."
+    words:
+      - text: "competition"
+        translation: "la compétition"
+      - text: "race"
+        translation: "la course"
+        note: "À pied, à vélo ou en voiture."
+      - text: "goal"
+        translation: "le but"
+        note: "Se dit aussi d’un objectif."
+      - text: "score"
+        translation: "le score"
+      - text: "fan"
+        translation: "le supporter"
+      - text: "stadium"
+        translation: "le stade"
+      - text: "prize"
+        translation: "le prix (gagné)"
+        note: "Avec un z. Ce que l’on paie, c’est price, avec un c."
+      - text: "training"
+        translation: "l’entraînement"
+        note: "Sans a : I have training."
+
+  - id: first-prize
+    type: gap-choice
+    before: "She’s going to win first"
+    after: "."
+    translation: "Elle va gagner le premier prix."
+    options:
+      - text: "price"
+        feedback: "Price, c’est le prix que l’on paie. Ce que l’on gagne : a prize."
+      - text: "prize"
+        correct: true
+        feedback: "Avec un z."
+      - text: "score"
+        feedback: "Score, c’est le score. Ce que l’on gagne : a prize."
+
+  - id: one-more-goal
+    type: gap-choice
+    before: "We need one more"
+    after: "."
+    translation: "Il nous faut encore un but."
+    options:
+      - text: "score"
+        feedback: "Score, c’est le résultat du match. Un but : a goal."
+      - text: "ball"
+        feedback: "Ball, c’est le ballon. Un but : a goal."
+      - text: "goal"
+        correct: true
+        feedback: "Le ballon est au fond du filet."
+
+  - id: say-it
+    type: speaking
+    context: "Vous arrivez au milieu du match."
+    text: "What’s the score?"
+    translation: "Quel est le score ?"
+    tip: "Score se dit en une seule syllabe."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous propose un verre mardi soir."
+    text: "I have training on Tuesday."
+    translation: "J’ai entraînement mardi."
+    tip: "La voix appuie sur le début de training."

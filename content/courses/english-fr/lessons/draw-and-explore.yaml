@@ -1,0 +1,115 @@
+schema: 1
+id: draw-and-explore
+title: "Verbes pour raconter"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: story-verbs
+    type: words
+    text: "Pour raconter plus qu’un trajet en bus."
+    words:
+      - text: "die"
+        translation: "mourir"
+        note: "Au passé : died."
+      - text: "draw"
+        translation: "dessiner"
+        note: "Au passé : drew."
+      - text: "invent"
+        translation: "inventer"
+      - text: "explore"
+        translation: "explorer"
+      - text: "complete"
+        translation: "terminer"
+        note: "Pour un travail ou un cours. Pour un formulaire, c’est « remplir »."
+      - text: "enter"
+        translation: "entrer dans"
+        note: "Sans in ni into : enter the room."
+      - text: "ride"
+        translation: "monter à (cheval, vélo)"
+        note: "Au passé : rode."
+      - text: "collect"
+        translation: "collectionner"
+        note: "C’est aussi « aller chercher »."
+
+  - id: enter-the-room
+    type: gap-choice
+    before: "Please don’t"
+    after: "the room."
+    translation: "N’entrez pas dans la pièce, s’il vous plaît."
+    options:
+      - text: "enter in"
+        feedback: "Le « dans » ne se traduit pas : enter the room."
+      - text: "enter"
+        correct: true
+        feedback: "Directement suivi du lieu."
+      - text: "go"
+        feedback: "Avec go, il faut into : go into the room. Sans into : enter."
+
+  - id: died-in-1950
+    type: gap-choice
+    before: "He"
+    after: "in 1950."
+    translation: "Il est mort en 1950."
+    options:
+      - text: "died"
+        correct: true
+        feedback: "Le passé de die, avec une date."
+      - text: "dead"
+        feedback: "Dead, c’est l’état : he is dead. Avec une date : he died."
+      - text: "death"
+        feedback: "Death, c’est la mort. Avec une date : he died."
+
+  - id: childrens-room
+    type: reading
+    context: "Il pleut, et vous entrez au musée. Une affiche est collée sur une petite porte."
+    form: sign
+    title:
+      text: "THE CHILDREN’S ROOM"
+      translation: "LA SALLE DES ENFANTS"
+    lines:
+      - text: "Enter through the green door."
+        translation: "Entrez par la porte verte."
+      - text: "Draw your favourite painting."
+        translation: "Dessinez votre tableau préféré."
+      - text: "Invent a story about it."
+        translation: "Inventez une histoire à son sujet."
+      - text: "You can ride our wooden horse too!"
+        translation: "Vous pouvez aussi monter sur notre cheval en bois !"
+    questions:
+      - question: "Par où faut-il entrer ?"
+        line: 1
+        options:
+          - text: "Par le jardin"
+            feedback: "Il n’y a pas de garden ici. Cherchez enter."
+          - text: "Par l’escalier"
+            feedback: "Il n’y a pas de stairs ici. Cherchez enter."
+          - text: "Par la porte verte"
+            correct: true
+            feedback: "Through the green door."
+      - question: "Que faut-il inventer ?"
+        line: 3
+        options:
+          - text: "Une histoire"
+            correct: true
+            feedback: "Invent a story."
+          - text: "Un tableau"
+            feedback: "Le tableau, il faut le dessiner. Cherchez invent."
+          - text: "Un jeu"
+            feedback: "L’affiche ne parle pas de game. Cherchez invent."
+
+  - id: say-it
+    type: speaking
+    context: "Un enfant vous tend un crayon."
+    text: "I can’t draw."
+    translation: "Je ne sais pas dessiner."
+    tip: "Draw se dit avec un o long."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande si vous avez un loisir."
+    text: "I collect stamps."
+    translation: "Je collectionne les timbres."
+    tip: "La voix appuie sur la fin de collect."

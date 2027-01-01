@@ -1,6 +1,6 @@
 # Plan : vocabulaire et évaluation de niveau (anglais)
 
-**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, la deuxième série A1 et l’évaluation A1 → A2.** La suite n’est pas commencée.
+**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et l’évaluation A1 → A2.** La suite n’est pas commencée.
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -12,11 +12,11 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 |---|---|
 | Avant ce plan, niveaux A1 et A2 | 711, soit 41 % |
 | Avec la première série (200 mots) | 922, soit 54 % |
-| **Aujourd’hui, avec la deuxième série A1** (328 mots) | **1 061, soit 62 %** |
-| Avec les deux séries (500 mots) | 1 232, soit 72 % |
+| Avec la deuxième série A1 (328 mots) | 1 061, soit 62 % |
+| **Aujourd’hui, avec les deux séries** (499 mots) | **1 237, soit 72 %** |
 
 - Comptage automatique, à quelques points près. « Couvert » veut dire présent dans une liste ou une phrase juste, pas appris.
-- Il restera environ 490 entrées, volontairement laissées de côté : *kangaroo*, *octopus*, *CD player*, doublons américains (*elevator*, *movie*), variantes, mots que l’on devine.
+- Il reste environ 490 entrées, volontairement laissées de côté : *kangaroo*, *octopus*, *CD player*, doublons américains (*elevator*, *movie*), variantes, mots que l’on devine.
 
 ## Étapes
 
@@ -24,7 +24,7 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 - [x] **2. Suivre chaque mot.** Une erreur ne compte plus pour toute la liste : seul le mot raté revient. Règles dans `docs/agents/progression.md`, choix en P94.
 - [x] **3. Deuxième série, A1 :** V26 à V41, en 16 leçons courtes, dont huit avec une lecture, une par épisode (P95).
 - [x] **4. Évaluation A1 → A2 :** 82 questions, le calcul et l’écran (P96). Questions relues par une IA, par aucune personne. La durée et le seuil restent à vérifier avec de vrais élèves.
-- [ ] **5. Deuxième série, A2 :** V42 à V63, 22 leçons courtes.
+- [x] **5. Deuxième série, A2 :** V42 à V63, en 22 leçons courtes, dont neuf avec une lecture, une par épisode (P97).
 - [ ] **6. Évaluation A2 → B1 :** les questions seulement, le code est le même.
 - [ ] **7. Leçons B1.** Un seul épisode existe. Avant cela, réussir l’évaluation A2 ne mène presque nulle part.
 
@@ -146,24 +146,26 @@ Tous sont dans la liste de Cambridge, et aucun n’apparaissait avant ce plan da
 | V40 | 9 · Son chemin, le train | **Les transports** | *tram* le tramway · *motorbike* la moto · *bicycle* le vélo · *lorry* le camion · *coach* le car · *helicopter* l’hélicoptère · *railway* le chemin de fer · *motorway* l’autoroute | `words-town` | *Coach* est un car, *car* une voiture |
 | V41 | 9 · Son chemin, le train | **Où est-ce ?** | *under* sous · *above* au-dessus de · *between* entre · *beside* à côté de · *in front of* devant · *against* contre · *downstairs* en bas · *top* le haut | nouvelle | Après `place-prepositions` |
 
-### Deuxième série, A2 (172 mots, 22 listes)
+### Deuxième série, A2 (171 mots, 22 listes)
+
+Écrites. Chaque liste a sa notion, même V44, V51 et V55, prévues d’abord dans une notion existante (P97). *Storm* est sorti de V44 : il se dit aussi d’un orage, et une question le refusait à tort. Une phrase de la leçon l’emploie.
 
 | N° | Épisode | Liste | Mots | Notion | À signaler |
 |---|---|---|---|---|---|
 | V42 | 1 · Hôtel, aéroport | **Préparer son voyage** | *pack* faire sa valise · *fly* prendre l’avion · *guidebook* le guide (le livre) · *accommodation* l’hébergement · *sightseeing* le tourisme · *postcard* la carte postale · *tour* la visite guidée · *licence* le permis | nouvelle | Deux *c* et deux *m* à *accommodation* |
 | V43 | 1 · Hôtel, aéroport | **La chambre d’hôtel** | *sheet* le drap · *shampoo* le shampoing · *alarm clock* le réveil · *receptionist* le réceptionniste · *repair* réparer · *extra* supplémentaire · *double* double · *electricity* l’électricité | nouvelle |  |
-| V44 | 2 · Week-end | **Le ciel et la météo** | *fog* le brouillard · *storm* la tempête · *thunderstorm* l’orage · *cloudy* nuageux · *season* la saison · *moon* la lune · *star* l’étoile · *air* l’air | `words-weather` |  |
+| V44 | 2 · Week-end | **Le ciel et la météo** | *fog* le brouillard · *thunderstorm* l’orage · *cloudy* nuageux · *season* la saison · *moon* la lune · *star* l’étoile · *air* l’air | `words-sky` |  |
 | V45 | 2 · Week-end | **Dehors** | *camping* le camping (l’activité) · *tent* la tente · *picnic* le pique-nique · *field* le champ · *grass* l’herbe · *path* le sentier · *farm* la ferme · *ground* le sol | nouvelle | *Campsite* est le lieu, *camping* l’activité |
 | V46 | 2 · Week-end | **La compétition** | *competition* la compétition · *race* la course · *goal* le but · *score* le score · *fan* le supporter · *stadium* le stade · *prize* le prix (gagné) · *training* l’entraînement | nouvelle | *Prize* se gagne, *price* se paie |
 | V47 | 3 · Conseiller un ami | **Dire et supposer** | *suggest* suggérer · *allow* permettre · *continue* continuer · *discuss* discuter de · *describe* décrire · *guess* deviner · *suppose* supposer · *receive* recevoir | nouvelle | *Discuss a problem*, sans *about* |
 | V48 | 3 · Conseiller un ami | **Les études** | *exam* l’examen · *subject* la matière · *mark* la note · *history* l’histoire (la matière) · *science* les sciences · *maths* les maths · *textbook* le manuel · *fail* échouer | nouvelle | *Pass an exam* veut dire « réussir » |
 | V49 | 4 · Restaurant | **Cuisiner** | *recipe* la recette · *ingredient* l’ingrédient · *boil* faire bouillir · *bake* cuire au four · *mix* mélanger · *roast* rôti · *grilled* grillé · *sauce* la sauce | nouvelle |  |
 | V50 | 4 · Restaurant | **Au restaurant, 2** | *waitress* la serveuse · *snack* l’en-cas · *tasty* savoureux · *oil* l’huile · *mineral water* l’eau minérale · *lemonade* la limonade · *mug* la grande tasse · *serve* servir | nouvelle |  |
-| V51 | 5 · Achats | **Vêtements, 2** | *sweater* le pull · *shorts* le short · *tights* les collants · *trainers* les baskets · *raincoat* l’imperméable · *cap* la casquette · *ring* la bague · *necklace* le collier | `words-clothes` | *Shorts* et *tights* sont au pluriel |
+| V51 | 5 · Achats | **Vêtements, 2** | *sweater* le pull · *shorts* le short · *tights* les collants · *trainers* les baskets · *raincoat* l’imperméable · *cap* la casquette · *ring* la bague · *necklace* le collier | `words-outfits` | *Shorts* et *tights* sont au pluriel |
 | V52 | 5 · Achats | **Au magasin** | *shopping* les courses · *shop assistant* le vendeur · *discount* la remise · *department store* le grand magasin · *purse* le porte-monnaie · *try on* essayer (un vêtement) · *for sale* à vendre · *cheque* le chèque | nouvelle | *For sale* : à vendre ; *in the sale* : en solde |
 | V53 | 6 · Visiter sa ville | **La culture** | *theatre* le théâtre · *gallery* la galerie · *exhibition* l’exposition · *painting* le tableau · *art* l’art · *capital* la capitale · *harbour* le port · *playground* l’aire de jeux | nouvelle |  |
 | V54 | 6 · Visiter sa ville | **La nature, 2** | *coast* la côte · *ocean* l’océan · *desert* le désert · *wood* le bois · *nature* la nature · *environment* l’environnement · *insect* l’insecte · *wildlife* la faune | nouvelle | *Desert* et *dessert* ne se disent pas pareil |
-| V55 | 6 · Visiter sa ville | **Décrire un endroit** | *crowded* bondé · *modern* moderne · *local* local · *unusual* inhabituel · *huge* immense · *international* international | `words-places` |  |
+| V55 | 6 · Visiter sa ville | **Décrire un endroit** | *crowded* bondé · *modern* moderne · *local* local · *unusual* inhabituel · *huge* immense · *international* international | `words-places-more` |  |
 | V56 | 7 · Objet perdu | **Matière et aspect** | *wool* la laine · *metal* le métal · *plastic* le plastique · *striped* à rayures · *pale* pâle · *soft* doux · *thin* fin · *wide* large | nouvelle | Faux ami : *large* veut dire « grand » |
 | V57 | 7 · Objet perdu | **Petits objets** | *scissors* les ciseaux · *envelope* l’enveloppe · *stamp* le timbre · *headphones* le casque audio · *battery* la batterie · *toy* le jouet · *comb* le peigne · *keyboard* le clavier | nouvelle | Le *b* de *comb* ne se dit pas |
 | V58 | 7 · Objet perdu | **Ennuis et voiture** | *danger* le danger · *ambulance* l’ambulance · *trouble* les ennuis · *missing* disparu · *drop* laisser tomber · *petrol* l’essence · *tyre* le pneu · *engine* le moteur | nouvelle |  |

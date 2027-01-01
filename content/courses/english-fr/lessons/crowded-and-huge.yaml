@@ -1,0 +1,71 @@
+schema: 1
+id: crowded-and-huge
+title: "Décrire un endroit"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-a-place
+    type: words
+    text: "Pour dire à quoi ressemble un lieu, en bien ou en mal."
+    words:
+      - text: "crowded"
+        translation: "bondé"
+        note: "Plein de gens."
+      - text: "modern"
+        translation: "moderne"
+      - text: "local"
+        translation: "local"
+        note: "Se dit aussi de ce qui est dans le quartier : the local shop."
+      - text: "unusual"
+        translation: "inhabituel"
+        note: "Usual, habituel, avec un- devant."
+      - text: "huge"
+        translation: "immense"
+        note: "Plus fort que big."
+      - text: "international"
+        translation: "international"
+
+  - id: crowded-train
+    type: gap-choice
+    before: "The train was"
+    after: "."
+    translation: "Le train était bondé."
+    options:
+      - text: "crowd"
+        feedback: "Crowd, c’est la foule. Bondé : crowded."
+      - text: "crowded"
+        correct: true
+        feedback: "Plus une place, même debout."
+      - text: "huge"
+        feedback: "Huge, c’est immense. Bondé : crowded."
+
+  - id: unusual-building
+    type: gap-choice
+    before: "It’s an"
+    after: "building."
+    translation: "C’est un bâtiment inhabituel."
+    options:
+      - text: "unusual"
+        correct: true
+        feedback: "On n’en voit pas tous les jours."
+      - text: "unused"
+        feedback: "Unused, c’est « inutilisé ». Inhabituel : unusual."
+      - text: "international"
+        feedback: "International, c’est « entre plusieurs pays ». Inhabituel : unusual."
+
+  - id: say-it
+    type: speaking
+    context: "Vous sortez de la gare, et vous levez les yeux."
+    text: "This building is huge!"
+    translation: "Ce bâtiment est immense !"
+    tip: "Huge commence par un souffle et finit par « dj »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande où vous dînez le vendredi soir."
+    text: "I like the local restaurant."
+    translation: "J’aime bien le restaurant du quartier."
+    tip: "La voix appuie sur le début de local."

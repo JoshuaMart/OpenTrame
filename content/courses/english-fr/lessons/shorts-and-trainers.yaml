@@ -1,0 +1,78 @@
+schema: 1
+id: shorts-and-trainers
+title: "D’autres vêtements"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: more-clothes
+    type: words
+    text: "Du sport à la soirée, avec une averse au milieu."
+    words:
+      - text: "sweater"
+        translation: "le pull"
+        note: "Au Royaume-Uni, on dit surtout jumper."
+      - text: "shorts"
+        translation: "le short"
+        note: "Toujours au pluriel : these shorts."
+      - text: "tights"
+        translation: "les collants"
+        note: "Toujours au pluriel aussi."
+      - text: "trainers"
+        translation: "les baskets"
+        note: "Aux États-Unis : sneakers."
+      - text: "raincoat"
+        translation: "l’imperméable"
+        note: "Rain, la pluie, et coat, le manteau."
+      - text: "cap"
+        translation: "la casquette"
+        note: "Avec une visière. Sinon, c’est hat."
+      - text: "ring"
+        translation: "la bague"
+      - text: "necklace"
+        translation: "le collier"
+        note: "La fin se dit « liss »."
+
+  - id: shorts-too-big
+    type: gap-choice
+    before: "These"
+    after: "are too big."
+    translation: "Ce short est trop grand."
+    options:
+      - text: "short"
+        feedback: "Short, c’est « court ». Le vêtement prend toujours un -s : shorts."
+      - text: "shorts"
+        correct: true
+        feedback: "Au pluriel, comme trousers."
+      - text: "tights"
+        feedback: "Tights, ce sont les collants. Le short : shorts."
+
+  - id: gym-shoes
+    type: gap-choice
+    before: "I need new"
+    after: "for the gym."
+    translation: "J’ai besoin de nouvelles baskets pour la salle de sport."
+    options:
+      - text: "trainers"
+        correct: true
+        feedback: "Des chaussures pour s’entraîner."
+      - text: "baskets"
+        feedback: "Baskets, ce sont des paniers. Les chaussures : trainers."
+      - text: "boots"
+        feedback: "Boots, ce sont les bottes. Les baskets : trainers."
+
+  - id: say-it
+    type: speaking
+    context: "Vous allez sortir, et il pleut fort."
+    text: "Where’s my raincoat?"
+    translation: "Où est mon imperméable ?"
+    tip: "La voix appuie sur le début de raincoat."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une collègue a une nouvelle bague."
+    text: "I like your ring."
+    translation: "J’aime bien votre bague."
+    tip: "Le g de ring ne s’entend pas : le son finit dans le nez."

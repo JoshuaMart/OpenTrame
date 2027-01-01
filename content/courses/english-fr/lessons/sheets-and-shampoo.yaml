@@ -1,0 +1,114 @@
+schema: 1
+id: sheets-and-shampoo
+title: "La chambre d’hôtel"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: hotel-room-words
+    type: words
+    text: "Ce qu’il y a dans la chambre, et ce qu’il faut demander à la réception."
+    words:
+      - text: "sheet"
+        translation: "le drap"
+        note: "Se dit aussi d’une feuille de papier."
+      - text: "shampoo"
+        translation: "le shampoing"
+      - text: "alarm clock"
+        translation: "le réveil"
+        note: "Sur un téléphone, on dit plutôt alarm."
+      - text: "receptionist"
+        translation: "le réceptionniste"
+      - text: "repair"
+        translation: "réparer"
+        note: "À l’oral, on dit souvent fix."
+      - text: "extra"
+        translation: "supplémentaire"
+        note: "Avant le nom : an extra bed."
+      - text: "double"
+        translation: "double"
+        note: "Une chambre pour deux, avec un grand lit : a double room."
+      - text: "electricity"
+        translation: "l’électricité"
+
+  - id: one-more-blanket
+    type: gap-choice
+    before: "Can I have an"
+    after: "blanket?"
+    translation: "Puis-je avoir une couverture supplémentaire ?"
+    options:
+      - text: "more"
+        feedback: "An more ne se dit pas. Après an, pour une de plus : an extra blanket."
+      - text: "double"
+        feedback: "Double, c’est « pour deux ». Une de plus : an extra blanket."
+      - text: "extra"
+        correct: true
+        feedback: "Une de plus que ce qui est prévu."
+
+  - id: broken-shower
+    type: gap-choice
+    before: "Can you"
+    after: "the shower?"
+    translation: "Pouvez-vous réparer la douche ?"
+    options:
+      - text: "repeat"
+        feedback: "Repeat, c’est répéter. Réparer : repair."
+      - text: "repair"
+        correct: true
+        feedback: "Repair, pour tout ce qui est cassé."
+      - text: "prepare"
+        feedback: "Prepare, c’est préparer. Réparer : repair."
+
+  - id: small-hotel
+    type: reading
+    context: "Dans le train, quelqu’un a laissé le dépliant d’un petit hôtel."
+    form: sign
+    title:
+      text: "YOUR ROOM"
+      translation: "VOTRE CHAMBRE"
+    lines:
+      - text: "There are clean sheets every day."
+        translation: "Il y a des draps propres tous les jours."
+      - text: "The shampoo is free. It’s in the bathroom."
+        translation: "Le shampoing est gratuit. Il est dans la salle de bains."
+      - text: "Is your alarm clock broken? Call the receptionist."
+        translation: "Votre réveil est cassé ? Appelez le réceptionniste."
+      - text: "An extra bed is £15 a night."
+        translation: "Un lit supplémentaire coûte 15 £ par nuit."
+    questions:
+      - question: "Qu’est-ce qui est gratuit ?"
+        line: 2
+        options:
+          - text: "Un lit supplémentaire"
+            feedback: "Il a un prix. Cherchez free."
+          - text: "Le petit déjeuner"
+            feedback: "Le dépliant n’en parle pas. Cherchez free."
+          - text: "Le shampoing"
+            correct: true
+            feedback: "The shampoo is free."
+      - question: "Que faire si le réveil ne marche pas ?"
+        line: 3
+        options:
+          - text: "Appeler la réception"
+            correct: true
+            feedback: "Call the receptionist."
+          - text: "Le réparer"
+            feedback: "Repair n’est pas dans ce dépliant. Cherchez alarm clock."
+          - text: "Changer de chambre"
+            feedback: "Ce n’est pas ce que dit le dépliant. Cherchez alarm clock."
+
+  - id: say-it
+    type: speaking
+    context: "Il fait noir dans votre chambre. Vous appelez la réception."
+    text: "There’s no electricity in my room."
+    translation: "Il n’y a pas d’électricité dans ma chambre."
+    tip: "La voix appuie sur le milieu de electricity, « tri »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous réservez une chambre pour deux."
+    text: "I’d like a double room, please."
+    translation: "Je voudrais une chambre double, s’il vous plaît."
+    tip: "Double se dit presque « dabeul »."

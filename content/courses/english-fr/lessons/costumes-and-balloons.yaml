@@ -1,0 +1,113 @@
+schema: 1
+id: costumes-and-balloons
+title: "Les grands soirs"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: big-nights
+    type: words
+    text: "Pour une soirée que l’on prépare des semaines avant."
+    words:
+      - text: "event"
+        translation: "l’événement"
+      - text: "group"
+        translation: "le groupe"
+      - text: "balloon"
+        translation: "le ballon de baudruche"
+        note: "Pour jouer au foot, c’est ball."
+      - text: "costume"
+        translation: "le déguisement"
+        note: "La veste et le pantalon assortis, c’est suit."
+      - text: "poster"
+        translation: "l’affiche"
+      - text: "dancer"
+        translation: "le danseur"
+      - text: "wish"
+        translation: "le souhait"
+        note: "Faire un vœu : make a wish."
+      - text: "kiss"
+        translation: "le baiser"
+        note: "C’est aussi le verbe, embrasser."
+
+  - id: party-costume
+    type: gap-choice
+    before: "I need a"
+    after: "for the party."
+    translation: "J’ai besoin d’un déguisement pour la fête."
+    options:
+      - text: "suit"
+        feedback: "Suit, c’est le costume du bureau ou du mariage. Le déguisement : a costume."
+      - text: "custom"
+        feedback: "Custom, c’est une coutume. Le déguisement : a costume."
+      - text: "costume"
+        correct: true
+        feedback: "Pour devenir pirate ou fantôme."
+
+  - id: make-a-wish
+    type: gap-choice
+    before: "Close your eyes and make a"
+    after: "."
+    translation: "Fermez les yeux et faites un vœu."
+    options:
+      - text: "wish"
+        correct: true
+        feedback: "Make a wish, juste avant de souffler les bougies."
+      - text: "want"
+        feedback: "Want, c’est le verbe vouloir. Un vœu : a wish."
+      - text: "kiss"
+        feedback: "Kiss, c’est le baiser. Un vœu : a wish."
+
+  - id: costume-party
+    type: reading
+    context: "Au bureau, une affiche est apparue près de la machine à café."
+    form: sign
+    title:
+      text: "OUR BIG PARTY"
+      translation: "NOTRE GRANDE FÊTE"
+    lines:
+      - text: "It’s our biggest event of the year!"
+        translation: "C’est notre plus grand événement de l’année !"
+      - text: "There’s a prize for the best costume."
+        translation: "Il y a un prix pour le meilleur déguisement."
+      - text: "The dancers arrive at nine."
+        translation: "Les danseurs arrivent à neuf heures."
+      - text: "Can you help us with the balloons? Call Ben."
+        translation: "Pouvez-vous nous aider avec les ballons ? Appelez Ben."
+    questions:
+      - question: "Qui peut gagner un prix ?"
+        line: 2
+        options:
+          - text: "Les danseurs"
+            feedback: "Eux, ils ont une heure d’arrivée. Cherchez prize."
+          - text: "La personne la mieux déguisée"
+            correct: true
+            feedback: "A prize for the best costume."
+          - text: "La première personne arrivée"
+            feedback: "Ce n’est pas ce qui compte. Cherchez prize."
+      - question: "Pour quoi Ben a-t-il besoin d’aide ?"
+        line: 4
+        options:
+          - text: "Pour la musique"
+            feedback: "L’affiche ne parle pas de music. Cherchez help."
+          - text: "Pour les déguisements"
+            feedback: "Un déguisement peut gagner un prix, c’est tout. Cherchez help."
+          - text: "Pour les ballons"
+            correct: true
+            feedback: "Help us with the balloons."
+
+  - id: say-it
+    type: speaking
+    context: "Vous entrez dans un salon décoré de toutes les couleurs."
+    text: "Look at the balloons!"
+    translation: "Regardez les ballons !"
+    tip: "La voix appuie sur la fin de balloon."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous invite, et vous sortez votre agenda."
+    text: "When is the event?"
+    translation: "Quand a lieu l’événement ?"
+    tip: "La voix appuie sur la fin de event."

@@ -1,0 +1,76 @@
+schema: 1
+id: coast-and-desert
+title: "La nature, de près et de loin"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: wild-places
+    type: words
+    text: "Du plus petit insecte au plus grand océan."
+    words:
+      - text: "coast"
+        translation: "la côte"
+      - text: "ocean"
+        translation: "l’océan"
+      - text: "desert"
+        translation: "le désert"
+        note: "La voix appuie sur le début. Pour dessert, sur la fin."
+      - text: "wood"
+        translation: "le bois"
+        note: "Plus petit que forest. C’est aussi la matière."
+      - text: "nature"
+        translation: "la nature"
+        note: "En général sans the."
+      - text: "environment"
+        translation: "l’environnement"
+        note: "Avec the : the environment."
+      - text: "insect"
+        translation: "l’insecte"
+      - text: "wildlife"
+        translation: "la faune"
+        note: "Les animaux sauvages. Pas de -s."
+
+  - id: along-the-coast
+    type: gap-choice
+    before: "We walked along the"
+    after: "."
+    translation: "Nous avons marché le long de la côte."
+    options:
+      - text: "cost"
+        feedback: "Cost, c’est le coût, ou coûter. Au bord de la mer : the coast."
+      - text: "coast"
+        correct: true
+        feedback: "Avec oa, comme boat."
+      - text: "desert"
+        feedback: "Desert, c’est le désert. La côte : the coast."
+
+  - id: loves-nature
+    type: gap-choice
+    before: "She loves"
+    after: "."
+    translation: "Elle adore la nature."
+    options:
+      - text: "the nature"
+        feedback: "En général, sans the : she loves nature."
+      - text: "natural"
+        feedback: "Natural, c’est naturel. La nature : nature."
+      - text: "nature"
+        correct: true
+        feedback: "Sans the."
+
+  - id: say-it
+    type: speaking
+    context: "Pendant un pique-nique, quelque chose vous chatouille."
+    text: "There’s an insect on my arm."
+    translation: "Il y a un insecte sur mon bras."
+    tip: "La voix appuie sur le début de insect."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande où habite votre sœur."
+    text: "She lives on the coast."
+    translation: "Elle habite sur la côte."
+    tip: "Coast rime avec toast."

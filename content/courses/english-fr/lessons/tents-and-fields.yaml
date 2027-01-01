@@ -1,0 +1,113 @@
+schema: 1
+id: tents-and-fields
+title: "En plein air"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sleeping-outside
+    type: words
+    text: "Pour une nuit dehors, ou juste un déjeuner."
+    words:
+      - text: "camping"
+        translation: "le camping (l’activité)"
+        note: "Le lieu, c’est campsite."
+      - text: "tent"
+        translation: "la tente"
+      - text: "picnic"
+        translation: "le pique-nique"
+      - text: "field"
+        translation: "le champ"
+        note: "Se dit aussi d’un terrain de sport."
+      - text: "grass"
+        translation: "l’herbe"
+      - text: "path"
+        translation: "le sentier"
+      - text: "farm"
+        translation: "la ferme"
+        note: "Farmer, l’agriculteur, vient de là."
+      - text: "ground"
+        translation: "le sol"
+        note: "Le sol, dehors. Dans une maison, c’est floor."
+
+  - id: camping-last-weekend
+    type: gap-choice
+    before: "Did you go"
+    after: "last weekend?"
+    translation: "Avez-vous fait du camping le week-end dernier ?"
+    options:
+      - text: "to camping"
+        feedback: "Comme go swimming, go camping se dit sans to."
+      - text: "campsite"
+        feedback: "Campsite, c’est le terrain. L’activité : go camping."
+      - text: "camping"
+        correct: true
+        feedback: "Go camping, sans to ni the."
+
+  - id: sitting-in-the-park
+    type: gap-choice
+    before: "The children are sitting on the"
+    after: "in the park."
+    translation: "Les enfants sont assis par terre dans le parc."
+    options:
+      - text: "ground"
+        correct: true
+        feedback: "Le sol, dehors."
+      - text: "floor"
+        feedback: "Floor, c’est le sol d’une maison. Dehors : the ground."
+      - text: "path"
+        feedback: "Path, c’est le sentier. Par terre : on the ground."
+
+  - id: green-farm
+    type: reading
+    context: "Dans le bus, une publicité vous fait rêver de grand air."
+    form: sign
+    title:
+      text: "CAMPING AT GREEN FARM"
+      translation: "CAMPING À GREEN FARM"
+    lines:
+      - text: "Put your tent in the big field."
+        translation: "Installez votre tente dans le grand champ."
+      - text: "You can have a picnic on the grass."
+        translation: "Vous pouvez pique-niquer sur l’herbe."
+      - text: "There’s a path from the farm to the beach."
+        translation: "Il y a un sentier de la ferme à la plage."
+      - text: "Please don’t play music at night."
+        translation: "S’il vous plaît, pas de musique la nuit."
+    questions:
+      - question: "Où faut-il mettre sa tente ?"
+        line: 1
+        options:
+          - text: "Près de la plage"
+            feedback: "La plage est au bout du sentier. Cherchez tent."
+          - text: "Dans le grand champ"
+            correct: true
+            feedback: "In the big field."
+          - text: "Derrière la ferme"
+            feedback: "La publicité ne dit pas behind. Cherchez tent."
+      - question: "Comment aller de la ferme à la plage ?"
+        line: 3
+        options:
+          - text: "Par un sentier"
+            correct: true
+            feedback: "There’s a path."
+          - text: "En bus"
+            feedback: "Il n’y a pas de bus ici. Cherchez beach."
+          - text: "Par la route"
+            feedback: "La publicité ne parle pas de road. Cherchez beach."
+
+  - id: say-it
+    type: speaking
+    context: "Il fait beau, et vous avez du pain et du fromage."
+    text: "Would you like to have a picnic?"
+    translation: "Voulez-vous faire un pique-nique ?"
+    tip: "La voix appuie sur le début de picnic."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "En promenade, vous ne savez plus par où passer."
+    text: "Where’s the path?"
+    translation: "Où est le sentier ?"
+    tip: "Path finit par un th soufflé."

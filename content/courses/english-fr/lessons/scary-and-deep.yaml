@@ -1,0 +1,72 @@
+schema: 1
+id: scary-and-deep
+title: "Des impressions fortes"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: strong-words
+    type: words
+    text: "Pour les films, les vacances, et les mauvaises surprises."
+    words:
+      - text: "scary"
+        translation: "effrayant"
+        note: "Ce qui fait peur. Vous, vous êtes scared."
+      - text: "fantastic"
+        translation: "fantastique"
+      - text: "surprising"
+        translation: "surprenant"
+        note: "Ce qui surprend. Vous, vous êtes surprised."
+      - text: "real"
+        translation: "réel"
+        note: "Le contraire de faux : real gold, du vrai or. Vraiment : really."
+      - text: "deep"
+        translation: "profond"
+        note: "Pour l’eau, un trou ou un sommeil."
+      - text: "dead"
+        translation: "mort"
+        note: "Mourir, c’est die."
+
+  - id: scary-film
+    type: gap-choice
+    before: "It was a"
+    after: "film."
+    translation: "C’était un film effrayant."
+    options:
+      - text: "scared"
+        feedback: "Scared, c’est la personne qui a peur. Le film : scary."
+      - text: "scary"
+        correct: true
+        feedback: "Il fait peur."
+      - text: "afraid"
+        feedback: "Afraid, c’est la personne qui a peur, et jamais devant un nom. Le film : scary."
+
+  - id: deep-lake
+    type: gap-choice
+    before: "The lake is very"
+    after: "."
+    translation: "Le lac est très profond."
+    options:
+      - text: "deep"
+        correct: true
+        feedback: "De la surface jusqu’au fond."
+      - text: "high"
+        feedback: "High va vers le haut. Vers le fond : deep."
+      - text: "dead"
+        feedback: "Dead, c’est « mort ». Profond : deep."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande comment était le concert."
+    text: "It was fantastic!"
+    translation: "C’était fantastique !"
+    tip: "La voix appuie sur le milieu de fantastic."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie vous montre une lourde bague jaune."
+    text: "Is it real gold?"
+    translation: "Est-ce du vrai or ?"
+    tip: "Real se dit presque « ri-eul »."

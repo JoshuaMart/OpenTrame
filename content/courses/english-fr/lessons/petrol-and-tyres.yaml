@@ -1,0 +1,76 @@
+schema: 1
+id: petrol-and-tyres
+title: "Ennuis et voiture"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-road
+    type: words
+    text: "Pour le jour où la voiture décide de s’arrêter."
+    words:
+      - text: "danger"
+        translation: "le danger"
+      - text: "ambulance"
+        translation: "l’ambulance"
+      - text: "trouble"
+        translation: "les ennuis"
+        note: "Sans a : I’m in trouble, « j’ai des ennuis »."
+      - text: "missing"
+        translation: "disparu"
+        note: "Pour un objet ou une personne."
+      - text: "drop"
+        translation: "laisser tomber"
+        note: "Au passé : dropped."
+      - text: "petrol"
+        translation: "l’essence"
+        note: "Aux États-Unis : gas."
+      - text: "tyre"
+        translation: "le pneu"
+        note: "Aux États-Unis : tire."
+      - text: "engine"
+        translation: "le moteur"
+
+  - id: some-petrol
+    type: gap-choice
+    before: "We need some"
+    after: "."
+    translation: "Nous avons besoin d’essence."
+    options:
+      - text: "essence"
+        feedback: "Essence, c’est l’essentiel, ou un extrait. Pour la voiture : petrol."
+      - text: "petrol"
+        correct: true
+        feedback: "Un faux ami : ce n’est pas le pétrole, oil."
+      - text: "engine"
+        feedback: "Engine, c’est le moteur. L’essence : petrol."
+
+  - id: dropped-phone
+    type: gap-choice
+    before: "I"
+    after: "my phone yesterday."
+    translation: "J’ai laissé tomber mon téléphone hier."
+    options:
+      - text: "fell"
+        feedback: "Fell, c’est le passé de fall, tomber. Laisser tomber un objet : dropped."
+      - text: "threw"
+        feedback: "Threw, c’est « ai lancé », exprès. Laisser tomber : dropped."
+      - text: "dropped"
+        correct: true
+        feedback: "Avec deux p au passé."
+
+  - id: say-it
+    type: speaking
+    context: "Devant vous, un cycliste tombe et ne se relève pas."
+    text: "Call an ambulance!"
+    translation: "Appelez une ambulance !"
+    tip: "La voix appuie sur le début de ambulance."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "La voiture fait un drôle de bruit, puis plus aucun."
+    text: "There’s a problem with the engine."
+    translation: "Il y a un problème avec le moteur."
+    tip: "La voix appuie sur le début de engine."
