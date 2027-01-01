@@ -1,6 +1,6 @@
-# Plan : vocabulaire et évaluation de niveau (anglais)
+# Plan : vocabulaire, évaluation et niveau B1 (anglais)
 
-**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et les deux évaluations.** Restent les leçons B1.
+**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et les deux évaluations.** Restent les leçons B1, [à valider](#niveau-b1--proposition-à-valider).
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -26,7 +26,7 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 - [x] **4. Évaluation A1 → A2 :** 82 questions, le calcul et l’écran (P96). Questions relues par une IA, par aucune personne. La durée et le seuil restent à vérifier avec de vrais élèves.
 - [x] **5. Deuxième série, A2 :** V42 à V63, en 22 leçons courtes, dont neuf avec une lecture, une par épisode (P97).
 - [x] **6. Évaluation A2 → B1 :** 96 questions, avec le même calcul et le même écran (P98). Relues par une IA, par aucune personne.
-- [ ] **7. Leçons B1.** Un seul épisode existe. Avant cela, réussir l’évaluation A2 ne mène presque nulle part.
+- [ ] **7. Leçons B1.** Un seul épisode existe : réussir l’évaluation A2 ne mène presque nulle part. Neuf épisodes sont proposés plus bas (P100), à valider avant d’écrire.
 
 À chaque série, réutiliser les mots dans les dialogues et les lectures de l’épisode : un mot vu une seule fois se retient mal.
 
@@ -174,3 +174,149 @@ Tous sont dans la liste de Cambridge, et aucun n’apparaissait avant ce plan da
 | V61 | 9 · Expériences | **Donner son impression, 2** | *scary* effrayant · *fantastic* fantastique · *surprising* surprenant · *real* réel · *deep* profond · *dead* mort | nouvelle | *Scary* fait peur, *scared* a peur |
 | V62 | 9 · Expériences | **Verbes pour raconter** | *die* mourir · *draw* dessiner · *invent* inventer · *explore* explorer · *complete* terminer · *enter* entrer dans · *ride* monter à (cheval, vélo) · *collect* collectionner | nouvelle | *Enter the room*, sans *in* |
 | V63 | 9 · Expériences | **Petits mots, 3** | *actually* en fait · *recently* récemment · *suddenly* soudain · *unfortunately* malheureusement · *luckily* heureusement · *immediately* immédiatement · *except* sauf · *several* plusieurs | nouvelle | Faux ami : *actually* n’est pas « actuellement » |
+
+## Niveau B1 : proposition à valider
+
+**Proposé** (P100) le 1er janvier 2027, rien n’est écrit. Après l’évaluation A2, l’élève ne trouve qu’un épisode B1, « Quoi de neuf ? » (épisode 19). Cette proposition en ajoute **neuf, comme en A1 et en A2**.
+
+| | Leçons |
+|---|---|
+| Règles : les 41 notions B1 sans leçon, et une nouvelle | 42 |
+| Scènes : par épisode, une lecture, une écoute, deux dialogues et une leçon à voix haute | 45 |
+| Mots, première série : trois listes par épisode, 216 mots | 27 |
+| Mots, deuxième série : trois autres listes par épisode, 216 mots | 27 |
+| **Total** | **141** |
+
+Pour comparer, les notions A1 ont 129 leçons, et celles de A2 en ont 118.
+
+### Les épisodes
+
+La personne habite toujours Manchester, avec les mêmes voisins et collègues. L’ordre suit les règles : aucune n’arrive avant celles dont elle a besoin.
+
+| Épisode | Titre | Situation | L’histoire |
+|---|---|---|---|
+| 20 | **Le poste de Sarah** | Parler de son parcours | Sarah part pour Londres, et son poste est libre. Vous vous présentez : ce que vous avez fait, depuis quand, et pourquoi vous. |
+| 21 | **Un week-end à Londres** | Organiser un voyage, se renseigner | Sarah vous invite. Il faut choisir un train, demander poliment, et changer de plan quand la ligne est fermée. |
+| 22 | **Le nouveau voisin** | Faire connaissance, trouver des points communs | Quelqu’un s’installe au deuxième étage. Grace veut tout savoir, et c’est vous qui posez les questions. |
+| 23 | **De l’eau au plafond** | Signaler un problème, réclamer | Une tache grandit dans votre salon. D’où vient l’eau ? Il faut appeler, expliquer, puis réclamer. |
+| 24 | **La vieille photo** | Raconter un souvenir | Derrière un meuble, vous trouvez une photo de l’immeuble. Une voisine âgée se souvient de tout, ou presque. |
+| 25 | **Une bonne résolution** | Parler de sa santé et de ses habitudes | Liam vous inscrit à une course. Le médecin, lui, voudrait d’abord que vous dormiez. |
+| 26 | **Le film de Ben** | Défendre son avis | Ben a tourné un petit film, et il veut un avis honnête. Tout le bureau en a un, et personne n’a le même. |
+| 27 | **On m’a dit que…** | Rapporter ce que quelqu’un a dit | Une rumeur circule au bureau. Qui a dit quoi, et à qui ? Vous remontez jusqu’à la source. |
+| 28 | **Et si vous partiez ?** | Peser une décision | On vous propose un poste à Dublin, près d’Emma. Il reste une semaine pour répondre. |
+
+### Les règles et les scènes
+
+| Épisode | Règles | Scènes |
+|---|---|---|
+| 20 | Present perfect ou prétérit · Have been + -ing · Verbe ou adjectif + préposition · Without speaking, préposition + -ing | Lire une offre d’emploi · écouter des collègues parler de leur parcours · expliquer à Ben pourquoi ce poste · passer l’entretien |
+| 21 | Questions indirectes · Must et mustn’t · Might et may · Be going to ou will · Much better, a bit older | Lire un avis de travaux · écouter des annonces de gare · se renseigner au guichet · changer le plan avec Sarah |
+| 22 | So do I, neither do I · Isn’t it, don’t you · Who called? Questions sans do ni did · Myself, yourself · Each other · Both, either, neither | Lire le mot du voisin dans l’entrée · écouter Grace et ses questions · le rencontrer dans l’escalier · dîner à trois |
+| 23 | Passif au présent et au prétérit · So et such · Must be et can’t be · Turn it off, où placer la particule | Lire le contrat d’entretien · écouter le répondeur du plombier · appeler la propriétaire · réclamer, parce que personne n’est venu |
+| 24 | Used to · Could et was able to · Had + participe passé · For, during, while | Lire le dos de la photo et un vieil article · écouter la voisine raconter · lui poser des questions · raconter l’histoire à Emma |
+| 25 | To ou -ing après un verbe · Make et let · Vouloir ou demander que quelqu’un fasse · Few, a few, little, a little · As … as | Lire le programme de la course · écouter les conseils du club · voir le médecin · convaincre Liam de ralentir |
+| 26 | Although, however, despite · Fortunately, clearly, apparently · Actually, eventually · Probably et definitely avec une négation · As ou like | Lire trois critiques · écouter les avis à la sortie · répondre à Ben, avec honnêteté · se mettre d’accord sur un film |
+| 27 | Discours indirect · He asked where I was, told me to wait · Quand supprimer who, which, that · The person I talked to, préposition à la fin · What, whose, where pour relier | Lire les messages de l’équipe · écouter trois versions de la même histoire · demander qui a dit quoi · rapporter la réunion à Sarah, au téléphone |
+| 28 | When et as soon as pour le futur · If + présent, will · If + prétérit, would · Know, want, believe sans -ing | Lire l’offre de Dublin · écouter les avis de chacun · peser le pour et le contre avec Grace · annoncer votre choix, quel qu’il soit |
+
+- **Une règle nouvelle :** *both, either, neither*. Elle manque au cours, et une des sources la place en B1.
+- **Quatre règles déjà aperçues en A2**, à traiter plus vite : *who, which, that* supprimés (« the photos you took »), la place de la particule (*turn it off*), *fortunately* et les mots proches, *actually*.
+- **Restent en B2 :** le troisième conditionnel, *should have*, *must have* et *will be + -ing*. Une des sources les met en B1, le cours les a déjà classés en B2.
+
+### Les mots
+
+Comparaison avec la [liste de l’examen B1 Preliminary](https://www.cambridgeenglish.org/pl/Images/506887-b1-preliminary-vocabulary-list.pdf) de Cambridge, version d’août 2025, environ 3 100 entrées comptées. Elle reprend plus de 90 % de celle de A2.
+
+| | Entrées couvertes |
+|---|---|
+| Aujourd’hui | 1 267, soit 41 % |
+| Avec la première série B1 (216 mots) | 1 493, soit 48 % |
+| Avec les deux séries B1 (432 mots) | 1 715, soit 55 % |
+
+- **55 %, ce n’est pas assez pour dire « prêt pour B2 ».** Pour arriver à 70 %, il faudrait environ 450 entrées de plus. Une [étude](https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&Alexiou.pdf) place le niveau B1 entre 2 750 et 3 250 mots connus en anglais, sur un test de 5 000 mots : le cours en aurait environ 1 700.
+- Les 432 mots sont tous dans la liste de Cambridge, et aucun n’est dans une liste ou une phrase juste du cours. Un script l’a vérifié, et chacun n’apparaît qu’une fois. 76 manquaient aussi pour A2.
+- Le choix et les traductions sont de l’agent : pas de mesure de fréquence, pas de relecture par un professeur.
+- Une liste, une notion, une leçon courte, comme pour les séries précédentes. Une lecture par épisode et par série.
+
+#### Première série, B1 (216 mots, 27 listes)
+
+| N° | Épisode | Liste | Mots | À signaler |
+|---|---|---|---|---|
+| V64 | 20 | **Chercher un emploi** | *apply* postuler · *interview* l’entretien · *employer* l’employeur · *employee* le salarié · *salary* le salaire · *skill* la compétence · *qualification* le diplôme · *experience* l’expérience | *Apply for a job* |
+| V65 | 20 | **Réussir** | *achieve* atteindre (un but) · *succeed* réussir · *success* la réussite · *progress* les progrès · *ability* la capacité · *responsible* responsable · *reliable* fiable · *confident* sûr de soi | *Progress* n’a pas de pluriel |
+| V66 | 20 | **Dans l’entreprise** | *organise* organiser · *deal with* s’occuper de · *attend* assister à · *contact* contacter · *produce* produire · *product* le produit · *industry* l’industrie · *presentation* la présentation | Faux ami : *attend* n’est pas « attendre » |
+| V67 | 21 | **Avant le départ** | *abroad* à l’étranger · *arrange* prévoir (un rendez-vous) · *confirm* confirmer · *reserve* réserver · *departure* le départ · *arrival* l’arrivée · *destination* la destination · *brochure* la brochure |  |
+| V68 | 21 | **Se déplacer** | *public transport* les transports en commun · *traffic jam* l’embouteillage · *crossroads* le carrefour · *pavement* le trottoir · *route* l’itinéraire · *ferry* le ferry · *fare* le prix du trajet · *vehicle* le véhicule | *Pavement* : *sidewalk* aux États-Unis. Faux ami : *route* |
+| V69 | 21 | **Comparer, choisir** | *choice* le choix · *compare* comparer · *avoid* éviter · *include* comprendre (inclure) · *advantage* l’avantage · *disadvantage* l’inconvénient · *convenient* pratique · *necessary* nécessaire | *Avoid* est suivi de *-ing* |
+| V70 | 22 | **Les relations** | *relationship* la relation · *friendship* l’amitié · *get on* s’entendre · *trust* faire confiance à · *introduce* présenter (quelqu’un) · *stranger* l’inconnu · *neighbourhood* le quartier · *belong* appartenir | Faux amis : *stranger* n’est pas « étranger », *introduce* n’est pas « introduire » |
+| V71 | 22 | **Le caractère** | *generous* généreux · *honest* honnête · *selfish* égoïste · *sensible* raisonnable · *cheerful* joyeux · *strict* strict · *jealous* jaloux · *bossy* autoritaire | Faux ami : *sensible* |
+| V72 | 22 | **Parler ensemble** | *conversation* la conversation · *opinion* l’avis · *chat* bavarder · *mention* mentionner · *promise* promettre · *apologise* s’excuser · *argue* se disputer · *disagree* ne pas être d’accord | Faux ami : *argue* |
+| V73 | 23 | **Ce qui ne marche plus** | *fix* réparer · *replace* remplacer · *damage* abîmer · *pipe* le tuyau · *plug* la prise · *switch* l’interrupteur · *lock* fermer à clé · *hole* le trou | *Repair* est déjà dans V43 : *fix* est plus familier |
+| V74 | 23 | **Se plaindre** | *complain* se plaindre · *complaint* la réclamation · *reply* répondre · *refuse* refuser · *reason* la raison · *fault* la faute · *solve* résoudre · *deliver* livrer | Faux ami : *deliver* n’est pas « délivrer » |
+| V75 | 23 | **Le ménage** | *tidy* ranger · *housework* le ménage · *messy* en désordre · *dust* la poussière · *iron* repasser · *dishwasher* le lave-vaisselle · *throw away* jeter · *waste* gaspiller | *Housework* ne se compte pas ; le *r* de *iron* ne s’entend pas au Royaume-Uni |
+| V76 | 24 | **Autrefois** | *memory* le souvenir · *nowadays* de nos jours · *former* ancien (d’avant) · *previous* précédent · *traditional* traditionnel · *old-fashioned* démodé · *generation* la génération · *period* la période | *Former* se place avant le nom : *my former boss* |
+| V77 | 24 | **Une aventure** | *adventure* l’aventure · *hide* se cacher · *escape* s’échapper · *appear* apparaître · *disappear* disparaître · *rescue* sauver · *realise* se rendre compte · *notice* remarquer | Verbes à part : *hide, hid, hidden* |
+| V78 | 24 | **Petits repères** | *at first* au début · *afterwards* ensuite · *meanwhile* pendant ce temps · *at least* au moins · *in the end* finalement · *anyway* de toute façon · *by mistake* par erreur · *on purpose* exprès | *Eventually* veut aussi dire « finalement » : vu avec la règle des faux amis |
+| V79 | 25 | **Ses habitudes** | *habit* l’habitude · *active* actif · *energy* l’énergie · *diet* l’alimentation · *get fit* se remettre en forme · *give up* arrêter (une habitude) · *stressful* stressant · *weak* faible | *Give up smoking*, avec *-ing* |
+| V80 | 25 | **Chez le médecin** | *appointment* le rendez-vous · *patient* le patient · *illness* la maladie · *fever* la fièvre · *injure* blesser · *prescription* l’ordonnance · *pill* la pilule · *recover* se rétablir | *Appointment* : jamais pour un rendez-vous entre amis |
+| V81 | 25 | **Conseiller, essayer** | *advise* conseiller · *recommend* recommander · *persuade* convaincre · *warn* prévenir (d’un danger) · *consider* envisager · *attempt* tenter · *effort* l’effort · *aim* le but | *Advise* avec un *s*, *advice* avec un *c* |
+| V82 | 26 | **Au cinéma** | *character* le personnage · *plot* l’intrigue · *scene* la scène · *director* le réalisateur · *audience* le public · *review* la critique · *comedy* la comédie · *documentary* le documentaire | Faux amis : *character*, *audience* |
+| V83 | 26 | **Donner son avis** | *brilliant* génial · *terrible* horrible · *enjoyable* agréable · *disappointing* décevant · *confusing* déroutant · *clear* clair · *typical* typique · *ordinary* ordinaire | Faux ami : *terrible* est toujours négatif |
+| V84 | 26 | **Nuancer** | *completely* complètement · *extremely* extrêmement · *rather* plutôt · *slightly* légèrement · *nearly* presque · *mainly* principalement · *rarely* rarement · *obviously* évidemment | *Nearly* et *almost* (V5) veulent dire la même chose |
+| V85 | 27 | **Transmettre** | *announce* annoncer · *inform* informer · *remind* rappeler (faire penser à) · *explanation* l’explication · *note* le mot (écrit) · *translate* traduire · *interrupt* interrompre · *hang up* raccrocher | *Remind me to call*, mais *remember to call* |
+| V86 | 27 | **Vrai ou faux** | *fact* le fait · *truth* la vérité · *false* faux · *certain* certain · *doubt* le doute · *example* l’exemple · *detail* le détail · *exact* exact | *In fact* : « en fait » |
+| V87 | 27 | **Une réunion** | *report* le rapport · *document* le document · *conference* la conférence · *decision* la décision · *option* l’option · *method* la méthode · *result* le résultat · *purpose* l’objectif | Presque tous ressemblent au français : vite appris, mais à bien prononcer |
+| V88 | 28 | **Peser le pour et le contre** | *chance* la possibilité · *opportunity* l’occasion · *possible* possible · *impossible* impossible · *likely* probable · *future* l’avenir · *plan* le projet · *challenge* le défi | Faux ami : *chance* n’est pas la chance (*luck*) |
+| V89 | 28 | **L’environnement** | *protect* protéger · *destroy* détruire · *recycle* recycler · *climate change* le changement climatique · *planet* la planète · *pollution* la pollution · *litter* les déchets (par terre) · *flood* l’inondation |  |
+| V90 | 28 | **Relier ses idées** | *as well* aussi · *therefore* donc · *otherwise* sinon · *whether* si (oui ou non) · *whenever* chaque fois que · *whatever* quoi que · *according to* selon · *within* en moins de | *Whether* ne sert pas pour une condition : *if* |
+
+#### Deuxième série, B1 (216 mots, 27 listes)
+
+| N° | Épisode | Liste | Mots | À signaler |
+|---|---|---|---|---|
+| V91 | 20 | **Les professions** | *lawyer* l’avocat · *accountant* le comptable · *architect* l’architecte · *hairdresser* le coiffeur · *secretary* le secrétaire · *librarian* le bibliothécaire · *firefighter* le pompier · *soldier* le soldat | *I’m a lawyer*, avec *a* |
+| V92 | 20 | **Temps et contrat** | *full-time* à plein temps · *part-time* à temps partiel · *temporary* temporaire · *permanent* permanent · *unemployed* au chômage · *retire* prendre sa retraite · *volunteer* le bénévole · *wages* la paie |  |
+| V93 | 20 | **Après le lycée** | *education* les études, l’enseignement · *college* l’établissement d’études supérieures · *degree* le diplôme universitaire · *certificate* le certificat · *graduate* obtenir son diplôme · *lecture* le cours magistral · *essay* la dissertation · *research* la recherche | Faux amis : *college*, *lecture* |
+| V94 | 21 | **Passer la frontière** | *border* la frontière · *customs* la douane · *visa* le visa · *boarding pass* la carte d’embarquement · *cabin* la cabine · *land* atterrir · *currency* la monnaie (d’un pays) · *embassy* l’ambassade | Faux ami : *customs*, la douane |
+| V95 | 21 | **À visiter** | *palace* le palais · *cathedral* la cathédrale · *tower* la tour · *statue* la statue · *fountain* la fontaine · *attraction* le site touristique · *ancient* antique, très ancien · *historic* historique | Faux ami : *ancient* |
+| V96 | 21 | **Mesurer** | *distance* la distance · *mile* le mile (1,6 km) · *length* la longueur · *height* la hauteur, la taille · *weight* le poids · *weigh* peser · *speed* la vitesse · *amount* la quantité |  |
+| V97 | 22 | **La famille, 2** | *nephew* le neveu · *niece* la nièce · *grandson* le petit-fils · *granddaughter* la petite-fille · *twin* le jumeau · *marriage* le mariage · *childhood* l’enfance · *elderly* âgé | *Marriage* est l’union, *wedding* la fête |
+| V98 | 22 | **L’apparence** | *attractive* séduisant · *handsome* beau (un homme) · *cute* mignon · *ugly* laid · *curly* bouclé · *bald* chauve · *moustache* la moustache · *middle-aged* d’âge moyen |  |
+| V99 | 22 | **Ses loisirs, 2** | *take up* se mettre à (une activité) · *chess* les échecs · *board game* le jeu de société · *puzzle* le casse-tête · *instrument* l’instrument · *knit* tricoter · *hike* faire une randonnée · *photography* la photographie | *Knit* : le *k* ne s’entend pas |
+| V100 | 23 | **L’équipement** | *balcony* le balcon · *rug* le tapis · *cushion* le coussin · *duvet* la couette · *kettle* la bouilloire · *freezer* le congélateur · *ladder* l’échelle · *bulb* l’ampoule | Faux ami : *duvet* |
+| V101 | 23 | **Sur l’ordinateur** | *file* le fichier · *software* le logiciel · *search* chercher (sur un site) · *connect* connecter · *install* installer · *update* mettre à jour · *delete* supprimer · *record* enregistrer (un son) |  |
+| V102 | 23 | **Au toucher, à l’œil** | *sharp* coupant · *thick* épais · *narrow* étroit · *loose* ample, mal fixé · *smooth* lisse · *rough* rugueux · *steep* raide (une pente) · *tiny* minuscule | *Loose* n’est pas *lose* |
+| V103 | 24 | **Rois et guerres** | *king* le roi · *queen* la reine · *army* l’armée · *enemy* l’ennemi · *battle* la bataille · *war* la guerre · *peace* la paix · *flag* le drapeau | Le roi et la reine des échecs : même mot |
+| V104 | 24 | **Une enquête** | *crime* la criminalité, le délit · *thief* le voleur · *rob* voler, braquer · *arrest* arrêter · *judge* le juge · *prison* la prison · *guilty* coupable · *prove* prouver | *Rob* une banque, *steal* de l’argent |
+| V105 | 24 | **Les gestes, 2** | *touch* toucher · *knock* frapper (à la porte) · *shake* secouer · *pour* verser · *fold* plier · *hang* accrocher · *kick* donner un coup de pied · *slip* glisser | *Shake, shook, shaken* |
+| V106 | 25 | **Le corps, 2** | *shoulder* l’épaule · *lip* la lèvre · *knee* le genou · *ankle* la cheville · *thumb* le pouce · *tongue* la langue · *bone* l’os · *skin* la peau | Le *k* de *knee* et le *b* de *thumb* ne s’entendent pas |
+| V107 | 25 | **Le sport, 2** | *athlete* l’athlète · *compete* participer à une compétition · *league* le championnat · *beat* battre · *point* le point · *pitch* le terrain (de football) · *court* le court (de tennis) · *helmet* le casque | *Beat* une équipe, *win* un match |
+| V108 | 25 | **À manger, 3** | *cabbage* le chou · *cucumber* le concombre · *pea* le petit pois · *flour* la farine · *lamb* l’agneau · *salmon* le saumon · *spicy* épicé · *sour* acide | Le *l* de *salmon* ne s’entend pas |
+| V109 | 26 | **Les médias** | *article* l’article · *headline* le gros titre · *author* l’auteur · *publish* publier · *channel* la chaîne · *programme* l’émission · *advertisement* la publicité · *celebrity* la célébrité | *Advertisement* : souvent *ad* ou *advert* |
+| V110 | 26 | **Sur scène** | *stage* la scène (le lieu) · *musician* le musicien · *drum* le tambour · *tune* l’air (la mélodie) · *festival* le festival · *poem* le poème · *sculpture* la sculpture · *entertainment* le divertissement | Faux ami : *stage* |
+| V111 | 26 | **Ce que l’on ressent** | *annoyed* agacé · *embarrassed* gêné · *ashamed* honteux · *disappointed* déçu · *anxious* inquiet · *exhausted* épuisé · *relieved* soulagé · *delighted* ravi | *Embarrassed* est « gêné », pas « embarrassant » |
+| V112 | 27 | **La société** | *society* la société · *government* le gouvernement · *politician* le politicien · *election* l’élection · *public* public · *population* la population · *tax* l’impôt · *duty* le devoir | Faux ami : *society* n’est pas l’entreprise |
+| V113 | 27 | **L’argent, 2** | *bank account* le compte en banque · *coin* la pièce · *afford* avoir les moyens de · *worth* qui vaut · *bargain* la bonne affaire · *reduce* réduire · *owe* devoir (de l’argent) · *loan* le prêt | Faux ami : *coin* |
+| V114 | 27 | **Ce que l’on pense** | *accept* accepter · *admit* admettre · *expect* s’attendre à · *intend* avoir l’intention de · *depend* dépendre · *affect* avoir un effet sur · *deserve* mériter · *exist* exister | *It depends on*, pas *of* |
+| V115 | 28 | **Les paysages** | *valley* la vallée · *cliff* la falaise · *cave* la grotte · *waterfall* la cascade · *stream* le ruisseau · *rock* le rocher · *stone* la pierre · *sand* le sable | Faux ami : *cave* |
+| V116 | 28 | **Les animaux, 2** | *bear* l’ours · *monkey* le singe · *goat* la chèvre · *frog* la grenouille · *bee* l’abeille · *butterfly* le papillon · *whale* la baleine · *shark* le requin |  |
+| V117 | 28 | **Le temps qu’il fera** | *forecast* les prévisions · *sunshine* le soleil (la lumière) · *shade* l’ombre · *breeze* la brise · *mild* doux (le temps) · *freezing* glacial · *thunder* le tonnerre · *lightning* les éclairs | *Lightning* ne se compte pas |
+
+### L’ordre de travail
+
+Trois épisodes à la fois : règles, première série de mots et scènes ensemble, avec relecture par une IA et essai à chaque lot.
+
+- [ ] **7a.** Épisodes 20 à 22 : 15 règles, 9 listes, 15 scènes, soit 39 leçons.
+- [ ] **7b.** Épisodes 23 à 25 : 13 règles, 9 listes, 15 scènes, soit 37 leçons.
+- [ ] **7c.** Épisodes 26 à 28 : 14 règles, 9 listes, 15 scènes, soit 38 leçons.
+- [ ] **7d.** Deuxième série de mots : 27 leçons.
+
+À chaque lot, quatre phrases d’entraînement par règle, comme en A1 et A2 (P56). **Pas d’évaluation B1 pour l’instant :** elle ouvrirait un niveau B2 vide, avec trop peu de mots pour avoir un sens.
+
+### À décider
+
+1. **Les neuf épisodes**, leur ordre et leur histoire.
+2. **La taille :** les deux séries de mots, ou la première seulement pour commencer.
+3. ***Both, either, neither*** : l’ajouter, ou non.
+
+Sources des règles : [examenglish](https://www.examenglish.com/grammar/b1_grammar.html), [programme B1 de l’université Ca’ Foscari](https://www.unive.it/pag/fileadmin/user_upload/centri/CLA/documenti/Sillabi/Inglese/B1_syllabus.pdf) et la liste CEFR-J déjà suivie par le cours. Situations : [British Council](https://learnenglish.britishcouncil.org/level/understand-your-level/b1-intermediate), qui cite les voyages, les projets, les souvenirs, le travail et le fait de justifier un avis.

@@ -24,7 +24,7 @@ Lecteur visé : un adulte francophone qui débute ou reprend l’anglais, et un 
 | 12 | **Pas d’écriture libre** | Constaté | Demande de corriger une réponse ouverte (O6). Hors de portée sans IA, sauf réponses très courtes |
 | 13 | **Urgences et formalités** : accident, police, adresse, courriel, mot de passe | Constaté | Une situation A2 |
 | 14 | ***I’d like*, *this / that* et la nourriture arrivent en A2**, car leur épisode est A2. On finit donc A1 sans savoir commander | Constaté | **Fait** (D37) : épisode `first-cafe`, cinquième du niveau A1 |
-| 15 | **B1 et B2 presque vides** : 2 notions prêtes sur 43, puis 0 sur 20 | Constaté | Après A2 (D24) |
+| 15 | **B1 et B2 presque vides** : 2 notions prêtes sur 43, puis 0 sur 20 | Constaté | Après A2 (D24). Neuf épisodes B1 proposés dans `PLAN.md` (P100) |
 | 16 | ***Why*, *who* dans une question, *how often* et *its* n’ont pas de leçon** : `where-when-how` et `his-or-her` les laissent de côté | Constaté, en relisant les phrases d’entraînement | **Fait** (D46) : `who-and-why` et `its-or-it-is` |
 
 Le niveau des notions n’a pas été revu : il demande un professeur.
