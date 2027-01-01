@@ -21,9 +21,9 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 
 - [x] **1. Première série :** V1 à V25, en 25 leçons courtes, une par liste. Le plan en prévoyait 17, une par épisode, mais une leçon n’appartient qu’à une notion : deux listes sur des thèmes différents se révisent mieux à part.
 - [ ] **2. Suivre chaque mot.** Aujourd’hui, une erreur compte pour toute la liste. Avec près de 800 mots, les révisions seraient trop imprécises.
-- [ ] **3. Deuxième série, A1 :** V26 à V41, environ 9 leçons.
+- [ ] **3. Deuxième série, A1 :** V26 à V41, 16 leçons courtes.
 - [ ] **4. Évaluation A1 → A2 :** les questions, le calcul, l’écran.
-- [ ] **5. Deuxième série, A2 :** V42 à V63, environ 13 leçons.
+- [ ] **5. Deuxième série, A2 :** V42 à V63, 22 leçons courtes.
 - [ ] **6. Évaluation A2 → B1 :** les questions seulement, le code est le même.
 - [ ] **7. Leçons B1.** Un seul épisode existe. Avant cela, réussir l’évaluation A2 ne mène presque nulle part.
 
