@@ -65,15 +65,15 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, préparer une fête | Projets prévus, quand se passer de *the*, *give it to me*, *to* pour dire « pour », *turn it off*, puis une écoute et trois dialogues, et quatre phrases à voix haute | 9 | 37 |
 | **Anglais**, raconter ses expériences | Deux dialogues, et quatre phrases à voix haute. Les règles sont dans « le passé » et « les adverbes » | 3 | 8 |
 | **Anglais**, prendre des nouvelles | Deux dialogues, et quatre phrases à voix haute. Les règles sont dans « le passé » et « les adverbes » | 3 | 8 |
-| **Anglais**, parler de son parcours | Emploi, réussite, entreprise, *I worked* ou *I have worked*, *have been + -ing*, *good at*, *without asking*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 12 | 31 |
-| **Anglais**, organiser un voyage | Départ, transports, choix, *do you know where…?*, *must*, *might*, *going to* ou *will*, *much better*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 13 | 34 |
-| **Anglais**, faire connaissance | Relations, caractère, conversation, *so do I*, *isn’t it?*, *who called?*, *myself*, *each other*, *both / neither*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 14 | 35 |
-| **Anglais**, signaler un problème | Pannes, plaintes, ménage, *it was built*, *so / such*, *it must be*, *throw it away*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 12 | 31 |
-| **Anglais**, raconter un souvenir | Autrefois, aventure, petits repères, *used to*, *could / was able to*, *had + participe passé*, *for / during / while*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 12 | 31 |
-| **Anglais**, sa santé et ses habitudes | Habitudes, médecin, conseils, *to* ou *-ing*, *a few / a little*, *make / let*, *as … as*, *I want you to*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 13 | 33 |
-| **Anglais**, défendre son avis | Cinéma, avis, nuances, *although / despite*, *fortunately*, *actually*, *probably won’t*, *as / like*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 13 | 34 |
-| **Anglais**, rapporter des paroles | Messages, vérité, réunions, *she said she was*, *he asked if*, *the email I sent*, *the person I talked to*, *what / whose / where*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 13 | 31 |
-| **Anglais**, peser une décision | Avenir, environnement, liens, *when I arrive*, *if it rains, I’ll*, *if I had, I’d*, *I believe*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 12 | 30 |
+| **Anglais**, parler de son parcours | Emploi, réussite, entreprise, professions, contrats, études, *I worked* ou *I have worked*, *have been + -ing*, *good at*, *without asking*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 15 | 41 |
+| **Anglais**, organiser un voyage | Départ, transports, choix, frontière, visites, mesures, *do you know where…?*, *must*, *might*, *going to* ou *will*, *much better*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 16 | 44 |
+| **Anglais**, faire connaissance | Relations, caractère, conversation, famille, apparence, loisirs, *so do I*, *isn’t it?*, *who called?*, *myself*, *each other*, *both / neither*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 17 | 45 |
+| **Anglais**, signaler un problème | Pannes, plaintes, ménage, équipement, ordinateur, toucher, *it was built*, *so / such*, *it must be*, *throw it away*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 15 | 41 |
+| **Anglais**, raconter un souvenir | Autrefois, aventure, petits repères, châteaux, enquête, gestes, *used to*, *could / was able to*, *had + participe passé*, *for / during / while*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 15 | 41 |
+| **Anglais**, sa santé et ses habitudes | Habitudes, médecin, conseils, corps, sport, aliments, *to* ou *-ing*, *a few / a little*, *make / let*, *as … as*, *I want you to*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 16 | 43 |
+| **Anglais**, défendre son avis | Cinéma, avis, nuances, médias, spectacle, émotions, *although / despite*, *fortunately*, *actually*, *probably won’t*, *as / like*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 16 | 44 |
+| **Anglais**, rapporter des paroles | Messages, vérité, réunions, société, argent, engagements, *she said she was*, *he asked if*, *the email I sent*, *the person I talked to*, *what / whose / where*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 16 | 41 |
+| **Anglais**, peser une décision | Avenir, environnement, liens, paysages, animaux, météo, *when I arrive*, *if it rains, I’ll*, *if I had, I’d*, *I believe*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 15 | 40 |
 | **Anglais**, plus de vocabulaire | 499 mots de plus, répartis dans 17 épisodes, avec une ou deux lectures par épisode | 63 | 223 |
 | **Anglais**, la prononciation | Le *h*, le *th*, *ship* ou *sheep*, le *-s* final, les lettres muettes, les petits mots avalés, la syllabe forte, le *-ed* | 8 | 53 |
 | **Anglais**, les deux présents | *I work* ou *I’m working* | 1 | 4 |
@@ -84,7 +84,7 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Échecs**, ouverture avec les Blancs | Système de Londres : mise en place, fou f4 et cavalier e5, attaque du roi, réponses des Noirs, pièges | 12 | 33 |
 | **Échecs**, ouverture avec les Noirs | Pirc et est-indienne : même mise en place, attaquer le centre, plans, attaques des Blancs, pièges | 14 | 33 |
 
-Ces nombres ne comptent pas les deux phrases à dire qui terminent chaque leçon d’anglais sur une règle ou des mots : 444 en tout.
+Ces nombres ne comptent pas les deux phrases à dire qui terminent chaque leçon d’anglais sur une règle ou des mots : 498 en tout.
 
 **Pour les révisions**, l’anglais a aussi 436 phrases d’entraînement : quatre pour chacune des 101 règles de grammaire, et quatre pour huit listes de mots. Elles arrivent les jours suivants, une fois la règle apprise. Elles n’allongent pas le parcours.
 

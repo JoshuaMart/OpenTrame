@@ -1,0 +1,113 @@
+schema: 1
+id: cliffs-and-caves
+title: "Les paysages"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: from-valley-to-sea
+    type: words
+    text: "Pour suivre un sentier, ou raconter une promenade."
+    words:
+      - text: "valley"
+        translation: "la vallée"
+      - text: "cliff"
+        translation: "la falaise"
+      - text: "cave"
+        translation: "la grotte"
+        note: "Faux ami : la cave d’une maison, c’est the cellar, ou the basement."
+      - text: "waterfall"
+        translation: "la cascade"
+        note: "De l’eau qui tombe : water, fall."
+      - text: "stream"
+        translation: "le ruisseau"
+        note: "Plus petit que river."
+      - text: "wave"
+        translation: "la vague"
+        note: "Aussi un signe de la main."
+      - text: "stone"
+        translation: "la pierre"
+        note: "Aussi celle d’un mur, ou d’une vieille maison."
+      - text: "sand"
+        translation: "le sable"
+        note: "Ne se compte pas."
+
+  - id: not-too-close
+    type: gap-choice
+    before: "Don’t stand too close to the"
+    after: "."
+    translation: "Ne restez pas trop près de la falaise."
+    options:
+      - text: "valley"
+        feedback: "Valley, c’est la vallée. La falaise : cliff."
+      - text: "stream"
+        feedback: "Stream, c’est le ruisseau. La falaise : cliff."
+      - text: "cliff"
+        correct: true
+        feedback: "Haute, et souvent au-dessus de la mer."
+
+  - id: dark-and-cold
+    type: gap-choice
+    before: "It was dark in the"
+    after: "."
+    translation: "Il faisait sombre dans la grotte."
+    options:
+      - text: "cellar"
+        feedback: "Cellar, c’est la cave d’une maison. La grotte : cave."
+      - text: "cave"
+        correct: true
+        feedback: "Faux ami : une grotte."
+      - text: "cliff"
+        feedback: "Cliff, c’est la falaise. La grotte : cave."
+
+  - id: the-cliff-walk
+    type: reading
+    context: "Au départ d’un sentier, un panneau prévient les promeneurs."
+    form: sign
+    title:
+      text: "THE CLIFF WALK"
+      translation: "LE SENTIER DE LA FALAISE"
+    lines:
+      - text: "Four miles, from the valley to the sea"
+        translation: "Quatre miles, de la vallée à la mer"
+      - text: "Don’t swim under the waterfall. It’s colder than it looks."
+        translation: "Ne nagez pas sous la cascade. Elle est plus froide qu’elle n’en a l’air."
+      - text: "The cave is closed. Somebody lives there now."
+        translation: "La grotte est fermée. Quelqu’un y habite, maintenant."
+    questions:
+      - question: "Pourquoi ne pas nager sous la cascade ?"
+        line: 2
+        options:
+          - text: "L’eau est plus froide qu’on ne le croit"
+            correct: true
+            feedback: "It’s colder than it looks."
+          - text: "Il y a des rochers"
+            feedback: "Le panneau donne une autre raison. Cherchez waterfall."
+          - text: "L’eau est sale"
+            feedback: "Le panneau donne une autre raison. Cherchez waterfall."
+      - question: "Pourquoi la grotte est-elle fermée ?"
+        line: 3
+        options:
+          - text: "Elle est dangereuse"
+            feedback: "Le panneau donne une autre raison. Cherchez cave."
+          - text: "Il y a des travaux"
+            feedback: "Le panneau donne une autre raison. Cherchez cave."
+          - text: "Quelqu’un y habite"
+            correct: true
+            feedback: "Somebody lives there now."
+
+  - id: say-it
+    type: speaking
+    context: "Au bout du sentier, vous entendez l’eau avant de la voir."
+    text: "Look at that waterfall!"
+    translation: "Regardez cette cascade !"
+    tip: "La voix appuie sur le début de waterfall."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous rentrez de la plage, et vous marchez bizarrement."
+    text: "There’s sand in my shoes."
+    translation: "Il y a du sable dans mes chaussures."
+    tip: "Le d de sand s’entend, devant in."

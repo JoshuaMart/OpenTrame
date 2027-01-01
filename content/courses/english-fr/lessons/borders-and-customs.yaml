@@ -1,0 +1,77 @@
+schema: 1
+id: borders-and-customs
+title: "Passer la frontière"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: from-one-country-to-another
+    type: words
+    text: "De l’aéroport à l’ambassade, tout ce qu’il faut pour changer de pays."
+    words:
+      - text: "border"
+        translation: "la frontière"
+      - text: "customs"
+        translation: "la douane"
+        note: "Faux ami : pas les costumes. Toujours avec un s."
+      - text: "visa"
+        translation: "le visa"
+      - text: "boarding pass"
+        translation: "la carte d’embarquement"
+        note: "Sur papier, ou sur le téléphone."
+      - text: "cabin"
+        translation: "la cabine"
+        note: "Dans un avion, ou une petite maison en bois."
+      - text: "land"
+        translation: "atterrir"
+        note: "Le contraire de take off."
+      - text: "weigh"
+        translation: "peser"
+        note: "Se dit comme way : le gh ne s’entend pas."
+      - text: "embassy"
+        translation: "l’ambassade"
+        note: "La voix appuie sur le début."
+
+  - id: open-your-bags
+    type: gap-choice
+    before: "They opened my bags at"
+    after: "."
+    translation: "Ils ont ouvert mes bagages à la douane."
+    options:
+      - text: "customs"
+        correct: true
+        feedback: "Faux ami, et toujours avec un s."
+      - text: "costumes"
+        feedback: "Costume, c’est le déguisement. La douane : customs."
+      - text: "cabin"
+        feedback: "Cabin, c’est la cabine. La douane : customs."
+
+  - id: ten-minutes-early
+    type: gap-choice
+    before: "The plane"
+    after: "ten minutes early."
+    translation: "L’avion a atterri avec dix minutes d’avance."
+    options:
+      - text: "weighed"
+        feedback: "Weigh, c’est peser. Atterrir : land."
+      - text: "landing"
+        feedback: "Il faut un verbe au passé : landed."
+      - text: "landed"
+        correct: true
+        feedback: "Land, comme la terre : toucher le sol."
+
+  - id: say-it
+    type: speaking
+    context: "Devant la porte d’embarquement, vous videz votre sac."
+    text: "Where’s my boarding pass?"
+    translation: "Où est ma carte d’embarquement ?"
+    tip: "La voix appuie sur le début de boarding."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous préparez un long voyage, et vous appelez l’ambassade."
+    text: "Do I need a visa?"
+    translation: "Ai-je besoin d’un visa ?"
+    tip: "Need a s’enchaîne : le d glisse vers le a."

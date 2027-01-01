@@ -1,0 +1,78 @@
+schema: 1
+id: relieved-and-delighted
+title: "Ce que l’on ressent"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: how-it-feels-inside
+    type: words
+    text: "Plus précis que happy et sad."
+    words:
+      - text: "annoyed"
+        translation: "agacé"
+        note: "Moins fort que angry."
+      - text: "embarrassed"
+        translation: "gêné"
+        note: "Pour une personne. Une situation gênante : embarrassing."
+      - text: "ashamed"
+        translation: "honteux"
+        note: "Ashamed of something."
+      - text: "disappointed"
+        translation: "déçu"
+        note: "Pour une personne. Le film, lui, est disappointing."
+      - text: "anxious"
+        translation: "anxieux"
+        note: "Proche de worried, en plus fort."
+      - text: "exhausted"
+        translation: "épuisé"
+        note: "Bien plus fort que tired. Le h ne s’entend pas."
+      - text: "relieved"
+        translation: "soulagé"
+      - text: "delighted"
+        translation: "ravi"
+        note: "Très content, en plus soigné."
+
+  - id: wrong-name
+    type: gap-choice
+    before: "He called her by the wrong name. He was so"
+    after: "!"
+    translation: "Il s’est trompé de nom en l’appelant. Il était si gêné !"
+    options:
+      - text: "embarrassing"
+        feedback: "Embarrassing, c’est « gênant », pour la situation. Gêné : embarrassed."
+      - text: "embarrassed"
+        correct: true
+        feedback: "Ce que ressent la personne prend -ed."
+      - text: "delighted"
+        feedback: "Delighted, c’est « ravi ». Gêné : embarrassed."
+
+  - id: two-nights-at-work
+    type: gap-choice
+    before: "She worked all night. She’s"
+    after: "."
+    translation: "Elle a travaillé toute la nuit. Elle est épuisée."
+    options:
+      - text: "exhausted"
+        correct: true
+        feedback: "Bien plus que tired."
+      - text: "ashamed"
+        feedback: "Ashamed, c’est « honteux ». Épuisé : exhausted."
+      - text: "exhausting"
+        feedback: "Exhausting, c’est « épuisant », pour le travail. Épuisé : exhausted."
+
+  - id: say-it
+    type: speaking
+    context: "Votre tante retrouve enfin son passeport, au fond du sac. Vous l’annoncez à la famille."
+    text: "She’s so relieved!"
+    translation: "Elle est tellement soulagée !"
+    tip: "La voix appuie sur la fin de relieved."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre nièce n’a pas eu le rôle qu’elle voulait. On vous demande comment elle va."
+    text: "She’s disappointed."
+    translation: "Elle est déçue."
+    tip: "La voix appuie sur le milieu de disappointed, « poïn »."

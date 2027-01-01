@@ -1,0 +1,76 @@
+schema: 1
+id: nieces-and-nephews
+title: "La famille, suite"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: more-relatives
+    type: words
+    text: "Ceux que l’on voit aux mariages et aux anniversaires."
+    words:
+      - text: "nephew"
+        translation: "le neveu"
+        note: "Le ph se dit « f »."
+      - text: "niece"
+        translation: "la nièce"
+        note: "Se dit « nisse »."
+      - text: "grandson"
+        translation: "le petit-fils"
+      - text: "granddaughter"
+        translation: "la petite-fille"
+      - text: "twin"
+        translation: "le jumeau"
+        note: "Deux à la fois : twins."
+      - text: "marriage"
+        translation: "le mariage"
+        note: "La vie à deux. La fête : wedding."
+      - text: "childhood"
+        translation: "l’enfance"
+      - text: "elderly"
+        translation: "âgé"
+        note: "Plus poli que old, pour une personne."
+
+  - id: sisters-son
+    type: gap-choice
+    before: "My sister’s son is my"
+    after: "."
+    translation: "Le fils de ma sœur est mon neveu."
+    options:
+      - text: "niece"
+        feedback: "Niece, c’est la nièce. Le neveu : nephew."
+      - text: "grandson"
+        feedback: "Grandson, c’est le petit-fils. Le neveu : nephew."
+      - text: "nephew"
+        correct: true
+        feedback: "Pour une fille : niece."
+
+  - id: forty-years-together
+    type: gap-choice
+    before: "After forty years of"
+    after: ", they still laugh together."
+    translation: "Après quarante ans de mariage, ils rient encore ensemble."
+    options:
+      - text: "marriage"
+        correct: true
+        feedback: "La vie à deux : marriage."
+      - text: "wedding"
+        feedback: "Wedding, c’est la fête, le jour même. La vie à deux : marriage."
+      - text: "married"
+        feedback: "Married, c’est « marié ». Le mariage : marriage."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami confond toujours vos deux cousines."
+    text: "They’re twins!"
+    translation: "Ce sont des jumelles !"
+    tip: "Twins finit par le son z."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une voisine veut savoir comment c’était, quand vous étiez petits, vos frères et vous."
+    text: "We had a happy childhood."
+    translation: "Nous avons eu une enfance heureuse."
+    tip: "La voix appuie sur le début de childhood."

@@ -1,0 +1,76 @@
+schema: 1
+id: kings-and-battles
+title: "Le temps des châteaux"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: long-ago
+    type: words
+    text: "Ce que raconte le guide, dans la cour du château."
+    words:
+      - text: "king"
+        translation: "le roi"
+        note: "Aussi une pièce du jeu d’échecs."
+      - text: "queen"
+        translation: "la reine"
+        note: "Aussi une pièce du jeu d’échecs."
+      - text: "army"
+        translation: "l’armée"
+      - text: "enemy"
+        translation: "l’ennemi"
+      - text: "battle"
+        translation: "la bataille"
+      - text: "war"
+        translation: "la guerre"
+        note: "Rime avec door."
+      - text: "peace"
+        translation: "la paix"
+        note: "Se dit exactement comme piece."
+      - text: "flag"
+        translation: "le drapeau"
+        note: "Il flotte au-dessus de la tour."
+
+  - id: end-of-the-battle
+    type: gap-choice
+    before: "The"
+    after: "went home after the battle."
+    translation: "L’armée est rentrée chez elle après la bataille."
+    options:
+      - text: "arm"
+        feedback: "Arm, c’est le bras. L’armée : army."
+      - text: "enemy"
+        feedback: "Enemy, c’est l’ennemi. L’armée : army."
+      - text: "army"
+        correct: true
+        feedback: "Avec un y : army."
+
+  - id: tired-of-fighting
+    type: gap-choice
+    before: "Everybody wanted"
+    after: "."
+    translation: "Tout le monde voulait la paix."
+    options:
+      - text: "piece"
+        feedback: "Même son, mais piece, c’est un morceau. La paix : peace."
+      - text: "peace"
+        correct: true
+        feedback: "Avec ea : peace."
+      - text: "war"
+        feedback: "War, c’est la guerre, le contraire. La paix : peace."
+
+  - id: say-it
+    type: speaking
+    context: "Un petit drapeau rouge et vert flotte sur un bateau."
+    text: "Which country has that flag?"
+    translation: "Quel pays a ce drapeau ?"
+    tip: "Le g de flag s’entend à la fin."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un enfant s’arrête devant le palais, et vous demande qui y habite."
+    text: "The queen lives here."
+    translation: "La reine habite ici."
+    tip: "Queen : un son « ou » très court, puis un long « i »."

@@ -1,0 +1,115 @@
+schema: 1
+id: salmon-and-peas
+title: "Au marché, encore"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-stall
+    type: words
+    text: "De quoi remplir un panier, et comprendre un menu."
+    words:
+      - text: "cabbage"
+        translation: "le chou"
+      - text: "cucumber"
+        translation: "le concombre"
+      - text: "pea"
+        translation: "le petit pois"
+        note: "Souvent au pluriel : peas."
+      - text: "flour"
+        translation: "la farine"
+        note: "Se dit exactement comme flower."
+      - text: "lamb"
+        translation: "l’agneau"
+        note: "Le b ne s’entend pas."
+      - text: "salmon"
+        translation: "le saumon"
+        note: "Le l ne s’entend pas."
+      - text: "spicy"
+        translation: "épicé"
+        note: "Pour ce qui pique. Ce qui est chaud, c’est hot, et parfois ce qui pique aussi."
+      - text: "bitter"
+        translation: "amer"
+        note: "Comme un café sans sucre."
+
+  - id: too-much-pepper
+    type: gap-choice
+    before: "This soup is too"
+    after: "for me."
+    translation: "Cette soupe est trop épicée pour moi."
+    options:
+      - text: "bitter"
+        feedback: "Bitter, c’est « amer ». Épicé : spicy."
+      - text: "spicy"
+        correct: true
+        feedback: "De spice, l’épice."
+      - text: "species"
+        feedback: "Species, c’est l’espèce, pour un animal. Épicé : spicy."
+
+  - id: birthday-cake
+    type: gap-choice
+    before: "We need eggs, butter and"
+    after: "."
+    translation: "Il nous faut des œufs, du beurre et de la farine."
+    options:
+      - text: "flour"
+        correct: true
+        feedback: "Avec ou : flour."
+      - text: "flower"
+        feedback: "Même son, mais flower, c’est la fleur. La farine : flour."
+      - text: "lamb"
+        feedback: "Lamb, c’est l’agneau. La farine : flour."
+
+  - id: todays-menu
+    type: reading
+    context: "À midi, l’ardoise du petit restaurant vous arrête."
+    form: sign
+    title:
+      text: "TODAY’S MENU"
+      translation: "LE MENU DU JOUR"
+    lines:
+      - text: "Cabbage soup. It’s better than it sounds."
+        translation: "Soupe au chou. C’est meilleur que ça en a l’air."
+      - text: "Lamb with cucumber, very spicy. Water is free."
+        translation: "Agneau au concombre, très épicé. L’eau est gratuite."
+      - text: "Salmon curry with peas. It isn’t spicy."
+        translation: "Curry de saumon aux petits pois. Il n’est pas épicé."
+      - text: "Lemon cake, a little bitter. Like our waiter."
+        translation: "Gâteau au citron, un peu amer. Comme notre serveur."
+    questions:
+      - question: "Quel plat risque de piquer ?"
+        line: 2
+        options:
+          - text: "La soupe au chou"
+            feedback: "L’ardoise ne dit pas qu’elle pique. Cherchez very spicy."
+          - text: "Le curry de saumon"
+            feedback: "Un curry, oui, mais relisez sa ligne. Cherchez very spicy."
+          - text: "L’agneau au concombre"
+            correct: true
+            feedback: "Lamb with cucumber, very spicy."
+      - question: "Comment est le gâteau ?"
+        line: 4
+        options:
+          - text: "Très sucré"
+            feedback: "L’ardoise dit autre chose. Cherchez cake."
+          - text: "Un peu amer"
+            correct: true
+            feedback: "A little bitter."
+          - text: "Un peu sec"
+            feedback: "L’ardoise dit autre chose. Cherchez cake."
+
+  - id: say-it
+    type: speaking
+    context: "Le serveur attend, et vous refermez le menu."
+    text: "I’d like the salmon, please."
+    translation: "Je voudrais le saumon, s’il vous plaît."
+    tip: "Le l de salmon ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre hôte pose devant vous une grande assiette de légumes verts."
+    text: "I don’t like cabbage."
+    translation: "Je n’aime pas le chou."
+    tip: "La voix appuie sur le début de cabbage."

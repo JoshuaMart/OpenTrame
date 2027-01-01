@@ -1,0 +1,113 @@
+schema: 1
+id: thieves-and-judges
+title: "Une enquête"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: from-crime-to-prison
+    type: words
+    text: "Les mots des romans policiers, et des journaux."
+    words:
+      - text: "crime"
+        translation: "la criminalité, le délit"
+        note: "Plus large qu’en français : un vol est aussi a crime."
+      - text: "thief"
+        translation: "le voleur"
+        note: "Au pluriel : thieves."
+      - text: "rob"
+        translation: "voler, braquer"
+        note: "Rob une banque ou une personne. Steal de l’argent."
+      - text: "arrest"
+        translation: "arrêter"
+      - text: "judge"
+        translation: "le juge"
+        note: "Se dit « djeudj »."
+      - text: "prison"
+        translation: "la prison"
+        note: "Aussi jail."
+      - text: "guilty"
+        translation: "coupable"
+      - text: "prove"
+        translation: "prouver"
+        note: "Se dit avec un long « ou »."
+
+  - id: bank-in-the-news
+    type: gap-choice
+    before: "Somebody"
+    after: "the bank last night."
+    translation: "Quelqu’un a braqué la banque hier soir."
+    options:
+      - text: "stole"
+        feedback: "Steal, c’est emporter une chose. Pour le lieu que l’on vole : rob."
+      - text: "proved"
+        feedback: "Prove, c’est prouver. Braquer : rob."
+      - text: "robbed"
+        correct: true
+        feedback: "Rob a bank, steal the money."
+
+  - id: not-my-fault
+    type: gap-choice
+    before: "She isn’t"
+    after: ". She was at work."
+    translation: "Elle n’est pas coupable. Elle était au travail."
+    options:
+      - text: "guilty"
+        correct: true
+        feedback: "Le u ne s’entend pas."
+      - text: "fault"
+        feedback: "Fault, c’est la faute : it isn’t her fault. Coupable : guilty."
+      - text: "angry"
+        feedback: "Angry, c’est « en colère ». Coupable : guilty."
+
+  - id: to-the-thief
+    type: reading
+    context: "Devant l’immeuble d’en face, un papier est accroché à un arbre."
+    form: sign
+    title:
+      text: "TO THE THIEF"
+      translation: "AU VOLEUR"
+    lines:
+      - text: "You took my bike from the garden on Monday night."
+        translation: "Vous avez pris mon vélo dans le jardin lundi soir."
+      - text: "It only turns left. Good luck."
+        translation: "Il ne tourne qu’à gauche. Bonne chance."
+      - text: "I’m not angry, but my wife is a judge."
+        translation: "Je ne suis pas fâché, mais ma femme est juge."
+    questions:
+      - question: "Quel est le défaut du vélo ?"
+        line: 2
+        options:
+          - text: "Il ne tourne que d’un côté"
+            correct: true
+            feedback: "It only turns left."
+          - text: "Il n’a pas de lumière"
+            feedback: "Le papier ne parle pas de lumière. Cherchez turns."
+          - text: "Il est trop petit"
+            feedback: "Le papier ne parle pas de sa taille. Cherchez turns."
+      - question: "Qui est juge ?"
+        line: 3
+        options:
+          - text: "Le voleur"
+            feedback: "Le papier ne dit pas qui est le voleur. Cherchez judge."
+          - text: "La femme du propriétaire"
+            correct: true
+            feedback: "My wife is a judge."
+          - text: "Le propriétaire"
+            feedback: "L’auteur du papier parle de quelqu’un d’autre. Cherchez judge."
+
+  - id: say-it
+    type: speaking
+    context: "On ne vous croit pas, mais vous avez une photo."
+    text: "I can prove it!"
+    translation: "Je peux le prouver !"
+    tip: "Prove it s’enchaîne : le v glisse vers it."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande si le voleur court toujours."
+    text: "No, the police arrested him yesterday."
+    translation: "Non, la police l’a arrêté hier."
+    tip: "La voix appuie sur « rest », dans arrested."

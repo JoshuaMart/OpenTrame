@@ -1,0 +1,77 @@
+schema: 1
+id: thunder-and-breeze
+title: "Le temps qu’il fera"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: above-our-heads
+    type: words
+    text: "Pour choisir entre la crème solaire et le parapluie."
+    words:
+      - text: "forecast"
+        translation: "les prévisions"
+        note: "En entier : the weather forecast."
+      - text: "sunshine"
+        translation: "le soleil (la lumière)"
+      - text: "shade"
+        translation: "l’ombre"
+        note: "À l’abri du soleil. La forme sur le sol : shadow."
+      - text: "breeze"
+        translation: "la brise"
+      - text: "mild"
+        translation: "doux (le temps)"
+        note: "Ni chaud ni froid. Rime avec child."
+      - text: "freezing"
+        translation: "glacial"
+        note: "Bien plus froid que cold."
+      - text: "thunder"
+        translation: "le tonnerre"
+        note: "Ce que l’on entend. Ne se compte pas."
+      - text: "lightning"
+        translation: "les éclairs"
+        note: "Ce que l’on voit. Ne se compte pas."
+
+  - id: out-of-the-sun
+    type: gap-choice
+    before: "It’s hot. Let’s sit in the"
+    after: "."
+    translation: "Il fait chaud. Asseyons-nous à l’ombre."
+    options:
+      - text: "shadow"
+        feedback: "Shadow, c’est la forme sombre sur le sol. À l’ombre : in the shade."
+      - text: "sunshine"
+        feedback: "Sunshine, c’est le soleil. À l’ombre : in the shade."
+      - text: "shade"
+        correct: true
+        feedback: "À l’abri du soleil : in the shade."
+
+  - id: scared-dog
+    type: gap-choice
+    before: "Our dog hates"
+    after: "."
+    translation: "Notre chien déteste le tonnerre."
+    options:
+      - text: "lightning"
+        feedback: "Lightning, ce sont les éclairs, ce que l’on voit. Le tonnerre : thunder."
+      - text: "thunder"
+        correct: true
+        feedback: "Ce que l’on entend : thunder."
+      - text: "thunders"
+        feedback: "Thunder ne se compte pas : pas de -s."
+
+  - id: say-it
+    type: speaking
+    context: "Quelqu’un a laissé la fenêtre ouverte, en plein hiver."
+    text: "It’s freezing in here!"
+    translation: "On gèle, ici !"
+    tip: "Freezing in s’enchaîne, et la voix appuie sur le début de freezing."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous préparez un pique-nique avec une amie, qui regarde son téléphone."
+    text: "What’s the forecast for tomorrow?"
+    translation: "Quelles sont les prévisions pour demain ?"
+    tip: "La voix appuie sur le début de forecast."

@@ -1,0 +1,77 @@
+schema: 1
+id: headlines-and-authors
+title: "Les médias"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-the-news
+    type: words
+    text: "Ce que l’on lit, ce que l’on regarde, et ceux dont on parle."
+    words:
+      - text: "article"
+        translation: "l’article"
+      - text: "headline"
+        translation: "le gros titre"
+        note: "La ligne en gros, au-dessus de l’article."
+      - text: "author"
+        translation: "l’auteur"
+        note: "Le th se dit la langue entre les dents."
+      - text: "publish"
+        translation: "publier"
+      - text: "channel"
+        translation: "la chaîne"
+        note: "À la télévision, ou en ligne."
+      - text: "programme"
+        translation: "l’émission"
+        note: "Aux États-Unis : program, ou show."
+      - text: "advertisement"
+        translation: "la publicité"
+        note: "Souvent ad, ou advert au Royaume-Uni."
+      - text: "celebrity"
+        translation: "la célébrité"
+        note: "Une personne célèbre."
+
+  - id: who-wrote-it
+    type: gap-choice
+    before: "Who’s the"
+    after: "of this book?"
+    translation: "Qui est l’auteur de ce livre ?"
+    options:
+      - text: "author"
+        correct: true
+        feedback: "La personne qui l’a écrit : author."
+      - text: "actor"
+        feedback: "Actor, c’est l’acteur. L’auteur : author."
+      - text: "headline"
+        feedback: "Headline, c’est le gros titre. L’auteur : author."
+
+  - id: every-five-minutes
+    type: gap-choice
+    before: "There are too many"
+    after: "on this channel."
+    translation: "Il y a trop de publicités sur cette chaîne."
+    options:
+      - text: "publicities"
+        feedback: "Publicity existe, sans pluriel, pour l’attention du public. Une publicité : an advertisement."
+      - text: "articles"
+        feedback: "Article, c’est l’article. La publicité : advertisement."
+      - text: "advertisements"
+        correct: true
+        feedback: "Plus court : ads."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami vous parle d’une série qui commence ce soir."
+    text: "What channel is it on?"
+    translation: "C’est sur quelle chaîne ?"
+    tip: "La voix appuie sur le début de channel."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Helen vous parle d’une histoire étonnante, parue dans le journal."
+    text: "Yes, I read the article yesterday."
+    translation: "Oui, j’ai lu l’article hier."
+    tip: "Read, au passé, se dit comme la couleur red."

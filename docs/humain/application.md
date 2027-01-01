@@ -11,7 +11,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile, l’�
 | Présentation en cinq écrans, parcours, progression, liste des cours | Autres réglages (rappels, taille du texte) |
 | Leçons d’anglais et d’échecs, dialogues à compléter, vocabulaire | Ce que l’application a retenu |
 | Niveau estimé et correction à la fin du test rapide | |
-| [Évaluations des niveaux A1 et A2](#les-niveaux-et-les-revisions) en anglais, avant de passer au suivant | Deuxième série de mots B1, et leçons d’anglais B2 |
+| [Évaluations des niveaux A1 et A2](#les-niveaux-et-les-revisions) en anglais, avant de passer au suivant | Leçons d’anglais B2 |
 | Bouton pour écouter les phrases anglaises, exercices d’écoute, phrases à répéter et leur correction en option | |
 | Messages, affiches et courriels à lire, avec des questions | |
 | Notions acquises, à confirmer ou à retravailler, révisions | |

@@ -1,0 +1,113 @@
+schema: 1
+id: chess-and-knitting
+title: "Ses loisirs, suite"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: rainy-sundays
+    type: words
+    text: "Pour les dimanches de pluie, et ceux de soleil."
+    words:
+      - text: "take up"
+        translation: "se mettre à (une activité)"
+        note: "Commencer un loisir. Arrêter : give up."
+      - text: "chess"
+        translation: "les échecs"
+        note: "Sans article : play chess."
+      - text: "board game"
+        translation: "le jeu de société"
+      - text: "puzzle"
+        translation: "le casse-tête"
+        note: "Aussi un puzzle, dont on assemble les pièces : a jigsaw puzzle."
+      - text: "instrument"
+        translation: "l’instrument"
+      - text: "knit"
+        translation: "tricoter"
+        note: "Le k ne s’entend pas."
+      - text: "hike"
+        translation: "faire une randonnée"
+        note: "Marcher longtemps, dans la nature."
+      - text: "photography"
+        translation: "la photographie"
+        note: "L’activité. Une image, c’est a photo."
+
+  - id: new-hobby
+    type: gap-choice
+    before: "I’d like to"
+    after: "the guitar."
+    translation: "J’aimerais me mettre à la guitare."
+    options:
+      - text: "take off"
+        feedback: "Take off, c’est enlever, ou décoller. Se mettre à : take up."
+      - text: "take up"
+        correct: true
+        feedback: "Commencer une activité : take up."
+      - text: "hike"
+        feedback: "Hike, c’est faire une randonnée. Se mettre à : take up."
+
+  - id: warm-jumpers
+    type: gap-choice
+    before: "My grandmother"
+    after: "all our jumpers."
+    translation: "Ma grand-mère tricote tous nos pulls."
+    options:
+      - text: "knits"
+        correct: true
+        feedback: "Le k ne s’entend pas."
+      - text: "knocks"
+        feedback: "Knock, c’est frapper à la porte. Tricoter : knit."
+      - text: "nights"
+        feedback: "Night, c’est la nuit. Tricoter : knit."
+
+  - id: board-game-night
+    type: reading
+    context: "Sur la porte du café, en bas de la rue."
+    form: sign
+    title:
+      text: "BOARD GAME NIGHT"
+      translation: "SOIRÉE JEUX DE SOCIÉTÉ"
+    lines:
+      - text: "Every Tuesday at seven. Bring a friend, or make one here."
+        translation: "Tous les mardis à 19 h. Venez avec un ami, ou faites-vous-en un ici."
+      - text: "Learn chess with Maggie. She’s eight, and she always wins."
+        translation: "Apprenez les échecs avec Maggie. Elle a huit ans, et elle gagne toujours."
+      - text: "Sorry, the big puzzle is closed: we’ve lost a piece."
+        translation: "Désolés, le grand puzzle est fermé : nous avons perdu une pièce."
+    questions:
+      - question: "Qui est Maggie ?"
+        line: 2
+        options:
+          - text: "La patronne du café"
+            feedback: "L’affiche ne le dit pas. Relisez ce qui suit son prénom."
+          - text: "Une enfant très forte aux échecs"
+            correct: true
+            feedback: "She’s eight, and she always wins."
+          - text: "Une débutante"
+            feedback: "Elle gagne toujours. Cherchez wins."
+      - question: "Pourquoi ne peut-on pas faire le grand puzzle ?"
+        line: 3
+        options:
+          - text: "Il manque une pièce"
+            correct: true
+            feedback: "We’ve lost a piece."
+          - text: "Il est réservé aux enfants"
+            feedback: "L’affiche ne le dit pas. Cherchez puzzle."
+          - text: "Quelqu’un l’a emporté"
+            feedback: "L’affiche donne une autre raison. Cherchez lost."
+
+  - id: say-it
+    type: speaking
+    context: "Une voisine a une guitare, une flûte et un piano."
+    text: "Which instrument do you prefer?"
+    translation: "Quel instrument préférez-vous ?"
+    tip: "La voix appuie sur le début de instrument."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un jeu attend sur la table du salon, avec son roi et sa reine."
+    text: "Do you play chess?"
+    translation: "Jouez-vous aux échecs ?"
+    tip: "Chess commence par « tch »."

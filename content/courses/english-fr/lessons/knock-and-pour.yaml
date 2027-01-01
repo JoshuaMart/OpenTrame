@@ -1,0 +1,77 @@
+schema: 1
+id: knock-and-pour
+title: "Des gestes"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: hands-and-feet
+    type: words
+    text: "De petits gestes de tous les jours, et quelques accidents."
+    words:
+      - text: "touch"
+        translation: "toucher"
+      - text: "knock"
+        translation: "frapper (à la porte)"
+        note: "Knock at the door, ou on the door. Le premier k ne s’entend pas."
+      - text: "shake"
+        translation: "secouer"
+        note: "Shake hands : se serrer la main."
+      - text: "pour"
+        translation: "verser"
+        note: "Pour de l’eau, du thé, du lait."
+      - text: "fold"
+        translation: "plier"
+      - text: "hang"
+        translation: "accrocher"
+        note: "Hang, hung, hung."
+      - text: "kick"
+        translation: "donner un coup de pied"
+        note: "Dans un ballon, aussi."
+      - text: "slip"
+        translation: "glisser"
+        note: "Faux ami : le slip, c’est briefs ou underpants."
+
+  - id: who-is-it
+    type: gap-choice
+    before: "Somebody is"
+    after: "at the door."
+    translation: "Quelqu’un frappe à la porte."
+    options:
+      - text: "shaking"
+        feedback: "Shake, c’est secouer. Frapper à la porte : knock."
+      - text: "knocking"
+        correct: true
+        feedback: "Knock at the door."
+      - text: "pouring"
+        feedback: "Pour, c’est verser. Frapper à la porte : knock."
+
+  - id: tea-for-two
+    type: gap-choice
+    before: "Can you"
+    after: "the tea, please?"
+    translation: "Pouvez-vous verser le thé, s’il vous plaît ?"
+    options:
+      - text: "poor"
+        feedback: "Poor, c’est « pauvre ». Verser : pour."
+      - text: "fold"
+        feedback: "Fold, c’est plier. Verser : pour."
+      - text: "pour"
+        correct: true
+        feedback: "Avec un u : pour."
+
+  - id: say-it
+    type: speaking
+    context: "Un enfant approche la main du four."
+    text: "Don’t touch that!"
+    translation: "Ne touche pas à ça !"
+    tip: "Touch se dit avec le son de cup."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous demande pourquoi vous avez mal au pied. Il y avait de la glace partout."
+    text: "I slipped on the ice."
+    translation: "J’ai glissé sur la glace."
+    tip: "Slipped finit par « pt »."

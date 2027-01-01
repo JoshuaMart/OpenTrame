@@ -1,0 +1,77 @@
+schema: 1
+id: bears-and-bees
+title: "Les animaux, suite"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: wild-animals
+    type: words
+    text: "De la mare à l’océan, du plus petit au plus gros."
+    words:
+      - text: "bear"
+        translation: "l’ours"
+        note: "Rime avec chair."
+      - text: "monkey"
+        translation: "le singe"
+        note: "Commence comme Monday."
+      - text: "goat"
+        translation: "la chèvre"
+      - text: "frog"
+        translation: "la grenouille"
+      - text: "bee"
+        translation: "l’abeille"
+        note: "Se dit comme la lettre B, en anglais."
+      - text: "butterfly"
+        translation: "le papillon"
+        note: "Butter, le beurre, et fly, voler."
+      - text: "whale"
+        translation: "la baleine"
+        note: "Commence comme where."
+      - text: "shark"
+        translation: "le requin"
+        note: "Rime avec park."
+
+  - id: who-makes-honey
+    type: gap-choice
+    before: "A"
+    after: "landed on the honey."
+    translation: "Une abeille s’est posée sur le miel."
+    options:
+      - text: "bear"
+        feedback: "Bear, c’est l’ours. L’abeille : bee."
+      - text: "bee"
+        correct: true
+        feedback: "Petite, et occupée : bee."
+      - text: "frog"
+        feedback: "Frog, c’est la grenouille. L’abeille : bee."
+
+  - id: no-more-bananas
+    type: gap-choice
+    before: "The"
+    after: "ate all our bananas."
+    translation: "Le singe a mangé toutes nos bananes."
+    options:
+      - text: "donkey"
+        feedback: "Donkey, c’est l’âne. Le singe : monkey."
+      - text: "money"
+        feedback: "Money, c’est l’argent. Le singe : monkey."
+      - text: "monkey"
+        correct: true
+        feedback: "Avec un k : monkey."
+
+  - id: say-it
+    type: speaking
+    context: "Une forme grise passe sous votre petit bateau."
+    text: "Is that a shark?"
+    translation: "C’est un requin, ça ?"
+    tip: "Le k de shark s’entend à la fin."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous revenez d’une sortie en mer. On vous demande si c’était bien."
+    text: "Yes, we saw a whale!"
+    translation: "Oui, nous avons vu une baleine !"
+    tip: "Saw a s’enchaîne, et la voix appuie sur whale."

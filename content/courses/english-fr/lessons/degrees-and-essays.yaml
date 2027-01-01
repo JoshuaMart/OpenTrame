@@ -1,0 +1,77 @@
+schema: 1
+id: degrees-and-essays
+title: "Après le lycée"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: student-years
+    type: words
+    text: "Attention, plusieurs de ces mots ne veulent pas dire ce que vous croyez."
+    words:
+      - text: "education"
+        translation: "les études, l’enseignement"
+        note: "Faux ami : la bonne éducation, la politesse, c’est good manners."
+      - text: "college"
+        translation: "l’établissement d’études supérieures"
+        note: "Faux ami : pas l’école des onze à quinze ans. Au Royaume-Uni, on peut y entrer à seize ans."
+      - text: "degree"
+        translation: "le diplôme universitaire"
+        note: "Aussi un degré, pour la température."
+      - text: "certificate"
+        translation: "le certificat"
+      - text: "graduate"
+        translation: "obtenir son diplôme"
+      - text: "lecture"
+        translation: "le cours magistral"
+        note: "Faux ami : la lecture, c’est reading."
+      - text: "essay"
+        translation: "la dissertation"
+        note: "Aussi un petit texte, à l’école."
+      - text: "research"
+        translation: "la recherche"
+        note: "Ne se compte pas : some research."
+
+  - id: history-student
+    type: gap-choice
+    before: "She has a"
+    after: "in history."
+    translation: "Elle a un diplôme universitaire d’histoire."
+    options:
+      - text: "grade"
+        feedback: "Grade, c’est une note, ou une classe. Le diplôme : degree."
+      - text: "degree"
+        correct: true
+        feedback: "Le diplôme de l’université : a degree."
+      - text: "graduate"
+        feedback: "Graduate, c’est obtenir son diplôme, ou la personne qui l’a. Le diplôme : degree."
+
+  - id: two-hundred-students
+    type: gap-choice
+    before: "Two hundred students came to the"
+    after: "."
+    translation: "Deux cents étudiants sont venus au cours magistral."
+    options:
+      - text: "reading"
+        feedback: "Reading, c’est la lecture. Le cours magistral : lecture."
+      - text: "research"
+        feedback: "Research, c’est la recherche. Le cours magistral : lecture."
+      - text: "lecture"
+        correct: true
+        feedback: "Faux ami : un cours devant beaucoup d’étudiants."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami vous propose un film. Vous suivez des cours du soir."
+    text: "I have to write an essay."
+    translation: "J’ai une dissertation à écrire."
+    tip: "Write an essay s’enchaîne d’un seul souffle."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande si votre cousine étudie encore. En anglais, « obtenir son diplôme » tient en un seul mot."
+    text: "She graduated last year."
+    translation: "Elle a obtenu son diplôme l’année dernière."
+    tip: "La voix appuie sur le début de graduated."

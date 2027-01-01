@@ -1,0 +1,112 @@
+schema: 1
+id: full-time-or-part-time
+title: "Le temps de travail"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: hours-and-contracts
+    type: words
+    text: "Combien d’heures, pour combien de temps, et pour quelle paie."
+    words:
+      - text: "full-time"
+        translation: "à plein temps"
+      - text: "part-time"
+        translation: "à temps partiel"
+        note: "Part, une partie."
+      - text: "temporary"
+        translation: "temporaire"
+      - text: "permanent"
+        translation: "permanent"
+      - text: "unemployed"
+        translation: "au chômage"
+        note: "Un-, puis employed : sans emploi."
+      - text: "retire"
+        translation: "prendre sa retraite"
+        note: "Faux ami : retirer de l’argent, c’est withdraw."
+      - text: "volunteer"
+        translation: "le bénévole"
+        note: "Aussi un verbe : proposer son aide."
+      - text: "wages"
+        translation: "la paie"
+        note: "Souvent comptée à l’heure ou à la semaine. Un salaire fixe, à l’année : salary."
+
+  - id: three-days-a-week
+    type: gap-choice
+    before: "He works"
+    after: "three days a week."
+    translation: "Il travaille à temps partiel, trois jours par semaine."
+    options:
+      - text: "overtime"
+        feedback: "Overtime, ce sont les heures supplémentaires. À temps partiel : part-time."
+      - text: "full-time"
+        feedback: "Full-time, c’est à plein temps. À temps partiel : part-time."
+      - text: "part-time"
+        correct: true
+        feedback: "Une partie de la semaine : part-time."
+
+  - id: time-to-paint
+    type: gap-choice
+    before: "My father"
+    after: "last year. Now he paints."
+    translation: "Mon père a pris sa retraite l’année dernière. Maintenant, il peint."
+    options:
+      - text: "retired"
+        correct: true
+        feedback: "Retire : arrêter de travailler, à un certain âge."
+      - text: "volunteered"
+        feedback: "Volunteer, c’est proposer son aide. Prendre sa retraite : retire."
+      - text: "resigned"
+        feedback: "Resign, c’est démissionner. Prendre sa retraite : retire."
+
+  - id: at-the-library
+    type: reading
+    context: "À la bibliothèque, une affiche est collée près de la sortie."
+    form: sign
+    title:
+      text: "VOLUNTEERS WANTED"
+      translation: "RECHERCHE BÉNÉVOLES"
+    lines:
+      - text: "We’re looking for two people who like children and books."
+        translation: "Nous cherchons deux personnes qui aiment les enfants et les livres."
+      - text: "You’ll read stories aloud on Saturday mornings."
+        translation: "Vous lirez des histoires à voix haute le samedi matin."
+      - text: "There are no wages, but there’s a lot of cake."
+        translation: "Il n’y a pas de paie, mais il y a beaucoup de gâteau."
+    questions:
+      - question: "Que feront les bénévoles ?"
+        line: 2
+        options:
+          - text: "Ranger les livres"
+            feedback: "L’affiche ne parle pas de rangement. Cherchez Saturday."
+          - text: "Lire des histoires"
+            correct: true
+            feedback: "You’ll read stories aloud."
+          - text: "Aider aux devoirs"
+            feedback: "L’affiche ne parle pas de devoirs. Cherchez Saturday."
+      - question: "Que reçoivent-ils ?"
+        line: 3
+        options:
+          - text: "Un petit salaire"
+            feedback: "C’est le contraire. Cherchez wages."
+          - text: "Des livres gratuits"
+            feedback: "L’affiche ne promet pas de livres. Cherchez wages."
+          - text: "Du gâteau"
+            correct: true
+            feedback: "There’s a lot of cake."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande si vous travaillez aussi le vendredi."
+    text: "Yes, I work full-time."
+    translation: "Oui, je travaille à plein temps."
+    tip: "La voix appuie sur full et sur time."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie vend des glaces cet été. On vous demande si elle a changé de métier."
+    text: "No, it’s a temporary job."
+    translation: "Non, c’est un emploi temporaire."
+    tip: "La voix appuie sur le début de temporary."

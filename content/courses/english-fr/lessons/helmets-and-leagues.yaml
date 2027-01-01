@@ -1,0 +1,77 @@
+schema: 1
+id: helmets-and-leagues
+title: "Le sport, suite"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: match-day
+    type: words
+    text: "Pour parler du match de samedi, même si vous ne l’avez pas vu."
+    words:
+      - text: "athlete"
+        translation: "l’athlète"
+      - text: "compete"
+        translation: "participer à une compétition"
+        note: "La voix appuie sur la fin."
+      - text: "league"
+        translation: "le championnat"
+        note: "Se dit « ligue », avec un long « i »."
+      - text: "beat"
+        translation: "battre"
+        note: "Beat une équipe, win un match. Au passé, aussi beat."
+      - text: "point"
+        translation: "le point"
+      - text: "pitch"
+        translation: "le terrain (de football)"
+        note: "Au Royaume-Uni. Aux États-Unis : field."
+      - text: "court"
+        translation: "le court (de tennis)"
+        note: "Pour le tennis et le basket."
+      - text: "helmet"
+        translation: "le casque"
+        note: "Pour la tête. Pour la musique : headphones."
+
+  - id: best-team-in-town
+    type: gap-choice
+    before: "Yesterday we"
+    after: "the best team in town."
+    translation: "Hier, nous avons battu la meilleure équipe de la ville."
+    options:
+      - text: "won"
+        feedback: "Win un match, mais beat une équipe."
+      - text: "beat"
+        correct: true
+        feedback: "Au passé aussi : beat."
+      - text: "competed"
+        feedback: "Compete, c’est participer. Battre : beat."
+
+  - id: safe-on-a-bike
+    type: gap-choice
+    before: "It’s dangerous to ride without a"
+    after: "."
+    translation: "C’est dangereux de rouler à vélo sans casque."
+    options:
+      - text: "headset"
+        feedback: "Headset, c’est un casque avec un micro, pour téléphoner ou jouer. Pour protéger la tête : helmet."
+      - text: "pitch"
+        feedback: "Pitch, c’est le terrain. Le casque : helmet."
+      - text: "helmet"
+        correct: true
+        feedback: "À vélo ou à moto : helmet."
+
+  - id: say-it
+    type: speaking
+    context: "Le match est presque fini, et les deux équipes sont à égalité."
+    text: "We need one more point!"
+    translation: "Il nous faut encore un point !"
+    tip: "One commence par un son « ou » très court, comme « oui »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande le résultat du match contre Leeds. Vous souriez."
+    text: "We beat them!"
+    translation: "Nous les avons battus !"
+    tip: "Beat se dit avec un long « i »."

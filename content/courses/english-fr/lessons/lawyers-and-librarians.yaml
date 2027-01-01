@@ -1,0 +1,77 @@
+schema: 1
+id: lawyers-and-librarians
+title: "Les professions"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: who-does-what
+    type: words
+    text: "Des métiers que vous croiserez dans une conversation, ou dans une salle d’attente."
+    words:
+      - text: "lawyer"
+        translation: "l’avocat"
+        note: "De law, la loi."
+      - text: "accountant"
+        translation: "le comptable"
+        note: "De account, le compte."
+      - text: "architect"
+        translation: "l’architecte"
+      - text: "hairdresser"
+        translation: "le coiffeur"
+        note: "Chez le coiffeur : at the hairdresser’s."
+      - text: "secretary"
+        translation: "le secrétaire"
+      - text: "librarian"
+        translation: "le bibliothécaire"
+        note: "De library, la bibliothèque. Un libraire, c’est a bookseller."
+      - text: "firefighter"
+        translation: "le pompier"
+        note: "Le feu, et la personne qui le combat."
+      - text: "soldier"
+        translation: "le soldat"
+        note: "Le di se dit « dj »."
+
+  - id: before-you-sign
+    type: gap-choice
+    before: "Talk to a"
+    after: "before you sign."
+    translation: "Parlez à un avocat avant de signer."
+    options:
+      - text: "lawyer"
+        correct: true
+        feedback: "De law, la loi."
+      - text: "librarian"
+        feedback: "Librarian, c’est le bibliothécaire. L’avocat : lawyer."
+      - text: "soldier"
+        feedback: "Soldier, c’est le soldat. L’avocat : lawyer."
+
+  - id: cat-on-the-roof
+    type: gap-choice
+    before: "A"
+    after: "saved the cat."
+    translation: "Un pompier a sauvé le chat."
+    options:
+      - text: "hairdresser"
+        feedback: "Hairdresser, c’est le coiffeur. Le pompier : firefighter."
+      - text: "firefighter"
+        correct: true
+        feedback: "Le feu, puis la personne qui le combat."
+      - text: "fire"
+        feedback: "Fire, c’est le feu. Le pompier : firefighter."
+
+  - id: say-it
+    type: speaking
+    context: "On vous appelle, et vous entendez mal à cause du sèche-cheveux."
+    text: "I’m at the hairdresser’s."
+    translation: "Je suis chez le coiffeur."
+    tip: "Hairdresser’s : le h se souffle, et la voix appuie sur hair."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande quel métier fait votre frère."
+    text: "He’s an accountant."
+    translation: "Il est comptable."
+    tip: "La voix appuie sur le milieu de accountant, « caoun »."

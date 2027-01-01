@@ -1,0 +1,76 @@
+schema: 1
+id: taxes-and-elections
+title: "Vivre ensemble"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: living-together
+    type: words
+    text: "Pour suivre les informations, et les discussions qui durent."
+    words:
+      - text: "society"
+        translation: "la société"
+        note: "Faux ami : une société, l’entreprise, c’est a company."
+      - text: "government"
+        translation: "le gouvernement"
+      - text: "politician"
+        translation: "le politicien"
+        note: "La voix appuie sur « ti »."
+      - text: "election"
+        translation: "l’élection"
+      - text: "public"
+        translation: "public"
+        note: "Public transport : les transports en commun. Aux États-Unis : public transportation."
+      - text: "population"
+        translation: "la population"
+      - text: "tax"
+        translation: "l’impôt"
+        note: "Au pluriel : taxes."
+      - text: "affect"
+        translation: "avoir un effet sur"
+        note: "Affect est le verbe. Le nom : effect."
+
+  - id: plan-for-schools
+    type: gap-choice
+    before: "The"
+    after: "has a new plan for schools."
+    translation: "Le gouvernement a un nouveau projet pour les écoles."
+    options:
+      - text: "population"
+        feedback: "Population, c’est la population. Le gouvernement : government."
+      - text: "governor"
+        feedback: "Governor, c’est le gouverneur. Le gouvernement : government."
+      - text: "government"
+        correct: true
+        feedback: "Avec un n au milieu, que l’on entend à peine."
+
+  - id: nobody-likes-it
+    type: gap-choice
+    before: "We pay our"
+    after: "in January."
+    translation: "Nous payons nos impôts en janvier."
+    options:
+      - text: "taxis"
+        feedback: "Taxi, c’est le taxi. Les impôts : taxes."
+      - text: "taxes"
+        correct: true
+        feedback: "A tax, two taxes."
+      - text: "elections"
+        feedback: "Election, c’est l’élection. Les impôts : taxes."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande pourquoi tout le monde parle de ce projet."
+    text: "It affects everybody."
+    translation: "Cela touche tout le monde."
+    tip: "La voix appuie sur la fin de affects."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Tout le monde parle d’aller voter, et vous ne savez pas quel jour c’est."
+    text: "When’s the election?"
+    translation: "Quand a lieu l’élection ?"
+    tip: "La voix appuie sur le milieu de election."

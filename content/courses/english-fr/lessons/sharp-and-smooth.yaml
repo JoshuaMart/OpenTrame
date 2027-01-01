@@ -1,0 +1,78 @@
+schema: 1
+id: sharp-and-smooth
+title: "Au toucher, à l’œil"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: how-it-feels
+    type: words
+    text: "Un couteau, une rue, un pantalon : chacun son adjectif."
+    words:
+      - text: "sharp"
+        translation: "coupant"
+        note: "Pour un couteau. Aussi « net », pour une image."
+      - text: "thick"
+        translation: "épais"
+        note: "Le contraire : thin."
+      - text: "narrow"
+        translation: "étroit"
+        note: "Le contraire : wide."
+      - text: "loose"
+        translation: "ample, mal fixé"
+        note: "Avec un s qui siffle. Lose, perdre, se dit avec un z."
+      - text: "smooth"
+        translation: "lisse"
+      - text: "rough"
+        translation: "rugueux"
+        note: "Le gh se dit « f »."
+      - text: "steep"
+        translation: "raide (une pente)"
+        note: "Pour une rue, une colline, un escalier."
+      - text: "tiny"
+        translation: "minuscule"
+        note: "Encore plus petit que small."
+
+  - id: careful-with-the-knife
+    type: gap-choice
+    before: "Be careful, this knife is very"
+    after: "."
+    translation: "Attention, ce couteau est très coupant."
+    options:
+      - text: "sharp"
+        correct: true
+        feedback: "Il coupe bien : sharp."
+      - text: "rough"
+        feedback: "Rough, c’est « rugueux ». Coupant : sharp."
+      - text: "cut"
+        feedback: "Cut, c’est couper, le verbe. Coupant : sharp."
+
+  - id: two-sizes-too-big
+    type: gap-choice
+    before: "These trousers are too"
+    after: "."
+    translation: "Ce pantalon est trop ample."
+    options:
+      - text: "lose"
+        feedback: "Lose, avec un seul o, c’est perdre. Ample : loose."
+      - text: "steep"
+        feedback: "Steep, c’est « raide », pour une pente. Ample : loose."
+      - text: "loose"
+        correct: true
+        feedback: "Avec deux o. Le contraire : tight."
+
+  - id: say-it
+    type: speaking
+    context: "Un camion veut passer devant chez vous."
+    text: "The street is too narrow."
+    translation: "La rue est trop étroite."
+    tip: "La voix appuie sur le début de narrow."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande si votre nouvelle chambre est grande. Dites-le avec un seul mot pour « minuscule »."
+    text: "No, it’s tiny!"
+    translation: "Non, elle est minuscule !"
+    tip: "Tiny commence par « taï »."

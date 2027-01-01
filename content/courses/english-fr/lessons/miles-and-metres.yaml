@@ -1,0 +1,77 @@
+schema: 1
+id: miles-and-metres
+title: "Combien ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: how-much-of-it
+    type: words
+    text: "La distance, la taille, le poids : tout ce qui se mesure."
+    words:
+      - text: "distance"
+        translation: "la distance"
+      - text: "mile"
+        translation: "le mile (1,6 km)"
+        note: "Au Royaume-Uni et aux États-Unis, sur les routes."
+      - text: "length"
+        translation: "la longueur"
+        note: "Long donne length."
+      - text: "height"
+        translation: "la hauteur, la taille"
+        note: "Se dit « haïte »."
+      - text: "weight"
+        translation: "le poids"
+        note: "Se dit « ouéïte »."
+      - text: "currency"
+        translation: "la monnaie (d’un pays)"
+        note: "Les pièces que l’on vous rend, c’est change."
+      - text: "speed"
+        translation: "la vitesse"
+      - text: "amount"
+        translation: "la quantité"
+        note: "Une quantité, ou une somme d’argent."
+
+  - id: heavy-suitcase
+    type: gap-choice
+    before: "What’s the"
+    after: "of this suitcase?"
+    translation: "Quel est le poids de cette valise ?"
+    options:
+      - text: "height"
+        feedback: "Height, c’est la hauteur. Le poids : weight."
+      - text: "weight"
+        correct: true
+        feedback: "Le nom : weight. Le verbe : weigh."
+      - text: "weigh"
+        feedback: "Weigh est le verbe peser. Le poids : weight."
+
+  - id: new-bed
+    type: gap-choice
+    before: "Check the"
+    after: "of the bed first."
+    translation: "Vérifiez d’abord la longueur du lit."
+    options:
+      - text: "long"
+        feedback: "Long est l’adjectif. La longueur : length."
+      - text: "amount"
+        feedback: "Amount, c’est la quantité. La longueur : length."
+      - text: "length"
+        correct: true
+        feedback: "Long donne length."
+
+  - id: say-it
+    type: speaking
+    context: "Un touriste vous demande si le château est loin."
+    text: "It’s five miles away."
+    translation: "C’est à cinq miles."
+    tip: "Miles se dit « maïlz », en un seul temps, ou presque."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous préparez un voyage dans un pays que vous connaissez mal."
+    text: "What’s the local currency?"
+    translation: "Quelle est la monnaie locale ?"
+    tip: "La voix appuie sur le début de currency."

@@ -1,0 +1,77 @@
+schema: 1
+id: depend-and-deserve
+title: "S’engager"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: promises-and-plans
+    type: words
+    text: "Pour prévoir, promettre et reconnaître."
+    words:
+      - text: "reduce"
+        translation: "réduire"
+      - text: "admit"
+        translation: "admettre"
+        note: "Admettre une erreur : admit a mistake."
+      - text: "expect"
+        translation: "s’attendre à"
+        note: "Attendre quelqu’un, sur place, c’est wait for."
+      - text: "intend"
+        translation: "avoir l’intention de"
+        note: "Intend to do something."
+      - text: "depend"
+        translation: "dépendre"
+        note: "Avec on, jamais of."
+      - text: "duty"
+        translation: "le devoir"
+        note: "Duty-free, dans les aéroports : sans taxe."
+      - text: "deserve"
+        translation: "mériter"
+        note: "En bien ou en mal."
+      - text: "exist"
+        translation: "exister"
+
+  - id: picnic-or-not
+    type: gap-choice
+    before: "It"
+    after: "on the weather."
+    translation: "Cela dépend du temps."
+    options:
+      - text: "depends"
+        correct: true
+        feedback: "Depend on : dépendre de."
+      - text: "intends"
+        feedback: "Intend, c’est avoir l’intention de. Dépendre : depend."
+      - text: "expects"
+        feedback: "Expect, c’est s’attendre à. Dépendre : depend."
+
+  - id: after-a-hard-year
+    type: gap-choice
+    before: "You"
+    after: "a holiday."
+    translation: "Vous méritez des vacances."
+    options:
+      - text: "admit"
+        feedback: "Admit, c’est admettre. Mériter : deserve."
+      - text: "deserve"
+        correct: true
+        feedback: "Après tant de travail, c’est juste : deserve."
+      - text: "desert"
+        feedback: "Desert, c’est le désert. Mériter : deserve."
+
+  - id: say-it
+    type: speaking
+    context: "Vous aviez promis d’éteindre le four, et la cuisine est pleine de fumée."
+    text: "I admit it, it was my fault."
+    translation: "Je l’admets, c’était ma faute."
+    tip: "Admit it s’enchaîne : le t glisse vers it."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un enfant a peur des dragons."
+    text: "Dragons don’t exist."
+    translation: "Les dragons n’existent pas."
+    tip: "La voix appuie sur la fin de exist."

@@ -1,0 +1,112 @@
+schema: 1
+id: kettles-and-ladders
+title: "Dans l’appartement"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: around-the-flat
+    type: words
+    text: "Ce que l’on cherche toujours, le premier soir dans un nouvel appartement."
+    words:
+      - text: "balcony"
+        translation: "le balcon"
+      - text: "rug"
+        translation: "le tapis"
+      - text: "cushion"
+        translation: "le coussin"
+      - text: "duvet"
+        translation: "la couette"
+        note: "Faux ami : pour dormir sous la tente, c’est a sleeping bag."
+      - text: "kettle"
+        translation: "la bouilloire"
+        note: "Pour l’eau du thé. Presque toutes les cuisines britanniques en ont une."
+      - text: "freezer"
+        translation: "le congélateur"
+        note: "Le fridge garde au frais, le freezer congèle."
+      - text: "ladder"
+        translation: "l’échelle"
+        note: "On y monte. Un escalier, c’est stairs."
+      - text: "bulb"
+        translation: "l’ampoule"
+        note: "En entier : a light bulb."
+
+  - id: time-for-tea
+    type: gap-choice
+    before: "Is there any water in the"
+    after: "?"
+    translation: "Y a-t-il de l’eau dans la bouilloire ?"
+    options:
+      - text: "cattle"
+        feedback: "Cattle, ce sont les vaches et les bœufs. La bouilloire : kettle."
+      - text: "bulb"
+        feedback: "Bulb, c’est l’ampoule. La bouilloire : kettle."
+      - text: "kettle"
+        correct: true
+        feedback: "Pour l’eau du thé."
+
+  - id: change-the-bulb
+    type: gap-choice
+    before: "I need a"
+    after: "to change the bulb."
+    translation: "J’ai besoin d’une échelle pour changer l’ampoule."
+    options:
+      - text: "ladder"
+        correct: true
+        feedback: "Avec deux d : ladder."
+      - text: "letter"
+        feedback: "Letter, c’est la lettre. L’échelle : ladder."
+      - text: "rug"
+        feedback: "Rug, c’est le tapis. L’échelle : ladder."
+
+  - id: for-sale
+    type: reading
+    context: "Dans l’entrée, quelqu’un vide son appartement."
+    form: sign
+    title:
+      text: "FOR SALE"
+      translation: "À VENDRE"
+    lines:
+      - text: "One kettle. It’s loud, but it works."
+        translation: "Une bouilloire. Elle est bruyante, mais elle marche."
+      - text: "One ladder. The third step is missing. I know that now."
+        translation: "Une échelle. Il manque la troisième marche. Maintenant, je le sais."
+      - text: "One duvet, never used. I’m always too hot."
+        translation: "Une couette, jamais utilisée. J’ai toujours trop chaud."
+    questions:
+      - question: "Quel est le problème de l’échelle ?"
+        line: 2
+        options:
+          - text: "Elle est trop courte"
+            feedback: "L’annonce ne parle pas de sa taille. Cherchez missing."
+          - text: "Il manque une marche"
+            correct: true
+            feedback: "The third step is missing."
+          - text: "Elle fait du bruit"
+            feedback: "Cela, c’est la bouilloire. Cherchez ladder."
+      - question: "Pourquoi vendre la couette ?"
+        line: 3
+        options:
+          - text: "Elle est trop vieille"
+            feedback: "Elle n’a jamais servi. Cherchez hot."
+          - text: "Elle est trop petite"
+            feedback: "L’annonce ne parle pas de sa taille. Cherchez hot."
+          - text: "Son propriétaire a toujours trop chaud"
+            correct: true
+            feedback: "I’m always too hot."
+
+  - id: say-it
+    type: speaking
+    context: "Votre chaise est très dure."
+    text: "Do you have a cushion?"
+    translation: "Avez-vous un coussin ?"
+    tip: "Cushion se dit « couch-eun », avec un son « ou » très court."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous voulez faire du thé, dans une cuisine que vous ne connaissez pas."
+    text: "Where’s the kettle?"
+    translation: "Où est la bouilloire ?"
+    tip: "La voix appuie sur le début de kettle."

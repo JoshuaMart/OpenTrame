@@ -1,0 +1,117 @@
+schema: 1
+id: coins-and-bargains
+title: "L’argent, suite"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: in-your-wallet
+    type: words
+    text: "Pour payer, prêter, et ne pas se faire avoir."
+    words:
+      - text: "bank account"
+        translation: "le compte en banque"
+        note: "Ouvrir un compte : open a bank account."
+      - text: "coin"
+        translation: "la pièce (de monnaie)"
+        note: "Faux ami : le coin, c’est the corner."
+      - text: "afford"
+        translation: "avoir les moyens de"
+        note: "Presque toujours avec can : I can afford it."
+      - text: "worth"
+        translation: "qui vaut"
+        note: "It’s worth ten pounds : ça vaut dix livres."
+      - text: "bargain"
+        translation: "la bonne affaire"
+        note: "Moins cher que prévu."
+      - text: "accept"
+        translation: "accepter"
+        note: "Le premier c se dit « k »."
+      - text: "owe"
+        translation: "devoir (de l’argent)"
+        note: "Se dit comme la lettre O, en anglais."
+      - text: "loan"
+        translation: "le prêt"
+        note: "Le verbe : lend, ou aussi loan aux États-Unis."
+
+  - id: new-car-dream
+    type: gap-choice
+    before: "I can’t"
+    after: "a new car."
+    translation: "Je n’ai pas les moyens d’acheter une nouvelle voiture."
+    options:
+      - text: "offer"
+        feedback: "Offer, c’est proposer. Avoir les moyens de : can afford."
+      - text: "afford"
+        correct: true
+        feedback: "Can’t afford : c’est trop cher pour moi."
+      - text: "owe"
+        feedback: "Owe, c’est devoir de l’argent. Avoir les moyens de : can afford."
+
+  - id: last-nights-dinner
+    type: gap-choice
+    before: "You"
+    after: "me ten pounds."
+    translation: "Vous me devez dix livres."
+    options:
+      - text: "must"
+        feedback: "Must est suivi d’un verbe : you must pay. Devoir de l’argent : owe."
+      - text: "loan"
+        feedback: "Loan, c’est le prêt. Devoir de l’argent : owe."
+      - text: "owe"
+        correct: true
+        feedback: "Owe somebody money."
+
+  - id: everything-must-go
+    type: reading
+    context: "Sur la vitrine d’un magasin du quartier."
+    form: sign
+    title:
+      text: "EVERYTHING MUST GO"
+      translation: "TOUT DOIT DISPARAÎTRE"
+    lines:
+      - text: "We’re closing on Saturday. Again."
+        translation: "Nous fermons samedi. Encore une fois."
+      - text: "Real bargains: two hats for a pound"
+        translation: "De vraies affaires : deux chapeaux pour une livre"
+      - text: "We accept cards, coins and compliments."
+        translation: "Nous acceptons les cartes, les pièces et les compliments."
+      - text: "This chair is worth a hundred pounds. Yours for five, but don’t sit on it."
+        translation: "Cette chaise vaut cent livres. À vous pour cinq, mais ne vous asseyez pas dessus."
+    questions:
+      - question: "Qu’avez-vous pour une livre ?"
+        line: 2
+        options:
+          - text: "Une chaise"
+            feedback: "Elle coûte un peu plus. Cherchez a pound."
+          - text: "Deux chapeaux"
+            correct: true
+            feedback: "Two hats for a pound."
+          - text: "Une carte"
+            feedback: "Les cartes servent à payer. Cherchez a pound."
+      - question: "Combien faut-il payer la chaise ?"
+        line: 4
+        options:
+          - text: "Cinq livres"
+            correct: true
+            feedback: "Yours for five."
+          - text: "Cent livres"
+            feedback: "C’est ce qu’elle vaut, pas son prix ici. Cherchez yours."
+          - text: "Une livre"
+            feedback: "C’est le prix d’autre chose. Cherchez chair."
+
+  - id: say-it
+    type: speaking
+    context: "Au marché, vous n’avez plus de billets."
+    text: "Do you accept cards?"
+    translation: "Acceptez-vous les cartes ?"
+    tip: "La voix appuie sur la fin de accept."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie vous montre ses chaussures, achetées à moitié prix."
+    text: "What a bargain!"
+    translation: "Quelle bonne affaire !"
+    tip: "La voix appuie sur le début de bargain."

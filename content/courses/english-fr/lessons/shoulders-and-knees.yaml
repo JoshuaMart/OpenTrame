@@ -1,0 +1,77 @@
+schema: 1
+id: shoulders-and-knees
+title: "Le corps, suite"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: head-to-foot
+    type: words
+    text: "Pour dire au médecin exactement où vous avez mal."
+    words:
+      - text: "shoulder"
+        translation: "l’épaule"
+      - text: "lip"
+        translation: "la lèvre"
+      - text: "knee"
+        translation: "le genou"
+        note: "Le k ne s’entend pas."
+      - text: "ankle"
+        translation: "la cheville"
+        note: "La voix appuie sur le début."
+      - text: "thumb"
+        translation: "le pouce"
+        note: "Le b ne s’entend pas."
+      - text: "elbow"
+        translation: "le coude"
+        note: "La voix appuie sur le début."
+      - text: "bone"
+        translation: "l’os"
+        note: "Aussi ce que le chien enterre."
+      - text: "skin"
+        translation: "la peau"
+        note: "Celle de tout le corps, et celle de certains fruits."
+
+  - id: fell-off-the-step
+    type: gap-choice
+    before: "I fell and hurt my"
+    after: "."
+    translation: "En tombant, je me suis fait mal à la cheville."
+    options:
+      - text: "uncle"
+        feedback: "Uncle, c’est l’oncle. La cheville : ankle."
+      - text: "thumb"
+        feedback: "Thumb, c’est le pouce. La cheville : ankle."
+      - text: "ankle"
+        correct: true
+        feedback: "Entre le pied et la jambe."
+
+  - id: small-bone
+    type: gap-choice
+    before: "She broke a small"
+    after: "in her foot."
+    translation: "Elle s’est cassé un petit os du pied."
+    options:
+      - text: "bone"
+        correct: true
+        feedback: "Avec un e : bone."
+      - text: "skin"
+        feedback: "Skin, c’est la peau. L’os : bone."
+      - text: "born"
+        feedback: "Born, c’est « né ». L’os : bone."
+
+  - id: say-it
+    type: speaking
+    context: "Vous portez un sac très lourd depuis ce matin."
+    text: "My shoulder hurts."
+    translation: "J’ai mal à l’épaule."
+    tip: "La voix appuie sur le début de shoulder."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande pourquoi vous portez un pansement."
+    text: "I cut my thumb yesterday."
+    translation: "Je me suis coupé le pouce hier."
+    tip: "Thumb commence par le th de think, la langue entre les dents."

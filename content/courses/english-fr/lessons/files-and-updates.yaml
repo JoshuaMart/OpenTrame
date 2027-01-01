@@ -1,0 +1,77 @@
+schema: 1
+id: files-and-updates
+title: "Sur l’ordinateur"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-screen
+    type: words
+    text: "Pour suivre un collègue qui vous explique tout, trop vite."
+    words:
+      - text: "file"
+        translation: "le fichier"
+        note: "Sur l’ordinateur, ou un dossier en papier."
+      - text: "software"
+        translation: "le logiciel"
+        note: "Ne se compte pas : some software."
+      - text: "search"
+        translation: "chercher (sur un site)"
+        note: "Search for something : chercher quelque chose."
+      - text: "connect"
+        translation: "connecter"
+        note: "Connect to the wifi."
+      - text: "install"
+        translation: "installer"
+      - text: "update"
+        translation: "mettre à jour"
+      - text: "delete"
+        translation: "supprimer"
+        note: "La voix appuie sur la fin."
+      - text: "record"
+        translation: "enregistrer (un son)"
+        note: "Pour le verbe, la voix appuie sur la fin. Pour le nom, a record, sur le début."
+
+  - id: the-wrong-one
+    type: gap-choice
+    before: "Oh no, I’ve"
+    after: "the wrong file!"
+    translation: "Oh non, j’ai supprimé le mauvais fichier !"
+    options:
+      - text: "recorded"
+        feedback: "Record, c’est enregistrer un son. Supprimer : delete."
+      - text: "installed"
+        feedback: "Install, c’est installer. Supprimer : delete."
+      - text: "deleted"
+        correct: true
+        feedback: "Delete : le faire disparaître."
+
+  - id: old-app
+    type: gap-choice
+    before: "You need to"
+    after: "this app."
+    translation: "Vous devez mettre à jour cette application."
+    options:
+      - text: "upload"
+        feedback: "Upload, c’est envoyer un fichier en ligne. Mettre à jour : update."
+      - text: "update"
+        correct: true
+        feedback: "Up to date : à jour."
+      - text: "search"
+        feedback: "Search, c’est chercher. Mettre à jour : update."
+
+  - id: say-it
+    type: speaking
+    context: "À l’hôtel, la page ne s’ouvre pas."
+    text: "I can’t connect to the wifi."
+    translation: "Je n’arrive pas à me connecter au wifi."
+    tip: "Wifi se dit « ouaï-faï »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre voisine chante dans l’escalier, et vous sortez votre téléphone."
+    text: "Can I record you?"
+    translation: "Puis-je vous enregistrer ?"
+    tip: "Ici, record est un verbe : la voix appuie sur la fin."

@@ -1,0 +1,112 @@
+schema: 1
+id: towers-and-fountains
+title: "À visiter"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-map
+    type: words
+    text: "Ce que l’on photographie, et ce que raconte le guide."
+    words:
+      - text: "palace"
+        translation: "le palais"
+        note: "Faux ami : un hôtel de luxe, c’est a luxury hotel."
+      - text: "cathedral"
+        translation: "la cathédrale"
+      - text: "tower"
+        translation: "la tour"
+      - text: "statue"
+        translation: "la statue"
+        note: "Se dit en deux temps, et la voix appuie sur le premier."
+      - text: "fountain"
+        translation: "la fontaine"
+      - text: "attraction"
+        translation: "le site touristique"
+        note: "Un lieu que les touristes viennent voir."
+      - text: "ancient"
+        translation: "antique, très ancien"
+        note: "Faux ami : mon ancien travail, c’est my former job."
+      - text: "historic"
+        translation: "historique"
+        note: "Important dans l’histoire."
+
+  - id: two-thousand-years-old
+    type: gap-choice
+    before: "They found an"
+    after: "coin in the garden."
+    translation: "Ils ont trouvé une pièce antique dans le jardin."
+    options:
+      - text: "ancient"
+        correct: true
+        feedback: "De l’Antiquité, ou presque."
+      - text: "elder"
+        feedback: "Elder compare deux personnes d’une famille. Antique : ancient."
+      - text: "anxious"
+        feedback: "Anxious, c’est « anxieux ». Antique : ancient."
+
+  - id: paris-from-above
+    type: gap-choice
+    before: "You can see all of Paris from the Eiffel"
+    after: "."
+    translation: "On voit tout Paris du haut de la tour Eiffel."
+    options:
+      - text: "Tour"
+        feedback: "Tour, c’est une visite, ou une tournée. La tour : tower."
+      - text: "Tower"
+        correct: true
+        feedback: "Le bâtiment : a tower."
+      - text: "Turn"
+        feedback: "Turn, c’est le tour de quelqu’un, dans un jeu par exemple. La tour : tower."
+
+  - id: the-clock-tower
+    type: reading
+    context: "Au coin d’une vieille place, un panneau attend les touristes."
+    form: sign
+    title:
+      text: "THE CLOCK TOWER"
+      translation: "LA TOUR DE L’HORLOGE"
+    lines:
+      - text: "This is the oldest attraction in town. Also the only one."
+        translation: "C’est le plus vieux site touristique de la ville. Et le seul."
+      - text: "There are two hundred steps, and no lift."
+        translation: "Il y a deux cents marches, et pas d’ascenseur."
+      - text: "Please don’t sit on the statue. He was a king."
+        translation: "Ne vous asseyez pas sur la statue, s’il vous plaît. C’était un roi."
+    questions:
+      - question: "Comment monte-t-on en haut ?"
+        line: 2
+        options:
+          - text: "En ascenseur"
+            feedback: "C’est le contraire. Cherchez lift."
+          - text: "Avec un guide"
+            feedback: "Le panneau ne parle pas de guide. Cherchez steps."
+          - text: "À pied"
+            correct: true
+            feedback: "Two hundred steps, and no lift."
+      - question: "Que ne faut-il pas faire ?"
+        line: 3
+        options:
+          - text: "Prendre des photos"
+            feedback: "Le panneau ne parle pas de photos. Cherchez don’t."
+          - text: "S’asseoir sur la statue"
+            correct: true
+            feedback: "Don’t sit on the statue."
+          - text: "Entrer dans la fontaine"
+            feedback: "Le panneau ne parle pas de fontaine. Cherchez don’t."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie veut savoir ce qu’il y a à voir dans cette petite rue."
+    text: "It’s a historic building."
+    translation: "C’est un bâtiment historique."
+    tip: "La voix appuie sur le milieu de historic, « sto »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous êtes à l’office de tourisme, devant une photo du palais."
+    text: "Can we visit the palace?"
+    translation: "Pouvons-nous visiter le palais ?"
+    tip: "La voix appuie sur le début de palace."

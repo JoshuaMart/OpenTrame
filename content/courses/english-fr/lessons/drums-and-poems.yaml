@@ -1,0 +1,112 @@
+schema: 1
+id: drums-and-poems
+title: "Musique et spectacle"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: an-evening-out
+    type: words
+    text: "De la musique, des mots, et beaucoup de chaises."
+    words:
+      - text: "stage"
+        translation: "la scène (le lieu)"
+        note: "Faux ami : un stage en entreprise, c’est an internship, ou work experience."
+      - text: "musician"
+        translation: "le musicien"
+      - text: "drum"
+        translation: "le tambour"
+        note: "Au pluriel, the drums : la batterie."
+      - text: "tune"
+        translation: "l’air (la mélodie)"
+        note: "Ce que l’on chantonne."
+      - text: "festival"
+        translation: "le festival"
+      - text: "poem"
+        translation: "le poème"
+        note: "Un texte. La poésie, c’est poetry."
+      - text: "sculpture"
+        translation: "la sculpture"
+      - text: "entertainment"
+        translation: "le divertissement"
+        note: "Ne se compte pas."
+
+  - id: nervous-singer
+    type: gap-choice
+    before: "The singer walked onto the"
+    after: "."
+    translation: "Le chanteur est monté sur scène."
+    options:
+      - text: "scene"
+        feedback: "Scene, c’est une scène du film ou de la pièce. Le lieu : stage."
+      - text: "stage"
+        correct: true
+        feedback: "Faux ami : le lieu où l’on joue."
+      - text: "festival"
+        feedback: "Festival, c’est le festival. Le lieu où l’on joue : stage."
+
+  - id: old-song
+    type: gap-choice
+    before: "I know this"
+    after: "!"
+    translation: "Je connais cet air !"
+    options:
+      - text: "poem"
+        feedback: "Poem, c’est le poème. Un air de musique : tune."
+      - text: "drum"
+        feedback: "Drum, c’est le tambour. Un air de musique : tune."
+      - text: "tune"
+        correct: true
+        feedback: "La mélodie que l’on retient."
+
+  - id: spring-festival
+    type: reading
+    context: "Sur un mur de la ville, une affiche toute neuve."
+    form: sign
+    title:
+      text: "SPRING FESTIVAL"
+      translation: "LE FESTIVAL DU PRINTEMPS"
+    lines:
+      - text: "Three stages, forty musicians, and one very old drum"
+        translation: "Trois scènes, quarante musiciens, et un très vieux tambour"
+      - text: "At noon: poems for everybody. Please bring one."
+        translation: "À midi : des poèmes pour tous. Apportez-en un, s’il vous plaît."
+      - text: "No music after ten. The neighbours go to bed early."
+        translation: "Pas de musique après 22 h. Les voisins se couchent tôt."
+    questions:
+      - question: "Que faut-il apporter à midi ?"
+        line: 2
+        options:
+          - text: "Un repas"
+            feedback: "L’affiche ne parle pas de repas. Cherchez bring."
+          - text: "Un instrument"
+            feedback: "Les musiciens sont déjà là. Cherchez bring."
+          - text: "Un poème"
+            correct: true
+            feedback: "Poems for everybody. Please bring one."
+      - question: "Pourquoi la musique s’arrête-t-elle à 22 h ?"
+        line: 3
+        options:
+          - text: "Les voisins se couchent tôt"
+            correct: true
+            feedback: "The neighbours go to bed early."
+          - text: "Le parc ferme à cette heure-là"
+            feedback: "L’affiche ne parle pas de parc. Cherchez after ten."
+          - text: "La ville l’interdit plus tard"
+            feedback: "L’affiche donne une autre raison. Cherchez after ten."
+
+  - id: say-it
+    type: speaking
+    context: "Une collègue vous demande qui joue du piano, sur la vidéo."
+    text: "She’s a great musician."
+    translation: "C’est une grande musicienne."
+    tip: "La voix appuie sur « zi », au milieu de musician."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande ce que votre frère a offert à sa femme. Il n’a rien acheté."
+    text: "He wrote a poem."
+    translation: "Il a écrit un poème."
+    tip: "Wrote a s’enchaîne, et le w de wrote ne s’entend pas."

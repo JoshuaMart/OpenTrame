@@ -1,0 +1,77 @@
+schema: 1
+id: curly-or-bald
+title: "L’apparence"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-they-look-like
+    type: words
+    text: "Pour décrire quelqu’un que l’autre ne connaît pas encore."
+    words:
+      - text: "attractive"
+        translation: "attirant"
+        note: "Pour une personne, mais aussi un lieu ou une offre."
+      - text: "handsome"
+        translation: "beau (un homme)"
+        note: "Surtout pour un homme. Le d ne s’entend pas."
+      - text: "cute"
+        translation: "mignon"
+        note: "Pour un bébé, un chiot, ou quelqu’un qui vous plaît."
+      - text: "ugly"
+        translation: "laid"
+        note: "Dur pour une personne. Plus courant pour un objet."
+      - text: "curly"
+        translation: "bouclé"
+      - text: "bald"
+        translation: "chauve"
+        note: "Rime avec called."
+      - text: "moustache"
+        translation: "la moustache"
+      - text: "middle-aged"
+        translation: "d’âge moyen"
+        note: "Entre quarante et soixante ans, à peu près."
+
+  - id: hair-like-a-sheep
+    type: gap-choice
+    before: "He has long,"
+    after: "hair."
+    translation: "Il a de longs cheveux bouclés."
+    options:
+      - text: "bald"
+        feedback: "Bald, c’est « chauve ». Bouclé : curly."
+      - text: "curly"
+        correct: true
+        feedback: "Le contraire : straight."
+      - text: "ugly"
+        feedback: "Ugly, c’est « laid ». Bouclé : curly."
+
+  - id: new-baby
+    type: gap-choice
+    before: "Their baby is so"
+    after: "!"
+    translation: "Leur bébé est si mignon !"
+    options:
+      - text: "cut"
+        feedback: "Cut, c’est « coupé ». Mignon : cute, avec un e."
+      - text: "bald"
+        feedback: "Bald, c’est « chauve ». Mignon : cute."
+      - text: "cute"
+        correct: true
+        feedback: "Avec un e, et le son « iou »."
+
+  - id: say-it
+    type: speaking
+    context: "Dans la foule, un ami cherche votre oncle."
+    text: "He’s the bald man over there."
+    translation: "C’est l’homme chauve, là-bas."
+    tip: "Bald rime avec called, et le d final s’entend."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "À la gare, un ami va chercher votre collègue, et veut savoir à quoi il ressemble."
+    text: "He has a moustache."
+    translation: "Il a une moustache."
+    tip: "Has a s’enchaîne : le s se dit z."
