@@ -1,0 +1,75 @@
+schema: 1
+id: pass-it-on
+title: "Faire passer un message"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: messages
+    type: words
+    text: "Une nouvelle passe de bouche en bouche. Voici de quoi la suivre."
+    words:
+      - text: "announce"
+        translation: "annoncer"
+      - text: "inform"
+        translation: "informer"
+        note: "Plus officiel que tell."
+      - text: "remind"
+        translation: "rappeler (faire penser à)"
+        note: "Vous le faites pour quelqu’un d’autre. Se souvenir soi-même, c’est remember."
+      - text: "explanation"
+        translation: "l’explication"
+      - text: "note"
+        translation: "le mot (écrit)"
+        note: "Quelques lignes sur un papier. Un mot de la langue, c’est word."
+      - text: "translate"
+        translation: "traduire"
+      - text: "interrupt"
+        translation: "interrompre"
+      - text: "hang up"
+        translation: "raccrocher"
+        note: "Au téléphone. Au passé : hung up. Avec un manteau, hang up veut dire « accrocher »."
+
+  - id: call-the-dentist
+    type: gap-choice
+    before: "Please"
+    after: "me to call the dentist."
+    translation: "Rappelez-moi d’appeler le dentiste, s’il vous plaît."
+    options:
+      - text: "remember"
+        feedback: "Remember, c’est se souvenir soi-même. Le rappeler à quelqu’un : remind."
+      - text: "remind"
+        correct: true
+        feedback: "Remind somebody to do something."
+      - text: "inform"
+        feedback: "Inform, c’est informer. Faire penser à quelque chose : remind."
+
+  - id: paper-on-the-door
+    type: gap-choice
+    before: "She left a"
+    after: "on my door."
+    translation: "Elle a laissé un mot sur ma porte."
+    options:
+      - text: "word"
+        feedback: "Word, c’est un mot de la langue. Quelques lignes sur un papier : note."
+      - text: "note"
+        correct: true
+        feedback: "Un petit message écrit : note."
+      - text: "explanation"
+        feedback: "Explanation, c’est l’explication. Le petit mot : note."
+
+  - id: say-it
+    type: speaking
+    context: "Deux personnes parlent, et vous avez une question urgente."
+    text: "Sorry to interrupt you."
+    translation: "Pardon de vous interrompre."
+    tip: "La voix appuie sur la fin de interrupt."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami reçoit une lettre en anglais, et ne comprend pas tout."
+    text: "I can translate it for you."
+    translation: "Je peux vous la traduire."
+    tip: "Translate it s’enchaîne : le t glisse vers it."

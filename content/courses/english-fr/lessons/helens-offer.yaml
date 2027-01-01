@@ -1,0 +1,91 @@
+schema: 1
+id: helens-offer
+title: "Lire une offre"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: think-it-over
+    type: explanation
+    text: "Pour prendre le temps avant une réponse : think about it, « y réfléchir »."
+    examples:
+      - text: "Can I think about it?"
+        translation: "Puis-je y réfléchir ?"
+
+  - id: a-letter-from-helen
+    type: reading
+    context: "Jeudi matin, un courriel vous attend. Helen l’a écrit à minuit."
+    form: email
+    from: "Helen"
+    title:
+      text: "The Dublin office"
+      translation: "Le bureau de Dublin"
+    lines:
+      - text: "I know you have a friend in Dublin, and you work well with everybody. Even with Ben."
+        translation: "Je sais que vous avez une amie à Dublin, et vous travaillez bien avec tout le monde. Même avec Ben."
+      - text: "I’d like you to open our new office there."
+        translation: "J’aimerais que vous ouvriez notre nouveau bureau là-bas."
+      - text: "If you say yes, you’ll start in September, and we’ll pay for the move."
+        translation: "Si vous dites oui, vous commencerez en septembre, et nous paierons le déménagement."
+      - text: "If you say no, you’ll keep your job here, and I won’t be angry."
+        translation: "Si vous dites non, vous garderez votre poste ici, et je ne serai pas fâchée."
+      - text: "I need an answer within a week."
+        translation: "J’ai besoin d’une réponse d’ici une semaine."
+    questions:
+      - question: "Que se passe-t-il si vous refusez ?"
+        line: 4
+        options:
+          - text: "Helen cherche quelqu’un d’autre à Manchester"
+            feedback: "Le courriel ne le dit pas. Cherchez if you say no."
+          - text: "Vous gardez votre poste actuel"
+            correct: true
+            feedback: "You’ll keep your job here."
+          - text: "Vous payez le déménagement"
+            feedback: "Relisez ce qui suit if you say no."
+      - question: "Quand devez-vous répondre ?"
+        line: 5
+        options:
+          - text: "Dans les sept jours"
+            correct: true
+            feedback: "Within a week."
+          - text: "En septembre"
+            feedback: "C’est une autre date. Cherchez answer."
+          - text: "Avant minuit"
+            feedback: "Minuit, c’est l’heure où Helen a écrit. Cherchez answer."
+
+  - id: emma-already-knows
+    type: reading
+    context: "Vous n’avez rien dit à personne. À midi, Emma vous écrit."
+    form: message
+    from: "Emma"
+    lines:
+      - text: "Ben told Sarah, and Sarah told me!"
+        translation: "Ben l’a dit à Sarah, et Sarah me l’a dit !"
+      - text: "If you lived here, we’d have soup together every Sunday."
+        translation: "Si vous habitiez ici, nous mangerions de la soupe ensemble tous les dimanches."
+      - text: "You can have my sofa until you find a flat."
+        translation: "Vous pouvez prendre mon canapé jusqu’à ce que vous trouviez un appartement."
+      - text: "But don’t come for me. Come if you want to."
+        translation: "Mais ne venez pas pour moi. Venez si vous en avez envie."
+    questions:
+      - question: "Que propose Emma, en attendant un appartement ?"
+        line: 3
+        options:
+          - text: "Un travail à la librairie"
+            feedback: "Emma ne parle pas de travail. Cherchez flat."
+          - text: "De la soupe à emporter"
+            feedback: "La soupe, ce serait le dimanche. Cherchez flat."
+          - text: "Son canapé"
+            correct: true
+            feedback: "You can have my sofa."
+      - question: "Comment Emma l’a-t-elle appris ?"
+        line: 1
+        options:
+          - text: "Par Sarah"
+            correct: true
+            feedback: "Sarah told me."
+          - text: "Par Helen"
+            feedback: "Emma ne parle pas de Helen. Cherchez told."
+          - text: "Par vous"
+            feedback: "Vous n’avez rien dit à personne. Cherchez told."

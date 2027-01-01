@@ -1,0 +1,63 @@
+schema: 1
+id: more-reported-speech
+title: "Discours indirect"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: too-heavy
+    type: gap-choice
+    before: "He said he"
+    after: "help, but the box was too heavy."
+    translation: "Il a dit qu’il pouvait aider, mais le carton était trop lourd."
+    options:
+      - text: "cans"
+        feedback: "Can ne prend jamais de -s. Au passé, il devient could."
+      - text: "could"
+        correct: true
+        feedback: "« I can help » devient he said he could help."
+      - text: "could to"
+        feedback: "Could se passe de to : could help."
+
+  - id: already-eaten
+    type: gap-choice
+    before: "They said they"
+    after: "already eaten."
+    translation: "Ils ont dit qu’ils avaient déjà mangé."
+    options:
+      - text: "were"
+        feedback: "Were already eaten voudrait dire qu’on les a mangés. « We’ve eaten » devient they had eaten."
+      - text: "did"
+        feedback: "Devant eaten, le participe passé, il faut had."
+      - text: "had"
+        correct: true
+        feedback: "« We’ve eaten » devient they had eaten."
+
+  - id: secret-for-two
+    type: gap-choice
+    before: "She"
+    after: "that it was a secret."
+    translation: "Elle a dit que c’était un secret."
+    options:
+      - text: "said"
+        correct: true
+        feedback: "Sans personne après : said."
+      - text: "told"
+        feedback: "Tell demande une personne : she told me. Sans personne : said."
+      - text: "said me"
+        feedback: "Said ne se construit pas avec me : she said, ou she told me."
+
+  - id: new-address
+    type: gap-choice
+    before: "Sarah"
+    after: "she had moved."
+    translation: "Sarah nous a dit qu’elle avait déménagé."
+    options:
+      - text: "said us"
+        feedback: "Said ne se construit pas avec us : told us."
+      - text: "told to us"
+        feedback: "Tell se passe de to : told us."
+      - text: "told us"
+        correct: true
+        feedback: "Tell, puis la personne."

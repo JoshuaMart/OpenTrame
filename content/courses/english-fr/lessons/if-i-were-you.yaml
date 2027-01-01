@@ -1,0 +1,59 @@
+schema: 1
+id: if-i-were-you
+title: "Si c’était possible"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: a-step-into-the-dream
+    type: explanation
+    text: "Pour une chose imaginée : if, puis le prétérit, et would dans l’autre moitié. If I had a garden, I’d have a dog. Ce n’est pas du passé, c’est du rêve. Pour conseiller : If I were you, « à votre place ». Were avec I est la forme soignée, et vous entendrez aussi was."
+    examples:
+      - text: "If I won a million, I’d buy an island."
+        translation: "Si je gagnais un million, j’achèterais une île."
+      - text: "If I were you, I’d wait."
+        translation: "À votre place, j’attendrais."
+
+  - id: small-house
+    type: gap-choice
+    before: "If we"
+    after: "more money, we’d buy a house."
+    translation: "Si nous avions plus d’argent, nous achèterions une maison."
+    options:
+      - text: "would have"
+        feedback: "Would va dans l’autre moitié. Après if, le prétérit : had."
+      - text: "had"
+        correct: true
+        feedback: "If, puis le prétérit, pour imaginer."
+      - text: "having"
+        feedback: "Après we, il faut un verbe conjugué : had."
+
+  - id: no-more-work
+    type: gap-choice
+    before: "If I didn’t work, I"
+    after: "all the time."
+    translation: "Si je ne travaillais pas, je voyagerais tout le temps."
+    options:
+      - text: "’d travel"
+        correct: true
+        feedback: "Would, puis le verbe tout simple."
+      - text: "’d travelled"
+        feedback: "Après would, le verbe reste simple : I’d travel."
+      - text: "’d to travel"
+        feedback: "Would se passe de to : I’d travel."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie hésite devant deux manteaux."
+    text: "If I were you, I’d take the blue one."
+    translation: "À votre place, je prendrais le bleu."
+    tip: "Were you s’enchaîne, et la voix appuie sur blue."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande pourquoi vous n’avez pas de chien."
+    text: "If I had a garden, I’d have a dog."
+    translation: "Si j’avais un jardin, j’aurais un chien."
+    tip: "Had a s’enchaîne : le d glisse vers le a."

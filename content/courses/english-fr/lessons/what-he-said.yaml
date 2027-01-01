@@ -1,0 +1,59 @@
+schema: 1
+id: what-he-said
+title: "Ce que, dont, là où"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: three-links
+    type: explanation
+    text: "What, « ce que » ou « ce qui », sans nom devant : what he said is true. Whose, « dont le, dont la », pour ce qui appartient à quelqu’un : a friend whose brother is a pilot. Where, « où », pour un lieu : the town where I met her."
+    examples:
+      - text: "I don’t believe what they say."
+        translation: "Je ne crois pas ce qu’ils disent."
+      - text: "She’s the girl whose dog ran away."
+        translation: "C’est la fille dont le chien s’est enfui."
+
+  - id: strange-answer
+    type: gap-choice
+    before: ""
+    after: "she said was strange."
+    translation: "Ce qu’elle a dit était étrange."
+    options:
+      - text: "That"
+        feedback: "« Ce que », sans nom devant, c’est what."
+      - text: "What"
+        correct: true
+        feedback: "Ce que : what."
+      - text: "Which"
+        feedback: "Which suit un nom. Sans nom devant : what."
+
+  - id: red-car
+    type: gap-choice
+    before: "That’s the man"
+    after: "car is red."
+    translation: "C’est l’homme dont la voiture est rouge."
+    options:
+      - text: "who"
+        feedback: "Who, c’est « qui ». Pour sa voiture à lui : whose car."
+      - text: "whose"
+        correct: true
+        feedback: "Sa voiture à lui : whose car."
+      - text: "who his"
+        feedback: "Un seul mot relie les deux : whose car."
+
+  - id: say-it
+    type: speaking
+    context: "Vous montrez une petite ville sur une carte."
+    text: "This is the town where I grew up."
+    translation: "C’est la ville où j’ai grandi."
+    tip: "Grew up s’enchaîne, et la voix appuie sur up."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un vendeur vous tend enfin le bon adaptateur."
+    text: "That’s exactly what I need."
+    translation: "C’est exactement ce qu’il me faut."
+    tip: "What I s’enchaîne : le t glisse vers I."

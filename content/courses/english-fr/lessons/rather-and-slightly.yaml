@@ -1,0 +1,76 @@
+schema: 1
+id: rather-and-slightly
+title: "Nuancer"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: more-or-less
+    type: words
+    text: "Un seul mot, et votre phrase devient plus précise."
+    words:
+      - text: "completely"
+        translation: "complètement"
+      - text: "extremely"
+        translation: "extrêmement"
+      - text: "rather"
+        translation: "plutôt"
+        note: "Plus britannique qu’américain. Avec would : I’d rather, « je préfère »."
+      - text: "slightly"
+        translation: "légèrement"
+        note: "Comme a bit, en plus soigné."
+      - text: "nearly"
+        translation: "presque"
+        note: "Comme almost."
+      - text: "mainly"
+        translation: "principalement"
+        note: "De main, principal."
+      - text: "generally"
+        translation: "en général"
+      - text: "obviously"
+        translation: "évidemment"
+        note: "La voix appuie sur le début."
+
+  - id: end-of-the-book
+    type: gap-choice
+    before: "I’ve"
+    after: "finished this book."
+    translation: "J’ai presque fini ce livre."
+    options:
+      - text: "near"
+        feedback: "Near, c’est « près ». Presque : nearly."
+      - text: "mainly"
+        feedback: "Mainly, c’est « principalement ». Presque : nearly."
+      - text: "nearly"
+        correct: true
+        feedback: "Comme almost : il reste quelques pages."
+
+  - id: small-difference
+    type: gap-choice
+    before: "This one is"
+    after: "bigger."
+    translation: "Celui-ci est légèrement plus grand."
+    options:
+      - text: "slightly"
+        correct: true
+        feedback: "Une petite différence, comme a bit."
+      - text: "extremely"
+        feedback: "Extremely ne va pas devant bigger. Légèrement : slightly."
+      - text: "light"
+        feedback: "Light, c’est « léger », pour un sac. Légèrement : slightly."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami vous attend au café depuis une heure. Il vous appelle."
+    text: "I completely forgot!"
+    translation: "J’ai complètement oublié !"
+    tip: "La voix appuie sur le milieu de completely, « pli »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande les prix du meilleur restaurant de la ville."
+    text: "It’s extremely expensive."
+    translation: "C’est extrêmement cher."
+    tip: "La voix appuie sur le milieu de extremely, « tri »."

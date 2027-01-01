@@ -1,0 +1,63 @@
+schema: 1
+id: more-time-clauses
+title: "Quand ce sera prêt"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: dinner-is-coming
+    type: gap-choice
+    before: "We’ll eat when Liam"
+    after: "."
+    translation: "Nous mangerons quand Liam arrivera."
+    options:
+      - text: "will arrive"
+        feedback: "Après when, pas de will : arrives."
+      - text: "arrive"
+        feedback: "Avec Liam, le verbe prend un -s : arrives."
+      - text: "arrives"
+        correct: true
+        feedback: "When, puis le présent."
+
+  - id: before-you-leave
+    type: gap-choice
+    before: "Close the window before you"
+    after: "."
+    translation: "Fermez la fenêtre avant de partir."
+    options:
+      - text: "leave"
+        correct: true
+        feedback: "Before you, puis le présent."
+      - text: "will leave"
+        feedback: "Après before, pas de will : leave."
+      - text: "to leave"
+        feedback: "Après you, le verbe est conjugué : before you leave."
+
+  - id: end-of-the-rain
+    type: gap-choice
+    before: "As soon as it"
+    after: "sunny, we’ll go out."
+    translation: "Dès qu’il fera beau, nous sortirons."
+    options:
+      - text: "will be"
+        feedback: "Après as soon as, pas de will : is."
+      - text: "is"
+        correct: true
+        feedback: "As soon as, puis le présent. Will va dans l’autre moitié."
+      - text: "be"
+        feedback: "Be se conjugue : it is."
+
+  - id: when-i-get-there
+    type: gap-choice
+    before: "When I get there, I"
+    after: "you a photo."
+    translation: "Quand j’y serai, je vous enverrai une photo."
+    options:
+      - text: "sending"
+        feedback: "Après I, il faut un verbe conjugué : I’ll send."
+      - text: "will sending"
+        feedback: "Après will, le verbe reste simple : I’ll send."
+      - text: "’ll send"
+        correct: true
+        feedback: "Le futur va dans cette moitié-là."

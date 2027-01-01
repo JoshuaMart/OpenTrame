@@ -1,0 +1,59 @@
+schema: 1
+id: as-soon-as-you-know
+title: "Quand ce sera prêt"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: present-after-when
+    type: explanation
+    text: "Le français dit « quand il arrivera ». En anglais, après when, as soon as, before, after et until, le verbe reste au présent, même pour l’avenir. Will va dans l’autre moitié de la phrase. Mais si when pose une question, will revient : When will you arrive?"
+    examples:
+      - text: "I’ll call you when I get home."
+        translation: "Je vous appellerai quand je rentrerai."
+      - text: "We’ll eat as soon as they’re here."
+        translation: "Nous mangerons dès qu’ils seront là."
+
+  - id: news-to-share
+    type: gap-choice
+    before: "I’ll tell you as soon as I"
+    after: "."
+    translation: "Je vous le dirai dès que je saurai."
+    options:
+      - text: "will know"
+        feedback: "Le français met un futur. Après as soon as, l’anglais garde le présent : I know."
+      - text: "know"
+        correct: true
+        feedback: "As soon as, puis le présent."
+      - text: "knowing"
+        feedback: "Après as soon as I, il faut un verbe conjugué : I know."
+
+  - id: wait-for-the-bus
+    type: gap-choice
+    before: "Wait here until the bus"
+    after: "."
+    translation: "Attendez ici jusqu’à ce que le bus arrive."
+    options:
+      - text: "comes"
+        correct: true
+        feedback: "Until, puis le présent."
+      - text: "will come"
+        feedback: "Après until, pas de will : comes."
+      - text: "come"
+        feedback: "Avec the bus, le verbe prend un -s : comes."
+
+  - id: say-it
+    type: speaking
+    context: "Vous partez en voyage, et votre voisin s’inquiète un peu."
+    text: "I’ll call you when I arrive."
+    translation: "Je vous appellerai quand j’arriverai."
+    tip: "When I s’enchaîne : le n glisse vers I."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous demande à quelle heure vous partez. Il pleut encore. Dites-le avec when."
+    text: "We’ll leave when it stops raining."
+    translation: "Nous partirons quand il arrêtera de pleuvoir."
+    tip: "Stops raining : le s de stops reste un s."

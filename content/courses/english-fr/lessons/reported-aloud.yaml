@@ -1,0 +1,35 @@
+schema: 1
+id: reported-aloud
+title: "Rapporter à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: it-was-false
+    type: speaking
+    context: "On vous demande si le bureau ferme. Helen a parlé à toute l’équipe."
+    text: "Helen told us it was false."
+    translation: "Helen nous a dit que c’était faux."
+    tip: "False se dit avec un s, pas avec un z."
+
+  - id: small-office
+    type: speaking
+    context: "On vous demande ce que Helen a annoncé."
+    text: "She said they would open a small office."
+    translation: "Elle a dit qu’ils ouvriraient un petit bureau."
+    tip: "They would devient souvent they’d."
+
+  - id: not-what-i-said
+    type: speaking
+    context: "On répète vos paroles de travers."
+    text: "That isn’t what I said."
+    translation: "Ce n’est pas ce que j’ai dit."
+    tip: "What I s’enchaîne : le t glisse vers I."
+
+  - id: person-i-talked-to
+    type: speaking
+    context: "On vous demande d’où vient l’information."
+    text: "Priya is the person I talked to."
+    translation: "Priya est la personne à qui j’ai parlé."
+    tip: "La voix appuie sur talked, et le l ne s’entend pas."

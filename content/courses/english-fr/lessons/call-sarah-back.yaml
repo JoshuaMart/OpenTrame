@@ -1,0 +1,70 @@
+schema: 1
+id: call-sarah-back
+title: "Rapporter une réunion"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: so-it-is-true
+    type: explanation
+    text: "Au téléphone, deux questions reviennent toujours : Is it true? « c’est vrai ? », et What happened? « que s’est-il passé ? »."
+    examples:
+      - text: "Is it true that you’re leaving?"
+        translation: "C’est vrai que vous partez ?"
+
+  - id: sarah-wants-everything
+    type: dialogue
+    context: "Mercredi soir. À Londres, Sarah a déjà entendu parler de la réunion, et elle veut tout savoir."
+    lines:
+      - speaker: "Sarah"
+        text: "Ben wrote to me. Is it true? Is the whole office moving to Dublin?"
+        translation: "Ben m’a écrit. C’est vrai ? Tout le bureau déménage à Dublin ?"
+      - prompt: "Dites que Helen vous a dit, à tous, que c’était faux."
+        options:
+          - text: "No, Helen told us it was false."
+            correct: true
+            feedback: "Tell, puis la personne."
+          - text: "No, Helen said us it was false."
+            feedback: "Said ne se construit pas avec us : told us."
+          - text: "No, Helen told it was false."
+            feedback: "Tell demande une personne : told us."
+      - speaker: "Sarah"
+        text: "So why is she going there?"
+        translation: "Alors, pourquoi y va-t-elle ?"
+      - prompt: "Elle a annoncé : « We’ll open a small office there. » Rapportez-le."
+        options:
+          - text: "She said they would opened a small office there."
+            feedback: "Après would, le verbe reste simple : would open."
+          - text: "She told they would open a small office there."
+            feedback: "Tell demande une personne. Sans personne : she said."
+          - text: "She said they would open a small office there."
+            correct: true
+            feedback: "Will recule d’un cran : would."
+      - speaker: "Sarah"
+        text: "A small office! How exciting! Who’s going to work there?"
+        translation: "Un petit bureau ! C’est passionnant ! Qui va y travailler ?"
+      - prompt: "Elle a demandé : « Is anybody interested? » Rapportez-le."
+        options:
+          - text: "She asked if was anybody interested."
+            feedback: "C’est l’ordre d’une vraie question. Rapportée : if anybody was interested."
+          - text: "She asked if anybody was interested."
+            correct: true
+            feedback: "If, puis le sujet et le verbe."
+          - text: "She asked that anybody was interested."
+            feedback: "That annonce une affirmation. Pour une question : if."
+      - speaker: "Sarah"
+        text: "And? What did people say?"
+        translation: "Et alors ? Qu’ont dit les gens ?"
+      - prompt: "Rien. Dites que la seule personne qu’elle regardait, c’était vous."
+        options:
+          - text: "The only person she was looking was me."
+            feedback: "Il manque le petit mot : look at."
+          - text: "The only person she was looking at her was me."
+            feedback: "Her reprendrait the only person une deuxième fois : she was looking at."
+          - text: "The only person she was looking at was me."
+            correct: true
+            feedback: "Look at : le petit mot reste après le verbe."
+      - speaker: "Sarah"
+        text: "At you? Well, well. And who do we know in Dublin?"
+        translation: "Vous ? Tiens, tiens. Et qui connaissons-nous, à Dublin ?"

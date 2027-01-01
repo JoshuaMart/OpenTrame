@@ -1,0 +1,59 @@
+schema: 1
+id: who-you-talked-to
+title: "La personne à qui je parle"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-word-stays
+    type: explanation
+    text: "« La personne à qui j’ai parlé » : en anglais courant, le petit mot reste après son verbe, à la fin. The person I talked to. Ne l’oubliez pas : talk to, listen to, look at, wait for, live in."
+    examples:
+      - text: "The bed I sleep in is too short."
+        translation: "Le lit dans lequel je dors est trop court."
+      - text: "Is this the house you grew up in?"
+        translation: "Est-ce la maison dans laquelle vous avez grandi ?"
+
+  - id: late-bus
+    type: gap-choice
+    before: "The bus I’m"
+    after: "is late."
+    translation: "Le bus que j’attends est en retard."
+    options:
+      - text: "waiting"
+        feedback: "Il manque le petit mot : on attend avec wait for."
+      - text: "waiting for"
+        correct: true
+        feedback: "Wait for, même à la fin."
+      - text: "waiting for it"
+        feedback: "It reprendrait the bus une deuxième fois : the bus I’m waiting for."
+
+  - id: colleagues-and-friends
+    type: gap-choice
+    before: "The people I"
+    after: "are very nice."
+    translation: "Les gens avec qui je travaille sont très sympathiques."
+    options:
+      - text: "work with"
+        correct: true
+        feedback: "Work with : le petit mot reste après le verbe."
+      - text: "work"
+        feedback: "Il manque « avec » : work with."
+      - text: "with work"
+        feedback: "Le petit mot passe après le verbe : work with."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie vous demande qui chante dans votre casque."
+    text: "It’s the singer I told you about."
+    translation: "C’est la chanteuse dont je vous ai parlé."
+    tip: "La voix appuie sur singer, pas sur about."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une chanson passe à la radio du café. Dix minutes plus tôt, vous l’aviez dans votre casque."
+    text: "It’s the song I was listening to."
+    translation: "C’est la chanson que j’écoutais."
+    tip: "Le t de listening ne se prononce pas."

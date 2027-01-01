@@ -1,0 +1,59 @@
+schema: 1
+id: although-it-rained
+title: "Dire « malgré » et « même si »"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: three-ways-to-say-but
+    type: explanation
+    text: "Although, « bien que, même si », est suivi d’une phrase : although it was late. Despite, « malgré », est suivi d’un nom ou d’un verbe en -ing : despite the cold, despite being late. However, « cependant », ouvre en général une nouvelle phrase, avec une virgule."
+    examples:
+      - text: "Although it was late, they weren’t tired."
+        translation: "Même s’il était tard, ils n’étaient pas fatigués."
+      - text: "The room was small. However, it was clean."
+        translation: "La chambre était petite. Cependant, elle était propre."
+
+  - id: walk-in-the-rain
+    type: gap-choice
+    before: ""
+    after: "it was raining, we went out."
+    translation: "Même s’il pleuvait, nous sommes sortis."
+    options:
+      - text: "Despite"
+        feedback: "Despite va devant un nom. Devant it was raining, une phrase : although."
+      - text: "However"
+        feedback: "However commence une nouvelle phrase, et ne relie pas les deux. Ici : although."
+      - text: "Although"
+        correct: true
+        feedback: "Although, devant une phrase avec un verbe."
+
+  - id: noise-outside
+    type: gap-choice
+    before: "I slept well"
+    after: "the noise."
+    translation: "J’ai bien dormi malgré le bruit."
+    options:
+      - text: "although"
+        feedback: "Although va devant une phrase. Devant the noise, un nom : despite."
+      - text: "despite"
+        correct: true
+        feedback: "Despite, devant un nom."
+      - text: "despite of"
+        feedback: "Despite se passe de of : despite the noise."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande pourquoi vous n’avez pas acheté cette maison."
+    text: "Although it was beautiful, it was too small."
+    translation: "Même si elle était belle, elle était trop petite."
+    tip: "Although finit par le son « o », et son th se dit avec la langue entre les dents."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande si le mauvais temps vous a arrêtés. Dites-le avec despite."
+    text: "We went out despite the rain."
+    translation: "Nous sommes sortis malgré la pluie."
+    tip: "La voix appuie sur la fin de despite."

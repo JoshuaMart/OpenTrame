@@ -1,0 +1,75 @@
+schema: 1
+id: fact-or-doubt
+title: "C’est sûr ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: true-or-not
+    type: words
+    text: "Avant de répéter une histoire, mieux vaut la vérifier."
+    words:
+      - text: "fact"
+        translation: "le fait"
+        note: "In fact : « en fait »."
+      - text: "truth"
+        translation: "la vérité"
+        note: "Tell the truth : dire la vérité."
+      - text: "false"
+        translation: "faux"
+      - text: "certain"
+        translation: "certain"
+      - text: "doubt"
+        translation: "le doute"
+        note: "Le b ne se prononce pas."
+      - text: "example"
+        translation: "l’exemple"
+      - text: "detail"
+        translation: "le détail"
+        note: "Pour demander plus de détails : more details."
+      - text: "exact"
+        translation: "exact"
+
+  - id: tell-me-everything
+    type: gap-choice
+    before: "Please tell me the"
+    after: "."
+    translation: "Dites-moi la vérité, s’il vous plaît."
+    options:
+      - text: "true"
+        feedback: "True est un adjectif : « vrai ». La vérité : the truth."
+      - text: "truth"
+        correct: true
+        feedback: "True donne truth, comme warm donne warmth."
+      - text: "doubt"
+        feedback: "Doubt, c’est le doute. La vérité : the truth."
+
+  - id: right-time
+    type: gap-choice
+    before: "What’s the"
+    after: "time of the meeting?"
+    translation: "Quelle est l’heure exacte de la réunion ?"
+    options:
+      - text: "certain"
+        feedback: "Certain, c’est quand on est sûr. L’heure précise : exact."
+      - text: "false"
+        feedback: "False, c’est « faux ». L’heure précise : exact."
+      - text: "exact"
+        correct: true
+        feedback: "Une heure précise : exact."
+
+  - id: say-it
+    type: speaking
+    context: "Une collègue vous explique une règle, mais vous ne suivez pas."
+    text: "Can you give me an example?"
+    translation: "Pouvez-vous me donner un exemple ?"
+    tip: "La voix appuie sur le milieu de example, « zam »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande si votre train part bien à huit heures. Dites-le avec certain."
+    text: "It isn’t certain yet."
+    translation: "Ce n’est pas encore certain."
+    tip: "Certain se dit « seur-teun », sans le son « in »."

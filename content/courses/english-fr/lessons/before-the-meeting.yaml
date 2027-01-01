@@ -1,0 +1,75 @@
+schema: 1
+id: before-the-meeting
+title: "Une réunion"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: around-the-table
+    type: words
+    text: "Presque tous ces mots ressemblent au français. À l’oreille, c’est moins évident."
+    words:
+      - text: "report"
+        translation: "le compte rendu"
+        note: "Un rapport écrit aussi. Mais le rapport entre deux choses, c’est the link."
+      - text: "document"
+        translation: "le document"
+      - text: "conference"
+        translation: "la conférence"
+        note: "Un grand événement. Entre collègues, c’est a meeting."
+      - text: "decision"
+        translation: "la décision"
+        note: "La voix appuie sur le milieu, « si »."
+      - text: "option"
+        translation: "l’option"
+      - text: "method"
+        translation: "la méthode"
+      - text: "result"
+        translation: "le résultat"
+      - text: "purpose"
+        translation: "le but (à quoi ça sert)"
+        note: "On purpose : « exprès »."
+
+  - id: time-to-choose
+    type: gap-choice
+    before: "We need to"
+    after: "a decision today."
+    translation: "Nous devons prendre une décision aujourd’hui."
+    options:
+      - text: "do"
+        feedback: "Do ne se dit pas avec decision : make a decision."
+      - text: "catch"
+        feedback: "Catch, c’est attraper. Prendre une décision : make a decision."
+      - text: "make"
+        correct: true
+        feedback: "Make a decision."
+
+  - id: why-this-meeting
+    type: gap-choice
+    before: "What’s the"
+    after: "of this meeting?"
+    translation: "Quel est le but de cette réunion ?"
+    options:
+      - text: "result"
+        feedback: "Result, c’est le résultat. Le but : purpose."
+      - text: "purpose"
+        correct: true
+        feedback: "À quoi elle sert : its purpose."
+      - text: "method"
+        feedback: "Method, c’est la méthode. Le but : purpose."
+
+  - id: say-it
+    type: speaking
+    context: "On vous propose deux dates, et aucune ne vous va."
+    text: "Is there another option?"
+    translation: "Y a-t-il une autre option ?"
+    tip: "La voix appuie sur le début de option, et la fin se dit « cheun »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Le match est fini, mais vous n’avez pas pu le regarder. Un ami, lui, était au stade."
+    text: "Do you know the result?"
+    translation: "Connaissez-vous le résultat ?"
+    tip: "La voix appuie sur la fin de result."

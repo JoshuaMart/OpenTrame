@@ -1,0 +1,84 @@
+schema: 1
+id: be-honest-with-ben
+title: "Dire ce que vous pensez"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: soften-it
+    type: explanation
+    text: "Pour être honnête sans blesser : commencez par ce qui va, puis To be honest, « pour être honnête »."
+    examples:
+      - text: "To be honest, it’s a bit long."
+        translation: "Pour être honnête, c’est un peu long."
+
+  - id: too-much-salt
+    type: gap-choice
+    before: "To be"
+    after: ", it’s too salty."
+    translation: "Pour être honnête, c’est trop salé."
+    options:
+      - text: "honestly"
+        feedback: "Honestly s’emploie tout seul : honestly, it’s too salty. Après to be : honest."
+      - text: "honest"
+        correct: true
+        feedback: "To be honest : « pour être honnête »."
+      - text: "honesty"
+        feedback: "Honesty, c’est l’honnêteté. Après to be, il faut l’adjectif : honest."
+
+  - id: monday-in-the-kitchen
+    type: dialogue
+    context: "Lundi, dans la cuisine du bureau. Ben vous tend une tasse, et il attend."
+    lines:
+      - speaker: "Ben"
+        text: "So, what did you really think of my film? Be honest."
+        translation: "Alors, qu’avez-vous vraiment pensé de mon film ? Soyez honnête."
+      - prompt: "Dites que vous l’avez aimé, même si la fin n’est pas claire."
+        options:
+          - text: "I liked it, despite the end isn’t clear."
+            feedback: "Despite va devant un nom. Devant the end isn’t, une phrase : although."
+          - text: "I liked it, although the end isn’t clear."
+            correct: true
+            feedback: "Although, devant une phrase avec un verbe."
+          - text: "I liked it, although of the end isn’t clear."
+            feedback: "Although se passe de of : although the end isn’t clear."
+      - speaker: "Ben"
+        text: "Not clear? The coffee machine falls in love with the dishwasher!"
+        translation: "Pas claire ? La machine à café tombe amoureuse du lave-vaisselle !"
+      - prompt: "Dites que les gens ne comprendront probablement pas cela."
+        options:
+          - text: "People probably won’t understand that."
+            correct: true
+            feedback: "Probably, puis won’t."
+          - text: "People won’t understand probably that."
+            feedback: "Probably passe avant won’t : people probably won’t understand."
+          - text: "People probably don’t will understand that."
+            feedback: "Will se passe de do : people probably won’t understand."
+      - speaker: "Ben"
+        text: "Hmm. And me? I play three characters!"
+        translation: "Hmm. Et moi ? Je joue trois personnages !"
+      - prompt: "Dans le film, il joue un serveur. Dites qu’il est génial dans ce rôle."
+        options:
+          - text: "You’re brilliant like a waiter!"
+            feedback: "Like voudrait dire « comme un serveur ». Pour un rôle : as a waiter."
+          - text: "You’re brilliant how a waiter!"
+            feedback: "How, c’est « comment ». Pour un rôle : as a waiter."
+          - text: "You’re brilliant as a waiter!"
+            correct: true
+            feedback: "Un rôle : as."
+      - speaker: "Ben"
+        text: "Thank you! I want to make a long film now. Two hours!"
+        translation: "Merci ! Maintenant, je veux faire un long film. Deux heures !"
+      - prompt: "Dites qu’en fait, douze minutes, c’est parfait."
+        options:
+          - text: "Eventually, twelve minutes is perfect."
+            feedback: "Faux ami : eventually, c’est « au bout d’un moment ». En fait : actually."
+          - text: "Actually, twelve minutes is perfect."
+            correct: true
+            feedback: "Actually : « en fait »."
+          - text: "Currently, twelve minutes is perfect."
+            feedback: "Currently, c’est « actuellement ». En fait : actually."
+      - speaker: "Ben"
+        text: "Too late! I need somebody to play the fridge. You’re tall enough."
+        translation: "Trop tard ! J’ai besoin de quelqu’un pour jouer le frigo. Vous avez la bonne taille."

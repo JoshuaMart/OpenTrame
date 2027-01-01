@@ -1,0 +1,63 @@
+schema: 1
+id: more-probably-not
+title: "Probablement pas, vraiment pas"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: no-answer-tonight
+    type: gap-choice
+    before: "They"
+    after: "answer before Monday."
+    translation: "Ils ne répondront probablement pas avant lundi."
+    options:
+      - text: "probably won’t"
+        correct: true
+        feedback: "Probably, puis won’t."
+      - text: "won’t probably"
+        feedback: "Probably passe avant won’t : they probably won’t answer."
+      - text: "probably don’t will"
+        feedback: "Will se passe de do : probably won’t."
+
+  - id: late-again
+    type: gap-choice
+    before: "She"
+    after: "be late."
+    translation: "Elle sera probablement en retard."
+    options:
+      - text: "will probable"
+        feedback: "Il faut -ly : will probably."
+      - text: "will probably"
+        correct: true
+        feedback: "Sans négation, probably passe après will."
+      - text: "probably wills"
+        feedback: "Will ne prend jamais de -s : will probably."
+
+  - id: lights-off
+    type: gap-choice
+    before: "He"
+    after: "at home. The lights are off."
+    translation: "Il n’est pas chez lui, c’est sûr. Les lumières sont éteintes."
+    options:
+      - text: "definitely not"
+        feedback: "Il manque be : definitely isn’t."
+      - text: "definitely doesn’t"
+        feedback: "Avec at home, c’est be : definitely isn’t."
+      - text: "definitely isn’t"
+        correct: true
+        feedback: "Definitely, puis isn’t."
+
+  - id: not-for-me
+    type: gap-choice
+    before: "This film"
+    after: "for children."
+    translation: "Ce film n’est vraiment pas pour les enfants."
+    options:
+      - text: "definitely doesn’t"
+        feedback: "Avec for children, c’est be : definitely isn’t."
+      - text: "definitely isn’t"
+        correct: true
+        feedback: "Definitely, puis isn’t."
+      - text: "isn’t definite"
+        feedback: "Definite est un adjectif, et l’adverbe passe avant : definitely isn’t."

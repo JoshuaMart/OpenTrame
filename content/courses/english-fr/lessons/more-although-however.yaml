@@ -1,0 +1,63 @@
+schema: 1
+id: more-although-however
+title: "Although, however, despite"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: long-day-still-dancing
+    type: gap-choice
+    before: ""
+    after: "she was tired, she danced all night."
+    translation: "Même si elle était fatiguée, elle a dansé toute la nuit."
+    options:
+      - text: "Although"
+        correct: true
+        feedback: "Although, devant une phrase avec un verbe."
+      - text: "Despite"
+        feedback: "Despite va devant un nom ou un verbe en -ing. Devant she was, une phrase : although."
+      - text: "However"
+        feedback: "However ouvre une phrase à part. Pour relier les deux : although."
+
+  - id: nice-but-expensive
+    type: gap-choice
+    before: "The hotel was lovely."
+    after: ", it was very expensive."
+    translation: "L’hôtel était très beau. Cependant, il était très cher."
+    options:
+      - text: "Even if"
+        feedback: "Even if, « même si », ne se met pas seul devant une virgule. Ici : however."
+      - text: "Despite"
+        feedback: "Despite va devant un nom. Au début d’une nouvelle phrase, avec une virgule : however."
+      - text: "However"
+        correct: true
+        feedback: "However, une virgule, puis la nouvelle idée."
+
+  - id: work-with-a-cold
+    type: gap-choice
+    before: "He went to work despite"
+    after: "ill."
+    translation: "Il est allé travailler alors qu’il était malade."
+    options:
+      - text: "he was"
+        feedback: "Despite ne va pas devant une phrase : despite being ill, ou although he was ill."
+      - text: "being"
+        correct: true
+        feedback: "Despite, puis le verbe en -ing."
+      - text: "be"
+        feedback: "Après despite, le verbe prend -ing : being."
+
+  - id: cold-water
+    type: gap-choice
+    before: "We swam"
+    after: "the cold."
+    translation: "Nous avons nagé malgré le froid."
+    options:
+      - text: "although"
+        feedback: "Although va devant une phrase. Devant the cold, un nom : despite."
+      - text: "despite of"
+        feedback: "Despite se passe de of : despite the cold."
+      - text: "despite"
+        correct: true
+        feedback: "Despite, devant un nom."

@@ -1,0 +1,63 @@
+schema: 1
+id: more-stative-verbs
+title: "Savoir, vouloir, croire"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: now-i-see
+    type: gap-choice
+    before: "Now I"
+    after: "the problem."
+    translation: "Maintenant, je comprends le problème."
+    options:
+      - text: "’m understanding"
+        feedback: "Understand dit une pensée, pas une action : I understand."
+      - text: "understand"
+        correct: true
+        feedback: "Même avec now, le présent simple."
+      - text: "’m understand"
+        feedback: "Be et understand ne se suivent pas : I understand."
+
+  - id: two-houses
+    type: gap-choice
+    before: "They"
+    after: "two houses."
+    translation: "Ils possèdent deux maisons."
+    options:
+      - text: "own"
+        correct: true
+        feedback: "Posséder n’est pas une action : présent simple."
+      - text: "are owning"
+        feedback: "Own dit une possession, pas une action : they own."
+      - text: "owns"
+        feedback: "Avec they, pas de -s : they own."
+
+  - id: whose-bag
+    type: gap-choice
+    before: "This bag"
+    after: "to my sister."
+    translation: "Ce sac appartient à ma sœur."
+    options:
+      - text: "is belonging"
+        feedback: "Belong dit une possession, pas une action : belongs."
+      - text: "belong"
+        feedback: "Avec this bag, le verbe prend un -s : belongs."
+      - text: "belongs"
+        correct: true
+        feedback: "Appartenir n’est pas une action : présent simple."
+
+  - id: tired-and-hungry
+    type: gap-choice
+    before: "He"
+    after: "something to eat."
+    translation: "Il a besoin de manger quelque chose."
+    options:
+      - text: "is needing"
+        feedback: "Need dit un besoin, pas une action : he needs."
+      - text: "needs"
+        correct: true
+        feedback: "Même pour maintenant, le présent simple."
+      - text: "need"
+        feedback: "Avec he, le verbe prend un -s : he needs."

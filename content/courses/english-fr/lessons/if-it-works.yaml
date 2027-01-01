@@ -1,0 +1,59 @@
+schema: 1
+id: if-it-works
+title: "Si tout va bien"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: present-then-will
+    type: explanation
+    text: "Pour une chose possible : if, puis le présent, et will dans l’autre moitié. If it rains, we’ll stay at home. Les deux moitiés peuvent changer de place. Et unless remplace if… not : unless it rains."
+    examples:
+      - text: "If you hurry, you’ll catch the bus."
+        translation: "Si vous vous dépêchez, vous aurez le bus."
+      - text: "She’ll be angry if we’re late."
+        translation: "Elle sera en colère si nous sommes en retard."
+
+  - id: miss-the-train
+    type: gap-choice
+    before: "If we"
+    after: "the train, we’ll take a taxi."
+    translation: "Si nous ratons le train, nous prendrons un taxi."
+    options:
+      - text: "will miss"
+        feedback: "Will va dans l’autre moitié. Après if, le présent : miss."
+      - text: "missing"
+        feedback: "Après we, il faut un verbe conjugué : miss."
+      - text: "miss"
+        correct: true
+        feedback: "If, puis le présent."
+
+  - id: ask-nicely
+    type: gap-choice
+    before: "If you ask her, she"
+    after: "you."
+    translation: "Si vous le lui demandez, elle vous aidera."
+    options:
+      - text: "’ll help"
+        correct: true
+        feedback: "Le futur va dans cette moitié-là."
+      - text: "helping"
+        feedback: "Après she, il faut un verbe conjugué : she’ll help."
+      - text: "will helps"
+        feedback: "Après will, le verbe reste simple : she’ll help."
+
+  - id: say-it
+    type: speaking
+    context: "Vous organisez un pique-nique, et le ciel est gris."
+    text: "If it rains, we’ll eat inside."
+    translation: "S’il pleut, nous mangerons à l’intérieur."
+    tip: "La voix monte à la fin de rains, puis descend."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami hésite à venir, parce qu’il habite loin. Dites-le avec make."
+    text: "If you come, I’ll make a cake."
+    translation: "Si vous venez, je ferai un gâteau."
+    tip: "Make a s’enchaîne : le k glisse vers le a."

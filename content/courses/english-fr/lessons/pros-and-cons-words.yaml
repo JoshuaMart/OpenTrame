@@ -1,0 +1,76 @@
+schema: 1
+id: pros-and-cons-words
+title: "Ce qui pourrait arriver"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-may-come
+    type: words
+    text: "Pour parler de demain, quand rien n’est encore sûr."
+    words:
+      - text: "chance"
+        translation: "la possibilité"
+        note: "Faux ami : avoir de la chance, c’est be lucky."
+      - text: "opportunity"
+        translation: "l’occasion"
+        note: "Une occasion à saisir. Une bonne affaire, c’est a bargain."
+      - text: "possible"
+        translation: "possible"
+      - text: "impossible"
+        translation: "impossible"
+      - text: "likely"
+        translation: "probable"
+        note: "Le plus souvent un adjectif, malgré son -ly : it’s likely."
+      - text: "future"
+        translation: "l’avenir"
+      - text: "plan"
+        translation: "le projet"
+        note: "Un projet personnel. Au bureau, c’est souvent a project."
+      - text: "challenge"
+        translation: "le défi"
+        note: "Difficile, mais motivant."
+
+  - id: grey-sky
+    type: gap-choice
+    before: "There’s a good"
+    after: "of rain today."
+    translation: "Il y a de bonnes chances qu’il pleuve aujourd’hui."
+    options:
+      - text: "luck"
+        feedback: "Luck, c’est la chance, le contraire de la malchance. La possibilité : chance."
+      - text: "chance"
+        correct: true
+        feedback: "A good chance : c’est assez probable."
+      - text: "future"
+        feedback: "Future, c’est l’avenir. La possibilité : chance."
+
+  - id: job-abroad
+    type: gap-choice
+    before: "It’s a great"
+    after: ". Say yes!"
+    translation: "C’est une belle occasion. Dites oui !"
+    options:
+      - text: "opportunity"
+        correct: true
+        feedback: "Une occasion à saisir : opportunity."
+      - text: "occasion"
+        feedback: "Faux ami : occasion, c’est un événement, comme un mariage. Une occasion à saisir : opportunity."
+      - text: "possible"
+        feedback: "Possible est un adjectif. Une occasion : opportunity."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami craint que le match soit annulé. Il y a un peu de vent."
+    text: "It isn’t very likely."
+    translation: "Ce n’est pas très probable."
+    tip: "La voix appuie sur le début de likely."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie vous demande s’il est possible de traverser la ville en cinq minutes."
+    text: "No, it’s impossible!"
+    translation: "Non, c’est impossible !"
+    tip: "La voix appuie sur le milieu de impossible, « po »."

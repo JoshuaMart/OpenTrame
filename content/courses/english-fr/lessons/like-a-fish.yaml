@@ -1,0 +1,59 @@
+schema: 1
+id: like-a-fish
+title: "« Comme », en deux mots"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: role-or-resemblance
+    type: explanation
+    text: "As, pour un rôle ou un usage réel : she works as a nurse, elle est infirmière. Like, pour une ressemblance : he swims like a fish, et ce n’est pas un poisson. Like va aussi avec look, sound, taste et smell."
+    examples:
+      - text: "I use this box as a table."
+        translation: "Je me sers de cette caisse comme table."
+      - text: "It tastes like chicken."
+        translation: "Ça a un goût de poulet."
+
+  - id: summer-work
+    type: gap-choice
+    before: "He works"
+    after: "a guide in the summer."
+    translation: "Il travaille comme guide en été."
+    options:
+      - text: "like"
+        feedback: "Like voudrait dire qu’il ressemble à un guide. C’est son vrai travail : as."
+      - text: "how"
+        feedback: "How, c’est « comment ». Pour un métier : as."
+      - text: "as"
+        correct: true
+        feedback: "Un vrai métier : as."
+
+  - id: same-eyes
+    type: gap-choice
+    before: "You look"
+    after: "your father."
+    translation: "Vous ressemblez à votre père."
+    options:
+      - text: "as"
+        feedback: "As donnerait un rôle. Pour une ressemblance : look like."
+      - text: "like"
+        correct: true
+        feedback: "Look like : ressembler à."
+      - text: "at"
+        feedback: "Look at, c’est regarder. Ressembler à : look like."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie traverse le lac en dix minutes."
+    text: "She swims like a fish!"
+    translation: "Elle nage comme un poisson !"
+    tip: "Like a s’enchaîne : le k glisse vers le a."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande le métier de votre cousine."
+    text: "She works as a nurse."
+    translation: "Elle travaille comme infirmière."
+    tip: "As a s’enchaîne : le s de as se dit z."

@@ -1,0 +1,79 @@
+schema: 1
+id: three-versions
+title: "Écouter trois versions"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: never-and-only
+    type: explanation
+    text: "Pour corriger ce que l’on raconte : I never said, « je n’ai jamais dit », et I only said, « j’ai seulement dit »."
+    examples:
+      - text: "I only said it was possible."
+        translation: "J’ai seulement dit que c’était possible."
+
+  - id: priyas-version
+    type: listening
+    context: "Vous remontez la piste. D’abord, Priya, dans l’ascenseur."
+    speaker: "Priya"
+    text: "I never said the office was moving! I only said that Helen was moving."
+    translation: "Je n’ai jamais dit que le bureau déménageait ! J’ai seulement dit que Helen déménageait."
+    question: "Selon Priya, qui va déménager ?"
+    options:
+      - text: "Toute l’équipe"
+        feedback: "I never said the office was moving : elle ne l’a jamais dit. Elle parlait seulement de Helen."
+      - text: "Helen"
+        correct: true
+        feedback: "I only said that Helen was moving : seulement Helen."
+      - text: "Priya"
+        feedback: "Priya ne parle pas d’elle : that Helen was moving."
+
+  - id: bens-version
+    type: listening
+    context: "Priya le tient de Ben. Il est caché derrière la machine à café."
+    speaker: "Ben"
+    text: "Moving? No! I said she was going there for two days. I saw the ticket on her desk."
+    translation: "Déménager ? Non ! J’ai dit qu’elle y allait pour deux jours. J’ai vu le billet sur son bureau."
+    question: "Comment Ben l’a-t-il appris ?"
+    options:
+      - text: "Il a vu un billet"
+        correct: true
+        feedback: "I saw the ticket on her desk : il a vu le billet sur son bureau."
+      - text: "Helen le lui a dit"
+        feedback: "Ben ne cite pas Helen. I saw the ticket on her desk : il a vu le billet sur son bureau."
+      - text: "Il a lu un courriel"
+        feedback: "Il parle d’un billet, pas d’un courriel : I saw the ticket."
+
+  - id: graces-version
+    type: listening
+    context: "Le soir, dans l’escalier, Grace vous prend la main."
+    speaker: "Grace"
+    text: "I’m so sorry! A woman on the bus told me your office was closing."
+    translation: "Je suis vraiment désolée ! Une femme dans le bus m’a dit que votre bureau fermait."
+    question: "Qu’a entendu Grace ?"
+    options:
+      - text: "Vous partez à Dublin"
+        feedback: "Grace ne parle pas de Dublin. Your office was closing : votre bureau fermait."
+      - text: "Le bus ne passe plus"
+        feedback: "Le bus, c’est l’endroit où on le lui a dit. Your office was closing : votre bureau fermait."
+      - text: "Votre bureau ferme"
+        correct: true
+        feedback: "Your office was closing : votre bureau fermait."
+
+  - id: who-told-her
+    type: listening
+    context: "Grace cherche déjà à vous consoler."
+    speaker: "Grace"
+    text: "I made you a cake. Who told you the bad news?"
+    translation: "Je vous ai fait un gâteau. Qui vous a annoncé la mauvaise nouvelle ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "On Friday, I think."
+        feedback: "On Friday dit quand. Grace demande qui, who : « Nobody. It isn’t true! »"
+      - text: "Nobody. It isn’t true!"
+        correct: true
+        feedback: "Who told you : vous dites qui, ou personne."
+      - text: "Yes, I like cake."
+        feedback: "Grace vous a posé une question sur la nouvelle, who told you : « Nobody. It isn’t true! »"

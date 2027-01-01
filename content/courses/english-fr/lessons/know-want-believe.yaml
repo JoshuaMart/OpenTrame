@@ -1,0 +1,59 @@
+schema: 1
+id: know-want-believe
+title: "Savoir, vouloir, croire"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: no-ing-here
+    type: explanation
+    text: "Certains verbes ne disent pas une action, mais une pensée, une envie ou une possession : know, believe, understand, want, need, own. Ils se passent en général de la forme en -ing, même pour maintenant."
+    examples:
+      - text: "I don’t understand this word."
+        translation: "Je ne comprends pas ce mot."
+      - text: "She needs your help now."
+        translation: "Elle a besoin de votre aide maintenant."
+
+  - id: right-now
+    type: gap-choice
+    before: "I"
+    after: "a coffee right now."
+    translation: "Je veux un café tout de suite."
+    options:
+      - text: "’m wanting"
+        feedback: "Want dit une envie, pas une action : I want."
+      - text: "want"
+        correct: true
+        feedback: "Même pour maintenant, le présent simple."
+      - text: "’m want"
+        feedback: "Be et want ne se suivent pas : I want."
+
+  - id: hard-to-believe
+    type: gap-choice
+    before: "Do you"
+    after: "him?"
+    translation: "Le croyez-vous ?"
+    options:
+      - text: "believing"
+        feedback: "Après do you, le verbe reste simple : believe."
+      - text: "to believe"
+        feedback: "Après do you, pas de to : believe."
+      - text: "believe"
+        correct: true
+        feedback: "Do you, puis le verbe tout simple."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande où est la poste, et vous venez d’arriver en ville."
+    text: "Sorry, I don’t know."
+    translation: "Pardon, je ne sais pas."
+    tip: "Know se dit comme no : le k ne se prononce pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami jure qu’il n’a pas mangé votre gâteau."
+    text: "I believe you."
+    translation: "Je vous crois."
+    tip: "La voix appuie sur la fin de believe."

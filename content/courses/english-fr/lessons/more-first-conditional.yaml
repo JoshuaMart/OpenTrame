@@ -1,0 +1,63 @@
+schema: 1
+id: more-first-conditional
+title: "Si tout va bien"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: cheap-tickets
+    type: gap-choice
+    before: "If the tickets"
+    after: "cheap, we’ll go."
+    translation: "Si les billets ne sont pas chers, nous irons."
+    options:
+      - text: "will be"
+        feedback: "Will va dans l’autre moitié. Après if, le présent : are."
+      - text: "are"
+        correct: true
+        feedback: "If, puis le présent."
+      - text: "be"
+        feedback: "Be se conjugue : the tickets are."
+
+  - id: no-coat
+    type: gap-choice
+    before: "You"
+    after: "cold if you don’t take a coat."
+    translation: "Vous aurez froid si vous ne prenez pas de manteau."
+    options:
+      - text: "’ll be"
+        correct: true
+        feedback: "Le futur va dans la moitié sans if."
+      - text: "’ll have"
+        feedback: "Le français dit « avoir froid », l’anglais be cold : you’ll be."
+      - text: "being"
+        feedback: "Après you, il faut un verbe conjugué : you’ll be."
+
+  - id: unless-you-hurry
+    type: gap-choice
+    before: "We’ll miss the film unless we"
+    after: "now."
+    translation: "Nous allons rater le film, sauf si nous partons maintenant."
+    options:
+      - text: "will leave"
+        feedback: "Après unless, comme après if, pas de will : leave."
+      - text: "leaving"
+        feedback: "Après we, il faut un verbe conjugué : leave."
+      - text: "leave"
+        correct: true
+        feedback: "Unless, puis le présent."
+
+  - id: good-weather
+    type: gap-choice
+    before: "If it"
+    after: "hot tomorrow, we’ll swim."
+    translation: "S’il fait chaud demain, nous nagerons."
+    options:
+      - text: "will be"
+        feedback: "Will va dans l’autre moitié. Après if, le présent : is."
+      - text: "makes"
+        feedback: "Le français dit « il fait chaud », l’anglais be hot : it’s hot."
+      - text: "’s"
+        correct: true
+        feedback: "If, puis le présent : it’s hot."

@@ -1,0 +1,93 @@
+schema: 1
+id: bens-invitation
+title: "Lire une invitation et des critiques"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: twelve-minutes-long
+    type: explanation
+    text: "Pour la durée d’un film : it’s ninety minutes long, « il dure quatre-vingt-dix minutes ». Long se met à la fin."
+    examples:
+      - text: "The film is two hours long."
+        translation: "Le film dure deux heures."
+
+  - id: my-film
+    type: reading
+    context: "Lundi matin, un courriel de Ben attend tout le bureau."
+    form: email
+    from: "Ben"
+    title:
+      text: "My film!"
+      translation: "Mon film !"
+    lines:
+      - text: "I’ve made a film. It’s a comedy about our coffee machine."
+        translation: "J’ai fait un film. C’est une comédie sur notre machine à café."
+      - text: "You can see it on Friday at six, in the meeting room."
+        translation: "Vous pouvez le voir vendredi à dix-huit heures, dans la salle de réunion."
+      - text: "Although it’s only twelve minutes long, I worked on it for a year."
+        translation: "Même s’il ne dure que douze minutes, j’y ai travaillé pendant un an."
+      - text: "Unfortunately, there won’t be any coffee."
+        translation: "Malheureusement, il n’y aura pas de café."
+      - text: "Please be honest. Well, not too honest."
+        translation: "Soyez honnêtes, s’il vous plaît. Enfin, pas trop."
+    questions:
+      - question: "Combien de temps dure le film ?"
+        line: 3
+        options:
+          - text: "Un an"
+            feedback: "C’est le temps que Ben y a passé. Cherchez long."
+          - text: "Douze minutes"
+            correct: true
+            feedback: "It’s only twelve minutes long."
+          - text: "Une heure"
+            feedback: "Aucune durée d’une heure n’est écrite. Cherchez long."
+      - question: "Qu’est-ce qu’il n’y aura pas, vendredi ?"
+        line: 4
+        options:
+          - text: "De café"
+            correct: true
+            feedback: "There won’t be any coffee."
+          - text: "De chaises"
+            feedback: "Ben ne parle pas de chaises. Cherchez won’t."
+          - text: "De musique"
+            feedback: "Ben ne parle pas de musique. Cherchez won’t."
+
+  - id: three-opinions
+    type: reading
+    context: "Vendredi, devant la salle de réunion, Ben a accroché une affiche. Il a déjà montré son film autour de lui."
+    form: sign
+    title:
+      text: "WHAT PEOPLE SAY"
+      translation: "CE QU’ILS EN DISENT"
+    lines:
+      - text: "“Brilliant! The best film in the world!” Ben’s mother"
+        translation: "« Génial ! Le meilleur film du monde ! » La mère de Ben"
+      - text: "“It’s rather short. Fortunately.” Ben’s brother"
+        translation: "« Il est plutôt court. Heureusement. » Le frère de Ben"
+      - text: "“The plot is confusing. However, the dog is very good.” Ben’s neighbour"
+        translation: "« L’intrigue est déroutante. Cependant, le chien joue très bien. » La voisine de Ben"
+      - text: "“Apparently, I’m in it. I didn’t know.” Ben’s dentist"
+        translation: "« Apparemment, je suis dedans. Je ne le savais pas. » Le dentiste de Ben"
+    questions:
+      - question: "Qui s’est perdu dans l’histoire ?"
+        line: 3
+        options:
+          - text: "La mère de Ben"
+            feedback: "Elle, elle a tout aimé. Cherchez plot."
+          - text: "Le dentiste de Ben"
+            feedback: "Il s’étonne d’autre chose. Cherchez plot."
+          - text: "La voisine de Ben"
+            correct: true
+            feedback: "The plot is confusing."
+      - question: "Qu’a pensé le frère de Ben ?"
+        line: 2
+        options:
+          - text: "Il voudrait une suite"
+            feedback: "Relisez le mot tout seul, après le point."
+          - text: "Le film est court, et c’est tant mieux"
+            correct: true
+            feedback: "It’s rather short. Fortunately."
+          - text: "Le chien est le meilleur acteur"
+            feedback: "C’est l’avis de quelqu’un d’autre. Cherchez brother."

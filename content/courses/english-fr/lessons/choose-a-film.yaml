@@ -1,0 +1,84 @@
+schema: 1
+id: choose-a-film
+title: "Se mettre d’accord"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-is-on
+    type: explanation
+    text: "Au cinéma, What’s on? demande ce qui passe. Et pour dire ce que vous préférez, sans imposer : I’d rather, « je préférerais », puis le verbe tout simple."
+    examples:
+      - text: "I’d rather see a comedy."
+        translation: "Je préférerais voir une comédie."
+
+  - id: stay-at-home
+    type: gap-choice
+    before: "I’d rather"
+    after: "at home tonight."
+    translation: "Je préférerais rester à la maison ce soir."
+    options:
+      - text: "to stay"
+        feedback: "Après I’d rather, pas de to : stay."
+      - text: "stay"
+        correct: true
+        feedback: "I’d rather, puis le verbe tout simple."
+      - text: "staying"
+        feedback: "Après I’d rather, le verbe reste simple : stay."
+
+  - id: comedy-or-bees
+    type: dialogue
+    context: "Samedi soir, devant le cinéma, avec Grace et Liam. Il reste deux films, et personne n’est d’accord."
+    lines:
+      - speaker: "Grace"
+        text: "There’s a comedy, or a documentary about bees. Two hours of bees!"
+        translation: "Il y a une comédie, ou un documentaire sur les abeilles. Deux heures d’abeilles !"
+      - prompt: "Vous avez entendu parler du documentaire. Dites qu’apparemment, il est génial."
+        options:
+          - text: "Apparently, the documentary is brilliant."
+            correct: true
+            feedback: "On vous l’a dit : apparently."
+          - text: "Apparent, the documentary is brilliant."
+            feedback: "Il faut -ly, puisque le mot porte sur toute la phrase : apparently."
+          - text: "Obviously, the documentary is brilliant."
+            feedback: "Obviously, c’est « évidemment ». Apparemment : apparently."
+      - speaker: "Liam"
+        text: "Bees? I’m going to fall asleep."
+        translation: "Des abeilles ? Je vais m’endormir."
+      - prompt: "Dites-lui qu’il ne s’endormira pas, c’est sûr."
+        options:
+          - text: "You won’t fall asleep definitely."
+            feedback: "Definitely passe avant won’t : you definitely won’t."
+          - text: "You definitely don’t will fall asleep."
+            feedback: "Will se passe de do : you definitely won’t."
+          - text: "You definitely won’t fall asleep."
+            correct: true
+            feedback: "Definitely, puis won’t."
+      - speaker: "Grace"
+        text: "I can’t see the poster. What’s the film called?"
+        translation: "Je ne vois pas l’affiche. Comment s’appelle le film ?"
+      - prompt: "Il s’appelle « Honey ». Dites que malgré le titre, il est très drôle."
+        options:
+          - text: "It’s called “Honey”. Although the title, it’s very funny."
+            feedback: "Although va devant une phrase. Devant the title, un nom : despite."
+          - text: "It’s called “Honey”. Despite the title, it’s very funny."
+            correct: true
+            feedback: "Despite, devant un nom."
+          - text: "It’s called “Honey”. Despite of the title, it’s very funny."
+            feedback: "Despite se passe de of : despite the title."
+      - speaker: "Liam"
+        text: "OK, bees it is. But the seats here are so hard!"
+        translation: "D’accord pour les abeilles. Mais les sièges sont si durs, ici !"
+      - prompt: "Proposez-lui votre manteau comme coussin."
+        options:
+          - text: "You can use my coat as cushion."
+            feedback: "Il manque a : as a cushion."
+          - text: "You can use my coat how a cushion."
+            feedback: "How, c’est « comment ». Pour un usage : as a cushion."
+          - text: "You can use my coat as a cushion."
+            correct: true
+            feedback: "Un usage réel : as."
+      - speaker: "Grace"
+        text: "A cushion? Now he’ll definitely fall asleep!"
+        translation: "Un coussin ? Maintenant, il va s’endormir, c’est sûr !"

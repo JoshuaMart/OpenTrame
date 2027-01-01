@@ -1,0 +1,86 @@
+schema: 1
+id: steves-message
+title: "Lire les messages de l’équipe"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: i-heard-that
+    type: explanation
+    text: "Pour une nouvelle dont vous n’êtes pas la source : I heard that, « j’ai entendu dire que »."
+    examples:
+      - text: "I heard that they were getting married."
+        translation: "J’ai entendu dire qu’ils se mariaient."
+
+  - id: to-the-whole-team
+    type: reading
+    context: "Mardi, huit heures. Votre téléphone n’arrête pas de sonner. C’est Steve, qui écrit à toute l’équipe."
+    form: message
+    from: "Steve"
+    lines:
+      - text: "Big news! Priya told me the office was moving to Dublin."
+        translation: "Grande nouvelle ! Priya m’a dit que le bureau partait à Dublin."
+      - text: "I asked her if we were all going, and she said yes."
+        translation: "Je lui ai demandé si nous y allions tous, et elle a dit oui."
+      - text: "I’ve told my wife. She’s already sold the car."
+        translation: "Je l’ai dit à ma femme. Elle a déjà vendu la voiture."
+      - text: "Does anybody know somebody whose cousin has a boat?"
+        translation: "Quelqu’un connaît-il une personne dont le cousin a un bateau ?"
+    questions:
+      - question: "Qui a parlé de Dublin à Steve ?"
+        line: 1
+        options:
+          - text: "Sa femme"
+            feedback: "Elle l’a appris de Steve. Cherchez told me."
+          - text: "Priya"
+            correct: true
+            feedback: "Priya told me the office was moving."
+          - text: "Un cousin"
+            feedback: "Steve cherche un cousin, qui n’a rien dit. Cherchez told me."
+      - question: "Qu’a fait la femme de Steve ?"
+        line: 3
+        options:
+          - text: "Elle a vendu la voiture"
+            correct: true
+            feedback: "She’s already sold the car."
+          - text: "Elle a acheté un bateau"
+            feedback: "Steve cherche encore un bateau. Cherchez my wife."
+          - text: "Elle a trouvé un cousin"
+            feedback: "Steve cherche encore ce cousin. Cherchez my wife."
+
+  - id: on-helens-door
+    type: reading
+    context: "À neuf heures, il y a un papier sur la porte de Helen."
+    form: sign
+    title:
+      text: "TO THE PERSON WHO IS LISTENING AT MY DOOR"
+      translation: "À LA PERSONNE QUI ÉCOUTE À MA PORTE"
+    lines:
+      - text: "What you heard is not what I said."
+        translation: "Ce que vous avez entendu n’est pas ce que j’ai dit."
+      - text: "There is a meeting tomorrow at ten, in the room where we watched the film."
+        translation: "Il y a une réunion demain à dix heures, dans la salle où nous avons vu le film."
+      - text: "Until then, please stop selling things."
+        translation: "D’ici là, arrêtez de vendre des choses, s’il vous plaît."
+    questions:
+      - question: "Où est la réunion ?"
+        line: 2
+        options:
+          - text: "Dans le bureau de Helen"
+            feedback: "Helen donne une autre salle. Cherchez where."
+          - text: "Dans la salle où Ben a montré son film"
+            correct: true
+            feedback: "In the room where we watched the film."
+          - text: "Dans la cuisine"
+            feedback: "Helen ne parle pas de la cuisine. Cherchez where."
+      - question: "Que demande Helen, d’ici là ?"
+        line: 3
+        options:
+          - text: "De chercher un logement"
+            feedback: "Helen ne demande rien de tel. Cherchez please."
+          - text: "De préparer la réunion"
+            feedback: "Helen ne demande rien de tel. Cherchez please."
+          - text: "De ne plus rien vendre"
+            correct: true
+            feedback: "Please stop selling things."

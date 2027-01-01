@@ -1,6 +1,6 @@
 # Plan : vocabulaire, évaluation et niveau B1 (anglais)
 
-**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et les deux évaluations.** **Validé aussi, le même jour** (D54) : les neuf épisodes B1, leur ordre, la première série de mots avant la deuxième, et la règle *both, either, neither*. Les épisodes 20 à 25 sont écrits. La suite est [plus bas](#niveau-b1).
+**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et les deux évaluations.** **Validé aussi, le même jour** (D54) : les neuf épisodes B1, leur ordre, la première série de mots avant la deuxième, et la règle *both, either, neither*. Les épisodes 20 à 28 sont écrits. La suite est [plus bas](#niveau-b1).
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -14,10 +14,10 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 | Avec la première série (200 mots) | 922, soit 54 % |
 | Avec la deuxième série A1 (328 mots) | 1 061, soit 62 % |
 | Avec les deux séries (499 mots) | 1 237, soit 72 % |
-| **Aujourd’hui, avec les épisodes 20 à 25** | **1 289, soit 75 %** |
+| **Aujourd’hui, avec les épisodes 20 à 28** | **1 313, soit 76 %** |
 
 - Comptage automatique, à quelques points près. « Couvert » veut dire présent dans une liste ou une phrase juste, pas appris.
-- Il reste environ 430 entrées, volontairement laissées de côté : *kangaroo*, *octopus*, *CD player*, doublons américains (*elevator*, *movie*), variantes, mots que l’on devine.
+- Il reste environ 410 entrées, volontairement laissées de côté : *kangaroo*, *octopus*, *CD player*, doublons américains (*elevator*, *movie*), variantes, mots que l’on devine.
 
 ## Étapes
 
@@ -27,7 +27,7 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 - [x] **4. Évaluation A1 → A2 :** 82 questions, le calcul et l’écran (P96). Questions relues par une IA, par aucune personne. La durée et le seuil restent à vérifier avec de vrais élèves.
 - [x] **5. Deuxième série, A2 :** V42 à V63, en 22 leçons courtes, dont neuf avec une lecture, une par épisode (P97).
 - [x] **6. Évaluation A2 → B1 :** 96 questions, avec le même calcul et le même écran (P98). Relues par une IA, par aucune personne.
-- [ ] **7. Leçons B1.** Sept épisodes sur dix existent : « Quoi de neuf ? » (19) et les six premiers des neuf prévus (D54, P101, P102). Détail dans [l’ordre de travail](#l-ordre-de-travail).
+- [ ] **7. Leçons B1.** Les dix épisodes existent : « Quoi de neuf ? » (19) et les neuf prévus (D54, P101 à P103). Il reste la deuxième série de mots. Détail dans [l’ordre de travail](#l-ordre-de-travail).
 
 À chaque série, réutiliser les mots dans les dialogues et les lectures de l’épisode : un mot vu une seule fois se retient mal.
 
@@ -216,8 +216,8 @@ La personne habite toujours Manchester, avec les mêmes voisins et collègues. L
 | 23 | Passif au présent et au prétérit · *so* et *such* · *must be* et *can’t be* · *throw it away* | Lire le contrat d’entretien · écouter le répondeur du plombier · appeler la propriétaire · réclamer, parce que personne n’est venu |
 | 24 | Used to · Could et was able to · Had + participe passé · For, during, while | Lire le dos de la photo et un vieil article · écouter la voisine raconter · lui poser des questions · raconter l’histoire à Emma |
 | 25 | To ou -ing après un verbe · Make et let · Vouloir ou demander que quelqu’un fasse · Few, a few, little, a little · As … as | Lire le programme de la course · écouter les conseils du club · voir le médecin · convaincre Liam de ralentir |
-| 26 | Although, however, despite · Fortunately, clearly, apparently · Actually, eventually · Probably et definitely avec une négation · As ou like | Lire trois critiques · écouter les avis à la sortie · répondre à Ben, avec honnêteté · se mettre d’accord sur un film |
-| 27 | Discours indirect · He asked where I was, told me to wait · Quand supprimer who, which, that · The person I talked to, préposition à la fin · What, whose, where pour relier | Lire les messages de l’équipe · écouter trois versions de la même histoire · demander qui a dit quoi · rapporter la réunion à Sarah, au téléphone |
+| 26 | Although, however, despite · Fortunately, clearly, apparently · Actually, eventually · Probably et definitely avec une négation · As ou like | Lire l’invitation et quatre avis · écouter ceux du bureau · répondre à Ben, avec honnêteté · se mettre d’accord sur un film |
+| 27 | Discours indirect · He asked where I was, told me to wait · Quand supprimer who, which, that · The person I talked to, préposition à la fin · What, whose, where pour relier | Lire le message de Steve et le mot de Helen · écouter trois versions de la même histoire · demander qui a dit quoi · rapporter la réunion à Sarah, au téléphone |
 | 28 | When et as soon as pour le futur · If + présent, will · If + prétérit, would · Know, want, believe sans -ing | Lire l’offre de Dublin · écouter les avis de chacun · peser le pour et le contre avec Grace · annoncer votre choix, quel qu’il soit |
 
 - **Une règle nouvelle :** *both, either, neither*. Elle manquait au cours, et une des sources la place en B1.
@@ -231,7 +231,7 @@ Comparaison avec la [liste de l’examen B1 Preliminary](https://www.cambridgeen
 | | Entrées couvertes |
 |---|---|
 | Avant les leçons B1 | 1 267, soit 41 % |
-| **Aujourd’hui, avec les épisodes 20 à 25** (144 mots) | **1 459, soit 47 %** |
+| **Aujourd’hui, avec les épisodes 20 à 28** (216 mots) | **1 549, soit 50 %** |
 | Avec la première série B1 (216 mots) | environ 1 510, soit 49 % |
 | Avec les deux séries B1 (432 mots) | environ 1 730, soit 56 % |
 
@@ -262,15 +262,15 @@ Comparaison avec la [liste de l’examen B1 Preliminary](https://www.cambridgeen
 | V79 | 25 | **Ses habitudes** | *habit* l’habitude · *active* actif · *energy* l’énergie · *diet* l’alimentation · *get fit* se remettre en forme · *recommend* recommander · *stressful* stressant · *weak* faible | |
 | V80 | 25 | **Chez le médecin** | *appointment* le rendez-vous · *patient* le patient · *illness* la maladie · *fever* la fièvre · *injure* blesser · *prescription* l’ordonnance · *pill* le cachet · *recover* se rétablir | *Appointment* : jamais pour un rendez-vous entre amis |
 | V81 | 25 | **Conseiller, essayer** | *advise* conseiller · *give up* arrêter (une habitude) · *persuade* convaincre · *warn* prévenir (d’un danger) · *consider* envisager · *attempt* tenter · *effort* l’effort · *aim* l’objectif | *Advise* avec un *s*, *advice* avec un *c*. *Give up smoking*, avec *-ing* |
-| V82 | 26 | **Au cinéma** | *character* le personnage · *plot* l’intrigue · *scene* la scène · *director* le réalisateur · *audience* le public · *review* la critique · *comedy* la comédie · *documentary* le documentaire | Faux amis : *character*, *audience* |
-| V83 | 26 | **Donner son avis** | *brilliant* génial · *terrible* horrible · *enjoyable* agréable · *disappointing* décevant · *confusing* déroutant · *clear* clair · *typical* typique · *ordinary* ordinaire | Faux ami : *terrible* est toujours négatif |
-| V84 | 26 | **Nuancer** | *completely* complètement · *extremely* extrêmement · *rather* plutôt · *slightly* légèrement · *nearly* presque · *mainly* principalement · *rarely* rarement · *obviously* évidemment | *Nearly* et *almost* (V5) veulent dire la même chose |
-| V85 | 27 | **Transmettre** | *announce* annoncer · *inform* informer · *remind* rappeler (faire penser à) · *explanation* l’explication · *note* le mot (écrit) · *translate* traduire · *interrupt* interrompre · *hang up* raccrocher | *Remind me to call*, mais *remember to call* |
-| V86 | 27 | **Vrai ou faux** | *fact* le fait · *truth* la vérité · *false* faux · *certain* certain · *doubt* le doute · *example* l’exemple · *detail* le détail · *exact* exact | *In fact* : « en fait » |
-| V87 | 27 | **Une réunion** | *report* le rapport · *document* le document · *conference* la conférence · *decision* la décision · *option* l’option · *method* la méthode · *result* le résultat · *purpose* l’objectif | Presque tous ressemblent au français : vite appris, mais à bien prononcer |
-| V88 | 28 | **Peser le pour et le contre** | *chance* la possibilité · *opportunity* l’occasion · *possible* possible · *impossible* impossible · *likely* probable · *future* l’avenir · *plan* le projet · *challenge* le défi | Faux ami : *chance* n’est pas la chance (*luck*) |
+| V82 | 26 | **Une soirée au cinéma** | *character* le personnage · *plot* l’intrigue · *scene* la scène · *director* le réalisateur · *audience* le public · *review* la critique · *comedy* la comédie · *documentary* le documentaire | Faux amis : *character*, *audience* |
+| V83 | 26 | **Alors, c’était comment ?** | *brilliant* génial · *terrible* horrible · *enjoyable* agréable · *disappointing* décevant · *confusing* déroutant · *clear* clair · *typical* typique · *ordinary* banal | Faux ami : *terrible* est toujours négatif |
+| V84 | 26 | **Nuancer** | *completely* complètement · *extremely* extrêmement · *rather* plutôt · *slightly* légèrement · *nearly* presque · *mainly* principalement · *generally* en général · *obviously* évidemment | *Nearly* et *almost* (V5) veulent dire la même chose |
+| V85 | 27 | **Faire passer un message** | *announce* annoncer · *inform* informer · *remind* rappeler (faire penser à) · *explanation* l’explication · *note* le mot (écrit) · *translate* traduire · *interrupt* interrompre · *hang up* raccrocher | *Remind me to call*, mais *remember to call* |
+| V86 | 27 | **C’est sûr ?** | *fact* le fait · *truth* la vérité · *false* faux · *certain* certain · *doubt* le doute · *example* l’exemple · *detail* le détail · *exact* exact | *In fact* : « en fait » |
+| V87 | 27 | **Une réunion** | *report* le compte rendu · *document* le document · *conference* la conférence · *decision* la décision · *option* l’option · *method* la méthode · *result* le résultat · *purpose* le but (à quoi ça sert) | Presque tous ressemblent au français : vite appris, mais à bien prononcer |
+| V88 | 28 | **Ce qui pourrait arriver** | *chance* la possibilité · *opportunity* l’occasion · *possible* possible · *impossible* impossible · *likely* probable · *future* l’avenir · *plan* le projet · *challenge* le défi | Faux ami : *chance* n’est pas la chance (*luck*) |
 | V89 | 28 | **L’environnement** | *protect* protéger · *destroy* détruire · *recycle* recycler · *climate change* le changement climatique · *planet* la planète · *pollution* la pollution · *litter* les déchets (par terre) · *flood* l’inondation |  |
-| V90 | 28 | **Relier ses idées** | *as well* aussi · *therefore* donc · *otherwise* sinon · *whether* si (oui ou non) · *whenever* chaque fois que · *whatever* quoi que · *according to* selon · *within* en moins de | *Whether* ne sert pas pour une condition : *if* |
+| V90 | 28 | **Relier ses idées** | *as well* aussi · *therefore* donc · *otherwise* sinon · *whether* si (oui ou non) · *unless* sauf si · *whatever* quoi que · *according to* selon · *within* en moins de | *Whether* ne sert pas pour une condition : *if* |
 
 #### Deuxième série, B1 (216 mots, 27 listes)
 
@@ -310,7 +310,7 @@ Trois épisodes à la fois : règles, première série de mots et scènes ensemb
 
 - [x] **7a.** Épisodes 20 à 22 : 15 règles, 9 listes, 15 scènes, soit 39 leçons (P101). Relues par une IA, par aucune personne.
 - [x] **7b.** Épisodes 23 à 25 : 13 règles, 9 listes, 15 scènes, soit 37 leçons (P102). Relues par une IA, par aucune personne.
-- [ ] **7c.** Épisodes 26 à 28 : 14 règles, 9 listes, 15 scènes, soit 38 leçons.
+- [x] **7c.** Épisodes 26 à 28 : 14 règles, 9 listes, 15 scènes, soit 38 leçons (P103). Relues par une IA, par aucune personne.
 - [ ] **7d.** Deuxième série de mots : 27 leçons.
 
 À chaque lot, quatre phrases d’entraînement par règle, comme en A1 et A2 (P56). **Pas d’évaluation B1 pour l’instant :** elle ouvrirait un niveau B2 vide, avec trop peu de mots pour avoir un sens.

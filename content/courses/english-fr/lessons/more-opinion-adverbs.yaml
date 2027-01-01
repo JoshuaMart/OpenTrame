@@ -1,0 +1,63 @@
+schema: 1
+id: more-opinion-adverbs
+title: "Donner son avis en un mot"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: no-more-tickets
+    type: gap-choice
+    before: ""
+    after: ", there are no tickets left."
+    translation: "Malheureusement, il ne reste plus de billets."
+    options:
+      - text: "Unfortunate"
+        feedback: "Il faut -ly, puisque le mot porte sur toute la phrase : unfortunately."
+      - text: "Unfortunately"
+        correct: true
+        feedback: "Un-, fortunate, puis -ly."
+      - text: "Fortunately"
+        feedback: "Fortunately, c’est « heureusement ». Le contraire : unfortunately."
+
+  - id: tea-or-coffee
+    type: gap-choice
+    before: ""
+    after: ", I prefer tea."
+    translation: "Personnellement, je préfère le thé."
+    options:
+      - text: "Personally"
+        correct: true
+        feedback: "Personal, puis -ly."
+      - text: "Personal"
+        feedback: "Il faut -ly, puisque le mot porte sur toute la phrase : personally."
+      - text: "Person"
+        feedback: "Person, c’est la personne. Personnellement : personally."
+
+  - id: red-eyes
+    type: gap-choice
+    before: "She was"
+    after: "tired."
+    translation: "Elle était clairement fatiguée."
+    options:
+      - text: "clear"
+        feedback: "Clear est un adjectif. Devant tired, il faut -ly : clearly."
+      - text: "apparently"
+        feedback: "Apparently, c’est « apparemment », ce que l’on vous a dit. Clairement : clearly."
+      - text: "clearly"
+        correct: true
+        feedback: "Clear, puis -ly. Ici, le mot se glisse après was."
+
+  - id: closed-restaurant
+    type: gap-choice
+    before: ""
+    after: ", this restaurant is the best in town."
+    translation: "Apparemment, ce restaurant est le meilleur de la ville."
+    options:
+      - text: "Apparent"
+        feedback: "Il faut -ly, puisque le mot porte sur toute la phrase : apparently."
+      - text: "Apparently"
+        correct: true
+        feedback: "On vous l’a dit, sans que vous l’ayez vérifié."
+      - text: "Obviously"
+        feedback: "Obviously, c’est « évidemment », quand personne n’en doute. Apparemment : apparently."

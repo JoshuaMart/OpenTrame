@@ -1,0 +1,79 @@
+schema: 1
+id: after-the-film
+title: "Écouter des avis"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: good-news-after-but
+    type: explanation
+    text: "Dans un avis, le plus important vient souvent après but. Avec although, c’est l’inverse : il est dans l’autre partie de la phrase. Écoutez jusqu’au bout avant de conclure."
+    examples:
+      - text: "It was long, but I loved it."
+        translation: "C’était long, mais j’ai adoré."
+
+  - id: helens-opinion
+    type: listening
+    context: "Vendredi, dix-huit heures douze. Les lumières se rallument. Helen se tourne vers vous."
+    speaker: "Helen"
+    text: "It was rather slow at first, but the end was brilliant. I nearly cried!"
+    translation: "C’était plutôt lent au début, mais la fin était géniale. J’ai failli pleurer !"
+    question: "Qu’est-ce que Helen a le plus aimé ?"
+    options:
+      - text: "Le début"
+        feedback: "At first, it was rather slow : le début était lent. Elle a aimé la fin, the end was brilliant."
+      - text: "La musique"
+        feedback: "Elle ne parle pas de musique. The end was brilliant : la fin était géniale."
+      - text: "La fin"
+        correct: true
+        feedback: "The end was brilliant : la fin était géniale."
+
+  - id: steves-opinion
+    type: listening
+    context: "Votre collègue Steve se gratte la tête."
+    speaker: "Steve"
+    text: "I didn’t understand the plot. Why does the coffee machine speak Spanish?"
+    translation: "Je n’ai pas compris l’intrigue. Pourquoi la machine à café parle-t-elle espagnol ?"
+    question: "Qu’est-ce qui étonne Steve ?"
+    options:
+      - text: "La machine parle espagnol"
+        correct: true
+        feedback: "Why does the coffee machine speak Spanish : la machine parle espagnol."
+      - text: "Le film est en anglais"
+        feedback: "Il parle d’espagnol, Spanish : la machine à café parle espagnol."
+      - text: "La machine ne marche pas"
+        feedback: "Elle marche très bien, et elle parle même espagnol : speak Spanish."
+
+  - id: priyas-opinion
+    type: listening
+    context: "Priya range les chaises."
+    speaker: "Priya"
+    text: "Although the music was terrible, I really enjoyed it. I’ll definitely watch it again."
+    translation: "Même si la musique était horrible, le film m’a beaucoup plu. Je le regarderai à nouveau, c’est sûr."
+    question: "Que pense Priya du film ?"
+    options:
+      - text: "Elle ne veut plus le voir"
+        feedback: "C’est le contraire : I’ll definitely watch it again, « je le regarderai à nouveau »."
+      - text: "Elle l’a aimé"
+        correct: true
+        feedback: "I really enjoyed it : le film lui a beaucoup plu, malgré la musique."
+      - text: "Elle a surtout aimé la musique"
+        feedback: "The music was terrible : la musique était horrible. Mais le film lui a plu, I really enjoyed it."
+
+  - id: which-scene
+    type: listening
+    context: "Ben arrive, le visage tout rouge."
+    speaker: "Ben"
+    text: "I saw you laugh! Which scene did you like best?"
+    translation: "Vous avez ri, je l’ai vu ! Quelle scène avez-vous préférée ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "About twelve minutes."
+        feedback: "C’est une durée. Ben demande quelle scène, which scene : « The one with the dog. »"
+      - text: "Priya and Steve."
+        feedback: "Ce sont des personnes. Ben demande quelle scène, which scene : « The one with the dog. »"
+      - text: "The one with the dog."
+        correct: true
+        feedback: "Which scene : vous dites laquelle."

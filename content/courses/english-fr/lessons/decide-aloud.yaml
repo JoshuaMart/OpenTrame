@@ -1,0 +1,35 @@
+schema: 1
+id: decide-aloud
+title: "Décider à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: if-i-lived-there
+    type: speaking
+    context: "Une amie vous demande ce que Dublin changerait."
+    text: "If I lived there, I’d see Emma every week."
+    translation: "Si j’habitais là-bas, je verrais Emma toutes les semaines."
+    tip: "I’d see : le d s’entend à peine."
+
+  - id: as-soon-as-i-know
+    type: speaking
+    context: "Liam veut une réponse tout de suite."
+    text: "I’ll tell you as soon as I know."
+    translation: "Je vous le dirai dès que je saurai."
+    tip: "As soon as I s’enchaîne d’un seul souffle."
+
+  - id: right-choice
+    type: speaking
+    context: "On vous demande si vous avez des regrets."
+    text: "I believe it’s the right choice."
+    translation: "Je crois que c’est le bon choix."
+    tip: "La voix appuie sur right."
+
+  - id: whatever-happens
+    type: speaking
+    context: "Grace et Liam ont peur que tout change, quelle que soit votre réponse."
+    text: "Whatever happens, we’ll stay friends."
+    translation: "Quoi qu’il arrive, nous resterons amis."
+    tip: "Le h de happens se souffle, et la voix appuie dessus."

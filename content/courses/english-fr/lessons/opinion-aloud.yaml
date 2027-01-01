@@ -1,0 +1,35 @@
+schema: 1
+id: opinion-aloud
+title: "Défendre son avis à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: liked-it-but
+    type: speaking
+    context: "Un ami vous montre son film."
+    text: "I liked it, although the end isn’t clear."
+    translation: "J’ai aimé, même si la fin n’est pas claire."
+    tip: "La voix appuie sur la fin de although, « dho »."
+
+  - id: wont-understand
+    type: speaking
+    context: "Il a caché un message dans le film."
+    text: "People probably won’t understand that."
+    translation: "Les gens ne comprendront probablement pas cela."
+    tip: "La voix appuie sur la fin de understand."
+
+  - id: short-is-good
+    type: speaking
+    context: "Il voudrait ajouter une heure."
+    text: "Actually, twelve minutes is perfect."
+    translation: "En fait, douze minutes, c’est parfait."
+    tip: "La voix appuie sur le début de perfect."
+
+  - id: despite-the-title
+    type: speaking
+    context: "On hésite devant l’affiche."
+    text: "Despite the title, it’s very funny."
+    translation: "Malgré le titre, c’est très drôle."
+    tip: "Title commence par « taï ». Aux États-Unis, le second t ressemble à un d."

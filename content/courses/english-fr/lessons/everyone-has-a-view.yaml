@@ -1,0 +1,79 @@
+schema: 1
+id: everyone-has-a-view
+title: "Écouter l’avis de chacun"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-one-hand
+    type: explanation
+    text: "Quand quelqu’un vous laisse choisir, vous entendrez It’s up to you, « c’est à vous de décider »."
+    examples:
+      - text: "It’s up to her."
+        translation: "C’est à elle de décider."
+
+  - id: liams-view
+    type: listening
+    context: "Vendredi soir, tout l’immeuble est au courant. Liam pose sa guitare."
+    speaker: "Liam"
+    text: "If you go, I’ll have nobody to run with. But I’ll carry your boxes."
+    translation: "Si vous partez, je n’aurai plus personne avec qui courir. Mais je porterai vos cartons."
+    question: "Si vous partez, que fera Liam ?"
+    options:
+      - text: "Il courra avec Rose"
+        feedback: "Il dit le contraire : I’ll have nobody to run with. Il portera vos cartons, I’ll carry your boxes."
+      - text: "Il portera vos cartons"
+        correct: true
+        feedback: "I’ll carry your boxes : je porterai vos cartons."
+      - text: "Il viendra avec vous"
+        feedback: "Il ne parle pas de partir. I’ll carry your boxes : il portera vos cartons."
+
+  - id: roses-view
+    type: listening
+    context: "Rose vous sert un thé."
+    speaker: "Rose"
+    text: "When I was young, somebody offered me a job in Paris. I said no, and I met my husband."
+    translation: "Quand j’étais jeune, on m’a proposé un poste à Paris. J’ai dit non, et j’ai rencontré mon mari."
+    question: "Qu’a fait Rose, quand elle était jeune ?"
+    options:
+      - text: "Elle est partie à Paris"
+        feedback: "I said no : elle a dit non."
+      - text: "Elle a rencontré son mari à Paris"
+        feedback: "Elle n’y est pas allée. I said no : elle a dit non."
+      - text: "Elle a refusé un poste"
+        correct: true
+        feedback: "I said no : elle a dit non."
+
+  - id: bens-view
+    type: listening
+    context: "Lundi, au bureau, Ben a beaucoup réfléchi, lui aussi."
+    speaker: "Ben"
+    text: "It’s up to you, but if I were you, I’d go. By the way, can I have your chair?"
+    translation: "C’est à vous de décider, mais à votre place, j’irais. Au fait, puis-je avoir votre chaise ?"
+    question: "Que voudrait Ben ?"
+    options:
+      - text: "Votre chaise"
+        correct: true
+        feedback: "Can I have your chair : puis-je avoir votre chaise ?"
+      - text: "Votre poste"
+        feedback: "Il ne parle pas de poste. Can I have your chair : il voudrait votre chaise."
+      - text: "Partir à votre place"
+        feedback: "If I were you donne un conseil. Il ne veut pas partir, il voudrait votre chaise : can I have your chair."
+
+  - id: what-would-you-miss
+    type: listening
+    context: "Le soir, Emma vous appelle."
+    speaker: "Emma"
+    text: "If you left Manchester, what would you miss the most?"
+    translation: "Si vous quittiez Manchester, qu’est-ce qui vous manquerait le plus ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "In September, I think."
+        feedback: "In September dit quand. Emma demande ce qui vous manquerait, what would you miss : « My neighbours, I think. »"
+      - text: "No, I’ve never been there."
+        feedback: "Vous y habitez ! Emma demande ce qui vous manquerait, what would you miss : « My neighbours, I think. »"
+      - text: "My neighbours, I think."
+        correct: true
+        feedback: "What would you miss : vous dites ce qui vous manquerait."

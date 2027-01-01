@@ -1,0 +1,77 @@
+schema: 1
+id: link-your-ideas
+title: "Relier ses idées"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-links
+    type: words
+    text: "De petits mots qui tiennent toute une phrase."
+    words:
+      - text: "as well"
+        translation: "aussi"
+        note: "À la fin de la phrase, comme too."
+      - text: "therefore"
+        translation: "donc"
+        note: "Surtout à l’écrit. À l’oral : so."
+      - text: "otherwise"
+        translation: "sinon"
+      - text: "whether"
+        translation: "si (oui ou non)"
+        note: "Comme if, pour « oui ou non » ou pour un choix entre deux choses. Jamais pour une condition."
+      - text: "unless"
+        translation: "sauf si"
+        note: "Comme if… not : unless it rains, « sauf s’il pleut »."
+      - text: "whatever"
+        translation: "quoi que"
+      - text: "according to"
+        translation: "selon"
+        note: "Pour l’avis des autres. Pour le vôtre : in my opinion."
+      - text: "within"
+        translation: "en moins de"
+        note: "Avant la fin d’une durée : within an hour."
+
+  - id: bring-a-coat
+    type: gap-choice
+    before: "Take a coat."
+    after: "you’ll be cold."
+    translation: "Prenez un manteau. Sinon, vous aurez froid."
+    options:
+      - text: "Therefore"
+        feedback: "Therefore, c’est « donc ». Sinon : otherwise."
+      - text: "Otherwise"
+        correct: true
+        feedback: "Si vous ne le faites pas : otherwise."
+      - text: "According to"
+        feedback: "According to, c’est « selon ». Sinon : otherwise."
+
+  - id: before-monday
+    type: gap-choice
+    before: "We’ll answer"
+    after: "a week."
+    translation: "Nous répondrons en moins d’une semaine."
+    options:
+      - text: "within"
+        correct: true
+        feedback: "Avant que la semaine soit finie : within a week."
+      - text: "unless"
+        feedback: "Unless, c’est « sauf si ». En moins de : within."
+      - text: "whatever"
+        feedback: "Whatever, c’est « quoi que ». En moins de : within."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami commande un gâteau, et cela vous tente."
+    text: "I’d like one as well."
+    translation: "J’en voudrais un aussi."
+    tip: "One as s’enchaîne : le n glisse vers as."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous invite samedi, mais vous attendez une réponse de votre travail. Dites-le avec whether."
+    text: "I don’t know whether I can come."
+    translation: "Je ne sais pas si je peux venir."
+    tip: "Whether se dit comme weather, le temps qu’il fait."

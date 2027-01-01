@@ -1,0 +1,63 @@
+schema: 1
+id: more-reported-questions
+title: "Il m’a demandé si…"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: lost-tourist
+    type: gap-choice
+    before: "A man asked me where"
+    after: "."
+    translation: "Un homme m’a demandé où était la gare."
+    options:
+      - text: "was the station"
+        feedback: "C’est l’ordre d’une vraie question. Rapportée : where the station was."
+      - text: "the station was"
+        correct: true
+        feedback: "Le sujet, puis le verbe."
+      - text: "did the station be"
+        feedback: "Une question rapportée se passe de did : where the station was."
+
+  - id: doctors-orders
+    type: gap-choice
+    before: "The doctor"
+    after: "in bed."
+    translation: "Le médecin m’a dit de rester au lit."
+    options:
+      - text: "said me to stay"
+        feedback: "Said ne se construit pas avec me : told me to stay."
+      - text: "told me to stay"
+        correct: true
+        feedback: "Un ordre rapporté : told me to, puis le verbe."
+      - text: "told me stay"
+        feedback: "Il manque to : told me to stay."
+
+  - id: spanish-or-not
+    type: gap-choice
+    before: "He asked me"
+    after: "Spanish."
+    translation: "Il m’a demandé si je parlais espagnol."
+    options:
+      - text: "did I speak"
+        feedback: "C’est l’ordre d’une vraie question. Rapportée : if I spoke."
+      - text: "that I spoke"
+        feedback: "That annonce une affirmation. Pour une question : if I spoke."
+      - text: "if I spoke"
+        correct: true
+        feedback: "If, puis le sujet et le verbe, un cran dans le passé."
+
+  - id: sleeping-neighbour
+    type: gap-choice
+    before: "She asked us"
+    after: "loudly."
+    translation: "Elle nous a demandé de ne pas parler fort."
+    options:
+      - text: "not to talk"
+        correct: true
+        feedback: "Asked us, not to, puis le verbe."
+      - text: "to don’t talk"
+        feedback: "Devant un verbe avec to, pas de don’t : not to talk."
+      - text: "don’t talk"
+        feedback: "Après asked us, il faut not to : asked us not to talk."

@@ -1,0 +1,70 @@
+schema: 1
+id: announce-your-choice
+title: "Annoncer une décision"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: made-up-my-mind
+    type: explanation
+    text: "Quand c’est décidé : I’ve made a decision, ou, plus courant à l’oral, I’ve made up my mind."
+    examples:
+      - text: "She’s made up her mind."
+        translation: "Elle s’est décidée."
+
+  - id: in-helens-office
+    type: dialogue
+    context: "Jeudi, seize heures. La semaine est finie. Vous frappez chez Helen, et votre choix est fait."
+    lines:
+      - speaker: "Helen"
+        text: "Come in! Before you tell me, do you have any questions?"
+        translation: "Entrez ! Avant de me le dire, avez-vous des questions ?"
+      - prompt: "Demandez si elle répondrait, au cas où vous auriez besoin d’aide."
+        options:
+          - text: "If I would need help, would you answer your phone?"
+            feedback: "Would va dans l’autre moitié. Après if, le prétérit : needed."
+          - text: "If I needed help, would you answer your phone?"
+            correct: true
+            feedback: "If, puis le prétérit, et would de l’autre côté."
+          - text: "If I needed help, would you answered your phone?"
+            feedback: "Après would, le verbe reste simple : answer."
+      - speaker: "Helen"
+        text: "Always. Well, not before ten on Sundays. Are you sure about your choice?"
+        translation: "Toujours. Enfin, pas avant dix heures le dimanche. Et votre choix, il est sûr ?"
+      - prompt: "Dites que oui, vous croyez que c’est le bon choix."
+        options:
+          - text: "Yes, I’m believing it’s the right choice."
+            feedback: "Believe se passe de la forme en -ing : I believe."
+          - text: "Yes, I’m believe it’s the right choice."
+            feedback: "Be et believe ne se suivent pas : I believe."
+          - text: "Yes, I believe it’s the right choice."
+            correct: true
+            feedback: "Believe, au présent simple."
+      - speaker: "Helen"
+        text: "Good. When will you tell the others?"
+        translation: "Bien. Quand le direz-vous aux autres ?"
+      - prompt: "Dites que vous le leur direz quand vous sortirez d’ici."
+        options:
+          - text: "I’ll tell them when I leave this room."
+            correct: true
+            feedback: "When, puis le présent."
+          - text: "I’ll tell them when I’ll leave this room."
+            feedback: "Après when, pas de will : I leave."
+          - text: "I’ll tell them when I leaving this room."
+            feedback: "Après I, il faut un verbe conjugué : I leave."
+      - speaker: "Helen"
+        text: "Ben is behind the door, so that won’t take long. Well? Yes or no?"
+        translation: "Ben est derrière la porte, cela ira donc vite. Alors ? Oui ou non ?"
+      - prompt: "L’émotion monte. Dites que si vous le dites à voix haute, vous allez pleurer."
+        options:
+          - text: "If I’ll say it out loud, I’ll cry!"
+            feedback: "Will va dans l’autre moitié. Après if, le présent : I say."
+          - text: "If I say it out loud, I’ll cry!"
+            correct: true
+            feedback: "If, puis le présent, et will de l’autre côté."
+          - text: "If I say it out loud, I’ll crying!"
+            feedback: "Après will, le verbe reste simple : I’ll cry."
+      - speaker: "Helen"
+        text: "Then write it down. Here’s a pen."
+        translation: "Alors, écrivez-le. Voici un stylo."

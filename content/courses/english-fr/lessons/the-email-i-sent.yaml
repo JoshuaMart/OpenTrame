@@ -1,0 +1,59 @@
+schema: 1
+id: the-email-i-sent
+title: "Le film que, la femme qui"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: someone-after-it
+    type: explanation
+    text: "Regardez ce qui suit le nom. Un sujet, comme I ou she ? Who, which et that peuvent disparaître : the email I sent. Un verbe ? Ils doivent rester : the man who called. Et le nom n’est pas repris par it, him ou her."
+    examples:
+      - text: "That’s the coat I want."
+        translation: "C’est le manteau que je veux."
+      - text: "I know a shop that sells maps."
+        translation: "Je connais un magasin qui vend des plans."
+
+  - id: yesterdays-soup
+    type: gap-choice
+    before: "The soup"
+    after: "was delicious."
+    translation: "La soupe que vous avez faite était délicieuse."
+    options:
+      - text: "you made it"
+        feedback: "It reprendrait the soup une deuxième fois : the soup you made."
+      - text: "you made"
+        correct: true
+        feedback: "Un sujet suit : that peut disparaître."
+      - text: "what you made"
+        feedback: "What, c’est « ce que », sans nom devant. Ici : the soup you made."
+
+  - id: man-downstairs
+    type: gap-choice
+    before: "The man"
+    after: "downstairs plays the piano."
+    translation: "L’homme qui habite en dessous joue du piano."
+    options:
+      - text: "lives"
+        feedback: "Un verbe suit le nom : who ne peut pas disparaître. Who lives."
+      - text: "which lives"
+        feedback: "Which ne sert pas pour une personne : who lives."
+      - text: "who lives"
+        correct: true
+        feedback: "Un verbe suit : who reste."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie vous rend visite, et admire votre écharpe. Elle a oublié que c’était son cadeau."
+    text: "It’s the scarf you gave me."
+    translation: "C’est l’écharpe que vous m’avez offerte."
+    tip: "Gave me s’enchaîne, et la voix appuie sur scarf."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous rendez un roman à la bibliothèque. On vous demande votre avis, et vous montrez la couverture."
+    text: "It’s the best book I’ve ever read."
+    translation: "C’est le meilleur livre que j’aie jamais lu."
+    tip: "Read, au participe passé, se dit comme la couleur red."

@@ -1,0 +1,63 @@
+schema: 1
+id: more-final-preposition
+title: "La personne à qui je parle"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-flat
+    type: gap-choice
+    before: "The flat we"
+    after: "is near the station."
+    translation: "L’appartement dans lequel nous vivons est près de la gare."
+    options:
+      - text: "live"
+        feedback: "Il manque « dans » : live in."
+      - text: "in live"
+        feedback: "Le petit mot passe après le verbe : live in."
+      - text: "live in"
+        correct: true
+        feedback: "Live in : le petit mot reste après le verbe."
+
+  - id: strange-picture
+    type: gap-choice
+    before: "What are you"
+    after: "?"
+    translation: "Qu’est-ce que vous regardez ?"
+    options:
+      - text: "looking"
+        feedback: "Il manque le petit mot : look at."
+      - text: "looking at"
+        correct: true
+        feedback: "Look at, même à la fin de la question."
+      - text: "looking to"
+        feedback: "Regarder, c’est look at."
+
+  - id: doctor-on-holiday
+    type: gap-choice
+    before: "The doctor I"
+    after: "was very kind."
+    translation: "Le médecin à qui j’ai parlé était très gentil."
+    options:
+      - text: "talked to"
+        correct: true
+        feedback: "Talk to : le petit mot reste après le verbe."
+      - text: "talked"
+        feedback: "Il manque « à » : talked to."
+      - text: "talked to him"
+        feedback: "Him reprendrait the doctor une deuxième fois : the doctor I talked to."
+
+  - id: lost-suitcase-again
+    type: gap-choice
+    before: "Is this the suitcase you’re"
+    after: "?"
+    translation: "Est-ce la valise que vous cherchez ?"
+    options:
+      - text: "looking"
+        feedback: "Il manque le petit mot : look for."
+      - text: "looking at"
+        feedback: "Look at, c’est regarder. Chercher : look for."
+      - text: "looking for"
+        correct: true
+        feedback: "Chercher, c’est look for, même à la fin."

@@ -1,0 +1,114 @@
+schema: 1
+id: brilliant-or-terrible
+title: "Alors, c’était comment ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-was-it-like
+    type: words
+    text: "Du meilleur au pire, avec quelques nuances."
+    words:
+      - text: "brilliant"
+        translation: "génial"
+        note: "Très courant au Royaume-Uni pour dire « super »."
+      - text: "terrible"
+        translation: "horrible"
+        note: "Faux ami : toujours négatif."
+      - text: "enjoyable"
+        translation: "agréable"
+      - text: "disappointing"
+        translation: "décevant"
+        note: "Le film est disappointing, et vous êtes disappointed."
+      - text: "confusing"
+        translation: "déroutant"
+        note: "On s’y perd. Pour une personne perdue : confused."
+      - text: "clear"
+        translation: "clair"
+      - text: "typical"
+        translation: "typique"
+      - text: "ordinary"
+        translation: "banal"
+        note: "Ni bon, ni mauvais."
+
+  - id: awful-food
+    type: gap-choice
+    before: "The food was"
+    after: ". I couldn’t eat it."
+    translation: "La nourriture était horrible. Je n’ai pas pu la manger."
+    options:
+      - text: "brilliant"
+        feedback: "Brilliant, c’est « génial ». Horrible : terrible."
+      - text: "typical"
+        feedback: "Typical, c’est « typique ». Horrible : terrible."
+      - text: "terrible"
+        correct: true
+        feedback: "Toujours négatif en anglais."
+
+  - id: sad-ending
+    type: gap-choice
+    before: "The end of the book was"
+    after: "."
+    translation: "La fin du livre était décevante."
+    options:
+      - text: "disappointed"
+        feedback: "Disappointed, c’est « déçu », pour une personne. La fin : disappointing."
+      - text: "disappointing"
+        correct: true
+        feedback: "Ce qui déçoit prend -ing."
+      - text: "confusing"
+        feedback: "Confusing, c’est « déroutant ». Décevant : disappointing."
+
+  - id: film-night
+    type: reading
+    context: "Dans une petite rue, l’affiche d’un cinéma vous arrête."
+    form: sign
+    title:
+      text: "FILM NIGHT"
+      translation: "LA NUIT DU CINÉMA"
+    lines:
+      - text: "Seven o’clock: an enjoyable comedy about a terrible cook"
+        translation: "19 h : une comédie agréable sur un très mauvais cuisinier"
+      - text: "Nine o’clock: a documentary about the sea. Brilliant!"
+        translation: "21 h : un documentaire sur la mer. Génial !"
+      - text: "Eleven o’clock: a confusing film without a plot"
+        translation: "23 h : un film déroutant, sans intrigue"
+      - text: "Bring your own cushion. Our chairs are terrible."
+        translation: "Apportez votre coussin. Nos sièges sont horribles."
+    questions:
+      - question: "À quelle heure passe la comédie ?"
+        line: 1
+        options:
+          - text: "À 19 heures"
+            correct: true
+            feedback: "Seven o’clock: an enjoyable comedy."
+          - text: "À 21 heures"
+            feedback: "À cette heure-là, le film parle de la mer. Cherchez comedy."
+          - text: "À 23 heures"
+            feedback: "Ce film-là n’a pas d’intrigue. Cherchez comedy."
+      - question: "Que faut-il apporter ?"
+        line: 4
+        options:
+          - text: "De quoi manger"
+            feedback: "L’affiche ne parle pas de nourriture. Cherchez bring."
+          - text: "Un manteau chaud"
+            feedback: "L’affiche ne parle pas du froid. Cherchez bring."
+          - text: "Un coussin"
+            correct: true
+            feedback: "Bring your own cushion."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie vous demande si vous avez aimé le concert."
+    text: "It was brilliant!"
+    translation: "C’était génial !"
+    tip: "La voix appuie sur le début de brilliant."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre équipe a perdu. On vous demande comment était le match."
+    text: "It was disappointing."
+    translation: "C’était décevant."
+    tip: "La voix appuie sur le milieu de disappointing, « poïn »."

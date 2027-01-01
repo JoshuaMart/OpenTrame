@@ -1,0 +1,63 @@
+schema: 1
+id: more-as-or-like
+title: "As ou like"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: best-soup
+    type: gap-choice
+    before: "Nobody makes soup"
+    after: "my grandmother."
+    translation: "Personne ne fait la soupe comme ma grand-mère."
+    options:
+      - text: "like"
+        correct: true
+        feedback: "Une comparaison avec quelqu’un : like."
+      - text: "as"
+        feedback: "Devant une personne, pour comparer : like."
+      - text: "how"
+        feedback: "How, c’est « comment ». Pour comparer : like."
+
+  - id: sofa-bed
+    type: gap-choice
+    before: "We use the sofa"
+    after: "a bed."
+    translation: "Nous nous servons du canapé comme lit."
+    options:
+      - text: "how"
+        feedback: "How, c’est « comment ». Pour un usage réel : as."
+      - text: "to"
+        feedback: "To ne va pas ici. Pour un usage réel : as a bed."
+      - text: "as"
+        correct: true
+        feedback: "Un usage réel : as."
+
+  - id: strange-music
+    type: gap-choice
+    before: "It sounds"
+    after: "a cat!"
+    translation: "On dirait un chat !"
+    options:
+      - text: "as"
+        feedback: "As donnerait un rôle. Pour une ressemblance : sound like."
+      - text: "like"
+        correct: true
+        feedback: "Sound like : on dirait, à l’oreille."
+      - text: "of"
+        feedback: "Sound se construit avec like : it sounds like a cat."
+
+  - id: first-meal-in-london
+    type: gap-choice
+    before: "She started"
+    after: "a waitress, and now it’s her restaurant."
+    translation: "Elle a commencé comme serveuse, et maintenant, c’est son restaurant."
+    options:
+      - text: "like"
+        feedback: "Like voudrait dire qu’elle ressemblait à une serveuse. C’était son vrai travail : as."
+      - text: "as"
+        correct: true
+        feedback: "Un vrai métier : as."
+      - text: "how"
+        feedback: "How, c’est « comment ». Pour un métier : as."

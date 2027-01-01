@@ -1,0 +1,59 @@
+schema: 1
+id: wont-or-will-not
+title: "Probablement pas, vraiment pas"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: before-the-negative
+    type: explanation
+    text: "Probably et definitely passent avant won’t, don’t, isn’t : she probably won’t come. Sans négation, ils passent après will ou be : she’ll probably come, he’s definitely at home."
+    examples:
+      - text: "It probably isn’t true."
+        translation: "Ce n’est probablement pas vrai."
+      - text: "They’ll definitely win."
+        translation: "Ils vont gagner, c’est sûr."
+
+  - id: busy-tonight
+    type: gap-choice
+    before: "He"
+    after: "come tonight."
+    translation: "Il ne viendra probablement pas ce soir."
+    options:
+      - text: "won’t probably"
+        feedback: "L’ordre compte : probably d’abord, won’t ensuite."
+      - text: "probably doesn’t will"
+        feedback: "Will se passe de do : probably won’t."
+      - text: "probably won’t"
+        correct: true
+        feedback: "Probably, puis won’t."
+
+  - id: bad-restaurant
+    type: gap-choice
+    before: "I"
+    after: "want to go back there."
+    translation: "Je ne veux vraiment pas y retourner."
+    options:
+      - text: "definitely don’t"
+        correct: true
+        feedback: "Definitely, puis don’t."
+      - text: "don’t definitely"
+        feedback: "Dans cet ordre, ce serait plutôt « je ne veux pas forcément ». Pour « vraiment pas » : definitely don’t."
+      - text: "definitely not"
+        feedback: "Il manque do : definitely don’t want."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami veut prendre son parapluie. Le ciel est bleu."
+    text: "It probably won’t rain."
+    translation: "Il ne pleuvra probablement pas."
+    tip: "Won’t se dit avec le son « ô », pas comme want."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un livreur cherche une dame que personne ne connaît dans l’immeuble. Dites-le avec definitely."
+    text: "She definitely doesn’t live here."
+    translation: "Elle n’habite pas ici, c’est sûr."
+    tip: "La voix appuie sur le début de definitely."

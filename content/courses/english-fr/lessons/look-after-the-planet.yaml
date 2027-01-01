@@ -1,0 +1,111 @@
+schema: 1
+id: look-after-the-planet
+title: "L’environnement"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: our-planet
+    type: words
+    text: "Des mots que l’on entend aux informations, et sur les panneaux des parcs."
+    words:
+      - text: "protect"
+        translation: "protéger"
+      - text: "destroy"
+        translation: "détruire"
+      - text: "recycle"
+        translation: "recycler"
+        note: "La voix appuie sur le milieu."
+      - text: "climate change"
+        translation: "le changement climatique"
+        note: "La voix appuie sur le début de climate, « claï »."
+      - text: "planet"
+        translation: "la planète"
+      - text: "pollution"
+        translation: "la pollution"
+      - text: "litter"
+        translation: "les déchets (par terre)"
+        note: "Ce qui traîne par terre. Dans une poubelle, c’est rubbish au Royaume-Uni, trash ou garbage aux États-Unis."
+      - text: "flood"
+        translation: "l’inondation"
+        note: "Se dit « fleud », avec le son de cup."
+
+  - id: plastic-bottles
+    type: gap-choice
+    before: "We"
+    after: "all our bottles."
+    translation: "Nous recyclons toutes nos bouteilles."
+    options:
+      - text: "protect"
+        feedback: "Protect, c’est protéger. Recycler : recycle."
+      - text: "recycle"
+        correct: true
+        feedback: "Leur donner une deuxième vie : recycle."
+      - text: "destroy"
+        feedback: "Destroy, c’est détruire. Recycler : recycle."
+
+  - id: after-the-storm
+    type: gap-choice
+    before: "There was a"
+    after: "in our street."
+    translation: "Il y a eu une inondation dans notre rue."
+    options:
+      - text: "flood"
+        correct: true
+        feedback: "De l’eau partout : a flood."
+      - text: "litter"
+        feedback: "Litter, ce sont les déchets par terre. L’inondation : flood."
+      - text: "pollution"
+        feedback: "Pollution, c’est la pollution. L’inondation : flood."
+
+  - id: in-the-park
+    type: reading
+    context: "À l’entrée du parc, le panneau a été repeint."
+    form: sign
+    title:
+      text: "OUR PARK NEEDS YOU"
+      translation: "NOTRE PARC A BESOIN DE VOUS"
+    lines:
+      - text: "Please take your litter home."
+        translation: "Remportez vos déchets chez vous, s’il vous plaît."
+      - text: "Protect the birds: keep your dog away from the long grass."
+        translation: "Protégez les oiseaux : tenez votre chien loin des hautes herbes."
+      - text: "On Sunday we’re cleaning the lake. Boots are free. Fish are not."
+        translation: "Dimanche, nous nettoyons le lac. Les bottes sont gratuites. Pas les poissons."
+    questions:
+      - question: "Que faire de vos déchets ?"
+        line: 1
+        options:
+          - text: "Les trier près du lac"
+            feedback: "Le lac, on le nettoie dimanche. Cherchez litter."
+          - text: "Les remporter"
+            correct: true
+            feedback: "Take your litter home."
+          - text: "Les mettre dans la poubelle de l’entrée"
+            feedback: "Le panneau ne parle pas de poubelle. Cherchez litter."
+      - question: "Pourquoi tenir les chiens loin des hautes herbes ?"
+        line: 2
+        options:
+          - text: "L’herbe vient d’être plantée"
+            feedback: "Le panneau ne le dit pas. Cherchez dog."
+          - text: "Il y a de l’eau"
+            feedback: "Le panneau ne parle pas d’eau à cet endroit. Cherchez dog."
+          - text: "Des oiseaux y vivent"
+            correct: true
+            feedback: "Protect the birds."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie jette un papier par terre."
+    text: "Please don’t drop litter."
+    translation: "Ne jetez pas de papiers par terre, s’il vous plaît."
+    tip: "En Amérique, le t de litter s’entend presque comme un d."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "À l’école, on vous demande pourquoi il faut moins prendre l’avion. Dites-le avec need to."
+    text: "We need to protect the planet."
+    translation: "Nous devons protéger la planète."
+    tip: "La voix appuie sur le début de planet."

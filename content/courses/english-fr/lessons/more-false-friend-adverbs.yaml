@@ -1,0 +1,63 @@
+schema: 1
+id: more-false-friend-adverbs
+title: "En fait, finalement, actuellement"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: looking-for-a-job
+    type: gap-choice
+    before: "He’s"
+    after: "looking for a job."
+    translation: "Il cherche actuellement un emploi."
+    options:
+      - text: "actually"
+        feedback: "Faux ami : actually, c’est « en fait ». Actuellement : currently."
+      - text: "currently"
+        correct: true
+        feedback: "En ce moment : currently."
+      - text: "eventually"
+        feedback: "Faux ami : eventually, c’est « au bout d’un moment ». Actuellement : currently."
+
+  - id: keys-in-the-fridge
+    type: gap-choice
+    before: "She"
+    after: "found her keys in the fridge."
+    translation: "Elle a fini par trouver ses clés dans le frigo."
+    options:
+      - text: "possibly"
+        feedback: "Possibly, c’est « éventuellement ». Finir par : eventually."
+      - text: "currently"
+        feedback: "Currently, c’est « actuellement ». Finir par : eventually."
+      - text: "eventually"
+        correct: true
+        feedback: "Après une longue recherche : eventually."
+
+  - id: not-from-paris
+    type: gap-choice
+    before: "You think I’m from Paris?"
+    after: ", I’m from Lyon."
+    translation: "Vous croyez que je viens de Paris ? En fait, je viens de Lyon."
+    options:
+      - text: "Actually"
+        correct: true
+        feedback: "Actually corrige une idée : « en fait »."
+      - text: "Currently"
+        feedback: "Currently, c’est « actuellement ». En fait : actually."
+      - text: "Possibly"
+        feedback: "Possibly, c’est « éventuellement ». En fait : actually."
+
+  - id: maybe-tomorrow
+    type: gap-choice
+    before: "We could"
+    after: "go tomorrow instead."
+    translation: "Nous pourrions éventuellement y aller demain à la place."
+    options:
+      - text: "eventually"
+        feedback: "Faux ami : eventually, c’est « au bout d’un moment ». Éventuellement : possibly."
+      - text: "possibly"
+        correct: true
+        feedback: "Si c’est possible : possibly."
+      - text: "actually"
+        feedback: "Faux ami : actually, c’est « en fait ». Éventuellement : possibly."

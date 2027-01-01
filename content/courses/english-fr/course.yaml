@@ -997,11 +997,12 @@ skills:
     lessons: [done-or-did]
     practice: [more-present-perfect-or-past]
   - id: stative-verbs
-    title: Know, want, believe sans -ing
+    title: Savoir, vouloir, croire
     theme: present
     level: B1
     requires: [simple-or-continuous]
-    lessons: []
+    lessons: [know-want-believe]
+    practice: [more-stative-verbs]
   - id: since-for-ago
     title: Since, for, ago
     theme: past
@@ -1041,12 +1042,13 @@ skills:
     lessons: [planned-or-decided]
     practice: [more-going-to-or-will]
   - id: time-clauses
-    title: When et as soon as pour le futur
+    title: Quand ce sera prêt
     theme: future
     level: B1
     requires: [will]
     cefrj: [158]
-    lessons: []
+    lessons: [as-soon-as-you-know]
+    practice: [more-time-clauses]
   - id: could-past
     title: Could et was able to
     theme: modals
@@ -1155,24 +1157,27 @@ skills:
     requires: [since-for-ago, still-already-yet]
     lessons: [sofia-at-the-market, sarahs-news, catch-up-aloud]
   - id: probably-not
-    title: Probably et definitely avec une négation
+    title: Probablement pas, vraiment pas
     theme: adverbs
     level: B1
     requires: [frequency-adverbs, will]
-    lessons: []
+    lessons: [wont-or-will-not]
+    practice: [more-probably-not]
   - id: opinion-adverbs
-    title: Fortunately, clearly, apparently
+    title: Donner son avis en un mot
     theme: adverbs
     level: B1
     requires: [manner-adverbs]
     cefrj: [34]
-    lessons: []
+    lessons: [one-word-opinion]
+    practice: [more-opinion-adverbs]
   - id: false-friend-adverbs
-    title: Actually, eventually
+    title: En fait, finalement, actuellement
     theme: adverbs
     level: B1
     requires: [manner-adverbs]
-    lessons: []
+    lessons: [actually-not-now]
+    practice: [more-false-friend-adverbs]
   - id: so-such
     title: So et such
     theme: adverbs
@@ -1194,7 +1199,8 @@ skills:
     theme: comparison
     level: B1
     requires: [comparatives]
-    lessons: []
+    lessons: [like-a-fish]
+    practice: [more-as-or-like]
   - id: stronger-comparatives
     title: Beaucoup plus, un peu plus
     theme: comparison
@@ -1258,60 +1264,68 @@ skills:
     lessons: [where-it-goes]
     practice: [more-particle-position]
   - id: relative-omitted
-    title: Quand supprimer who, which, that
+    title: Le film que, la femme qui
     theme: linking
     level: B1
     requires: [relative-pronouns]
     cefrj: [179]
-    lessons: []
+    lessons: [the-email-i-sent]
+    practice: [more-relative-omitted]
   - id: what-whose-where
-    title: What, whose, where pour relier
+    title: Ce que, dont, là où
     theme: linking
     level: B1
     requires: [relative-pronouns]
     cefrj: [180, 183, 185]
-    lessons: []
+    lessons: [what-he-said]
+    practice: [more-what-whose-where]
   - id: final-preposition
-    title: The person I talked to, préposition à la fin
+    title: La personne à qui je parle
     theme: linking
     level: B1
     requires: [relative-omitted]
     cefrj: [189]
-    lessons: []
+    lessons: [who-you-talked-to]
+    practice: [more-final-preposition]
   - id: although-however
     title: Although, however, despite
     theme: linking
     level: B1
     requires: [basic-connectors]
-    lessons: []
+    lessons: [although-it-rained]
+    practice: [more-although-however]
   - id: reported-speech
     title: Discours indirect
     theme: linking
     level: B1
     requires: [past-perfect]
     cefrj: [200, 201]
-    lessons: []
+    lessons: [she-said-that]
+    practice: [more-reported-speech]
   - id: reported-questions
-    title: He asked where I was, told me to wait
+    title: Il m’a demandé si…
     theme: linking
     level: B1
     requires: [reported-speech, indirect-questions, want-someone-to]
     cefrj: [203]
-    lessons: []
+    lessons: [asked-where-i-was]
+    practice: [more-reported-questions]
   - id: first-conditional
-    title: If + présent, will
+    title: Si tout va bien
     theme: conditionals
     level: B1
     requires: [zero-conditional, will]
     cefrj: [156]
-    lessons: []
+    lessons: [if-it-works]
+    practice: [more-first-conditional]
   - id: second-conditional
-    title: If + prétérit, would
+    title: Si c’était possible
     theme: conditionals
     level: B1
     requires: [first-conditional, past-simple]
     cefrj: [215]
-    lessons: []
+    lessons: [if-i-were-you]
+    practice: [more-second-conditional]
   - id: simple-passive
     title: Sans dire qui l’a fait
     theme: passive
@@ -1446,6 +1460,69 @@ skills:
     level: B1
     requires: [words-habits, to-or-ing, few-little, words-doctor, make-let, as-as, words-advising, want-someone-to]
     lessons: [liam-signs-you-up, the-coachs-advice, see-the-doctor, slow-liam-down, healthy-aloud]
+  - id: words-cinema
+    title: Une soirée au cinéma
+    theme: words
+    level: B1
+    lessons: [plot-and-audience]
+  - id: words-reactions
+    title: Alors, c’était comment ?
+    theme: words
+    level: B1
+    lessons: [brilliant-or-terrible]
+  - id: words-degrees
+    title: Nuancer
+    theme: words
+    level: B1
+    lessons: [rather-and-slightly]
+  - id: defend-an-opinion
+    title: Défendre son avis
+    theme: situations
+    level: B1
+    requires: [words-cinema, although-however, words-reactions, opinion-adverbs, false-friend-adverbs, words-degrees, probably-not, as-or-like]
+    lessons: [bens-invitation, after-the-film, be-honest-with-ben, choose-a-film, opinion-aloud]
+  - id: words-messages
+    title: Faire passer un message
+    theme: words
+    level: B1
+    lessons: [pass-it-on]
+  - id: words-truth
+    title: C’est sûr ?
+    theme: words
+    level: B1
+    lessons: [fact-or-doubt]
+  - id: words-meeting
+    title: Une réunion
+    theme: words
+    level: B1
+    lessons: [before-the-meeting]
+  - id: report-what-was-said
+    title: Rapporter ce que quelqu’un a dit
+    theme: situations
+    level: B1
+    requires: [words-messages, reported-speech, reported-questions, words-truth, relative-omitted, final-preposition, words-meeting, what-whose-where]
+    lessons: [steves-message, three-versions, who-said-what, call-sarah-back, reported-aloud]
+  - id: words-chances
+    title: Ce qui pourrait arriver
+    theme: words
+    level: B1
+    lessons: [pros-and-cons-words]
+  - id: words-planet
+    title: L’environnement
+    theme: words
+    level: B1
+    lessons: [look-after-the-planet]
+  - id: words-links
+    title: Relier ses idées
+    theme: words
+    level: B1
+    lessons: [link-your-ideas]
+  - id: weigh-a-decision
+    title: Peser une décision
+    theme: situations
+    level: B1
+    requires: [words-chances, time-clauses, first-conditional, words-planet, second-conditional, words-links, stative-verbs]
+    lessons: [helens-offer, everyone-has-a-view, weigh-it-with-grace, announce-your-choice, decide-aloud]
 
   # B2
   - id: past-perfect-continuous

@@ -1,0 +1,59 @@
+schema: 1
+id: she-said-that
+title: "Discours indirect"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: one-step-back
+    type: explanation
+    text: "Pour rapporter des paroles, le verbe recule en général d’un cran : « I’m tired » devient she said she was tired. Will devient would, can devient could, have devient had. Si c’est encore vrai, le présent reste possible. Say se passe de la personne, tell la demande presque toujours : she said, she told me."
+    examples:
+      - text: "He said he was busy."
+        translation: "Il a dit qu’il était occupé."
+      - text: "They told us they had won."
+        translation: "Ils nous ont dit qu’ils avaient gagné."
+
+  - id: broken-promise
+    type: gap-choice
+    before: "She said she"
+    after: "call, but she didn’t."
+    translation: "Elle a dit qu’elle appellerait, mais elle ne l’a pas fait."
+    options:
+      - text: "will"
+        feedback: "C’est du passé, et elle n’a pas appelé. Will recule : would."
+      - text: "would"
+        correct: true
+        feedback: "« I’ll call » devient she said she would call."
+      - text: "did"
+        feedback: "Did ne dit pas l’avenir. « I’ll call » devient she would call."
+
+  - id: news-from-ben
+    type: gap-choice
+    before: "Ben"
+    after: "me he was ill."
+    translation: "Ben m’a dit qu’il était malade."
+    options:
+      - text: "said"
+        feedback: "Said ne se construit pas avec me : told me."
+      - text: "told"
+        correct: true
+        feedback: "Tell, puis la personne."
+      - text: "told to"
+        feedback: "Tell se passe de to : told me."
+
+  - id: say-it
+    type: speaking
+    context: "Vous attendez Liam au café depuis une demi-heure."
+    text: "He said he would come."
+    translation: "Il a dit qu’il viendrait."
+    tip: "Le l de would ne se prononce pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie devait vous aider samedi. On vous demande où elle est. Dites-le avec told."
+    text: "She told me she was busy."
+    translation: "Elle m’a dit qu’elle était occupée."
+    tip: "Le u de busy se dit « i »."

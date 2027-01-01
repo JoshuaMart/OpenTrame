@@ -1,0 +1,63 @@
+schema: 1
+id: more-second-conditional
+title: "Si c’était possible"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: rich-uncle
+    type: gap-choice
+    before: "If he"
+    after: "nearer, we’d see him more often."
+    translation: "S’il habitait plus près, nous le verrions plus souvent."
+    options:
+      - text: "would live"
+        feedback: "Would va dans l’autre moitié. Après if, le prétérit : lived."
+      - text: "living"
+        feedback: "Après he, il faut un verbe conjugué : lived."
+      - text: "lived"
+        correct: true
+        feedback: "If, puis le prétérit, pour imaginer."
+
+  - id: spanish-lessons
+    type: gap-choice
+    before: "If I spoke Spanish, I"
+    after: "in Madrid."
+    translation: "Si je parlais espagnol, je travaillerais à Madrid."
+    options:
+      - text: "’d worked"
+        feedback: "Après would, le verbe reste simple : I’d work."
+      - text: "’d work"
+        correct: true
+        feedback: "Would, puis le verbe tout simple."
+      - text: "’d to work"
+        feedback: "Would se passe de to : I’d work."
+
+  - id: what-to-do
+    type: gap-choice
+    before: "What would you do if you"
+    after: "your job?"
+    translation: "Que feriez-vous si vous perdiez votre emploi ?"
+    options:
+      - text: "lost"
+        correct: true
+        feedback: "If, puis le prétérit, pour imaginer."
+      - text: "would lose"
+        feedback: "Would est déjà dans l’autre moitié. Après if, le prétérit : lost."
+      - text: "losing"
+        feedback: "Après you, il faut un verbe conjugué : lost."
+
+  - id: good-advice
+    type: gap-choice
+    before: "If I were you, I"
+    after: "a doctor."
+    translation: "À votre place, je verrais un médecin."
+    options:
+      - text: "’d saw"
+        feedback: "Après would, le verbe reste simple : I’d see."
+      - text: "’d seeing"
+        feedback: "Après would, le verbe reste simple : I’d see."
+      - text: "’d see"
+        correct: true
+        feedback: "Would, puis le verbe tout simple."

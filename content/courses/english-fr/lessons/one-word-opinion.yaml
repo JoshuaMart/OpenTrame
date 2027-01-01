@@ -1,0 +1,59 @@
+schema: 1
+id: one-word-opinion
+title: "Donner son avis en un mot"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: at-the-start
+    type: explanation
+    text: "Un seul mot, au début, suivi d’une virgule, et vous donnez votre avis sur toute la phrase : sadly, « malheureusement », clearly, « clairement », apparently, « apparemment », personally, « personnellement ». Ces mots finissent tous par -ly."
+    examples:
+      - text: "Sadly, the shop has closed."
+        translation: "Malheureusement, le magasin a fermé."
+      - text: "Personally, I prefer the train."
+        translation: "Personnellement, je préfère le train."
+
+  - id: small-accident
+    type: gap-choice
+    before: ""
+    after: ", nobody was hurt."
+    translation: "Heureusement, personne n’a été blessé."
+    options:
+      - text: "Fortunate"
+        feedback: "Il faut -ly, puisque le mot porte sur toute la phrase : fortunately."
+      - text: "Unfortunately"
+        feedback: "Un-, c’est le contraire : « malheureusement ». Ici : fortunately."
+      - text: "Fortunately"
+        correct: true
+        feedback: "Fortunate, puis -ly."
+
+  - id: news-from-the-office
+    type: gap-choice
+    before: ""
+    after: ", she’s going to have a baby."
+    translation: "Apparemment, elle va avoir un bébé."
+    options:
+      - text: "Apparently"
+        correct: true
+        feedback: "On vous l’a dit, mais ce n’est pas encore certain : apparently."
+      - text: "Apparent"
+        feedback: "Il faut -ly, puisque le mot porte sur toute la phrase : apparently."
+      - text: "Clearly"
+        feedback: "Clearly, c’est « clairement », quand cela se voit. Apparemment : apparently."
+
+  - id: say-it
+    type: speaking
+    context: "Une averse vous surprend dans la rue, avec une amie."
+    text: "Fortunately, I have an umbrella."
+    translation: "Heureusement, j’ai un parapluie."
+    tip: "La voix appuie sur le début de fortunately."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un passant vous dit que le musée n’ouvre pas aujourd’hui. Vous le répétez à un ami."
+    text: "Apparently, it’s closed today."
+    translation: "Apparemment, c’est fermé aujourd’hui."
+    tip: "La voix appuie sur le milieu de apparently, « pa »."

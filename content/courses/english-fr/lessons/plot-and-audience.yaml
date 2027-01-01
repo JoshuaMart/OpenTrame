@@ -1,0 +1,76 @@
+schema: 1
+id: plot-and-audience
+title: "Une soirée au cinéma"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: at-the-cinema
+    type: words
+    text: "De quoi parler d’un film, avant et après."
+    words:
+      - text: "character"
+        translation: "le personnage"
+        note: "Faux ami : le caractère de quelqu’un, c’est plutôt personality."
+      - text: "plot"
+        translation: "l’intrigue"
+        note: "Ce qui se passe, du début à la fin."
+      - text: "scene"
+        translation: "la scène"
+      - text: "director"
+        translation: "le réalisateur"
+        note: "Se dit aussi d’un directeur d’entreprise."
+      - text: "audience"
+        translation: "le public"
+        note: "Faux ami : le public d’une salle, pas une rencontre avec le pape."
+      - text: "review"
+        translation: "la critique"
+        note: "Un article qui donne un avis."
+      - text: "comedy"
+        translation: "la comédie"
+      - text: "documentary"
+        translation: "le documentaire"
+
+  - id: who-made-it
+    type: gap-choice
+    before: "Who’s the"
+    after: "of this film?"
+    translation: "Qui est le réalisateur de ce film ?"
+    options:
+      - text: "director"
+        correct: true
+        feedback: "Celui qui dirige le tournage : director."
+      - text: "realiser"
+        feedback: "Realise existe, mais pour « se rendre compte ». Le réalisateur : director."
+      - text: "character"
+        feedback: "Character, c’est le personnage. Le réalisateur : director."
+
+  - id: everybody-laughed
+    type: gap-choice
+    before: "The"
+    after: "laughed a lot."
+    translation: "Le public a beaucoup ri."
+    options:
+      - text: "public"
+        feedback: "The public, c’est tout le monde, dans la société. Dans une salle : the audience."
+      - text: "audience"
+        correct: true
+        feedback: "Les gens dans la salle : the audience."
+      - text: "review"
+        feedback: "Review, c’est la critique. Le public : audience."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande de qui parle le film."
+    text: "The main character is a dog."
+    translation: "Le personnage principal est un chien."
+    tip: "La voix appuie sur le début de character, et ch se dit k."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande pourquoi vous allez voir ce film."
+    text: "I read a good review yesterday."
+    translation: "J’ai lu une bonne critique hier."
+    tip: "Read, au passé, se dit comme la couleur red."

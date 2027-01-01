@@ -1,0 +1,59 @@
+schema: 1
+id: actually-not-now
+title: "En fait, finalement, actuellement"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: three-false-friends
+    type: explanation
+    text: "Actually veut dire « en fait ». « Actuellement », c’est currently. Eventually veut dire « au bout d’un moment, finalement ». « Éventuellement », c’est plutôt maybe ou possibly."
+    examples:
+      - text: "She looks young, but actually she’s fifty."
+        translation: "Elle a l’air jeune, mais en fait, elle a cinquante ans."
+      - text: "She’s currently living in Rome."
+        translation: "Elle vit actuellement à Rome."
+
+  - id: harder-than-it-looks
+    type: gap-choice
+    before: "It looks easy."
+    after: ", it’s very difficult."
+    translation: "Cela a l’air facile. En fait, c’est très difficile."
+    options:
+      - text: "Currently"
+        feedback: "Currently, c’est « actuellement ». En fait : actually."
+      - text: "Eventually"
+        feedback: "Eventually, c’est « au bout d’un moment ». En fait : actually."
+      - text: "Actually"
+        correct: true
+        feedback: "Actually corrige une idée : « en fait »."
+
+  - id: bus-at-last
+    type: gap-choice
+    before: "We waited an hour, and the bus"
+    after: "came."
+    translation: "Nous avons attendu une heure, et le bus a fini par arriver."
+    options:
+      - text: "eventually"
+        correct: true
+        feedback: "Au bout d’un moment : eventually."
+      - text: "possibly"
+        feedback: "Possibly, c’est « peut-être, éventuellement ». Finir par : eventually."
+      - text: "currently"
+        feedback: "Currently, c’est « actuellement ». Finir par : eventually."
+
+  - id: say-it
+    type: speaking
+    context: "On vous apporte un café, mais vous n’en buvez jamais."
+    text: "Actually, I don’t like coffee."
+    translation: "En fait, je n’aime pas le café."
+    tip: "La voix appuie sur le début de actually."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un client veut parler à deux de vos collègues. Un seul mot pour « actuellement », et ce n’est pas now."
+    text: "They’re currently on holiday."
+    translation: "Ils sont actuellement en vacances."
+    tip: "La voix appuie sur le début de currently."

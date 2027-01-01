@@ -1,0 +1,70 @@
+schema: 1
+id: weigh-it-with-grace
+title: "Peser le pour et le contre"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-columns
+    type: explanation
+    text: "Pour comparer deux côtés : On the one hand, « d’un côté », puis On the other hand, « de l’autre »."
+    examples:
+      - text: "On the other hand, it’s far."
+        translation: "D’un autre côté, c’est loin."
+
+  - id: graces-list
+    type: dialogue
+    context: "Mardi soir, chez Grace. Elle a pris une grande feuille, et tracé une ligne au milieu."
+    lines:
+      - speaker: "Grace"
+        text: "On the one hand, Dublin. What would be good about it?"
+        translation: "D’un côté, Dublin. Qu’est-ce qui serait bien ?"
+      - prompt: "Dites que si vous habitiez là-bas, vous verriez Emma toutes les semaines."
+        options:
+          - text: "If I would live there, I’d see Emma every week."
+            feedback: "Would va dans l’autre moitié. Après if, le prétérit : lived."
+          - text: "If I lived there, I’d saw Emma every week."
+            feedback: "Après would, le verbe reste simple : I’d see."
+          - text: "If I lived there, I’d see Emma every week."
+            correct: true
+            feedback: "If, puis le prétérit, et would de l’autre côté."
+      - speaker: "Grace"
+        text: "Good. And on the other hand?"
+        translation: "Bien. Et de l’autre ?"
+      - prompt: "Dites que vous ne connaissez personne d’autre là-bas."
+        options:
+          - text: "I don’t know anybody else there."
+            correct: true
+            feedback: "Know, au présent simple."
+          - text: "I’m not knowing anybody else there."
+            feedback: "Know se passe de la forme en -ing : I don’t know."
+          - text: "I don’t know nobody else there."
+            feedback: "Une seule négation suffit : I don’t know anybody."
+      - speaker: "Grace"
+        text: "You didn’t know anybody here either. Then you knocked on my door."
+        translation: "Vous ne connaissiez personne ici non plus. Puis vous avez frappé à ma porte."
+      - prompt: "Dites-lui que si vous partez, sa cuisine va vous manquer."
+        options:
+          - text: "If I’ll go, I’ll miss your cooking."
+            feedback: "Will va dans l’autre moitié. Après if, le présent : I go."
+          - text: "If I go, I’ll miss your cooking."
+            correct: true
+            feedback: "If, puis le présent, et will de l’autre côté."
+          - text: "If I go, your cooking will miss me."
+            feedback: "C’est à l’envers : la cuisine regretterait votre absence. I’ll miss your cooking."
+      - speaker: "Grace"
+        text: "Then you’ll come back on Sundays. So, have you decided?"
+        translation: "Dans ce cas, vous reviendrez le dimanche. Alors, avez-vous décidé ?"
+      - prompt: "Dites que vous le lui direz dès que vous saurez."
+        options:
+          - text: "I’ll tell you as soon as I’ll know."
+            feedback: "Après as soon as, pas de will : I know."
+          - text: "I’ll tell you as soon I know."
+            feedback: "Il manque as : as soon as."
+          - text: "I’ll tell you as soon as I know."
+            correct: true
+            feedback: "As soon as, puis le présent."
+      - speaker: "Grace"
+        text: "Eat something first. Nobody makes a good decision before dinner."
+        translation: "Mangez d’abord quelque chose. Personne ne prend une bonne décision avant le dîner."

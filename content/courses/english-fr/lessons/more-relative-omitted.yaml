@@ -1,0 +1,63 @@
+schema: 1
+id: more-relative-omitted
+title: "Le film que, la femme qui"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: lost-and-found
+    type: gap-choice
+    before: "I’ve found the keys"
+    after: "."
+    translation: "J’ai retrouvé les clés que j’avais perdues."
+    options:
+      - text: "I had lost them"
+        feedback: "Them reprendrait the keys une deuxième fois : the keys I had lost."
+      - text: "what I had lost"
+        feedback: "What ne suit pas un nom : the keys I had lost."
+      - text: "I had lost"
+        correct: true
+        feedback: "Un sujet suit : that peut disparaître."
+
+  - id: woman-on-the-phone
+    type: gap-choice
+    before: "The woman"
+    after: "this morning didn’t leave her name."
+    translation: "La femme qui a appelé ce matin n’a pas laissé son nom."
+    options:
+      - text: "who called"
+        correct: true
+        feedback: "Un verbe suit : who reste."
+      - text: "called"
+        feedback: "Un verbe suit le nom : who ne peut pas disparaître. Who called."
+      - text: "she called"
+        feedback: "The woman she called, c’est « la femme qu’elle a appelée ». Ici, c’est la femme qui appelle : the woman who called."
+
+  - id: photo-on-the-wall
+    type: gap-choice
+    before: "Who are the people"
+    after: "in this photo?"
+    translation: "Qui sont les gens que l’on voit sur cette photo ?"
+    options:
+      - text: "which we can see"
+        feedback: "Which ne sert pas pour des personnes : the people we can see."
+      - text: "we can see"
+        correct: true
+        feedback: "Un sujet suit : who peut disparaître."
+      - text: "we can see them"
+        feedback: "Them reprendrait the people une deuxième fois : the people we can see."
+
+  - id: bus-to-the-beach
+    type: gap-choice
+    before: "Is there a bus"
+    after: "to the beach?"
+    translation: "Y a-t-il un bus qui va à la plage ?"
+    options:
+      - text: "goes"
+        feedback: "Un verbe suit le nom : that ne peut pas disparaître. That goes."
+      - text: "it goes"
+        feedback: "It reprendrait a bus une deuxième fois : a bus that goes."
+      - text: "that goes"
+        correct: true
+        feedback: "Un verbe suit : that reste."

@@ -1,0 +1,70 @@
+schema: 1
+id: who-said-what
+title: "Demander qui a dit quoi"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: the-real-words
+    type: explanation
+    text: "Pour retrouver les vrais mots : What exactly did she say? « Qu’a-t-elle dit exactement ? »"
+    examples:
+      - text: "What exactly did he tell you?"
+        translation: "Que vous a-t-il dit exactement ?"
+
+  - id: behind-the-coffee-machine
+    type: dialogue
+    context: "Mercredi, neuf heures et demie. Ben sort enfin de derrière la machine à café."
+    lines:
+      - speaker: "Ben"
+        text: "It wasn’t me! I only talked to one person."
+        translation: "Ce n’était pas moi ! Je n’ai parlé qu’à une seule personne."
+      - prompt: "Demandez-lui qui est cette personne."
+        options:
+          - text: "Who’s the person you talked?"
+            feedback: "Il manque « à » : the person you talked to."
+          - text: "Who’s the person to you talked?"
+            feedback: "Le petit mot passe après le verbe : the person you talked to."
+          - text: "Who’s the person you talked to?"
+            correct: true
+            feedback: "Talk to : le petit mot reste à la fin."
+      - speaker: "Ben"
+        text: "Priya. And maybe Steve. And the man who cleans the windows."
+        translation: "Priya. Et peut-être Steve. Et le monsieur qui nettoie les vitres."
+      - prompt: "Demandez s’il a demandé à Helen pourquoi elle allait là-bas."
+        options:
+          - text: "Did you ask Helen why she was going there?"
+            correct: true
+            feedback: "Question rapportée : le sujet, puis le verbe."
+          - text: "Did you ask Helen why was she going there?"
+            feedback: "C’est l’ordre d’une vraie question. Rapportée : why she was going there."
+          - text: "Did you ask to Helen why she was going there?"
+            feedback: "Ask se passe de to : ask Helen."
+      - speaker: "Ben"
+        text: "Yes, I did. She said it was a secret."
+        translation: "Oui. Elle a dit que c’était un secret."
+      - prompt: "Hier, il disait autre chose. Dites que ce n’est pas ce qu’il vous a dit hier."
+        options:
+          - text: "That isn’t that you told me yesterday."
+            feedback: "« Ce que », sans nom devant, c’est what : what you told me."
+          - text: "That isn’t what you told me yesterday."
+            correct: true
+            feedback: "Ce que : what. Et tell, puis la personne."
+          - text: "That isn’t what you said me yesterday."
+            feedback: "Said ne se construit pas avec me : told me."
+      - speaker: "Ben"
+        text: "All right. I never asked her. She scares me a little."
+        translation: "D’accord. Je ne lui ai jamais demandé. Elle me fait un peu peur."
+      - prompt: "Rappelez-lui que Helen vous a dit, à tous, de venir à dix heures."
+        options:
+          - text: "Helen said us to come at ten."
+            feedback: "Said ne se construit pas avec us : told us to come."
+          - text: "Helen told us come at ten."
+            feedback: "Il manque to : told us to come."
+          - text: "Helen told us to come at ten."
+            correct: true
+            feedback: "Un ordre rapporté : told us to, puis le verbe."
+      - speaker: "Ben"
+        text: "At ten? Keep me a chair near the door, please."
+        translation: "À dix heures ? Gardez-moi une chaise près de la porte, s’il vous plaît."

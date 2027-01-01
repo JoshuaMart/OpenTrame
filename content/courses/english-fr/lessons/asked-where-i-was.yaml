@@ -1,0 +1,59 @@
+schema: 1
+id: asked-where-i-was
+title: "Il m’a demandé si…"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: question-inside
+    type: explanation
+    text: "Une question rapportée reprend l’ordre d’une phrase simple, sans do ni did : « Where do you live? » devient she asked me where I lived. Sans mot interrogatif, on ajoute if. Et pour un ordre : told me to, puis le verbe."
+    examples:
+      - text: "She asked me what I wanted."
+        translation: "Elle m’a demandé ce que je voulais."
+      - text: "He asked if we were ready."
+        translation: "Il a demandé si nous étions prêts."
+
+  - id: at-the-border
+    type: gap-choice
+    before: "They asked me where"
+    after: "."
+    translation: "Ils m’ont demandé où j’allais."
+    options:
+      - text: "was I going"
+        feedback: "C’est l’ordre d’une vraie question. Rapportée, elle redevient une phrase : where I was going."
+      - text: "I was going"
+        correct: true
+        feedback: "Le sujet, puis le verbe."
+      - text: "did I go"
+        feedback: "Une question rapportée se passe de did : where I was going."
+
+  - id: hungry-or-not
+    type: gap-choice
+    before: "She asked me"
+    after: "hungry."
+    translation: "Elle m’a demandé si j’avais faim."
+    options:
+      - text: "if I was"
+        correct: true
+        feedback: "Pas de mot interrogatif : if, puis le sujet et le verbe."
+      - text: "was I"
+        feedback: "C’est l’ordre d’une vraie question. Rapportée : if I was."
+      - text: "that I was"
+        feedback: "That annonce une affirmation. Pour une question : if I was."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami s’étonne que vous restiez près de la porte."
+    text: "They told me to wait here."
+    translation: "Ils m’ont dit d’attendre ici."
+    tip: "Told me s’enchaîne, et le d s’entend à peine."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous sortez d’un entretien. Un ami veut savoir la première question."
+    text: "They asked me where I lived."
+    translation: "Ils m’ont demandé où j’habitais."
+    tip: "Asked me : le k et le d s’entendent à peine, « ast-mi »."

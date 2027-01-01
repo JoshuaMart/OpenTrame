@@ -1,0 +1,63 @@
+schema: 1
+id: more-what-whose-where
+title: "Ce que, dont, là où"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: nothing-to-wear
+    type: gap-choice
+    before: "I can’t find"
+    after: "I’m looking for."
+    translation: "Je ne trouve pas ce que je cherche."
+    options:
+      - text: "that"
+        feedback: "« Ce que », sans nom devant, c’est what."
+      - text: "what"
+        correct: true
+        feedback: "Ce que : what."
+      - text: "which"
+        feedback: "Which suit un nom. Sans nom devant : what."
+
+  - id: place-for-lunch
+    type: gap-choice
+    before: "Here’s the café"
+    after: "we have lunch."
+    translation: "Voici le café où nous déjeunons."
+    options:
+      - text: "which"
+        feedback: "Après which, il manquerait in : the café which we have lunch in. Plus simple : where."
+      - text: "what"
+        feedback: "What ne suit pas un nom. Pour un lieu : where."
+      - text: "where"
+        correct: true
+        feedback: "Pour un lieu : where."
+
+  - id: famous-sister
+    type: gap-choice
+    before: "I have a friend"
+    after: "sister is an actor."
+    translation: "J’ai une amie dont la sœur est actrice."
+    options:
+      - text: "whose"
+        correct: true
+        feedback: "Sa sœur à elle : whose sister."
+      - text: "who"
+        feedback: "Who, c’est « qui ». Pour sa sœur à elle : whose sister."
+      - text: "that"
+        feedback: "That ne dit pas de qui elle est la sœur. Pour sa sœur à elle : whose sister."
+
+  - id: happy-birthday-to-you
+    type: gap-choice
+    before: ""
+    after: "you need is a holiday."
+    translation: "Ce qu’il vous faut, ce sont des vacances."
+    options:
+      - text: "That"
+        feedback: "« Ce que », sans nom devant, c’est what."
+      - text: "Whose"
+        feedback: "Whose dit à qui est une chose. Ce que : what."
+      - text: "What"
+        correct: true
+        feedback: "Ce que : what."
