@@ -1,0 +1,63 @@
+schema: 1
+id: more-as-as
+title: "Aussi grand, pas aussi grand"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-runners
+    type: gap-choice
+    before: "She runs"
+    after: "me."
+    translation: "Elle court aussi vite que moi."
+    options:
+      - text: "as fast as"
+        correct: true
+        feedback: "As, fast, puis as."
+      - text: "as fast than"
+        feedback: "Après as fast, encore as : as fast as."
+      - text: "as faster as"
+        feedback: "Entre les deux as, le mot ne change pas : as fast as."
+
+  - id: price-of-a-taxi
+    type: gap-choice
+    before: "The taxi is twice"
+    after: "the bus."
+    translation: "Le taxi est deux fois plus cher que le bus."
+    options:
+      - text: "as expensive than"
+        feedback: "Après as expensive, encore as : as expensive as."
+      - text: "expensive as"
+        feedback: "Il manque le premier as : as expensive as."
+      - text: "as expensive as"
+        correct: true
+        feedback: "Twice, puis as, l’adjectif, as."
+
+  - id: easy-exam
+    type: gap-choice
+    before: "The exam wasn’t"
+    after: "I thought."
+    translation: "L’examen n’était pas aussi difficile que je le pensais."
+    options:
+      - text: "as difficult that"
+        feedback: "Le français dit « que ». Ici : as difficult as."
+      - text: "as difficult as"
+        correct: true
+        feedback: "Not as difficult as : moins difficile."
+      - text: "as more difficult as"
+        feedback: "Entre les deux as, pas de more : as difficult as."
+
+  - id: so-many-books
+    type: gap-choice
+    before: "I don’t have"
+    after: "you."
+    translation: "Je n’ai pas autant de livres que vous."
+    options:
+      - text: "as much books as"
+        feedback: "Les livres se comptent : as many books as."
+      - text: "as books as"
+        feedback: "Il manque many : as many books as."
+      - text: "as many books as"
+        correct: true
+        feedback: "As many, pour ce que l’on compte."

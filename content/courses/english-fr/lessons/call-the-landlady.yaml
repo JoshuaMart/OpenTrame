@@ -1,0 +1,84 @@
+schema: 1
+id: call-the-landlady
+title: "Signaler un problème"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: say-what-is-wrong-first
+    type: explanation
+    text: "Au téléphone, commencez par le problème : There’s something wrong with, « il y a un problème avec », puis la chose. Ensuite seulement, depuis quand."
+    examples:
+      - text: "There’s something wrong with the shower."
+        translation: "Il y a un problème avec la douche."
+
+  - id: cold-radiator
+    type: gap-choice
+    before: "There’s something"
+    after: "the heating."
+    translation: "Il y a un problème avec le chauffage."
+    options:
+      - text: "wrong of"
+        feedback: "Of est le « de » français. Ici : wrong with."
+      - text: "bad with"
+        feedback: "On ne dit pas something bad pour une panne : something wrong with."
+      - text: "wrong with"
+        correct: true
+        feedback: "Something wrong with, puis la chose qui ne va pas."
+
+  - id: hole-in-the-ceiling
+    type: dialogue
+    context: "Mardi matin. Un morceau de plafond est tombé sur votre canapé. Vous appelez la propriétaire."
+    lines:
+      - speaker: "Propriétaire"
+        text: "Good morning! Is everything all right in the flat?"
+        translation: "Bonjour ! Tout va bien dans l’appartement ?"
+      - prompt: "Dites que non, et que le trou au plafond est vraiment grand."
+        options:
+          - text: "No. There’s a so big hole in the ceiling!"
+            feedback: "C’est l’ordre du français. Avec un nom : such a big hole."
+          - text: "No. There’s such a big hole in the ceiling!"
+            correct: true
+            feedback: "Such, a, l’adjectif, puis le nom."
+          - text: "No. There’s so a big hole in the ceiling!"
+            feedback: "Il y a un nom, hole : such a big hole."
+      - speaker: "Propriétaire"
+        text: "Oh no! Who lives above you? Somebody must be in the shower!"
+        translation: "Oh non ! Qui habite au-dessus de chez vous ? Quelqu’un est sûrement sous la douche !"
+      - prompt: "Grace est à Bristol. Dites que ça ne peut pas être elle."
+        options:
+          - text: "It can’t is Grace. She’s away."
+            feedback: "Après can’t, be reste be : it can’t be Grace."
+          - text: "It must be Grace. She’s away."
+            feedback: "Must be dirait que c’est sûrement elle. C’est impossible : it can’t be."
+          - text: "It can’t be Grace. She’s away."
+            correct: true
+            feedback: "Can’t be : c’est impossible."
+      - speaker: "Propriétaire"
+        text: "Then it must be a pipe. But those pipes were replaced last year!"
+        translation: "Alors, c’est sûrement un tuyau. Mais ces tuyaux ont été remplacés l’année dernière !"
+      - prompt: "Demandez-lui par qui ils ont été remplacés."
+        options:
+          - text: "Who were they replaced by?"
+            correct: true
+            feedback: "Who au début, by à la fin."
+          - text: "Who were they replaced?"
+            feedback: "Il manque by, à la fin, pour dire par qui."
+          - text: "Who did they replaced by?"
+            feedback: "Au passif, c’est be, pas did : who were they replaced by?"
+      - speaker: "Propriétaire"
+        text: "By my cousin. He’s very nice, but he’s a hairdresser. Is the water still on?"
+        translation: "Par mon cousin. Il est très gentil, mais il est coiffeur. L’eau est toujours ouverte ?"
+      - prompt: "Dites que oui, et que vous allez la couper."
+        options:
+          - text: "Yes. I’ll turn off it now."
+            feedback: "It se glisse au milieu : turn it off."
+          - text: "Yes. I’ll turn it off now."
+            correct: true
+            feedback: "It, entre turn et off."
+          - text: "Yes. I’ll turn off now."
+            feedback: "Il manque it, l’eau : turn it off."
+      - speaker: "Propriétaire"
+        text: "Thank you! I’ll pay the plumber. And please, don’t tell my cousin."
+        translation: "Merci ! Je paierai le plombier. Et s’il vous plaît, ne dites rien à mon cousin."

@@ -1,0 +1,35 @@
+schema: 1
+id: memories-aloud
+title: "Raconter un souvenir à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: bakery-before
+    type: speaking
+    context: "Une amie regarde votre immeuble."
+    text: "There used to be a bakery here."
+    translation: "Avant, il y avait une boulangerie ici."
+    tip: "Used to se dit vite : « yousstou »."
+
+  - id: while-they-slept
+    type: speaking
+    context: "Vous racontez l’incendie."
+    text: "A fire started while the family was sleeping."
+    translation: "Un incendie a commencé pendant que la famille dormait."
+    tip: "Fire se dit « faï-eu » au Royaume-Uni. Aux États-Unis, le r s’entend."
+
+  - id: everybody-out
+    type: speaking
+    context: "On vous demande s’il y a eu des blessés."
+    text: "Everybody was able to escape."
+    translation: "Tout le monde a pu s’échapper."
+    tip: "Able to s’enchaîne, et la voix appuie sur la fin de escape."
+
+  - id: never-seen-before
+    type: speaking
+    context: "On demande à Rose si elle connaissait Arthur. Vous répondez pour elle."
+    text: "She had never seen him before."
+    translation: "Elle ne l’avait jamais vu avant."
+    tip: "La voix appuie sur never."

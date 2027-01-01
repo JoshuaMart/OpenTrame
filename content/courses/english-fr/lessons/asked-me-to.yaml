@@ -1,0 +1,59 @@
+schema: 1
+id: asked-me-to
+title: "Vouloir que quelqu’un fasse"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: person-then-to
+    type: explanation
+    text: "Le français dit « je veux que vous restiez ». L’anglais n’a pas de « que » ici : want, la personne, puis to. I want you to stay. De même avec ask et tell : she asked me to wait, he told them to stop. Pour dire non : not to."
+    examples:
+      - text: "We want her to win."
+        translation: "Nous voulons qu’elle gagne."
+      - text: "He told me not to worry."
+        translation: "Il m’a dit de ne pas m’inquiéter."
+
+  - id: party-on-friday
+    type: gap-choice
+    before: "I want"
+    after: "to my party."
+    translation: "Je veux que vous veniez à ma fête."
+    options:
+      - text: "that you come"
+        feedback: "C’est du mot à mot. En anglais : want you to come."
+      - text: "you come"
+        feedback: "Il manque to : want you to come."
+      - text: "you to come"
+        correct: true
+        feedback: "Want, la personne, puis to."
+
+  - id: message-for-paul
+    type: gap-choice
+    before: "Can you ask"
+    after: "me?"
+    translation: "Pouvez-vous lui demander de m’appeler ?"
+    options:
+      - text: "him to call"
+        correct: true
+        feedback: "Ask, la personne, puis to."
+      - text: "to him to call"
+        feedback: "Ask se passe de to devant la personne : ask him to call."
+      - text: "him call"
+        feedback: "Il manque to devant le verbe : ask him to call."
+
+  - id: say-it
+    type: speaking
+    context: "Vos amis et votre famille sont au même endroit, pour une fois."
+    text: "I want you to meet my friends."
+    translation: "Je veux que vous rencontriez mes amis."
+    tip: "Want you to se dit presque « wantchouteu »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous êtes dans le couloir, devant un bureau. Quelqu’un passe et s’étonne."
+    text: "She asked me to wait here."
+    translation: "Elle m’a demandé d’attendre ici."
+    tip: "Le -ed de asked se dit t, et le k s’entend à peine."

@@ -1,0 +1,78 @@
+schema: 1
+id: advise-and-warn
+title: "Conseiller, essayer"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: good-intentions
+    type: words
+    text: "Pour aider quelqu’un à changer, ou pour changer soi-même."
+    words:
+      - text: "advise"
+        translation: "conseiller"
+        note: "Un conseil : advice, avec un c."
+      - text: "give up"
+        translation: "arrêter (une habitude)"
+        note: "Avec un verbe, -ing : give up smoking. Tout seul, c’est « abandonner »."
+      - text: "persuade"
+        translation: "convaincre"
+        note: "Persuader quelqu’un de faire : persuade somebody to."
+      - text: "warn"
+        translation: "prévenir (d’un danger)"
+        note: "Prévenir, pour informer, c’est plutôt tell."
+      - text: "consider"
+        translation: "envisager"
+        note: "Suivi de -ing : consider moving."
+      - text: "attempt"
+        translation: "tenter"
+        note: "Plus soutenu que try, et moins courant."
+      - text: "effort"
+        translation: "l’effort"
+      - text: "aim"
+        translation: "l’objectif"
+        note: "Ce que vous voulez atteindre."
+
+  - id: no-more-meat
+    type: gap-choice
+    before: "I’m going to"
+    after: "meat."
+    translation: "Je vais arrêter la viande."
+    options:
+      - text: "give up"
+        correct: true
+        feedback: "Arrêter une habitude : give up."
+      - text: "give back"
+        feedback: "Give back, c’est rendre. Arrêter : give up."
+      - text: "warn"
+        feedback: "Warn, c’est prévenir d’un danger. Arrêter : give up."
+
+  - id: ice-on-the-road
+    type: gap-choice
+    before: "He"
+    after: "Paul about the ice."
+    translation: "Il a prévenu Paul pour le verglas."
+    options:
+      - text: "persuaded"
+        feedback: "Persuade, c’est convaincre. Prévenir d’un danger : warn."
+      - text: "attempted"
+        feedback: "Attempt, c’est tenter. Prévenir d’un danger : warn."
+      - text: "warned"
+        correct: true
+        feedback: "Un danger : warn somebody about."
+
+  - id: say-it
+    type: speaking
+    context: "On vous propose un café, et vous dites non."
+    text: "I’m trying to give it up."
+    translation: "J’essaie d’arrêter."
+    tip: "Give it up s’enchaîne, et la voix appuie sur up."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie ne fume plus depuis un mois."
+    text: "It takes a lot of effort."
+    translation: "Cela demande beaucoup d’efforts."
+    tip: "La voix appuie sur le début de effort."

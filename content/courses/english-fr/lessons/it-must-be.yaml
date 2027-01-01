@@ -1,0 +1,59 @@
+schema: 1
+id: it-must-be
+title: "Sûrement, ou impossible"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: almost-certain
+    type: explanation
+    text: "Must ne sert pas qu’à obliger. Avec be, il annonce aussi une chose presque certaine : she must be at home, « elle est sûrement chez elle ». Pour l’inverse, « c’est impossible », prenez can’t : she can’t be at home."
+    examples:
+      - text: "You must be hungry."
+        translation: "Vous devez avoir faim."
+      - text: "It can’t be midnight!"
+        translation: "Il ne peut pas être minuit !"
+
+  - id: phone-rings-and-rings
+    type: gap-choice
+    before: "She isn’t answering. She"
+    after: "at work."
+    translation: "Elle ne répond pas. Elle est sûrement au travail."
+    options:
+      - text: "must be"
+        correct: true
+        feedback: "Must, puis be : c’est presque certain."
+      - text: "must to be"
+        feedback: "Must se passe de to : must be."
+      - text: "must is"
+        feedback: "Après must, be reste be : must be."
+
+  - id: wrong-colour
+    type: gap-choice
+    before: "His car is red. That"
+    after: "his car."
+    translation: "Sa voiture est rouge. Celle-là ne peut pas être la sienne."
+    options:
+      - text: "can’t is"
+        feedback: "Après can’t, be reste be : can’t be."
+      - text: "must be"
+        feedback: "Must be dirait que c’est sûrement la sienne. Ici, c’est impossible : can’t be."
+      - text: "can’t be"
+        correct: true
+        feedback: "Impossible, puisque la sienne est rouge."
+
+  - id: say-it
+    type: speaking
+    context: "L’addition est de cent livres, pour deux cafés."
+    text: "There must be a mistake."
+    translation: "Il y a sûrement une erreur."
+    tip: "Must be se dit vite : le t s’entend à peine."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous raconte une histoire incroyable."
+    text: "That can’t be true!"
+    translation: "Ça ne peut pas être vrai !"
+    tip: "La voix appuie sur can’t, puis sur true."

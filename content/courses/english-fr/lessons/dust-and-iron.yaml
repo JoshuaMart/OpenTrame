@@ -1,0 +1,115 @@
+schema: 1
+id: dust-and-iron
+title: "Une maison propre"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: cleaning-day
+    type: words
+    text: "Pour une maison propre, ou pour dire qu’elle ne l’est pas."
+    words:
+      - text: "tidy"
+        translation: "ranger"
+        note: "Se dit aussi d’une pièce bien rangée."
+      - text: "housework"
+        translation: "le ménage"
+        note: "Ne se compte pas : pas de -s. Les devoirs, c’est homework."
+      - text: "messy"
+        translation: "en désordre"
+        note: "Le désordre : a mess."
+      - text: "dust"
+        translation: "la poussière"
+      - text: "iron"
+        translation: "repasser"
+        note: "Le r ne s’entend pas au Royaume-Uni. Le fer : même mot."
+      - text: "dishwasher"
+        translation: "le lave-vaisselle"
+      - text: "throw away"
+        translation: "jeter"
+        note: "Jeter à la poubelle."
+      - text: "waste"
+        translation: "gaspiller"
+        note: "De l’argent, du temps, de l’eau."
+
+  - id: clothes-on-the-floor
+    type: gap-choice
+    before: "Please"
+    after: "your room."
+    translation: "Rangez votre chambre, s’il vous plaît."
+    options:
+      - text: "tidy"
+        correct: true
+        feedback: "Remettre chaque chose à sa place."
+      - text: "arrange"
+        feedback: "Faux ami : arrange, c’est prévoir ou disposer. Ranger une chambre : tidy."
+      - text: "waste"
+        feedback: "Waste, c’est gaspiller. Ranger : tidy."
+
+  - id: sunday-at-home
+    type: gap-choice
+    before: "I do the"
+    after: "on Sundays."
+    translation: "Je fais le ménage le dimanche."
+    options:
+      - text: "homework"
+        feedback: "Homework, ce sont les devoirs. Le ménage : housework."
+      - text: "houseworks"
+        feedback: "Housework ne se compte pas : pas de -s."
+      - text: "housework"
+        correct: true
+        feedback: "House et work, en un seul mot."
+
+  - id: office-kitchen
+    type: reading
+    context: "Dans la cuisine du bureau, une feuille est apparue au-dessus de l’évier."
+    form: sign
+    title:
+      text: "THIS KITCHEN IS MESSY!"
+      translation: "CETTE CUISINE EST EN DÉSORDRE !"
+    lines:
+      - text: "Please put your cups in the dishwasher."
+        translation: "Mettez vos tasses dans le lave-vaisselle, s’il vous plaît."
+      - text: "Don’t throw away other people’s food."
+        translation: "Ne jetez pas la nourriture des autres."
+      - text: "Don’t waste paper. One towel is enough."
+        translation: "Ne gaspillez pas le papier. Une serviette suffit."
+      - text: "Ben, we know it’s you."
+        translation: "Ben, nous savons que c’est vous."
+    questions:
+      - question: "Où faut-il mettre les tasses ?"
+        line: 1
+        options:
+          - text: "Dans l’évier"
+            feedback: "Le papier est collé au-dessus, mais il ne dit pas cela. Cherchez cups."
+          - text: "Dans le lave-vaisselle"
+            correct: true
+            feedback: "Put your cups in the dishwasher."
+          - text: "À la poubelle"
+            feedback: "Throw away parle d’autre chose. Cherchez cups."
+      - question: "Qu’est-ce qu’il ne faut pas jeter ?"
+        line: 2
+        options:
+          - text: "Les serviettes en papier"
+            feedback: "Pour elles, le mot est waste. Cherchez throw away."
+          - text: "Les tasses de Ben"
+            feedback: "Ben est sur la feuille, mais pas ses tasses. Cherchez throw away."
+          - text: "Ce que les autres veulent manger"
+            correct: true
+            feedback: "Don’t throw away other people’s food."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami laisse l’eau couler."
+    text: "Don’t waste water."
+    translation: "Ne gaspillez pas l’eau."
+    tip: "Waste se dit « weist », avec le son « eï »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On sonne chez vous, et rien n’est rangé."
+    text: "Sorry, it’s a bit messy."
+    translation: "Pardon, c’est un peu en désordre."
+    tip: "It’s a s’enchaîne : le s glisse vers a."

@@ -1,0 +1,70 @@
+schema: 1
+id: tell-emma
+title: "Raconter une histoire"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-happened-next
+    type: explanation
+    text: "Pour relancer celui qui raconte : What happened next? « Et ensuite, que s’est-il passé ? » Et pour commencer : You won’t believe this! « Vous n’allez pas le croire ! »"
+    examples:
+      - text: "You won’t believe this!"
+        translation: "Vous n’allez pas le croire !"
+
+  - id: emma-calls-from-dublin
+    type: dialogue
+    context: "Le soir, Emma appelle de Dublin. Vous avez la copie de la photo dans la main."
+    lines:
+      - speaker: "Emma"
+        text: "An old photo behind your cupboard? Tell me everything!"
+        translation: "Une vieille photo derrière votre placard ? Racontez-moi tout !"
+      - prompt: "Dites qu’il y avait une boulangerie dans l’immeuble, avant."
+        options:
+          - text: "There used to have a bakery in the building."
+            feedback: "C’est « il y a », donc be, pas have : there used to be."
+          - text: "There used to be a bakery in the building."
+            correct: true
+            feedback: "There, used to, puis be."
+          - text: "There was used to be a bakery in the building."
+            feedback: "Used to se passe de was : there used to be."
+      - speaker: "Emma"
+        text: "In your building? What happened to it?"
+        translation: "Dans votre immeuble ? Qu’est-ce qui lui est arrivé ?"
+      - prompt: "Dites qu’un incendie a commencé pendant que la famille dormait."
+        options:
+          - text: "A fire started during the family was sleeping."
+            feedback: "During va devant un nom. Devant the family was, une phrase : while."
+          - text: "A fire started for the family was sleeping."
+            feedback: "For attend une durée. Devant une phrase : while."
+          - text: "A fire started while the family was sleeping."
+            correct: true
+            feedback: "While, devant une phrase."
+      - speaker: "Emma"
+        text: "Oh no! Was anybody hurt?"
+        translation: "Oh non ! Il y a eu des blessés ?"
+      - prompt: "Dites que non, et que tout le monde a pu s’échapper."
+        options:
+          - text: "No, everybody was able to escape."
+            correct: true
+            feedback: "Une seule fois, et cela a marché : was able to."
+          - text: "No, everybody was able escape."
+            feedback: "Able garde son to : able to escape."
+          - text: "No, everybody can escape."
+            feedback: "Can est au présent. C’est passé, et réussi : was able to escape."
+      - speaker: "Emma"
+        text: "Lucky people! How did they wake up?"
+        translation: "Ils ont eu de la chance ! Qu’est-ce qui les a réveillés ?"
+      - prompt: "Dites que le chien avait remarqué la fumée."
+        options:
+          - text: "The dog has noticed the smoke."
+            feedback: "Has relie à aujourd’hui. Avant un moment passé : had noticed."
+          - text: "The dog had noticed the smoke."
+            correct: true
+            feedback: "Le chien d’abord, le réveil ensuite : had."
+          - text: "The dog had notice the smoke."
+            feedback: "Après had, le participe passé : noticed."
+      - speaker: "Emma"
+        text: "What a dog! My neighbour’s dog wakes me up every night too. For a cat!"
+        translation: "Quel chien ! Celui de mon voisin me réveille aussi toutes les nuits. Mais pour un chat !"

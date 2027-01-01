@@ -50,6 +50,9 @@ La [liste complète](./notions-anglais) va de A1 à B2. **Toutes celles de nivea
 | 13 | Parler de son parcours | *I worked* ou *I have worked*, *have been + -ing*, *good at*, *without asking* | **Prêt**, niveau B1 |
 | 14 | Organiser un voyage, se renseigner | *do you know where…?*, *must*, *might*, *going to* ou *will*, *much better* | **Prêt**, niveau B1 |
 | 15 | Faire connaissance, trouver des points communs | *so do I*, *isn’t it?*, *who called?*, *myself*, *each other*, *both / either / neither* | **Prêt**, niveau B1 |
+| 16 | Signaler un problème, réclamer | *it was built*, *so / such*, *it must be*, *throw it away* | **Prêt**, niveau B1 |
+| 17 | Raconter un souvenir | *used to*, *could / was able to*, *had + participe passé*, *for / during / while* | **Prêt**, niveau B1 |
+| 18 | Parler de sa santé et de ses habitudes | *to* ou *-ing*, *a few / a little*, *make / let*, *as … as*, *I want you to* | **Prêt**, niveau B1 |
 
 **Le cours commence par parler.** Dans le premier épisode, on salue, on dit son nom et d’où l’on vient, on épelle, et on fait répéter. Les règles viennent dans l’épisode suivant.
 
@@ -61,13 +64,13 @@ Pour les dialogues sur son métier, voir [IA](./ia#les-dialogues-sur-son-metier)
 
 ## Le vocabulaire
 
-Dix-sept thèmes : nombres, famille, heure et jours, verbes courants, travail, maison, corps et santé, ville et transports, nourriture, vêtements et couleurs, météo et mois, loisirs, puis cinq thèmes d’adjectifs : les plus simples, les gens, les lieux, l’humeur, donner son avis. Cinquante-quatre autres s’y ajoutent depuis le 1er janvier 2027, comme les petits mots (*sometimes*, *also*), la nature, l’argent, les problèmes urgents ou la recherche d’un emploi. Chaque thème sert dans une situation juste après.
+Dix-sept thèmes : nombres, famille, heure et jours, verbes courants, travail, maison, corps et santé, ville et transports, nourriture, vêtements et couleurs, météo et mois, loisirs, puis cinq thèmes d’adjectifs : les plus simples, les gens, les lieux, l’humeur, donner son avis. Soixante-trois autres s’y ajoutent depuis le 1er janvier 2027, comme les petits mots (*sometimes*, *also*), la nature, l’argent, les problèmes urgents ou la recherche d’un emploi. Chaque thème sert dans une situation juste après.
 
 1. On découvre une liste de quatre à huit mots, chacun avec son bouton « Écouter ».
 2. On répond à une question par mot, dans les deux sens. Certains mots s’entendent sans s’afficher.
 3. Un mot raté est expliqué, puis revient à la fin.
 
-Les mots reviennent ensuite en révision, [chacun à son rythme](./progression#quand-une-notion-est-elle-acquise) : seuls ceux qui sont à revoir sont demandés. **Ce n’est qu’un début :** le cours couvre environ 74 % des mots d’un examen A2, et 44 % de ceux d’un examen B1. Le détail est dans `PLAN.md`, à la racine du projet.
+Les mots reviennent ensuite en révision, [chacun à son rythme](./progression#quand-une-notion-est-elle-acquise) : seuls ceux qui sont à revoir sont demandés. **Ce n’est qu’un début :** le cours couvre environ 75 % des mots d’un examen A2, et 47 % de ceux d’un examen B1. Le détail est dans `PLAN.md`, à la racine du projet.
 
 ## La parole
 

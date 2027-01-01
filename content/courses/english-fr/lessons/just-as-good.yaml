@@ -1,0 +1,59 @@
+schema: 1
+id: just-as-good
+title: "Aussi grand, pas aussi grand"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: same-level
+    type: explanation
+    text: "Pour dire que deux choses se valent : as, l’adjectif, as. She’s as tall as me. Avec not, c’est « pas aussi… que » : it isn’t as cold as yesterday. L’adjectif ne change pas : pas de -er, pas de more."
+    examples:
+      - text: "My room is as big as yours."
+        translation: "Ma chambre est aussi grande que la vôtre."
+      - text: "It costs twice as much as the bus."
+        translation: "Cela coûte deux fois plus cher que le bus."
+
+  - id: two-rooms
+    type: gap-choice
+    before: "This room is"
+    after: "the other one."
+    translation: "Cette pièce est aussi claire que l’autre."
+    options:
+      - text: "as light than"
+        feedback: "Than va avec lighter. Après as, encore as : as light as."
+      - text: "as light as"
+        correct: true
+        feedback: "As, l’adjectif, puis as."
+      - text: "as lighter as"
+        feedback: "Entre les deux as, l’adjectif ne change pas : as light as."
+
+  - id: book-or-film
+    type: gap-choice
+    before: "The film isn’t"
+    after: "the book."
+    translation: "Le film n’est pas aussi bon que le livre."
+    options:
+      - text: "as better as"
+        feedback: "Entre les deux as, l’adjectif reste simple : as good as."
+      - text: "as good than"
+        feedback: "Après as good, encore as : as good as."
+      - text: "as good as"
+        correct: true
+        feedback: "Not as good as : moins bon."
+
+  - id: say-it
+    type: speaking
+    context: "Vous parlez d’un garçon de douze ans."
+    text: "He’s as tall as his father."
+    translation: "Il est aussi grand que son père."
+    tip: "Les deux as se disent très vite, « euz »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Hier, il gelait. Vous sortez acheter du pain."
+    text: "It’s not as cold as yesterday."
+    translation: "Il ne fait pas aussi froid qu’hier."
+    tip: "Not as s’enchaîne : le t glisse vers le a."

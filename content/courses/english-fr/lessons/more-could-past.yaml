@@ -1,0 +1,63 @@
+schema: 1
+id: more-could-past
+title: "Could et was able to"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: door-was-locked
+    type: gap-choice
+    before: "The door was locked, but he"
+    after: "through the window."
+    translation: "La porte était fermée à clé, mais il a pu s’échapper par la fenêtre."
+    options:
+      - text: "was able to escape"
+        correct: true
+        feedback: "Une seule fois, et cela a marché : was able to."
+      - text: "could escape"
+        feedback: "Could dit ce que l’on pouvait faire en général. Pour une fois précise, réussie : was able to."
+      - text: "was able escape"
+        feedback: "Able garde son to : was able to escape."
+
+  - id: grandfather-and-languages
+    type: gap-choice
+    before: "My grandfather"
+    after: "four languages."
+    translation: "Mon grand-père savait parler quatre langues."
+    options:
+      - text: "can speak"
+        feedback: "Can est au présent. Ici, c’est passé : could speak."
+      - text: "could speak"
+        correct: true
+        feedback: "Un talent, dans le passé : could."
+      - text: "could spoke"
+        feedback: "Après could, le verbe reste simple : could speak."
+
+  - id: heavy-box
+    type: gap-choice
+    before: "The box was so heavy that I"
+    after: "it."
+    translation: "Le carton était si lourd que je n’ai pas pu le porter."
+    options:
+      - text: "didn’t could carry"
+        feedback: "Could se passe de did : couldn’t carry."
+      - text: "couldn’t to carry"
+        feedback: "Couldn’t se passe de to : couldn’t carry."
+      - text: "couldn’t carry"
+        correct: true
+        feedback: "À la négation, couldn’t va aussi pour une seule fois."
+
+  - id: phone-call-at-last
+    type: gap-choice
+    before: "Were you"
+    after: "to her?"
+    translation: "Avez-vous pu lui parler ?"
+    options:
+      - text: "able talk"
+        feedback: "Able garde son to : able to talk."
+      - text: "able to talk"
+        correct: true
+        feedback: "Were you able to, puis le verbe."
+      - text: "could talk"
+        feedback: "Could et were ne vont pas ensemble : were you able to talk."

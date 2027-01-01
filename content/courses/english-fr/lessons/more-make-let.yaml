@@ -1,0 +1,63 @@
+schema: 1
+id: more-make-let
+title: "Make et let"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sad-song
+    type: gap-choice
+    before: "This song"
+    after: "sad."
+    translation: "Cette chanson me rend triste."
+    options:
+      - text: "gives me"
+        feedback: "Give, c’est donner. Rendre triste : make sad."
+      - text: "makes me to be"
+        feedback: "Make se passe de to be devant un adjectif : makes me sad."
+      - text: "makes me"
+        correct: true
+        feedback: "Make, la personne, puis l’adjectif."
+
+  - id: dog-on-the-sofa
+    type: gap-choice
+    before: "Don’t let the dog"
+    after: "on the bed!"
+    translation: "Ne laissez pas le chien dormir sur le lit !"
+    options:
+      - text: "to sleep"
+        feedback: "Après let et le chien, pas de to : sleep."
+      - text: "sleep"
+        correct: true
+        feedback: "Let, le chien, puis le verbe tout simple."
+      - text: "sleeping"
+        feedback: "Après let, le verbe reste simple : sleep."
+
+  - id: sunday-shift
+    type: gap-choice
+    before: "Her boss"
+    after: "on Sundays."
+    translation: "Son chef l’oblige à travailler le dimanche."
+    options:
+      - text: "makes her work"
+        correct: true
+        feedback: "Make, la personne, puis le verbe tout simple."
+      - text: "makes her to work"
+        feedback: "Après make et la personne, pas de to : makes her work."
+      - text: "makes work her"
+        feedback: "La personne passe avant le verbe : makes her work."
+
+  - id: small-box
+    type: gap-choice
+    before: "What’s in the box?"
+    after: "."
+    translation: "Qu’y a-t-il dans la boîte ? Laissez-moi voir."
+    options:
+      - text: "Leave me see"
+        feedback: "Leave, c’est quitter. Permettre : let me see."
+      - text: "Let me to see"
+        feedback: "Après let me, pas de to : let me see."
+      - text: "Let me see"
+        correct: true
+        feedback: "Let me, puis le verbe tout simple."

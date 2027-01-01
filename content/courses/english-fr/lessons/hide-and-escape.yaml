@@ -1,0 +1,116 @@
+schema: 1
+id: hide-and-escape
+title: "Une aventure"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-a-story
+    type: words
+    text: "De quoi raconter un film, ou un été sans ennui."
+    words:
+      - text: "adventure"
+        translation: "l’aventure"
+      - text: "hide"
+        translation: "se cacher"
+        note: "Hide, hid, hidden."
+      - text: "escape"
+        translation: "s’échapper"
+        note: "S’échapper de : escape from."
+      - text: "appear"
+        translation: "apparaître"
+        note: "Veut aussi dire « sembler »."
+      - text: "disappear"
+        translation: "disparaître"
+        note: "Dis-, le contraire, devant appear."
+      - text: "rescue"
+        translation: "sauver"
+        note: "D’un danger. Save se dit aussi : save a family."
+      - text: "realise"
+        translation: "comprendre (soudain)"
+        note: "Faux ami : réaliser un rêve, c’est achieve. Aux États-Unis : realize."
+      - text: "notice"
+        translation: "remarquer"
+        note: "Faux ami : la notice d’un appareil, c’est instructions."
+
+  - id: cat-under-the-bed
+    type: gap-choice
+    before: "The cat is"
+    after: "under the bed."
+    translation: "Le chat se cache sous le lit."
+    options:
+      - text: "hide"
+        feedback: "Après is, il faut -ing : hiding."
+      - text: "hiding"
+        correct: true
+        feedback: "Hide, sans rien de plus."
+      - text: "disappearing"
+        feedback: "Disappear, c’est disparaître. Se cacher : hide."
+
+  - id: new-haircut
+    type: gap-choice
+    before: "Nobody"
+    after: "my new haircut!"
+    translation: "Personne n’a remarqué ma nouvelle coupe de cheveux !"
+    options:
+      - text: "noticed"
+        correct: true
+        feedback: "Voir un détail, un changement : notice."
+      - text: "remarked"
+        feedback: "Faux ami : remark, c’est faire une remarque. Remarquer : notice."
+      - text: "appeared"
+        feedback: "Appear, c’est apparaître. Remarquer : notice."
+
+  - id: back-of-a-book
+    type: reading
+    context: "À la bibliothèque, vous lisez le dos d’un roman."
+    form: sign
+    title:
+      text: "THE LAST BOAT"
+      translation: "LE DERNIER BATEAU"
+    lines:
+      - text: "Four children get lost on an island."
+        translation: "Quatre enfants se perdent sur une île."
+      - text: "At night, strange lights appear in the forest."
+        translation: "La nuit, des lumières étranges apparaissent dans la forêt."
+      - text: "They hide in an old farm, but somebody has noticed them."
+        translation: "Ils se cachent dans une vieille ferme, mais quelqu’un les a remarqués."
+      - text: "Will anybody rescue them in time?"
+        translation: "Quelqu’un viendra-t-il les sauver à temps ?"
+    questions:
+      - question: "Où se cachent les enfants ?"
+        line: 3
+        options:
+          - text: "Dans la forêt"
+            feedback: "La forêt est dans le texte, mais pour autre chose. Cherchez hide."
+          - text: "Dans une ferme"
+            correct: true
+            feedback: "They hide in an old farm."
+          - text: "Sur un bateau"
+            feedback: "Le bateau est dans le titre. Cherchez hide."
+      - question: "Que voit-on la nuit ?"
+        line: 2
+        options:
+          - text: "Des lumières"
+            correct: true
+            feedback: "Strange lights appear in the forest."
+          - text: "Des animaux"
+            feedback: "Le texte ne parle pas d’animaux. Cherchez night."
+          - text: "Un feu"
+            feedback: "Le texte ne parle pas de feu. Cherchez night."
+
+  - id: say-it
+    type: speaking
+    context: "Vous cherchez votre chien dans toute la maison."
+    text: "He’s hiding under the table."
+    translation: "Il se cache sous la table."
+    tip: "Hiding a deux syllabes, et le g final ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une amie vous demande pourquoi vous ne dites rien de ses nouvelles lunettes."
+    text: "Sorry, I didn’t notice."
+    translation: "Pardon, je n’ai pas remarqué."
+    tip: "La voix appuie sur le début de notice."

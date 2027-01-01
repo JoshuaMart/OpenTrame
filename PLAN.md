@@ -1,6 +1,6 @@
 # Plan : vocabulaire, évaluation et niveau B1 (anglais)
 
-**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et les deux évaluations.** **Validé aussi, le même jour** (D54) : les neuf épisodes B1, leur ordre, la première série de mots avant la deuxième, et la règle *both, either, neither*. Les épisodes 20 à 22 sont écrits. La suite est [plus bas](#niveau-b1).
+**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot, les deux séries de mots en entier et les deux évaluations.** **Validé aussi, le même jour** (D54) : les neuf épisodes B1, leur ordre, la première série de mots avant la deuxième, et la règle *both, either, neither*. Les épisodes 20 à 25 sont écrits. La suite est [plus bas](#niveau-b1).
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -14,10 +14,10 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 | Avec la première série (200 mots) | 922, soit 54 % |
 | Avec la deuxième série A1 (328 mots) | 1 061, soit 62 % |
 | Avec les deux séries (499 mots) | 1 237, soit 72 % |
-| **Aujourd’hui, avec les épisodes 20 à 22** | **1 269, soit 74 %** |
+| **Aujourd’hui, avec les épisodes 20 à 25** | **1 289, soit 75 %** |
 
 - Comptage automatique, à quelques points près. « Couvert » veut dire présent dans une liste ou une phrase juste, pas appris.
-- Il reste environ 450 entrées, volontairement laissées de côté : *kangaroo*, *octopus*, *CD player*, doublons américains (*elevator*, *movie*), variantes, mots que l’on devine.
+- Il reste environ 430 entrées, volontairement laissées de côté : *kangaroo*, *octopus*, *CD player*, doublons américains (*elevator*, *movie*), variantes, mots que l’on devine.
 
 ## Étapes
 
@@ -27,7 +27,7 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 - [x] **4. Évaluation A1 → A2 :** 82 questions, le calcul et l’écran (P96). Questions relues par une IA, par aucune personne. La durée et le seuil restent à vérifier avec de vrais élèves.
 - [x] **5. Deuxième série, A2 :** V42 à V63, en 22 leçons courtes, dont neuf avec une lecture, une par épisode (P97).
 - [x] **6. Évaluation A2 → B1 :** 96 questions, avec le même calcul et le même écran (P98). Relues par une IA, par aucune personne.
-- [ ] **7. Leçons B1.** Quatre épisodes sur dix existent : « Quoi de neuf ? » (19) et les trois premiers des neuf prévus (D54, P101). Détail dans [l’ordre de travail](#l-ordre-de-travail).
+- [ ] **7. Leçons B1.** Sept épisodes sur dix existent : « Quoi de neuf ? » (19) et les six premiers des neuf prévus (D54, P101, P102). Détail dans [l’ordre de travail](#l-ordre-de-travail).
 
 À chaque série, réutiliser les mots dans les dialogues et les lectures de l’épisode : un mot vu une seule fois se retient mal.
 
@@ -200,7 +200,7 @@ La personne habite toujours Manchester, avec les mêmes voisins et collègues. L
 | 21 | **Un week-end à Londres** | Organiser un voyage, se renseigner | Sarah vous invite. Il faut choisir un train, demander poliment, et changer de plan quand la ligne est fermée. |
 | 22 | **Le nouveau voisin** | Faire connaissance, trouver des points communs | Daniel s’installe dans l’appartement 5. Grace veut tout savoir, et c’est vous qui faites sa connaissance. |
 | 23 | **De l’eau au plafond** | Signaler un problème, réclamer | Une tache grandit dans votre salon. D’où vient l’eau ? Il faut appeler, expliquer, puis réclamer. |
-| 24 | **La vieille photo** | Raconter un souvenir | Derrière un meuble, vous trouvez une photo de l’immeuble. Une voisine âgée se souvient de tout, ou presque. |
+| 24 | **La vieille photo** | Raconter un souvenir | Derrière un placard, vous trouvez une photo de 1971. Rose, la vieille dame de l’appartement 1, se souvient de tout. |
 | 25 | **Une bonne résolution** | Parler de sa santé et de ses habitudes | Liam vous inscrit à une course. Le médecin, lui, voudrait d’abord que vous dormiez. |
 | 26 | **Le film de Ben** | Défendre son avis | Ben a tourné un petit film, et il veut un avis honnête. Tout le bureau en a un, et personne n’a le même. |
 | 27 | **On m’a dit que…** | Rapporter ce que quelqu’un a dit | Une rumeur circule au bureau. Qui a dit quoi, et à qui ? Vous remontez jusqu’à la source. |
@@ -213,7 +213,7 @@ La personne habite toujours Manchester, avec les mêmes voisins et collègues. L
 | 20 | Present perfect ou prétérit · *have been + -ing* · *good at* et les autres petits mots · *without asking* | Lire une offre d’emploi · écouter des collègues parler de leur parcours · expliquer à Ben pourquoi ce poste · passer l’entretien |
 | 21 | Questions indirectes · Must et mustn’t · Might et may · Be going to ou will · *much better, a bit older* | Lire un avis de travaux · écouter des annonces de gare · se renseigner au guichet · changer le plan avec Sarah |
 | 22 | So do I, neither do I · Isn’t it, don’t you · Who called? Questions sans do ni did · Myself, yourself · Each other · Both, either, neither | Lire le mot du voisin dans l’entrée · écouter Grace et ses questions · le rencontrer dans l’escalier · dîner à trois |
-| 23 | Passif au présent et au prétérit · So et such · Must be et can’t be · Turn it off, où placer la particule | Lire le contrat d’entretien · écouter le répondeur du plombier · appeler la propriétaire · réclamer, parce que personne n’est venu |
+| 23 | Passif au présent et au prétérit · *so* et *such* · *must be* et *can’t be* · *throw it away* | Lire le contrat d’entretien · écouter le répondeur du plombier · appeler la propriétaire · réclamer, parce que personne n’est venu |
 | 24 | Used to · Could et was able to · Had + participe passé · For, during, while | Lire le dos de la photo et un vieil article · écouter la voisine raconter · lui poser des questions · raconter l’histoire à Emma |
 | 25 | To ou -ing après un verbe · Make et let · Vouloir ou demander que quelqu’un fasse · Few, a few, little, a little · As … as | Lire le programme de la course · écouter les conseils du club · voir le médecin · convaincre Liam de ralentir |
 | 26 | Although, however, despite · Fortunately, clearly, apparently · Actually, eventually · Probably et definitely avec une négation · As ou like | Lire trois critiques · écouter les avis à la sortie · répondre à Ben, avec honnêteté · se mettre d’accord sur un film |
@@ -231,7 +231,7 @@ Comparaison avec la [liste de l’examen B1 Preliminary](https://www.cambridgeen
 | | Entrées couvertes |
 |---|---|
 | Avant les leçons B1 | 1 267, soit 41 % |
-| **Aujourd’hui, avec les épisodes 20 à 22** (72 mots) | **1 366, soit 44 %** |
+| **Aujourd’hui, avec les épisodes 20 à 25** (144 mots) | **1 459, soit 47 %** |
 | Avec la première série B1 (216 mots) | environ 1 510, soit 49 % |
 | Avec les deux séries B1 (432 mots) | environ 1 730, soit 56 % |
 
@@ -254,14 +254,14 @@ Comparaison avec la [liste de l’examen B1 Preliminary](https://www.cambridgeen
 | V71 | 22 | **Le caractère** | *generous* généreux · *honest* honnête · *selfish* égoïste · *sensible* raisonnable · *cheerful* joyeux · *strict* strict · *jealous* jaloux · *bossy* qui commande tout le monde | Faux ami : *sensible* |
 | V72 | 22 | **Parler ensemble** | *joke* la blague · *opinion* l’avis · *chat* bavarder · *mention* mentionner · *promise* promettre · *apologise* s’excuser · *argue* se disputer · *disagree* ne pas être d’accord | Faux ami : *argue* |
 | V73 | 23 | **Ce qui ne marche plus** | *fix* réparer · *replace* remplacer · *damage* abîmer · *pipe* le tuyau · *plug* la prise · *switch* l’interrupteur · *lock* fermer à clé · *hole* le trou | *Repair* est déjà dans V43 : *fix* est plus familier |
-| V74 | 23 | **Se plaindre** | *complain* se plaindre · *complaint* la réclamation · *reply* répondre · *refuse* refuser · *reason* la raison · *fault* la faute · *solve* résoudre · *deliver* livrer | Faux ami : *deliver* n’est pas « délivrer » |
-| V75 | 23 | **Le ménage** | *tidy* ranger · *housework* le ménage · *messy* en désordre · *dust* la poussière · *iron* repasser · *dishwasher* le lave-vaisselle · *throw away* jeter · *waste* gaspiller | *Housework* ne se compte pas ; le *r* de *iron* ne s’entend pas au Royaume-Uni |
-| V76 | 24 | **Autrefois** | *memory* le souvenir · *nowadays* de nos jours · *former* ancien (d’avant) · *previous* précédent · *traditional* traditionnel · *old-fashioned* démodé · *generation* la génération · *period* la période | *Former* se place avant le nom : *my former boss* |
-| V77 | 24 | **Une aventure** | *adventure* l’aventure · *hide* se cacher · *escape* s’échapper · *appear* apparaître · *disappear* disparaître · *rescue* sauver · *realise* se rendre compte · *notice* remarquer | Verbes à part : *hide, hid, hidden* |
-| V78 | 24 | **Petits repères** | *at first* au début · *afterwards* ensuite · *meanwhile* pendant ce temps · *at least* au moins · *in the end* finalement · *anyway* de toute façon · *by mistake* par erreur · *on purpose* exprès | *Eventually* veut aussi dire « finalement » : vu avec la règle des faux amis |
-| V79 | 25 | **Ses habitudes** | *habit* l’habitude · *active* actif · *energy* l’énergie · *diet* l’alimentation · *get fit* se remettre en forme · *give up* arrêter (une habitude) · *stressful* stressant · *weak* faible | *Give up smoking*, avec *-ing* |
-| V80 | 25 | **Chez le médecin** | *appointment* le rendez-vous · *patient* le patient · *illness* la maladie · *fever* la fièvre · *injure* blesser · *prescription* l’ordonnance · *pill* la pilule · *recover* se rétablir | *Appointment* : jamais pour un rendez-vous entre amis |
-| V81 | 25 | **Conseiller, essayer** | *advise* conseiller · *recommend* recommander · *persuade* convaincre · *warn* prévenir (d’un danger) · *consider* envisager · *attempt* tenter · *effort* l’effort · *aim* le but | *Advise* avec un *s*, *advice* avec un *c* |
+| V74 | 23 | **Quand ça ne va pas** | *complain* se plaindre · *delay* le retard · *reply* répondre · *refuse* refuser · *reason* la raison · *fault* la faute · *solve* résoudre · *deliver* livrer | Faux ami : *deliver* n’est pas « délivrer » |
+| V75 | 23 | **Une maison propre** | *tidy* ranger · *housework* le ménage · *messy* en désordre · *dust* la poussière · *iron* repasser · *dishwasher* le lave-vaisselle · *throw away* jeter · *waste* gaspiller | *Housework* ne se compte pas ; le *r* de *iron* ne s’entend pas au Royaume-Uni |
+| V76 | 24 | **Autrefois** | *memory* le souvenir · *nowadays* de nos jours · *former* ancien (d’avant) · *at first* au début · *traditional* traditionnel · *old-fashioned* démodé · *generation* la génération · *period* la période | *Former* se place avant le nom : *my former boss* |
+| V77 | 24 | **Une aventure** | *adventure* l’aventure · *hide* se cacher · *escape* s’échapper · *appear* apparaître · *disappear* disparaître · *rescue* sauver · *realise* comprendre (soudain) · *notice* remarquer | Verbes à part : *hide, hid, hidden* |
+| V78 | 24 | **Petits repères** | *previous* précédent · *afterwards* ensuite · *meanwhile* pendant ce temps · *at least* au moins · *in the end* finalement · *anyway* de toute façon · *by mistake* par erreur · *on purpose* exprès | *Eventually* veut aussi dire « finalement » : vu avec la règle des faux amis |
+| V79 | 25 | **Ses habitudes** | *habit* l’habitude · *active* actif · *energy* l’énergie · *diet* l’alimentation · *get fit* se remettre en forme · *recommend* recommander · *stressful* stressant · *weak* faible | |
+| V80 | 25 | **Chez le médecin** | *appointment* le rendez-vous · *patient* le patient · *illness* la maladie · *fever* la fièvre · *injure* blesser · *prescription* l’ordonnance · *pill* le cachet · *recover* se rétablir | *Appointment* : jamais pour un rendez-vous entre amis |
+| V81 | 25 | **Conseiller, essayer** | *advise* conseiller · *give up* arrêter (une habitude) · *persuade* convaincre · *warn* prévenir (d’un danger) · *consider* envisager · *attempt* tenter · *effort* l’effort · *aim* l’objectif | *Advise* avec un *s*, *advice* avec un *c*. *Give up smoking*, avec *-ing* |
 | V82 | 26 | **Au cinéma** | *character* le personnage · *plot* l’intrigue · *scene* la scène · *director* le réalisateur · *audience* le public · *review* la critique · *comedy* la comédie · *documentary* le documentaire | Faux amis : *character*, *audience* |
 | V83 | 26 | **Donner son avis** | *brilliant* génial · *terrible* horrible · *enjoyable* agréable · *disappointing* décevant · *confusing* déroutant · *clear* clair · *typical* typique · *ordinary* ordinaire | Faux ami : *terrible* est toujours négatif |
 | V84 | 26 | **Nuancer** | *completely* complètement · *extremely* extrêmement · *rather* plutôt · *slightly* légèrement · *nearly* presque · *mainly* principalement · *rarely* rarement · *obviously* évidemment | *Nearly* et *almost* (V5) veulent dire la même chose |
@@ -309,7 +309,7 @@ Comparaison avec la [liste de l’examen B1 Preliminary](https://www.cambridgeen
 Trois épisodes à la fois : règles, première série de mots et scènes ensemble, avec relecture par une IA et essai à chaque lot.
 
 - [x] **7a.** Épisodes 20 à 22 : 15 règles, 9 listes, 15 scènes, soit 39 leçons (P101). Relues par une IA, par aucune personne.
-- [ ] **7b.** Épisodes 23 à 25 : 13 règles, 9 listes, 15 scènes, soit 37 leçons.
+- [x] **7b.** Épisodes 23 à 25 : 13 règles, 9 listes, 15 scènes, soit 37 leçons (P102). Relues par une IA, par aucune personne.
 - [ ] **7c.** Épisodes 26 à 28 : 14 règles, 9 listes, 15 scènes, soit 38 leçons.
 - [ ] **7d.** Deuxième série de mots : 27 leçons.
 

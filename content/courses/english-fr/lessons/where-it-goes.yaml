@@ -1,0 +1,66 @@
+schema: 1
+id: where-it-goes
+title: "Un petit mot qui se déplace"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: it-in-the-middle
+    type: explanation
+    text: "Write down, « noter », throw away, « jeter », give back, « rendre ». Avec un nom, deux places : write down the number, ou write the number down. Avec it ou them, une seule : write it down."
+    examples:
+      - text: "I’ll give it back tomorrow."
+        translation: "Je le rendrai demain."
+      - text: "Don’t throw them away!"
+        translation: "Ne les jetez pas !"
+
+  - id: broken-umbrella
+    type: gap-choice
+    before: "This umbrella is broken."
+    after: "."
+    translation: "Ce parapluie est cassé. Jetez-le."
+    options:
+      - text: "Throw away it"
+        feedback: "It se glisse au milieu : throw it away."
+      - text: "Throw it away"
+        correct: true
+        feedback: "It, entre les deux."
+      - text: "Throw it"
+        feedback: "Throw it, c’est lancer quelque chose. Il manque away : throw it away."
+
+  - id: never-in-the-middle
+    type: explanation
+    text: "D’autres ne se séparent jamais : look for, « chercher », deal with, « s’occuper de », wait for, « attendre »."
+    examples:
+      - text: "I’m waiting for them."
+        translation: "Je les attends."
+
+  - id: keys-again
+    type: gap-choice
+    before: "I can’t find my keys. Can you help me"
+    after: "?"
+    translation: "Je ne trouve pas mes clés. Pouvez-vous m’aider à les chercher ?"
+    options:
+      - text: "look them for"
+        feedback: "Look for ne se sépare pas : look for them."
+      - text: "look them"
+        feedback: "Il manque for : look for them."
+      - text: "look for them"
+        correct: true
+        feedback: "Look for reste entier, them vient après."
+
+  - id: say-it
+    type: speaking
+    context: "Au téléphone, vous donnez votre numéro."
+    text: "Can you write it down, please?"
+    translation: "Pouvez-vous le noter, s’il vous plaît ?"
+    tip: "Le w de write ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami vous prête un livre. Il est un peu inquiet."
+    text: "I’ll give it back tomorrow."
+    translation: "Je le rendrai demain."
+    tip: "Give it back s’enchaîne, comme un seul mot."

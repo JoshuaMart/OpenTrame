@@ -1,0 +1,77 @@
+schema: 1
+id: fix-and-replace
+title: "Ce qui ne marche plus"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: broken-things
+    type: words
+    text: "De quoi expliquer une panne, et demander de l’aide."
+    words:
+      - text: "fix"
+        translation: "réparer"
+        note: "Plus familier que repair."
+      - text: "replace"
+        translation: "remplacer"
+        note: "Remplacer par : replace with."
+      - text: "damage"
+        translation: "abîmer"
+        note: "Casser tout à fait, c’est break."
+      - text: "pipe"
+        translation: "le tuyau"
+      - text: "plug"
+        translation: "la prise"
+        note: "Celle du bout du fil. Celle du mur : socket au Royaume-Uni, outlet aux États-Unis."
+      - text: "switch"
+        translation: "l’interrupteur"
+        note: "Pour la lumière ou une machine."
+      - text: "lock"
+        translation: "fermer à clé"
+        note: "Se dit aussi de la serrure."
+      - text: "hole"
+        translation: "le trou"
+
+  - id: bike-wont-move
+    type: gap-choice
+    before: "Can you"
+    after: "my bike?"
+    translation: "Pouvez-vous réparer mon vélo ?"
+    options:
+      - text: "damage"
+        feedback: "Damage, c’est abîmer. Réparer : fix."
+      - text: "fix"
+        correct: true
+        feedback: "Comme repair, en plus familier."
+      - text: "lock"
+        feedback: "Lock, c’est fermer à clé. Réparer : fix."
+
+  - id: hole-in-the-sock
+    type: gap-choice
+    before: "There’s a"
+    after: "in my sock."
+    translation: "Il y a un trou dans ma chaussette."
+    options:
+      - text: "hall"
+        feedback: "Hall, c’est l’entrée. Le trou : hole."
+      - text: "pipe"
+        feedback: "Pipe, c’est le tuyau. Le trou : hole."
+      - text: "hole"
+        correct: true
+        feedback: "Hole, avec un o et un e."
+
+  - id: say-it
+    type: speaking
+    context: "Vous partez. Une collègue reste encore un peu au bureau."
+    text: "Don’t forget to lock the door."
+    translation: "N’oubliez pas de fermer la porte à clé."
+    tip: "Forget to s’enchaîne : un seul t s’entend."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre télévision ne marche plus. Demandez à un ami, avec le mot le plus familier."
+    text: "Can you fix it?"
+    translation: "Pouvez-vous la réparer ?"
+    tip: "Fix it s’enchaîne, comme un seul mot."

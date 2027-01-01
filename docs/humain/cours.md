@@ -68,6 +68,9 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, parler de son parcours | Emploi, réussite, entreprise, *I worked* ou *I have worked*, *have been + -ing*, *good at*, *without asking*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 12 | 31 |
 | **Anglais**, organiser un voyage | Départ, transports, choix, *do you know where…?*, *must*, *might*, *going to* ou *will*, *much better*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 13 | 34 |
 | **Anglais**, faire connaissance | Relations, caractère, conversation, *so do I*, *isn’t it?*, *who called?*, *myself*, *each other*, *both / neither*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 14 | 35 |
+| **Anglais**, signaler un problème | Pannes, plaintes, ménage, *it was built*, *so / such*, *it must be*, *throw it away*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 12 | 31 |
+| **Anglais**, raconter un souvenir | Autrefois, aventure, petits repères, *used to*, *could / was able to*, *had + participe passé*, *for / during / while*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 12 | 31 |
+| **Anglais**, sa santé et ses habitudes | Habitudes, médecin, conseils, *to* ou *-ing*, *a few / a little*, *make / let*, *as … as*, *I want you to*, puis une lecture, une écoute, deux dialogues et quatre phrases à voix haute | 13 | 33 |
 | **Anglais**, plus de vocabulaire | 499 mots de plus, répartis dans 17 épisodes, avec une ou deux lectures par épisode | 63 | 223 |
 | **Anglais**, la prononciation | Le *h*, le *th*, *ship* ou *sheep*, le *-s* final, les lettres muettes, les petits mots avalés, la syllabe forte, le *-ed* | 8 | 53 |
 | **Anglais**, les deux présents | *I work* ou *I’m working* | 1 | 4 |
@@ -78,9 +81,9 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Échecs**, ouverture avec les Blancs | Système de Londres : mise en place, fou f4 et cavalier e5, attaque du roi, réponses des Noirs, pièges | 12 | 33 |
 | **Échecs**, ouverture avec les Noirs | Pirc et est-indienne : même mise en place, attaquer le centre, plans, attaques des Blancs, pièges | 14 | 33 |
 
-Ces nombres ne comptent pas les deux phrases à dire qui terminent chaque leçon d’anglais sur une règle ou des mots : 354 en tout.
+Ces nombres ne comptent pas les deux phrases à dire qui terminent chaque leçon d’anglais sur une règle ou des mots : 398 en tout.
 
-**Pour les révisions**, l’anglais a aussi 328 phrases d’entraînement : quatre pour chacune des 74 règles de grammaire, et quatre pour huit listes de mots. Elles arrivent les jours suivants, une fois la règle apprise. Elles n’allongent pas le parcours.
+**Pour les révisions**, l’anglais a aussi 380 phrases d’entraînement : quatre pour chacune des 87 règles de grammaire, et quatre pour huit listes de mots. Elles arrivent les jours suivants, une fois la règle apprise. Elles n’allongent pas le parcours.
 
 ## Vérifier un cours
 

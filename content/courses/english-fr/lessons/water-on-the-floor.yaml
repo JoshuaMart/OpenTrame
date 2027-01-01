@@ -1,0 +1,88 @@
+schema: 1
+id: water-on-the-floor
+title: "Lire l’affiche de l’immeuble"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: who-pays-who-calls
+    type: explanation
+    text: "Dans un immeuble, the owner est la personne à qui appartient le logement, et plumber, le plombier. Le b de plumber ne s’entend pas."
+    examples:
+      - text: "The plumber is coming tomorrow."
+        translation: "Le plombier vient demain."
+
+  - id: notice-in-the-hall
+    type: reading
+    context: "Dimanche soir. De l’eau tombe du plafond de votre salon, goutte après goutte. Vous courez lire l’affiche de l’entrée."
+    form: sign
+    title:
+      text: "A PROBLEM IN YOUR FLAT?"
+      translation: "UN PROBLÈME CHEZ VOUS ?"
+    lines:
+      - text: "The heating is checked every October."
+        translation: "Le chauffage est vérifié tous les ans en octobre."
+      - text: "Old switches and locks are replaced for free."
+        translation: "Les vieux interrupteurs et les vieilles serrures sont remplacés gratuitement."
+      - text: "If you damage something, you have to pay for it."
+        translation: "Si vous abîmez quelque chose, c’est à vous de payer."
+      - text: "Water? Call the plumber first, then the owner."
+        translation: "De l’eau ? Appelez d’abord le plombier, puis le propriétaire."
+    questions:
+      - question: "Qui faut-il appeler en premier, ce soir ?"
+        line: 4
+        options:
+          - text: "Le propriétaire"
+            feedback: "Il est bien sur l’affiche, mais après quelqu’un d’autre. Cherchez first."
+          - text: "Le plombier"
+            correct: true
+            feedback: "Call the plumber first."
+          - text: "Le voisin du dessus"
+            feedback: "L’affiche ne parle pas des voisins. Cherchez first."
+      - question: "Vous cassez un interrupteur avec votre échelle. Qui paie ?"
+        line: 3
+        options:
+          - text: "Vous"
+            correct: true
+            feedback: "If you damage something, you have to pay for it."
+          - text: "La personne à qui appartient le logement"
+            feedback: "Ce serait le cas pour un vieil interrupteur. Cherchez damage."
+          - text: "Personne, c’est gratuit"
+            feedback: "For free parle de ce qui est vieux, pas de ce que vous cassez. Cherchez damage."
+
+  - id: grace-is-away
+    type: reading
+    context: "Le plombier ne répond pas : vous laissez un message. Puis vous écrivez à Grace, qui habite juste au-dessus."
+    form: message
+    from: "Grace"
+    lines:
+      - text: "Water in your living room? That’s so strange!"
+        translation: "De l’eau dans votre salon ? C’est si bizarre !"
+      - text: "I’m in Bristol until Friday, so it can’t be my shower."
+        translation: "Je suis à Bristol jusqu’à vendredi, donc ça ne peut pas être ma douche."
+      - text: "I turned everything off before leaving."
+        translation: "J’ai tout éteint avant de partir."
+      - text: "You still have my key. Please go and have a look!"
+        translation: "Vous avez toujours ma clé. Allez voir, s’il vous plaît !"
+    questions:
+      - question: "Pourquoi n’est-ce pas la douche de Grace ?"
+        line: 2
+        options:
+          - text: "Elle est cassée"
+            feedback: "Grace ne dit pas que sa douche est cassée. Cherchez shower."
+          - text: "Elle vient d’être remplacée"
+            feedback: "Grace ne parle pas de travaux. Cherchez shower."
+          - text: "Grace n’est pas chez elle"
+            correct: true
+            feedback: "I’m in Bristol until Friday."
+      - question: "Que vous demande-t-elle ?"
+        line: 4
+        options:
+          - text: "D’éteindre la lumière"
+            feedback: "Elle a déjà tout éteint. Cherchez please."
+          - text: "D’entrer chez elle"
+            correct: true
+            feedback: "You still have my key. Please go and have a look!"
+          - text: "De lui rendre sa clé"
+            feedback: "La clé est dans le message, mais pour autre chose. Cherchez please."

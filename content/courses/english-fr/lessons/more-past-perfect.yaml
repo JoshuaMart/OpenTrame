@@ -1,0 +1,63 @@
+schema: 1
+id: more-past-perfect
+title: "Avant ce moment-là"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: waiting-outside
+    type: gap-choice
+    before: "She waited outside because she"
+    after: "her keys."
+    translation: "Elle a attendu dehors parce qu’elle avait perdu ses clés."
+    options:
+      - text: "had lost"
+        correct: true
+        feedback: "Elle a d’abord perdu ses clés, puis attendu : had."
+      - text: "has lost"
+        feedback: "Has relie à aujourd’hui. Avant un moment passé : had lost."
+      - text: "had lose"
+        feedback: "Après had, le participe passé de lose : lost."
+
+  - id: tired-workers
+    type: gap-choice
+    before: "They were tired. They"
+    after: "all day."
+    translation: "Ils étaient fatigués. Ils avaient travaillé toute la journée."
+    options:
+      - text: "have worked"
+        feedback: "Have relie à aujourd’hui. Ici, le récit est au passé : had worked."
+      - text: "had working"
+        feedback: "Après had, le participe passé : worked."
+      - text: "had worked"
+        correct: true
+        feedback: "Le travail d’abord, la fatigue ensuite : had."
+
+  - id: strangers-at-the-party
+    type: gap-choice
+    before: ""
+    after: "him before the party?"
+    translation: "L’aviez-vous rencontré avant la fête ?"
+    options:
+      - text: "Did you had met"
+        feedback: "Dans la question, had passe devant, sans did : had you met."
+      - text: "Had you met"
+        correct: true
+        feedback: "Had, la personne, puis le participe passé."
+      - text: "Had you meet"
+        feedback: "Après had you, le participe passé de meet : met."
+
+  - id: open-door
+    type: gap-choice
+    before: "When I got home, somebody"
+    after: "the door open."
+    translation: "À mon retour, quelqu’un avait laissé la porte ouverte."
+    options:
+      - text: "had left"
+        correct: true
+        feedback: "La porte d’abord, votre retour ensuite : had."
+      - text: "has left"
+        feedback: "Has relie à aujourd’hui. Avant votre retour : had left."
+      - text: "had leave"
+        feedback: "Après had, le participe passé de leave : left."

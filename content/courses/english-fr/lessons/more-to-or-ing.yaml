@@ -1,0 +1,63 @@
+schema: 1
+id: more-to-or-ing
+title: "To ou -ing après un verbe"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: help-with-the-bags
+    type: gap-choice
+    before: "He promised"
+    after: "us tomorrow."
+    translation: "Il a promis de nous aider demain."
+    options:
+      - text: "helping"
+        feedback: "Promise regarde vers l’avenir : to help."
+      - text: "help"
+        feedback: "Il manque to après promise : to help."
+      - text: "to help"
+        correct: true
+        feedback: "Promise, puis to."
+
+  - id: book-almost-over
+    type: gap-choice
+    before: "Have you finished"
+    after: "that book?"
+    translation: "Avez-vous fini de lire ce livre ?"
+    options:
+      - text: "to read"
+        feedback: "Après finish, pas de to, mais -ing : finished reading."
+      - text: "reading"
+        correct: true
+        feedback: "Finish, puis -ing."
+      - text: "read"
+        feedback: "Après finish, le verbe prend -ing : reading."
+
+  - id: window-seat
+    type: gap-choice
+    before: "Do you mind"
+    after: "here?"
+    translation: "Cela vous dérange d’attendre ici ?"
+    options:
+      - text: "waiting"
+        correct: true
+        feedback: "Mind, puis -ing."
+      - text: "to wait"
+        feedback: "Après mind, pas de to, mais -ing : waiting."
+      - text: "wait"
+        feedback: "Après mind, le verbe prend -ing : waiting."
+
+  - id: driving-lessons
+    type: gap-choice
+    before: "My mother is learning"
+    after: "."
+    translation: "Ma mère apprend à conduire."
+    options:
+      - text: "driving"
+        feedback: "On peut dire learn about driving, pour la théorie. Apprendre à faire : learn to drive."
+      - text: "drive"
+        feedback: "Il manque to après learn : to drive."
+      - text: "to drive"
+        correct: true
+        feedback: "Learn, puis to."

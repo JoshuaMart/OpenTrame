@@ -1018,19 +1018,21 @@ skills:
     lessons: [been-working]
     practice: [more-present-perfect-continuous]
   - id: past-perfect
-    title: Had + participe passé
+    title: Avant ce moment-là
     theme: past
     level: B1
     requires: [present-perfect]
     cefrj: [67]
-    lessons: []
+    lessons: [before-that-moment]
+    practice: [more-past-perfect]
   - id: used-to
-    title: Used to
+    title: C’était comme ça, avant
     theme: past
     level: B1
     requires: [past-simple]
     cefrj: [140]
-    lessons: []
+    lessons: [how-things-were]
+    practice: [more-used-to]
   - id: going-to-or-will
     title: Be going to ou will
     theme: future
@@ -1051,7 +1053,8 @@ skills:
     level: B1
     requires: [can, past-simple]
     cefrj: [121, 124]
-    lessons: []
+    lessons: [could-or-managed]
+    practice: [more-could-past]
   - id: must
     title: Must et mustn’t
     theme: modals
@@ -1069,11 +1072,12 @@ skills:
     lessons: [might-and-may]
     practice: [more-might-may]
   - id: present-deduction
-    title: Must be et can’t be
+    title: Sûrement, ou impossible
     theme: modals
     level: B1
     requires: [must, might-may]
-    lessons: []
+    lessons: [it-must-be]
+    practice: [more-present-deduction]
   - id: subject-questions
     title: Qui fait l’action ?
     theme: questions
@@ -1112,7 +1116,8 @@ skills:
     level: B1
     requires: [much-many]
     cefrj: [19, 20]
-    lessons: []
+    lessons: [few-or-a-few]
+    practice: [more-few-little]
   - id: reflexive-pronouns
     title: Moi-même, tout seul
     theme: pronouns
@@ -1174,14 +1179,16 @@ skills:
     level: B1
     requires: [degree-adverbs]
     cefrj: [45, 46]
-    lessons: []
+    lessons: [such-a-mess]
+    practice: [more-so-such]
   - id: as-as
-    title: As … as
+    title: Aussi grand, pas aussi grand
     theme: comparison
     level: B1
     requires: [comparatives]
     cefrj: [37]
-    lessons: []
+    lessons: [just-as-good]
+    practice: [more-as-as]
   - id: as-or-like
     title: As ou like
     theme: comparison
@@ -1201,7 +1208,8 @@ skills:
     theme: prepositions
     level: B1
     requires: [time-prepositions, past-continuous]
-    lessons: []
+    lessons: [during-or-while]
+    practice: [more-for-during-while]
   - id: dependent-prepositions
     title: Le petit mot après un adjectif ou un verbe
     theme: prepositions
@@ -1215,7 +1223,8 @@ skills:
     level: B1
     requires: [like-ing, want-to]
     cefrj: [101, 112]
-    lessons: []
+    lessons: [stop-or-decide]
+    practice: [more-to-or-ing]
   - id: preposition-ing
     title: Un verbe après un petit mot
     theme: patterns
@@ -1230,21 +1239,24 @@ skills:
     level: B1
     requires: [want-to, object-pronouns]
     cefrj: [103, 209]
-    lessons: []
+    lessons: [asked-me-to]
+    practice: [more-want-someone-to]
   - id: make-let
     title: Make et let
     theme: patterns
     level: B1
     requires: [object-pronouns]
     cefrj: [206]
-    lessons: []
+    lessons: [make-or-let]
+    practice: [more-make-let]
   - id: particle-position
-    title: Turn it off, où placer la particule
+    title: Un petit mot qui se déplace
     theme: patterns
     level: B1
     requires: [phrasal-verbs, object-pronouns]
     cefrj: [56]
-    lessons: []
+    lessons: [where-it-goes]
+    practice: [more-particle-position]
   - id: relative-omitted
     title: Quand supprimer who, which, that
     theme: linking
@@ -1301,12 +1313,13 @@ skills:
     cefrj: [215]
     lessons: []
   - id: simple-passive
-    title: Passif au présent et au prétérit
+    title: Sans dire qui l’a fait
     theme: passive
     level: B1
     requires: [was-were, irregular-verbs]
     cefrj: [73, 76]
-    lessons: []
+    lessons: [it-was-built]
+    practice: [more-simple-passive]
   - id: words-job-hunting
     title: Chercher un emploi
     theme: words
@@ -1370,6 +1383,69 @@ skills:
     level: B1
     requires: [words-relationships, so-do-i, tag-questions, words-character, subject-questions, reflexive-pronouns, each-other, words-talking, both-either-neither]
     lessons: [note-in-the-hall, grace-wants-to-know, boxes-on-the-stairs, dinner-for-three, neighbours-aloud]
+  - id: words-broken
+    title: Ce qui ne marche plus
+    theme: words
+    level: B1
+    lessons: [fix-and-replace]
+  - id: words-complaining
+    title: Quand ça ne va pas
+    theme: words
+    level: B1
+    lessons: [complain-and-solve]
+  - id: words-housework
+    title: Une maison propre
+    theme: words
+    level: B1
+    lessons: [dust-and-iron]
+  - id: report-a-problem
+    title: Signaler un problème, réclamer
+    theme: situations
+    level: B1
+    requires: [words-broken, simple-passive, so-such, words-complaining, present-deduction, words-housework, particle-position]
+    lessons: [water-on-the-floor, the-plumber-calls, call-the-landlady, nobody-came, complain-aloud]
+  - id: words-old-days
+    title: Autrefois
+    theme: words
+    level: B1
+    lessons: [memories]
+  - id: words-adventure
+    title: Une aventure
+    theme: words
+    level: B1
+    lessons: [hide-and-escape]
+  - id: words-signposts
+    title: Petits repères
+    theme: words
+    level: B1
+    lessons: [at-least-and-anyway]
+  - id: share-a-memory
+    title: Raconter un souvenir
+    theme: situations
+    level: B1
+    requires: [words-old-days, used-to, could-past, words-adventure, past-perfect, words-signposts, for-during-while]
+    lessons: [behind-the-cupboard, rose-remembers, tea-with-rose, tell-emma, memories-aloud]
+  - id: words-habits
+    title: Ses habitudes
+    theme: words
+    level: B1
+    lessons: [habits-and-energy]
+  - id: words-doctor
+    title: Chez le médecin
+    theme: words
+    level: B1
+    lessons: [fever-and-pills]
+  - id: words-advising
+    title: Conseiller, essayer
+    theme: words
+    level: B1
+    lessons: [advise-and-warn]
+  - id: health-and-habits
+    title: Parler de sa santé et de ses habitudes
+    theme: situations
+    level: B1
+    requires: [words-habits, to-or-ing, few-little, words-doctor, make-let, as-as, words-advising, want-someone-to]
+    lessons: [liam-signs-you-up, the-coachs-advice, see-the-doctor, slow-liam-down, healthy-aloud]
 
   # B2
   - id: past-perfect-continuous

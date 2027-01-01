@@ -1,0 +1,59 @@
+schema: 1
+id: could-or-managed
+title: "Savoir faire, ou réussir une fois"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: talent-or-one-time
+    type: explanation
+    text: "Could dit ce que quelqu’un savait ou pouvait faire en général : I could read at four. Pour une seule fois, quand on a réussi, c’est was able to ou managed to : I was able to open the door. À la négation, couldn’t va dans les deux cas."
+    examples:
+      - text: "She could swim very well."
+        translation: "Elle savait très bien nager."
+      - text: "In the end, he was able to call us."
+        translation: "Finalement, il a pu nous appeler."
+
+  - id: young-pianist
+    type: gap-choice
+    before: "My sister"
+    after: "the piano when she was five."
+    translation: "Ma sœur savait jouer du piano à cinq ans."
+    options:
+      - text: "can play"
+        feedback: "Can est au présent. À cinq ans, c’est passé : could play."
+      - text: "could to play"
+        feedback: "Could se passe de to : could play."
+      - text: "could play"
+        correct: true
+        feedback: "Un talent, dans le passé : could."
+
+  - id: last-taxi
+    type: gap-choice
+    before: "There were no more buses, but we"
+    after: "a taxi."
+    translation: "Il n’y avait plus de bus, mais nous avons pu trouver un taxi."
+    options:
+      - text: "could find"
+        feedback: "Could dit ce que l’on savait faire en général. Pour une fois précise, réussie : were able to find."
+      - text: "were able to find"
+        correct: true
+        feedback: "Une seule fois, et cela a marché : were able to."
+      - text: "were able find"
+        feedback: "Able garde son to : were able to find."
+
+  - id: say-it
+    type: speaking
+    context: "Vous avez très mauvaise mine. On vous demande pourquoi."
+    text: "I couldn’t sleep last night."
+    translation: "Je n’ai pas pu dormir la nuit dernière."
+    tip: "Le l de couldn’t ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande à quel âge vous avez appris à lire."
+    text: "I could read when I was five."
+    translation: "Je savais lire quand j’avais cinq ans."
+    tip: "Could se dit vite, et la voix appuie sur read."

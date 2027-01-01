@@ -1,0 +1,59 @@
+schema: 1
+id: during-or-while
+title: "« Pendant », en trois mots"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: three-ways
+    type: explanation
+    text: "Le français dit « pendant » dans les trois cas. For dit combien de temps : for an hour. During dit à quel moment, devant un nom : during the film. While est suivi d’une phrase, avec un verbe : while I was sleeping."
+    examples:
+      - text: "We talked for two hours."
+        translation: "Nous avons parlé pendant deux heures."
+      - text: "He called while I was cooking."
+        translation: "Il a appelé pendant que je cuisinais."
+
+  - id: boring-film
+    type: gap-choice
+    before: "He fell asleep"
+    after: "the film."
+    translation: "Il s’est endormi pendant le film."
+    options:
+      - text: "while"
+        feedback: "While attend une phrase, avec un verbe. Devant the film, un nom : during."
+      - text: "for"
+        feedback: "For attend une durée, comme two hours. Devant the film : during."
+      - text: "during"
+        correct: true
+        feedback: "During, devant un nom : à quel moment."
+
+  - id: phone-in-the-shower
+    type: gap-choice
+    before: "The phone rang"
+    after: "I was having a shower."
+    translation: "Le téléphone a sonné pendant que je prenais une douche."
+    options:
+      - text: "during"
+        feedback: "During va devant un nom. Devant I was having, une phrase : while."
+      - text: "while"
+        correct: true
+        feedback: "While, devant une phrase."
+      - text: "for"
+        feedback: "For attend une durée. Devant une phrase : while."
+
+  - id: say-it
+    type: speaking
+    context: "Ce matin, la rue est toute mouillée."
+    text: "It rained during the night."
+    translation: "Il a plu pendant la nuit."
+    tip: "Le -ed de rained se dit d, sans syllabe de plus."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande si la queue était longue, au musée."
+    text: "We waited for an hour."
+    translation: "Nous avons attendu pendant une heure."
+    tip: "Le h de hour ne s’entend pas."

@@ -1,0 +1,63 @@
+schema: 1
+id: more-particle-position
+title: "Un petit mot qui se déplace"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: library-book
+    type: gap-choice
+    before: "It’s not my book. I have to"
+    after: "."
+    translation: "Ce n’est pas mon livre. Je dois le rendre."
+    options:
+      - text: "give back it"
+        feedback: "It se glisse au milieu : give it back."
+      - text: "give it"
+        feedback: "Give it, c’est le donner. Le rendre : give it back."
+      - text: "give it back"
+        correct: true
+        feedback: "It, entre give et back."
+
+  - id: nice-shoes
+    type: gap-choice
+    before: "I like these shoes. Can I"
+    after: "?"
+    translation: "J’aime bien ces chaussures. Puis-je les essayer ?"
+    options:
+      - text: "try them on"
+        correct: true
+        feedback: "Them, entre try et on."
+      - text: "try on them"
+        feedback: "Them se glisse au milieu : try them on."
+      - text: "try it on"
+        feedback: "Shoes est un pluriel : try them on."
+
+  - id: problem-at-work
+    type: gap-choice
+    before: "It’s a big problem. Who can"
+    after: "?"
+    translation: "C’est un gros problème. Qui peut s’en occuper ?"
+    options:
+      - text: "deal it with"
+        feedback: "Deal with ne se sépare pas : deal with it."
+      - text: "deal with it"
+        correct: true
+        feedback: "Deal with reste entier, it vient après."
+      - text: "deal it"
+        feedback: "Il manque with : deal with it."
+
+  - id: form-at-the-desk
+    type: gap-choice
+    before: "Here’s the form. Please"
+    after: "."
+    translation: "Voici le formulaire. Remplissez-le, s’il vous plaît."
+    options:
+      - text: "fill in it"
+        feedback: "It se glisse au milieu : fill it in."
+      - text: "fill it"
+        feedback: "Fill it, c’est remplir un verre. Un formulaire : fill it in."
+      - text: "fill it in"
+        correct: true
+        feedback: "It, entre fill et in."

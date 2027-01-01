@@ -1,0 +1,63 @@
+schema: 1
+id: more-so-such
+title: "So et such"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: new-neighbours
+    type: gap-choice
+    before: "They’re"
+    after: "kind people."
+    translation: "Ce sont des gens si gentils."
+    options:
+      - text: "so"
+        feedback: "Il y a un nom, people : such kind people."
+      - text: "such a"
+        feedback: "People est un pluriel, donc pas de a : such kind people."
+      - text: "such"
+        correct: true
+        feedback: "Such, sans a, devant un pluriel."
+
+  - id: concert-tickets
+    type: gap-choice
+    before: "There were"
+    after: "people at the concert!"
+    translation: "Il y avait tant de monde au concert !"
+    options:
+      - text: "such many"
+        feedback: "Avec many, c’est so : so many people."
+      - text: "so many"
+        correct: true
+        feedback: "So many, pour ce que l’on compte."
+      - text: "so much"
+        feedback: "Much va avec ce qui ne se compte pas. People est un pluriel : so many."
+
+  - id: too-hot-to-drink
+    type: gap-choice
+    before: "The tea was"
+    after: "hot that I waited."
+    translation: "Le thé était si chaud que j’ai attendu."
+    options:
+      - text: "so"
+        correct: true
+        feedback: "So, un adjectif, puis that."
+      - text: "such"
+        feedback: "Hot est un adjectif seul, sans nom : so hot that."
+      - text: "very"
+        feedback: "Very ne va pas avec that : so hot that."
+
+  - id: week-at-the-beach
+    type: gap-choice
+    before: "We had"
+    after: "weather!"
+    translation: "Nous avons eu un si beau temps !"
+    options:
+      - text: "such a beautiful"
+        feedback: "Weather ne se compte pas, donc pas de a : such beautiful weather."
+      - text: "so beautiful"
+        feedback: "Il y a un nom, weather : such beautiful weather."
+      - text: "such beautiful"
+        correct: true
+        feedback: "Such, sans a, puisque weather ne se compte pas."

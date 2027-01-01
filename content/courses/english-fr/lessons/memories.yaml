@@ -1,0 +1,75 @@
+schema: 1
+id: memories
+title: "Autrefois"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: the-old-days
+    type: words
+    text: "Pour parler du temps d’avant, et de ce qui a changé."
+    words:
+      - text: "memory"
+        translation: "le souvenir"
+        note: "Se dit aussi de la mémoire."
+      - text: "nowadays"
+        translation: "de nos jours"
+      - text: "former"
+        translation: "ancien (d’avant)"
+        note: "Se place avant le nom : my former school."
+      - text: "at first"
+        translation: "au début"
+        note: "Pour une chose qui a changé ensuite : at first, I was shy."
+      - text: "traditional"
+        translation: "traditionnel"
+      - text: "old-fashioned"
+        translation: "démodé"
+        note: "Pour des vêtements, une idée ou une personne."
+      - text: "generation"
+        translation: "la génération"
+      - text: "period"
+        translation: "la période"
+
+  - id: hat-from-the-attic
+    type: gap-choice
+    before: "This hat is a bit"
+    after: "."
+    translation: "Ce chapeau est un peu démodé."
+    options:
+      - text: "old-fashion"
+        feedback: "Il manque -ed : old-fashioned."
+      - text: "former"
+        feedback: "Former se place avant un nom, et veut dire « d’avant ». Démodé : old-fashioned."
+      - text: "old-fashioned"
+        correct: true
+        feedback: "Old, puis fashioned, avec un trait d’union."
+
+  - id: boss-from-before
+    type: gap-choice
+    before: "My"
+    after: "boss lives in Spain now."
+    translation: "Mon ancien chef vit maintenant en Espagne."
+    options:
+      - text: "former"
+        correct: true
+        feedback: "Former, avant le nom : ce qu’il était avant."
+      - text: "ancient"
+        feedback: "Faux ami : ancient, c’est « très ancien », comme un temple. L’ancien chef : former."
+      - text: "traditional"
+        feedback: "Traditional, c’est « traditionnel ». L’ancien chef : former."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie vous montre ses photos de vacances."
+    text: "I have good memories of Spain."
+    translation: "J’ai de bons souvenirs de l’Espagne."
+    tip: "La voix appuie sur le début de memories."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande si votre travail vous plaît. Maintenant, oui."
+    text: "At first, it was difficult."
+    translation: "Au début, c’était difficile."
+    tip: "La voix appuie sur le début de difficult."

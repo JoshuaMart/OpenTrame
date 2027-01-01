@@ -1,0 +1,79 @@
+schema: 1
+id: the-plumber-calls
+title: "Écouter les messages du plombier"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: back-to-you
+    type: explanation
+    text: "Sur un répondeur, call me back veut dire « rappelez-moi ». Et it must be annonce une idée presque sûre : It must be a pipe, « c’est sûrement un tuyau »."
+    examples:
+      - text: "Please call me back before six."
+        translation: "Rappelez-moi avant six heures, s’il vous plaît."
+
+  - id: first-message
+    type: listening
+    context: "Lundi midi, votre téléphone affiche trois messages."
+    speaker: "Plombière"
+    text: "Hello, it’s Jo, the plumber. I got your message about the water. I can come on Thursday morning. Please call me back."
+    translation: "Bonjour, c’est Jo, la plombière. J’ai bien eu votre message à propos de l’eau. Je peux venir jeudi matin. Rappelez-moi, s’il vous plaît."
+    question: "Quand Jo peut-elle venir ?"
+    options:
+      - text: "Mardi soir"
+        feedback: "Jo ne parle pas de mardi. Thursday morning : jeudi matin."
+      - text: "Jeudi matin"
+        correct: true
+        feedback: "Thursday morning : jeudi matin."
+      - text: "Samedi matin"
+        feedback: "Le matin est juste, pas le jour. Thursday : jeudi."
+
+  - id: second-message
+    type: listening
+    context: "Le deuxième message est plus court."
+    speaker: "Plombière"
+    text: "It’s me again. Don’t turn the light on in that room. Water and electricity are dangerous together."
+    translation: "C’est encore moi. N’allumez pas la lumière dans cette pièce. L’eau et l’électricité sont dangereuses ensemble."
+    question: "Que ne faut-il pas faire ?"
+    options:
+      - text: "Prendre une douche"
+        feedback: "Jo ne parle pas de douche. Don’t turn the light on : n’allumez pas la lumière."
+      - text: "Entrer chez Grace"
+        feedback: "Jo parle seulement de votre pièce. Don’t turn the light on : n’allumez pas la lumière."
+      - text: "Allumer la lumière"
+        correct: true
+        feedback: "Don’t turn the light on : n’allumez pas la lumière."
+
+  - id: third-message
+    type: listening
+    context: "Et voici le dernier."
+    speaker: "Plombière"
+    text: "It must be a pipe. I need to see the flat above yours. Can you find the key before Thursday?"
+    translation: "C’est sûrement un tuyau. J’ai besoin de voir l’appartement au-dessus du vôtre. Pouvez-vous trouver la clé avant jeudi ?"
+    question: "Que devez-vous faire avant jeudi ?"
+    options:
+      - text: "Trouver une clé"
+        correct: true
+        feedback: "Can you find the key before Thursday : trouver la clé."
+      - text: "Acheter un tuyau"
+        feedback: "Jo parle d’un tuyau, mais ne vous demande pas d’en acheter. Find the key : trouver la clé."
+      - text: "Vider votre salon"
+        feedback: "Jo parle de l’appartement du dessus, pas de votre salon. Find the key : trouver la clé."
+
+  - id: age-of-the-building
+    type: listening
+    context: "Le téléphone sonne. Cette fois, vous décrochez à temps."
+    speaker: "Plombière"
+    text: "Hi, it’s Jo! One question: when was your building built?"
+    translation: "Bonjour, c’est Jo ! Une question : quand votre immeuble a-t-il été construit ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "For a hundred years."
+        feedback: "For dit combien de temps. Jo demande quand, when : « About a hundred years ago. »"
+      - text: "About a hundred years ago."
+        correct: true
+        feedback: "When was it built ? Il y a environ cent ans."
+      - text: "By my grandfather."
+        feedback: "By dit par qui. Jo demande quand, when : « About a hundred years ago. »"

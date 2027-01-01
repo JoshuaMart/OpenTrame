@@ -1,0 +1,77 @@
+schema: 1
+id: habits-and-energy
+title: "Ses habitudes"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: every-day-choices
+    type: words
+    text: "Ce que l’on fait chaque jour, et ce que l’on voudrait changer."
+    words:
+      - text: "habit"
+        translation: "l’habitude"
+        note: "Une mauvaise habitude : a bad habit."
+      - text: "active"
+        translation: "actif"
+      - text: "energy"
+        translation: "l’énergie"
+      - text: "diet"
+        translation: "l’alimentation"
+        note: "Faire un régime : be on a diet."
+      - text: "get fit"
+        translation: "se remettre en forme"
+        note: "En forme : fit."
+      - text: "recommend"
+        translation: "recommander"
+        note: "Recommander à quelqu’un : recommend a book to somebody."
+      - text: "stressful"
+        translation: "stressant"
+        note: "Pour une situation. Pour une personne : stressed."
+      - text: "weak"
+        translation: "faible"
+        note: "Le contraire : strong. Un thé léger : weak tea."
+
+  - id: nails
+    type: gap-choice
+    before: "It’s a bad"
+    after: "."
+    translation: "C’est une mauvaise habitude."
+    options:
+      - text: "habitude"
+        feedback: "Habitude est un mot français. En anglais : habit."
+      - text: "habit"
+        correct: true
+        feedback: "Ce que l’on fait sans y penser."
+      - text: "diet"
+        feedback: "Diet, c’est l’alimentation. L’habitude : habit."
+
+  - id: new-job-too-much
+    type: gap-choice
+    before: "My new job is very"
+    after: "."
+    translation: "Mon nouveau travail est très stressant."
+    options:
+      - text: "stressed"
+        feedback: "Stressed, c’est « stressé », pour une personne. Le travail : stressful."
+      - text: "weak"
+        feedback: "Weak, c’est « faible ». Stressant : stressful."
+      - text: "stressful"
+        correct: true
+        feedback: "Stress, puis -ful : ce qui stresse."
+
+  - id: say-it
+    type: speaking
+    context: "En janvier, on vous demande votre résolution."
+    text: "I want to get fit this year."
+    translation: "Je veux me remettre en forme cette année."
+    tip: "Get fit s’enchaîne, avec deux i courts dans fit this."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Le matin, votre chien court partout."
+    text: "He has a lot of energy."
+    translation: "Il a beaucoup d’énergie."
+    tip: "La voix appuie sur le début de energy."

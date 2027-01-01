@@ -1,0 +1,59 @@
+schema: 1
+id: before-that-moment
+title: "Avant ce moment-là"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: one-step-back
+    type: explanation
+    text: "Vous racontez au passé, et vous reculez encore d’un pas : had, puis le participe passé. When I arrived, she had left, « à mon arrivée, elle était partie ». Avec when I arrived, she left, elle part à votre arrivée. Had ne change jamais : I had, she had, they had."
+    examples:
+      - text: "The shop had already closed."
+        translation: "Le magasin avait déjà fermé."
+      - text: "I’d never eaten snails."
+        translation: "Je n’avais jamais mangé d’escargots."
+
+  - id: late-at-the-cinema
+    type: gap-choice
+    before: "When we arrived, the film"
+    after: "."
+    translation: "Quand nous sommes arrivés, le film avait déjà commencé."
+    options:
+      - text: "has already started"
+        feedback: "Has relie le passé à aujourd’hui. Avant un moment passé : had already started."
+      - text: "had already started"
+        correct: true
+        feedback: "D’abord le film, ensuite votre arrivée : had."
+      - text: "had already start"
+        feedback: "Après had, le participe passé : started."
+
+  - id: empty-stomach
+    type: gap-choice
+    before: "I was hungry because I"
+    after: "lunch."
+    translation: "J’avais faim parce que je n’avais pas déjeuné."
+    options:
+      - text: "haven’t had"
+        feedback: "Haven’t relie à aujourd’hui. Avant un moment passé : hadn’t had."
+      - text: "hadn’t have"
+        feedback: "Après hadn’t, le participe passé de have : hadn’t had."
+      - text: "hadn’t had"
+        correct: true
+        feedback: "Hadn’t, puis had, le participe passé de have."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami vous demande pourquoi vous êtes en retard."
+    text: "The train had already left."
+    translation: "Le train était déjà parti."
+    tip: "Dans already, la voix appuie au milieu."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous racontez vos premières vacances à la plage."
+    text: "I had never seen the sea."
+    translation: "Je n’avais jamais vu la mer."
+    tip: "I had se dit souvent I’d, et le d s’entend à peine."

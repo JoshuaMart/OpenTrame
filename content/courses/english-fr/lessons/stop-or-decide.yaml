@@ -1,0 +1,68 @@
+schema: 1
+id: stop-or-decide
+title: "Un verbe après un verbe"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: two-families
+    type: explanation
+    text: "Certains verbes veulent to après eux : want, decide, hope, promise, learn, need. D’autres veulent -ing : enjoy, finish, avoid, mind, give up. Le sens aide un peu : to regarde vers l’avenir, -ing parle souvent d’une chose que l’on connaît déjà."
+    examples:
+      - text: "I hope to see you soon."
+        translation: "J’espère vous voir bientôt."
+      - text: "I’ve finished cleaning."
+        translation: "J’ai fini de nettoyer."
+
+  - id: more-sleep
+    type: gap-choice
+    before: "I’ve decided"
+    after: "more."
+    translation: "J’ai décidé de dormir plus."
+    options:
+      - text: "sleeping"
+        feedback: "Decide regarde vers l’avenir : to sleep."
+      - text: "to sleep"
+        correct: true
+        feedback: "Decide, puis to."
+      - text: "sleep"
+        feedback: "Il manque to après decide : to sleep."
+
+  - id: stop-changes
+    type: explanation
+    text: "Stop existe avec les deux, mais le sens change. She stopped smoking : elle ne fume plus. She stopped to smoke : elle s’est arrêtée pour fumer."
+    examples:
+      - text: "We stopped talking."
+        translation: "Nous avons arrêté de parler."
+      - text: "We stopped to have a coffee."
+        translation: "Nous nous sommes arrêtés pour prendre un café."
+
+  - id: quiet-at-last
+    type: gap-choice
+    before: "It has stopped"
+    after: "."
+    translation: "Il a arrêté de pleuvoir."
+    options:
+      - text: "to rain"
+        feedback: "Cela voudrait dire « s’arrêter pour pleuvoir ». Arrêter de : stop raining."
+      - text: "rain"
+        feedback: "Après stop, le verbe prend -ing : raining."
+      - text: "raining"
+        correct: true
+        feedback: "Arrêter de faire : stop, puis -ing."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami part vivre à l’étranger."
+    text: "I hope to see you soon."
+    translation: "J’espère vous voir bientôt."
+    tip: "Hope to s’enchaîne : le p s’entend à peine."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre père a gardé ses cigarettes dans un tiroir, mais il n’y touche plus."
+    text: "He has stopped smoking."
+    translation: "Il a arrêté de fumer."
+    tip: "Le -ed de stopped se dit t."

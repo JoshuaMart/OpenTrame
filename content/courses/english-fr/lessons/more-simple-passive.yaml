@@ -1,0 +1,63 @@
+schema: 1
+id: more-simple-passive
+title: "Sans dire qui l’a fait"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: bike-gone
+    type: gap-choice
+    before: "My bike"
+    after: "last night."
+    translation: "On m’a volé mon vélo la nuit dernière."
+    options:
+      - text: "stole"
+        feedback: "Le vélo n’a rien volé, il a été volé : was stolen."
+      - text: "was stolen"
+        correct: true
+        feedback: "Was, puis le participe passé de steal."
+      - text: "was stole"
+        feedback: "Stole est le prétérit. Après was, le participe passé : stolen."
+
+  - id: shoes-from-spain
+    type: gap-choice
+    before: "These shoes"
+    after: "in Spain."
+    translation: "Ces chaussures sont fabriquées en Espagne."
+    options:
+      - text: "make"
+        feedback: "Les chaussures ne fabriquent rien, elles sont fabriquées : are made."
+      - text: "are making"
+        feedback: "Are making voudrait dire qu’elles fabriquent quelque chose : are made."
+      - text: "are made"
+        correct: true
+        feedback: "Are, puis le participe passé de make."
+
+  - id: who-painted-it
+    type: gap-choice
+    before: "This picture was painted"
+    after: "a child."
+    translation: "Ce tableau a été peint par un enfant."
+    options:
+      - text: "by"
+        correct: true
+        feedback: "Pour dire qui a fait l’action : by."
+      - text: "from"
+        feedback: "From dit d’où vient une chose. Pour dire qui l’a faite : by."
+      - text: "of"
+        feedback: "A picture of a child montre un enfant. Pour dire qui l’a peint : by."
+
+  - id: lost-letter
+    type: gap-choice
+    before: "The letters"
+    after: "to the wrong address."
+    translation: "Les lettres ont été envoyées à la mauvaise adresse."
+    options:
+      - text: "was sent"
+        feedback: "Letters est un pluriel : were sent."
+      - text: "were sent"
+        correct: true
+        feedback: "Were, à cause du pluriel, puis sent."
+      - text: "sent"
+        feedback: "Les lettres n’ont rien envoyé, elles ont été envoyées : were sent."

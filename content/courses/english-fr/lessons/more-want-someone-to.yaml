@@ -1,0 +1,63 @@
+schema: 1
+id: more-want-someone-to
+title: "Vouloir ou demander que quelqu’un fasse"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: noisy-evening
+    type: gap-choice
+    before: "Our neighbours want"
+    after: "the music down."
+    translation: "Nos voisins veulent que nous baissions la musique."
+    options:
+      - text: "that we turn"
+        feedback: "C’est du mot à mot. En anglais : want us to turn."
+      - text: "us to turn"
+        correct: true
+        feedback: "Want, us, puis to."
+      - text: "we turn"
+        feedback: "Après want, c’est us, puis to : want us to turn."
+
+  - id: three-days-in-bed
+    type: gap-choice
+    before: "The doctor told"
+    after: "in bed."
+    translation: "Le médecin m’a dit de rester au lit."
+    options:
+      - text: "to me to stay"
+        feedback: "Tell se passe de to devant la personne : told me to stay."
+      - text: "me stay"
+        feedback: "Il manque to devant le verbe : told me to stay."
+      - text: "me to stay"
+        correct: true
+        feedback: "Tell, la personne, puis to."
+
+  - id: hot-in-here
+    type: gap-choice
+    before: "Do you want"
+    after: "the window?"
+    translation: "Voulez-vous que j’ouvre la fenêtre ?"
+    options:
+      - text: "me to open"
+        correct: true
+        feedback: "Want, me, puis to."
+      - text: "I open"
+        feedback: "Après want, c’est me, puis to : me to open."
+      - text: "that I open"
+        feedback: "C’est du mot à mot. En anglais : want me to open."
+
+  - id: sleeping-baby
+    type: gap-choice
+    before: "She asked us"
+    after: "any noise."
+    translation: "Elle nous a demandé de ne pas faire de bruit."
+    options:
+      - text: "to don’t make"
+        feedback: "Après ask, pas de don’t, mais not to : not to make."
+      - text: "not to make"
+        correct: true
+        feedback: "Not, puis to et le verbe."
+      - text: "not make"
+        feedback: "Il manque to : not to make."

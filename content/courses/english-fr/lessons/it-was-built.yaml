@@ -1,0 +1,59 @@
+schema: 1
+id: it-was-built
+title: "Sans dire qui l’a fait"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: the-thing-comes-first
+    type: explanation
+    text: "Le français dit souvent « on a réparé le toit ». L’anglais commence plutôt par le toit : be, puis le participe passé. The roof was repaired. Au présent : breakfast is served at eight, « le petit déjeuner est servi à huit heures ». Pour dire qui, ajoutez by."
+    examples:
+      - text: "This bridge was built in 1900."
+        translation: "Ce pont a été construit en 1900."
+      - text: "It was painted by her father."
+        translation: "Il a été peint par son père."
+
+  - id: year-of-the-house
+    type: gap-choice
+    before: "This house"
+    after: "in 1920."
+    translation: "Cette maison a été construite en 1920."
+    options:
+      - text: "built"
+        feedback: "La maison ne construit rien, elle est construite : was built."
+      - text: "was build"
+        feedback: "Après was, le participe passé de build : built."
+      - text: "was built"
+        correct: true
+        feedback: "Was, puis le participe passé."
+
+  - id: languages-in-a-shop
+    type: gap-choice
+    before: "English"
+    after: "here."
+    translation: "Ici, on parle anglais."
+    options:
+      - text: "is spoken"
+        correct: true
+        feedback: "Is, puis le participe passé de speak."
+      - text: "speaks"
+        feedback: "Une langue ne parle pas, elle est parlée : is spoken."
+      - text: "is speaking"
+        feedback: "Is speaking voudrait dire que la langue parle. Elle est parlée : is spoken."
+
+  - id: say-it
+    type: speaking
+    context: "Vous visitez un vieux château."
+    text: "When was it built?"
+    translation: "Quand a-t-il été construit ?"
+    tip: "Was it s’enchaîne : le s de was se dit z."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Quelqu’un admire votre sac."
+    text: "It was made in Italy."
+    translation: "Il a été fabriqué en Italie."
+    tip: "Made in s’enchaîne : le d glisse vers in."

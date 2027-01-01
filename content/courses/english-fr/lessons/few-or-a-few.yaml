@@ -1,0 +1,59 @@
+schema: 1
+id: few-or-a-few
+title: "Un peu, ou trop peu"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: enough-or-not
+    type: explanation
+    text: "A few et a little disent « un peu », et c’est assez : I know a few people here. Sans a, c’est « trop peu » : few people came, « peu de gens sont venus ». Few va avec ce que l’on compte, little avec le reste. À l’oral, on dit plutôt not many et not much."
+    examples:
+      - text: "I have a few questions."
+        translation: "J’ai quelques questions."
+      - text: "She eats very little meat."
+        translation: "Elle mange très peu de viande."
+
+  - id: still-time-for-a-tea
+    type: gap-choice
+    before: "Don’t run, we have"
+    after: "minutes."
+    translation: "Ne courez pas, nous avons quelques minutes."
+    options:
+      - text: "a little"
+        feedback: "Les minutes se comptent : a few."
+      - text: "few"
+        feedback: "Sans a, few dirait qu’il n’en reste presque pas. Quelques : a few."
+      - text: "a few"
+        correct: true
+        feedback: "A few : quelques, et c’est assez."
+
+  - id: empty-fridge
+    type: gap-choice
+    before: "There’s very"
+    after: "milk. We can’t make a cake."
+    translation: "Il y a très peu de lait. Nous ne pouvons pas faire de gâteau."
+    options:
+      - text: "few"
+        feedback: "Le lait ne se compte pas : little."
+      - text: "little"
+        correct: true
+        feedback: "Little, sans a : pas assez."
+      - text: "a little"
+        feedback: "Very ne va pas devant a little. Très peu : very little."
+
+  - id: say-it
+    type: speaking
+    context: "Une collègue a fini de vous expliquer son projet."
+    text: "I have a few questions."
+    translation: "J’ai quelques questions."
+    tip: "Few se dit « fiou »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "À Rome, on vous demande si vous parlez la langue."
+    text: "I speak a little Italian."
+    translation: "Je parle un peu italien."
+    tip: "Les deux t de little se disent souvent comme un d aux États-Unis."

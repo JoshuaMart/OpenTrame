@@ -1,0 +1,95 @@
+schema: 1
+id: liam-signs-you-up
+title: "Lire le programme d’une course"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sign-up
+    type: explanation
+    text: "S’inscrire, c’est sign up. Et at least donne un minimum : at least two hours, « deux heures au moins »."
+    examples:
+      - text: "I want to sign up for the race."
+        translation: "Je veux m’inscrire à la course."
+
+  - id: run-for-the-park
+    type: reading
+    context: "Un dimanche de mars. Au café, Liam pose une affiche à côté de votre gâteau."
+    form: sign
+    title:
+      text: "RUN FOR THE PARK!"
+      translation: "COUREZ POUR LE PARC !"
+    lines:
+      - text: "Sunday 11 April, ten o’clock, in front of the library"
+        translation: "Dimanche 11 avril, dix heures, devant la bibliothèque"
+      - text: "Five kilometres. You can run, walk or dance."
+        translation: "Cinq kilomètres. Vous pouvez courir, marcher ou danser."
+      - text: "You have to be at least sixteen."
+        translation: "Il faut avoir au moins seize ans."
+      - text: "Few people win, but everybody gets a cake!"
+        translation: "Peu de gens gagnent, mais tout le monde reçoit un gâteau !"
+      - text: "Bring a little water and a few friends."
+        translation: "Apportez un peu d’eau et quelques amis."
+    questions:
+      - question: "Qui ne peut pas participer ?"
+        line: 3
+        options:
+          - text: "Quelqu’un qui marche"
+            feedback: "L’affiche dit qu’il y a plusieurs façons d’avancer. Cherchez at least."
+          - text: "Un enfant de douze ans"
+            correct: true
+            feedback: "You have to be at least sixteen."
+          - text: "Quelqu’un qui a soixante ans"
+            feedback: "L’affiche donne un âge minimum, pas maximum. Cherchez at least."
+      - question: "Qui repart avec un gâteau ?"
+        line: 4
+        options:
+          - text: "Seulement ceux qui gagnent"
+            feedback: "Lisez la phrase jusqu’au bout, après but."
+          - text: "Ceux qui apportent de l’eau"
+            feedback: "L’eau est dans une autre ligne. Cherchez cake."
+          - text: "Tous ceux qui participent"
+            correct: true
+            feedback: "Everybody gets a cake."
+
+  - id: liams-programme
+    type: reading
+    context: "Vous n’avez dit ni oui, ni non. Le soir, Liam vous écrit."
+    form: email
+    from: "Liam"
+    title:
+      text: "You’re in!"
+      translation: "C’est fait !"
+    lines:
+      - text: "I’ve signed us up for the race. Surprise!"
+        translation: "Je nous ai inscrits à la course. Surprise !"
+      - text: "I want us to train together three times a week."
+        translation: "Je veux que nous nous entraînions ensemble trois fois par semaine."
+      - text: "Tomorrow: ten kilometres before breakfast."
+        translation: "Demain : dix kilomètres avant le petit déjeuner."
+      - text: "The running club asks everybody to see a doctor first."
+        translation: "Le club de course demande à tout le monde de voir d’abord un médecin."
+      - text: "I don’t need to. I’m as strong as a horse!"
+        translation: "Moi, pas besoin. Je suis fort comme un cheval !"
+    questions:
+      - question: "Qu’a fait Liam, sans attendre votre réponse ?"
+        line: 1
+        options:
+          - text: "Il vous a inscrits tous les deux"
+            correct: true
+            feedback: "I’ve signed us up for the race."
+          - text: "Il a pris rendez-vous chez le médecin"
+            feedback: "Le médecin est dans le courriel, mais Liam n’a rien réservé. Cherchez surprise."
+          - text: "Il a couru dix kilomètres"
+            feedback: "C’est prévu, mais pas encore fait. Cherchez surprise."
+      - question: "Que demande le club ?"
+        line: 4
+        options:
+          - text: "De courir trois fois par semaine"
+            feedback: "Cela, c’est Liam qui le veut. Cherchez club."
+          - text: "De ne pas manger avant la course"
+            feedback: "Le petit déjeuner est dans le programme de Liam. Cherchez club."
+          - text: "De voir un médecin"
+            correct: true
+            feedback: "The running club asks everybody to see a doctor first."

@@ -1,0 +1,63 @@
+schema: 1
+id: more-present-deduction
+title: "Sûrement, ou impossible"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: where-are-my-keys
+    type: gap-choice
+    before: "My keys"
+    after: "in my other bag."
+    translation: "Mes clés sont sûrement dans mon autre sac."
+    options:
+      - text: "must are"
+        feedback: "Après must, be reste be : must be."
+      - text: "must be"
+        correct: true
+        feedback: "Must, puis be, même avec un pluriel."
+      - text: "can’t be"
+        feedback: "Can’t be dirait que c’est impossible. Ici, c’est presque sûr : must be."
+
+  - id: two-pizzas
+    type: gap-choice
+    before: "He"
+    after: "hungry. He has just eaten two pizzas!"
+    translation: "Il ne peut pas avoir faim. Il vient de manger deux pizzas !"
+    options:
+      - text: "can’t have"
+        feedback: "Le français dit « avoir faim », l’anglais be hungry : can’t be."
+      - text: "must be"
+        feedback: "Must be dirait qu’il a sûrement faim. Ici, c’est impossible : can’t be."
+      - text: "can’t be"
+        correct: true
+        feedback: "Can’t, puis be, puisque l’anglais dit be hungry."
+
+  - id: guests-from-far-away
+    type: gap-choice
+    before: "You"
+    after: "thirsty after that journey."
+    translation: "Vous devez avoir soif après ce voyage."
+    options:
+      - text: "must be"
+        correct: true
+        feedback: "Must, puis be thirsty."
+      - text: "must have"
+        feedback: "Le français dit « avoir soif », l’anglais be thirsty : must be."
+      - text: "must being"
+        feedback: "Après must, le verbe reste simple : must be."
+
+  - id: empty-street
+    type: gap-choice
+    before: "This"
+    after: "the right address. There’s no house here."
+    translation: "Ça ne peut pas être la bonne adresse. Il n’y a pas de maison ici."
+    options:
+      - text: "can’t to be"
+        feedback: "Can’t se passe de to : can’t be."
+      - text: "can’t be"
+        correct: true
+        feedback: "Il n’y a pas de maison : c’est impossible."
+      - text: "must be"
+        feedback: "Must be dirait que c’est sûrement la bonne. Ici, c’est impossible : can’t be."

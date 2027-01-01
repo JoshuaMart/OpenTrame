@@ -1,0 +1,86 @@
+schema: 1
+id: see-the-doctor
+title: "Parler de ses habitudes au médecin"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: how-often
+    type: explanation
+    text: "Le médecin demande souvent How often, « tous les combien ». Répondez par once a week, twice a week, puis three times a week."
+    examples:
+      - text: "How often do you exercise?"
+        translation: "Vous faites de l’exercice tous les combien ?"
+      - text: "I swim twice a week."
+        translation: "Je nage deux fois par semaine."
+
+  - id: swimming-pool
+    type: gap-choice
+    before: "How"
+    after: "do you go to the gym?"
+    translation: "Vous allez à la salle de sport tous les combien ?"
+    options:
+      - text: "often"
+        correct: true
+        feedback: "How often : à quelle fréquence."
+      - text: "many"
+        feedback: "How many attend un nom, comme how many times. Pour la fréquence : how often."
+      - text: "long"
+        feedback: "How long demande une durée. Pour la fréquence : how often."
+
+  - id: before-the-race
+    type: dialogue
+    context: "Jeudi, chez le médecin. Sur son bureau, l’affiche de la course, déjà."
+    lines:
+      - speaker: "Médecin"
+        text: "So, you want to run five kilometres. Do you do any sport now?"
+        translation: "Alors, vous voulez courir cinq kilomètres. Vous faites du sport, en ce moment ?"
+      - prompt: "Dites que vous en faites un peu."
+        options:
+          - text: "I do a few."
+            feedback: "Le sport ne se compte pas ici : a little."
+          - text: "I do little."
+            feedback: "Sans a, little dirait « trop peu ». Un peu : a little."
+          - text: "I do a little."
+            correct: true
+            feedback: "A little : un peu, pour ce qui ne se compte pas."
+      - speaker: "Médecin"
+        text: "Good. And how do you sleep?"
+        translation: "Bien. Et comment dormez-vous ?"
+      - prompt: "Dites que votre travail vous oblige à vous coucher tard."
+        options:
+          - text: "My job makes me to go to bed late."
+            feedback: "Après make et la personne, pas de to : makes me go."
+          - text: "My job makes me go to bed late."
+            correct: true
+            feedback: "Make, la personne, puis le verbe tout simple."
+          - text: "My job lets me go to bed late."
+            feedback: "Let, c’est laisser faire, comme une permission. Ici : makes me go."
+      - speaker: "Médecin"
+        text: "Then start with that. I want you to be in bed before eleven."
+        translation: "Alors commencez par là. Je veux que vous soyez au lit avant onze heures."
+      - prompt: "Demandez-lui si elle veut que vous arrêtiez le café."
+        options:
+          - text: "Do you want me to give up coffee?"
+            correct: true
+            feedback: "Want, me, puis to."
+          - text: "Do you want that I give up coffee?"
+            feedback: "C’est du mot à mot. En anglais : want me to give up."
+          - text: "Do you want I give up coffee?"
+            feedback: "Après want, c’est me, puis to : want me to give up."
+      - speaker: "Médecin"
+        text: "Only in the evening. And don’t run as fast as your friends."
+        translation: "Seulement le soir. Et ne courez pas aussi vite que vos amis."
+      - prompt: "Promettez-lui de courir lentement."
+        options:
+          - text: "I promise running slowly."
+            feedback: "Promise regarde vers l’avenir : to run."
+          - text: "I promise run slowly."
+            feedback: "Il manque to après promise : to run."
+          - text: "I promise to run slowly."
+            correct: true
+            feedback: "Promise, puis to."
+      - speaker: "Médecin"
+        text: "Perfect. There’s a man in the waiting room who ran ten kilometres this morning. He can’t stand up!"
+        translation: "Parfait. Dans la salle d’attente, il y a un homme qui a couru dix kilomètres ce matin. Il ne peut plus se lever !"

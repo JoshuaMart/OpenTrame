@@ -1,0 +1,77 @@
+schema: 1
+id: complain-and-solve
+title: "Quand ça ne va pas"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: not-happy
+    type: words
+    text: "Quand quelque chose ne va pas, et qu’il faut le dire."
+    words:
+      - text: "complain"
+        translation: "se plaindre"
+        note: "Se plaindre de : complain about. La réclamation : a complaint."
+      - text: "delay"
+        translation: "le retard"
+        note: "Un train en retard est delayed."
+      - text: "reply"
+        translation: "répondre"
+        note: "Répondre à : reply to."
+      - text: "refuse"
+        translation: "refuser"
+        note: "Refuser de faire : refuse to."
+      - text: "reason"
+        translation: "la raison"
+      - text: "fault"
+        translation: "la faute"
+        note: "C’est ma faute : it’s my fault."
+      - text: "solve"
+        translation: "résoudre"
+      - text: "deliver"
+        translation: "livrer"
+        note: "Faux ami : délivrer quelqu’un, c’est plutôt set free."
+
+  - id: cold-soup-again
+    type: gap-choice
+    before: "He’s always"
+    after: "about the food."
+    translation: "Il se plaint toujours de la nourriture."
+    options:
+      - text: "explaining"
+        feedback: "Explain, c’est expliquer. Se plaindre : complain."
+      - text: "complaining"
+        correct: true
+        feedback: "Complain about, pour dire de quoi."
+      - text: "complaining him"
+        feedback: "Le français dit « se plaindre », mais complain se passe de him : complaining about."
+
+  - id: broken-cup
+    type: gap-choice
+    before: "I’m sorry, it’s my"
+    after: "."
+    translation: "Pardon, c’est ma faute."
+    options:
+      - text: "fault"
+        correct: true
+        feedback: "Quand on est responsable : it’s my fault."
+      - text: "complaint"
+        feedback: "A complaint, c’est une réclamation. La faute : fault."
+      - text: "reason"
+        feedback: "Reason, c’est la raison. La faute : fault."
+
+  - id: say-it
+    type: speaking
+    context: "Une employée vous rapporte un plat froid pour la deuxième fois."
+    text: "I’d like to complain."
+    translation: "Je voudrais me plaindre."
+    tip: "La voix appuie sur la fin de complain."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un ami s’excuse, mais il n’y est pour rien."
+    text: "It’s not your fault."
+    translation: "Ce n’est pas votre faute."
+    tip: "Le l de fault s’entend, et la voix appuie sur ce mot."

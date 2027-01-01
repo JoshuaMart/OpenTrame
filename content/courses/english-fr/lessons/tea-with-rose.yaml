@@ -1,0 +1,84 @@
+schema: 1
+id: tea-with-rose
+title: "Interroger sur le passé"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: what-was-it-like
+    type: explanation
+    text: "Pour faire parler quelqu’un de ses souvenirs : What was it like? « C’était comment ? » Like n’a rien à voir avec aimer, ici."
+    examples:
+      - text: "What was your school like?"
+        translation: "Votre école, c’était comment ?"
+
+  - id: first-job
+    type: gap-choice
+    before: "What was your first job"
+    after: "?"
+    translation: "Votre premier travail, c’était comment ?"
+    options:
+      - text: "how"
+        feedback: "Le français dit « comment ». Pour une description, l’anglais dit what… like."
+      - text: "like"
+        correct: true
+        feedback: "What was it like : pour une description."
+      - text: "as"
+        feedback: "As ne va pas dans cette question : what was it like."
+
+  - id: the-man-behind-the-dog
+    type: dialogue
+    context: "Le thé est encore chaud. Sur la photo, un jeune homme se tient derrière Rose."
+    lines:
+      - speaker: "Rose"
+        text: "Ah, that’s Arthur. The worst dancer in Manchester!"
+        translation: "Ah, c’est Arthur. Le pire danseur de Manchester !"
+      - prompt: "Demandez-lui s’il habitait dans l’immeuble."
+        options:
+          - text: "Did he use live in the building?"
+            feedback: "Il manque to : did he use to live."
+          - text: "Was he used to live in the building?"
+            feedback: "Pour une habitude passée, la question se fait avec did : did he use to live."
+          - text: "Did he use to live in the building?"
+            correct: true
+            feedback: "Did, la personne, puis use to, sans d."
+      - speaker: "Rose"
+        text: "No, he had only come to buy some bread. But the bakery was closed, because of the fire!"
+        translation: "Non, il était seulement venu acheter du pain. Mais la boulangerie était fermée, à cause de l’incendie !"
+      - prompt: "Demandez-lui si elle l’avait déjà vu avant."
+        options:
+          - text: "Had you seen him before?"
+            correct: true
+            feedback: "Had, la personne, puis le participe passé."
+          - text: "Have you seen him before?"
+            feedback: "Have relie à aujourd’hui. Avant un moment passé : had you seen."
+          - text: "Had you saw him before?"
+            feedback: "Après had you, le participe passé de see : seen."
+      - speaker: "Rose"
+        text: "No, never. I asked him to stay for the party."
+        translation: "Non, jamais. Je lui ai demandé de rester pour la fête."
+      - prompt: "Demandez-lui si elle a dansé avec lui pendant la fête."
+        options:
+          - text: "Did you dance with him while the party?"
+            feedback: "While attend une phrase. Devant the party, un nom : during."
+          - text: "Did you dance with him for the party?"
+            feedback: "For attend une durée. Devant the party : during."
+          - text: "Did you dance with him during the party?"
+            correct: true
+            feedback: "During, devant un nom."
+      - speaker: "Rose"
+        text: "Of course! He stood on my feet all evening."
+        translation: "Bien sûr ! Il m’a marché sur les pieds toute la soirée."
+      - prompt: "Demandez-lui si elle a pu marcher, le lendemain."
+        options:
+          - text: "Were you able walk the next day?"
+            feedback: "Able garde son to : able to walk."
+          - text: "Were you able to walk the next day?"
+            correct: true
+            feedback: "Were you able to, puis le verbe."
+          - text: "Did you able to walk the next day?"
+            feedback: "Able va avec be : were you able to."
+      - speaker: "Rose"
+        text: "Yes, to the park, with him! We got married the next summer. And he never learnt to dance."
+        translation: "Oui, jusqu’au parc, avec lui ! Nous nous sommes mariés l’été suivant. Et il n’a jamais appris à danser."

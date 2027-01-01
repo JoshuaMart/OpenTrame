@@ -1,0 +1,35 @@
+schema: 1
+id: complain-aloud
+title: "Signaler un problème à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: such-a-big-hole
+    type: speaking
+    context: "Vous appelez la personne à qui appartient votre logement."
+    text: "There’s such a big hole in the ceiling!"
+    translation: "Il y a un si grand trou au plafond !"
+    tip: "Le c de ceiling se dit s."
+
+  - id: not-the-neighbour
+    type: speaking
+    context: "Un ami croit que c’est la faute de votre voisine."
+    text: "It can’t be Grace. She’s away."
+    translation: "Ça ne peut pas être Grace. Elle n’est pas là."
+    tip: "La voix appuie sur can’t, puis sur Grace."
+
+  - id: water-off
+    type: speaking
+    context: "L’eau coule toujours."
+    text: "I’ll turn it off now."
+    translation: "Je vais la couper tout de suite."
+    tip: "Turn it off s’enchaîne, et la voix appuie sur off."
+
+  - id: wrong-address
+    type: speaking
+    context: "Votre colis n’est jamais arrivé."
+    text: "It was sent to the wrong address."
+    translation: "Il a été envoyé à la mauvaise adresse."
+    tip: "Le w de wrong ne s’entend pas."

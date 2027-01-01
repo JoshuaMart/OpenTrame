@@ -1,0 +1,79 @@
+schema: 1
+id: rose-remembers
+title: "Écouter des souvenirs"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: listen-for-used-to
+    type: explanation
+    text: "Dans un souvenir, used to passe très vite : « yousstou ». Il annonce une chose qui n’est plus vraie aujourd’hui."
+    examples:
+      - text: "We used to have a dog."
+        translation: "Avant, nous avions un chien."
+
+  - id: above-the-shop
+    type: listening
+    context: "Liam connaît une Rose : la vieille dame de l’appartement un. Elle prend la photo, et met ses lunettes."
+    speaker: "Rose"
+    text: "That’s me! We used to live above the shop, where your flat is now."
+    translation: "C’est moi ! Nous habitions au-dessus du magasin, là où se trouve votre appartement maintenant."
+    question: "Qu’y a-t-il, aujourd’hui, là où Rose habitait ?"
+    options:
+      - text: "Un magasin"
+        feedback: "Le magasin était en dessous. Là où elle habitait, il y a votre appartement : where your flat is now."
+      - text: "L’appartement de Liam"
+        feedback: "Rose dit where your flat is now : c’est votre appartement."
+      - text: "Votre appartement"
+        correct: true
+        feedback: "Where your flat is now : là où se trouve votre appartement."
+
+  - id: up-at-four
+    type: listening
+    context: "Elle regarde ses mains, et elle rit."
+    speaker: "Rose"
+    text: "I used to get up at four every morning to help my father. I hated it!"
+    translation: "Je me levais à quatre heures tous les matins pour aider mon père. Je détestais ça !"
+    question: "Que pensait Rose de ses matins ?"
+    options:
+      - text: "Elle les détestait"
+        correct: true
+        feedback: "I hated it : « je détestais ça »."
+      - text: "Elle les adorait"
+        feedback: "Rose dit I hated it, « je détestais ça »."
+      - text: "Elle les a oubliés"
+        feedback: "Elle s’en souvient très bien, et elle détestait ça : I hated it."
+
+  - id: where-was-the-dog
+    type: listening
+    context: "Son doigt s’arrête sur le chien."
+    speaker: "Rose"
+    text: "After the fire, we couldn’t find Biscuit. He had hidden in the neighbour’s garden."
+    translation: "Après l’incendie, nous ne trouvions plus Biscuit. Il s’était caché dans le jardin du voisin."
+    question: "Où était le chien ?"
+    options:
+      - text: "Sous un lit"
+        feedback: "Rose dit in the neighbour’s garden : dans le jardin du voisin."
+      - text: "Chez le voisin"
+        correct: true
+        feedback: "In the neighbour’s garden : dans le jardin du voisin."
+      - text: "Dans la boulangerie"
+        feedback: "Il s’était caché plus loin : in the neighbour’s garden, dans le jardin du voisin."
+
+  - id: before-manchester
+    type: listening
+    context: "Rose vous sert une tasse de thé."
+    speaker: "Rose"
+    text: "And you? Where did you use to live before Manchester?"
+    translation: "Et vous ? Où habitiez-vous avant Manchester ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "By train."
+        feedback: "By train dit comment. Rose demande où, where : « In France, in Lyon. »"
+      - text: "For two years."
+        feedback: "For two years dit combien de temps. Rose demande où, where : « In France, in Lyon. »"
+      - text: "In France, in Lyon."
+        correct: true
+        feedback: "Where : Rose demande où."

@@ -1,0 +1,92 @@
+schema: 1
+id: behind-the-cupboard
+title: "Lire une vieille photo"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: bread-and-the-baker
+    type: explanation
+    text: "Deux mots pour cette histoire : a bakery, « une boulangerie », et a baker, « un boulanger »."
+    examples:
+      - text: "There’s a bakery in our street."
+        translation: "Il y a une boulangerie dans notre rue."
+
+  - id: words-on-the-photo
+    type: reading
+    context: "Le plafond est réparé. Vous remettez les meubles en place, et une photo tombe de derrière le placard. Au dos, quelqu’un a écrit quelques lignes."
+    form: sign
+    title:
+      text: "OUR PARTY, JULY 1971"
+      translation: "NOTRE FÊTE, JUILLET 1971"
+    lines:
+      - text: "The whole street is in front of the bakery."
+        translation: "Toute la rue est devant la boulangerie."
+      - text: "I’m on the left, with Biscuit, the bravest dog in town."
+        translation: "Je suis à gauche, avec Biscuit, le chien le plus courageux de la ville."
+      - text: "Arthur is behind me. He had just arrived in Manchester."
+        translation: "Arthur est derrière moi. Il venait d’arriver à Manchester."
+      - text: "We danced until midnight! Rose"
+        translation: "Nous avons dansé jusqu’à minuit ! Rose"
+    questions:
+      - question: "Qui est Biscuit ?"
+        line: 2
+        options:
+          - text: "Un chien"
+            correct: true
+            feedback: "Biscuit, the bravest dog in town."
+          - text: "Le boulanger"
+            feedback: "La boulangerie est sur la photo, mais relisez la phrase sur Biscuit."
+          - text: "Un voisin qui danse"
+            feedback: "Tout le monde a dansé, mais relisez la phrase sur Biscuit."
+      - question: "Depuis quand Arthur était-il à Manchester ?"
+        line: 3
+        options:
+          - text: "Depuis toujours"
+            feedback: "Cherchez Arthur, et lisez la deuxième phrase de la ligne."
+          - text: "Depuis très peu de temps"
+            correct: true
+            feedback: "He had just arrived."
+          - text: "Depuis 1970"
+            feedback: "Aucune autre année n’est écrite. Cherchez Arthur."
+
+  - id: old-newspaper
+    type: reading
+    context: "À la bibliothèque, vous retrouvez un journal de la même semaine."
+    form: sign
+    title:
+      text: "BRAVE DOG SAVES FAMILY"
+      translation: "UN CHIEN COURAGEUX SAUVE UNE FAMILLE"
+    lines:
+      - text: "On Tuesday night, a fire started in a bakery in Mill Street."
+        translation: "Mardi soir, un incendie s’est déclaré dans une boulangerie de Mill Street."
+      - text: "The baker and his daughter had already gone to bed."
+        translation: "Le boulanger et sa fille étaient déjà couchés."
+      - text: "Their dog noticed the smoke and woke them up."
+        translation: "Leur chien a remarqué la fumée et les a réveillés."
+      - text: "Everybody was able to escape."
+        translation: "Tout le monde a pu s’échapper."
+      - text: "On Saturday, the street is having a party for the dog!"
+        translation: "Samedi, la rue organise une fête pour le chien !"
+    questions:
+      - question: "Où étaient le boulanger et sa fille quand le feu a commencé ?"
+        line: 2
+        options:
+          - text: "Dans la boulangerie, au travail"
+            feedback: "C’est leur métier, mais pas à cette heure-là. Cherchez had already."
+          - text: "À une fête"
+            feedback: "La fête vient plus tard. Cherchez had already."
+          - text: "Au lit"
+            correct: true
+            feedback: "They had already gone to bed."
+      - question: "Pourquoi la rue fait-elle une fête ?"
+        line: 5
+        options:
+          - text: "Pour remercier le chien"
+            correct: true
+            feedback: "A party for the dog!"
+          - text: "Pour l’anniversaire du boulanger"
+            feedback: "Le journal ne parle pas d’anniversaire. Cherchez party."
+          - text: "Pour ouvrir une nouvelle boulangerie"
+            feedback: "Le journal ne parle pas d’ouverture. Cherchez party."

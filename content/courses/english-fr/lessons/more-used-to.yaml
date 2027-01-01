@@ -1,0 +1,63 @@
+schema: 1
+id: more-used-to
+title: "C’était comme ça, avant"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: old-cinema
+    type: gap-choice
+    before: "There"
+    after: "a cinema in this street."
+    translation: "Avant, il y avait un cinéma dans cette rue."
+    options:
+      - text: "used to have"
+        feedback: "C’est « il y a », donc be, pas have : there used to be."
+      - text: "used to be"
+        correct: true
+        feedback: "There, used to, puis be."
+      - text: "was used to be"
+        feedback: "Used to se passe de was : there used to be."
+
+  - id: no-coffee-before
+    type: gap-choice
+    before: "He"
+    after: "coffee."
+    translation: "Avant, il n’aimait pas le café."
+    options:
+      - text: "didn’t used to like"
+        feedback: "On le lit parfois, mais didn’t porte déjà le passé. La forme à retenir : didn’t use to like."
+      - text: "not used to like"
+        feedback: "Il manque did : didn’t use to like."
+      - text: "didn’t use to like"
+        correct: true
+        feedback: "Didn’t, puis use to, sans d."
+
+  - id: these-days
+    type: gap-choice
+    before: "These days, I"
+    after: "to work by bike."
+    translation: "Ces temps-ci, je vais en général au travail à vélo."
+    options:
+      - text: "used to go"
+        feedback: "Used to parle d’une habitude terminée. Ici, c’est aujourd’hui : I usually go."
+      - text: "usually go"
+        correct: true
+        feedback: "Une habitude d’aujourd’hui : le présent, avec usually."
+      - text: "use to go"
+        feedback: "Use to ne sert qu’avec did, pour le passé. Aujourd’hui : I usually go."
+
+  - id: holidays-as-children
+    type: gap-choice
+    before: "We"
+    after: "tennis every summer."
+    translation: "Avant, nous jouions au tennis tous les étés."
+    options:
+      - text: "used to play"
+        correct: true
+        feedback: "Used to, puis le verbe tout simple."
+      - text: "use to play"
+        feedback: "Sans did, used garde son d : used to play."
+      - text: "used play"
+        feedback: "Il manque to : used to play."

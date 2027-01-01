@@ -1,0 +1,81 @@
+schema: 1
+id: the-coachs-advice
+title: "Écouter les conseils d’un club"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: while-you-run
+    type: explanation
+    text: "Un conseil commence souvent par try to, « essayez de », ou par don’t try to. Guettez la négation : elle change tout."
+    examples:
+      - text: "Try to sleep well."
+        translation: "Essayez de bien dormir."
+      - text: "Slow down, please!"
+        translation: "Ralentissez, s’il vous plaît !"
+
+  - id: talk-while-you-run
+    type: listening
+    context: "Mardi soir, au parc. C’est le premier entraînement du club."
+    speaker: "Entraîneuse"
+    text: "Don’t try to run fast. If you can’t talk while you’re running, slow down."
+    translation: "N’essayez pas de courir vite. Si vous ne pouvez pas parler en courant, ralentissez."
+    question: "À quoi voyez-vous que vous courez trop vite ?"
+    options:
+      - text: "Vous avez soif"
+        feedback: "Elle ne parle pas de soif. If you can’t talk : si vous ne pouvez plus parler."
+      - text: "Vous ne pouvez plus parler"
+        correct: true
+        feedback: "If you can’t talk, slow down : si vous ne pouvez plus parler, ralentissez."
+      - text: "Vous avez mal aux pieds"
+        feedback: "Elle ne parle pas des pieds. If you can’t talk : si vous ne pouvez plus parler."
+
+  - id: a-few-minutes-first
+    type: listening
+    context: "Tout le monde refait ses lacets. Elle continue."
+    speaker: "Entraîneuse"
+    text: "Few people do this, but it’s important: walk for a few minutes before you start."
+    translation: "Peu de gens le font, mais c’est important : marchez quelques minutes avant de commencer."
+    question: "Que faut-il faire avant de courir ?"
+    options:
+      - text: "Marcher un peu"
+        correct: true
+        feedback: "Walk for a few minutes : marchez quelques minutes."
+      - text: "S’étirer"
+        feedback: "Elle ne parle pas d’étirements. Walk for a few minutes : marchez quelques minutes."
+      - text: "Changer de chaussures"
+        feedback: "Elle ne parle pas de chaussures. Walk for a few minutes : marchez quelques minutes."
+
+  - id: dont-let-them
+    type: listening
+    context: "Liam sautille déjà sur place."
+    speaker: "Entraîneuse"
+    text: "If your leg hurts, stop. Don’t let your friends make you continue!"
+    translation: "Si vous avez mal à la jambe, arrêtez-vous. Ne laissez pas vos amis vous obliger à continuer !"
+    question: "Si vous avez mal, qui ne faut-il pas écouter ?"
+    options:
+      - text: "Votre médecin"
+        feedback: "Elle ne parle pas du médecin. Don’t let your friends make you continue : ne laissez pas vos amis vous obliger à continuer."
+      - text: "Votre montre"
+        feedback: "Elle ne parle pas de montre. Don’t let your friends make you continue : ne laissez pas vos amis vous obliger à continuer."
+      - text: "Vos amis"
+        correct: true
+        feedback: "Don’t let your friends make you continue : ne laissez pas vos amis vous obliger à continuer."
+
+  - id: old-shoes
+    type: listening
+    context: "Elle s’arrête devant vous."
+    speaker: "Entraîneuse"
+    text: "Do you want me to look at your shoes?"
+    translation: "Voulez-vous que je regarde vos chaussures ?"
+    question: "Que répondez-vous ?"
+    reply: true
+    options:
+      - text: "Yes, every day."
+        feedback: "Every day dit quand. Elle propose son aide : « Yes, please. They’re very old. »"
+      - text: "Yes, please. They’re very old."
+        correct: true
+        feedback: "Do you want me to : elle propose de le faire."
+      - text: "Yes, I want to look at them."
+        feedback: "C’est elle qui propose de regarder, want me to. « Yes, please. They’re very old. »"

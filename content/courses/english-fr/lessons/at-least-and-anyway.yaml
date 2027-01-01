@@ -1,0 +1,77 @@
+schema: 1
+id: at-least-and-anyway
+title: "Petits repères"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: small-signposts
+    type: words
+    text: "Des mots courts, pour guider celui qui écoute votre histoire."
+    words:
+      - text: "previous"
+        translation: "précédent"
+        note: "Juste avant : the previous day, la veille."
+      - text: "afterwards"
+        translation: "ensuite"
+        note: "Aux États-Unis, plutôt afterward, sans -s."
+      - text: "meanwhile"
+        translation: "pendant ce temps"
+      - text: "at least"
+        translation: "au moins"
+        note: "Le contraire : at most, au plus."
+      - text: "in the end"
+        translation: "finalement"
+        note: "Après des hésitations. Pour le dernier point d’une liste : finally."
+      - text: "anyway"
+        translation: "de toute façon"
+      - text: "by mistake"
+        translation: "par erreur"
+        note: "Avec by, et sans a."
+      - text: "on purpose"
+        translation: "exprès"
+        note: "Le contraire de by mistake."
+
+  - id: wrong-train
+    type: gap-choice
+    before: "I got on the wrong train"
+    after: "."
+    translation: "J’ai pris le mauvais train par erreur."
+    options:
+      - text: "by a mistake"
+        feedback: "By mistake se dit sans a."
+      - text: "by mistake"
+        correct: true
+        feedback: "Par erreur, sans le vouloir."
+      - text: "on purpose"
+        feedback: "On purpose, c’est « exprès ». Par erreur : by mistake."
+
+  - id: long-queue
+    type: gap-choice
+    before: "We waited for"
+    after: "an hour."
+    translation: "Nous avons attendu au moins une heure."
+    options:
+      - text: "at last"
+        feedback: "At last, c’est « enfin ». Au moins : at least."
+      - text: "in the end"
+        feedback: "In the end, c’est « finalement ». Au moins : at least."
+      - text: "at least"
+        correct: true
+        feedback: "Une heure, et peut-être plus."
+
+  - id: say-it
+    type: speaking
+    context: "Un enfant a cassé votre tasse. Il pleure."
+    text: "You didn’t do it on purpose."
+    translation: "Tu ne l’as pas fait exprès."
+    tip: "La voix appuie sur le début de purpose."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Le film était complet, et il pleuvait. On vous demande ce que vous avez fait."
+    text: "In the end, we stayed at home."
+    translation: "Finalement, nous sommes restés à la maison."
+    tip: "In the end s’enchaîne : le the se dit « zi » devant une voyelle."

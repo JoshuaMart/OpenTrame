@@ -1,0 +1,63 @@
+schema: 1
+id: more-for-during-while
+title: "For, during, while"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: weeks-in-bed
+    type: gap-choice
+    before: "She was ill"
+    after: "three weeks."
+    translation: "Elle a été malade pendant trois semaines."
+    options:
+      - text: "during"
+        feedback: "During dit à quel moment, comme during the summer. Trois semaines, c’est une durée : for."
+      - text: "while"
+        feedback: "While attend une phrase, avec un verbe. Devant une durée : for."
+      - text: "for"
+        correct: true
+        feedback: "Trois semaines, c’est une durée."
+
+  - id: silent-colleague
+    type: gap-choice
+    before: "He said nothing"
+    after: "the meeting."
+    translation: "Il n’a rien dit pendant la réunion."
+    options:
+      - text: "during"
+        correct: true
+        feedback: "During, devant un nom."
+      - text: "while"
+        feedback: "While attend une phrase. Devant the meeting, un nom : during."
+      - text: "for"
+        feedback: "For attend une durée, comme an hour. Devant the meeting : during."
+
+  - id: stolen-car
+    type: gap-choice
+    before: "Somebody stole their car"
+    after: "they were on holiday."
+    translation: "On leur a volé leur voiture pendant qu’ils étaient en vacances."
+    options:
+      - text: "during"
+        feedback: "During va devant un nom. Devant they were, une phrase : while."
+      - text: "for"
+        feedback: "For attend une durée. Devant une phrase : while."
+      - text: "while"
+        correct: true
+        feedback: "While, devant une phrase avec un verbe."
+
+  - id: summer-job
+    type: gap-choice
+    before: "I worked in a hotel"
+    after: "the summer."
+    translation: "J’ai travaillé dans un hôtel pendant l’été."
+    options:
+      - text: "while"
+        feedback: "While attend une phrase. Devant the summer, un nom : during."
+      - text: "during"
+        correct: true
+        feedback: "During the summer : à quel moment."
+      - text: "since"
+        feedback: "Since, c’est « depuis ». Pendant l’été : during."

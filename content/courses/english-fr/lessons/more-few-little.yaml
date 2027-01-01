@@ -1,0 +1,63 @@
+schema: 1
+id: more-few-little
+title: "Few, a few, little, a little"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: secret-beach
+    type: gap-choice
+    before: "Very"
+    after: "people know this beach."
+    translation: "Très peu de gens connaissent cette plage."
+    options:
+      - text: "little"
+        feedback: "Les gens se comptent : few."
+      - text: "a few"
+        feedback: "Very ne va pas devant a few. Très peu : very few."
+      - text: "few"
+        correct: true
+        feedback: "Few, sans a : presque personne."
+
+  - id: sweet-tea
+    type: gap-choice
+    before: "Could I have"
+    after: "sugar, please?"
+    translation: "Pourrais-je avoir un peu de sucre, s’il vous plaît ?"
+    options:
+      - text: "a little"
+        correct: true
+        feedback: "Le sucre ne se compte pas, et un peu suffit : a little."
+      - text: "a few"
+        feedback: "Le sucre ne se compte pas : a little."
+      - text: "little"
+        feedback: "Sans a, little dirait « trop peu ». Un peu de : a little."
+
+  - id: sunday-lunch
+    type: gap-choice
+    before: "We invited"
+    after: "friends on Sunday."
+    translation: "Nous avons invité quelques amis dimanche."
+    options:
+      - text: "a little"
+        feedback: "Les amis se comptent : a few."
+      - text: "a few"
+        correct: true
+        feedback: "A few : quelques, pour ce que l’on compte."
+      - text: "a few of"
+        feedback: "Of va devant the, my ou us : a few of my friends. Ici, friends est seul : a few friends."
+
+  - id: before-the-train-leaves
+    type: gap-choice
+    before: "Hurry, we have very"
+    after: "time!"
+    translation: "Dépêchez-vous, nous avons très peu de temps !"
+    options:
+      - text: "few"
+        feedback: "Le temps ne se compte pas : little."
+      - text: "a little"
+        feedback: "Very ne va pas devant a little. Très peu : very little."
+      - text: "little"
+        correct: true
+        feedback: "Little, sans a : pas assez."

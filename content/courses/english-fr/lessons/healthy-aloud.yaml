@@ -1,0 +1,35 @@
+schema: 1
+id: healthy-aloud
+title: "Parler de sa santé à voix haute"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: late-to-bed
+    type: speaking
+    context: "La médecin vous demande pourquoi vous dormez si peu."
+    text: "My job makes me go to bed late."
+    translation: "Mon travail m’oblige à me coucher tard."
+    tip: "Go to bed s’enchaîne, et la voix appuie sur late."
+
+  - id: coffee-or-not
+    type: speaking
+    context: "Votre médecin parle de vos nuits."
+    text: "Do you want me to give up coffee?"
+    translation: "Voulez-vous que j’arrête le café ?"
+    tip: "Give up s’enchaîne : le v glisse vers up."
+
+  - id: rest-please
+    type: speaking
+    context: "Votre ami court avec une jambe qui lui fait mal."
+    text: "I want you to rest."
+    translation: "Je veux que vous vous reposiez."
+    tip: "Want you se dit souvent « wantchou »."
+
+  - id: no-slower
+    type: speaking
+    context: "Un ami trouve que vous êtes lents, tous les deux."
+    text: "We’re as fast as the others."
+    translation: "Nous sommes aussi rapides que les autres."
+    tip: "Le th de others se dit avec la langue entre les dents."

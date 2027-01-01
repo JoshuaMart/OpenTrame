@@ -1,0 +1,59 @@
+schema: 1
+id: how-things-were
+title: "C’était comme ça, avant"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: true-then-not-now
+    type: explanation
+    text: "Une habitude ou une situation du passé, terminée aujourd’hui : used to, puis le verbe tout simple. Le français met l’imparfait, souvent avec « avant ». Dans une question ou une négation, did prend le passé, et l’on écrit plutôt use to : Did you use to live here? Vous verrez aussi did… used to, même chez des anglophones. À un examen, préférez use to."
+    examples:
+      - text: "I used to play the piano."
+        translation: "Avant, je jouais du piano."
+      - text: "She didn’t use to like fish."
+        translation: "Avant, elle n’aimait pas le poisson."
+
+  - id: house-by-the-sea
+    type: gap-choice
+    before: "We"
+    after: "near the sea."
+    translation: "Avant, nous habitions près de la mer."
+    options:
+      - text: "used to live"
+        correct: true
+        feedback: "Used to, puis le verbe tout simple."
+      - text: "used to living"
+        feedback: "Après used to, pour une habitude passée, le verbe reste simple : used to live."
+      - text: "were used to live"
+        feedback: "Used to se passe de were ici : we used to live."
+
+  - id: glasses-at-school
+    type: gap-choice
+    before: "Did you"
+    after: "glasses?"
+    translation: "Portiez-vous des lunettes, avant ?"
+    options:
+      - text: "used to wear"
+        feedback: "On le lit parfois, mais did porte déjà le passé. La forme à retenir : use to wear."
+      - text: "use wear"
+        feedback: "Il manque to : use to wear."
+      - text: "use to wear"
+        correct: true
+        feedback: "Did, puis use to, sans d."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande d’où vous venez."
+    text: "I used to live in Lyon."
+    translation: "Avant, j’habitais à Lyon."
+    tip: "Used to se dit « yousstou » : le d ne s’entend pas."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Votre oncle refuse une cigarette. Vous expliquez pourquoi c’est étonnant."
+    text: "He used to smoke."
+    translation: "Avant, il fumait."
+    tip: "Used to se dit vite, et la voix appuie sur smoke."

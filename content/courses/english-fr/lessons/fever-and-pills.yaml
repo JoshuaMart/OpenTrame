@@ -1,0 +1,115 @@
+schema: 1
+id: fever-and-pills
+title: "Chez le médecin"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: at-the-surgery
+    type: words
+    text: "Pour prendre rendez-vous, et comprendre ce que l’on vous donne."
+    words:
+      - text: "appointment"
+        translation: "le rendez-vous"
+        note: "Avec un médecin ou un client. Entre amis, pas d’appointment : I’m meeting a friend."
+      - text: "patient"
+        translation: "le patient"
+        note: "Veut aussi dire « qui sait attendre »."
+      - text: "illness"
+        translation: "la maladie"
+      - text: "fever"
+        translation: "la fièvre"
+        note: "Au Royaume-Uni, on dit souvent a temperature."
+      - text: "injure"
+        translation: "blesser"
+        note: "Dans un accident ou en faisant du sport."
+      - text: "prescription"
+        translation: "l’ordonnance"
+        note: "Pour la pharmacie."
+      - text: "pill"
+        translation: "le cachet"
+      - text: "recover"
+        translation: "se rétablir"
+        note: "Se rétablir de : recover from."
+
+  - id: tooth-hurts
+    type: gap-choice
+    before: "I’d like to make"
+    after: "."
+    translation: "Je voudrais prendre rendez-vous."
+    options:
+      - text: "a meeting"
+        feedback: "Meeting, c’est une réunion. Chez un médecin : appointment."
+      - text: "an appointement"
+        feedback: "Pas de e au milieu : appointment."
+      - text: "an appointment"
+        correct: true
+        feedback: "Make an appointment : prendre rendez-vous."
+
+  - id: fell-off-her-bike
+    type: gap-choice
+    before: "She"
+    after: "her leg in the accident."
+    translation: "Elle s’est blessé la jambe dans l’accident."
+    options:
+      - text: "injured"
+        correct: true
+        feedback: "Dans un accident : injure."
+      - text: "recovered"
+        feedback: "Recover, c’est se rétablir. Blesser : injure."
+      - text: "injured herself"
+        feedback: "Herself est de trop devant her leg : she injured her leg."
+
+  - id: doctors-door
+    type: reading
+    context: "Chez le médecin, une affiche est collée sur la porte."
+    form: sign
+    title:
+      text: "BEFORE YOU COME IN"
+      translation: "AVANT D’ENTRER"
+    lines:
+      - text: "Do you have a fever? Please wear a mask."
+        translation: "Vous avez de la fièvre ? Portez un masque, s’il vous plaît."
+      - text: "No appointment? Phone us before nine."
+        translation: "Pas de rendez-vous ? Téléphonez-nous avant neuf heures."
+      - text: "You can pick up your prescription after two."
+        translation: "Vous pouvez passer prendre votre ordonnance après quatorze heures."
+      - text: "Please be patient. We’re doing our best!"
+        translation: "Soyez patients, s’il vous plaît. Nous faisons de notre mieux !"
+    questions:
+      - question: "Qui doit porter un masque ?"
+        line: 1
+        options:
+          - text: "Tous les patients"
+            feedback: "Patient est sur l’affiche, mais dans un autre sens. Cherchez mask."
+          - text: "Ceux qui ont de la fièvre"
+            correct: true
+            feedback: "Do you have a fever?"
+          - text: "Ceux qui n’ont pas de rendez-vous"
+            feedback: "Pour eux, l’affiche dit autre chose. Cherchez mask."
+      - question: "Quand passer prendre une ordonnance ?"
+        line: 3
+        options:
+          - text: "Avant neuf heures"
+            feedback: "C’est l’heure pour téléphoner. Cherchez prescription."
+          - text: "À midi"
+            feedback: "L’affiche ne parle pas de midi. Cherchez prescription."
+          - text: "Après quatorze heures"
+            correct: true
+            feedback: "After two : après deux heures de l’après-midi."
+
+  - id: say-it
+    type: speaking
+    context: "Vous avez très mal à une dent, et vous téléphonez."
+    text: "I’d like to make an appointment."
+    translation: "Je voudrais prendre rendez-vous."
+    tip: "La voix appuie sur le milieu de appointment, « point »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "À l’accueil du cabinet médical, on vous demande pourquoi vous êtes là."
+    text: "I have an appointment at ten."
+    translation: "J’ai rendez-vous à dix heures."
+    tip: "An appointment s’enchaîne : le n glisse vers le a."

@@ -1,0 +1,70 @@
+schema: 1
+id: slow-liam-down
+title: "Convaincre quelqu’un"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: lets-stop
+    type: explanation
+    text: "Pour convaincre en douceur, parlez de « nous » : Let’s, puis le verbe. Let’s not, pour dire non."
+    examples:
+      - text: "Let’s not go too fast."
+        translation: "N’allons pas trop vite."
+
+  - id: ten-metres-behind
+    type: dialogue
+    context: "Samedi, au parc. Malgré sa jambe, Liam a voulu courir devant. Le voilà assis dans l’herbe."
+    lines:
+      - speaker: "Liam"
+        text: "I’m fine! I only need a few minutes. And a new leg."
+        translation: "Ça va ! J’ai juste besoin de quelques minutes. Et d’une nouvelle jambe."
+      - prompt: "Dites que vous voulez qu’il se repose."
+        options:
+          - text: "I want that you rest."
+            feedback: "C’est du mot à mot. En anglais : want you to rest."
+          - text: "I want you rest."
+            feedback: "Il manque to : want you to rest."
+          - text: "I want you to rest."
+            correct: true
+            feedback: "Want, la personne, puis to."
+      - speaker: "Liam"
+        text: "But the race is in two weeks, and we’re so slow!"
+        translation: "Mais la course est dans deux semaines, et nous sommes si lents !"
+      - prompt: "Dites que vous êtes aussi rapides que les autres."
+        options:
+          - text: "We’re as fast than the others."
+            feedback: "Après as fast, encore as : as fast as."
+          - text: "We’re as fast as the others."
+            correct: true
+            feedback: "As, l’adjectif, puis as."
+          - text: "We’re as faster as the others."
+            feedback: "Entre les deux as, l’adjectif ne change pas : as fast as."
+      - speaker: "Liam"
+        text: "Really? An old lady ran past us this morning. Twice!"
+        translation: "Vraiment ? Une vieille dame nous a dépassés ce matin. Deux fois !"
+      - prompt: "C’était Rose. Proposez à Liam d’arrêter de la suivre."
+        options:
+          - text: "That was Rose. Let’s stop following her!"
+            correct: true
+            feedback: "Arrêter de faire : stop, puis -ing."
+          - text: "That was Rose. Let’s stop to follow her!"
+            feedback: "Cela voudrait dire « arrêtons-nous pour la suivre ». Arrêter de : stop following."
+          - text: "That was Rose. Let’s stop follow her!"
+            feedback: "Après stop, le verbe prend -ing : following."
+      - speaker: "Liam"
+        text: "Rose? From flat one? How does she do that?"
+        translation: "Rose ? De l’appartement un ? Comment fait-elle ?"
+      - prompt: "Proposez de lui demander de vous aider."
+        options:
+          - text: "Let’s ask to Rose to help us."
+            feedback: "Ask se passe de to devant la personne : ask Rose to help."
+          - text: "Let’s ask Rose to help us."
+            correct: true
+            feedback: "Ask, la personne, puis to."
+          - text: "Let’s ask Rose help us."
+            feedback: "Il manque to devant le verbe : ask Rose to help."
+      - speaker: "Liam"
+        text: "Good idea! Wait, no. She used to get up at four. She’ll make us run in the dark!"
+        translation: "Bonne idée ! Attendez, non. Elle se levait à quatre heures. Elle va nous faire courir dans le noir !"

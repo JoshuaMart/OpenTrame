@@ -1,0 +1,70 @@
+schema: 1
+id: nobody-came
+title: "Réclamer"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: polite-but-clear
+    type: explanation
+    text: "Pour réclamer sans crier : I’m afraid, « je regrette, mais », adoucit la phrase, et le fait vient juste après. Rien à voir avec la peur, ici."
+    examples:
+      - text: "I’m afraid there’s a problem."
+        translation: "Je regrette, mais il y a un problème."
+
+  - id: at-the-wrong-door
+    type: dialogue
+    context: "Jeudi, onze heures. Jo vous avait finalement promis neuf heures, et vous attendez toujours devant la porte de l’immeuble. Vous appelez son entreprise."
+    lines:
+      - speaker: "Standardiste"
+        text: "Good morning, Quick Pipes. How can I help you?"
+        translation: "Bonjour, Quick Pipes. Que puis-je faire pour vous ?"
+      - prompt: "Dites que vous regrettez, mais que personne n’est venu."
+        options:
+          - text: "I’m afraid nobody didn’t come."
+            feedback: "Nobody est déjà négatif : nobody came."
+          - text: "I’m afraid that nobody come."
+            feedback: "C’est passé : nobody came."
+          - text: "I’m afraid nobody came."
+            correct: true
+            feedback: "Nobody, puis le verbe au passé, sans négation."
+      - speaker: "Standardiste"
+        text: "That’s strange. Our plumber is in your building now."
+        translation: "C’est bizarre. Notre plombière est dans votre immeuble en ce moment."
+      - prompt: "Dites que c’est impossible : vous êtes devant la porte."
+        options:
+          - text: "She can’t be here. I’m at the door!"
+            correct: true
+            feedback: "Can’t be : c’est impossible."
+          - text: "She must be here. I’m at the door!"
+            feedback: "Must be dirait qu’elle est sûrement là. C’est impossible : she can’t be."
+          - text: "She can’t to be here. I’m at the door!"
+            feedback: "Can’t se passe de to : she can’t be."
+      - speaker: "Standardiste"
+        text: "Let me check. She was sent to number sixteen, Mill Street."
+        translation: "Je vérifie. Elle a été envoyée au numéro seize, Mill Street."
+      - prompt: "Vous habitez au 60. Dites qu’elle a été envoyée à la mauvaise adresse."
+        options:
+          - text: "She sent to the wrong address!"
+            feedback: "Jo n’a rien envoyé, elle a été envoyée : she was sent."
+          - text: "She was sent to the wrong address!"
+            correct: true
+            feedback: "Was, puis le participe passé de send."
+          - text: "She was send to the wrong address!"
+            feedback: "Après was, le participe passé : sent."
+      - speaker: "Standardiste"
+        text: "Oh, I’m so sorry! That’s my fault. Sixty, not sixteen."
+        translation: "Oh, je suis vraiment désolée ! C’est ma faute. Soixante, pas seize."
+      - prompt: "Demandez-lui de bien le noter, cette fois."
+        options:
+          - text: "Can you write down it this time, please?"
+            feedback: "It se glisse au milieu : write it down."
+          - text: "Can you write down this time, please?"
+            feedback: "Il manque it, l’adresse : write it down."
+          - text: "Can you write it down this time, please?"
+            correct: true
+            feedback: "It, entre write et down."
+      - speaker: "Standardiste"
+        text: "Done! But wait… who opened the door at number sixteen? She has just fixed a dishwasher there!"
+        translation: "C’est fait ! Mais attendez… qui a ouvert au numéro seize ? Elle vient d’y réparer un lave-vaisselle !"

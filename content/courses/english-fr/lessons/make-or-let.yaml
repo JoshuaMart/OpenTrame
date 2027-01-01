@@ -1,0 +1,59 @@
+schema: 1
+id: make-or-let
+title: "Obliger, ou laisser faire"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: no-to-here
+    type: explanation
+    text: "Make somebody do : obliger quelqu’un, ou provoquer une réaction. Let somebody do : laisser quelqu’un faire. Dans les deux cas, la personne d’abord, puis le verbe tout simple, sans to."
+    examples:
+      - text: "This film made me cry."
+        translation: "Ce film m’a fait pleurer."
+      - text: "My parents let me go out."
+        translation: "Mes parents me laissaient sortir."
+
+  - id: homework-first
+    type: gap-choice
+    before: "My parents"
+    after: "my homework before dinner."
+    translation: "Mes parents m’obligeaient à faire mes devoirs avant le dîner."
+    options:
+      - text: "made me to do"
+        feedback: "Après make et la personne, pas de to : made me do."
+      - text: "made me do"
+        correct: true
+        feedback: "Make, la personne, puis le verbe tout simple."
+      - text: "let me do"
+        feedback: "Let, c’est laisser faire. Obliger : made me do."
+
+  - id: sisters-car
+    type: gap-choice
+    before: "My sister"
+    after: "her car."
+    translation: "Ma sœur me laisse prendre sa voiture."
+    options:
+      - text: "lets me use"
+        correct: true
+        feedback: "Let, la personne, puis le verbe tout simple."
+      - text: "lets me to use"
+        feedback: "Après let et la personne, pas de to : lets me use."
+      - text: "leaves me use"
+        feedback: "Leave, c’est quitter, ou laisser une chose quelque part. Permettre : lets me use."
+
+  - id: say-it
+    type: speaking
+    context: "Un collègue vous montre la même vidéo tous les matins."
+    text: "This video makes me laugh."
+    translation: "Cette vidéo me fait rire."
+    tip: "Le gh de laugh se dit f."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Une dame âgée porte deux gros sacs."
+    text: "Let me help you."
+    translation: "Laissez-moi vous aider."
+    tip: "Let me se dit presque « lemmi »."

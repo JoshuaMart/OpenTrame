@@ -1,0 +1,59 @@
+schema: 1
+id: such-a-mess
+title: "Si, tellement, un tel"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: so-or-such
+    type: explanation
+    text: "So va devant un adjectif seul : it’s so small. Such va devant un nom, avec ou sans adjectif : such a nice idea. Avec un pluriel ou un nom qui ne se compte pas, such se passe de a : such nice people, such bad weather. « Tant de » se dit so many ou so much, et « si chaud que », so hot that."
+    examples:
+      - text: "This soup is so good!"
+        translation: "Cette soupe est si bonne !"
+      - text: "You have such a big kitchen!"
+        translation: "Vous avez une si grande cuisine !"
+
+  - id: winter-morning
+    type: gap-choice
+    before: "It’s"
+    after: "today!"
+    translation: "Il fait si froid aujourd’hui !"
+    options:
+      - text: "such cold"
+        feedback: "Cold est un adjectif tout seul, sans nom : so cold."
+      - text: "so cold"
+        correct: true
+        feedback: "So, devant un adjectif seul."
+      - text: "so a cold"
+        feedback: "A annonce un nom, et il n’y en a pas ici : so cold."
+
+  - id: back-from-the-cinema
+    type: gap-choice
+    before: "It was"
+    after: "film!"
+    translation: "C’était un si bon film !"
+    options:
+      - text: "a so good"
+        feedback: "C’est l’ordre du français. En anglais : such a good film."
+      - text: "so a good"
+        feedback: "Il y a un nom, film : such a good film."
+      - text: "such a good"
+        correct: true
+        feedback: "Such, a, l’adjectif, puis le nom."
+
+  - id: say-it
+    type: speaking
+    context: "Vous rentrez du travail, il est neuf heures du soir."
+    text: "It was such a long day!"
+    translation: "La journée a été si longue !"
+    tip: "Such a s’enchaîne : « seu-tcheu »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Devant un restaurant, vous lisez les prix."
+    text: "It’s so expensive here!"
+    translation: "C’est si cher ici !"
+    tip: "La voix appuie sur le milieu de expensive."
