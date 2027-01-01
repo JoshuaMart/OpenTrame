@@ -57,9 +57,9 @@ Exemple à copier : `english-fr/lessons/home-words.yaml`. Une étape `words` con
 
 - La moitié des questions va de l’anglais au français, l’autre moitié dans l’autre sens.
 - **Les mauvaises réponses sont les autres mots de la liste.** Deux mots proches (*supper* et *dinner*) seraient justes tous les deux : ne pas les mettre ensemble. Le contrôle ne voit que les textes identiques.
-- Un mot raté revient à la fin de la série. **La série est un seul exercice** : une erreur compte pour toute la liste. D’où des listes courtes, en général deux par leçon.
-- En révision, la liste ne s’affiche pas avant les questions. En évaluation, trois mots seulement, sans son.
-- Réponse enregistrée : `kitchen → la salle de bains`. Changer un mot ou sa traduction rend illisible la correction d’un ancien test.
+- Un mot raté revient à la fin de la série. **Chaque mot a son propre suivi** (P94) : seul le mot raté revient en révision, voir [Mots](./progression#mots). Les listes restent courtes, pour être apprises en une fois.
+- En révision, la liste ne s’affiche pas avant les questions, et seuls les mots à revoir sont posés. Les mauvaises réponses viennent de toute la liste. En évaluation, trois mots seulement, sans son.
+- Réponse enregistrée : `kitchen → la salle de bains`. Changer un mot ou sa traduction rend illisible la correction d’un ancien test. **Changer le texte d’un mot efface aussi son suivi** : il repart comme un mot jamais posé. Ne pas mettre « → » dans un mot.
 - Avec une voix, une partie des questions vers le français se pose **à l’oreille**, jamais la première. « Lire le mot » affiche la question habituelle, qui compte normalement (P45). Ne pas mettre deux mots de son voisin dans la même liste, comme *shirt* et *skirt*.
 - Une notion de vocabulaire a le thème `words`. La mettre dans le `requires` d’une situation, sinon elle va dans un épisode à part.
 

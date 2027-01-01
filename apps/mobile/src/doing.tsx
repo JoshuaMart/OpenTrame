@@ -1,4 +1,4 @@
-import { checkpointOf, courseProgress } from '@opentrame/progress'
+import { checkpointOf, courseProgress, hasWords, missedWords, wordOf } from '@opentrame/progress'
 import type { Lesson } from '@opentrame/schema'
 import { CoachContext, Icon, MicContext, partsOf, SpeechContext, Stage, StateMark, StepView } from '@opentrame/ui'
 import { useMemo, useRef, useState } from 'react'
@@ -42,7 +42,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   const [at, setAt] = useState(0)
   /** Reply of the dialogue, or question on the text. */
   const [part, setPart] = useState(0)
-  /** Result of the first try of each exercise. */
+  /** Result of the first try of each exercise, and of each word in a list. */
   const [results, setResults] = useState<Record<string, boolean>>({})
   const places = parts.flatMap((part) => part.steps.map((s) => ({ ...s, part })))
   const place = places[at]
@@ -87,6 +87,7 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
           key={id}
           step={step}
           lang={course.targetLanguage}
+          words={place.words}
           known={isReview && (step.type !== 'speaking' || app.attempts.some((a) => a.courseId === course.id && a.lessonId === lesson.id && a.stepId === step.id && a.correct))}
           staging={stagingOf(content, chapter, lesson.id, step.id)}
           nextLabel={at === places.length - 1 ? 'Terminer' : 'Continuer'}
@@ -95,7 +96,10 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
           onAnswer={(a) => {
             /* Read instead of heard, or only repeated: neither a success nor a mistake. */
             const silent = step.type === 'speaking' || ((step.type === 'listening' || step.type === 'sounds') && a.assisted)
-            if (results[id] === undefined && !silent) setResults({ ...results, [id]: a.correct && !a.assisted })
+            if (a.words) {
+              const first = a.correct ? a.words.map((w) => [`${id}/${w}`, true] as const) : [[`${id}/${wordOf(a)}`, false] as const]
+              setResults({ ...Object.fromEntries(first), ...results })
+            } else if (results[id] === undefined && !silent) setResults({ ...results, [id]: a.correct && !a.assisted })
             app.record({
               ...a,
               courseId: course.id,
@@ -112,6 +116,10 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
     </main>
   )
 }
+
+/** The words to work on, by name: the rest of the list is not in doubt. */
+export const Missed = ({ words, lang }: { words: readonly string[]; lang: string | undefined }) =>
+  words.length > 0 && <small className="missed">{words.length > 1 ? 'Mots à retravailler' : 'Mot à retravailler'}{'\u00a0: '}<span lang={lang}>{words.join(', ')}</span></small>
 
 /** What moved, what comes back, and what follows: going on never needs the home screen. */
 function Finished({ session, app, results }: { session: Session; app: AppState; results: boolean[] }) {
@@ -175,11 +183,11 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
           {skills.map((s) => (
             <li key={s.id}>
               <span className="tint"><StateMark state={s.state} /></span>
-              <p><b>{s.title}</b> {HELD[heldOf(s)]}{s.due && `, à revoir ${whenIs(s.due, app.day)}`}</p>
+              <p><b>{s.title}</b> {HELD[heldOf(s)]}{s.due && `, à revoir ${whenIs(s.due, app.day)}`}<Missed words={missedWords(content, app.attempts, s.id)} lang={course.targetLanguage} /></p>
             </li>
           ))}
         </ul>
-        {skills.some((s) => s.state === 'fragile') && <p className="muted">Trois réussites de suite, sur deux jours, et ce sera acquis.</p>}
+        {skills.some((s) => s.state === 'fragile') && <p className="muted">Trois réussites de suite, sur deux jours, et ce sera acquis.{skills.some((s) => s.state === 'fragile' && hasWords(content, s.id)) && ' Pour un mot, deux suffisent.'}</p>}
         <a className="secondary quiet" href="#progress"><Icon name="progress" />Voir toute ma progression</a>
       </div>
     </main>

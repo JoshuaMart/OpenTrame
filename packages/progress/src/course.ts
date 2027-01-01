@@ -1,9 +1,10 @@
-import { isExercise, isScored, neededSteps, type Course, type Lesson, type Level, type Problem } from '@opentrame/schema'
-import { dayNumber, dayOf, type Attempt } from './attempt.ts'
+import { isExercise, isScored, neededSteps, type Course, type Lesson, type Level, type Problem, type StepOf } from '@opentrame/schema'
+import { dayNumber, dayOf, groupBy, type Attempt } from './attempt.ts'
 import { chapterOf, chaptersOf, type Chapter } from './chapters.ts'
 import { checkpointSession } from './path.ts'
 import { PASS } from './placement.ts'
 import { skillProgress, type SkillProgress } from './state.ts'
+import { dueWords, leastSure, wordProgress } from './words.ts'
 
 export interface CourseContent {
   course: Course
@@ -19,6 +20,8 @@ const STREAK_TODAY = 3
 /** A session starts with a few exercises already seen, never more: something new must follow. */
 const DUE_SKILLS = 2
 const DUE_EXERCISES = 2
+/** A few words alone are short. They join the two skills while the reviews ask this many questions at most, or late words would wait for weeks. */
+const DUE_QUESTIONS = 8
 
 export type Reason =
   | { kind: 'due'; lastDay: string }
@@ -42,7 +45,7 @@ export interface Activity {
   type: 'lesson' | 'review'
   skillId: string
   /** Steps to show, in order. */
-  steps: { lessonId: string; stepId: string }[]
+  steps: { lessonId: string; stepId: string; /** In a review of a list, the words to ask. Absent: all of them. */ words?: string[] }[]
   reason: Reason
 }
 
@@ -58,9 +61,57 @@ export function isRepeated({ lessons }: CourseContent): (a: Attempt) => boolean 
 export function courseProgress(content: CourseContent, attempts: readonly Attempt[]): Map<string, SkillProgress> {
   const { course } = content
   const repeated = isRepeated(content)
-  const own = attemptsOf(attempts, course.id).filter((a) => !repeated(a))
-  return new Map(course.skills.map((s) => [s.id, skillProgress(own.filter((a) => a.skillId === s.id))]))
+  const own = groupBy(attemptsOf(attempts, course.id).filter((a) => !repeated(a)), (a) => a.skillId)
+  return new Map(course.skills.map((s) => [s.id, whole(own.get(s.id) ?? [], partsOfSkill(content, s.id, own.get(s.id) ?? []))]))
 }
+
+interface SkillParts {
+  /** Everything but the lists of words. */
+  rest: SkillProgress
+  /** The lists already met, by step, then each of their words. */
+  lists: Map<string, Map<string, SkillProgress>>
+}
+
+function partsOfSkill(content: CourseContent, skillId: string, own: readonly Attempt[]): SkillParts {
+  const byStep = groupBy(own, (a) => key(a.lessonId, a.stepId))
+  const lists = new Map(
+    [...lessonsOf(content, skillId), ...practiceOf(content, skillId)].flatMap((l) =>
+      l.steps.flatMap((s) => {
+        const id = key(l.id, s.id)
+        return s.type === 'words' && byStep.has(id) ? [[id, wordProgress(s as StepOf<'words'>, byStep.get(id)!)] as const] : []
+      }),
+    ),
+  )
+  return { rest: skillProgress(own.filter((a) => !lists.has(key(a.lessonId, a.stepId)))), lists }
+}
+
+/** A skill with words is as sure as its least sure part: each word, and the other exercises together. It comes back with the first one that is due, and its last day is the one of this part. */
+function whole(own: readonly Attempt[], { rest, lists }: SkillParts): SkillProgress {
+  const all = skillProgress(own)
+  if (!lists.size) return all
+  const parts = [...(rest.state === 'unseen' ? [] : [rest]), ...[...lists.values()].flatMap((words) => [...words.values()])]
+  const first = parts.toSorted((a, b) => a.due!.localeCompare(b.due!) || a.lastDay!.localeCompare(b.lastDay!))[0]!
+  return {
+    ...all,
+    state: parts.every((p) => p.state === 'mastered') ? 'mastered' : 'fragile',
+    missed: parts.some((p) => p.missed),
+    due: first.due,
+    lastDay: first.lastDay,
+  }
+}
+
+/** The same answers as in `courseProgress`, for one skill. */
+function skillParts(content: CourseContent, attempts: readonly Attempt[], skillId: string): SkillParts {
+  const repeated = isRepeated(content)
+  return partsOfSkill(content, skillId, attemptsOf(attempts, content.course.id).filter((a) => a.skillId === skillId && !repeated(a)))
+}
+
+/** Words have their own rule to be mastered. */
+export const hasWords = (content: CourseContent, skillId: string) => lessonsOf(content, skillId).some((l) => l.steps.some((s) => s.type === 'words'))
+
+/** The words of a skill whose last answer was wrong. */
+export const missedWords = (content: CourseContent, attempts: readonly Attempt[], skillId: string): string[] =>
+  [...skillParts(content, attempts, skillId).lists.values()].flatMap((words) => [...words].flatMap(([w, p]) => (p.missed ? [w] : [])))
 
 const read = ({ course, lessons }: CourseContent, skillId: string, list: 'lessons' | 'practice') =>
   (course.skills.find((s) => s.id === skillId)?.[list] ?? []).flatMap((id) => lessons.find((l) => l.id === id) ?? [])
@@ -87,15 +138,27 @@ function isLearnt(content: CourseContent, attempts: readonly Attempt[], skillId:
   return isPassed(content, attempts, skillId) || lessonsOf(content, skillId).every((l) => neededSteps(l).every((s) => done.has(key(l.id, s.id))))
 }
 
-/** Exercises of a skill, the ones answered longest ago first, so new sentences before known ones. `keep` chooses among the ones of the lessons. */
-export function review(content: CourseContent, attempts: readonly Attempt[], skillId: string, keep = (_key: string) => true, size = REVIEW_SIZE): Activity['steps'] {
+/**
+ * Exercises of a skill, the ones answered longest ago first, so new sentences before known ones. `keep` chooses among the ones of the lessons.
+ * A list of words already met only asks some of them. `due`: what comes back on this day, and nothing else.
+ */
+export function review(content: CourseContent, attempts: readonly Attempt[], skillId: string, keep = (_key: string) => true, size = REVIEW_SIZE, due?: string): Activity['steps'] {
+  const { rest, lists } = skillParts(content, attempts, skillId)
+  const restWaits = due !== undefined && lists.size > 0 && (rest.due === null || rest.due > due)
   const last = new Map<string, number>()
   for (const a of attemptsOf(attempts, content.course.id)) last.set(key(a.lessonId, a.stepId), Date.parse(a.at))
   const exercises = (lessons: Lesson[]) => lessons.flatMap((l) => l.steps.filter(isScored).map((s) => ({ lessonId: l.id, stepId: s.id })))
+  const practice = exercises(practiceOf(content, skillId))
   return exercises(lessonsOf(content, skillId))
     .filter((s) => keep(key(s.lessonId, s.stepId)))
-    .concat(isLearnt(content, attempts, skillId) ? exercises(practiceOf(content, skillId)) : [])
+    .concat(practice.length && isLearnt(content, attempts, skillId) ? practice : [])
     .toSorted((a, b) => (last.get(key(a.lessonId, a.stepId)) ?? 0) - (last.get(key(b.lessonId, b.stepId)) ?? 0))
+    .flatMap((s): Activity['steps'] => {
+      const list = lists.get(key(s.lessonId, s.stepId))
+      if (!list) return restWaits ? [] : [s]
+      const words = due === undefined ? leastSure(list) : dueWords(list, due)
+      return words.length ? [{ ...s, words }] : []
+    })
     .slice(0, size)
 }
 
@@ -103,13 +166,19 @@ export function review(content: CourseContent, attempts: readonly Attempt[], ski
 export const taught = ({ course }: CourseContent, attempts: readonly Attempt[]) =>
   new Set(attemptsOf(attempts, course.id).filter((a) => a.source !== 'placement').map((a) => key(a.lessonId, a.stepId)))
 
-/** What to do for one skill, when the learner chooses it. Null if it has no lesson. */
-export function activityFor(content: CourseContent, attempts: readonly Attempt[], skillId: string, reason: Reason): Activity | null {
-  const done = taught(content, attempts)
+/** The first lesson of a skill that is not done. Null if there is none. */
+function lessonLeft(content: CourseContent, done: ReadonlySet<string>, skillId: string, reason: Reason): Activity | null {
   for (const lesson of lessonsOf(content, skillId)) {
     const steps = remainingSteps(lesson, done)
     if (steps.length) return { type: 'lesson', skillId, steps: steps.map((s) => ({ lessonId: lesson.id, stepId: s.id })), reason }
   }
+  return null
+}
+
+/** What to do for one skill, when the learner chooses it. Null if it has no lesson. */
+export function activityFor(content: CourseContent, attempts: readonly Attempt[], skillId: string, reason: Reason): Activity | null {
+  const lesson = lessonLeft(content, taught(content, attempts), skillId, reason)
+  if (lesson) return lesson
   const steps = review(content, attempts, skillId)
   return steps.length ? { type: 'review', skillId, steps, reason } : null
 }
@@ -147,20 +216,31 @@ export function teaching(content: CourseContent, attempts: readonly Attempt[]) {
   return { hasStarted, toTeach }
 }
 
-/** What comes back today, the oldest first: a few exercises already seen, or new sentences on a rule already learnt. */
+/**
+ * What comes back today, the longest awaited first: a few exercises already seen, or new sentences on a rule already learnt.
+ * Two skills, then a few more if all they ask is some late words.
+ */
 export function dueReviews(content: CourseContent, attempts: readonly Attempt[], today: string): Activity[] {
   const answered = new Set(attemptsOf(attempts, content.course.id).map((a) => key(a.lessonId, a.stepId)))
   const { toTeach } = teaching(content, attempts)
-  return [...courseProgress(content, attempts)]
+  const due = [...courseProgress(content, attempts)]
     .map(([id, p]) => ({ id, ...p }))
     .filter((s) => s.state !== 'unseen' && s.due! <= today && !toTeach(s))
-    .toSorted((a, b) => dayNumber(a.lastDay!) - dayNumber(b.lastDay!))
-    .flatMap((s): Activity[] => {
-      const steps = review(content, attempts, s.id, (id) => answered.has(id), DUE_EXERCISES)
-      /* Empty if the course no longer has these exercises. */
-      return steps.length ? [{ type: 'review', skillId: s.id, steps, reason: { kind: 'due', lastDay: s.lastDay! } }] : []
-    })
-    .slice(0, DUE_SKILLS)
+    .toSorted((a, b) => dayNumber(a.due!) - dayNumber(b.due!))
+  const session: Activity[] = []
+  let left = DUE_QUESTIONS
+  for (const s of due) {
+    const more = session.length >= DUE_SKILLS
+    if (more && left <= 0) break
+    if (more && !hasWords(content, s.id)) continue
+    const steps = review(content, attempts, s.id, (id) => answered.has(id), DUE_EXERCISES, today)
+    const size = steps.reduce((n, step) => n + (step.words?.length ?? 1), 0)
+    /* Empty if the course no longer has these exercises. */
+    if (!steps.length || (more && (size > left || !steps.every((step) => step.words)))) continue
+    session.push({ type: 'review', skillId: s.id, steps, reason: { kind: 'due', lastDay: s.lastDay! } })
+    left -= size
+  }
+  return session
 }
 
 /**
@@ -178,6 +258,7 @@ export function nextSession(content: CourseContent, attempts: readonly Attempt[]
 
   const { hasStarted, toTeach } = teaching(content, attempts)
   const reviews = dueReviews(content, attempts, today)
+  const learnt = taught(content, attempts)
   /* For each skill needed by a chosen theme, the first skill that needs it. One level only, or a theme would bring half of the course. */
   const prepares = new Map<string, string>()
   const chosen = skills.filter((s) => s.hard).flatMap((s) => {
@@ -205,8 +286,8 @@ export function nextSession(content: CourseContent, attempts: readonly Attempt[]
     }
     const s = skills.find((o) => o.id === id)
     if (!s || isPassed(content, attempts, id)) continue
-    const lesson = activityFor(content, attempts, id, { kind: 'next' })
-    if (lesson?.type !== 'lesson') continue
+    const lesson = lessonLeft(content, learnt, id, { kind: 'next' })
+    if (!lesson) continue
     const target = prepares.get(id)
     const reason: Reason =
       s.state !== 'unseen'

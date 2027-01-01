@@ -1,6 +1,6 @@
 # Plan : vocabulaire et évaluation de niveau (anglais)
 
-**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots.** La suite n’est pas commencée.
+**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots et le suivi de chaque mot.** La suite n’est pas commencée.
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -20,7 +20,7 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 ## Étapes
 
 - [x] **1. Première série :** V1 à V25, en 25 leçons courtes, une par liste. Le plan en prévoyait 17, une par épisode, mais une leçon n’appartient qu’à une notion : deux listes sur des thèmes différents se révisent mieux à part.
-- [ ] **2. Suivre chaque mot.** Aujourd’hui, une erreur compte pour toute la liste. Avec près de 800 mots, les révisions seraient trop imprécises.
+- [x] **2. Suivre chaque mot.** Une erreur ne compte plus pour toute la liste : seul le mot raté revient. Règles dans `docs/agents/progression.md`, choix en P94.
 - [ ] **3. Deuxième série, A1 :** V26 à V41, 16 leçons courtes.
 - [ ] **4. Évaluation A1 → A2 :** les questions, le calcul, l’écran.
 - [ ] **5. Deuxième série, A2 :** V42 à V63, 22 leçons courtes.

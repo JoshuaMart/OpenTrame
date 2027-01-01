@@ -1,7 +1,8 @@
-import { canAssess, courseProgress, dayOf, dueReviews, estimateLevel, lastTest, stagesOf, type CourseContent } from '@opentrame/progress'
+import { canAssess, courseProgress, dayOf, dueReviews, estimateLevel, hasWords, lastTest, missedWords, stagesOf, type CourseContent } from '@opentrame/progress'
 import type { Step } from '@opentrame/schema'
 import { Icon } from '@opentrame/ui'
 import type { AppState } from './app.ts'
+import { Missed } from './doing.tsx'
 import { Welcome } from './onboarding.tsx'
 import { CourseHeader, CourseLine, stageName, summary, Title } from './screens.tsx'
 import { HELD, heldOf, plural, shortDate, sourceOf, whenIs, type Held } from './words.ts'
@@ -126,13 +127,13 @@ export function Progress({ app }: { app: AppState }) {
                     <Icon name={known ? 'check' : 'down'} />
                   </summary>
                   <ul className="held">
-                    {chapter.skills.map((id) => <li key={id} className={held(id)}><b>{titleOf(id)}</b><span>{capital(HELD[held(id)])}</span></li>)}
+                    {chapter.skills.map((id) => <li key={id} className={held(id)}><b>{titleOf(id)}</b><span>{capital(HELD[held(id)])}</span>{held(id) !== 'unseen' && <Missed words={missedWords(content, app.attempts, id)} lang={course.targetLanguage} />}</li>)}
                   </ul>
                 </details>
               )
             })}
           </div>
-          <p className="muted">« Acquis », c’est trois réussites de suite, sur deux jours au moins.</p>
+          <p className="muted">« Acquis », c’est trois réussites de suite, sur deux jours au moins.{[...met].some((id) => hasWords(content, id)) && ' Pour un mot, deux suffisent.'}</p>
           {left > 0 && <a className="secondary quiet" href="#"><Icon name="learn" />Encore {plural(left, 'épisode')} à découvrir</a>}
         </>
       )}

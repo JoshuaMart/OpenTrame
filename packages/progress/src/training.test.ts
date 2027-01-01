@@ -9,7 +9,7 @@ const content: CourseContent = {
     { id: 'l-a', steps: [{ id: '1', type: 'gap-choice' }, { id: '2', type: 'gap-choice' }] },
     { id: 'p-a', steps: [{ id: '1', type: 'gap-choice' }, { id: '2', type: 'gap-choice' }] },
     { id: 'l-b', steps: [{ id: '1', type: 'gap-choice' }, { id: '2', type: 'speaking' }, { id: '3', type: 'speaking' }] },
-    { id: 'l-w', steps: ['1', '2', '3', '4'].map((id) => ({ id, type: 'words' })) },
+    { id: 'l-w', steps: ['1', '2', '3', '4'].map((id) => ({ id, type: 'words', words: [{ text: 'cat' }, { text: 'dog' }] })) },
     { id: 'l-new', steps: [{ id: '1', type: 'gap-choice' }] },
   ] as unknown as Lesson[],
 }

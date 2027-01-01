@@ -14,6 +14,7 @@ const attempt = z.object({
   retry: z.boolean(),
   source: z.enum(['lesson', 'review', 'placement', 'problem']),
   difficulty: z.number().optional(),
+  words: z.array(z.string()).optional(),
   at: z.iso.datetime({ offset: true }),
 })
 const profile = z.object({

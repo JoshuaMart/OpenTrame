@@ -30,10 +30,10 @@ function scheduledDay(counted: readonly Attempt[]): string {
   return card.due.toISOString().slice(0, 10)
 }
 
-const byDate = (a: Attempt, b: Attempt) => Date.parse(a.at) - Date.parse(b.at)
+export const byDate = (a: Attempt, b: Attempt) => Date.parse(a.at) - Date.parse(b.at)
 
-/** State of one skill, from its answers only. Changing a threshold needs no migration. */
-export function skillProgress(attempts: readonly Attempt[]): SkillProgress {
+/** State of one skill, or of one word, from its answers only. Changing a threshold needs no migration. */
+export function skillProgress(attempts: readonly Attempt[], needed = STREAK): SkillProgress {
   if (!attempts.length) return { state: 'unseen', streak: 0, missed: false, due: null, lastDay: null }
   const sorted = attempts.toSorted(byDate)
   const lastDay = dayOf(sorted.at(-1)!.at)
@@ -42,7 +42,7 @@ export function skillProgress(attempts: readonly Attempt[]): SkillProgress {
   const streak = counted.length - 1 - lastWrong
   /* The days of the whole streak: the last three answers are often from one session, so from one day. */
   const days = new Set(counted.slice(lastWrong + 1).map((a) => dayOf(a.at)))
-  const mastered = streak >= STREAK && days.size >= DAYS
+  const mastered = streak >= needed && days.size >= DAYS
   /* A fragile skill needs a success on another day: waiting longer than tomorrow would be useless. */
   const due = mastered ? scheduledDay(counted) : dayFromNumber(dayNumber(lastDay) + 1)
   return { state: mastered ? 'mastered' : 'fragile', streak, missed: lastWrong >= 0 && streak === 0, due, lastDay }

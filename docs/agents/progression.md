@@ -1,6 +1,6 @@
 # Modèle de progression
 
-**Proposé** (P9, P10, P13, P14, P19, P26, P27). **Le code est la référence :** `packages/progress`.
+**Proposé** (P9, P10, P13, P14, P19, P26, P27, P94). **Le code est la référence :** `packages/progress`.
 
 ## Principe
 
@@ -30,6 +30,19 @@ Compter les jours de **toute la série**, pas des 3 dernières réponses. Une s�
 Une erreur en révision fait donc repasser la notion à `fragile`. C’est voulu.
 
 Le jour est celui du fuseau de l’appareil au moment de la réponse. Ne pas le recalculer en UTC : une séance à minuit changerait de jour.
+
+## Mots
+
+**Proposé** (P94). Code : `packages/progress/src/words.ts`. Concerne les étapes `words`.
+
+- **Chaque mot d’une liste a son état**, calculé comme celui d’une notion, avec deux réussites de suite au lieu de trois, sur deux jours.
+- **Rien de plus n’est enregistré que les mots posés** (`words` dans `Attempt`). Une erreur nomme déjà son mot dans `answer`. Quand la liste est finie, les autres mots étaient justes du premier coup. Les réponses d’avant P94 se lisent donc aussi mot par mot.
+- Une liste arrêtée en route ne dit rien des mots sans erreur. Un mot jamais posé dans une liste déjà vue revient avec elle.
+- Le test rapide pose trois mots : les autres restent inconnus. Dans un ancien test, seul le dernier mot posé est connu.
+- **Une notion avec des mots vaut sa partie la moins sûre :** chaque mot, et ses autres exercices pris ensemble. Elle est acquise quand tout l’est, et revient à la date de la première partie due. `streak` reste celui de toutes ses réponses.
+- Une révision due ne pose que les mots prévus, et les autres exercices seulement si eux aussi sont dus.
+- Un entraînement ou une révision du parcours pose quatre mots de la liste, les moins sûrs d’abord. Une leçon refaite les pose tous.
+- À la fin d’une séance, chaque mot compte pour une réponse. Les mots ratés sont nommés, là et dans « Progression » (`missedWords`).
 
 ## Évaluation de départ
 
@@ -115,7 +128,7 @@ L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leç
 
 **Proposé** (P27). `nextSession` renvoie une liste d’activités :
 
-1. les révisions dues, les plus anciennes d’abord : 2 notions au plus, 2 exercices chacune ;
+1. les révisions dues, celles qui attendent depuis le plus longtemps d’abord : 2 notions, 2 exercices chacune. D’autres s’y ajoutent si elles ne posent que des mots, tant que les révisions font 8 questions au plus ;
 2. **une** leçon : la première qui a encore des exercices à faire, dans cet ordre : chapitre choisi (`chapter`), thèmes prioritaires (`focus`), puis les chapitres à partir de celui du point de départ (`start`). Quand les leçons d’un chapitre sont finies, sa [révision](#revisions-du-parcours) passe avant la leçon suivante, seule dans la séance ;
 3. sans leçon ni révision, un entraînement facultatif.
 
@@ -133,6 +146,17 @@ Une notion jamais vue dont un thème choisi a besoin (`requires`) passe juste av
 L’interface affiche le contenu de la séance et la raison du choix, issus de cette règle.
 
 **Simulation** (26 décembre 2026, cours d’anglais, 30 jours, une séance par jour, 80 % de réussite la première fois puis 95 %) : 19 notions vues et 16 acquises. Avant les révisions du parcours : 22 et 18. Sans leçon garantie à chaque séance (P20) : 7 et 6. Ces taux sont supposés. Le cours entier demandait environ 65 séances, avant les 19 leçons de P44 et P46.
+
+**Simulation de P94** (1er janvier 2027, mêmes taux, une séance par jour pendant 120 jours, puis deux). La nouvelle règle apprend autant, sans allonger les séances de plus d’une question :
+
+| Après 120 jours | Avant | Avec P94 |
+|---|---|---|
+| Une séance par jour : notions vues, acquises | 64, 45 | 64, 55 |
+| Retard le plus long d’une révision | 11 jours | 14 jours |
+| Deux séances par jour : notions vues, acquises | 119, 89 | 119, 100 |
+| Retard le plus long d’une révision | 11 jours | 10 jours |
+
+Une seule suite de tirages au hasard par cas : ne pas lire les petits écarts. Une partie du gain vient du nouvel ordre des révisions, qui vaut pour tous les cours.
 
 ## Entraînement
 
@@ -185,7 +209,7 @@ Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, le
 - L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
 - Un fichier non reconnu ne change rien.
 - Le réglage des sons et le choix de la correction restent ceux du téléphone. Absents d’un ancien fichier, les sons sont actifs.
-- Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne. La version 2 ajoute les réponses aux problèmes. La version 1 se lit toujours.
+- Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne. La version 2 ajoute les réponses aux problèmes. La version 1 se lit toujours. Un champ facultatif qu’une ancienne application peut ignorer, comme `words`, ne demande pas de nouvelle version.
 
 ## Mémoire
 

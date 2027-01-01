@@ -1,4 +1,4 @@
-import { chapterOf, MAX_QUESTIONS, nextQuestion, PASS, placementResult, type PlacementAnswer } from '@opentrame/progress'
+import { chapterOf, hasWords, MAX_QUESTIONS, nextQuestion, PASS, placementResult, type PlacementAnswer } from '@opentrame/progress'
 import { Icon, Stage, StepView } from '@opentrame/ui'
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
@@ -40,8 +40,8 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
   const question = stopped ? null : nextQuestion(content, answers, only)
   const step = question && lessons.find((l) => l.id === question.lessonId)?.steps.find((s) => s.id === question.stepId)
   if (question && step) {
-    const save = (answer: string, correct: boolean) => {
-      app.record({ ...question, courseId, answer, correct, assisted: false, retry: false, source: 'placement' })
+    const save = (answer: string, correct: boolean, words?: string[]) => {
+      app.record({ ...question, courseId, answer, correct, assisted: false, retry: false, source: 'placement', ...(words && { words }) })
       setAnswers([...answers, { ...question, correct }])
     }
     return (
@@ -58,7 +58,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
           lang={course.targetLanguage}
           staging={stagingOf(content, chapterOf(content, question.skillId)!, question.lessonId, question.stepId)}
           nextLabel=""
-          onAnswer={(a) => save(a.answer, a.correct)}
+          onAnswer={(a) => save(a.answer, a.correct, a.words)}
           onNext={() => {}}
         />
         <button type="button" className="secondary quiet" onClick={() => save('unknown', false)}>Je ne sais pas</button>
@@ -73,7 +73,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
         <Title>{skill?.title ?? ''}</Title>
         <p className="lead">
           {own.verdict === 'passed'
-            ? 'C’est réussi. Encore une bonne réponse un autre jour, et ce sera acquis.'
+            ? hasWords(content, own.id) ? 'C’est réussi. Les autres mots viendront en révision.' : 'C’est réussi. Encore une bonne réponse un autre jour, et ce sera acquis.'
             : own.verdict === 'failed'
               ? 'Pas encore. La leçon va vous aider.'
               : 'Il manque des réponses pour le dire.'}

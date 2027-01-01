@@ -15,6 +15,8 @@ export interface Answer {
   correct: boolean
   assisted: boolean
   retry: boolean
+  /** In a list of words, the ones asked this time. */
+  words?: string[]
 }
 
 export interface StepProps<T extends Step = Step> {
@@ -26,6 +28,8 @@ export interface StepProps<T extends Step = Step> {
   exam?: boolean
   /** A review: what was already taught is not shown again before the question. */
   known?: boolean
+  /** In a list of words, the only ones to ask. */
+  words?: readonly string[] | undefined
   /** Place and faces of the lesson. */
   staging?: Staging | undefined
   /** Called at each try. The first one is the one that counts. */
@@ -485,8 +489,9 @@ interface WordQuestion {
 const EXAM_WORDS = 3
 
 const shuffled = <T,>(list: readonly T[]) => list.map((item) => ({ item, at: Math.random() })).toSorted((a, b) => a.at - b.at).map(({ item }) => item)
-const questionsOf = (words: readonly Word[]): WordQuestion[] =>
-  shuffled(words).map((word, i) => ({ word, way: i % 2 ? 'to' : 'from', ear: i > 0 && i % 2 === 0, options: shuffled([word, ...shuffled(words.filter((w) => w !== word)).slice(0, 3)]) }))
+/** `from`: 0 or 1, the way of the first question. Always the same one, a word reviewed alone would never be asked the other way. */
+const questionsOf = (words: readonly Word[], asked: readonly Word[], from: number): WordQuestion[] =>
+  shuffled(asked).map((word, i) => ({ word, way: (i + from) % 2 ? 'to' : 'from', ear: i > 0 && (i + from) % 2 === 0, options: shuffled([word, ...shuffled(words.filter((w) => w !== word)).slice(0, 3)]) }))
 
 const WordList = ({ words, lang }: { words: readonly Word[]; lang: string | undefined }) => (
   <ul className="examples">
@@ -503,10 +508,11 @@ const WordList = ({ words, lang }: { words: readonly Word[]; lang: string | unde
   </ul>
 )
 
-/** The list first, then one question per word. A missed word comes back at the end. */
-function Words({ step, lang, nextLabel, exam, known, staging, onAnswer, onNext }: StepProps<StepOf<'words'>>) {
+/** The list first, then one question per word, or per word to review. A missed word comes back at the end. */
+function Words({ step, lang, nextLabel, exam, known, words: only, staging, onAnswer, onNext }: StepProps<StepOf<'words'>>) {
   const [begun, setBegun] = useState(Boolean(exam || known))
-  const [queue, setQueue] = useState(() => questionsOf(step.words).slice(0, exam ? EXAM_WORDS : undefined))
+  const [all] = useState(() => questionsOf(step.words, only ? step.words.filter((w) => only.includes(w.text)) : step.words, known && Math.random() < 0.5 ? 1 : 0).slice(0, exam ? EXAM_WORDS : undefined))
+  const [queue, setQueue] = useState(all)
   const [chosen, setChosen] = useState<Word | null>(null)
   /** One mistake anywhere is the answer that counts, as in a dialogue. */
   const failed = useRef(false)
@@ -543,7 +549,7 @@ function Words({ step, lang, nextLabel, exam, known, staging, onAnswer, onNext }
   const answer = (w: Word) => {
     const correct = w === word
     const last = correct && queue.length === 1
-    if (!correct || last) onAnswer({ answer: `${word.text} → ${shown(w)}`, correct, assisted: false, retry: failed.current })
+    if (!correct || last) onAnswer({ answer: `${word.text} → ${shown(w)}`, correct, assisted: false, retry: failed.current, words: all.map((q) => q.word.text) })
     if (exam) return !correct || last ? onNext() : setQueue(queue.slice(1))
     if (!correct) failed.current = true
     setChosen(w)

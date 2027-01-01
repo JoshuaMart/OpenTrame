@@ -17,6 +17,8 @@ Une notion acquise peut redevenir fragile si on se trompe en la révisant. C’e
 
 **Proposé :** après trois réussites de suite, réparties sur au moins deux jours. Après un [test rapide](./premier-lancement#le-test-rapide) réussi, une seule suffit, un autre jour. Ce seuil est une hypothèse, à ajuster après les premières semaines d’utilisation.
 
+**Pour le vocabulaire, chaque mot est suivi à part :** deux réussites de suite suffisent, sur deux jours. Une liste est acquise quand tous ses mots et ses phrases le sont. Se tromper sur un mot ne remet pas en cause les autres : lui seul revient le lendemain, et son nom s’affiche à la fin de la leçon et dans « Progression ».
+
 ## Les révisions
 
 Revoir une notion après un délai aide à la retenir. L’application choisit le bon moment, et affiche la date prévue. Une notion ratée revient plus tôt.
@@ -25,7 +27,7 @@ Revoir une notion après un délai aide à la retenir. L’application choisit l
 
 **Proposé.** Une séance contient :
 
-1. Quatre questions à revoir au plus, si des révisions sont prévues.
+1. Quatre exercices à revoir en général, si des révisions sont prévues. Quelques mots en retard peuvent s’y ajouter.
 2. Une leçon : la suite du chapitre en cours, puis des thèmes prioritaires, puis du parcours.
 
 Les révisions ne remplissent jamais toute la séance : on apprend toujours quelque chose de nouveau. Une notion ratée n’est pas reposée aussitôt. Elle revient le lendemain.

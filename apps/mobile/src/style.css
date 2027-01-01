@@ -196,6 +196,8 @@ summary > .icon:last-child { width: 1.15em; height: 1.15em; }
 .states b { display: block; }
 .states p { font-size: var(--t-sm); color: var(--muted); }
 .states b { color: var(--ink); font-size: var(--t-md); }
+.missed { display: block; flex-basis: 100%; color: var(--muted); font-size: var(--t-sm); overflow-wrap: anywhere; }
+.missed span { color: var(--ink); }
 .tint { flex: none; }
 /* What the rings of a line hide: the panel they are drawn on. */
 :is(.by-episode, .known) { --behind: var(--surface); }

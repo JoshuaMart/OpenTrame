@@ -13,11 +13,23 @@ export interface Attempt {
   source: 'lesson' | 'review' | 'placement' | 'problem'
   /** Of the problem, when it was answered: the bank can change later. */
   difficulty?: number | undefined
+  /** In a list of words, the ones that were asked. Absent from old answers: see `wordProgress`. */
+  words?: string[] | undefined
   /** ISO 8601 with the offset of the device: its first ten characters are the learner's own day. */
   at: string
 }
 
 export const counts = (a: Attempt) => !a.assisted && !a.retry
+/** `Map.groupBy` is too recent for some phones. */
+export function groupBy<T>(list: readonly T[], keyOf: (item: T) => string): Map<string, T[]> {
+  const groups = new Map<string, T[]>()
+  for (const item of list) {
+    const own = groups.get(keyOf(item))
+    if (own) own.push(item)
+    else groups.set(keyOf(item), [item])
+  }
+  return groups
+}
 export const dayOf = (at: string) => at.slice(0, 10)
 
 /** `toISOString` would give the UTC day: a session at midnight would change day. */
