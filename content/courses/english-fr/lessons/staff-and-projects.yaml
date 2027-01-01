@@ -1,0 +1,114 @@
+schema: 1
+id: staff-and-projects
+title: "L’entreprise"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: company-words
+    type: words
+    text: "Pour parler de votre travail, ou lire une offre d’emploi."
+    words:
+      - text: "business"
+        translation: "les affaires"
+        note: "C’est aussi une entreprise : a business. On entend « biz-ness »."
+      - text: "staff"
+        translation: "le personnel"
+        note: "Tous ceux qui travaillent au même endroit."
+      - text: "project"
+        translation: "le projet"
+      - text: "earn"
+        translation: "gagner (de l’argent)"
+        note: "Pour l’argent d’un travail. Un match, on le gagne avec win."
+      - text: "uniform"
+        translation: "l’uniforme"
+      - text: "career"
+        translation: "la carrière"
+      - text: "factory"
+        translation: "l’usine"
+        note: "Au pluriel : factories."
+      - text: "worker"
+        translation: "l’ouvrier"
+        note: "Plus largement, toute personne qui travaille."
+
+  - id: pounds-a-day
+    type: gap-choice
+    before: "He"
+    after: "ninety pounds a day."
+    translation: "Il gagne quatre-vingt-dix livres par jour."
+    options:
+      - text: "wins"
+        feedback: "Win, c’est gagner un match ou un jeu. Pour un salaire : he earns."
+      - text: "earns"
+        correct: true
+        feedback: "De l’argent, en échange d’un travail."
+      - text: "gives"
+        feedback: "Give, c’est donner. Gagner de l’argent : he earns."
+
+  - id: in-a-factory
+    type: gap-choice
+    before: "She works in a"
+    after: "."
+    translation: "Elle travaille dans une usine."
+    options:
+      - text: "fabric"
+        feedback: "Fabric, c’est du tissu. L’usine : a factory."
+      - text: "career"
+        feedback: "Career, c’est la carrière. L’usine : a factory."
+      - text: "factory"
+        correct: true
+        feedback: "Là où l’on fabrique."
+
+  - id: job-advert
+    type: reading
+    context: "En allant déjeuner, vous passez devant une usine. Il y a une annonce sur la porte."
+    form: sign
+    title:
+      text: "WE NEED YOU!"
+      translation: "NOUS AVONS BESOIN DE VOUS !"
+    lines:
+      - text: "We need two workers and a manager."
+        translation: "Il nous faut deux ouvriers et un responsable."
+      - text: "You start at seven in the morning, on weekdays."
+        translation: "Vous commencez à sept heures du matin, en semaine."
+      - text: "You earn £100 a day."
+        translation: "Vous gagnez 100 £ par jour."
+      - text: "The uniform is free."
+        translation: "L’uniforme est gratuit."
+    questions:
+      - question: "Combien gagne-t-on par jour ?"
+        line: 3
+        options:
+          - text: "7 livres"
+            feedback: "Sept, c’est une heure. Cherchez earn."
+          - text: "100 livres"
+            correct: true
+            feedback: "You earn £100 a day."
+          - text: "Rien"
+            feedback: "Free, c’est pour l’uniforme. Cherchez earn."
+      - question: "Quand travaille-t-on ?"
+        line: 2
+        options:
+          - text: "En semaine"
+            correct: true
+            feedback: "On weekdays : du lundi au vendredi."
+          - text: "Le week-end"
+            feedback: "Regardez le mot à la fin de la ligne qui donne l’heure."
+          - text: "La nuit"
+            feedback: "Regardez ce qui suit l’heure, dans la deuxième ligne."
+
+  - id: say-it
+    type: speaking
+    context: "Au déjeuner, on vous demande ce qui se passe au bureau."
+    text: "We have a new project."
+    translation: "Nous avons un nouveau projet."
+    tip: "Ici, la voix appuie sur le début de project."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande comment on s’habille à votre travail."
+    text: "We don’t have a uniform."
+    translation: "Nous n’avons pas d’uniforme."
+    tip: "Uniform commence par le son « you » : on dit donc a, pas an."

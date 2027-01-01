@@ -1,0 +1,113 @@
+schema: 1
+id: personal-details
+title: "Informations personnelles"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: about-you
+    type: words
+    text: "De quoi remplir un formulaire, ou répondre à quelqu’un de curieux."
+    words:
+      - text: "age"
+        translation: "l’âge"
+      - text: "nationality"
+        translation: "la nationalité"
+        note: "Au pluriel : nationalities."
+      - text: "single"
+        translation: "célibataire"
+      - text: "partner"
+        translation: "le conjoint"
+        note: "Mari, femme, petit ami ou petite amie : le mot convient à tous. C’est aussi un associé."
+      - text: "area"
+        translation: "le quartier"
+        note: "C’est aussi une région."
+      - text: "password"
+        translation: "le mot de passe"
+      - text: "ID card"
+        translation: "la carte d’identité"
+      - text: "text message"
+        translation: "le SMS"
+        note: "On dit souvent text, tout court."
+
+  - id: belgian-or-french
+    type: gap-choice
+    before: "What’s your"
+    after: "?"
+    translation: "Quelle est votre nationalité ?"
+    options:
+      - text: "nation"
+        feedback: "Nation, c’est le pays et ses habitants. Pour une personne : your nationality."
+      - text: "age"
+        feedback: "Age, c’est l’âge. La nationalité : your nationality."
+      - text: "nationality"
+        correct: true
+        feedback: "Presque comme en français, avec un y à la fin."
+
+  - id: hotel-in-my-area
+    type: gap-choice
+    before: "The hotel is in my"
+    after: "."
+    translation: "L’hôtel est dans mon quartier."
+    options:
+      - text: "area"
+        correct: true
+        feedback: "Votre quartier, sans limites précises."
+      - text: "quarter"
+        feedback: "Quarter, c’est surtout « un quart ». Le quartier où vous vivez : my area."
+      - text: "partner"
+        feedback: "Partner, c’est le conjoint. Le quartier : my area."
+
+  - id: club-card
+    type: reading
+    context: "À la bibliothèque, un club d’anglais présente son nouveau membre."
+    form: sign
+    title:
+      text: "OUR NEW MEMBER"
+      translation: "NOTRE NOUVEAU MEMBRE"
+    lines:
+      - text: "Name: Paul. Age: thirty."
+        translation: "Nom : Paul. Âge : trente ans."
+      - text: "Nationality: Belgian"
+        translation: "Nationalité : belge"
+      - text: "I’m a chef in a hotel."
+        translation: "Je suis chef cuisinier dans un hôtel."
+      - text: "I’m single, and I have two children."
+        translation: "Je suis célibataire, et j’ai deux enfants."
+    questions:
+      - question: "Que fait Paul dans la vie ?"
+        line: 3
+        options:
+          - text: "Il dirige un hôtel"
+            feedback: "Il y travaille, mais pas à la direction. Cherchez le mot juste après I’m a."
+          - text: "Il fait la cuisine"
+            correct: true
+            feedback: "A chef : il est chef cuisinier."
+          - text: "Il donne des cours d’anglais"
+            feedback: "C’est un club d’anglais, mais Paul y est un membre. Cherchez son métier."
+      - question: "Que sait-on de sa famille ?"
+        line: 4
+        options:
+          - text: "Il est marié"
+            feedback: "Single dit le contraire. Lisez la suite de la ligne."
+          - text: "Il a deux frères"
+            feedback: "Il y a bien le mot two, mais lisez celui qui suit."
+          - text: "Il a deux enfants"
+            correct: true
+            feedback: "I have two children : deux enfants."
+
+  - id: say-it
+    type: speaking
+    context: "Au téléphone, on remplit un formulaire avec vous."
+    text: "I’m single."
+    translation: "Je suis célibataire."
+    tip: "La voix appuie sur le début de single."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "À l’accueil, on vérifie qui vous êtes."
+    text: "This is my ID card."
+    translation: "C’est ma carte d’identité."
+    tip: "ID se dit lettre par lettre : « aï di »."

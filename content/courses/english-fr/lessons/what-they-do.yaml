@@ -1,0 +1,73 @@
+schema: 1
+id: what-they-do
+title: "Les métiers"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: eight-jobs
+    type: words
+    text: "Une question revient à chaque rencontre : vous faites quoi dans la vie ?"
+    words:
+      - text: "cleaner"
+        translation: "l’agent d’entretien"
+      - text: "mechanic"
+        translation: "le mécanicien"
+      - text: "farmer"
+        translation: "l’agriculteur"
+      - text: "pilot"
+        translation: "le pilote"
+      - text: "scientist"
+        translation: "le scientifique"
+        note: "Le début se dit « saï », et le c ne s’entend pas."
+      - text: "artist"
+        translation: "l’artiste"
+      - text: "journalist"
+        translation: "le journaliste"
+      - text: "chef"
+        translation: "le chef cuisinier"
+        note: "Seulement en cuisine. Le chef au travail, c’est boss."
+
+  - id: she-writes
+    type: gap-choice
+    before: "She’s"
+    after: "."
+    translation: "Elle est journaliste."
+    options:
+      - text: "journalist"
+        feedback: "Pour une seule personne, un métier prend a : she’s a journalist."
+      - text: "a journalist"
+        correct: true
+        feedback: "Pour une seule personne, il faut a devant le métier."
+      - text: "an journalist"
+        feedback: "An va devant une voyelle, comme dans an artist. Ici : a journalist."
+
+  - id: my-parents
+    type: gap-choice
+    before: "My parents are"
+    after: "."
+    translation: "Mes parents sont agriculteurs."
+    options:
+      - text: "farmers"
+        correct: true
+        feedback: "Ils sont deux : pas de a, et un -s à la fin."
+      - text: "a farmers"
+        feedback: "A sert pour une seule personne. Pour vos deux parents : farmers."
+      - text: "farmer"
+        feedback: "Ils sont deux, il faut donc un -s : farmers."
+
+  - id: say-it
+    type: speaking
+    context: "Dans l’avion, votre voisin connaît tous les boutons."
+    text: "Are you a pilot?"
+    translation: "Vous êtes pilote ?"
+    tip: "Le i de pilot se dit « aï »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande ce que fait votre cousin."
+    text: "He’s a chef in Paris."
+    translation: "Il est chef cuisinier à Paris."
+    tip: "Chef commence comme en français, par un « ch » doux."

@@ -1,0 +1,114 @@
+schema: 1
+id: blankets-and-bins
+title: "Objets de la maison"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: useful-things
+    type: words
+    text: "Ce qu’il faut trouver vite, le premier soir dans un logement."
+    words:
+      - text: "blanket"
+        translation: "la couverture"
+      - text: "clock"
+        translation: "l’horloge"
+        note: "Au mur ou sur un meuble. Au poignet, c’est watch."
+      - text: "drawer"
+        translation: "le tiroir"
+        note: "Se dit en une seule syllabe."
+      - text: "bin"
+        translation: "la poubelle"
+        note: "Au Royaume-Uni. Aux États-Unis : trash can."
+      - text: "heating"
+        translation: "le chauffage"
+      - text: "wardrobe"
+        translation: "l’armoire"
+        note: "Au Royaume-Uni. Aux États-Unis : closet, ou armoire pour le meuble."
+      - text: "cooker"
+        translation: "la cuisinière (l’appareil)"
+        note: "L’appareil. La personne qui cuisine, c’est cook. Aux États-Unis : stove."
+      - text: "soap"
+        translation: "le savon"
+
+  - id: new-cooker
+    type: gap-choice
+    before: "There’s a new"
+    after: "in the kitchen."
+    translation: "Il y a une cuisinière neuve dans la cuisine."
+    options:
+      - text: "cook"
+        feedback: "Cook, c’est une personne qui cuisine. L’appareil : a cooker."
+      - text: "cooker"
+        correct: true
+        feedback: "L’appareil, avec -er."
+      - text: "cooking"
+        feedback: "Cooking, c’est la cuisine que l’on fait. L’appareil : a cooker."
+
+  - id: in-the-bin
+    type: gap-choice
+    before: "Put it in the"
+    after: "."
+    translation: "Mettez-le à la poubelle."
+    options:
+      - text: "blanket"
+        feedback: "Blanket, c’est la couverture. La poubelle : the bin."
+      - text: "drawer"
+        feedback: "Drawer, c’est le tiroir. La poubelle : the bin."
+      - text: "bin"
+        correct: true
+        feedback: "Là où l’on jette les ordures."
+
+  - id: friends-flat
+    type: reading
+    context: "Une amie vous prête son appartement pour une nuit. Elle a laissé un mot sur la table."
+    form: sign
+    title:
+      text: "WELCOME!"
+      translation: "BIENVENUE !"
+    lines:
+      - text: "The blankets are in the wardrobe."
+        translation: "Les couvertures sont dans l’armoire."
+      - text: "There’s soap in the bathroom."
+        translation: "Il y a du savon dans la salle de bains."
+      - text: "The cooker is old, but it works."
+        translation: "La cuisinière est vieille, mais elle marche."
+      - text: "The heating is broken. Sorry!"
+        translation: "Le chauffage est cassé. Désolée !"
+    questions:
+      - question: "Où sont les couvertures ?"
+        line: 1
+        options:
+          - text: "Dans l’armoire"
+            correct: true
+            feedback: "In the wardrobe."
+          - text: "Dans un tiroir"
+            feedback: "Il n’y a pas de drawer dans ce mot. Cherchez blankets."
+          - text: "Dans la salle de bains"
+            feedback: "Là-bas, il y a le savon. Cherchez blankets."
+      - question: "Qu’est-ce qui ne marche pas ?"
+        line: 4
+        options:
+          - text: "La cuisinière"
+            feedback: "Elle est vieille, mais it works. Cherchez broken."
+          - text: "L’horloge"
+            feedback: "Le mot ne parle pas de clock. Cherchez broken."
+          - text: "Le chauffage"
+            correct: true
+            feedback: "The heating is broken."
+
+  - id: say-it
+    type: speaking
+    context: "Chez un ami, la nuit est froide."
+    text: "Can I have a blanket?"
+    translation: "Je peux avoir une couverture ?"
+    tip: "La voix appuie sur le début de blanket."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous êtes dans la salle de bains, les mains sous l’eau."
+    text: "There’s no soap."
+    translation: "Il n’y a pas de savon."
+    tip: "Le oa de soap se dit comme le o de no."

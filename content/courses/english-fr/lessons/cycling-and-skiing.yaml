@@ -1,0 +1,74 @@
+schema: 1
+id: cycling-and-skiing
+title: "Les sports"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: eight-sports
+    type: words
+    text: "Sur l’eau, sur la neige ou en salle, il y en a pour tous les goûts."
+    words:
+      - text: "cycling"
+        translation: "le vélo"
+        note: "Avec go : we go cycling. Pareil pour running, fishing, skiing, sailing, skating et riding."
+      - text: "running"
+        translation: "la course à pied"
+      - text: "fishing"
+        translation: "la pêche"
+      - text: "skiing"
+        translation: "le ski"
+      - text: "sailing"
+        translation: "la voile"
+      - text: "skating"
+        translation: "le patin"
+      - text: "riding"
+        translation: "l’équitation"
+        note: "On précise souvent horse riding."
+      - text: "gym"
+        translation: "la salle de sport"
+        note: "Le lieu : I’m at the gym."
+
+  - id: with-friends
+    type: gap-choice
+    before: "We"
+    after: "with friends."
+    translation: "Nous faisons du vélo avec des amis."
+    options:
+      - text: "make cycling"
+        feedback: "Make, c’est fabriquer. Pour ce sport : we go cycling."
+      - text: "go cycling"
+        correct: true
+        feedback: "Go, puis le sport en -ing."
+      - text: "go to cycling"
+        feedback: "Pas de to devant ces sports en -ing : we go cycling."
+
+  - id: he-loves-it
+    type: gap-choice
+    before: "My father loves"
+    after: "."
+    translation: "Mon père adore la pêche."
+    options:
+      - text: "fishing"
+        correct: true
+        feedback: "Le loisir, avec -ing et sans the."
+      - text: "the fishing"
+        feedback: "Pour un loisir en général, pas de the : he loves fishing."
+      - text: "fish"
+        feedback: "Fish, c’est le poisson. La pêche : fishing."
+
+  - id: say-it
+    type: speaking
+    context: "Vous avez besoin de bouger, et votre chien aussi."
+    text: "I go running with my dog."
+    translation: "Je vais courir avec mon chien."
+    tip: "Le u de running est court, entre « a » et « e »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande ce que vous faites à la montagne en famille."
+    text: "We go skiing with the children."
+    translation: "Nous faisons du ski avec les enfants."
+    tip: "Skiing a deux syllabes : ski-ing."

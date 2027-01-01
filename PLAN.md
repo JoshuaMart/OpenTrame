@@ -1,6 +1,6 @@
 # Plan : vocabulaire et évaluation de niveau (anglais)
 
-**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots et le suivi de chaque mot.** La suite n’est pas commencée.
+**Validé par le mainteneur le 1er janvier 2027** (D52 et D53 dans `docs/agents/decisions.md`) : les mots, 80 % pour réussir l’évaluation, les minimums par partie, et aucun blocage. Le reste du détail de l’évaluation est proposé (P93). **Fait : la première série de mots, le suivi de chaque mot et la deuxième série A1.** La suite n’est pas commencée.
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -11,7 +11,8 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 | | Entrées couvertes |
 |---|---|
 | Avant ce plan, niveaux A1 et A2 | 711, soit 41 % |
-| **Aujourd’hui, avec la première série** (200 mots) | **922, soit 54 %** |
+| Avec la première série (200 mots) | 922, soit 54 % |
+| **Aujourd’hui, avec la deuxième série A1** (328 mots) | **1 061, soit 62 %** |
 | Avec les deux séries (500 mots) | 1 232, soit 72 % |
 
 - Comptage automatique, à quelques points près. « Couvert » veut dire présent dans une liste ou une phrase juste, pas appris.
@@ -21,7 +22,7 @@ Comparaison avec la [liste de l’examen A2 Key](https://www.cambridgeenglish.or
 
 - [x] **1. Première série :** V1 à V25, en 25 leçons courtes, une par liste. Le plan en prévoyait 17, une par épisode, mais une leçon n’appartient qu’à une notion : deux listes sur des thèmes différents se révisent mieux à part.
 - [x] **2. Suivre chaque mot.** Une erreur ne compte plus pour toute la liste : seul le mot raté revient. Règles dans `docs/agents/progression.md`, choix en P94.
-- [ ] **3. Deuxième série, A1 :** V26 à V41, 16 leçons courtes.
+- [x] **3. Deuxième série, A1 :** V26 à V41, en 16 leçons courtes, dont huit avec une lecture, une par épisode (P95).
 - [ ] **4. Évaluation A1 → A2 :** les questions, le calcul, l’écran.
 - [ ] **5. Deuxième série, A2 :** V42 à V63, 22 leçons courtes.
 - [ ] **6. Évaluation A2 → B1 :** les questions seulement, le code est le même.
@@ -123,21 +124,23 @@ Tous sont dans la liste de Cambridge, et aucun n’apparaissait avant ce plan da
 
 ### Deuxième série, A1 (128 mots, 16 listes)
 
+Écrites. Cinq listes ont une notion à part au lieu de la notion existante prévue d’abord : V27, V31, V36, V37 et V38 (P95).
+
 | N° | Épisode | Liste | Mots | Notion | À signaler |
 |---|---|---|---|---|---|
 | V26 | 2 · Se présenter | **Informations personnelles** | *age* l’âge · *nationality* la nationalité · *single* célibataire · *partner* le conjoint · *area* le quartier · *password* le mot de passe · *ID card* la carte d’identité · *text message* le SMS | nouvelle | *I am thirty*, jamais *I have thirty* |
-| V27 | 2 · Se présenter | **Les métiers** | *cleaner* l’agent d’entretien · *mechanic* le mécanicien · *farmer* l’agriculteur · *pilot* le pilote · *scientist* le scientifique · *artist* l’artiste · *journalist* le journaliste · *chef* le chef cuisinier | `words-work` | *I’m a pilot*, avec *a* |
-| V28 | 3 · Famille | **Décrire quelqu’un** | *slim* mince · *pretty* joli · *blond* blond · *brave* courageux · *good-looking* beau · *popular* apprécié · *helpful* serviable · *pleasant* agréable | `words-people` | Faux ami : *brave* |
+| V27 | 2 · Se présenter | **Les métiers** | *cleaner* l’agent d’entretien · *mechanic* le mécanicien · *farmer* l’agriculteur · *pilot* le pilote · *scientist* le scientifique · *artist* l’artiste · *journalist* le journaliste · *chef* le chef cuisinier | `words-jobs` | *I’m a pilot*, avec *a* |
+| V28 | 3 · Famille | **Décrire quelqu’un** | *slim* mince · *pretty* joli, mignon · *blond* aux cheveux blonds · *brave* courageux · *good-looking* beau (une personne) · *popular* apprécié · *helpful* serviable · *pleasant* agréable | `words-people` | Faux ami : *brave* |
 | V29 | 3 · Famille | **Les animaux** | *rabbit* le lapin · *mouse* la souris · *puppy* le chiot · *kitten* le chaton · *sheep* le mouton · *duck* le canard · *lion* le lion · *snake* le serpent | nouvelle | *Mouse, mice* ; *sheep* ne change pas au pluriel |
 | V30 | 4 · Ce que l’on aime | **Les sports** | *cycling* le vélo · *running* la course à pied · *fishing* la pêche · *skiing* le ski · *sailing* la voile · *skating* le patin · *riding* l’équitation · *gym* la salle de sport | `words-free-time` | *Go cycling, go fishing* |
-| V31 | 4 · Ce que l’on aime | **Musique et écrans** | *band* le groupe de musique · *radio* la radio · *television* la télévision · *news* les informations · *cartoon* le dessin animé · *magazine* le magazine · *comic* la bande dessinée · *cinema* le cinéma | `words-free-time` | *The news is*, au singulier |
+| V31 | 4 · Ce que l’on aime | **Musique et écrans** | *band* le groupe de musique · *radio* la radio · *television* la télévision · *news* les informations · *cartoon* le dessin animé · *magazine* le magazine · *comic* la bande dessinée · *cinema* le cinéma | `words-media` | *The news is*, au singulier |
 | V32 | 5 · Sa journée | **Les gestes** | *brush* brosser · *cut* couper · *dry* sécher · *pull* tirer · *push* pousser · *throw* lancer · *relax* se détendre · *stand* être debout | `words-verbs` | *Cut* ne change pas au passé |
-| V33 | 5 · Sa journée | **L’emploi du temps** | *midday* midi · *midnight* minuit · *weekday* le jour de semaine · *beginning* le début · *end* la fin · *diary* l’agenda · *calendar* le calendrier · *timetable* l’horaire | `words-time` | *Agenda* existe en anglais : l’ordre du jour |
+| V33 | 5 · Sa journée | **L’emploi du temps** | *midday* midi · *midnight* minuit · *weekday* le jour de semaine · *beginning* le début · *end* la fin · *diary* l’agenda · *calendar* le calendrier (au mur) · *timetable* l’horaire | `words-time` | *Agenda* existe en anglais : l’ordre du jour |
 | V34 | 5 · Sa journée | **L’entreprise** | *business* les affaires · *staff* le personnel · *project* le projet · *earn* gagner (de l’argent) · *uniform* l’uniforme · *career* la carrière · *factory* l’usine · *worker* l’ouvrier | `words-work` | *Earn* de l’argent, *win* un match |
 | V35 | 6 · Logement | **Les parties de la maison** | *roof* le toit · *ceiling* le plafond · *carpet* la moquette · *curtain* le rideau · *hall* l’entrée · *garage* le garage · *dining room* la salle à manger · *armchair* le fauteuil | `words-home` |  |
-| V36 | 6 · Logement | **Objets de la maison** | *blanket* la couverture · *clock* l’horloge · *drawer* le tiroir · *bin* la poubelle · *heating* le chauffage · *wardrobe* l’armoire · *cooker* la cuisinière · *soap* le savon | `words-home` | *Cooker* est l’appareil, *cook* la personne |
-| V37 | 7 · Café | **À manger, 2** | *garlic* l’ail · *honey* le miel · *cereal* les céréales · *grape* le raisin · *bean* le haricot · *toast* le pain grillé · *banana* la banane · *steak* le steak | `words-food` | Faux ami : *raisin* est le raisin sec |
-| V38 | 8 · Ce qui ne va pas | **Le corps et les soins** | *brain* le cerveau · *blood* le sang · *toe* l’orteil · *toothache* le mal de dents · *toothbrush* la brosse à dents · *temperature* la température · *healthy* en bonne santé · *sick* malade | `words-body` |  |
+| V36 | 6 · Logement | **Objets de la maison** | *blanket* la couverture · *clock* l’horloge · *drawer* le tiroir · *bin* la poubelle · *heating* le chauffage · *wardrobe* l’armoire · *cooker* la cuisinière (l’appareil) · *soap* le savon | `words-household` | *Cooker* est l’appareil, *cook* la personne |
+| V37 | 7 · Café | **À manger, 2** | *garlic* l’ail · *honey* le miel · *cereal* les céréales · *grapes* le raisin · *bean* le haricot · *toast* le pain grillé · *banana* la banane · *steak* le steak | `words-more-food` | Faux ami : *raisin* est le raisin sec |
+| V38 | 8 · Ce qui ne va pas | **Le corps et les soins** | *brain* le cerveau · *blood* le sang · *toe* l’orteil · *toothache* le mal de dents · *toothbrush* la brosse à dents · *temperature* la température · *healthy* en bonne santé · *sick* malade | `words-care` |  |
 | V39 | 8 · Ce qui ne va pas | **Humeur, 2** | *afraid* effrayé · *unhappy* malheureux · *pleased* satisfait · *upset* contrarié · *serious* sérieux · *mad* fou · *hate* détester · *feelings* les sentiments | `words-feelings` | *I am afraid*, « j’ai peur » |
 | V40 | 9 · Son chemin, le train | **Les transports** | *tram* le tramway · *motorbike* la moto · *bicycle* le vélo · *lorry* le camion · *coach* le car · *helicopter* l’hélicoptère · *railway* le chemin de fer · *motorway* l’autoroute | `words-town` | *Coach* est un car, *car* une voiture |
 | V41 | 9 · Son chemin, le train | **Où est-ce ?** | *under* sous · *above* au-dessus de · *between* entre · *beside* à côté de · *in front of* devant · *against* contre · *downstairs* en bas · *top* le haut | nouvelle | Après `place-prepositions` |

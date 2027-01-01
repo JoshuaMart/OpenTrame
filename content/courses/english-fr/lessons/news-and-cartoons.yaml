@@ -1,0 +1,113 @@
+schema: 1
+id: news-and-cartoons
+title: "Musique et écrans"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: sound-and-screen
+    type: words
+    text: "Pour vos soirées, avec ou sans écran."
+    words:
+      - text: "band"
+        translation: "le groupe de musique"
+      - text: "radio"
+        translation: "la radio"
+      - text: "television"
+        translation: "la télévision"
+        note: "En plus court : TV."
+      - text: "news"
+        translation: "les informations"
+        note: "Au singulier, malgré le s : the news is good."
+      - text: "cartoon"
+        translation: "le dessin animé"
+      - text: "magazine"
+        translation: "le magazine"
+      - text: "comic"
+        translation: "la bande dessinée"
+        note: "Aux États-Unis : comic book."
+      - text: "cinema"
+        translation: "le cinéma"
+        note: "Au Royaume-Uni. Aux États-Unis : movie theater."
+
+  - id: at-eight
+    type: gap-choice
+    before: "The news"
+    after: "at eight."
+    translation: "Les informations sont à huit heures."
+    options:
+      - text: "are"
+        feedback: "News ressemble à un pluriel, mais il est au singulier : the news is."
+      - text: "is"
+        correct: true
+        feedback: "Au singulier, comme a film."
+      - text: "have"
+        feedback: "Have, c’est avoir. Et news est au singulier : the news is at eight."
+
+  - id: in-a-band
+    type: gap-choice
+    before: "He plays in a"
+    after: "."
+    translation: "Il joue dans un groupe."
+    options:
+      - text: "team"
+        feedback: "Team, c’est une équipe de sport. Le groupe de musique : a band."
+      - text: "cartoon"
+        feedback: "Cartoon, c’est le dessin animé. Le groupe : a band."
+      - text: "band"
+        correct: true
+        feedback: "Un groupe de musique."
+
+  - id: film-club
+    type: reading
+    context: "En arrivant au cours, vous voyez une affiche à l’entrée de l’école."
+    form: sign
+    title:
+      text: "FILM CLUB"
+      translation: "CINÉ-CLUB"
+    lines:
+      - text: "Do you like old films and cartoons?"
+        translation: "Aimez-vous les vieux films et les dessins animés ?"
+      - text: "We’re at the cinema at seven."
+        translation: "Nous sommes au cinéma à sept heures."
+      - text: "Our band plays at nine."
+        translation: "Notre groupe joue à neuf heures."
+      - text: "We don’t watch the news!"
+        translation: "Nous ne regardons pas les informations !"
+    questions:
+      - question: "À quelle heure y a-t-il de la musique ?"
+        line: 3
+        options:
+          - text: "À 7 heures"
+            feedback: "À sept heures, c’est le film. Cherchez band."
+          - text: "À 8 heures"
+            feedback: "Cette heure n’est pas sur l’affiche. Cherchez band."
+          - text: "À 9 heures"
+            correct: true
+            feedback: "Our band plays at nine."
+      - question: "Que regarde-t-on dans ce club ?"
+        line: 1
+        options:
+          - text: "Des dessins animés"
+            correct: true
+            feedback: "Old films and cartoons."
+          - text: "Les informations"
+            feedback: "Regardez bien la dernière ligne : il y a un don’t."
+          - text: "Des matchs"
+            feedback: "L’affiche ne parle pas de sport. Cherchez like."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande ce que vous regardez le soir."
+    text: "I don’t have a television."
+    translation: "Je n’ai pas de télévision."
+    tip: "La voix appuie sur le début de television."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande ce que vous faites en cuisinant."
+    text: "I listen to the radio."
+    translation: "J’écoute la radio."
+    tip: "Le a de radio se dit « éï »."

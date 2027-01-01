@@ -1,0 +1,113 @@
+schema: 1
+id: toast-and-honey
+title: "D’autres aliments"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: more-food
+    type: words
+    text: "Du petit déjeuner au dîner, avec un peu d’ail au milieu."
+    words:
+      - text: "garlic"
+        translation: "l’ail"
+      - text: "honey"
+        translation: "le miel"
+      - text: "cereal"
+        translation: "les céréales"
+        note: "En général au singulier, sans -s."
+      - text: "grapes"
+        translation: "le raisin"
+        note: "Un seul grain : a grape. Raisin, en anglais, c’est le raisin sec."
+      - text: "bean"
+        translation: "le haricot"
+        note: "Le plus souvent au pluriel : beans."
+      - text: "toast"
+        translation: "le pain grillé"
+        note: "Sans -s : some toast."
+      - text: "banana"
+        translation: "la banane"
+      - text: "steak"
+        translation: "le steak"
+
+  - id: fresh-fruit
+    type: gap-choice
+    before: "I’d like some"
+    after: "."
+    translation: "Je voudrais du raisin."
+    options:
+      - text: "raisins"
+        feedback: "Raisins, ce sont des raisins secs. Le fruit frais : some grapes."
+      - text: "grapes"
+        correct: true
+        feedback: "Au pluriel, parce qu’il y a plusieurs grains."
+      - text: "grape"
+        feedback: "Grape, c’est un seul grain. Pour en manger plusieurs : some grapes."
+
+  - id: with-honey
+    type: gap-choice
+    before: "I’d like"
+    after: "with honey."
+    translation: "Je voudrais du pain grillé avec du miel."
+    options:
+      - text: "a toast"
+        feedback: "A toast, c’est lever son verre à quelqu’un. Le pain grillé : some toast."
+      - text: "some toasts"
+        feedback: "Comme bread, ce mot ne prend pas de -s : some toast."
+      - text: "some toast"
+        correct: true
+        feedback: "Comme bread : some, et pas de -s."
+
+  - id: morning-menu
+    type: reading
+    context: "Un café du centre-ville a glissé sa carte dans votre boîte aux lettres."
+    form: sign
+    title:
+      text: "MORNING MENU"
+      translation: "CARTE DU MATIN"
+    lines:
+      - text: "Toast with butter and honey: £3"
+        translation: "Pain grillé avec du beurre et du miel : 3 £"
+      - text: "Cereal with milk and a banana: £4"
+        translation: "Céréales avec du lait et une banane : 4 £"
+      - text: "Steak sandwich with garlic butter: £9"
+        translation: "Sandwich au steak avec du beurre à l’ail : 9 £"
+      - text: "Would you like some fruit? We have grapes!"
+        translation: "Voulez-vous des fruits ? Nous avons du raisin !"
+    questions:
+      - question: "Qu’est-ce qui coûte 4 livres ?"
+        line: 2
+        options:
+          - text: "Du pain grillé"
+            feedback: "Lui, il coûte trois livres. Cherchez £4."
+          - text: "Des céréales"
+            correct: true
+            feedback: "Cereal, avec du lait et une banane."
+          - text: "Un sandwich"
+            feedback: "C’est ce qu’il y a de plus cher. Cherchez £4."
+      - question: "Qu’y a-t-il dans le sandwich ?"
+        line: 3
+        options:
+          - text: "Du steak et du beurre à l’ail"
+            correct: true
+            feedback: "Steak et garlic butter."
+          - text: "Du jambon et du fromage"
+            feedback: "Un classique, mais pas sur cette carte. Cherchez sandwich."
+          - text: "Du beurre et du miel"
+            feedback: "Cela, c’est avec le pain grillé. Cherchez sandwich."
+
+  - id: say-it
+    type: speaking
+    context: "Vous ne supportez pas l’ail, et le plat sent bon."
+    text: "Is there any garlic in it?"
+    translation: "Est-ce qu’il y a de l’ail dedans ?"
+    tip: "La voix appuie sur le début de garlic."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Le serveur prend votre commande."
+    text: "I’d like a steak, please."
+    translation: "Je voudrais un steak, s’il vous plaît."
+    tip: "Steak se dit « stéïk »."

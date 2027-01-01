@@ -1,0 +1,74 @@
+schema: 1
+id: roof-and-garage
+title: "Les parties de la maison"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: around-the-house
+    type: words
+    text: "Du toit au garage, pour visiter une maison sans montrer du doigt."
+    words:
+      - text: "roof"
+        translation: "le toit"
+      - text: "ceiling"
+        translation: "le plafond"
+      - text: "carpet"
+        translation: "la moquette"
+        note: "C’est aussi un tapis."
+      - text: "curtain"
+        translation: "le rideau"
+      - text: "hall"
+        translation: "l’entrée"
+        note: "Au Royaume-Uni. Aux États-Unis, c’est plutôt le couloir. C’est aussi une grande salle."
+      - text: "garage"
+        translation: "le garage"
+      - text: "dining room"
+        translation: "la salle à manger"
+      - text: "armchair"
+        translation: "le fauteuil"
+        note: "Arm, le bras, et chair, la chaise."
+
+  - id: lunch-there
+    type: gap-choice
+    before: "We have lunch in the"
+    after: "."
+    translation: "Nous déjeunons dans la salle à manger."
+    options:
+      - text: "eating room"
+        feedback: "C’est du mot à mot. En anglais : the dining room."
+      - text: "living room"
+        feedback: "Living room, c’est le salon. La salle à manger : the dining room."
+      - text: "dining room"
+        correct: true
+        feedback: "La pièce où l’on mange."
+
+  - id: keys-in-the-hall
+    type: gap-choice
+    before: "Your keys are in the"
+    after: "."
+    translation: "Vos clés sont dans l’entrée."
+    options:
+      - text: "hall"
+        correct: true
+        feedback: "La pièce où l’on arrive, derrière la porte."
+      - text: "entrance"
+        feedback: "Entrance, c’est surtout la porte d’un bâtiment. La pièce, dans un logement : the hall."
+      - text: "ceiling"
+        feedback: "Ceiling, c’est le plafond. L’entrée : the hall."
+
+  - id: say-it
+    type: speaking
+    context: "Vous visitez un appartement, et vous regardez vos pieds."
+    text: "The carpet is very old."
+    translation: "La moquette est très vieille."
+    tip: "La voix appuie sur le début de carpet."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Chez un ami, vous n’avez plus envie de vous lever."
+    text: "I love this armchair."
+    translation: "J’adore ce fauteuil."
+    tip: "Le ch de chair se dit « tch »."

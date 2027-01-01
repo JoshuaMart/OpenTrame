@@ -1,0 +1,75 @@
+schema: 1
+id: slim-and-brave
+title: "Décrire quelqu’un, suite"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: nice-words
+    type: words
+    text: "Huit compliments, ou presque, pour parler de quelqu’un."
+    words:
+      - text: "slim"
+        translation: "mince"
+      - text: "pretty"
+        translation: "joli, mignon"
+        note: "Se dit d’une femme, d’un enfant ou d’un lieu, rarement d’un homme."
+      - text: "blond"
+        translation: "aux cheveux blonds"
+        note: "Souvent écrit blonde pour une femme."
+      - text: "brave"
+        translation: "courageux"
+        note: "Courageux, et pas « brave » comme dans « un brave homme »."
+      - text: "good-looking"
+        translation: "beau (une personne)"
+        note: "Pour un homme comme pour une femme."
+      - text: "popular"
+        translation: "apprécié"
+      - text: "helpful"
+        translation: "serviable"
+      - text: "pleasant"
+        translation: "agréable"
+
+  - id: she-is-brave
+    type: gap-choice
+    before: "She’s very"
+    after: "."
+    translation: "Elle est très courageuse."
+    options:
+      - text: "brave"
+        correct: true
+        feedback: "Pour quelqu’un qui n’a pas froid aux yeux."
+      - text: "courage"
+        feedback: "Courage est le nom, comme en français. Courageuse : brave."
+      - text: "polite"
+        feedback: "Polite, c’est « polie ». Courageuse : brave."
+
+  - id: blond-hair
+    type: gap-choice
+    before: "My aunt has"
+    after: "."
+    translation: "Ma tante a les cheveux blonds."
+    options:
+      - text: "the blond hair"
+        feedback: "Le « les » du français ne se traduit pas : she has blond hair."
+      - text: "hair blond"
+        feedback: "L’adjectif passe devant : blond hair."
+      - text: "blond hair"
+        correct: true
+        feedback: "Sans the, et l’adjectif devant."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie veut tout savoir sur votre cousin."
+    text: "He’s tall and good-looking."
+    translation: "Il est grand et beau."
+    tip: "Dans good et dans looking, oo est un « ou » très court."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande comment sont vos voisins. Ils sont toujours prêts à rendre service."
+    text: "Our neighbours are helpful."
+    translation: "Nos voisins sont serviables."
+    tip: "Helpful commence par un souffle."

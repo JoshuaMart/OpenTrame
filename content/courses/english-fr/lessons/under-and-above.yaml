@@ -1,0 +1,113 @@
+schema: 1
+id: under-and-above
+title: "Où est-ce ?"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: where-is-it
+    type: words
+    text: "Pour retrouver vos clés, ou donner rendez-vous au bon endroit."
+    words:
+      - text: "under"
+        translation: "sous"
+      - text: "above"
+        translation: "au-dessus de"
+      - text: "between"
+        translation: "entre"
+        note: "Entre deux choses : between the bank and the park."
+      - text: "beside"
+        translation: "à côté de"
+        note: "Veut dire la même chose que next to."
+      - text: "in front of"
+        translation: "devant"
+      - text: "against"
+        translation: "contre"
+      - text: "downstairs"
+        translation: "en bas"
+        note: "À l’étage du dessous."
+      - text: "top"
+        translation: "le haut"
+        note: "En haut : at the top."
+
+  - id: meet-at-the-station
+    type: gap-choice
+    before: "The taxis are"
+    after: "the station."
+    translation: "Les taxis sont devant la gare."
+    options:
+      - text: "before"
+        feedback: "Before, c’est « avant », pour le temps. Pour un lieu : in front of."
+      - text: "opposite"
+        feedback: "Opposite, c’est en face, de l’autre côté de la rue. Devant : in front of."
+      - text: "in front of"
+        correct: true
+        feedback: "Trois mots, avec of à la fin."
+
+  - id: small-shop
+    type: gap-choice
+    before: "The shop is"
+    after: "the bank and the library."
+    translation: "La boutique est entre la banque et la bibliothèque."
+    options:
+      - text: "between"
+        correct: true
+        feedback: "Une chose de chaque côté."
+      - text: "beside"
+        feedback: "Beside, c’est « à côté de », pour une seule chose. Entre les deux : between."
+      - text: "under"
+        feedback: "Under, c’est « sous ». Entre les deux : between."
+
+  - id: station-board
+    type: reading
+    context: "Avant de partir en ville, vous cherchez les toilettes de la gare. Un panneau vous aide."
+    form: sign
+    title:
+      text: "WHERE IS IT?"
+      translation: "OÙ EST-CE ?"
+    lines:
+      - text: "The coaches stop in front of the station."
+        translation: "Les cars s’arrêtent devant la gare."
+      - text: "The café is between the shop and the lift."
+        translation: "Le café est entre la boutique et l’ascenseur."
+      - text: "The toilets are downstairs."
+        translation: "Les toilettes sont en bas."
+      - text: "Don’t leave your bicycle against the door!"
+        translation: "Ne laissez pas votre vélo contre la porte !"
+    questions:
+      - question: "Où s’arrêtent les cars ?"
+        line: 1
+        options:
+          - text: "Derrière la gare"
+            feedback: "Relisez les mots juste après stop."
+          - text: "Devant la gare"
+            correct: true
+            feedback: "In front of the station."
+          - text: "En bas"
+            feedback: "En bas, il y a autre chose. Cherchez coaches."
+      - question: "Où est le café ?"
+        line: 2
+        options:
+          - text: "À côté des toilettes"
+            feedback: "Les toilettes sont sur une autre ligne. Cherchez café."
+          - text: "À côté de la porte"
+            feedback: "La porte est sur la ligne des vélos. Cherchez café."
+          - text: "Entre la boutique et l’ascenseur"
+            correct: true
+            feedback: "Between the shop and the lift."
+
+  - id: say-it
+    type: speaking
+    context: "Un ami cherche son sac partout."
+    text: "It’s under the chair."
+    translation: "Il est sous la chaise."
+    tip: "La voix appuie sur le début de under."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Un passant cherche l’arrêt de bus."
+    text: "It’s in front of the station."
+    translation: "Il est devant la gare."
+    tip: "Le o de front est court, entre « a » et « e »."

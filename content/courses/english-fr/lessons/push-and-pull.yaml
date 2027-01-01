@@ -1,0 +1,74 @@
+schema: 1
+id: push-and-pull
+title: "Les gestes"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: eight-moves
+    type: words
+    text: "Des gestes de tous les jours, de la salle de bains au canapé."
+    words:
+      - text: "brush"
+        translation: "brosser"
+      - text: "cut"
+        translation: "couper"
+      - text: "dry"
+        translation: "sécher"
+        note: "Avec she : she dries."
+      - text: "pull"
+        translation: "tirer"
+      - text: "push"
+        translation: "pousser"
+      - text: "throw"
+        translation: "lancer"
+      - text: "relax"
+        translation: "se détendre"
+        note: "Pas de « se » : I relax."
+      - text: "stand"
+        translation: "être debout"
+        note: "Se lever, c’est stand up."
+
+  - id: in-the-morning
+    type: gap-choice
+    before: "I"
+    after: "in the morning."
+    translation: "Je me brosse les cheveux le matin."
+    options:
+      - text: "brush me the hair"
+        feedback: "C’est du mot à mot. L’anglais dit « je brosse mes cheveux » : I brush my hair."
+      - text: "brush my hair"
+        correct: true
+        feedback: "My, et pas de « me »."
+      - text: "brush the hair"
+        feedback: "On dirait ceux de quelqu’un d’autre. Pour les vôtres : I brush my hair."
+
+  - id: the-door
+    type: gap-choice
+    before: "Please"
+    after: "the door."
+    translation: "Poussez la porte, s’il vous plaît."
+    options:
+      - text: "push"
+        correct: true
+        feedback: "Le mot que l’on voit sur la moitié des portes."
+      - text: "pull"
+        feedback: "Pull, c’est « tirer ». Pousser : push."
+      - text: "put"
+        feedback: "Put, c’est « mettre ». Pousser : push."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande ce que vous faites de votre dimanche."
+    text: "I relax on Sundays."
+    translation: "Je me détends le dimanche."
+    tip: "La voix appuie sur la fin de relax."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande ce que vous faites après la douche."
+    text: "I dry my hair."
+    translation: "Je me sèche les cheveux."
+    tip: "Dry se dit « draï »."

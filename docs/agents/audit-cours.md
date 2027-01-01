@@ -12,7 +12,7 @@ Lecteur visé : un adulte francophone qui débute ou reprend l’anglais, et un 
 |---|---|---|---|
 | 1 | **Aucun exercice d’écoute en anglais.** Le bouton « Écouter » lit, mais rien ne demande de comprendre | Constaté | **Fait :** 47 écoutes dans 11 leçons, une par épisode de situation, et des mots à l’oreille |
 | 2 | **Nombres incomplets et prix absents.** 14, 16, 17, 19, 60, 70 et les nombres comme 75 manquaient, alors que des dialogues demandent un prix | Constaté | **Fait :** `more-numbers` |
-| 3 | **Vocabulaire courant absent.** Des verbes comme *write* ou *put*, dix mois sur douze, le métro, l’avion, la plupart des vêtements. 93 mots en listes | Constaté | **Fait en partie :** 5 notions touchées, 84 entrées. La suite au n° 7, puis 200 mots en 25 leçons (P92), et 300 autres prévus dans `PLAN.md` |
+| 3 | **Vocabulaire courant absent.** Des verbes comme *write* ou *put*, dix mois sur douze, le métro, l’avion, la plupart des vêtements. 93 mots en listes | Constaté | **Fait en partie :** 5 notions touchées, 84 entrées. La suite au n° 7, puis 200 mots en 25 leçons (P92), 128 en 16 leçons (P95), et 172 autres prévus dans `PLAN.md` |
 | 4 | **Notion utilisée avant sa leçon.** Le present perfect demande les participes (*been*, *seen*), et `irregular-verbs` était vide | Constaté | **Fait :** `bought-took-came`, `done-seen-been` |
 | 5 | **Même problème pour *much / many*** : `countable-nouns`, sa notion préalable, était vide. *Informations* et *advices* sont des fautes fréquentes de francophones | Constaté, puis supposé | **Fait :** `can-you-count-it` |
 | 6 | **Rien sur *I work* ou *I’m working*.** Les deux temps ont une leçon, mais rien ne les oppose | Constaté | **Fait :** `usually-or-now` |

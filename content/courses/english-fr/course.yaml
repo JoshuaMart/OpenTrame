@@ -142,11 +142,23 @@ skills:
     theme: words
     level: A1
     lessons: [in-class]
+  - id: words-jobs
+    title: Métiers
+    theme: words
+    level: A1
+    requires: [be-present]
+    lessons: [what-they-do]
+  - id: words-personal
+    title: Informations personnelles
+    theme: words
+    level: A1
+    requires: [words-numbers]
+    lessons: [personal-details]
   - id: introduce-yourself
     title: Se présenter, parler de soi
     theme: situations
     level: A1
-    requires: [be-present, be-questions, be-or-have, words-numbers, present-simple, words-classroom, sound-h]
+    requires: [be-present, be-questions, words-jobs, be-or-have, words-numbers, words-personal, present-simple, words-classroom, sound-h]
     lessons: [first-meeting, talk-about-family, waiting-room, first-day, say-who-you-are]
   - id: present-continuous
     title: Dire ce qui se passe maintenant
@@ -313,19 +325,19 @@ skills:
     theme: words
     level: A1
     requires: [words-numbers]
-    lessons: [time-and-days]
+    lessons: [time-and-days, midday-and-midnight]
     practice: [more-words-time]
   - id: words-work
     title: Travail
     theme: words
     level: A1
-    lessons: [work-words, computer-and-desk]
+    lessons: [work-words, computer-and-desk, staff-and-projects]
     practice: [more-words-work]
   - id: words-home
     title: Maison
     theme: words
     level: A1
-    lessons: [home-words, sofa-and-shelf]
+    lessons: [home-words, sofa-and-shelf, roof-and-garage]
     practice: [more-words-home]
   - id: words-body
     title: Corps et santé
@@ -342,12 +354,12 @@ skills:
     title: Verbes de tous les jours
     theme: words
     level: A1
-    lessons: [everyday-verbs]
+    lessons: [everyday-verbs, push-and-pull]
   - id: words-town
     title: Ville et transports
     theme: words
     level: A1
-    lessons: [town-words, corner-and-square]
+    lessons: [town-words, corner-and-square, trams-and-lorries]
     practice: [more-words-town]
   - id: words-clothes
     title: Vêtements et couleurs
@@ -364,13 +376,13 @@ skills:
     title: Temps libre
     theme: words
     level: A1
-    lessons: [free-time, sport-and-stories]
+    lessons: [free-time, sport-and-stories, cycling-and-skiing]
   - id: words-people
     title: Décrire les gens
     theme: words
     level: A1
     requires: [adjectives]
-    lessons: [tall-and-funny]
+    lessons: [tall-and-funny, slim-and-brave]
   - id: words-places
     title: Décrire un lieu
     theme: words
@@ -380,12 +392,18 @@ skills:
     title: Humeur et forme
     theme: words
     level: A1
-    lessons: [how-you-feel, what-you-think]
+    lessons: [how-you-feel, what-you-think, afraid-and-upset]
   - id: words-opinions
     title: Donner son avis, trouver le bon
     theme: words
     level: A1
     lessons: [right-or-wrong]
+  - id: words-animals
+    title: Animaux
+    theme: words
+    level: A1
+    requires: [plurals]
+    lessons: [sheep-and-mice]
   - id: sound-th
     title: Le th
     theme: pronunciation
@@ -395,8 +413,13 @@ skills:
     title: Présenter sa famille
     theme: situations
     level: A1
-    requires: [words-first, words-family, possessives, possessive-s, words-numbers, plurals, adjectives, words-people, sound-th]
+    requires: [words-first, words-family, possessives, possessive-s, words-animals, words-numbers, plurals, adjectives, words-people, sound-th]
     lessons: [kenjis-family, show-family-photos, ask-about-a-photo, say-who-is-who]
+  - id: words-media
+    title: Musique et écrans
+    theme: words
+    level: A1
+    lessons: [news-and-cartoons]
   - id: sound-i
     title: Les deux i
     theme: pronunciation
@@ -411,7 +434,7 @@ skills:
     title: Dire ce que l’on aime
     theme: situations
     level: A1
-    requires: [words-free-time, questions-do, negation-do, short-answers, question-words, words-actions, sound-i]
+    requires: [words-free-time, questions-do, negation-do, short-answers, words-media, question-words, words-actions, sound-i]
     lessons: [what-do-you-like, class-favourites, ask-about-hobbies, likes-aloud]
   - id: final-s
     title: Le s final
@@ -428,8 +451,13 @@ skills:
     title: Raconter sa journée
     theme: situations
     level: A1
-    requires: [words-time, words-verbs, time-prepositions, frequency-adverbs, words-small, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors, final-s]
+    requires: [words-time, time-prepositions, words-verbs, frequency-adverbs, words-small, questions-do, negation-do, short-answers, words-work, present-continuous, basic-connectors, final-s]
     lessons: [text-messages, voice-messages, talk-about-your-day, lunch-with-ben, say-your-day]
+  - id: words-household
+    title: Objets de la maison
+    theme: words
+    level: A1
+    lessons: [blankets-and-bins]
   - id: silent-letters
     title: Les lettres muettes
     theme: pronunciation
@@ -439,8 +467,13 @@ skills:
     title: Visiter un logement
     theme: situations
     level: A1
-    requires: [words-home, a-an-the, there-is, words-places, object-pronouns, can, silent-letters]
+    requires: [words-home, a-an-the, there-is, words-places, object-pronouns, can, words-household, silent-letters]
     lessons: [flat-adverts, flat-by-phone, visit-a-flat, meet-the-neighbour, ask-about-the-flat]
+  - id: words-more-food
+    title: D’autres aliments
+    theme: words
+    level: A1
+    lessons: [toast-and-honey]
   - id: weak-words
     title: Les petits mots avalés
     theme: pronunciation
@@ -450,8 +483,13 @@ skills:
     title: Commander dans un café
     theme: situations
     level: A1
-    requires: [words-food, want-to, there-is, can, some-any, this-that, weak-words]
+    requires: [words-food, want-to, there-is, can, some-any, words-more-food, this-that, weak-words]
     lessons: [the-menu, order-a-tea, busy-cafe, that-cake, order-aloud]
+  - id: words-care
+    title: Soins et santé
+    theme: words
+    level: A1
+    lessons: [teeth-and-temperature]
   - id: sound-r
     title: Le r anglais
     theme: pronunciation
@@ -461,8 +499,13 @@ skills:
     title: Dire ce qui ne va pas
     theme: situations
     level: A1
-    requires: [words-body, was-were, there-is, some-any, words-places, words-feelings, can, sound-r]
+    requires: [words-body, was-were, there-is, some-any, words-places, words-feelings, can, sound-r, words-care]
     lessons: [chemists-notices, queue-at-the-chemists, at-the-chemists, emma-is-worried, say-what-is-wrong]
+  - id: words-where
+    title: Où est-ce ?
+    theme: words
+    level: A1
+    lessons: [under-and-above]
   - id: word-stress
     title: La syllabe forte
     theme: pronunciation
@@ -472,7 +515,7 @@ skills:
     title: Demander son chemin, prendre le train
     theme: situations
     level: A1
-    requires: [words-town, questions-do, question-words, words-opinions, place-prepositions, imperative, word-stress]
+    requires: [words-town, questions-do, question-words, place-prepositions, words-opinions, imperative, words-where, word-stress]
     lessons: [signs-in-town, ask-the-way, at-the-station, station-announcements, on-the-train, ask-on-the-road]
 
   # A2

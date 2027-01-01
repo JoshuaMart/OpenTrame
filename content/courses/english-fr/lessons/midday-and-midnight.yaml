@@ -1,0 +1,75 @@
+schema: 1
+id: midday-and-midnight
+title: "L’emploi du temps"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: time-words
+    type: words
+    text: "Pour fixer un rendez-vous, et surtout pour ne pas l’oublier."
+    words:
+      - text: "midday"
+        translation: "midi"
+        note: "On dit aussi noon, surtout aux États-Unis."
+      - text: "midnight"
+        translation: "minuit"
+      - text: "weekday"
+        translation: "le jour de semaine"
+      - text: "beginning"
+        translation: "le début"
+        note: "Vient de begin, avec un n doublé au milieu."
+      - text: "end"
+        translation: "la fin"
+      - text: "diary"
+        translation: "l’agenda"
+        note: "Au Royaume-Uni. Aux États-Unis : planner ou calendar. C’est aussi un journal intime."
+      - text: "calendar"
+        translation: "le calendrier (au mur)"
+      - text: "timetable"
+        translation: "l’horaire"
+        note: "Celui des trains ou des cours. Aux États-Unis : schedule."
+
+  - id: last-train
+    type: gap-choice
+    before: "The train leaves at"
+    after: "."
+    translation: "Le train part à minuit."
+    options:
+      - text: "midday"
+        feedback: "Midday, c’est midi. Minuit : midnight."
+      - text: "the midnight"
+        feedback: "Après at, pas de the devant une heure : at midnight."
+      - text: "midnight"
+        correct: true
+        feedback: "Mid, le milieu, et night, la nuit."
+
+  - id: in-my-diary
+    type: gap-choice
+    before: "It’s in my"
+    after: "."
+    translation: "C’est dans mon agenda."
+    options:
+      - text: "diary"
+        correct: true
+        feedback: "L’agenda où vous notez vos rendez-vous."
+      - text: "agenda"
+        feedback: "Agenda existe, mais c’est l’ordre du jour d’une réunion. Le vôtre : my diary."
+      - text: "timetable"
+        feedback: "Timetable, c’est l’horaire des trains ou des cours. L’agenda : my diary."
+
+  - id: say-it
+    type: speaking
+    context: "Une amie cherche un jour pour vous voir."
+    text: "I’m at home on weekdays."
+    translation: "Je suis chez moi en semaine."
+    tip: "Le ee de weekdays est un « i » long."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande l’heure de votre cours."
+    text: "My lesson is at midday."
+    translation: "Mon cours est à midi."
+    tip: "La voix appuie sur le début de lesson."

@@ -1,0 +1,113 @@
+schema: 1
+id: sheep-and-mice
+title: "Les animaux"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: eight-animals
+    type: words
+    text: "Certains dorment sur le canapé. D’autres, mieux vaut les voir de loin."
+    words:
+      - text: "rabbit"
+        translation: "le lapin"
+      - text: "mouse"
+        translation: "la souris"
+        note: "Au pluriel : mice."
+      - text: "puppy"
+        translation: "le chiot"
+        note: "Le petit du chien. Au pluriel : puppies."
+      - text: "kitten"
+        translation: "le chaton"
+        note: "Le petit du chat."
+      - text: "sheep"
+        translation: "le mouton"
+        note: "Ne change pas au pluriel : one sheep, two sheep."
+      - text: "duck"
+        translation: "le canard"
+      - text: "lion"
+        translation: "le lion"
+      - text: "snake"
+        translation: "le serpent"
+
+  - id: two-mice
+    type: gap-choice
+    before: "Our children have two"
+    after: "."
+    translation: "Nos enfants ont deux souris."
+    options:
+      - text: "mouses"
+        feedback: "Ce serait logique, mais mouse change complètement : two mice."
+      - text: "mice"
+        correct: true
+        feedback: "Comme men et women, le mot change au milieu."
+      - text: "mouse"
+        feedback: "Mouse, c’est une seule souris. Deux : two mice."
+
+  - id: ten-sheep
+    type: gap-choice
+    before: "The farmer has ten"
+    after: "."
+    translation: "L’agriculteur a dix moutons."
+    options:
+      - text: "sheeps"
+        feedback: "Ce mot ne prend jamais de -s : ten sheep."
+      - text: "ships"
+        feedback: "Ship, avec un i court, c’est un bateau. Les moutons : sheep."
+      - text: "sheep"
+        correct: true
+        feedback: "Un ou dix, le mot reste le même."
+
+  - id: open-farm
+    type: reading
+    context: "Kenji vous montre la photo d’un panneau, à l’entrée d’une ferme."
+    form: sign
+    title:
+      text: "OUR LITTLE FARM"
+      translation: "NOTRE PETITE FERME"
+    lines:
+      - text: "We have twenty sheep and six ducks."
+        translation: "Nous avons vingt moutons et six canards."
+      - text: "The puppies are in the house today."
+        translation: "Les chiots sont dans la maison aujourd’hui."
+      - text: "The rabbits are friendly."
+        translation: "Les lapins sont gentils."
+      - text: "The snake is very old."
+        translation: "Le serpent est très vieux."
+    questions:
+      - question: "Où sont les chiots ?"
+        line: 2
+        options:
+          - text: "Dans la maison"
+            correct: true
+            feedback: "In the house."
+          - text: "Avec les moutons"
+            feedback: "Les moutons sont sur une autre ligne. Cherchez puppies."
+          - text: "Avec les canards"
+            feedback: "Les canards sont sur une autre ligne. Cherchez puppies."
+      - question: "Quel animal est vieux ?"
+        line: 4
+        options:
+          - text: "Le lapin"
+            feedback: "Les lapins sont friendly, « gentils ». Cherchez old."
+          - text: "Le serpent"
+            correct: true
+            feedback: "The snake is very old."
+          - text: "Le canard"
+            feedback: "On sait seulement qu’il y en a six. Cherchez old."
+
+  - id: say-it
+    type: speaking
+    context: "Votre famille s’agrandit, et le nouveau mord déjà vos chaussures."
+    text: "We have a new puppy."
+    translation: "Nous avons un nouveau chiot."
+    tip: "Le u de puppy est court, entre « a » et « e »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous montrez la photo d’un chat de quelques semaines."
+    text: "The kitten is very small."
+    translation: "Le chaton est très petit."
+    tip: "La voix appuie sur le début de kitten."

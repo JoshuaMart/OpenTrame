@@ -1,0 +1,76 @@
+schema: 1
+id: afraid-and-upset
+title: "D’autres émotions"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: more-feelings
+    type: words
+    text: "Pour répondre autre chose que « ça va »."
+    words:
+      - text: "afraid"
+        translation: "effrayé"
+        note: "Avec be : I’m afraid, « j’ai peur »."
+      - text: "unhappy"
+        translation: "malheureux"
+        note: "Le contraire de happy."
+      - text: "pleased"
+        translation: "satisfait"
+      - text: "upset"
+        translation: "contrarié"
+      - text: "serious"
+        translation: "sérieux"
+        note: "Se dit aussi d’un problème grave."
+      - text: "mad"
+        translation: "fou"
+        note: "Aux États-Unis, surtout « en colère »."
+      - text: "hate"
+        translation: "détester"
+      - text: "feelings"
+        translation: "les sentiments"
+        note: "Presque toujours au pluriel dans ce sens."
+
+  - id: of-snakes
+    type: gap-choice
+    before: ""
+    after: "of snakes."
+    translation: "J’ai peur des serpents."
+    options:
+      - text: "I have afraid"
+        feedback: "En anglais, on « est » effrayé, comme on « est » hungry : I’m afraid."
+      - text: "I have fear"
+        feedback: "C’est du mot à mot. En anglais : I’m afraid of snakes."
+      - text: "I’m afraid"
+        correct: true
+        feedback: "Avec be, puis of."
+
+  - id: new-flat
+    type: gap-choice
+    before: "She’s"
+    after: "with her new flat."
+    translation: "Elle est satisfaite de son nouvel appartement."
+    options:
+      - text: "please"
+        feedback: "Please, c’est « s’il vous plaît ». Satisfaite : pleased, avec un d."
+      - text: "pleased"
+        correct: true
+        feedback: "Pleased, puis with."
+      - text: "upset"
+        feedback: "Upset, c’est « contrariée ». Satisfaite : pleased."
+
+  - id: say-it
+    type: speaking
+    context: "Le week-end est fini, et le réveil sonne."
+    text: "I hate Mondays."
+    translation: "Je déteste le lundi."
+    tip: "Hate commence par un souffle."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Ben sort du bureau sans dire un mot."
+    text: "Why is he upset?"
+    translation: "Pourquoi est-il contrarié ?"
+    tip: "La voix appuie sur la fin de upset."

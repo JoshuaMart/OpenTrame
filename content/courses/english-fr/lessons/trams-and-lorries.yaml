@@ -1,0 +1,78 @@
+schema: 1
+id: trams-and-lorries
+title: "Les transports"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: on-the-move
+    type: words
+    text: "Sur la route, sur les rails ou dans les airs."
+    words:
+      - text: "tram"
+        translation: "le tramway"
+        note: "Aux États-Unis : streetcar."
+      - text: "motorbike"
+        translation: "la moto"
+        note: "Aux États-Unis, plutôt motorcycle."
+      - text: "bicycle"
+        translation: "le vélo"
+        note: "Le mot entier. À l’oral, on dit surtout bike."
+      - text: "lorry"
+        translation: "le camion"
+        note: "Au Royaume-Uni. Aux États-Unis : truck. Au pluriel : lorries."
+      - text: "coach"
+        translation: "le car"
+        note: "Pour les longs trajets, au Royaume-Uni. C’est aussi un entraîneur."
+      - text: "helicopter"
+        translation: "l’hélicoptère"
+      - text: "railway"
+        translation: "le chemin de fer"
+        note: "Aux États-Unis : railroad."
+      - text: "motorway"
+        translation: "l’autoroute"
+        note: "Au Royaume-Uni. Aux États-Unis : highway ou freeway."
+
+  - id: coach-at-nine
+    type: gap-choice
+    before: "The"
+    after: "to London leaves at nine."
+    translation: "Le car pour Londres part à neuf heures."
+    options:
+      - text: "car"
+        feedback: "Car, c’est une voiture. Le car : the coach."
+      - text: "coach"
+        correct: true
+        feedback: "Un car, pour les longs trajets."
+      - text: "lorry"
+        feedback: "Lorry, c’est un camion. Le car : the coach."
+
+  - id: on-the-motorway
+    type: gap-choice
+    before: "There’s a"
+    after: "on the motorway."
+    translation: "Il y a un camion sur l’autoroute."
+    options:
+      - text: "lorry"
+        correct: true
+        feedback: "Lorry, avec deux r."
+      - text: "tram"
+        feedback: "Tram, c’est le tramway. Le camion : a lorry."
+      - text: "motorbike"
+        feedback: "Motorbike, c’est la moto. Le camion : a lorry."
+
+  - id: say-it
+    type: speaking
+    context: "On vous demande comment vous allez au bureau."
+    text: "I go to work by tram."
+    translation: "Je vais au travail en tramway."
+    tip: "Dans work, le o se dit presque « eu »."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "On vous demande pourquoi vous êtes à pied."
+    text: "My bicycle is broken."
+    translation: "Mon vélo est cassé."
+    tip: "La voix appuie sur le début de bicycle, « baï »."

@@ -65,7 +65,7 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, préparer une fête | Projets prévus, quand se passer de *the*, *give it to me*, *to* pour dire « pour », *turn it off*, puis une écoute et trois dialogues, et quatre phrases à voix haute | 9 | 37 |
 | **Anglais**, raconter ses expériences | Deux dialogues, et quatre phrases à voix haute. Les règles sont dans « le passé » et « les adverbes » | 3 | 8 |
 | **Anglais**, prendre des nouvelles | Deux dialogues, et quatre phrases à voix haute. Les règles sont dans « le passé » et « les adverbes » | 3 | 8 |
-| **Anglais**, plus de vocabulaire | 200 mots de plus, répartis dans 17 épisodes, avec une lecture par épisode | 25 | 92 |
+| **Anglais**, plus de vocabulaire | 328 mots de plus, répartis dans 17 épisodes, avec une ou deux lectures par épisode | 41 | 148 |
 | **Anglais**, la prononciation | Le *h*, le *th*, *ship* ou *sheep*, le *-s* final, les lettres muettes, les petits mots avalés, la syllabe forte, le *-ed* | 8 | 53 |
 | **Anglais**, les deux présents | *I work* ou *I’m working* | 1 | 4 |
 | **Échecs**, première partie | Déplacements, échec, mat et pat, roque, promotion, prise en passant | 8 | 18 |
@@ -75,7 +75,7 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Échecs**, ouverture avec les Blancs | Système de Londres : mise en place, fou f4 et cavalier e5, attaque du roi, réponses des Noirs, pièges | 12 | 33 |
 | **Échecs**, ouverture avec les Noirs | Pirc et est-indienne : même mise en place, attaquer le centre, plans, attaques des Blancs, pièges | 14 | 33 |
 
-Ces nombres ne comptent pas les deux phrases à dire qui terminent chaque leçon d’anglais sur une règle ou des mots : 230 en tout.
+Ces nombres ne comptent pas les deux phrases à dire qui terminent chaque leçon d’anglais sur une règle ou des mots : 262 en tout.
 
 **Pour les révisions**, l’anglais a aussi 268 phrases d’entraînement : quatre pour chacune des 59 règles de grammaire, et quatre pour huit listes de mots. Elles arrivent les jours suivants, une fois la règle apprise. Elles n’allongent pas le parcours.
 

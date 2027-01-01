@@ -1,0 +1,113 @@
+schema: 1
+id: teeth-and-temperature
+title: "Soins et santé"
+authors: []
+ai: true
+reviewers: []
+
+steps:
+  - id: from-brain-to-toe
+    type: words
+    text: "Pour les petits soins du matin et les mauvaises journées."
+    words:
+      - text: "brain"
+        translation: "le cerveau"
+      - text: "blood"
+        translation: "le sang"
+      - text: "toe"
+        translation: "l’orteil"
+      - text: "toothache"
+        translation: "le mal de dents"
+        note: "Le ch se dit « k ». Au Royaume-Uni, souvent sans a : I have toothache."
+      - text: "toothbrush"
+        translation: "la brosse à dents"
+        note: "Tooth, la dent, et brush, la brosse."
+      - text: "temperature"
+        translation: "la température"
+        note: "Have a temperature, c’est avoir de la fièvre."
+      - text: "healthy"
+        translation: "en bonne santé"
+      - text: "sick"
+        translation: "malade"
+        note: "Proche de ill. Au Royaume-Uni, feel sick, c’est avoir la nausée."
+
+  - id: bad-toothache
+    type: gap-choice
+    before: "My"
+    after: "is very bad today."
+    translation: "J’ai très mal aux dents aujourd’hui."
+    options:
+      - text: "toothbrush"
+        feedback: "Toothbrush, c’est la brosse à dents. Le mal de dents : my toothache."
+      - text: "teeth"
+        feedback: "Teeth, ce sont les dents, au pluriel, et is ne va pas avec. Le mal de dents : my toothache."
+      - text: "toothache"
+        correct: true
+        feedback: "Comme headache, avec la dent à la place de la tête."
+
+  - id: walks-to-work
+    type: gap-choice
+    before: "She walks to work every day. She’s very"
+    after: "."
+    translation: "Elle va au travail à pied tous les jours. Elle est en très bonne santé."
+    options:
+      - text: "healthy"
+        correct: true
+        feedback: "Avec un y : en bonne santé."
+      - text: "health"
+        feedback: "Health, c’est la santé. En bonne santé : healthy."
+      - text: "sick"
+        feedback: "Sick, c’est « malade ». En bonne santé : healthy."
+
+  - id: dentist-poster
+    type: reading
+    context: "Vous cherchez la pharmacie. Sur la porte d’un dentiste, vous voyez une affiche."
+    form: sign
+    title:
+      text: "HEALTHY TEETH"
+      translation: "DES DENTS EN BONNE SANTÉ"
+    lines:
+      - text: "Brush your teeth twice a day."
+        translation: "Brossez-vous les dents deux fois par jour."
+      - text: "Sugar is bad for your teeth."
+        translation: "Le sucre est mauvais pour les dents."
+      - text: "Is there blood on your toothbrush? Call us."
+        translation: "Il y a du sang sur votre brosse à dents ? Appelez-nous."
+      - text: "Do you have a temperature? Rest at home today."
+        translation: "Vous avez de la fièvre ? Reposez-vous chez vous aujourd’hui."
+    questions:
+      - question: "Combien de fois par jour faut-il se brosser les dents ?"
+        line: 1
+        options:
+          - text: "Une fois"
+            feedback: "Regardez le mot juste avant a day."
+          - text: "Deux fois"
+            correct: true
+            feedback: "Twice a day."
+          - text: "Trois fois"
+            feedback: "Regardez le mot juste avant a day."
+      - question: "Que faire si l’on voit du sang sur sa brosse à dents ?"
+        line: 3
+        options:
+          - text: "Rester chez soi"
+            feedback: "Cela, c’est quand on a de la fièvre. Cherchez blood."
+          - text: "Manger moins de sucre"
+            feedback: "Le conseil sur le sucre est pour tout le monde. Cherchez blood."
+          - text: "Appeler le dentiste"
+            correct: true
+            feedback: "Call us : appelez-nous."
+
+  - id: say-it
+    type: speaking
+    context: "Votre fils ne va pas à l’école. Vous expliquez pourquoi."
+    text: "He has a temperature."
+    translation: "Il a de la fièvre."
+    tip: "La voix appuie sur le début de temperature."
+
+  - id: from-memory
+    type: speaking
+    recall: true
+    context: "Vous êtes à la pharmacie. Votre vieille brosse à dents ne vaut plus rien."
+    text: "I need a new toothbrush."
+    translation: "J’ai besoin d’une nouvelle brosse à dents."
+    tip: "Tooth finit par un th soufflé."
