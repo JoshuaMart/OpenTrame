@@ -12,7 +12,7 @@
 
 Les durées sont des estimations, à mesurer.
 
-Une quatrième évaluation, « suis-je prêt pour le niveau suivant ? », est proposée dans `PLAN.md`, à la racine (P93).
+Une quatrième évaluation, « suis-je prêt pour le niveau suivant ? », est décidée (D52) mais pas codée. Le détail est dans `PLAN.md`, à la racine (P93).
 
 ## Pourquoi pas 10 questions
 

@@ -1,6 +1,6 @@
 # Plan : vocabulaire et évaluation de niveau (anglais)
 
-**Proposé le 1er janvier 2027, à valider par le mainteneur** (P92 et P93 dans `docs/agents/decisions.md`). Rien n’est commencé : aucune leçon écrite, aucun code.
+**Proposé le 1er janvier 2027, à valider par le mainteneur** (P92 et P93 dans `docs/agents/decisions.md`), sauf deux points de l’évaluation, décidés (D52) : 80 % pour réussir, et aucun blocage. Rien n’est commencé : aucune leçon écrite, aucun code.
 
 But : **A1 → évaluation → A2 → évaluation → B1**, avec assez de mots pour que l’évaluation ait un sens.
 
@@ -44,13 +44,14 @@ Après la révision du niveau, une évaluation de **40 questions, environ 20 min
 
 | Partie | Questions | Minimum |
 |---|---|---|
-| Grammaire | 14 | 7 |
-| Mots | 14 | 7 |
-| Comprendre : écoute et lecture | 12 | 6 |
-| **Total** | **40** | **28, soit 70 %** |
+| Grammaire | 14 | 10 (proposé) |
+| Mots | 14 | 10 (proposé) |
+| Comprendre : écoute et lecture | 12 | 8 (proposé) |
+| **Total** | **40** | **32, soit 80 %** (décidé) |
 
-- **Pourquoi 40 :** quelqu’un qui sait répondre à 60 % des questions passerait 38 fois sur 100 avec 10 questions, et 13 fois sur 100 avec 40. Quelqu’un qui en sait 80 % passe 95 fois sur 100. C’est un calcul, avec des questions de même difficulté.
-- **Pourquoi un minimum par partie :** une bonne grammaire ne doit pas cacher un manque de mots.
+- **Pourquoi 40 :** avec 80 % demandés, quelqu’un qui sait répondre à 60 % des questions passerait 17 fois sur 100 avec 10 questions, et moins d’une fois sur 100 avec 40.
+- **80 % est exigeant :** il faut en savoir un peu plus. Avec ces minimums, celui qui sait 80 % des réponses passe environ 54 fois sur 100, celui qui en sait 85 %, 82 fois, et celui qui en sait 90 %, 97 fois. C’est un calcul, avec des questions de même difficulté.
+- **Pourquoi un minimum par partie :** une bonne grammaire ne doit pas cacher un manque de mots. Avec 80 % au total, la moitié par partie ne suffit plus à l’empêcher : quelqu’un à 60 % sur les mots et 95 % ailleurs passerait 75 fois sur 100. Avec 10, 10 et 8, c’est 28 fois.
 - **Questions jamais vues dans les leçons.** Sinon, on mesure la mémoire. Il en faut au moins 80 par niveau, pour deux essais différents.
 - **Pas de correction pendant l’évaluation.** À la fin, chaque erreur mène à sa leçon.
 - **L’oral n’est pas noté**, et l’écran le dit.
@@ -60,10 +61,11 @@ Après la révision du niveau, une évaluation de **40 questions, environ 20 min
 
 | Résultat | Condition | Ce que l’application propose |
 |---|---|---|
-| **Prêt pour A2** | 28 sur 40, et le minimum partout | Commencer A2 |
-| **Presque** | 24 à 27, ou une partie sous le minimum | Les leçons à revoir, puis un nouvel essai |
-| **Pas encore** | Moins de 24 | Les épisodes à reprendre |
+| **Prêt pour A2** | 32 sur 40, et le minimum partout | Commencer A2 |
+| **Presque** | 28 à 31, ou une partie sous le minimum | Les leçons à revoir, puis un nouvel essai |
+| **Pas encore** | Moins de 28 | Les épisodes à reprendre |
 
+- **L’évaluation ne bloque jamais (décidé).** « Presque » et « Pas encore » proposent aussi « Continuer quand même ». Elle reste disponible plus tard.
 - On dit « prêt pour A2 », jamais « vous avez le niveau A1 » : aucun professeur n’a relu les niveaux.
 - Un nouvel essai est possible dès le lendemain, avec d’autres questions.
 - On peut la passer sans avoir fait les leçons, si l’on connaît déjà le niveau.
@@ -78,9 +80,10 @@ Après la révision du niveau, une évaluation de **40 questions, environ 20 min
 
 ## À décider
 
-1. **L’évaluation bloque-t-elle la suite ?** Recommandé : non. Elle conseille, et « Continuer quand même » reste possible, comme pour les révisions actuelles.
-2. **Les mots :** retirer, remplacer ou déplacer, avec le numéro. Exemple : « V7 sans *oven* ».
-3. **Les seuils** (70 %, moitié par partie) sont des hypothèses, à ajuster après les premiers essais.
+1. **Les mots :** retirer, remplacer ou déplacer, avec le numéro. Exemple : « V7 sans *oven* ».
+2. **Les minimums par partie :** 10, 10 et 8, au lieu de la moitié.
+
+Le seuil de 80 % est à vérifier après les premiers essais : si des élèves à l’aise échouent souvent, les questions sont peut-être trop dures.
 
 ## Les 500 mots
 
