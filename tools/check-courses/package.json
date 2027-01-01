@@ -6,6 +6,7 @@
   "type": "module",
   "dependencies": {
     "@opentrame/chess": "workspace:*",
+    "@opentrame/progress": "workspace:*",
     "@opentrame/schema": "workspace:*",
     "chess.js": "^1.4.0"
   },

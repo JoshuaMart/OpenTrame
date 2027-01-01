@@ -1,6 +1,7 @@
 import { isExercise, isScored, neededSteps, type Assessment, type Course, type Lesson, type Level, type Problem, type StepOf } from '@opentrame/schema'
 import { dayNumber, dayOf, groupBy, isTest, type Attempt } from './attempt.ts'
 import { chapterOf, chaptersOf, type Chapter } from './chapters.ts'
+import { perAnswers, perContent } from './memo.ts'
 import { checkpointSession } from './path.ts'
 import { PASS } from './placement.ts'
 import { skillProgress, type SkillProgress } from './state.ts'
@@ -54,18 +55,17 @@ export interface Activity {
 /** Answers that count for the skills. Problems have their own calculation: they never make a skill mastered, nor fragile. */
 export const attemptsOf = (attempts: readonly Attempt[], courseId: string) => attempts.filter((a) => a.courseId === courseId && a.source !== 'problem')
 
+/** The same answers, by skill. */
+const bySkill = perAnswers((content: CourseContent, attempts) => groupBy(attemptsOf(attempts, content.course.id), (a) => a.skillId))
+
 /** Sentences said again outside their lesson. Nothing was asked: a review that is due must stay due. */
-export function isRepeated({ lessons }: CourseContent): (a: Attempt) => boolean {
+export const isRepeated = perContent(({ lessons }: CourseContent): ((a: Attempt) => boolean) => {
   const spoken = new Set(lessons.flatMap((l) => l.steps.filter((s) => s.type === 'speaking').map((s) => key(l.id, s.id))))
   return (a) => a.source === 'review' && spoken.has(key(a.lessonId, a.stepId))
-}
+})
 
-export function courseProgress(content: CourseContent, attempts: readonly Attempt[]): Map<string, SkillProgress> {
-  const { course } = content
-  const repeated = isRepeated(content)
-  const own = groupBy(attemptsOf(attempts, course.id).filter((a) => !repeated(a)), (a) => a.skillId)
-  return new Map(course.skills.map((s) => [s.id, whole(own.get(s.id) ?? [], partsOfSkill(content, s.id, own.get(s.id) ?? []))]))
-}
+export const courseProgress = perAnswers((content: CourseContent, attempts): ReadonlyMap<string, SkillProgress> =>
+  new Map(content.course.skills.map((s) => [s.id, skillState(content, attempts, s.id).whole])))
 
 interface SkillParts {
   /** Everything but the lists of words. */
@@ -107,10 +107,24 @@ function whole(own: readonly Attempt[], { rest, lists }: SkillParts): SkillProgr
   }
 }
 
-/** The same answers as in `courseProgress`, for one skill. */
-function skillParts(content: CourseContent, attempts: readonly Attempt[], skillId: string): SkillParts {
+interface SkillState extends SkillParts {
+  whole: SkillProgress
+}
+
+/** The last state of each skill, with the answers it comes from. */
+const lastStates = perContent((_: CourseContent) => new Map<string, { own: readonly Attempt[]; state: SkillState }>())
+
+/** An answer changes one skill: the others are not computed again. */
+function skillState(content: CourseContent, attempts: readonly Attempt[], skillId: string): SkillState {
   const repeated = isRepeated(content)
-  return partsOfSkill(content, skillId, attemptsOf(attempts, content.course.id).filter((a) => a.skillId === skillId && !repeated(a)))
+  const own = (bySkill(content, attempts).get(skillId) ?? []).filter((a) => !repeated(a))
+  const states = lastStates(content)
+  const last = states.get(skillId)
+  if (last && last.own.length === own.length && last.own.every((a, i) => a === own[i])) return last.state
+  const parts = partsOfSkill(content, skillId, own)
+  const state = { ...parts, whole: whole(own, parts) }
+  states.set(skillId, { own, state })
+  return state
 }
 
 /** Words have their own rule to be mastered. */
@@ -118,14 +132,17 @@ export const hasWords = (content: CourseContent, skillId: string) => lessonsOf(c
 
 /** The words of a skill whose last answer was wrong. */
 export const missedWords = (content: CourseContent, attempts: readonly Attempt[], skillId: string): string[] =>
-  [...skillParts(content, attempts, skillId).lists.values()].flatMap((words) => [...words].flatMap(([w, p]) => (p.missed ? [w] : [])))
+  [...skillState(content, attempts, skillId).lists.values()].flatMap((words) => [...words].flatMap(([w, p]) => (p.missed ? [w] : [])))
 
-const read = ({ course, lessons }: CourseContent, skillId: string, list: 'lessons' | 'practice') =>
-  (course.skills.find((s) => s.id === skillId)?.[list] ?? []).flatMap((id) => lessons.find((l) => l.id === id) ?? [])
+const lessonsBySkill = perContent(({ course, lessons }: CourseContent) => {
+  const byId = new Map(lessons.map((l) => [l.id, l]))
+  const read = (ids: readonly string[] = []) => ids.flatMap((id) => byId.get(id) ?? [])
+  return new Map(course.skills.map((s) => [s.id, { lessons: read(s.lessons), practice: read(s.practice) }]))
+})
 /** The lessons of the path. */
-export const lessonsOf = (content: CourseContent, skillId: string) => read(content, skillId, 'lessons')
+export const lessonsOf = (content: CourseContent, skillId: string): readonly Lesson[] => lessonsBySkill(content).get(skillId)?.lessons ?? []
 /** Exercises for the reviews only. */
-const practiceOf = (content: CourseContent, skillId: string) => read(content, skillId, 'practice')
+const practiceOf = (content: CourseContent, skillId: string): readonly Lesson[] => lessonsBySkill(content).get(skillId)?.practice ?? []
 
 export const key = (lessonId: string, stepId: string) => `${lessonId}/${stepId}`
 
@@ -145,16 +162,18 @@ function isLearnt(content: CourseContent, attempts: readonly Attempt[], skillId:
   return isPassed(content, attempts, skillId) || lessonsOf(content, skillId).every((l) => neededSteps(l).every((s) => done.has(key(l.id, s.id))))
 }
 
+/** When each exercise was answered last. */
+const lastAnswers = perAnswers((content: CourseContent, attempts) => new Map(attemptsOf(attempts, content.course.id).map((a) => [key(a.lessonId, a.stepId), Date.parse(a.at)])))
+
 /**
  * Exercises of a skill, the ones answered longest ago first, so new sentences before known ones. `keep` chooses among the ones of the lessons.
  * A list of words already met only asks some of them. `due`: what comes back on this day, and nothing else.
  */
 export function review(content: CourseContent, attempts: readonly Attempt[], skillId: string, keep = (_key: string) => true, size = REVIEW_SIZE, due?: string): Activity['steps'] {
-  const { rest, lists } = skillParts(content, attempts, skillId)
+  const { rest, lists } = skillState(content, attempts, skillId)
   const restWaits = due !== undefined && lists.size > 0 && (rest.due === null || rest.due > due)
-  const last = new Map<string, number>()
-  for (const a of attemptsOf(attempts, content.course.id)) last.set(key(a.lessonId, a.stepId), Date.parse(a.at))
-  const exercises = (lessons: Lesson[]) => lessons.flatMap((l) => l.steps.filter(isScored).map((s) => ({ lessonId: l.id, stepId: s.id })))
+  const last = lastAnswers(content, attempts)
+  const exercises = (lessons: readonly Lesson[]) => lessons.flatMap((l) => l.steps.filter(isScored).map((s) => ({ lessonId: l.id, stepId: s.id })))
   const practice = exercises(practiceOf(content, skillId))
   return exercises(lessonsOf(content, skillId))
     .filter((s) => keep(key(s.lessonId, s.stepId)))
@@ -170,8 +189,8 @@ export function review(content: CourseContent, attempts: readonly Attempt[], ski
 }
 
 /** Exercises met with their explanations. An assessment question teaches nothing: its lesson is still to do. */
-export const taught = ({ course }: CourseContent, attempts: readonly Attempt[]) =>
-  new Set(attemptsOf(attempts, course.id).filter((a) => !isTest(a)).map((a) => key(a.lessonId, a.stepId)))
+export const taught = perAnswers(({ course }: CourseContent, attempts): ReadonlySet<string> =>
+  new Set(attemptsOf(attempts, course.id).filter((a) => !isTest(a)).map((a) => key(a.lessonId, a.stepId))))
 
 /** The first lesson of a skill that is not done. Null if there is none. */
 function lessonLeft(content: CourseContent, done: ReadonlySet<string>, skillId: string, reason: Reason): Activity | null {
@@ -192,7 +211,7 @@ export function activityFor(content: CourseContent, attempts: readonly Attempt[]
 
 /** Passed at the assessment and never taught since: its lessons stay optional. */
 export function isPassed(content: CourseContent, attempts: readonly Attempt[], skillId: string): boolean {
-  const own = attemptsOf(attempts, content.course.id).filter((a) => a.skillId === skillId)
+  const own = bySkill(content, attempts).get(skillId) ?? []
   return own.some((a) => a.source === 'placement') && !own.some((a) => a.source === 'lesson') && skillProgress(own).streak >= PASS
 }
 
@@ -228,7 +247,7 @@ export function teaching(content: CourseContent, attempts: readonly Attempt[]) {
  * Two skills, then a few more if all they ask is some late words.
  */
 export function dueReviews(content: CourseContent, attempts: readonly Attempt[], today: string): Activity[] {
-  const answered = new Set(attemptsOf(attempts, content.course.id).map((a) => key(a.lessonId, a.stepId)))
+  const answered = lastAnswers(content, attempts)
   const { toTeach } = teaching(content, attempts)
   const due = [...courseProgress(content, attempts)]
     .map(([id, p]) => ({ id, ...p }))

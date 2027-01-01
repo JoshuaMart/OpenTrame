@@ -14,6 +14,7 @@
     "courses:facts": "node tools/check-courses/src/main.ts --facts",
     "courses:puzzles": "node tools/check-courses/src/puzzles.ts",
     "courses:problems": "node tools/check-courses/src/problems.ts",
+    "courses:simulate": "node tools/check-courses/src/simulate.ts",
     "check": "tsc && tsc -p packages/ui && tsc -p apps/mobile && node --test \"packages/**/*.test.ts\" \"tools/**/*.test.ts\" \"apps/*/src/**/*.test.ts\" && pnpm run courses:check && node tools/check-courses/src/problems.ts --check",
     "app:dev": "pnpm --filter @opentrame/mobile dev",
     "app:apk": "pnpm --filter @opentrame/mobile android:apk",

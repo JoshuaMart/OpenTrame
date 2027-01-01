@@ -10,6 +10,19 @@ Type `Attempt` : `packages/progress/src/attempt.ts`. Calcul : `state.ts` et `cou
 
 `Attempt` est en ajout seul. Une correction de cours ne modifie pas les réponses passées.
 
+**Rien n’est recalculé deux fois** (`memo.ts`) : un écran lit le même état des dizaines de fois. Le résultat est gardé en mémoire pour une même liste de réponses, et une nouvelle réponse ne recalcule que sa notion (`skillState`). Conséquences :
+
+- une réponse de plus fait une **nouvelle liste**, comme dans `app.ts`. Ne jamais modifier une réponse sur place ;
+- ce que renvoient `courseProgress`, `taught`, `lessonsOf` et `chaptersOf` est partagé : le lire, ne jamais le modifier.
+
+Mesuré le 1er janvier 2027 sur un Mac, après 180 jours simulés (environ 3 600 réponses). Pas encore mesuré sur un téléphone :
+
+| | Avant | Après |
+|---|---|---|
+| `nextSession`, au premier appel | 530 ms | 35 ms |
+| `nextSession`, après chaque réponse | 480 ms | 9 ms |
+| Calculs de l’accueil | 1 300 ms | 15 ms |
+
 ## Ce qui compte
 
 - Une réponse avec `assisted` ou `retry` est enregistrée, mais ne compte pas comme une réussite.

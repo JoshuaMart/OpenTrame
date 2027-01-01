@@ -1,6 +1,7 @@
 import { LEVELS, neededSteps, type Course } from '@opentrame/schema'
 import type { Attempt } from './attempt.ts'
 import { courseProgress, isPassed, key, lessonsOf, taught, type CourseContent } from './course.ts'
+import { perContent } from './memo.ts'
 import type { SkillState } from './state.ts'
 
 /** A few lessons with one aim. Nothing is stored: chapters follow from the course. */
@@ -22,7 +23,7 @@ const rankOf = (skill: Course['skills'][number]) => skill.level ?? skill.stage ?
  * The other skills are grouped by theme and level. A course without dialogue has one chapter per skill.
  * Lower levels come first. Inside a level, the order is the one of the course, aims before the rest.
  */
-export function chaptersOf(content: CourseContent): Chapter[] {
+export const chaptersOf = perContent((content: CourseContent): readonly Chapter[] => {
   const { skills, themes } = content.course
   const ranks = ranksOf(content.course)
   const rank = (level: string | null) => (level === null ? ranks.length : ranks.indexOf(level))
@@ -62,7 +63,7 @@ export function chaptersOf(content: CourseContent): Chapter[] {
     }
   }
   return byLevel(chapters)
-}
+})
 
 export const chapterOf = (content: CourseContent, skillId: string) => chaptersOf(content).find((c) => c.skills.includes(skillId))
 

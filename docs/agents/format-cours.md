@@ -21,6 +21,7 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 | `pnpm run courses:facts back-rank` | Liste la meilleure réponse à chaque mauvais coup d’une leçon d’échecs |
 | `pnpm run courses:puzzles fork 12 900 14` | Propose des positions de Lichess, voir [Échecs](./echecs#puzzles-lichess) |
 | `pnpm run courses:problems` | Refait la banque de problèmes, voir [Échecs](./echecs#banque-de-problemes). `--check` la contrôle |
+| `pnpm run courses:simulate` | Simule un élève pendant six mois : retard des révisions, longueur des séances, temps de calcul. Trois tirages, quelques secondes. Options en tête du fichier. Ses taux de réussite sont supposés : il compare deux règles, il ne mesure pas des élèves |
 | `pnpm run check` | Types, tests, cours et problèmes. **À lancer avant tout commit** |
 
 ## Types d’étapes
