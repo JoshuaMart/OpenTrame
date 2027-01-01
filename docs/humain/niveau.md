@@ -12,7 +12,7 @@
 
 Le **test rapide** déjà présent est différent : il cherche surtout par où commencer un cours. Il donne aussi un niveau estimé, moins fiable que ces deux tests.
 
-Une **évaluation** termine aussi les niveaux A1 et A2. Elle répond à une autre question : [puis-je passer au niveau suivant ?](./application#les-niveaux-et-les-revisions)
+Une **évaluation** termine aussi les niveaux A1, A2 et B1. Elle répond à une autre question : [puis-je passer au niveau suivant ?](./application#les-niveaux-et-les-revisions)
 
 ## Pourquoi plus de dix questions ?
 

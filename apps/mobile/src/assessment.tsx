@@ -8,7 +8,7 @@ import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
 import { UNKNOWN } from './correction.ts'
 import { Answers } from './result.tsx'
-import { assessmentName, Back, Home, stageIn, Title, usePlace } from './screens.tsx'
+import { assessmentAim, assessmentName, Back, Home, stageIn, Title, usePlace } from './screens.tsx'
 import { useSpeech } from './speech.ts'
 import { cheerOf, episodeOf, introOf, stagingOf } from './staging.ts'
 import { plural } from './words.ts'
@@ -92,7 +92,7 @@ export function Assessment({ route, app }: { route: string; app: AppState }) {
       <div className="page">
         <Back to="" />
         <Title>{name}</Title>
-        <p>{total} questions nouvelles, environ vingt minutes. À la fin, vous saurez si vous pouvez passer à la suite.</p>
+        <p>{total} questions nouvelles, environ vingt minutes. À la fin, vous saurez {assessmentAim(content, bank.level)}.</p>
         <p>Il faut {bank.pass} bonnes réponses, avec au moins{'\u00a0'}:</p>
         <ul>
           {bank.parts.map((p) => <li key={p.id}><b>{p.title}</b>{'\u00a0'}: {p.min} sur {p.ask}</li>)}
@@ -148,6 +148,7 @@ function Report({ content, app, bank, run, onRetry }: { content: CourseContent; 
         </ol>
         {!ready && right >= pass && short.length > 0 && <p>Le total suffit, mais il faut aussi {short.map((p) => `${p.min} bonnes réponses en ${p.title.toLowerCase()}`).join(' et ')}.</p>}
         {skipped > 0 && <p>{plural(skipped, 'question à écouter n’a pas compté', 'questions à écouter n’ont pas compté')}{'\u00a0'}: ce résultat ne dit rien de ce que vous comprenez à l’oral.</p>}
+        {ready && !after && <p>La suite du cours n’est pas encore écrite. En attendant, vos révisions continuent.</p>}
         {ready ? (
           next && <button type="button" className="primary" onClick={goOn}><span>{next}</span><Icon name="go" /></button>
         ) : (

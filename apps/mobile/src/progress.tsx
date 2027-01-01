@@ -4,7 +4,7 @@ import { Icon } from '@opentrame/ui'
 import type { AppState } from './app.ts'
 import { Missed } from './doing.tsx'
 import { Welcome } from './onboarding.tsx'
-import { assessmentName, CourseHeader, CourseLine, stageName, summary, Title } from './screens.tsx'
+import { assessmentAim, assessmentName, CourseHeader, CourseLine, stageName, summary, Title } from './screens.tsx'
 import { HELD, heldOf, plural, shortDate, sourceOf, whenIs, type Held } from './words.ts'
 
 /** What an exercise trains, in the words of a learner. A new type of step needs a line here to be counted. */
@@ -177,7 +177,7 @@ function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
             <a href={`#level/${course.id}/${bank.level}`}>
               <span>
                 <b>{assessmentName(content, bank.level)}</b>
-                <small>{result ? `${VERDICTS[result.verdict]}, ${result.right} sur ${result.asked}, ${shortDate(dayOf(run.answers.at(-1)!.at))}` : `${bank.parts.reduce((n, p) => n + p.ask, 0)} questions, pour savoir si vous pouvez passer à la suite`}</small>
+                <small>{result ? `${VERDICTS[result.verdict]}, ${result.right} sur ${result.asked}, ${shortDate(dayOf(run.answers.at(-1)!.at))}` : `${bank.parts.reduce((n, p) => n + p.ask, 0)} questions, pour savoir ${assessmentAim(content, bank.level)}`}</small>
               </span>
               <Icon name="next" />
             </a>

@@ -121,6 +121,14 @@ test('it comes after the lessons and the review of the level, and never again on
   assert.equal(stageAfter(content, 'A1')!.level, 'A2')
   assert.equal(stageAfter(content, 'A2'), null)
 })
+test('the last level has its assessment too, when nothing follows it', () => {
+  const last = { ...content, course: { ...content.course, skills: content.course.skills.filter((s) => s.id !== 'x') } }
+  const due = (all: Attempt[], chapter?: string) => assessmentDue(last, all, chapter)?.level ?? null
+  assert.equal(stageAfter(last, 'A1'), null)
+  assert.equal(due(learnt()), null)
+  assert.equal(due(reviewed()), 'A1')
+  assert.equal(due([...reviewed(), ...attempt(D1, [0, 0, 0])]), null)
+})
 test('answers to an assessment do not open the review of the level again', () => {
   const all = reviewed()
   const review = (more: Attempt[]) => nextSession(content, [...all, ...more], D1).at(-1)!

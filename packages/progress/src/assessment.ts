@@ -114,6 +114,7 @@ export function stageAfter(content: CourseContent, level: string): Stage | null 
 /**
  * The assessment that comes next on the path: every lesson of the level is done, and its review too. It never blocks:
  * once something was started or chosen further on, it is not offered again, and stays in the path.
+ * The last level has one too, even when nothing follows it yet.
  */
 export function assessmentDue(content: CourseContent, attempts: readonly Attempt[], chapter?: string): Assessment | null {
   const stages = stagesOf(content)
@@ -122,7 +123,7 @@ export function assessmentDue(content: CourseContent, attempts: readonly Attempt
     const at = stages.findIndex((s) => s.level === bank.level)
     const stage = stages[at]
     const after = stages.slice(at + 1)
-    if (!stage || !after.length) continue
+    if (!stage) continue
     if (after.some((s) => s.chapters.some((c) => chapter !== undefined && c.skills.includes(chapter)) || begun(s))) continue
     if (stage.chapters.some((c) => chapterSteps(content, attempts, c).some((s) => s.state === 'unseen'))) continue
     const review = checkpointOf(content, attempts, stage.chapters.at(-1)!.id)

@@ -138,6 +138,9 @@ export const stageName = ({ course }: CourseContent, level: Chapter['level']) =>
   course.stages ? course.stages.find((s) => s.id === level)?.title ?? null : level ? `Niveau ${level}` : course.metric === 'rating' ? `De ${course.rating.start} à ${course.rating.target} Elo` : null
 export const stageReview = ({ course }: CourseContent, level: Chapter['level']) => (course.stages ? 'Révision de l’étape' : level ? `Révision du niveau ${level}` : 'Révision du cours')
 export const assessmentName = ({ course }: CourseContent, level: string) => (course.stages ? 'Évaluation de l’étape' : `Évaluation du niveau ${level}`)
+/** What the assessment of a level tells. Nothing may follow it yet. */
+export const assessmentAim = (content: CourseContent, level: string) =>
+  stageAfter(content, level) ? 'si vous pouvez passer à la suite' : `si vous avez retenu l’essentiel de ${content.course.stages ? 'cette étape' : 'ce niveau'}`
 /** « le niveau A2 », in a sentence. */
 export const stageIn = ({ course }: CourseContent, level: string) => (course.stages ? `l’étape «\u00a0${course.stages.find((s) => s.id === level)?.title}\u00a0»` : `le niveau ${level}`)
 export const LevelMark = ({ content, skillId }: { content: CourseContent; skillId: string }) => {
@@ -279,9 +282,10 @@ function Path({ content, app }: { content: CourseContent; app: AppState }) {
           <Stage small {...scene} />
           <div>
             <Title key={check.level}>{assessmentName(content, check.level)}</Title>
-            <p>Toutes les leçons sont faites. {check.parts.reduce((n, p) => n + p.ask, 0)} nouvelles questions vous disent si vous pouvez passer à la suite.</p>
+            <p>Toutes les leçons sont faites. {check.parts.reduce((n, p) => n + p.ask, 0)} nouvelles questions vous disent {assessmentAim(content, check.level)}.</p>
             <a className="primary" href={`#level/${course.id}/${check.level}`}><span>{going ? 'Reprendre' : 'Commencer'}</span><Icon name="go" /></a>
             {later && <button type="button" className="link" onClick={() => app.follow(course.id, { chapter: later.chapters[0]!.id })}>Plus tard, commencer {stageIn(content, later.level!)}</button>}
+            {!later && main && <button type="button" className="link" onClick={() => app.begin(content, parts)}>Plus tard, {main.reason.kind === 'due' ? 'réviser' : 's’entraîner'}</button>}
           </div>
         </section>
       )}

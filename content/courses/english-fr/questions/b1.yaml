@@ -1,0 +1,2227 @@
+schema: 1
+level: B1
+ai: true
+reviewers: []
+
+# 32 bonnes réponses sur 40 (80 %), avec un minimum par partie. À partir de 28, c’est « presque ».
+pass: 32
+close: 28
+parts:
+  - id: grammar
+    title: Grammaire
+    ask: 14
+    min: 10
+  - id: words
+    title: Mots
+    ask: 14
+    min: 10
+  - id: understanding
+    title: Comprendre
+    ask: 12
+    min: 8
+
+questions:
+  - part: grammar
+    skill: present-perfect-or-past
+    lesson: done-or-did
+    step:
+      id: check-done-or-did
+      type: gap-choice
+      before: "My uncle"
+      after: "three books in 2015."
+      translation: "Mon oncle a écrit trois livres en 2015."
+      options:
+        - text: "has written"
+          feedback: "In 2015 donne un moment terminé. Have ou has ne va pas avec lui : wrote."
+        - text: "wrote"
+          correct: true
+          feedback: "In 2015 est terminé : prétérit, wrote."
+        - text: "writes"
+          feedback: "Writes est au présent. In 2015 est terminé : wrote."
+
+  - part: grammar
+    skill: stative-verbs
+    lesson: know-want-believe
+    step:
+      id: check-know-want-believe
+      type: gap-choice
+      before: "I’ve read his letter. Now I"
+      after: "the truth."
+      translation: "J’ai lu sa lettre. Maintenant, je connais la vérité."
+      options:
+        - text: "am knowing"
+          feedback: "Know ne prend presque jamais -ing, même pour maintenant : know."
+        - text: "knew"
+          feedback: "Knew est au passé. Maintenant : know."
+        - text: "know"
+          correct: true
+          feedback: "Know reste au présent simple, même avec now."
+
+  - part: grammar
+    skill: since-for-ago
+    lesson: since-or-for
+    step:
+      id: check-since-or-for
+      type: gap-choice
+      before: "The lift has been broken"
+      after: "Tuesday."
+      translation: "L’ascenseur est en panne depuis mardi."
+      options:
+        - text: "since"
+          correct: true
+          feedback: "Tuesday est le moment où cela a commencé : since."
+        - text: "for"
+          feedback: "For donne une durée, comme for three days. Mardi est un point de départ : since."
+        - text: "from"
+          feedback: "From ne dit pas « depuis » pour une situation qui dure : since."
+
+  - part: grammar
+    skill: since-for-ago
+    lesson: how-long-ago
+    step:
+      id: check-how-long-ago
+      type: gap-choice
+      before: "Their plane landed twenty minutes"
+      after: "."
+      translation: "Leur avion a atterri il y a vingt minutes."
+      options:
+        - text: "before"
+          feedback: "Before dirait « vingt minutes avant » autre chose. Il y a vingt minutes : twenty minutes ago."
+        - text: "since"
+          feedback: "Since donne un point de départ. Il y a vingt minutes : twenty minutes ago."
+        - text: "ago"
+          correct: true
+          feedback: "Ago se place après la durée : twenty minutes ago."
+
+  - part: grammar
+    skill: present-perfect-continuous
+    lesson: been-working
+    step:
+      id: check-been-working
+      type: gap-choice
+      before: "They"
+      after: "on that bridge for months."
+      translation: "Ils travaillent sur ce pont depuis des mois."
+      options:
+        - text: "are working"
+          feedback: "Le français dit « travaillent », au présent. Avec for months, pour dire « depuis », l’anglais dit have been working."
+        - text: "have been working"
+          correct: true
+          feedback: "Cela a commencé il y a des mois et dure encore : have been, puis -ing."
+        - text: "work"
+          feedback: "Work dirait une habitude. Depuis des mois : have been working."
+
+  - part: grammar
+    skill: past-perfect
+    lesson: before-that-moment
+    step:
+      id: check-before-that-moment
+      type: gap-choice
+      before: "When she got to the office, everybody"
+      after: "."
+      translation: "Quand elle est arrivée au bureau, tout le monde était déjà parti."
+      options:
+        - text: "had already left"
+          correct: true
+          feedback: "Le départ vient avant son arrivée : had, puis le participe."
+        - text: "has already left"
+          feedback: "Has parle depuis le présent. Ici, tout se passe avant un moment passé : had already left."
+        - text: "was already leaving"
+          feedback: "Was leaving dirait qu’ils étaient en train de partir. Ils étaient déjà partis : had already left."
+
+  - part: grammar
+    skill: used-to
+    lesson: how-things-were
+    step:
+      id: check-how-things-were
+      type: gap-choice
+      before: "My aunt"
+      after: "long hair."
+      translation: "Avant, ma tante avait les cheveux longs."
+      options:
+        - text: "was used to have"
+          feedback: "Be used to dit une chose à laquelle on est habitué. Une situation d’avant : used to have."
+        - text: "used to have"
+          correct: true
+          feedback: "Used to, puis le verbe : c’était comme ça, et ce n’est plus vrai."
+        - text: "has had"
+          feedback: "Has had dirait qu’elle les a encore, ou qu’elle les a eus un jour. Une situation d’avant : used to have."
+
+  - part: grammar
+    skill: going-to-or-will
+    lesson: planned-or-decided
+    step:
+      id: check-planned-or-decided
+      type: gap-choice
+      before: "Your hands are full! I"
+      after: "the door for you."
+      translation: "Vous avez les mains pleines ! Je vous ouvre la porte."
+      options:
+        - text: "open"
+          feedback: "Le français dit « ouvre », au présent. Pour le proposer en parlant, il faut will : ’ll open."
+        - text: "’m opening"
+          feedback: "I’m opening dirait que vous êtes déjà en train de le faire. Pour le proposer : ’ll open."
+        - text: "’ll open"
+          correct: true
+          feedback: "Vous le décidez en parlant : I’ll open."
+
+  - part: grammar
+    skill: time-clauses
+    lesson: as-soon-as-you-know
+    step:
+      id: check-as-soon-as-you-know
+      type: gap-choice
+      before: "I’ll buy some bread when the bakery"
+      after: "."
+      translation: "J’achèterai du pain quand la boulangerie ouvrira."
+      options:
+        - text: "will open"
+          feedback: "Le français dit « ouvrira ». Après when, l’anglais garde le présent : opens."
+        - text: "opens"
+          correct: true
+          feedback: "Après when, pas de will : le présent suffit."
+        - text: "opened"
+          feedback: "Opened est au passé. Après when, pour l’avenir : opens."
+
+  - part: grammar
+    skill: could-past
+    lesson: could-or-managed
+    step:
+      id: check-could-or-managed
+      type: gap-choice
+      before: "The window was very heavy, but in the end she"
+      after: "it."
+      translation: "La fenêtre était très lourde, mais à la fin, elle a réussi à l’ouvrir."
+      options:
+        - text: "could open"
+          feedback: "Could dit ce qu’on savait faire en général. Pour une réussite, une seule fois : was able to open."
+        - text: "can open"
+          feedback: "Can est au présent. Une réussite, dans le passé : was able to open."
+        - text: "was able to open"
+          correct: true
+          feedback: "Une réussite, une seule fois : was able to."
+
+  - part: grammar
+    skill: must
+    lesson: must-and-mustnt
+    step:
+      id: check-must-and-mustnt
+      type: gap-choice
+      before: "The party’s a surprise. You"
+      after: "tell her!"
+      translation: "La fête est une surprise. Il ne faut surtout pas le lui dire !"
+      options:
+        - text: "mustn’t"
+          correct: true
+          feedback: "Mustn’t : c’est interdit, ou très important de ne pas le faire."
+        - text: "don’t have to"
+          feedback: "Don’t have to dirait que ce n’est pas nécessaire. C’est interdit : mustn’t."
+        - text: "might not"
+          feedback: "Might not dirait que vous ne le ferez peut-être pas. C’est interdit : mustn’t."
+
+  - part: grammar
+    skill: might-may
+    lesson: might-and-may
+    step:
+      id: check-might-and-may
+      type: gap-choice
+      before: "Keep that box. We"
+      after: "it one day."
+      translation: "Gardez ce carton. Nous en aurons peut-être besoin un jour."
+      options:
+        - text: "must need"
+          feedback: "Must need dirait que c’est presque sûr. Peut-être : might need."
+        - text: "can need"
+          feedback: "Can ne dit pas « peut-être » pour l’avenir : might need."
+        - text: "might need"
+          correct: true
+          feedback: "Might : c’est possible, sans être sûr."
+
+  - part: grammar
+    skill: present-deduction
+    lesson: it-must-be
+    step:
+      id: check-it-must-be
+      type: gap-choice
+      before: "That"
+      after: "be Paul. He’s in Canada this week."
+      translation: "Ça ne peut pas être Paul. Il est au Canada cette semaine."
+      options:
+        - text: "might not"
+          feedback: "Might not be dirait que ce n’est peut-être pas lui. C’est impossible : can’t."
+        - text: "can’t"
+          correct: true
+          feedback: "Can’t be : c’est impossible, on en est sûr."
+        - text: "must"
+          feedback: "Must be dirait que c’est sûrement lui. C’est impossible : can’t."
+
+  - part: grammar
+    skill: subject-questions
+    lesson: who-called
+    step:
+      id: check-who-called
+      type: gap-choice
+      before: "Who"
+      after: "you that lovely watch?"
+      translation: "Qui vous a donné cette jolie montre ?"
+      options:
+        - text: "did you give"
+          feedback: "Did you ferait de vous la personne qui donne. Ici, who fait l’action : gave."
+        - text: "did gave"
+          feedback: "Quand who fait l’action, pas de did : gave."
+        - text: "gave"
+          correct: true
+          feedback: "Who fait l’action : le verbe suit, sans did."
+
+  - part: grammar
+    skill: tag-questions
+    lesson: isnt-it
+    step:
+      id: check-isnt-it
+      type: gap-choice
+      before: "You can’t drive,"
+      after: "?"
+      translation: "Vous ne savez pas conduire, n’est-ce pas ?"
+      options:
+        - text: "can you"
+          correct: true
+          feedback: "La phrase est négative, avec can : la fin est positive, can you."
+        - text: "can’t you"
+          feedback: "La phrase est déjà négative. La fin devient positive : can you."
+        - text: "do you"
+          feedback: "La phrase emploie can, pas do : can you."
+
+  - part: grammar
+    skill: so-do-i
+    lesson: me-too-me-neither
+    step:
+      id: check-me-too-me-neither
+      type: gap-choice
+      before: "“I’ve never seen snow.” “"
+      after: "I.”"
+      translation: "« Je n’ai jamais vu la neige. » « Moi non plus. »"
+      options:
+        - text: "So have"
+          feedback: "So répond à une phrase positive. Never est négatif : neither have."
+        - text: "Neither have"
+          correct: true
+          feedback: "La phrase est négative et emploie have : neither have I."
+        - text: "Neither do"
+          feedback: "I’ve, c’est have, pas do : neither have."
+
+  - part: grammar
+    skill: indirect-questions
+    lesson: do-you-know-where
+    step:
+      id: check-do-you-know-where
+      type: gap-choice
+      before: "Could you tell me when"
+      after: "?"
+      translation: "Pourriez-vous me dire quand le concert commence ?"
+      options:
+        - text: "does the concert start"
+          feedback: "La question est déjà dans could you. Ensuite, l’ordre d’une phrase ordinaire : the concert starts."
+        - text: "starts the concert"
+          feedback: "Le sujet passe avant le verbe : the concert starts."
+        - text: "the concert starts"
+          correct: true
+          feedback: "Après could you tell me when, l’ordre d’une phrase ordinaire."
+
+  - part: grammar
+    skill: few-little
+    lesson: few-or-a-few
+    step:
+      id: check-few-or-a-few
+      type: gap-choice
+      before: "He’s often alone. He has"
+      after: "friends here."
+      translation: "Il est souvent seul. Il a peu d’amis ici."
+      options:
+        - text: "few"
+          correct: true
+          feedback: "Few, sans a : peu, presque pas."
+        - text: "a few"
+          feedback: "A few, c’est « quelques ». Peu, presque pas : few."
+        - text: "little"
+          feedback: "Little va avec ce qui ne se compte pas. Des amis se comptent : few."
+
+  - part: grammar
+    skill: reflexive-pronouns
+    lesson: by-yourself
+    step:
+      id: check-by-yourself
+      type: gap-choice
+      before: "She’s ninety, and she still does her shopping"
+      after: "."
+      translation: "Elle a quatre-vingt-dix ans, et elle fait encore ses courses elle-même."
+      options:
+        - text: "her"
+          feedback: "Her ne dit pas « elle-même » : herself."
+        - text: "herself"
+          correct: true
+          feedback: "She, puis herself : personne ne le fait à sa place."
+        - text: "itself"
+          feedback: "Itself se dit d’une chose ou d’un animal. Pour she : herself."
+
+  - part: grammar
+    skill: each-other
+    lesson: each-other-or-ourselves
+    step:
+      id: check-each-other-or-ourselves
+      type: gap-choice
+      before: "My parents met at school, but they didn’t like"
+      after: "then."
+      translation: "Mes parents se sont rencontrés à l’école, mais ils ne s’aimaient pas, à l’époque."
+      options:
+        - text: "themselves"
+          feedback: "Themselves dirait que chacun ne s’aimait pas soi-même. L’un l’autre : each other."
+        - text: "them"
+          feedback: "Them parlerait d’autres personnes. L’un l’autre : each other."
+        - text: "each other"
+          correct: true
+          feedback: "L’un n’aimait pas l’autre, et l’autre non plus : each other."
+
+  - part: grammar
+    skill: both-either-neither
+    lesson: both-or-neither
+    step:
+      id: check-both-or-neither
+      type: gap-choice
+      before: "We have two umbrellas, but"
+      after: "of them opens."
+      translation: "Nous avons deux parapluies, mais aucun des deux ne s’ouvre."
+      options:
+        - text: "both"
+          feedback: "Both, c’est « les deux ». Aucun des deux : neither."
+        - text: "neither"
+          correct: true
+          feedback: "Neither porte déjà la négation : neither of them opens."
+        - text: "either"
+          feedback: "Either, c’est « l’un ou l’autre ». Aucun des deux : neither."
+
+  - part: grammar
+    skill: still-already-yet
+    lesson: still-or-always
+    step:
+      id: check-still-or-always
+      type: gap-choice
+      before: "Do you"
+      after: "have my old guitar?"
+      translation: "Avez-vous toujours ma vieille guitare ?"
+      options:
+        - text: "still"
+          correct: true
+          feedback: "« Toujours », au sens de « encore maintenant » : still."
+        - text: "always"
+          feedback: "Always, c’est « à chaque fois », ou « tout le temps ». Encore maintenant : still."
+        - text: "yet"
+          feedback: "Yet se met à la fin, pour ce que l’on attend. Encore maintenant : still."
+
+  - part: grammar
+    skill: still-already-yet
+    lesson: already-or-yet
+    step:
+      id: check-already-or-yet
+      type: gap-choice
+      before: "Leave the glasses. I"
+      after: "them."
+      translation: "Laissez les verres. Je les ai déjà lavés."
+      options:
+        - text: "already wash"
+          feedback: "C’est fait, et cela compte maintenant : have et le participe, ’ve already washed."
+        - text: "’ve already washed"
+          correct: true
+          feedback: "Already se place entre have et le participe."
+        - text: "still washed"
+          feedback: "Still, c’est « encore ». Déjà fait : ’ve already washed."
+
+  - part: grammar
+    skill: probably-not
+    lesson: wont-or-will-not
+    step:
+      id: check-wont-or-will-not
+      type: gap-choice
+      before: "Our team"
+      after: "win on Saturday."
+      translation: "Notre équipe ne gagnera probablement pas samedi."
+      options:
+        - text: "won’t probably"
+          feedback: "Probably se place avant won’t : probably won’t."
+        - text: "probably doesn’t"
+          feedback: "Doesn’t est au présent. Pour samedi : probably won’t."
+        - text: "probably won’t"
+          correct: true
+          feedback: "Probably, puis won’t."
+
+  - part: grammar
+    skill: opinion-adverbs
+    lesson: one-word-opinion
+    step:
+      id: check-one-word-opinion
+      type: gap-choice
+      before: ""
+      after: ", the doctor could see me the same day."
+      translation: "Heureusement, le médecin a pu me recevoir le jour même."
+      options:
+        - text: "Unfortunately"
+          feedback: "Unfortunately, c’est « malheureusement ». Heureusement : fortunately."
+        - text: "Fortunately"
+          correct: true
+          feedback: "Fortunately : « heureusement »."
+        - text: "Apparently"
+          feedback: "Apparently, c’est « il paraît que ». Heureusement : fortunately."
+
+  - part: grammar
+    skill: false-friend-adverbs
+    lesson: actually-not-now
+    step:
+      id: check-actually-not-now
+      type: gap-choice
+      before: "I thought she was Italian."
+      after: ", she’s from Greece."
+      translation: "Je pensais qu’elle était italienne. En fait, elle vient de Grèce."
+      options:
+        - text: "Currently"
+          feedback: "Currently, c’est « en ce moment ». En fait : actually."
+        - text: "Eventually"
+          feedback: "Eventually, c’est « finalement, après un certain temps ». En fait : actually."
+        - text: "Actually"
+          correct: true
+          feedback: "Actually corrige ce que l’on croyait : « en fait »."
+
+  - part: grammar
+    skill: so-such
+    lesson: such-a-mess
+    step:
+      id: check-such-a-mess
+      type: gap-choice
+      before: "They live in"
+      after: "small flat!"
+      translation: "Ils vivent dans un si petit appartement !"
+      options:
+        - text: "such a"
+          correct: true
+          feedback: "Devant un adjectif et un nom : such a small flat."
+        - text: "so"
+          feedback: "So va devant un adjectif tout seul. Avec flat : such a."
+        - text: "a so"
+          feedback: "So ne se place pas entre a et l’adjectif : such a."
+
+  - part: grammar
+    skill: as-as
+    lesson: just-as-good
+    step:
+      id: check-just-as-good
+      type: gap-choice
+      before: "Their garden is"
+      after: "ours."
+      translation: "Leur jardin est deux fois plus grand que le nôtre."
+      options:
+        - text: "twice as big than"
+          feedback: "As se répète : as big as. Deux fois plus grand : twice as big as."
+        - text: "twice as big as"
+          correct: true
+          feedback: "Twice, puis as, l’adjectif, et as."
+        - text: "as twice big as"
+          feedback: "Twice se place devant le premier as : twice as big as."
+
+  - part: grammar
+    skill: as-or-like
+    lesson: like-a-fish
+    step:
+      id: check-like-a-fish
+      type: gap-choice
+      before: "My brother snores"
+      after: "an old car."
+      translation: "Mon frère ronfle comme une vieille voiture."
+      options:
+        - text: "as"
+          feedback: "As dirait qu’il est une vieille voiture. Pour une ressemblance : like."
+        - text: "how"
+          feedback: "How, c’est « comment ». Pour une ressemblance : like."
+        - text: "like"
+          correct: true
+          feedback: "Il ne l’est pas, mais cela y ressemble : like."
+
+  - part: grammar
+    skill: stronger-comparatives
+    lesson: much-better
+    step:
+      id: check-much-better
+      type: gap-choice
+      before: "This road is"
+      after: "than the other one."
+      translation: "Cette route est beaucoup plus dangereuse que l’autre."
+      options:
+        - text: "very more dangerous"
+          feedback: "Very ne va pas devant more : much more dangerous."
+        - text: "much more dangerous"
+          correct: true
+          feedback: "Much renforce une comparaison : much more dangerous."
+        - text: "much dangerous"
+          feedback: "Il manque more devant un adjectif long : much more dangerous."
+
+  - part: grammar
+    skill: for-during-while
+    lesson: during-or-while
+    step:
+      id: check-during-or-while
+      type: gap-choice
+      before: "My phone rang"
+      after: "the wedding."
+      translation: "Mon téléphone a sonné pendant le mariage."
+      options:
+        - text: "while"
+          feedback: "While est suivi d’un sujet et d’un verbe. Devant un nom : during."
+        - text: "for"
+          feedback: "For donne une durée, comme for an hour. Pendant un événement : during."
+        - text: "during"
+          correct: true
+          feedback: "Devant un nom, the wedding : during."
+
+  - part: grammar
+    skill: dependent-prepositions
+    lesson: good-at-it
+    step:
+      id: check-good-at-it
+      type: gap-choice
+      before: "Who’s responsible"
+      after: "this project?"
+      translation: "Qui est responsable de ce projet ?"
+      options:
+        - text: "for"
+          correct: true
+          feedback: "Responsible for, même si le français dit « de »."
+        - text: "of"
+          feedback: "Le français dit « de », mais l’anglais dit responsible for."
+        - text: "about"
+          feedback: "On dit worried about, mais responsible for."
+
+  - part: grammar
+    skill: to-or-ing
+    lesson: stop-or-decide
+    step:
+      id: check-stop-or-decide
+      type: gap-choice
+      before: "We hope"
+      after: "a bigger flat."
+      translation: "Nous espérons trouver un appartement plus grand."
+      options:
+        - text: "finding"
+          feedback: "Après hope, le verbe vient avec to : to find."
+        - text: "find"
+          feedback: "Il manque to après hope : to find."
+        - text: "to find"
+          correct: true
+          feedback: "Hope, puis to et le verbe."
+
+  - part: grammar
+    skill: preposition-ing
+    lesson: without-asking
+    step:
+      id: check-without-asking
+      type: gap-choice
+      before: "She’s interested in"
+      after: "Japanese."
+      translation: "Cela l’intéresse d’apprendre le japonais."
+      options:
+        - text: "learn"
+          feedback: "Après un petit mot comme in, le verbe prend -ing : learning."
+        - text: "learning"
+          correct: true
+          feedback: "In, puis le verbe en -ing."
+        - text: "to learn"
+          feedback: "On dit interested to learn, mais sans in. Après in : learning."
+
+  - part: grammar
+    skill: want-someone-to
+    lesson: asked-me-to
+    step:
+      id: check-asked-me-to
+      type: gap-choice
+      before: "They want"
+      after: "earlier."
+      translation: "Ils veulent que nous partions plus tôt."
+      options:
+        - text: "us to leave"
+          correct: true
+          feedback: "Want, la personne, puis to et le verbe."
+        - text: "that we leave"
+          feedback: "Pas de that après want : want us to leave."
+        - text: "we leave"
+          feedback: "Après want, la personne devient us, et le verbe prend to : us to leave."
+
+  - part: grammar
+    skill: make-let
+    lesson: make-or-let
+    step:
+      id: check-make-or-let
+      type: gap-choice
+      before: "Our teacher doesn’t"
+      after: "our phones in class."
+      translation: "Notre professeur ne nous laisse pas utiliser nos téléphones en classe."
+      options:
+        - text: "let us to use"
+          feedback: "Après let, le verbe vient sans to : let us use."
+        - text: "make us use"
+          feedback: "Make dirait que l’on vous oblige. Laisser faire : let us use."
+        - text: "let us use"
+          correct: true
+          feedback: "Let, la personne, puis le verbe sans to."
+
+  - part: grammar
+    skill: particle-position
+    lesson: where-it-goes
+    step:
+      id: check-where-it-goes
+      type: gap-choice
+      before: "Your coat’s wet. Please"
+      after: "."
+      translation: "Votre manteau est mouillé. Enlevez-le, s’il vous plaît."
+      options:
+        - text: "take off it"
+          feedback: "It se place entre le verbe et le petit mot : take it off."
+        - text: "take it off"
+          correct: true
+          feedback: "Take, puis it, puis off."
+        - text: "take it"
+          feedback: "Take it, c’est « prenez-le ». Enlever : take it off."
+
+  - part: grammar
+    skill: relative-omitted
+    lesson: the-email-i-sent
+    step:
+      id: check-the-email-i-sent
+      type: gap-choice
+      before: "The photos"
+      after: "in Rome are beautiful."
+      translation: "Les photos que nous avons prises à Rome sont très belles."
+      options:
+        - text: "who we took"
+          feedback: "Who parle des personnes. Pour des photos, rien, ou that : we took."
+        - text: "we took them"
+          feedback: "The photos est déjà dit : pas de them. Il reste we took."
+        - text: "we took"
+          correct: true
+          feedback: "« Que » peut disparaître en anglais : the photos we took."
+
+  - part: grammar
+    skill: what-whose-where
+    lesson: what-he-said
+    step:
+      id: check-what-he-said
+      type: gap-choice
+      before: "That’s the woman"
+      after: "son won the race."
+      translation: "C’est la femme dont le fils a gagné la course."
+      options:
+        - text: "whose"
+          correct: true
+          feedback: "Le fils de cette femme : whose son."
+        - text: "who"
+          feedback: "Who ferait de la femme celle qui agit. Son fils à elle : whose."
+        - text: "which"
+          feedback: "Which parle des choses. Le fils de cette femme : whose."
+
+  - part: grammar
+    skill: final-preposition
+    lesson: who-you-talked-to
+    step:
+      id: check-who-you-talked-to
+      type: gap-choice
+      before: "Is this the song you were"
+      after: "?"
+      translation: "C’est la chanson dont vous parliez ?"
+      options:
+        - text: "talking"
+          feedback: "Il manque le petit mot, qui reste avec le verbe : talking about."
+        - text: "about talking"
+          feedback: "About reste après le verbe : talking about."
+        - text: "talking about"
+          correct: true
+          feedback: "Le petit mot reste à la fin : talking about."
+
+  - part: grammar
+    skill: although-however
+    lesson: although-it-rained
+    step:
+      id: check-although-it-rained
+      type: gap-choice
+      before: ""
+      after: "the snow, the buses were on time."
+      translation: "Malgré la neige, les bus étaient à l’heure."
+      options:
+        - text: "Although"
+          feedback: "Although est suivi d’un sujet et d’un verbe. Devant un nom : despite."
+        - text: "Despite"
+          correct: true
+          feedback: "Devant un nom, the snow : despite."
+        - text: "However"
+          feedback: "However, c’est « cependant », suivi d’une virgule. Malgré : despite."
+
+  - part: grammar
+    skill: reported-speech
+    lesson: she-said-that
+    step:
+      id: check-she-said-that
+      type: gap-choice
+      before: "He"
+      after: "me the hotel was full."
+      translation: "Il m’a dit que l’hôtel était complet."
+      options:
+        - text: "said"
+          feedback: "Say ne prend pas la personne juste après. Avec me : told."
+        - text: "spoke"
+          feedback: "Speak, c’est « parler ». Dire quelque chose à quelqu’un : told me."
+        - text: "told"
+          correct: true
+          feedback: "Tell, puis la personne : told me."
+
+  - part: grammar
+    skill: reported-questions
+    lesson: asked-where-i-was
+    step:
+      id: check-asked-where-i-was
+      type: gap-choice
+      before: "The guard asked me what"
+      after: "in my bag."
+      translation: "Le gardien m’a demandé ce que j’avais dans mon sac."
+      options:
+        - text: "did I have"
+          feedback: "Ce n’est plus une question directe. L’ordre redevient ordinaire : I had."
+        - text: "I had"
+          correct: true
+          feedback: "Après asked me what, le sujet passe avant le verbe."
+        - text: "had I"
+          feedback: "Après asked me what, le sujet passe avant le verbe : I had."
+
+  - part: grammar
+    skill: first-conditional
+    lesson: if-it-works
+    step:
+      id: check-if-it-works
+      type: gap-choice
+      before: "If you"
+      after: "coffee now, you won’t sleep tonight."
+      translation: "Si vous buvez du café maintenant, vous ne dormirez pas ce soir."
+      options:
+        - text: "drink"
+          correct: true
+          feedback: "Après if, le présent, et will dans l’autre partie."
+        - text: "will drink"
+          feedback: "Pas de will juste après if, ici : drink."
+        - text: "would drink"
+          feedback: "Would va avec une situation imaginée, et pas dans la partie avec if. Ici, c’est possible : drink."
+
+  - part: grammar
+    skill: second-conditional
+    lesson: if-i-were-you
+    step:
+      id: check-if-i-were-you
+      type: gap-choice
+      before: "If she had a car, she"
+      after: "us more often."
+      translation: "Si elle avait une voiture, elle nous rendrait visite plus souvent."
+      options:
+        - text: "’ll visit"
+          feedback: "If she had : c’est une situation imaginée. Will devient would : ’d visit."
+        - text: "visited"
+          feedback: "Le passé reste après if. Dans l’autre partie, il faut would : ’d visit."
+        - text: "’d visit"
+          correct: true
+          feedback: "If et le passé, puis would : she’d visit."
+
+  - part: grammar
+    skill: simple-passive
+    lesson: it-was-built
+    step:
+      id: check-it-was-built
+      type: gap-choice
+      before: "This song"
+      after: "by a girl of twelve."
+      translation: "Cette chanson a été écrite par une fille de douze ans."
+      options:
+        - text: "wrote"
+          feedback: "La chanson n’écrit pas, elle est écrite : was written."
+        - text: "was written"
+          correct: true
+          feedback: "Was, puis le participe : elle a été écrite."
+        - text: "has written"
+          feedback: "Has written dirait que la chanson a écrit quelque chose : was written."
+
+  - part: words
+    skill: words-job-hunting
+    lesson: apply-and-interview
+    word: "skill"
+    step:
+      id: check-skill
+      type: gap-choice
+      before: "Cooking is a useful"
+      after: "."
+      translation: "Savoir cuisiner est une compétence utile."
+      options:
+        - text: "habit"
+          feedback: "Habit, c’est l’habitude. La compétence : skill."
+        - text: "skill"
+          correct: true
+          feedback: "Ce que l’on sait faire : skill."
+        - text: "degree"
+          feedback: "Degree, c’est le diplôme universitaire. La compétence : skill."
+
+  - part: words
+    skill: words-contracts
+    lesson: full-time-or-part-time
+    word: "retire"
+    step:
+      id: check-retire
+      type: gap-choice
+      before: "She’d like to"
+      after: "at sixty."
+      translation: "Elle aimerait prendre sa retraite à soixante ans."
+      options:
+        - text: "graduate"
+          feedback: "Graduate, c’est obtenir son diplôme. Prendre sa retraite : retire."
+        - text: "recover"
+          feedback: "Recover, c’est se rétablir. Prendre sa retraite : retire."
+        - text: "retire"
+          correct: true
+          feedback: "Arrêter de travailler, à un certain âge : retire."
+
+  - part: words
+    skill: words-departure
+    lesson: abroad-and-back
+    word: "abroad"
+    step:
+      id: check-abroad
+      type: gap-choice
+      before: "Her two sons live"
+      after: "."
+      translation: "Ses deux fils vivent à l’étranger."
+      options:
+        - text: "abroad"
+          correct: true
+          feedback: "Dans un autre pays, et sans petit mot devant : abroad."
+        - text: "upstairs"
+          feedback: "Upstairs, c’est « en haut ». À l’étranger : abroad."
+        - text: "nearby"
+          feedback: "Nearby, c’est « tout près ». À l’étranger : abroad."
+
+  - part: words
+    skill: words-transport
+    lesson: jams-and-ferries
+    word: "fare"
+    step:
+      id: check-fare
+      type: gap-choice
+      before: "The bus"
+      after: "has changed again."
+      translation: "Le prix du trajet en bus a encore changé."
+      options:
+        - text: "timetable"
+          feedback: "Timetable, ce sont les horaires. Le prix du trajet : fare."
+        - text: "fare"
+          correct: true
+          feedback: "Ce que l’on paie pour un trajet : fare."
+        - text: "journey"
+          feedback: "Journey, c’est le trajet, pas son prix : fare."
+
+  - part: words
+    skill: words-border
+    lesson: borders-and-customs
+    word: "weigh"
+    step:
+      id: check-weigh
+      type: gap-choice
+      before: "How much does this box"
+      after: "?"
+      translation: "Combien pèse ce carton ?"
+      options:
+        - text: "cost"
+          feedback: "Cost, c’est coûter. Peser : weigh."
+        - text: "matter"
+          feedback: "Matter, c’est avoir de l’importance. Peser : weigh."
+        - text: "weigh"
+          correct: true
+          feedback: "Le poids : weight. Le verbe : weigh."
+
+  - part: words
+    skill: words-relationships
+    lesson: friends-and-strangers
+    word: "stranger"
+    step:
+      id: check-stranger
+      type: gap-choice
+      before: "A"
+      after: "paid for my coffee!"
+      translation: "Un inconnu a payé mon café !"
+      options:
+        - text: "stranger"
+          correct: true
+          feedback: "Quelqu’un que l’on ne connaît pas : stranger."
+        - text: "foreigner"
+          feedback: "Foreigner, c’est quelqu’un d’un autre pays. Un inconnu : stranger."
+        - text: "neighbour"
+          feedback: "Neighbour, c’est le voisin. Un inconnu : stranger."
+
+  - part: words
+    skill: words-relationships
+    lesson: friends-and-strangers
+    word: "trust"
+    step:
+      id: check-trust
+      type: gap-choice
+      before: "I don’t"
+      after: "this website."
+      translation: "Je ne fais pas confiance à ce site."
+      options:
+        - text: "promise"
+          feedback: "Promise, c’est promettre. Faire confiance : trust."
+        - text: "trust"
+          correct: true
+          feedback: "Sans petit mot après : trust somebody, trust something."
+        - text: "introduce"
+          feedback: "Introduce, c’est présenter quelqu’un. Faire confiance : trust."
+
+  - part: words
+    skill: words-talking
+    lesson: chat-and-argue
+    word: "apologise"
+    step:
+      id: check-apologise
+      type: gap-choice
+      before: "He broke my glasses, and he didn’t even"
+      after: "."
+      translation: "Il a cassé mes lunettes, et il ne s’est même pas excusé."
+      options:
+        - text: "argue"
+          feedback: "Argue, c’est se disputer. S’excuser : apologise."
+        - text: "complain"
+          feedback: "Complain, c’est se plaindre. S’excuser : apologise."
+        - text: "apologise"
+          correct: true
+          feedback: "Dire que l’on regrette : apologise."
+
+  - part: words
+    skill: words-relatives
+    lesson: nieces-and-nephews
+    word: "twin"
+    step:
+      id: check-twin
+      type: gap-choice
+      before: "I didn’t know she had a"
+      after: "."
+      translation: "Je ne savais pas qu’elle avait une jumelle."
+      options:
+        - text: "twin"
+          correct: true
+          feedback: "Née le même jour : twin."
+        - text: "niece"
+          feedback: "Niece, c’est la nièce. La jumelle : twin."
+        - text: "granddaughter"
+          feedback: "Granddaughter, c’est la petite-fille. La jumelle : twin."
+
+  - part: words
+    skill: words-broken
+    lesson: fix-and-replace
+    word: "hole"
+    step:
+      id: check-hole
+      type: gap-choice
+      before: "There’s a"
+      after: "in my pocket."
+      translation: "Il y a un trou dans ma poche."
+      options:
+        - text: "pipe"
+          feedback: "Pipe, c’est le tuyau. Le trou : hole."
+        - text: "hole"
+          correct: true
+          feedback: "Par là, les pièces tombent : hole."
+        - text: "plug"
+          feedback: "Plug, c’est la prise. Le trou : hole."
+
+  - part: words
+    skill: words-housework
+    lesson: dust-and-iron
+    word: "messy"
+    step:
+      id: check-messy
+      type: gap-choice
+      before: "Why is your desk always so"
+      after: "?"
+      translation: "Pourquoi y a-t-il toujours autant de désordre sur votre bureau ?"
+      options:
+        - text: "loose"
+          feedback: "Loose, c’est « ample », ou « mal fixé ». En désordre : messy."
+        - text: "steep"
+          feedback: "Steep, c’est « raide », pour une pente. En désordre : messy."
+        - text: "messy"
+          correct: true
+          feedback: "Le contraire de tidy : messy."
+
+  - part: words
+    skill: words-computer
+    lesson: files-and-updates
+    word: "delete"
+    step:
+      id: check-delete
+      type: gap-choice
+      before: "Please don’t"
+      after: "this photo!"
+      translation: "Ne supprimez pas cette photo, s’il vous plaît !"
+      options:
+        - text: "delete"
+          correct: true
+          feedback: "Faire disparaître un fichier : delete."
+        - text: "search"
+          feedback: "Search, c’est chercher. Supprimer : delete."
+        - text: "update"
+          feedback: "Update, c’est mettre à jour. Supprimer : delete."
+
+  - part: words
+    skill: words-textures
+    lesson: sharp-and-smooth
+    word: "narrow"
+    step:
+      id: check-narrow
+      type: gap-choice
+      before: "This street is too"
+      after: "for a bus."
+      translation: "Cette rue est trop étroite pour un bus."
+      options:
+        - text: "thick"
+          feedback: "Thick, c’est « épais ». Étroit : narrow."
+        - text: "narrow"
+          correct: true
+          feedback: "Le contraire de wide : narrow."
+        - text: "rough"
+          feedback: "Rough, c’est « rugueux ». Étroit : narrow."
+
+  - part: words
+    skill: words-old-days
+    lesson: memories
+    word: "nowadays"
+    step:
+      id: check-nowadays
+      type: gap-choice
+      before: ""
+      after: ", most people book their holidays online."
+      translation: "De nos jours, la plupart des gens réservent leurs vacances en ligne."
+      options:
+        - text: "Meanwhile"
+          feedback: "Meanwhile, c’est « pendant ce temps ». De nos jours : nowadays."
+        - text: "Afterwards"
+          feedback: "Afterwards, c’est « ensuite ». De nos jours : nowadays."
+        - text: "Nowadays"
+          correct: true
+          feedback: "À notre époque : nowadays."
+
+  - part: words
+    skill: words-adventure
+    lesson: hide-and-escape
+    word: "hide"
+    step:
+      id: check-hide
+      type: gap-choice
+      before: "Where did you"
+      after: "the chocolate?"
+      translation: "Où avez-vous caché le chocolat ?"
+      options:
+        - text: "notice"
+          feedback: "Notice, c’est remarquer. Cacher : hide."
+        - text: "rescue"
+          feedback: "Rescue, c’est sauver. Cacher : hide."
+        - text: "hide"
+          correct: true
+          feedback: "Mettre là où personne ne regarde : hide."
+
+  - part: words
+    skill: words-signposts
+    lesson: at-least-and-anyway
+    word: "on purpose"
+    step:
+      id: check-on-purpose
+      type: gap-choice
+      before: "I think she lost the match"
+      after: "."
+      translation: "Je crois qu’elle a perdu le match exprès."
+      options:
+        - text: "on purpose"
+          correct: true
+          feedback: "Elle l’a voulu : on purpose."
+        - text: "by mistake"
+          feedback: "By mistake, c’est « par erreur ». Exprès : on purpose."
+        - text: "at least"
+          feedback: "At least, c’est « au moins ». Exprès : on purpose."
+
+  - part: words
+    skill: words-crime
+    lesson: thieves-and-judges
+    word: "thief"
+    step:
+      id: check-thief
+      type: gap-choice
+      before: "Nobody saw the"
+      after: "’s face."
+      translation: "Personne n’a vu le visage du voleur."
+      options:
+        - text: "judge"
+          feedback: "Judge, c’est le juge. Le voleur : thief."
+        - text: "thief"
+          correct: true
+          feedback: "Au pluriel : thieves."
+        - text: "soldier"
+          feedback: "Soldier, c’est le soldat. Le voleur : thief."
+
+  - part: words
+    skill: words-gestures
+    lesson: knock-and-pour
+    word: "shake"
+    step:
+      id: check-shake
+      type: gap-choice
+      before: "You have to"
+      after: "the bottle first."
+      translation: "Il faut d’abord secouer la bouteille."
+      options:
+        - text: "pour"
+          feedback: "Pour, c’est verser. Secouer : shake."
+        - text: "fold"
+          feedback: "Fold, c’est plier. Secouer : shake."
+        - text: "shake"
+          correct: true
+          feedback: "De haut en bas, très vite : shake."
+
+  - part: words
+    skill: words-doctor
+    lesson: fever-and-pills
+    word: "recover"
+    step:
+      id: check-recover
+      type: gap-choice
+      before: "It took him a month to"
+      after: "."
+      translation: "Il lui a fallu un mois pour se rétablir."
+      options:
+        - text: "recover"
+          correct: true
+          feedback: "Aller bien de nouveau : recover."
+        - text: "retire"
+          feedback: "Retire, c’est prendre sa retraite. Se rétablir : recover."
+        - text: "improve"
+          feedback: "Improve, c’est s’améliorer. Se rétablir, après une maladie : recover."
+
+  - part: words
+    skill: words-advising
+    lesson: advise-and-warn
+    word: "give up"
+    step:
+      id: check-give-up
+      type: gap-choice
+      before: "I’m going to"
+      after: "sugar."
+      translation: "Je vais arrêter le sucre."
+      options:
+        - text: "hang up"
+          feedback: "Hang up, c’est raccrocher. Arrêter une habitude : give up."
+        - text: "give up"
+          correct: true
+          feedback: "Arrêter une habitude : give up."
+        - text: "take up"
+          feedback: "Take up, c’est commencer une activité. Arrêter : give up."
+
+  - part: words
+    skill: words-advising
+    lesson: advise-and-warn
+    word: "warn"
+    step:
+      id: check-warn
+      type: gap-choice
+      before: "Did anybody"
+      after: "you about the dog?"
+      translation: "Est-ce qu’on vous a mis en garde contre le chien ?"
+      options:
+        - text: "persuade"
+          feedback: "Persuade, c’est convaincre. Mettre en garde : warn."
+        - text: "remind"
+          feedback: "Remind, c’est rappeler quelque chose à quelqu’un. Mettre en garde : warn."
+        - text: "warn"
+          correct: true
+          feedback: "Prévenir d’un danger : warn."
+
+  - part: words
+    skill: words-body-more
+    lesson: shoulders-and-knees
+    word: "ankle"
+    step:
+      id: check-ankle
+      type: gap-choice
+      before: "He hurt his"
+      after: "playing tennis."
+      translation: "Il s’est fait mal à la cheville en jouant au tennis."
+      options:
+        - text: "ankle"
+          correct: true
+          feedback: "Entre la jambe et le pied : ankle."
+        - text: "elbow"
+          feedback: "Elbow, c’est le coude. La cheville : ankle."
+        - text: "shoulder"
+          feedback: "Shoulder, c’est l’épaule. La cheville : ankle."
+
+  - part: words
+    skill: words-reactions
+    lesson: brilliant-or-terrible
+    word: "disappointing"
+    step:
+      id: check-disappointing
+      type: gap-choice
+      before: "The food was good, but the service was"
+      after: "."
+      translation: "La nourriture était bonne, mais le service était décevant."
+      options:
+        - text: "enjoyable"
+          feedback: "Enjoyable, c’est « agréable ». Décevant : disappointing."
+        - text: "disappointing"
+          correct: true
+          feedback: "Moins bien que ce que l’on attendait : disappointing."
+        - text: "confusing"
+          feedback: "Confusing, c’est « déroutant ». Décevant : disappointing."
+
+  - part: words
+    skill: words-degrees
+    lesson: rather-and-slightly
+    word: "slightly"
+    step:
+      id: check-slightly
+      type: gap-choice
+      before: "This picture is"
+      after: "too high."
+      translation: "Ce tableau est légèrement trop haut."
+      options:
+        - text: "nearly"
+          feedback: "Nearly, c’est « presque ». Légèrement : slightly."
+        - text: "mainly"
+          feedback: "Mainly, c’est « principalement ». Légèrement : slightly."
+        - text: "slightly"
+          correct: true
+          feedback: "Un tout petit peu : slightly."
+
+  - part: words
+    skill: words-cinema
+    lesson: plot-and-audience
+    word: "audience"
+    step:
+      id: check-audience
+      type: gap-choice
+      before: "The"
+      after: "laughed from the first minute."
+      translation: "Le public a ri dès la première minute."
+      options:
+        - text: "audience"
+          correct: true
+          feedback: "Ceux qui regardent le spectacle : audience."
+        - text: "character"
+          feedback: "Character, c’est le personnage. Le public : audience."
+        - text: "director"
+          feedback: "Director, c’est le réalisateur. Le public : audience."
+
+  - part: words
+    skill: words-emotions
+    lesson: relieved-and-delighted
+    word: "ashamed"
+    step:
+      id: check-ashamed
+      type: gap-choice
+      before: "He was"
+      after: "of his old shoes."
+      translation: "Il avait honte de ses vieilles chaussures."
+      options:
+        - text: "proud"
+          feedback: "Proud, c’est « fier ». Avoir honte : be ashamed."
+        - text: "ashamed"
+          correct: true
+          feedback: "Be ashamed of something : avoir honte de quelque chose."
+        - text: "afraid"
+          feedback: "Be afraid of, c’est avoir peur de. Avoir honte : be ashamed."
+
+  - part: words
+    skill: words-messages
+    lesson: pass-it-on
+    word: "remind"
+    step:
+      id: check-remind
+      type: gap-choice
+      before: "Can you"
+      after: "me to buy stamps?"
+      translation: "Pouvez-vous me rappeler d’acheter des timbres ?"
+      options:
+        - text: "remember"
+          feedback: "Remember, c’est se souvenir, soi-même. Rappeler à quelqu’un : remind."
+        - text: "interrupt"
+          feedback: "Interrupt, c’est interrompre. Rappeler à quelqu’un : remind."
+        - text: "remind"
+          correct: true
+          feedback: "Remind somebody to do something."
+
+  - part: words
+    skill: words-money-more
+    lesson: coins-and-bargains
+    word: "afford"
+    step:
+      id: check-afford
+      type: gap-choice
+      before: "We can’t"
+      after: "a new roof."
+      translation: "Nous n’avons pas les moyens de payer un nouveau toit."
+      options:
+        - text: "afford"
+          correct: true
+          feedback: "Avoir assez d’argent pour quelque chose : afford."
+        - text: "owe"
+          feedback: "Owe, c’est devoir de l’argent. Avoir les moyens : afford."
+        - text: "deserve"
+          feedback: "Deserve, c’est mériter. Avoir les moyens : afford."
+
+  - part: words
+    skill: words-company
+    lesson: organise-and-attend
+    word: "attend"
+    step:
+      id: check-attend
+      type: gap-choice
+      before: "More than two hundred people"
+      after: "the meeting."
+      translation: "Plus de deux cents personnes ont assisté à la réunion."
+      options:
+        - text: "missed"
+          feedback: "Miss, c’est rater. Assister à : attend."
+        - text: "attended"
+          correct: true
+          feedback: "Faux ami : attend, c’est assister à quelque chose."
+        - text: "expected"
+          feedback: "Expect, c’est s’attendre à quelque chose. Assister à : attend."
+
+  - part: words
+    skill: words-chances
+    lesson: pros-and-cons-words
+    word: "likely"
+    step:
+      id: check-likely
+      type: gap-choice
+      before: "More rain is"
+      after: "this weekend."
+      translation: "Il est probable qu’il pleuve encore ce week-end."
+      options:
+        - text: "unusual"
+          feedback: "Unusual, c’est « inhabituel ». Probable : likely."
+        - text: "welcome"
+          feedback: "Welcome, c’est « bienvenu ». Probable : likely."
+        - text: "likely"
+          correct: true
+          feedback: "Il y a de fortes chances : likely."
+
+  - part: words
+    skill: words-planet
+    lesson: look-after-the-planet
+    word: "flood"
+    step:
+      id: check-flood
+      type: gap-choice
+      before: "The"
+      after: "destroyed two bridges."
+      translation: "L’inondation a détruit deux ponts."
+      options:
+        - text: "flood"
+          correct: true
+          feedback: "L’eau monte, et sort de la rivière : flood."
+        - text: "litter"
+          feedback: "Litter, ce sont les déchets par terre. L’inondation : flood."
+        - text: "lightning"
+          feedback: "Lightning, ce sont les éclairs. L’inondation : flood."
+
+  - part: words
+    skill: words-links
+    lesson: link-your-ideas
+    word: "unless"
+    step:
+      id: check-unless
+      type: gap-choice
+      before: "We’ll be late"
+      after: "we run."
+      translation: "Nous serons en retard, sauf si nous courons."
+      options:
+        - text: "whether"
+          feedback: "Whether, c’est « si oui ou non ». Sauf si : unless."
+        - text: "unless"
+          correct: true
+          feedback: "À moins que : unless."
+        - text: "otherwise"
+          feedback: "Otherwise, c’est « sinon ». Sauf si : unless."
+
+  - part: words
+    skill: words-forecast
+    lesson: thunder-and-breeze
+    word: "shade"
+    step:
+      id: check-shade
+      type: gap-choice
+      before: "The dog’s sleeping in the"
+      after: "."
+      translation: "Le chien dort à l’ombre."
+      options:
+        - text: "breeze"
+          feedback: "Breeze, c’est la brise. L’ombre : shade."
+        - text: "sunshine"
+          feedback: "Sunshine, c’est la lumière du soleil. L’ombre : shade."
+        - text: "shade"
+          correct: true
+          feedback: "Là où il fait plus frais, en été : shade."
+
+  - part: words
+    skill: words-animals-more
+    lesson: bears-and-bees
+    word: "goat"
+    step:
+      id: check-goat
+      type: gap-choice
+      before: "My grandfather had an old"
+      after: "called Betty."
+      translation: "Mon grand-père avait une vieille chèvre qui s’appelait Betty."
+      options:
+        - text: "goat"
+          correct: true
+          feedback: "Avec son lait, on fait du fromage : goat."
+        - text: "bear"
+          feedback: "Bear, c’est l’ours. La chèvre : goat."
+        - text: "frog"
+          feedback: "Frog, c’est la grenouille. La chèvre : goat."
+
+  - part: words
+    skill: words-directions
+    lesson: ahead-and-beyond
+    word: "edge"
+    step:
+      id: check-edge
+      type: gap-choice
+      before: "Don’t stand so close to the"
+      after: "of the cliff!"
+      translation: "Ne restez pas si près du bord de la falaise !"
+      options:
+        - text: "stone"
+          feedback: "Stone, c’est la pierre. Le bord : edge."
+        - text: "edge"
+          correct: true
+          feedback: "Là où quelque chose s’arrête : edge."
+        - text: "height"
+          feedback: "Height, c’est la hauteur. Le bord : edge."
+
+  - part: words
+    skill: words-recipes
+    lesson: stir-and-peel
+    word: "spill"
+    step:
+      id: check-spill
+      type: gap-choice
+      before: "Careful, don’t"
+      after: "your tea!"
+      translation: "Attention, ne renversez pas votre thé !"
+      options:
+        - text: "stir"
+          feedback: "Stir, c’est remuer. Renverser un liquide : spill."
+        - text: "add"
+          feedback: "Add, c’est ajouter. Renverser un liquide : spill."
+        - text: "spill"
+          correct: true
+          feedback: "Faire tomber un liquide : spill."
+
+  - part: words
+    skill: words-tools
+    lesson: ropes-and-torches
+    word: "handle"
+    step:
+      id: check-handle
+      type: gap-choice
+      before: "I can’t open this window. There’s no"
+      after: "."
+      translation: "Je ne peux pas ouvrir cette fenêtre. Il n’y a pas de poignée."
+      options:
+        - text: "handle"
+          correct: true
+          feedback: "On la tient pour ouvrir : handle."
+        - text: "rope"
+          feedback: "Rope, c’est la corde. La poignée : handle."
+        - text: "torch"
+          feedback: "Torch, c’est la lampe de poche. La poignée : handle."
+
+  - part: words
+    skill: words-mind
+    lesson: mood-and-fear
+    word: "mood"
+    step:
+      id: check-mood
+      type: gap-choice
+      before: "Music can change my"
+      after: "."
+      translation: "La musique peut changer mon humeur."
+      options:
+        - text: "health"
+          feedback: "Health, c’est la santé. L’humeur : mood."
+        - text: "mood"
+          correct: true
+          feedback: "L’humeur, bonne ou mauvaise : mood."
+        - text: "mind"
+          feedback: "Change my mind, c’est « changer d’avis ». L’humeur : mood."
+
+  - part: words
+    skill: words-childhood
+    lesson: kites-and-dolls
+    word: "nightmare"
+    step:
+      id: check-nightmare
+      type: gap-choice
+      before: "Our flight home was a"
+      after: "!"
+      translation: "Notre vol de retour a été un cauchemar !"
+      options:
+        - text: "kite"
+          feedback: "Kite, c’est le cerf-volant. Le cauchemar : nightmare."
+        - text: "bargain"
+          feedback: "Bargain, c’est la bonne affaire. Le cauchemar : nightmare."
+        - text: "nightmare"
+          correct: true
+          feedback: "Un très mauvais rêve, ou un très mauvais moment : nightmare."
+
+  - part: words
+    skill: words-honesty
+    lesson: tricks-and-lies
+    word: "cheat"
+    step:
+      id: check-cheat
+      type: gap-choice
+      before: "I never play cards with him. He"
+      after: "."
+      translation: "Je ne joue jamais aux cartes avec lui. Il triche."
+      options:
+        - text: "cheats"
+          correct: true
+          feedback: "Ne pas suivre les règles du jeu : cheat."
+        - text: "lies"
+          feedback: "Lie, c’est mentir. Tricher : cheat."
+        - text: "argues"
+          feedback: "Argue, c’est se disputer. Tricher : cheat."
+
+  - part: words
+    skill: words-consequences
+    lesson: effects-and-levels
+    word: "increase"
+    step:
+      id: check-increase
+      type: gap-choice
+      before: "House prices"
+      after: "every year."
+      translation: "Le prix des maisons augmente chaque année."
+      options:
+        - text: "fall"
+          feedback: "Fall, c’est baisser. Augmenter : increase."
+        - text: "increase"
+          correct: true
+          feedback: "Devenir plus grand : increase."
+        - text: "improve"
+          feedback: "Improve, c’est s’améliorer. Augmenter : increase."
+
+  - part: understanding
+    skill: travel-information
+    lesson: eleven-at-the-station
+    step:
+      id: hear-leeds-train
+      type: listening
+      context: "Sur le quai, une annonce passe."
+      text: "If you’re travelling to Leeds, don’t wait on platform nine. Your train will now leave from platform four, but the driver isn’t here yet."
+      translation: "Si vous allez à Leeds, n’attendez pas au quai neuf. Votre train partira maintenant du quai quatre, mais le conducteur n’est pas encore là."
+      question: "Qu’attend-on pour partir ?"
+      options:
+        - text: "Le conducteur"
+          correct: true
+          feedback: "The driver isn’t here yet : « le conducteur n’est pas encore là »."
+        - text: "Un quai libre"
+          feedback: "Le quai est déjà choisi, platform four. On attend le conducteur, the driver."
+        - text: "Des voyageurs en retard"
+          feedback: "L’annonce n’en parle pas. On attend le conducteur, the driver."
+
+  - part: understanding
+    skill: get-to-know
+    lesson: dinner-for-three
+    step:
+      id: hear-no-dinner
+      type: listening
+      context: "Sofia vous appelle à vingt heures."
+      speaker: "Sofia"
+      text: "I was going to cook something special, but I got home so late that we’ll have to order pizza. Can you choose?"
+      translation: "J’allais cuisiner quelque chose de spécial, mais je suis rentrée si tard que nous devrons commander une pizza. Pouvez-vous choisir ?"
+      question: "Pourquoi Sofia ne cuisine-t-elle pas ?"
+      options:
+        - text: "Son frigo est vide"
+          feedback: "Sofia ne parle pas de son frigo. I got home so late : elle est rentrée trop tard."
+        - text: "Elle est rentrée trop tard"
+          correct: true
+          feedback: "I got home so late : « je suis rentrée si tard »."
+        - text: "Elle a déjà mangé"
+          feedback: "Sofia veut commander une pizza. I got home so late : elle est rentrée trop tard."
+
+  - part: understanding
+    skill: report-a-problem
+    lesson: the-plumber-calls
+    step:
+      id: hear-washing-machine
+      type: listening
+      context: "La plombière a regardé votre machine à laver."
+      speaker: "Plombière"
+      text: "Good news: there’s nothing wrong with your washing machine. Somebody had turned the water off, that’s all."
+      translation: "Bonne nouvelle : votre machine à laver n’a rien. Quelqu’un avait coupé l’eau, c’est tout."
+      question: "Pourquoi la machine ne marchait-elle pas ?"
+      options:
+        - text: "Un tuyau était cassé"
+          feedback: "Elle ne parle pas d’un tuyau. Somebody had turned the water off : l’eau était coupée."
+        - text: "Elle était trop vieille"
+          feedback: "There’s nothing wrong with it : la machine n’a rien. L’eau était coupée, turned off."
+        - text: "L’eau était coupée"
+          correct: true
+          feedback: "Somebody had turned the water off : « quelqu’un avait coupé l’eau »."
+
+  - part: understanding
+    skill: health-and-habits
+    lesson: the-coachs-advice
+    step:
+      id: hear-sore-knee
+      type: listening
+      context: "Vous avez mal au genou, et vous en parlez au club de course."
+      speaker: "Entraîneuse"
+      text: "If it hurts on Friday, don’t run. You can swim instead, but stop after half an hour."
+      translation: "Si vous avez mal vendredi, ne courez pas. Vous pouvez nager à la place, mais arrêtez après une demi-heure."
+      question: "Vendredi, vous avez encore mal. Que pouvez-vous faire ?"
+      options:
+        - text: "Courir une demi-heure"
+          feedback: "Don’t run : ne courez pas. Vous pouvez nager, swim, une demi-heure au plus."
+        - text: "Nager un peu"
+          correct: true
+          feedback: "You can swim instead, but stop after half an hour : nager, une demi-heure au plus."
+        - text: "Marcher longtemps"
+          feedback: "Elle ne parle pas de marcher. Vous pouvez nager, swim, une demi-heure au plus."
+
+  - part: understanding
+    skill: share-a-memory
+    lesson: rose-remembers
+    step:
+      id: hear-before-car-park
+      type: listening
+      context: "Un vieux voisin vous montre le parking, derrière l’immeuble."
+      speaker: "Voisin"
+      text: "When we moved in, this was a garden. My wife grew tomatoes, and the children stole them."
+      translation: "Quand nous avons emménagé, c’était un jardin. Ma femme faisait pousser des tomates, et les enfants les volaient."
+      question: "Que faisaient les enfants ?"
+      options:
+        - text: "Ils volaient les tomates"
+          correct: true
+          feedback: "The children stole them : « les enfants les volaient »."
+        - text: "Ils arrosaient les tomates"
+          feedback: "C’est sa femme qui s’en occupait. The children stole them : les enfants les volaient."
+        - text: "Ils jouaient au ballon"
+          feedback: "Le voisin n’en parle pas. The children stole them : les enfants volaient les tomates."
+
+  - part: understanding
+    skill: defend-an-opinion
+    lesson: after-the-film
+    step:
+      id: hear-best-film
+      type: listening
+      context: "Grace sort du cinéma."
+      speaker: "Grace"
+      text: "Everybody said it was the best film of the year. Well, the best thing was my seat. I slept for an hour."
+      translation: "Tout le monde disait que c’était le meilleur film de l’année. Eh bien, le mieux, c’était mon fauteuil. J’ai dormi une heure."
+      question: "Qu’a pensé Grace du film ?"
+      options:
+        - text: "Elle l’a adoré"
+          feedback: "The best film, c’est l’avis des autres. Grace a dormi, I slept for an hour : elle s’est ennuyée."
+        - text: "Elle l’a trouvé trop triste"
+          feedback: "Grace ne dit pas qu’il est triste. Elle a dormi, I slept for an hour : elle s’est ennuyée."
+        - text: "Elle s’est ennuyée"
+          correct: true
+          feedback: "I slept for an hour : elle a dormi une heure, et n’a aimé que son fauteuil."
+
+  - part: understanding
+    skill: report-what-was-said
+    lesson: who-said-what
+    step:
+      id: hear-meeting-or-not
+      type: listening
+      context: "Au bureau, tout le monde demande à Ben si la réunion est annulée."
+      speaker: "Ben"
+      text: "I didn’t say it was cancelled. I said it could be. Helen will tell us at lunchtime."
+      translation: "Je n’ai pas dit qu’elle était annulée. J’ai dit qu’elle pourrait l’être. Helen nous le dira à midi."
+      question: "Que sait-on de la réunion ?"
+      options:
+        - text: "Elle est annulée"
+          feedback: "I didn’t say it was cancelled : Ben dit le contraire. Elle le sera peut-être, it could be."
+        - text: "Elle sera peut-être annulée"
+          correct: true
+          feedback: "I said it could be : « peut-être ». On le saura à midi."
+        - text: "Elle commence à midi"
+          feedback: "À midi, at lunchtime, Helen donnera sa réponse. La réunion, elle, sera peut-être annulée : it could be."
+
+  - part: understanding
+    skill: weigh-a-decision
+    lesson: helens-offer
+    step:
+      id: hear-no-to-the-job
+      type: listening
+      context: "Une collègue vous parle du poste qu’on lui a proposé."
+      speaker: "Collègue"
+      text: "I said no. The salary was better, and I liked the team, but I’d have to get up at four every day."
+      translation: "J’ai dit non. Le salaire était meilleur, et l’équipe me plaisait, mais je devrais me lever à quatre heures tous les jours."
+      question: "Pourquoi a-t-elle refusé ?"
+      options:
+        - text: "À cause des horaires"
+          correct: true
+          feedback: "I’d have to get up at four every day : elle devrait se lever à quatre heures tous les jours."
+        - text: "À cause du salaire"
+          feedback: "The salary was better : le salaire était meilleur. Ce sont les horaires, get up at four."
+        - text: "À cause de l’équipe"
+          feedback: "I liked the team : l’équipe lui plaisait. Ce sont les horaires, get up at four."
+
+  - part: understanding
+    skill: report-what-was-said
+    lesson: call-sarah-back
+    step:
+      id: hear-lost-passport
+      type: listening
+      context: "Emma vous appelle, la veille de son départ."
+      speaker: "Emma"
+      text: "I’ve lost my passport! I looked everywhere at work, and it isn’t there. I left my red bag at your place, so please look inside."
+      translation: "J’ai perdu mon passeport ! J’ai cherché partout au travail, et il n’y est pas. J’ai laissé mon sac rouge chez toi, alors regarde dedans, s’il te plaît."
+      question: "D’après Emma, où est peut-être son passeport ?"
+      options:
+        - text: "Au travail"
+          feedback: "It isn’t there : il n’est pas au travail. Emma pense à son sac rouge, chez vous : at your place."
+        - text: "Dans un sac, chez vous"
+          correct: true
+          feedback: "I left my red bag at your place, so please look inside : dans le sac laissé chez vous."
+        - text: "Dans sa valise"
+          feedback: "Emma ne parle pas de sa valise. Elle pense à son sac rouge, chez vous : at your place."
+
+  - part: understanding
+    skill: get-to-know
+    lesson: grace-wants-to-know
+    step:
+      id: hear-not-here-long
+      type: listening
+      context: "Dans l’ascenseur, une voisine vous sourit."
+      speaker: "Voisine"
+      text: "Have you lived here long?"
+      translation: "Vous habitez ici depuis longtemps ?"
+      question: "Que répondez-vous ?"
+      reply: true
+      options:
+        - text: "Yes, every summer."
+          feedback: "Every summer dit une habitude. La voisine demande depuis quand vous habitez ici : No, only three weeks."
+        - text: "No, in two weeks."
+          feedback: "In two weeks parle de l’avenir. La voisine demande depuis quand vous habitez ici : No, only three weeks."
+        - text: "No, only three weeks."
+          correct: true
+          feedback: "Three weeks répond à « depuis longtemps ? » : « non, seulement trois semaines »."
+
+  - part: understanding
+    skill: career
+    lesson: the-interview
+    step:
+      id: hear-first-of-march
+      type: listening
+      context: "Votre entretien se termine bien."
+      speaker: "Directeur"
+      text: "Would you be able to start on the first of March?"
+      translation: "Pourriez-vous commencer le premier mars ?"
+      question: "Que répondez-vous ?"
+      reply: true
+      options:
+        - text: "Yes, I’m free from February."
+          correct: true
+          feedback: "Vous êtes libre dès février : vous pourrez donc commencer en mars."
+        - text: "Yes, I started in March."
+          feedback: "I started est au passé. Il parle du prochain mois de mars : Yes, I’m free from February."
+        - text: "No, it was in April."
+          feedback: "It was est au passé. Il vous demande si vous pourrez commencer : Yes, I’m free from February."
+
+  - part: understanding
+    skill: travel-information
+    lesson: no-trains-today
+    step:
+      id: hear-mind-the-window
+      type: listening
+      context: "Dans le train, il fait très chaud."
+      speaker: "Voyageuse"
+      text: "Would you mind opening the window?"
+      translation: "Cela vous dérangerait d’ouvrir la fenêtre ?"
+      question: "Vous voulez bien. Que répondez-vous ?"
+      reply: true
+      options:
+        - text: "Yes, I would."
+          feedback: "Would you mind, c’est « cela vous dérangerait ? ». Yes veut dire que cela vous dérange. Il faut dire : No, not at all."
+        - text: "No, not at all."
+          correct: true
+          feedback: "Would you mind, c’est « cela vous dérangerait ? ». Pour accepter, on dit donc non."
+        - text: "No, I can’t."
+          feedback: "I can’t, c’est un refus. Pour accepter : No, not at all."
+
+  - part: understanding
+    skill: career
+    lesson: job-advert
+    step:
+      id: read-night-guide
+      type: reading
+      context: "À l’entrée d’un château, vous lisez une annonce."
+      form: sign
+      title:
+        text: "Night guides wanted"
+        translation: "Recherche guides de nuit"
+      lines:
+        - text: "You’ll show visitors the castle from nine until midnight."
+          translation: "Vous ferez visiter le château de vingt et une heures à minuit."
+        - text: "You don’t need any experience, but you must speak two languages."
+          translation: "Aucune expérience n’est nécessaire, mais il faut parler deux langues."
+        - text: "We’ll only answer if we want to meet you."
+          translation: "Nous ne répondrons que si nous voulons vous rencontrer."
+      questions:
+        - question: "Vous avez écrit, et personne ne vous répond. Qu’est-ce que cela veut dire ?"
+          line: 3
+          options:
+            - text: "Il faut écrire dans une autre langue"
+              feedback: "Il faut parler deux langues, mais l’annonce ne dit pas comment écrire. We’ll only answer if we want to meet you : sans réponse, c’est non."
+            - text: "On ne souhaite pas vous rencontrer"
+              correct: true
+              feedback: "We’ll only answer if we want to meet you : sans réponse, c’est non."
+            - text: "Il faut venir à minuit"
+              feedback: "Minuit, c’est la fin du travail. We’ll only answer if we want to meet you : sans réponse, c’est non."
+
+  - part: understanding
+    skill: travel-information
+    lesson: change-the-plan
+    step:
+      id: read-closed-bridge
+      type: reading
+      context: "Samedi matin, vous êtes en voiture, et un panneau vous arrête."
+      form: sign
+      title:
+        text: "Bridge closed"
+        translation: "Pont fermé"
+      lines:
+        - text: "The bridge is closed to cars until Monday."
+          translation: "Le pont est fermé aux voitures jusqu’à lundi."
+        - text: "You can cross on foot or by bike."
+          translation: "On peut traverser à pied ou à vélo."
+        - text: "Drivers should take the tunnel, which is free this weekend."
+          translation: "Les conducteurs doivent prendre le tunnel, qui est gratuit ce week-end."
+      questions:
+        - question: "Comment traverser aujourd’hui, sans quitter votre voiture ?"
+          line: 3
+          options:
+            - text: "Par le tunnel, sans payer"
+              correct: true
+              feedback: "The tunnel, which is free this weekend : le tunnel est gratuit ce week-end."
+            - text: "Par le tunnel, en payant"
+              feedback: "Free, c’est « gratuit ». Par le tunnel, sans payer."
+            - text: "Par le pont, lentement"
+              feedback: "Closed to cars until Monday : le pont est fermé aux voitures. Il reste le tunnel, gratuit ce week-end."
+
+  - part: understanding
+    skill: get-to-know
+    lesson: note-in-the-hall
+    step:
+      id: read-noisy-party
+      type: reading
+      context: "Un mot a été glissé sous votre porte."
+      form: message
+      from: "Daniel"
+      lines:
+        - text: "I’m having a party on Saturday, with a lot of music."
+          translation: "Je fais une fête samedi, avec beaucoup de musique."
+        - text: "If it’s too loud, don’t call the police. Come upstairs and join us!"
+          translation: "Si c’est trop fort, n’appelez pas la police. Montez nous rejoindre !"
+        - text: "There’ll be far too much food."
+          translation: "Il y aura beaucoup trop à manger."
+      questions:
+        - question: "Que propose Daniel si le bruit vous dérange ?"
+          line: 2
+          options:
+            - text: "De lui téléphoner"
+              feedback: "Call, dans le mot, parle de la police. Daniel vous propose de monter : come upstairs."
+            - text: "D’apporter à manger"
+              feedback: "Il y aura déjà trop à manger. Daniel vous propose de monter : come upstairs."
+            - text: "De venir à la fête"
+              correct: true
+              feedback: "Come upstairs and join us : « montez nous rejoindre »."
+
+  - part: understanding
+    skill: report-a-problem
+    lesson: nobody-came
+    step:
+      id: read-broken-lamp
+      type: reading
+      context: "Votre lampe neuve est arrivée cassée. Vous avez écrit au magasin."
+      form: email
+      from: "Bright Lamps"
+      title:
+        text: "Your lamp"
+        translation: "Votre lampe"
+      lines:
+        - text: "We’re sorry that your lamp arrived broken."
+          translation: "Nous sommes désolés que votre lampe soit arrivée cassée."
+        - text: "We can’t replace it, because it was the last one."
+          translation: "Nous ne pouvons pas la remplacer, parce que c’était la dernière."
+        - text: "However, send us a photo, and we’ll give you your money back."
+          translation: "Cependant, envoyez-nous une photo, et nous vous rendrons votre argent."
+      questions:
+        - question: "Que devez-vous faire pour récupérer votre argent ?"
+          line: 3
+          options:
+            - text: "Renvoyer la lampe"
+              feedback: "Le magasin ne demande pas la lampe. Il demande une photo : send us a photo."
+            - text: "Envoyer une photo"
+              correct: true
+              feedback: "Send us a photo, and we’ll give you your money back : envoyez une photo."
+            - text: "Attendre une nouvelle lampe"
+              feedback: "We can’t replace it : il n’y en a plus. Il faut envoyer une photo, a photo."
+
+  - part: understanding
+    skill: share-a-memory
+    lesson: behind-the-cupboard
+    step:
+      id: read-old-postcard
+      type: reading
+      context: "Dans un vieux livre, vous trouvez une carte postale."
+      form: sign
+      title:
+        text: "Hello from the seaside!"
+        translation: "Un bonjour du bord de la mer !"
+      lines:
+        - text: "We arrived two days late because the car had broken down."
+          translation: "Nous sommes arrivés avec deux jours de retard, parce que la voiture était tombée en panne."
+        - text: "The hotel had given our room to somebody else."
+          translation: "L’hôtel avait donné notre chambre à quelqu’un d’autre."
+        - text: "We’re sleeping in the kitchen, and we’ve never eaten so well!"
+          translation: "Nous dormons dans la cuisine, et nous n’avons jamais aussi bien mangé !"
+      questions:
+        - question: "Pourquoi dorment-ils dans la cuisine ?"
+          line: 2
+          options:
+            - text: "Leur chambre était prise"
+              correct: true
+              feedback: "The hotel had given our room to somebody else : elle avait été donnée à quelqu’un d’autre."
+            - text: "Ils ont faim la nuit"
+              feedback: "Ils mangent bien, mais ce n’est pas la raison. Leur chambre avait été donnée à quelqu’un d’autre, somebody else."
+            - text: "Il fait trop froid ailleurs"
+              feedback: "La carte ne parle pas du froid. Leur chambre avait été donnée à quelqu’un d’autre, somebody else."
+
+  - part: understanding
+    skill: health-and-habits
+    lesson: see-the-doctor
+    step:
+      id: read-late-at-the-doctors
+      type: reading
+      context: "Au cabinet médical, vous lisez une affiche."
+      form: sign
+      title:
+        text: "To all our patients"
+        translation: "À tous nos patients"
+      lines:
+        - text: "If you can’t come, please call us the day before."
+          translation: "Si vous ne pouvez pas venir, appelez-nous la veille, s’il vous plaît."
+        - text: "If you’re more than ten minutes late, you may have to wait until the end of the morning."
+          translation: "Si vous avez plus de dix minutes de retard, vous devrez peut-être attendre la fin de la matinée."
+        - text: "We don’t give advice by email."
+          translation: "Nous ne donnons pas de conseils par e-mail."
+      questions:
+        - question: "Vous arrivez avec vingt minutes de retard. Que peut-il se passer ?"
+          line: 2
+          options:
+            - text: "Votre rendez-vous est annulé"
+              feedback: "L’affiche ne le dit pas. You may have to wait : vous devrez peut-être attendre la fin de la matinée."
+            - text: "Vous devez rappeler le lendemain"
+              feedback: "The day before, c’est la veille, quand on ne peut pas venir. En retard, vous attendrez peut-être la fin de la matinée : you may have to wait."
+            - text: "Vous attendez longtemps"
+              correct: true
+              feedback: "You may have to wait until the end of the morning : peut-être jusqu’à la fin de la matinée."
+
+  - part: understanding
+    skill: defend-an-opinion
+    lesson: choose-a-film
+    step:
+      id: read-slow-film
+      type: reading
+      context: "Avant d’acheter votre billet de cinéma, vous lisez l’avis d’un spectateur."
+      form: sign
+      title:
+        text: "Two stars out of five"
+        translation: "Deux étoiles sur cinq"
+      lines:
+        - text: "I went because my sister had loved it."
+          translation: "J’y suis allé parce que ma sœur avait adoré."
+        - text: "The actors are good, but the story is so slow that I’d finished my popcorn before anything happened."
+          translation: "Les acteurs sont bons, mais l’histoire est si lente que j’avais fini mon popcorn avant qu’il se passe quelque chose."
+        - text: "Wait until it’s on TV."
+          translation: "Attendez qu’il passe à la télé."
+      questions:
+        - question: "Qu’est-ce qui n’a pas plu au spectateur ?"
+          line: 2
+          options:
+            - text: "Le jeu des acteurs"
+              feedback: "The actors are good : les acteurs sont bons. C’est l’histoire, trop lente : so slow."
+            - text: "Le rythme de l’histoire"
+              correct: true
+              feedback: "The story is so slow : « l’histoire est si lente »."
+            - text: "La fin"
+              feedback: "L’avis ne parle pas de la fin. C’est l’histoire, trop lente : so slow."
+
+  - part: understanding
+    skill: report-what-was-said
+    lesson: three-versions
+    step:
+      id: read-wrong-week
+      type: reading
+      context: "Votre anniversaire était hier. Ce matin, Tom vous écrit."
+      form: message
+      from: "Tom"
+      lines:
+        - text: "Anna says you’re angry with me."
+          translation: "Anna dit que tu es en colère contre moi."
+        - text: "I hadn’t forgotten your birthday. I thought it was next week!"
+          translation: "Je n’avais pas oublié ton anniversaire. Je croyais que c’était la semaine prochaine !"
+        - text: "Your present is already here, and it’s eating my shoes."
+          translation: "Ton cadeau est déjà là, et il mange mes chaussures."
+      questions:
+        - question: "Pourquoi Tom ne vous a-t-il rien dit hier ?"
+          line: 2
+          options:
+            - text: "Il s’est trompé de date"
+              correct: true
+              feedback: "I thought it was next week : il croyait que c’était la semaine suivante."
+            - text: "Il était en colère"
+              feedback: "You’re angry : c’est vous qui êtes en colère, d’après Anna. Tom s’est trompé de date : I thought it was next week."
+            - text: "Il n’avait pas de cadeau"
+              feedback: "Your present is already here : le cadeau est là. Tom s’est trompé de date : I thought it was next week."
+
+  - part: understanding
+    skill: weigh-a-decision
+    lesson: everyone-has-a-view
+    step:
+      id: read-house-by-the-sea
+      type: reading
+      context: "Vous rêvez d’une maison au bord de la mer. Une amie vous répond."
+      form: email
+      from: "Julie"
+      title:
+        text: "The house by the sea"
+        translation: "La maison au bord de la mer"
+      lines:
+        - text: "It’s a lovely town, and the house isn’t expensive."
+          translation: "C’est une ville charmante, et la maison n’est pas chère."
+        - text: "But you’ve only been there in June. In winter, everything’s closed."
+          translation: "Mais tu ne la connais qu’en juin. En hiver, tout est fermé."
+        - text: "I think you should rent something for a year first."
+          translation: "Je pense que tu devrais d’abord louer quelque chose pendant un an."
+      questions:
+        - question: "Que vous conseille Julie ?"
+          line: 3
+          options:
+            - text: "D’acheter avant l’hiver"
+              feedback: "Julie ne dit pas d’acheter. Il faudrait d’abord louer, pendant un an : rent something for a year first."
+            - text: "De choisir une autre ville"
+              feedback: "It’s a lovely town : la ville lui plaît. Julie vous conseille de louer d’abord : rent something for a year first."
+            - text: "De louer d’abord"
+              correct: true
+              feedback: "You should rent something for a year first : louer un an, avant d’acheter."
+
+  - part: understanding
+    skill: weigh-a-decision
+    lesson: announce-your-choice
+    step:
+      id: read-boat-trip
+      type: reading
+      context: "Au port, vous lisez le panneau avant d’acheter un billet."
+      form: sign
+      title:
+        text: "Boat trips to the island"
+        translation: "Sorties en bateau vers l’île"
+      lines:
+        - text: "We can’t leave if the wind is too strong."
+          translation: "Nous ne pouvons pas partir si le vent est trop fort."
+        - text: "If that happens, you can come back another day with the same ticket."
+          translation: "Dans ce cas, vous pouvez revenir un autre jour avec le même billet."
+        - text: "We don’t give any money back."
+          translation: "Nous ne remboursons pas."
+      questions:
+        - question: "Le bateau ne part pas, à cause du vent. À quoi avez-vous droit ?"
+          line: 2
+          options:
+            - text: "À une sortie un autre jour"
+              correct: true
+              feedback: "You can come back another day with the same ticket : avec le même billet, un autre jour."
+            - text: "À un remboursement"
+              feedback: "We don’t give any money back : on ne rembourse pas. Vous pouvez revenir un autre jour, another day."
+            - text: "À une visite de la ville"
+              feedback: "Le panneau n’en parle pas. Vous pouvez revenir un autre jour, another day."
+
+  - part: understanding
+    skill: get-to-know
+    lesson: boxes-on-the-stairs
+    step:
+      id: read-graces-dinner
+      type: reading
+      context: "Grace vous invite à dîner."
+      form: message
+      from: "Grace"
+      lines:
+        - text: "My sisters are coming, and they don’t eat meat."
+          translation: "Mes sœurs viennent, et elles ne mangent pas de viande."
+        - text: "Don’t bring a cake, I made one this morning."
+          translation: "N’apportez pas de gâteau, j’en ai fait un ce matin."
+        - text: "You could bring some chairs, though. I’ve only got two!"
+          translation: "Vous pourriez apporter des chaises, par contre. Je n’en ai que deux !"
+      questions:
+        - question: "Que pouvez-vous apporter ?"
+          line: 3
+          options:
+            - text: "Un gâteau"
+              feedback: "Don’t bring a cake : Grace en a fait un ce matin. Elle a besoin de chaises, some chairs."
+            - text: "Des chaises"
+              correct: true
+              feedback: "You could bring some chairs : Grace n’en a que deux."
+            - text: "De la viande"
+              feedback: "Ses sœurs n’en mangent pas. Grace a besoin de chaises, some chairs."
+
+  - part: understanding
+    skill: report-a-problem
+    lesson: call-the-landlady
+    step:
+      id: read-two-machines
+      type: reading
+      context: "Dans la cave de votre immeuble, vous lisez un papier."
+      form: sign
+      title:
+        text: "Washing machines"
+        translation: "Machines à laver"
+      lines:
+        - text: "The big machine has been repaired. The small one hasn’t."
+          translation: "La grande machine a été réparée. Pas la petite."
+        - text: "Please don’t wash anything after ten in the evening."
+          translation: "Ne lavez rien après vingt-deux heures, s’il vous plaît."
+        - text: "If you find a red sock, it’s mine."
+          translation: "Si vous trouvez une chaussette rouge, c’est la mienne."
+      questions:
+        - question: "Il est dix-huit heures. Quelle machine pouvez-vous utiliser ?"
+          line: 1
+          options:
+            - text: "La petite"
+              feedback: "The small one hasn’t : la petite n’a pas été réparée. Vous pouvez utiliser la grande, the big machine."
+            - text: "Les deux"
+              feedback: "La petite n’a pas été réparée : the small one hasn’t. Vous pouvez utiliser la grande, the big machine."
+            - text: "La grande"
+              correct: true
+              feedback: "The big machine has been repaired : la grande a été réparée."
