@@ -2,16 +2,6 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "trial",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "--filter",
-        "@libreanglais/trial",
-        "dev"
-      ],
-      "port": 5180
-    },
-    {
       "name": "mobile",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [

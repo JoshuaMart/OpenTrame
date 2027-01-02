@@ -6,7 +6,6 @@
 
 ```text
 apps/
-  trial/       application d’essai, gardée pour mesurer la fluidité sur d’autres téléphones
   mobile/      React, Vite et Capacitor, application de l’apprenant
   editor/      React et Vite, après la première version
 packages/

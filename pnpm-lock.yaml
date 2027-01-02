@@ -79,49 +79,6 @@ importers:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@26.6.12)(yaml@2.9.1)
 
-  apps/trial:
-    dependencies:
-      '@capacitor/android':
-        specifier: ^9.2.1
-        version: 9.2.1(@capacitor/core@9.2.1)
-      '@capacitor/core':
-        specifier: ^9.2.1
-        version: 9.2.1
-      '@fontsource-variable/familjen-grotesk':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource-variable/wix-madefor-text':
-        specifier: ^5.3.1
-        version: 5.3.1
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@capacitor/cli':
-        specifier: ^9.2.1
-        version: 9.2.1
-      '@types/node':
-        specifier: ^26.6.12
-        version: 26.6.12
-      '@types/react':
-        specifier: ^19.3.4
-        version: 19.3.4
-      '@types/react-dom':
-        specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.4)
-      '@vitejs/plugin-react':
-        specifier: ^6.4.0
-        version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
-      typescript:
-        specifier: ^7.1.2
-        version: 7.1.2
-      vite:
-        specifier: ^8.4.6
-        version: 8.4.6(@types/node@26.6.12)(yaml@2.9.1)
-
   packages/progress:
     dependencies:
       '@libreanglais/schema':
@@ -458,17 +415,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/familjen-grotesk@5.3.1':
-    resolution: {integrity: sha512-BePmNYuVVU2kAVccQLLwEFksm/yCPQr8AElWWJ8Jt/O7sU+tTLNFRBpru4wd5JzGTLvh3jULAQ6dCsY08+t+eA==}
-
   '@fontsource-variable/figtree@5.3.1':
     resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
 
   '@fontsource-variable/newsreader@5.3.1':
     resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
-
-  '@fontsource-variable/wix-madefor-text@5.3.1':
-    resolution: {integrity: sha512-GgXMDw4uKW/W9idjCM0DsQSmC/B1EXlIwiF63LqGuRXz5I/3Y2/ZrwTPiRTNSUx3VjdfELDq6TVnCJ+BzrEAeA==}
 
   '@iconify-json/simple-icons@1.2.107':
     resolution: {integrity: sha512-rSewGYyWwItIp+wn9sUC6V4ILwwkOxYaVVrw3Tn/oL3R1OuQUEvgyY7Tu9B9sJCBwq2b2yogbyJ7xaxa7EFXFA==}
@@ -2167,13 +2118,9 @@ snapshots:
   '@esbuild/win32-x64@0.21.5':
     optional: true
 
-  '@fontsource-variable/familjen-grotesk@5.3.1': {}
-
   '@fontsource-variable/figtree@5.3.1': {}
 
   '@fontsource-variable/newsreader@5.3.1': {}
-
-  '@fontsource-variable/wix-madefor-text@5.3.1': {}
 
   '@iconify-json/simple-icons@1.2.107':
     dependencies:

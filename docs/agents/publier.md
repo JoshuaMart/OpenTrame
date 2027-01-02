@@ -39,7 +39,7 @@ Il est seulement dans `apps/mobile/package.json`, sous la forme `0.1.0`. `build.
 
 ## Ce qui garde l’ancien nom
 
-Le projet s’appelait OpenTrame jusqu’à la 0.3.0 (D57, P109). Ces noms ne se voient pas dans l’application, et les changer casserait quelque chose :
+Le projet s’appelait OpenTrame jusqu’à la 0.3.0 (D58, P109). Ces noms ne se voient pas dans l’application, et les changer casserait quelque chose :
 
 | Nom | Si on le change |
 |---|---|

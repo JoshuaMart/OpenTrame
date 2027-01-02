@@ -23,7 +23,7 @@ Capacitor transforme une application web en application iPhone et Android.
 - **Une version web** devient possible sans repartir de zéro.
 - **Plus de contributeurs possibles**, car ces outils sont très répandus.
 
-Le point faible : l’affichage passe par un navigateur intégré, donc un peu moins fluide qu’une application native. Un [essai](#faire-l-essai) sur un Galaxy S23 Ultra a été concluant. Il faudra le refaire sur un téléphone plus modeste avant de publier.
+Le point faible : l’affichage passe par un navigateur intégré, donc un peu moins fluide qu’une application native. Un [essai](/agents/choix-mobile#resultats-sur-telephone) sur un Galaxy S23 Ultra a été concluant. Il reste à regarder l’application sur un téléphone plus modeste.
 
 ### Les autres pistes
 
@@ -41,15 +41,9 @@ La comparaison complète est dans [Choix mobile](/agents/choix-mobile).
 
 Les [outils Android en ligne de commande](#installer-les-outils-android) suffisent pour un vrai téléphone. Android Studio facilite les simulateurs Android, et Xcode est nécessaire pour l’iPhone. Un simulateur ne remplace pas un vrai téléphone pour juger la fluidité, le toucher et le micro.
 
-## Faire l’essai
+## Installer depuis le code
 
-Une petite application mesure la fluidité d’une ligne animée. Elle a servi à choisir la technique. Elle mesurait aussi un échiquier, retiré avec le cours d’échecs.
-
-Pour la voir dans un navigateur :
-
-```bash
-pnpm run trial:dev
-```
+Pour essayer l’application sur un téléphone avant qu’une version soit publiée.
 
 ### Installer les outils Android
 
@@ -70,17 +64,8 @@ sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;37.0.0"
 3. Brancher le téléphone, accepter la connexion, puis lancer :
 
 ```bash
-export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools && export PATH="$ANDROID_HOME/platform-tools:$PATH" && pnpm run trial:apk && pnpm run trial:install
+export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools && export PATH="$ANDROID_HOME/platform-tools:$PATH" && pnpm run app:apk && pnpm run app:install
 ```
-
-### Que faire sur le téléphone
-
-1. Désactiver l’économie d’énergie, puis lancer « Ligne animée ».
-2. Regarder si la ligne avance sans saccade. L’impression compte autant que le chiffre.
-3. Activer TalkBack, choisir « TalkBack » dans l’application et recommencer. Terminer aussi un exercice.
-4. Désactiver TalkBack. Avec un gestionnaire de mots de passe actif, choisir cette situation et recommencer.
-5. Ouvrir l’exercice avec le texte du téléphone au plus grand.
-6. Toucher « Copier les résultats ».
 
 ## Pourquoi sans serveur au début
 
