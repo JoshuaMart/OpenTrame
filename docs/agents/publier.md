@@ -62,7 +62,7 @@ Code : `apps/mobile/src/update.ts`, depuis la 0.1.1. L’application lit la dern
 
 **Renommer le dépôt en `LibreAnglais`** (P110), dans cet ordre :
 
-1. Publier à l’ancienne adresse une version plus récente que la 0.3.0. Le code accepte déjà les fichiers des deux adresses (`ADDRESSES`).
+1. **Fait, avec la 0.4.0 (2 janvier 2027).** Publier à l’ancienne adresse une version plus récente que la 0.3.0, qui accepte les fichiers des deux adresses (`ADDRESSES`).
 2. Laisser le temps aux téléphones de l’installer. Une version jusqu’à la 0.3.0 ne proposera plus rien après le changement : il faudra installer la suivante à la main.
 3. Renommer le dépôt sur GitHub, exactement `LibreAnglais`. La demande continue de partir vers l’ancienne adresse, et GitHub la redirige.
 4. Changer `REPOSITORY` et `LATEST` dans `update.ts`, `README.md`, `docs/.vitepress/config.mts`, cette page et l’adresse de `git remote`. Garder l’ancienne adresse dans `ADDRESSES` ne sert alors plus.
