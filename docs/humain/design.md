@@ -2,7 +2,7 @@
 
 **Décidé :** la direction est « L’histoire », dans le style « Grand décor ». Des personnages, des lieux, et une couleur qui change avec le lieu.
 
-La <a href="/maquette/histoire.html" target="_blank" rel="noreferrer">maquette de « L’histoire »</a> montre l’idée de départ. L’application a depuis de nouveaux dessins, une autre police et d’autres couleurs.
+La <a href="/maquette/histoire.html" target="_blank" rel="noreferrer">maquette de « L’histoire »</a> montre l’idée de départ, avec un cours d’échecs retiré depuis. L’application a de nouveaux dessins, une autre police et d’autres couleurs.
 
 ## L’idée
 

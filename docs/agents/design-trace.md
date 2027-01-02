@@ -1,6 +1,6 @@
 # Design et tracé
 
-**Décidé** (D26, D32) : direction « L’histoire », style « Grand décor ». La <a href="/maquette/histoire.html" target="_blank" rel="noreferrer">maquette</a> ne montre que l’idée de départ : le code fait foi. Les traits de la maquette D (D10) restent pour la progression et les temps.
+**Décidé** (D26, D32) : direction « L’histoire », style « Grand décor ». La <a href="/maquette/histoire.html" target="_blank" rel="noreferrer">maquette</a> ne montre que l’idée de départ, avec un cours d’échecs retiré depuis : le code fait foi. Les traits de la maquette D (D10) restent pour la progression et les temps.
 
 ## Scènes
 
@@ -72,7 +72,7 @@ Toutes les valeurs communes sont au début de `packages/ui/src/style.css`. Ne pa
 |---|---|---|---|---|
 | Anglais | `#5c1a49` | `#ffb0cf` | `#ffffff` | `#b81f69` |
 
-Un composant partagé lit ces valeurs. Il ne contient aucune couleur de matière.
+Un composant partagé lit ces valeurs. Il ne contient aucune couleur propre au cours.
 
 ## Typographie
 

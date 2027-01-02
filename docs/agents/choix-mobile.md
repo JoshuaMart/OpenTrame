@@ -13,7 +13,7 @@ Changer d’avis si l’essai échoue, ou si l’aperçu fidèle n’est plus un
 | | Capacitor 9 | Expo | Flutter |
 |---|---|---|---|
 | Aperçu dans l’éditeur | Mêmes composants | Traduit par `react-native-web`, écarts à vérifier | Même rendu, à intégrer dans la page |
-| `ts-fsrs`, `zod` (et `chess.js`, jusqu’à D56) | Directs | Directs | À remplacer par des équivalents Dart |
+| `ts-fsrs`, `zod` | Directs | Directs | À remplacer par des équivalents Dart |
 | Glisser et tracés sur Android | **Risque principal** | Rendu natif | Le plus sûr |
 | Reconnaissance vocale | Extension fragile | Module actif | Paquet actif |
 | Accessibilité | Sémantique HTML | Native | Native sur mobile, à activer sur le web |

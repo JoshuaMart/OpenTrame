@@ -5,7 +5,7 @@
 **Proposé.** Chaque étape donne quelque chose d’utilisable.
 
 1. **Documentation.** Se mettre d’accord sur le projet.
-2. **Essai technique.** Une ligne animée et des pièces à glisser sur un vrai téléphone Android, pour confirmer la technique. Terminé : Capacitor est confirmé.
+2. **Essai technique.** Une ligne animée et des objets à glisser sur un vrai téléphone Android, pour confirmer la technique. Terminé : Capacitor est confirmé.
 3. **Format des cours.** Quelques leçons, avec une vérification automatique. Terminé : le format est validé, avec [huit leçons](./cours#les-premieres-lecons).
 4. **Application mobile.** La [première version](./premiere-version), installée sur un téléphone. **C’est l’étape en cours**, voir [Application](./application#ou-en-est-elle).
 5. **Essai réel.** Deux semaines d’utilisation, puis corrections.

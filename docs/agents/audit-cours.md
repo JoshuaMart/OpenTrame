@@ -1,8 +1,8 @@
 # Audit des cours
 
-Fait le 26 décembre 2026 par un agent, à la demande du mainteneur : « identifier les creux et ajouter ce qu’il manque. Notamment les exercices d’écoute ». Les 108 leçons présentes ont été lues (76 d’anglais, 32 d’échecs) : textes, exemples, dialogues, questions et réponses proposées. **Les explications de chaque mauvaise réponse et les indices n’ont pas été relus.** Aucun professeur n’a participé.
+Fait le 26 décembre 2026 par un agent, à la demande du mainteneur : « identifier les creux et ajouter ce qu’il manque. Notamment les exercices d’écoute ». Les 76 leçons d’anglais présentes alors ont été lues : textes, exemples, dialogues, questions et réponses proposées. **Les explications de chaque mauvaise réponse et les indices n’ont pas été relus.** Aucun professeur n’a participé.
 
-Lecteur visé : un adulte francophone qui débute ou reprend l’anglais. La partie sur les échecs a été retirée avec ce cours (D56).
+Lecteur visé : un adulte francophone qui débute ou reprend l’anglais.
 
 ## Creux, par utilité
 

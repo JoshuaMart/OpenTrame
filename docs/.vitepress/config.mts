@@ -73,7 +73,6 @@ export default defineConfig({
     nav: [
       { text: 'Humaine', link: '/humain/', activeMatch: '^/humain/' },
       { text: 'Agents', link: '/agents/', activeMatch: '^/agents/' },
-      { text: 'Maquette', link: '/maquette/d-trace.html', target: '_blank' },
     ],
     sidebar: { '/humain/': humain, '/agents/': agents },
     socialLinks: [{ icon: 'github', link: 'https://github.com/JoshuaMart/OpenTrame' }],
