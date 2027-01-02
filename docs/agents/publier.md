@@ -1,6 +1,6 @@
 # Publier une version
 
-L’application Android se publie dans les [releases GitHub](https://github.com/JoshuaMart/OpenTrame/releases), sous la forme d’un APK. Une version n’est publiée que si le mainteneur le demande.
+L’application Android se publie dans les [releases GitHub](https://github.com/JoshuaMart/LibreAnglais/releases), sous la forme d’un APK. Une version n’est publiée que si le mainteneur le demande.
 
 ## La clé de signature
 
@@ -48,7 +48,6 @@ Le projet s’appelait OpenTrame jusqu’à la 0.3.0 (D58, P109). Ces noms ne se
 | `opentrame-progress`, le format des sauvegardes (`backup.ts`) | Les anciennes copies sont refusées |
 | `opentrame-secret` (`SecretPlugin.java`) | La clé OpenAI enregistrée devient illisible |
 | La clé de signature et ses fichiers, `CN=OpenTrame` | Android refuse la mise à jour |
-| `JoshuaMart/OpenTrame`, le dépôt | Voir la fin de la partie suivante |
 
 ## Prévenir les téléphones
 
@@ -58,16 +57,14 @@ Code : `apps/mobile/src/update.ts`, depuis la 0.1.1. L’application lit la dern
 - la release a un fichier `.apk` ;
 - elle n’est ni un brouillon ni une « pre-release » : GitHub ne les donne pas comme dernière version.
 
-**Le dépôt ne doit pas changer d’adresse sans une version qui connaît la nouvelle.** Seul un fichier de ce dépôt est proposé. Android vérifie ensuite la signature.
+Seul un fichier du dépôt `JoshuaMart/LibreAnglais` est proposé. Android vérifie ensuite la signature.
 
-**Renommer le dépôt en `LibreAnglais`** (P110), dans cet ordre :
+**Ne jamais recréer un dépôt `JoshuaMart/OpenTrame`.** Le dépôt s’appelait ainsi jusqu’au 2 janvier 2027, et la 0.4.0 l’interroge encore : GitHub la redirige, sauf si un autre dépôt prend ce nom.
 
-1. **Fait, avec la 0.4.0 (2 janvier 2027).** Publier à l’ancienne adresse une version plus récente que la 0.3.0, qui accepte les fichiers des deux adresses (`ADDRESSES`).
-2. Laisser le temps aux téléphones de l’installer. Une version jusqu’à la 0.3.0 ne proposera plus rien après le changement : il faudra installer la suivante à la main.
-3. Renommer le dépôt sur GitHub, exactement `LibreAnglais`. La demande continue de partir vers l’ancienne adresse, et GitHub la redirige.
-4. Changer `REPOSITORY` et `LATEST` dans `update.ts`, `README.md`, `docs/.vitepress/config.mts`, cette page et l’adresse de `git remote`. Garder l’ancienne adresse dans `ADDRESSES` ne sert alors plus.
+- La 0.4.0 accepte les fichiers des deux adresses, et se met donc à jour normalement.
+- Une version jusqu’à la 0.3.0 refuse la nouvelle adresse et ne propose plus rien : il faut installer la suivante à la main.
 
-**Ne jamais recréer un dépôt à l’ancienne adresse :** GitHub cesserait de rediriger.
+**Si le dépôt change encore d’adresse :** publier d’abord une version qui accepte aussi la nouvelle dans `releaseFrom`, laisser le temps de l’installer, puis seulement renommer.
 
 ## Les licences
 

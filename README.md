@@ -43,7 +43,7 @@ Une erreur a une conséquence dans l’histoire, puis une explication qui parle 
 
 Il faut un téléphone Android 8 ou plus récent.
 
-1. Sur le téléphone, télécharger le fichier `.apk` de la [dernière version](https://github.com/JoshuaMart/OpenTrame/releases/latest).
+1. Sur le téléphone, télécharger le fichier `.apk` de la [dernière version](https://github.com/JoshuaMart/LibreAnglais/releases/latest).
 2. L’ouvrir, puis autoriser l’installation depuis cette source quand Android le demande.
 
 À partir de la 0.1.1, l’application prévient quand une nouvelle version existe : un point apparaît sur « Réglages », avec un bouton pour la télécharger. Elle s’installe par-dessus l’ancienne, et la progression est gardée.
@@ -57,7 +57,7 @@ Il faut Node.js 26 et pnpm.
 **1. Installer**
 
 ```bash
-git clone https://github.com/JoshuaMart/OpenTrame.git && cd OpenTrame
+git clone https://github.com/JoshuaMart/LibreAnglais.git && cd LibreAnglais
 pnpm install
 ```
 
@@ -121,7 +121,7 @@ Les leçons sont dans [`content/courses`](content/courses). Cette commande les c
 pnpm run courses:check
 ```
 
-Le plus utile aujourd’hui est une relecture par un professeur d’anglais. Une erreur se signale dans les [issues](https://github.com/JoshuaMart/OpenTrame/issues).
+Le plus utile aujourd’hui est une relecture par un professeur d’anglais. Une erreur se signale dans les [issues](https://github.com/JoshuaMart/LibreAnglais/issues).
 
 ## En savoir plus
 
