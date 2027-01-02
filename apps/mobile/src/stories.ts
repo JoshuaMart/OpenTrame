@@ -11,6 +11,8 @@ export interface Story {
   tour: { title: string; text: string; lesson: string; step: string }
   /** A wrong reply worth showing, with its explanation. */
   mistake?: { lesson: string; step: string; reply: string }
+  /** By level, what someone who should start there already says of their English. */
+  levels: Record<string, string>
   /** First words of the course, and who the learner is. */
   intro: { place: Place; who: string; line: string; text: string }
   /** What the estimated level is about: a quick test does not measure everything. */
@@ -48,6 +50,11 @@ const english: Story = {
   },
   mistake: { lesson: 'talk-about-family', step: 'new-neighbour', reply: 'Yes, I’m a dog. He’s very friendly.' },
   intro: { place: 'party', who: 'Emma', line: 'Hi! You’re new here, right?', text: 'Vous vous appelez Camille Martin, et vous quittez Lyon. À Dublin comme à Londres, il va falloir se débrouiller en anglais.' },
+  levels: {
+    A1: 'Je connais quelques mots, pas encore des phrases',
+    A2: 'Je sais me présenter, commander un café et demander mon chemin',
+    B1: 'Je sais raconter mon week-end et me débrouiller à l’hôtel ou dans un magasin',
+  },
   measure: 'en grammaire et vocabulaire',
   cheers: ['Welcome! Let’s start together.', 'Good start! Let’s keep going.', 'You did really well!'],
   ends: ['That was a hard one. We’ll try again soon.', 'Not bad at all! Let’s keep going.', 'Well done!'],

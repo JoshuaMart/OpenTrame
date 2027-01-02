@@ -29,6 +29,9 @@ const named = (who: string) => (who.includes('/') ? undefined : who)
 export const pitchOf = (content: CourseContent): { subject: string; gain: string | null } =>
   storyOf(content)?.pitch ?? { subject: content.course.title, gain: null }
 
+/** What someone who starts at this level can already do, in their own words. */
+export const heldOf = (content: CourseContent, level: string) => storyOf(content)?.levels[level]
+
 const find = (content: CourseContent, lessonId: string, stepId: string) => {
   const step = content.lessons.find((l) => l.id === lessonId)?.steps.find((s) => s.id === stepId)
   const skill = content.course.skills.find((s) => s.lessons.includes(lessonId))

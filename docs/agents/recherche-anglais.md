@@ -103,7 +103,7 @@ Simulé avec `nextSession`, pour 4, 9, 21, 43, 76, 98 et 158 leçons déjà fait
 
 ### Le test rapide
 
-**Le test rapide change sans que son code change**, et le mainteneur l’a accepté. `placement.ts` choisit ses questions d’après l’ordre des notions. Avec le nouvel ordre, la première porte sur les goûts et non sur le logement.
+**Remplacé depuis par P111 :** le test va niveau par niveau. À l’époque : **le test rapide change sans que son code change**, et le mainteneur l’a accepté. `placement.ts` choisit ses questions d’après l’ordre des notions. Avec le nouvel ordre, la première porte sur les goûts et non sur le logement.
 
 ### Plus tard, par priorité
 

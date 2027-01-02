@@ -10,7 +10,7 @@ import { ChapterPage } from './chapter.tsx'
 import { Conversation } from './conversation.tsx'
 import { Doing } from './doing.tsx'
 import { Focus } from './focus.tsx'
-import { Tour } from './onboarding.tsx'
+import { Tour, WhereFrom } from './onboarding.tsx'
 import { Placement } from './placement.tsx'
 import { LastResult } from './result.tsx'
 import { Progress } from './progress.tsx'
@@ -44,6 +44,7 @@ function Screens({ app }: { app: AppState }) {
   if (route === 'pronunciation') return <>{problem}<Pronunciation app={app} /></>
   if (route === 'backup') return <>{problem}<Backup app={app} /></>
   if (route.startsWith('intro/')) return <>{problem}<Tour at={Number(route.slice(6))} app={app} /></>
+  if (route === 'where') return <>{problem}<WhereFrom app={app} /></>
   /* Nothing to remember: someone who never answered is new. */
   if (route === '' && !app.active && !app.attempts.length) return <>{problem}<Tour at={1} app={app} /></>
   const tab = route === 'practice' || route === 'progress' || route === 'settings' ? route : ''

@@ -15,7 +15,7 @@ Une notion acquise peut redevenir fragile si on se trompe en la révisant. C’e
 
 ## Quand une notion est-elle acquise ?
 
-**Proposé :** après trois réussites de suite, réparties sur au moins deux jours. Après un [test rapide](./premier-lancement#le-test-rapide) réussi, une seule suffit, un autre jour. Ce seuil est une hypothèse, à ajuster après les premières semaines d’utilisation.
+**Proposé :** après trois réussites de suite, réparties sur au moins deux jours. Après [« Je connais déjà »](./premier-lancement#je-connais-deja) réussi, une seule suffit, un autre jour. Ce seuil est une hypothèse, à ajuster après les premières semaines d’utilisation.
 
 **Pour le vocabulaire, chaque mot est suivi à part :** deux réussites de suite suffisent, sur deux jours. Une liste est acquise quand tous ses mots et ses phrases le sont. Se tromper sur un mot ne remet pas en cause les autres : lui seul revient le lendemain, et son nom s’affiche à la fin de la leçon et dans « Progression ».
 

@@ -1,66 +1,40 @@
 import type { Course, Lesson } from '@libreanglais/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { canAssess, courseProgress, MAX_QUESTIONS, mergeBackup, nextQuestion, nextSession, placementResult, readBackup, writeBackup, type Attempt, type CourseContent, type PlacementAnswer } from './index.ts'
+import { canAssess, courseProgress, mergeBackup, nextQuestion, nextSession, readBackup, verdictOf, writeBackup, type Attempt, type CourseContent, type PlacementAnswer } from './index.ts'
 import { review } from './course.ts'
 
 const make = (ids: string[], exercises = 3): CourseContent => ({
   course: { id: 'c', skills: ids.map((id) => ({ id, requires: [] as string[], lessons: [`l-${id}`] })) } as Course,
   lessons: ids.map((id) => ({ id: `l-${id}`, steps: [{ id: 'text', type: 'explanation' }, ...Array.from({ length: exercises }, (_, i) => ({ id: `x${i}`, type: 'gap-choice' }))] }) as Lesson),
 })
-/** Answers every question as a learner who knows `known`. */
-function run(content: CourseContent, known: string[], only?: string) {
+/** Answers « Je connais déjà » on these skills, or on every skill, as a learner who knows `known`. */
+function run(content: CourseContent, known: string[], ...only: string[]) {
   const answers: PlacementAnswer[] = []
-  for (let q = nextQuestion(content, answers, only); q; q = nextQuestion(content, answers, only)) {
-    answers.push({ ...q, correct: known.includes(q.skillId) })
-    assert.ok(answers.length <= MAX_QUESTIONS)
-  }
-  return { answers, result: placementResult(content, answers) }
+  for (const id of only.length ? only : content.course.skills.map((s) => s.id))
+    for (let q = nextQuestion(content, answers, id); q; q = nextQuestion(content, answers, id)) answers.push({ ...q, correct: known.includes(q.skillId) })
+  return answers
 }
 const toAttempts = (answers: PlacementAnswer[], day = '2026-12-01'): Attempt[] =>
   answers.map((a, i) => ({ ...a, id: `${day}-${i}`, courseId: 'c', answer: '', assisted: false, retry: false, source: 'placement', at: `${day}T10:00:${String(i).padStart(2, '0')}.000+01:00` }))
 const nextActivity = (content: CourseContent, attempts: Attempt[], day: string, start?: string, focus?: string[]) => nextSession(content, attempts, day, { start, focus })[0]
 const small = make(['a', 'b', 'c'])
 
-test('a small course is tested entirely, whatever the answers', () => {
-  for (const known of [[], ['a'], ['b'], ['a', 'c'], ['a', 'b', 'c']]) {
-    const { result, answers } = run(small, known)
-    assert.deepEqual(result.skills.map((s) => s.verdict === 'passed'), ['a', 'b', 'c'].map((id) => known.includes(id)))
-    assert.equal(new Set(answers.map((a) => a.skillId + a.stepId)).size, answers.length, 'no question twice')
-  }
-})
-test('the start is the first skill that is not passed', () => {
-  assert.equal(run(small, ['a', 'c']).result.start, 'b')
-  assert.equal(run(small, ['a', 'b', 'c']).result.start, null)
-})
-test('in a long course, a failed skill is advised before one that was not tested', () => {
-  const { result } = run(make([...'abcdefghi']), [...'abcdefgi'])
-  assert.equal(result.skills.some((s, i) => i < 7 && s.verdict === 'untested'), true)
-  assert.equal(result.start, 'h')
-})
-test('it goes further after a success, and back after a mistake', () => {
-  const big = make([...'abcdefghi'])
-  assert.equal(nextQuestion(big, [])!.skillId, 'e')
-  const e = (correct: boolean): PlacementAnswer[] => ['x0', 'x1'].slice(0, correct ? 2 : 1).map((stepId) => ({ skillId: 'e', lessonId: 'l-e', stepId, correct }))
-  assert.ok(nextQuestion(big, e(true))!.skillId > 'e')
-  assert.ok(nextQuestion(big, e(false))!.skillId < 'e')
-})
-test('stopping after one right answer says nothing', () => {
-  const [q] = [nextQuestion(small, [])!]
-  assert.ok(placementResult(small, [{ ...q, correct: true }]).skills.every((s) => s.verdict === 'untested'))
-})
 test('« je connais déjà » asks two questions about this skill only', () => {
-  const { answers } = run(small, ['c'], 'c')
-  assert.deepEqual(answers.map((a) => a.skillId), ['c', 'c'])
-  assert.equal(run(make(['a'], 1), ['a']).answers.length, 0)
+  const answers = run(small, ['c'], 'c')
+  assert.deepEqual(answers.map((a) => a.skillId + a.stepId), ['cx0', 'cx1'])
+  assert.deepEqual([verdictOf(answers, 'c'), verdictOf(answers, 'a'), verdictOf(answers.slice(1), 'c')], ['passed', 'untested', 'started'])
+  const missed = run(small, [], 'c')
+  assert.deepEqual([missed.length, verdictOf(missed, 'c')], [1, 'failed'])
+  assert.equal(run(make(['a'], 1), ['a']).length, 0)
 })
 
 test('after the assessment, a missed skill starts with its explanation', () => {
-  const next = nextActivity(small, toAttempts(run(small, ['a', 'c']).answers), '2026-12-01', 'b')!
+  const next = nextActivity(small, toAttempts(run(small, ['a', 'c'])), '2026-12-01', 'b')!
   assert.deepEqual([next.type, next.skillId, next.reason.kind, next.steps[0]!.stepId], ['lesson', 'b', 'placed', 'text'])
 })
 test('a passed skill is not asked again the same day, and comes back tomorrow', () => {
-  const attempts = toAttempts(run(small, ['a', 'b', 'c']).answers)
+  const attempts = toAttempts(run(small, ['a', 'b', 'c']))
   assert.equal(nextActivity(small, attempts, '2026-12-01')!.reason.kind, 'practice')
   const tomorrow = nextActivity(small, attempts, '2026-12-02')!
   assert.deepEqual([tomorrow.type, tomorrow.reason.kind], ['review', 'due'])
@@ -93,7 +67,7 @@ test('a skill needed by a chosen theme comes just before it', () => {
   assert.deepEqual([then.skillId, then.reason.kind], ['c', 'focus'])
 })
 test('the next day too, a missed skill starts with its lesson', () => {
-  const next = nextActivity(small, toAttempts(run(small, []).answers), '2026-12-02')!
+  const next = nextActivity(small, toAttempts(run(small, [])), '2026-12-02')!
   assert.deepEqual([next.type, next.steps[0]!.stepId], ['lesson', 'text'])
 })
 test('the second lesson of a skill is not called unfinished', () => {
@@ -108,17 +82,17 @@ test('the second lesson of a skill is not called unfinished', () => {
 test('nothing to hear is asked: an assessment has no voice', () => {
   const heard = (types: string[]): CourseContent => ({ ...small, lessons: small.lessons.map((l) => ({ ...l, steps: types.map((type, i) => ({ id: `x${i}`, type })) }) as Lesson) })
   const mixed = heard(['listening', 'gap-choice', 'listening', 'gap-choice', 'gap-choice'])
-  for (const only of [undefined, 'a']) {
-    const { answers } = run(mixed, ['a', 'b', 'c'], only)
+  for (const only of [[], ['a']]) {
+    const answers = run(mixed, ['a', 'b', 'c'], ...only)
     assert.ok(answers.length)
     assert.deepEqual(answers.map((a) => a.stepId).filter((id) => id === 'x0' || id === 'x2'), [])
     /* Same questions, in the same order, as without anything to hear. */
     const plain = { ...mixed, lessons: mixed.lessons.map((l) => ({ ...l, steps: l.steps.filter((s) => s.type !== 'listening') })) }
-    assert.deepEqual(answers, run(plain, ['a', 'b', 'c'], only).answers)
+    assert.deepEqual(answers, run(plain, ['a', 'b', 'c'], ...only))
   }
   assert.equal(canAssess(heard(['listening', 'listening', 'gap-choice']), 'a'), false)
   assert.equal(canAssess(heard(['sounds', 'sounds', 'gap-choice']), 'a'), false)
-  assert.equal(nextQuestion(heard(['listening', 'listening']), []), null)
+  assert.equal(nextQuestion(heard(['listening', 'listening']), [], 'a'), null)
 })
 test('a sentence read instead of heard finishes the lesson, and is neither a success nor a mistake', () => {
   const heard: CourseContent = { ...small, lessons: small.lessons.map((l) => ({ ...l, steps: [{ id: 'x0', type: 'listening' }, { id: 'x1', type: 'gap-choice' }] }) as Lesson) }
@@ -134,7 +108,7 @@ test('a sentence read instead of heard finishes the lesson, and is neither a suc
 
 const profile = { followed: ['c'], active: 'c', starts: { c: 'a' }, focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false }
 test('a backup can be read again, and imported twice without effect', () => {
-  const attempts = toAttempts(run(small, ['a']).answers)
+  const attempts = toAttempts(run(small, ['a']))
   const file = readBackup(writeBackup(attempts, profile))!
   assert.deepEqual(file.attempts.map((a) => a.id), attempts.map((a) => a.id))
   assert.equal(mergeBackup({ attempts: [], profile: { followed: [], active: null, starts: {}, focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false } }, file).added.length, attempts.length)
@@ -155,7 +129,7 @@ test('sentences to repeat are never a review nor a question: nothing in them cou
   const only: CourseContent = { ...small, lessons: small.lessons.map((l) => ({ ...l, steps: [{ id: 'x0', type: 'speaking' }] }) as unknown as Lesson) }
   assert.deepEqual(review(said, [], skill).map((s) => s.stepId).filter((id) => id === 'x0'), [])
   assert.deepEqual(review(only, [], skill), [])
-  assert.equal(nextQuestion(only, []), null)
+  assert.equal(nextQuestion(only, [], 'a'), null)
 })
 
 test('a backup made before the sounds and the updates is read, and never turns them back on', () => {

@@ -1,4 +1,4 @@
-import { assessmentResult, assessmentRuns, finishedRun, isTest, canAssess, courseProgress, dayOf, dueReviews, estimateLevel, hasWords, lastTest, missedWords, stagesOf, type CourseContent } from '@libreanglais/progress'
+import { assessmentResult, assessmentRuns, finishedRun, isTest, courseProgress, dayOf, dueReviews, estimateLevel, hasWords, lastTest, missedWords, mostQuestions, stagesOf, type CourseContent } from '@libreanglais/progress'
 import type { Step } from '@libreanglais/schema'
 import { Icon } from '@libreanglais/ui'
 import type { AppState } from './app.ts'
@@ -147,9 +147,8 @@ const VERDICTS = { ready: 'Réussie', close: 'Presque', later: 'Pas encore' }
 /** The level found by the last quick test, with a way back to its answers. */
 function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
   const { course } = content
-  const test = lastTest(app.attempts, course.id)
+  const test = lastTest(content, app.attempts)
   const { estimate } = estimateLevel(content, test)
-  const possible = course.skills.some((k) => canAssess(content, k.id))
   return (
     <>
       {content.assessments?.map((bank) => {
@@ -178,10 +177,10 @@ function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
           </a>
         </li>
       )}
-      {possible && (
+      {mostQuestions(content) > 0 && (
         <li>
           <a href={`#test/${course.id}`}>
-            <span><b>{test.length ? 'Refaire le test rapide' : 'Test rapide'}</b><small>Dix questions au plus pour vous situer</small></span>
+            <span><b>{test.length ? 'Refaire le test rapide' : 'Test rapide'}</b><small>{mostQuestions(content)} questions au plus pour vous situer</small></span>
             <Icon name="next" />
           </a>
         </li>

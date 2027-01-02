@@ -1,9 +1,9 @@
-import { canAssess, chaptersOf, chapterSteps, type Chapter } from '@libreanglais/progress'
+import { chaptersOf, chapterSteps, mostQuestions, stagesOf, type Chapter } from '@libreanglais/progress'
 import { Icon, Portrait, Stage, STATE_NAMES, StateMark, type Place } from '@libreanglais/ui'
 import { useRef, type ReactNode } from 'react'
 import { COURSE, go, type AppState } from './app.ts'
-import { stageName, Title, usePlace } from './screens.tsx'
-import { episodeOf, introOf, mistakeOf, pitchOf, tourOf } from './staging.ts'
+import { assessmentName, Back, stageName, Title, usePlace } from './screens.tsx'
+import { episodeOf, heldOf, introOf, mistakeOf, pitchOf, tourOf } from './staging.ts'
 import { plural } from './words.ts'
 
 const intro = introOf(COURSE)
@@ -131,6 +131,13 @@ export function Tour({ at, app }: { at: number; app: AppState }) {
   )
 }
 
+/** Starts at a chapter, and goes on from there: what comes before is for the end. */
+function startAt(app: AppState, chapter: Chapter, chosen = true) {
+  const choices = { start: chapter.skills[0]!, ...(chosen && { chapter: chapter.id }) }
+  app.follow(COURSE.course.id, choices)
+  app.begin(COURSE, app.next(COURSE, choices))
+}
+
 /** One touch starts the story. Other choices stay below, for those who have a need or some knowledge. */
 export function StartPoint({ app }: { app: AppState }) {
   usePlace(intro.place)
@@ -138,11 +145,6 @@ export function StartPoint({ app }: { app: AppState }) {
   const [first, ...others] = chaptersOf(COURSE)
   const { text, ...scene } = intro
   const { gain } = pitchOf(COURSE)
-  const start = (chapter?: Chapter) => {
-    const choices = chapter ? { start: chapter.skills[0]!, chapter: chapter.id } : { start: first!.skills[0]! }
-    app.follow(course.id, choices)
-    app.begin(COURSE, app.next(COURSE, choices))
-  }
   return (
     <main>
       <Stage {...scene} />
@@ -154,23 +156,21 @@ export function StartPoint({ app }: { app: AppState }) {
           {plural(others.length + 1, 'épisode')} et {plural(course.skills.flatMap((s) => s.lessons).length, 'leçon')}. Ce que vous avez appris revient les jours suivants, jusqu’à ce que ce soit acquis.
         </p>
         <div className="stack">
-          <button type="button" className="primary" onClick={() => start()}>
+          <button type="button" className="primary" onClick={() => startAt(app, first!, false)}>
             <span>Commencer au début</span>
             <small>Épisode 1</small>
           </button>
-          {course.skills.some((s) => canAssess(COURSE, s.id)) && (
-            <a className="secondary" href={`#test/${course.id}`}>
-              <span>J’ai déjà des bases</span>
-              <small>Test rapide</small>
-            </a>
-          )}
+          <a className="secondary" href="#where">
+            <span>J’ai déjà des bases</span>
+            <small>Choisir son niveau</small>
+          </a>
           <a className="secondary quiet" href="#backup"><Icon name="restore" />Reprendre une sauvegarde</a>
         </div>
         <h2>Ou choisissez un épisode</h2>
         <ul className="rows">
           {others.map((c) => (
             <li key={c.id}>
-              <button type="button" onClick={() => start(c)}>
+              <button type="button" onClick={() => startAt(app, c)}>
                 <Portrait look={episodeOf(COURSE, c).look} />
                 <span><b>{c.title}</b><small>{c.level && `${stageName(c.level)}, `}{plural(chapterSteps(COURSE, [], c).length, 'leçon')}</small></span>
                 <Icon name="next" />
@@ -179,6 +179,56 @@ export function StartPoint({ app }: { app: AppState }) {
           ))}
         </ul>
         <p className="muted">Vous pourrez changer d’épisode quand vous voulez.</p>
+      </div>
+    </main>
+  )
+}
+
+/** For someone who already knows some English. The learner says it, a few questions find it, or a long assessment checks it. */
+export function WhereFrom({ app }: { app: AppState }) {
+  usePlace(intro.place)
+  const { course, assessments = [] } = COURSE
+  const levels = stagesOf(COURSE).flatMap((stage) => (stage.level && stage.chapters.length ? [{ ...stage, level: stage.level }] : []))
+  return (
+    <main>
+      <Stage small place={intro.place} look={intro.look} bubble={null} />
+      <div className="page">
+        <Back to="welcome" />
+        <Title>Où en êtes-vous{'\u00a0'}?</Title>
+        <p>Choisissez la phrase qui vous ressemble. La première leçon de ce niveau s’ouvre tout de suite.</p>
+        <ul className="rows">
+          {levels.map(({ level, chapters }) => (
+            <li key={level}>
+              <button type="button" onClick={() => startAt(app, chapters[0]!)}>
+                <span><b>{heldOf(COURSE, level) ?? stageName(level)}</b><small>{stageName(level)}, à partir de l’épisode {episodeOf(COURSE, chapters[0]!).number}</small></span>
+                <Icon name="next" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        {mostQuestions(COURSE) > 0 && (
+          <a className="primary" href={`#test/${course.id}`}>
+            <span>Je ne sais pas</span>
+            <small>Test rapide</small>
+          </a>
+        )}
+        <p className="muted">Rien n’est définitif{'\u00a0'}: vous pourrez changer d’épisode quand vous voulez.</p>
+        {assessments.length > 0 && (
+          <>
+            <h2>Vérifier un niveau</h2>
+            <p>Plus long, et plus sûr{'\u00a0'}: une évaluation vous dit si vous avez retenu l’essentiel d’un niveau. Elle n’est pas obligatoire.</p>
+            <ul className="rows">
+              {assessments.map((bank) => (
+                <li key={bank.level}>
+                  <a href={`#level/${course.id}/${bank.level}`}>
+                    <span><b>{assessmentName(bank.level)}</b><small>{bank.parts.reduce((n, p) => n + p.ask, 0)} questions, environ vingt minutes</small></span>
+                    <Icon name="next" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </main>
   )

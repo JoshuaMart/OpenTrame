@@ -59,19 +59,44 @@ Le jour est celui du fuseau de l’appareil au moment de la réponse. Ne pas le 
 
 ## Évaluation de départ
 
-Affichée « Test rapide » dans l’application. **Elle ne mesure pas un niveau**, voir [Niveau et lacunes](./niveau-et-lacunes).
+Deux choses différentes, avec `source: 'placement'` : le « Test rapide », et « Je connais déjà » pour une seule notion. **Aucune ne mesure un niveau avec certitude**, voir [Niveau et lacunes](./niveau-et-lacunes).
 
-Code : `packages/progress/src/placement.ts`. Sert au premier lancement d’un cours, et au bouton « Je connais déjà » pour une seule notion.
+### Test rapide
+
+**Décidé** (D61) pour le principe, **proposé** (P111) pour les nombres. Code : `nextLevelQuestion` et `startAfter` dans `packages/progress/src/level.ts`.
+
+- Niveau par niveau, du plus facile au plus difficile. Quatre questions au plus par niveau : une règle, des mots, une règle, des mots, prises à intervalles réguliers dans le parcours. Trois justes : niveau suivant. Deux fausses : fin du test. Ces limites donnent le même verdict que le [niveau estimé](#niveau-estime).
+- **Le départ est toujours le début d’un niveau**, celui qui suit l’estimation, ou le dernier s’il n’y a rien après. Jamais « la première notion pas encore testée » : c’était le calcul d’avant, et celui qui répondait juste à tout repartait à l’épisode 1.
+- Une seule question par notion, et pas de dialogue : trop long ici. Une notion réussie a donc une seule réponse juste, et sa leçon reste à faire.
+- Les questions sont toujours les mêmes, pour les mêmes réponses. Refaire le test après avoir lu les corrections donne un meilleur résultat : à revoir avec le test court (P21).
+
+Simulé le 2 janvier 2027 sur le vrai cours, 4 000 tirages, 93 % de réussite sur ce qui est su et 25 % sur le reste. Ces taux sont supposés :
+
+| Élève | Départ attendu | Atteint | Questions |
+|---|---|---|---|
+| Ne sait rien | Épisode 1 | 95 % | 2,7 |
+| Sait le A1 | Épisode 10 | 93 % | 5,9 |
+| Sait le A2 | Épisode 19 | 95 % | 8,7 |
+| Sait le B1 | Épisode 19 | 94 % | 9,3 |
+
+### « Je connais déjà »
+
+Code : `packages/progress/src/placement.ts`.
+
+- Une notion est **réussie** après 2 réponses justes à 2 exercices différents. Une seule erreur suffit à la dire « à travailler ».
+- La même règle que partout donne `fragile`, puis `mastered` après une réussite un autre jour. **Aucun cas particulier dans le calcul de l’état.**
+
+### Pour les deux
 
 - Les questions viennent des exercices du cours, sauf les écoutes, les lectures et les phrases à voix haute (`isAssessable`) : il n’y a pas de voix ici, et un texte à lire serait trop long. Il n’y a pas de contenu séparé.
-- Une notion est **réussie** après 2 réponses justes à 2 exercices différents. Une seule erreur suffit à la dire « à travailler ».
-- 10 questions au plus. Après une réussite, on va plus loin dans le cours. Après une erreur, on revient. S’il reste de la place, toutes les notions sont testées.
-- **Ni correction ni aide pendant l’évaluation** (`exam` dans `StepView`) : l’explication du premier exercice donnerait la réponse du deuxième.
-- Les réponses, avec `source: 'placement'`, comptent comme les autres. La même règle donne `fragile`, puis `mastered` après une réussite un autre jour. **Aucun cas particulier dans le calcul de l’état.**
+- **Ni correction ni aide** (`exam` dans `StepView`) : l’explication du premier exercice donnerait la réponse du deuxième.
 - **Une question d’évaluation n’enseigne rien.** Elle ne marque pas l’exercice comme fait : une notion ratée commence par sa leçon et son explication.
 - « Je ne sais pas » est une réponse fausse, enregistrée avec `answer: 'unknown'`. Une notion jamais posée reste `unseen`.
-- Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester. **Le cours d’anglais en a 302 avec des leçons (1er janvier 2027), dont 71 de niveau A1 :** la plupart restent « Pas évaluée ». À revoir avec le test court (P21).
-- Arrêter en cours de route garde les réponses déjà données. Une seule bonne réponse ne permet pas de conclure.
+- Arrêter en cours de route garde les réponses déjà données.
+
+### Choisir son départ
+
+« Où en êtes-vous ? » (`WhereFrom` dans `onboarding.tsx`, `#where`) propose un niveau par une phrase de `levels` (`stories.ts`), une par niveau du cours : un test le vérifie. Choisir un niveau ou accepter le conseil du test enregistre `start` et `chapter`. « Commencer le niveau suivant », après une évaluation, aussi.
 
 Choisir un chapitre soi-même ne crée aucune réponse. On enregistre seulement le choix, et les chapitres sautés restent `unseen`. La séance part de ce point, puis revient aux chapitres sautés à la fin.
 
@@ -128,9 +153,9 @@ L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leç
 
 - Un niveau est **tenu** avec 70 % de réponses justes et deux questions au moins. Avec moins de deux questions, il est inconnu.
 - L’estimation est le plus haut niveau tenu, sans niveau raté en dessous.
-- `lastTest` retrouve le dernier test parmi les réponses enregistrées. Rien de plus n’est stocké : le résultat reste consultable, y compris pour un test fait avant cette version.
+- `lastTest` retrouve le dernier test parmi les réponses enregistrées, en rejouant le choix des questions. « Je connais déjà » fait ensuite n’y change rien. Rien de plus n’est stocké. Un test fait avant la 0.4.0 est encore reconnu, par ses dix dernières réponses.
 
-**Limite :** le test choisit ses questions pour trouver un point de départ, pas pour mesurer un niveau. Il pose souvent presque toutes ses questions sur un seul niveau.
+**Limite :** trois ou quatre questions par niveau. C’est assez pour choisir un départ, pas pour annoncer un niveau.
 
 ## Prochaine séance
 

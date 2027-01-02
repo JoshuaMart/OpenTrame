@@ -1,4 +1,4 @@
-import { chapterOf, hasWords, MAX_QUESTIONS, nextQuestion, PASS, placementResult, type PlacementAnswer } from '@libreanglais/progress'
+import { chapterOf, hasWords, mostQuestions, nextLevelQuestion, nextQuestion, PASS, verdictOf, type PlacementAnswer } from '@libreanglais/progress'
 import { Icon, Stage, StepView } from '@libreanglais/ui'
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
@@ -6,7 +6,7 @@ import { Result } from './result.tsx'
 import { Back, Home, Title, usePlace } from './screens.tsx'
 import { introOf, stagingOf } from './staging.ts'
 
-/** Address: `<course>` for the whole assessment, `<course>/<skill>` for « Je connais déjà ». */
+/** Address: `<course>` for the quick test, `<course>/<skill>` for « Je connais déjà ». */
 export function Placement({ route, app }: { route: string; app: AppState }) {
   const [courseId = '', only] = route.split('/')
   const content = contentOf(courseId)
@@ -18,7 +18,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
   const { course, lessons } = content
   const skill = course.skills.find((s) => s.id === only)
   /* The course starts at the end only: leaving the test must not skip the choice of a start. */
-  const back = only ? `chapter/${courseId}/${only}` : app.active ? 'progress' : 'welcome'
+  const back = only ? `chapter/${courseId}/${only}` : app.active ? 'progress' : 'where'
 
   const intro = introOf(content)
 
@@ -29,15 +29,14 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
         <div className="page">
           <Back to={back} />
           <Title>Test rapide</Title>
-          <p>{MAX_QUESTIONS} questions au plus. À la fin, vous aurez {course.skills.some((s) => s.level) && 'une idée de votre niveau, '}vos réponses corrigées et l’épisode où commencer.</p>
+          <p>{mostQuestions(content)} questions au plus, de plus en plus difficiles. Le test s’arrête quand elles le deviennent trop. À la fin, vous aurez une idée de votre niveau, vos réponses corrigées et l’épisode où commencer.</p>
           <p>Si vous ne savez pas, dites-le. En devinant, vous risquez de commencer trop loin.</p>
           <button type="button" className="primary" onClick={() => setBegun(true)}>Commencer</button>
-
         </div>
       </main>
     )
 
-  const question = stopped ? null : nextQuestion(content, answers, only)
+  const question = stopped ? null : only ? nextQuestion(content, answers, only) : nextLevelQuestion(content, answers)
   const step = question && lessons.find((l) => l.id === question.lessonId)?.steps.find((s) => s.id === question.stepId)
   if (question && step) {
     const save = (answer: string, correct: boolean, words?: string[]) => {
@@ -66,21 +65,22 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
     )
   }
 
-  const own = placementResult(content, answers).skills.find((s) => s.id === only)
-  if (own)
+  if (only) {
+    const verdict = verdictOf(answers, only)
     return (
       <main className="page">
         <Title>{skill?.title ?? ''}</Title>
         <p className="lead">
-          {own.verdict === 'passed'
-            ? hasWords(content, own.id) ? 'C’est réussi. Les autres mots viendront en révision.' : 'C’est réussi. Encore une bonne réponse un autre jour, et ce sera acquis.'
-            : own.verdict === 'failed'
+          {verdict === 'passed'
+            ? hasWords(content, only) ? 'C’est réussi. Les autres mots viendront en révision.' : 'C’est réussi. Encore une bonne réponse un autre jour, et ce sera acquis.'
+            : verdict === 'failed'
               ? 'Pas encore. La leçon va vous aider.'
               : 'Il manque des réponses pour le dire.'}
         </p>
         <a className="primary" href={`#${back}`}>Revenir à l’épisode</a>
       </main>
     )
+  }
 
   /* The answers were just saved: they are the last ones of this course. */
   const test = app.attempts.filter((a) => a.courseId === courseId && a.source === 'placement').slice(-answers.length)

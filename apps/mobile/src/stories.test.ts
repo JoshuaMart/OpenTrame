@@ -1,4 +1,4 @@
-import { chaptersOf, nextQuestion, type PlacementAnswer } from '@libreanglais/progress'
+import { chaptersOf, nextQuestion, stagesOf, type PlacementAnswer } from '@libreanglais/progress'
 import { checkCourse, isAssessable, isScored, published } from '@libreanglais/schema'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -20,6 +20,7 @@ for (const [id, story] of Object.entries(STORIES))
 
     const chapters = chaptersOf(content).map((c) => c.id)
     assert.deepEqual(Object.keys(story.episodes).toSorted(), chapters.toSorted(), 'one episode per chapter')
+    assert.deepEqual(Object.keys(story.levels), stagesOf(content).map((s) => s.level), 'one sentence per level')
 
     /* Chapters are sorted by level. A level given too low would put a rule after the lesson that needs it. */
     const path = chaptersOf(content).flatMap((c) => c.skills)

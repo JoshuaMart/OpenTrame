@@ -6,7 +6,7 @@ C’est là que l’on apprend. **Décidé :** l’application est mobile.
 
 | Prêt | Pas encore |
 |---|---|
-| Choisir son point de départ | [Tests de niveau d’anglais](./niveau) |
+| Choisir son point de départ, ou son niveau | [Tests de niveau d’anglais](./niveau) |
 | Test rapide, « Je connais déjà », choix des priorités | Conversation à voix haute sans objectif : une version guidée existe [à chaque épisode](./ia#la-conversation) |
 | Présentation en quatre écrans, parcours, progression | Autres réglages (rappels, taille du texte) |
 | Leçons, dialogues à compléter, vocabulaire | Ce que l’application a retenu |

@@ -1,9 +1,9 @@
-import { chapterOf, estimateLevel, lastTest, lessonActivity, placementResult, type Attempt, type CourseContent } from '@libreanglais/progress'
+import { chapterOf, estimateLevel, lastTest, lessonActivity, startAfter, type Attempt, type CourseContent } from '@libreanglais/progress'
 import type { Step } from '@libreanglais/schema'
 import { Icon, Stage } from '@libreanglais/ui'
 import { contentOf, go, type AppState } from './app.ts'
 import { correctionOf } from './correction.ts'
-import { Home, Title, usePlace } from './screens.tsx'
+import { assessmentName, Home, Title, usePlace } from './screens.tsx'
 import { cheerOf, episodeOf, introOf, measureOf } from './staging.ts'
 import { plural } from './words.ts'
 
@@ -26,7 +26,7 @@ function Level({ content, test }: { content: CourseContent; test: Attempt[] }) {
       <p>
         {estimate
           ? above && (above.verdict === 'work' ? `Le niveau ${above.level} demande encore du travail. ` : `Vous êtes peut-être même un peu au-dessus, mais le test a posé trop peu de questions ${above.level} pour le dire. `)
-          : test.length < 4 ? 'Il faudrait quelques réponses de plus pour estimer un niveau. ' : 'On va reprendre les bases, une scène après l’autre. '}
+          : levels[0]!.verdict === 'unknown' ? 'Il faudrait quelques réponses de plus pour estimer un niveau. ' : 'On va reprendre les bases, une scène après l’autre. '}
         <span className="muted">C’est une estimation{measureOf(content) && ` ${measureOf(content)}`}, d’après {plural(test.length, 'question')}. Aucun professeur n’a encore relu les niveaux du cours.</span>
       </p>
     </>
@@ -76,8 +76,10 @@ export function Result({ content, app, test }: { content: CourseContent; app: Ap
   const { course } = content
   const right = test.filter((a) => a.correct).length
   const { estimate } = estimateLevel(content, test)
-  const { start } = placementResult(content, test)
+  const start = startAfter(content, estimate)
   const chapter = start ? chapterOf(content, start) : undefined
+  /* Every level of the course is held: nothing is above it. */
+  const bank = estimate && chapter?.level === estimate ? content.assessments?.find((a) => a.level === estimate) : undefined
   const intro = introOf(content)
   const ratio = right / test.length
   usePlace(intro.place)
@@ -88,23 +90,25 @@ export function Result({ content, app, test }: { content: CourseContent; app: Ap
         <p className="ep">{plural(right, 'réponse juste', 'réponses justes')} sur {test.length}</p>
         <Title>{estimate ? `Niveau estimé\u00a0: ${estimate}` : ratio < 0.4 ? 'Vous partez des bases' : 'Test terminé'}</Title>
         <Level content={content} test={test} />
+        {bank && <p>Le cours s’arrête pour l’instant à ce niveau. Vous pouvez le reprendre depuis son début, ou vérifier que vous en avez retenu l’essentiel.</p>}
         <button
           type="button"
           className="primary"
           onClick={() => {
-            app.follow(course.id, start ? { start } : {})
-            const parts = app.next(content, { start: start ?? undefined, focus: app.profile.focus[course.id] })
+            app.follow(course.id, start ? { start, chapter: chapter!.id } : {})
+            const parts = app.next(content, { start, chapter: chapter?.id, focus: app.profile.focus[course.id] })
             if (chapter && parts.length) app.begin(content, parts)
             else go('')
           }}
         >
           <span>{chapter ? 'Commencer ici' : 'Continuer'}</span>
-          {chapter && <small>{episodeOf(content, chapter).title}</small>}
+          {chapter && <small>Épisode {episodeOf(content, chapter).number}</small>}
         </button>
+        {bank && <a className="secondary" href={`#level/${course.id}/${bank.level}`}>{assessmentName(bank.level)}</a>}
         <h2>Vos réponses</h2>
         <p className="muted">Touchez une réponse pour comprendre.</p>
         <Answers content={content} app={app} test={test} />
-        <a className="link" href={app.active ? '#progress' : '#welcome'}>Choisir plus tard</a>
+        <a className="link" href={app.active ? '#progress' : '#where'}>{app.active ? 'Choisir plus tard' : 'Choisir un autre niveau'}</a>
       </div>
     </main>
   )
@@ -113,6 +117,6 @@ export function Result({ content, app, test }: { content: CourseContent; app: Ap
 /** Address: `result/<course>`. The last test stays readable. */
 export function LastResult({ id, app }: { id: string; app: AppState }) {
   const content = contentOf(id)
-  const test = lastTest(app.attempts, id)
+  const test = content ? lastTest(content, app.attempts) : []
   return content && test.length ? <Result content={content} app={app} test={test} /> : <Home app={app} />
 }
