@@ -3,11 +3,9 @@ import { useCallback, useEffect, useState } from 'react'
 import app from '../package.json' with { type: 'json' }
 
 export const VERSION = app.version
-export const REPOSITORY = 'https://github.com/JoshuaMart/OpenTrame'
-/** The repository will take the new name of the project. Its files then have the second address, and GitHub redirects the first. */
-const ADDRESSES = [REPOSITORY, 'https://github.com/JoshuaMart/LibreAnglais']
+export const REPOSITORY = 'https://github.com/JoshuaMart/LibreAnglais'
 /** The app is not in a store: nothing else says that there is a new version. */
-const LATEST = 'https://api.github.com/repos/JoshuaMart/OpenTrame/releases/latest'
+const LATEST = 'https://api.github.com/repos/JoshuaMart/LibreAnglais/releases/latest'
 const PATIENCE_MS = 10_000
 /** Found again at the next check if the system empties it. */
 const KEY = 'update'
@@ -39,12 +37,8 @@ export function isNewer(version: string, than: string): boolean {
 export function releaseFrom(answer: unknown): Release | null {
   const { tag_name: tag, assets } = (answer ?? {}) as { tag_name?: unknown; assets?: unknown }
   if (typeof tag !== 'string' || !parts(tag.replace(/^v/, '')) || !Array.isArray(assets)) return null
-  for (const { browser_download_url: file } of assets.map((a) => (a ?? {}) as { browser_download_url?: unknown })) {
-    if (typeof file !== 'string' || !file.endsWith('.apk')) continue
-    const address = ADDRESSES.find((a) => file.startsWith(`${a}/releases/download/${tag}/`))
-    if (address) return { version: tag.replace(/^v/, ''), file, page: `${address}/releases/tag/${tag}` }
-  }
-  return null
+  const file = assets.map((a: { browser_download_url?: unknown } | null) => a?.browser_download_url).find((url) => typeof url === 'string' && url.startsWith(`${REPOSITORY}/releases/download/${tag}/`) && url.endsWith('.apk'))
+  return file ? { version: tag.replace(/^v/, ''), file: file as string, page: `${REPOSITORY}/releases/tag/${tag}` } : null
 }
 
 interface Saved { day: string; release: Release | null }

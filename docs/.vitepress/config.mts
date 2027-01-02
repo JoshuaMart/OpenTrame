@@ -75,7 +75,7 @@ export default defineConfig({
       { text: 'Agents', link: '/agents/', activeMatch: '^/agents/' },
     ],
     sidebar: { '/humain/': humain, '/agents/': agents },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/JoshuaMart/OpenTrame' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/JoshuaMart/LibreAnglais' }],
     outline: { level: [2, 3], label: 'Sur cette page' },
     docFooter: { prev: 'Page précédente', next: 'Page suivante' },
     darkModeSwitchLabel: 'Apparence',
