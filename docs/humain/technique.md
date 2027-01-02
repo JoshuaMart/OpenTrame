@@ -8,7 +8,6 @@
 |---|---|---|
 | **Cours** | Fichiers texte dans le dépôt | YAML |
 | **Application** | iPhone et Android avec le même code | React et Capacitor |
-| **Éditeur** | Site web | React |
 | **Documentation** | Ce site | VitePress |
 | **Serveur** | Aucun dans la première version | À choisir plus tard |
 
@@ -41,13 +40,29 @@ La comparaison complète est dans [Choix mobile](/agents/choix-mobile).
 
 Les [outils Android en ligne de commande](#installer-les-outils-android) suffisent pour un vrai téléphone. Android Studio facilite les simulateurs Android, et Xcode est nécessaire pour l’iPhone. Un simulateur ne remplace pas un vrai téléphone pour juger la fluidité, le toucher et le micro.
 
-## Installer depuis le code
+## Lancer depuis le code
 
-Pour essayer l’application sur un téléphone avant qu’une version soit publiée.
+Il faut Node.js 26 et pnpm.
+
+```bash
+git clone https://github.com/JoshuaMart/LibreAnglais.git && cd LibreAnglais
+```
+
+```bash
+pnpm install
+```
+
+### Essayer dans un navigateur
+
+```bash
+pnpm run app:dev
+```
+
+Ouvrir ensuite `http://localhost:5190`, de préférence dans une fenêtre étroite : l’application est faite pour un téléphone.
 
 ### Installer les outils Android
 
-À faire une seule fois, avec Java 21 déjà installé. La deuxième commande demande d’accepter la licence de Google.
+Seulement pour essayer l’application sur un téléphone. À faire une seule fois, avec Java 21 déjà installé. La deuxième commande demande d’accepter la licence de Google.
 
 ```bash
 brew install --cask android-commandlinetools
@@ -82,9 +97,7 @@ En contrepartie, changer de téléphone fait perdre la progression. On peut donc
 
 ## Lancer la documentation
 
-```bash
-pnpm install
-```
+Après `pnpm install` :
 
 ```bash
 pnpm run docs:dev

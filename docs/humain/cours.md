@@ -92,4 +92,4 @@ La commande indique le fichier et la ligne de chaque problème : explication oub
 
 ## Proposer une leçon
 
-**Décidé :** les leçons se proposent et se corrigent sur GitHub, puis suivent la même [relecture](./relecture).
+**Décidé :** les leçons se proposent et se corrigent sur GitHub, puis suivent la même [relecture](./relecture). Voir [les étapes](./relecture#ajouter-une-lecon).

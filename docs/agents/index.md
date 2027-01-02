@@ -42,7 +42,7 @@ Une information a une seule place. Les autres pages font un lien.
 | Comment les vrais cours d’anglais sont construits, nouvel ordre proposé | [Recherche anglais](./recherche-anglais) |
 | Part des mots des examens A2 et B1 couverte par le cours, et sources du niveau B1 | [Recherche anglais](./recherche-anglais#les-mots-couverts) |
 | Où ajouter de la conversation, avec ou sans IA (proposé) | [Conversation](./conversation) |
-| Présentation du projet pour un visiteur, avec son logo et ses écrans (`docs/assets`) | `README.md`, à la racine |
+| Présentation courte pour un visiteur : logo, écrans (`docs/assets`), installation, aide aux leçons, puis des liens. Le détail va dans `docs/` | `README.md`, à la racine |
 | Scènes, traits, couleurs, géométrie | [Design et tracé](./design-trace) |
 
 En cas de contradiction, `decisions.md` l’emporte. Corriger l’autre page dans la même modification.

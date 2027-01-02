@@ -10,10 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="#installer-lapplication">Installer</a> ·
-  <a href="#démarrage-rapide">Démarrage rapide</a> ·
-  <a href="#ce-que-lon-peut-faire">Ce que l’on peut faire</a> ·
-  <a href="#à-savoir-avant-de-commencer">À savoir</a> ·
+  <a href="#installer-et-mettre-à-jour">Installer</a> ·
+  <a href="#corriger-ou-ajouter-une-leçon">Corriger ou ajouter une leçon</a> ·
+  <a href="#en-savoir-plus">En savoir plus</a> ·
   <a href="docs/humain/index.md">Documentation</a>
 </p>
 
@@ -21,121 +20,57 @@
   <img src="docs/assets/ecrans.webp" width="900" alt="Trois écrans. À gauche, Nora vous demande votre nom dans un aéroport. Au centre, Tom s’étonne après « I’m a dog », et l’application explique l’erreur. À droite, les horaires d’une pharmacie, avec une question sur ce qu’ils disent.">
 </p>
 
-Dans LibreAnglais, des personnages vous parlent, et ils réagissent à ce que vous répondez.
+## Installer et mettre à jour
 
-Par exemple, Tom, votre nouveau voisin, demande si vous avez un animal. Vous répondez *I’m a dog* au lieu de *I have a dog* :
-
-> **Tom :** You’re… a dog?
->
-> **Pas tout à fait.** Vous venez de dire que vous êtes un chien. Pour dire que vous en avez un : *I have a dog*.
-
-Une erreur a une conséquence dans l’histoire, puis une explication qui parle de cette erreur-là.
-
-## Pourquoi LibreAnglais
-
-- **Progresser d’abord.** L’application montre ce qui est acquis, ce qui est fragile et ce qui reste à voir. Les révisions reviennent au bon moment.
-- **Rien pour vous retenir.** Ni pièces, ni classement, ni série quotidienne à tenir.
-- **Tout reste sur le téléphone.** Aucun compte, et les leçons fonctionnent sans réseau. Une fois par jour, l’application demande seulement à GitHub s’il y a une nouvelle version, et on peut le couper.
-- **L’IA est facultative.** Si vous le demandez, avec votre propre clé OpenAI, elle corrige la prononciation et joue une conversation, à l’essai sur un épisode. Votre voix est alors envoyée à OpenAI.
-- **Les leçons sont des fichiers texte.** On les corrige sans toucher à l’application.
-
-## Installer l’application
-
-Il faut un téléphone Android 8 ou plus récent.
+Il faut un téléphone Android 8 ou plus récent. L’iPhone est prévu, mais pas encore construit.
 
 1. Sur le téléphone, télécharger le fichier `.apk` de la [dernière version](https://github.com/JoshuaMart/LibreAnglais/releases/latest).
 2. L’ouvrir, puis autoriser l’installation depuis cette source quand Android le demande.
 
-À partir de la 0.1.1, l’application prévient quand une nouvelle version existe : un point apparaît sur « Réglages », avec un bouton pour la télécharger. Elle s’installe par-dessus l’ancienne, et la progression est gardée.
+**Pour mettre à jour,** ouvrir « Réglages » dans l’application et toucher « Télécharger ». Un point apparaît sur « Réglages » quand une nouvelle version existe. Elle s’installe par-dessus l’ancienne, et la progression est gardée.
 
-## Démarrage rapide
+> [!NOTE]
+> Jusqu’à la version 0.3.0, l’application ne voit plus les mises à jour. Il faut refaire une fois les deux étapes ci-dessus, sans désinstaller l’ancienne version.
 
-Pour ceux qui veulent lire ou changer le code.
+## Corriger ou ajouter une leçon
 
-Il faut Node.js 26 et pnpm.
+Les leçons sont écrites avec l’IA, et **aucune personne ne les a encore relues**. Une relecture par un professeur d’anglais est l’aide la plus utile aujourd’hui.
 
-**1. Installer**
-
-```bash
-git clone https://github.com/JoshuaMart/LibreAnglais.git && cd LibreAnglais
-pnpm install
-```
-
-**2. Essayer dans un navigateur**
-
-```bash
-pnpm run app:dev
-```
-
-Ouvrez ensuite <http://localhost:5190>, de préférence dans une fenêtre étroite : l’application est faite pour un téléphone.
-
-**3. L’installer sur un téléphone Android**
-
-Il faut aussi Java 21, les [outils Android](docs/humain/technique.md#installer-les-outils-android), la variable `ANDROID_HOME`, `adb` dans le `PATH` et un téléphone en mode débogage.
-
-```bash
-pnpm run app:apk && pnpm run app:install
-```
-
-L’iPhone est prévu, mais pas encore construit.
-
-## Ce que l’on peut faire
-
-| Pour | Il y a |
+| Pour | Comment faire |
 | --- | --- |
-| Apprendre l’anglais, de A1 à B1 | 443 leçons en 28 épisodes : règles, vocabulaire, dialogues, écoute, lecture |
-| Parler à voix haute | Écouter une phrase, la répéter et comparer, avec une correction en option |
-| Commencer au bon endroit | Un test rapide, ou « Je connais déjà » |
-| Travailler un point précis | Un entraînement par exercice ou par sujet |
-| Changer de téléphone | Une copie de la progression, dans un fichier |
+| **Signaler une erreur** | Dans une leçon, toucher le badge « IA », ou ouvrir une [issue](https://github.com/JoshuaMart/LibreAnglais/issues) |
+| **Corriger une leçon** | Ouvrir son fichier dans [`lessons`](content/courses/english-fr/lessons) et toucher le crayon. Tout se fait sur GitHub, sans rien installer |
+| **Ajouter une leçon** | Copier une leçon existante, comme [*Since ou for ?*](content/courses/english-fr/lessons/since-or-for.yaml), puis l’ajouter à [`course.yaml`](content/courses/english-fr/course.yaml) |
 
-## À savoir avant de commencer
-
-- **Aucune personne n’a encore relu les leçons.** Elles sont écrites avec l’IA, et l’application le signale par un badge « IA ». Elles peuvent contenir des erreurs.
-- **Les niveaux affichés sont des estimations.** Aucun professeur ne les a vérifiés.
-- **C’est une première version.** Elle n’est pas sur les boutiques, et n’a été essayée que sur un seul téléphone Android.
-
-## Corriger une leçon
-
-Un exercice ressemble à ceci. Chaque mauvaise réponse a sa propre explication :
-
-```yaml
-- id: old-house
-  type: gap-choice
-  before: It’s
-  after: old house.
-  translation: C’est une vieille maison.
-  options:
-    - text: a
-      feedback: >-
-        House prendrait a. Mais le mot juste après, c’est old, qui commence par une
-        voyelle : an old house.
-    - text: an
-      correct: true
-      feedback: Le mot juste après, c’est old. Il commence par une voyelle, donc an.
-```
-
-Les leçons sont dans [`content/courses`](content/courses). Cette commande les contrôle et donne la ligne de chaque erreur :
-
-```bash
-pnpm run courses:check
-```
-
-Le plus utile aujourd’hui est une relecture par un professeur d’anglais. Une erreur se signale dans les [issues](https://github.com/JoshuaMart/LibreAnglais/issues).
+Une leçon est un simple fichier texte, où chaque mauvaise réponse a sa propre explication. Les étapes sont dans [Relecture](docs/humain/relecture.md), et tous les types d’exercices dans [Format des cours](docs/agents/format-cours.md).
 
 ## En savoir plus
 
-- [Documentation](docs/humain/index.md) : ce que fait chaque partie et pourquoi, avec les [étapes à venir](docs/humain/etapes.md).
-- [Format des cours](docs/agents/format-cours.md) : tous les types d’exercices.
-- [Pages techniques](docs/agents/index.md) : pour changer le code, avec les règles, les décisions et l’[architecture](docs/agents/architecture.md).
+### L’application
 
-La documentation se lit mieux en local, avec sa recherche et tous ses liens : `pnpm run docs:dev`.
+| Question | Réponse courte | Détail |
+| --- | --- | --- |
+| Pourquoi ce projet ? | Pour progresser : ni pièces, ni classement, ni série quotidienne | [Vision](docs/humain/index.md) |
+| Que contient-elle ? | 443 leçons en 28 épisodes, de A1 à B1 : règles, vocabulaire, dialogues, écoute, lecture et parole | [Application](docs/humain/application.md), [Anglais](docs/humain/anglais.md) |
+| Par où commencer ? | Au début, à un niveau choisi, ou après un test rapide | [Premier lancement](docs/humain/premier-lancement.md) |
+| Comment se font les révisions ? | Ce qui est fragile revient au bon moment | [Progression](docs/humain/progression.md) |
+| Les niveaux sont-ils fiables ? | Ce sont des estimations, qu’aucun professeur n’a vérifiées | [Niveaux](docs/humain/application.md#les-niveaux-et-les-révisions) |
+| Où vont mes données ? | Elles restent sur le téléphone, sans compte. L’application demande seulement à GitHub s’il y a une nouvelle version, et on peut le couper | [Mises à jour](docs/humain/application.md#les-mises-à-jour) |
+| Et l’IA ? | Facultative, avec sa propre clé OpenAI, pour la prononciation et la conversation. La voix est alors envoyée à OpenAI | [IA](docs/humain/ia.md) |
+| Quelle est la suite ? | C’est une première version, encore peu essayée sur de vrais téléphones | [Étapes](docs/humain/etapes.md) |
 
-## Sources
+### Le code
 
-Les niveaux de la liste de notions d’anglais s’appuient sur *The CEFR-J Grammar Profile Version 20180315*, compiled by Yukio Tono, Tokyo University of Foreign Studies, retrieved from http://www.cefr-j.org/download.html on 26/12/2026.
+| Pour | Page |
+| --- | --- |
+| Lancer l’application dans un navigateur ou sur un téléphone | [Technique](docs/humain/technique.md#lancer-depuis-le-code) |
+| Comprendre comment le code est rangé | [Architecture](docs/agents/architecture.md) |
+| Connaître les règles avant de modifier quelque chose | [Mode d’emploi](docs/agents/index.md) |
+| Savoir pourquoi un choix a été fait | [Décisions](docs/agents/decisions.md) |
 
-## Licences
+La documentation se lit mieux en local, avec sa recherche et tous ses liens : `pnpm install`, puis `pnpm run docs:dev`.
+
+## Licences et sources
 
 Le code est sous [AGPL-3.0](LICENSE) et les cours sous [CC BY-SA 4.0](content/LICENSE).
 
@@ -143,3 +78,5 @@ Le code est sous [AGPL-3.0](LICENSE) et les cours sous [CC BY-SA 4.0](content/LI
 | --- | --- |
 | Icônes [Phosphor](https://phosphoricons.com), dans `packages/ui/src/icons.ts` | [MIT](packages/ui/src/icons.LICENSE) |
 | Polices [Newsreader](https://github.com/productiontype/Newsreader) et [Figtree](https://github.com/erikdkennedy/figtree), ajoutées à la compilation | SIL Open Font 1.1 |
+
+Les niveaux de la liste de notions d’anglais s’appuient sur *The CEFR-J Grammar Profile Version 20180315*, compiled by Yukio Tono, Tokyo University of Foreign Studies, retrieved from http://www.cefr-j.org/download.html on 26/12/2026.

@@ -26,7 +26,7 @@ Les applications comme Duolingo font revenir chaque jour, mais on peut y passer 
 | [Progression et révisions](./progression) | Savoir ce qui est acquis et quand le revoir |
 | [Niveau et lacunes](./niveau) | Connaître son niveau et savoir quoi travailler |
 | [IA](./ia) | Dialogues, explications et adaptation plus fine |
-| [Relecture](./relecture) | Signaler une erreur, corriger et valider une leçon |
+| [Relecture](./relecture) | Signaler une erreur, corriger, ajouter et valider une leçon |
 | [Communauté et professeurs](./communaute) | Mettre en avant ceux qui contribuent |
 | [Design](./design) | L’aspect et les règles d’interface |
 | [Technique](./technique) | Comment tout cela est construit |
