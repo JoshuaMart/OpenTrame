@@ -21,18 +21,18 @@ Recherche faite le 25 décembre 2026. Les numéros (règle 1, règle 2…) sont 
 |---|---|---|---|---|
 | 1 | Une seule action principale par écran, le reste à la demande | Google mesure que les éléments clés sont repérés jusqu'à 4 fois plus vite quand la mise en page les met en avant [1]. Au-delà de deux niveaux de détails cachés, on se perd [2] | L'accueil propose une étape à faire. Le détail des notions s'ouvre ensuite | Moyen |
 | 2 | Des mots avec les icônes | Dans l'étude de Google, retirer les libellés a fait baisser l'utilisabilité [1] | Navigation et boutons toujours écrits | Moyen |
-| 3 | Des zones à toucher d'au moins 44 à 48 px | La norme impose 24 px minimum [3], Android recommande 48 dp [4] | Réponses et boutons à 48 px ou plus. Cases de l'échiquier autour de 44 px | Solide |
-| 4 | Glisser n'est jamais obligatoire | WCAG 2.5.7 : il faut une solution en touchant simplement [5] | Échecs : toucher la pièce, puis la case. Éditeur : boutons monter et descendre | Solide |
+| 3 | Des zones à toucher d'au moins 44 à 48 px | La norme impose 24 px minimum [3], Android recommande 48 dp [4] | Réponses et boutons à 48 px ou plus | Solide |
+| 4 | Glisser n'est jamais obligatoire | WCAG 2.5.7 : il faut une solution en touchant simplement [5] | Éditeur : boutons monter et descendre | Solide |
 | 5 | Contraste de 4,5:1 pour le texte, 3:1 pour les pièces et contrôles | WCAG 1.4.3 et 1.4.11 [6][7] | Pas de texte sur image ni sur fond translucide | Solide |
-| 6 | Jamais la couleur seule | WCAG 1.4.1 : rouge contre vert ne suffit pas [8] | Juste ou faux : un mot et un signe. Échiquier : points, cadres et anneaux | Solide |
+| 6 | Jamais la couleur seule | WCAG 1.4.1 : rouge contre vert ne suffit pas [8] | Juste ou faux : un mot et un signe. | Solide |
 | 7 | Après une erreur, expliquer pourquoi, tout de suite | Une méta-analyse (104 comparaisons, 6 124 personnes) trouve un effet positif du feedback (g = 0,35). Juste après l'exercice, donner la réponse ou l'expliquer fait mieux que « juste / faux » [9] | L'explication part de l'erreur précise, compare avec le français, puis fait réessayer | Solide |
 | 8 | Montrer la maîtrise notion par notion, et laisser choisir | Des élèves utilisent ces estimations pour cibler leurs faiblesses. Ils préfèrent choisir la notion et laisser le système choisir l'exercice [10] | « Acquis », « fragile », « à voir » pour chaque notion, plutôt que des points | Fragile (6 élèves) |
 | 9 | Le jeu est facultatif, sans série quotidienne | 15 entretiens et plus de 30 000 messages d'utilisateurs de Duolingo décrivent stress et abandon, surtout avec les classements [11]. Une enquête auprès de 307 utilisateurs trouve des effets mitigés et une possible fatigue [12] | Pas de coffre, de gemme ni de classement. Repères hebdomadaires désactivables | Moyen |
 | 10 | Espacer les révisions | Une méta-analyse (48 expériences, 3 411 personnes) trouve un effet moyen à fort en langue seconde [a] | Une notion ratée revient quelques jours plus tard, et la date est affichée | Solide, lu en extrait |
 | 11 | L'IA dit ce qu'elle sait et se laisse corriger | NN/g lie la confiance à la transparence, au contrôle et à la constance [13] | « Pourquoi cet exercice ? » et une mémoire que l'on peut lire et effacer. Tout le parcours marche sans IA | Moyen |
 | 12 | Les panneaux du bas restent courts | Bouton Fermer visible, jamais empilés, jamais pour enchaîner des pages [14]. L'article cite une app de musique où un geste accidentel fait quitter la leçon | Réservés au signalement d'erreur et au détail d'une notion | Moyen |
-| 13 | L'échiquier d'abord | Pleine largeur et carré [15]. Placé bas pour jouer d'une main [16]. Coordonnées, dernier coup et coups légaux réglables chez Chess.com [17] | Plateau sur toute la largeur, consigne au-dessus, commandes en dessous | Moyen |
-| 14 | L'éditeur montre ce que verra l'apprenant | Easygenerator vise des auteurs sans bagage technique : blocs fréquents à portée, rendu fidèle [18]. LibreLingo demandait des fichiers YAML et des outils de développeur [19] | Édition visuelle par défaut, vue code en option, aperçu toujours visible | Moyen |
+| 13 | L'échiquier d'abord (sans objet depuis D56) | Pleine largeur et carré [15]. Placé bas pour jouer d'une main [16]. Coordonnées, dernier coup et coups légaux réglables chez Chess.com [17] | Plateau sur toute la largeur, consigne au-dessus, commandes en dessous | Moyen |
+| 14 | L'éditeur montre ce que verra l'apprenant (sans objet depuis D60) | Easygenerator vise des auteurs sans bagage technique : blocs fréquents à portée, rendu fidèle [18]. LibreLingo demandait des fichiers YAML et des outils de développeur [19] | Édition visuelle par défaut, vue code en option, aperçu toujours visible | Moyen |
 | 15 | Une relecture à états simples | GitHub : commenter, approuver, demander une modification [20]. Weblate : nombre d'accords requis [21]. Google Docs : suggestions acceptées une à une [22] | Deux accords, dont un d'un relecteur reconnu. Le bouton Publier dit ce qui manque | Moyen |
 | 16 | Un français simple | Le service public britannique conseille de couper les phrases de plus de 25 mots et d'expliquer les termes techniques [23] | Consignes courtes, « present perfect » expliqué à la première apparition | Moyen |
 
@@ -80,7 +80,7 @@ Recherche du 26 décembre 2026, après la remarque du mainteneur : « on ne comp
 
 | Constat | Ce qu’on en fait | Appui |
 |---|---|---|
-| Dire la fonction principale en une phrase dès le premier écran, et vérifier qu’elle est comprise en cinq secondes [35] | Le titre nomme les matières. Une phrase dit comment on apprend | Fragile, conseil d’un éditeur |
+| Dire la fonction principale en une phrase dès le premier écran, et vérifier qu’elle est comprise en cinq secondes [35] | Le titre dit « Apprenez l’anglais ». Une phrase dit comment on apprend | Fragile, conseil d’un éditeur |
 | Nommer un résultat concret plutôt qu’une promesse large [36] | « Vous débrouiller en voyage, au restaurant », au lieu de « Apprenez en vivant une histoire » | Fragile, exemples commentés sans mesure |
 | Des cartes à faire défiler n’aident pas et font paraître l’application plus difficile [26]. Pour les langues, le choix de la langue et du niveau est justifié [27] | **Non suivi, choix du mainteneur** (D30) : cinq écrans avant le choix. On en limite l’effet : une idée par écran, de vraies images de leçons, « Passer » toujours visible | Moyen |
 | Laisser essayer une action sans risque, de façon courte et facultative [37] | Essayé puis retiré avec D30. La première leçon s’ouvre juste après le choix | Moyen, règle d’Apple |
@@ -95,7 +95,7 @@ Recherche du 26 décembre 2026, après la remarque du mainteneur : « on ne comp
 | Constat | Ce qu’on en fait | Appui |
 |---|---|---|
 | Une page doit dire où l’on est, pas seulement où l’on peut aller : titre, onglet marqué, position dans une suite [39] | Cours, épisode et leçon sont toujours écrits. « Vous êtes ici » dans le parcours | Moyen, avis d’experts |
-| La barre du bas sert à aller dans une partie, pas à lancer une action. Trois à cinq onglets, un mot chacun, toujours visibles [40][41] | Quatre onglets avec icône et mot. Ils restent sur la page d’un épisode et d’un sujet. Changer de cours est une action, en haut (P59) | Moyen, règles d’Apple et d’Android |
+| La barre du bas sert à aller dans une partie, pas à lancer une action. Trois à cinq onglets, un mot chacun, toujours visibles [40][41] | Quatre onglets avec icône et mot. Ils restent sur la page d’un épisode et d’un sujet. | Moyen, règles d’Apple et d’Android |
 | Un nom inventé se comprend moins bien qu’un mot courant [42] | « Épisodes » n’est plus un onglet. « Apprendre » et « Progression » disent ce qu’on y trouve | Moyen, avis d’experts, lu en extrait |
 | Un état qui change doit se voir et s’expliquer [43] | La fin d’une leçon montre le point gagné, puis ce qui reviendra | Moyen, avis d’experts |
 | Un but proche au début, le but final ensuite : 57 % de réussite, contre 34 % et 39 % [32] | L’épisode en grand, le cours entier en petit | Moyen, hors apprentissage |

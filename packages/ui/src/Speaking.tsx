@@ -1,4 +1,4 @@
-import type { StepOf } from '@opentrame/schema'
+import type { StepOf } from '@libreanglais/schema'
 import { createContext, Fragment, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from './Icon.tsx'
 import { SpeechContext } from './Speech.tsx'

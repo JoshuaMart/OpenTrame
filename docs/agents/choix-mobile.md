@@ -8,12 +8,14 @@ Capacitor, car l’aperçu de l’éditeur et l’application affichent les mêm
 
 Changer d’avis si l’essai échoue, ou si l’aperçu fidèle n’est plus une exigence.
 
+**Depuis le 2 janvier 2027, l’éditeur n’est plus prévu (D60).** Le choix ne change pas : l’application existe, l’essai a réussi, et les mêmes composants servent à développer dans un navigateur.
+
 ## Comparaison
 
 | | Capacitor 9 | Expo | Flutter |
 |---|---|---|---|
 | Aperçu dans l’éditeur | Mêmes composants | Traduit par `react-native-web`, écarts à vérifier | Même rendu, à intégrer dans la page |
-| `chess.js`, `ts-fsrs`, `zod` | Directs | Directs | À remplacer par des équivalents Dart |
+| `ts-fsrs`, `zod` | Directs | Directs | À remplacer par des équivalents Dart |
 | Glisser et tracés sur Android | **Risque principal** | Rendu natif | Le plus sûr |
 | Reconnaissance vocale | Extension fragile | Module actif | Paquet actif |
 | Accessibilité | Sémantique HTML | Native | Native sur mobile, à activer sur le web |
@@ -45,15 +47,14 @@ Sur un vrai téléphone Android, avec une version de production. Les seuils sont
 
 ### Application d’essai
 
-`apps/trial` couvre les essais 1, 2 et 4. L’essai 3 (SQLite) viendra si les essais 1 et 2 réussissent. Installation et déroulé : [Technique](/humain/technique#faire-l-essai).
+`apps/trial` couvrait les essais 1, 2 et 4. Elle est supprimée depuis le 2 janvier 2027 (D59) : son code est dans le commit `af5302f`. Ce qu’elle a appris, utile pour refaire une mesure :
 
-- **« À temps » se compte en images sautées à 60 Hz**, pas en comparant chaque intervalle à 16,7 ms. Un écran parfait varie autour de cette valeur : la moitié des images échouerait. Le critère vaut aussi à 120 Hz. Voir `src/measure.ts`.
+- **« À temps » se compte en images sautées à 60 Hz**, pas en comparant chaque intervalle à 16,7 ms. Un écran parfait varie autour de cette valeur : la moitié des images échouerait. Le critère vaut aussi à 120 Hz.
 - **L’heure vient de `performance.now()`**, pas de l’argument de `requestAnimationFrame`. Cet argument est l’heure prévue : avec des ralentissements provoqués, il annonçait 100 % d’images à temps au lieu de 70 %.
-- Sur l’échiquier, seuls les moments de glissement comptent (les touchers avec TalkBack). Sinon, l’attente et les simples touchers donnent une réussite sans rien prouver : c’est arrivé au premier essai réel.
+- Sur l’échiquier, retiré depuis avec les cours d’échecs (D56), seuls les moments de glissement comptent (les touchers avec TalkBack). Sinon, l’attente et les simples touchers donnent une réussite sans rien prouver : c’est arrivé au premier essai réel.
 - Les barres du système ont besoin de `SystemBars.style: LIGHT` : l’application n’a pas de mode sombre, et leurs icônes blanches disparaissaient sur le fond blanc.
 - L’outil ne voit pas le travail de la puce graphique. **L’œil compte autant que le chiffre.**
 - Ne pas mesurer dans le panneau navigateur de Claude : il tourne au ralenti (17 % d’images à temps, contre 100 % dans Chrome).
-- `applicationId` est `dev.opentrame.trial`, distinct de la future application. L’APK est signé avec une clé de test : ne jamais le publier.
 
 Mesuré le 26 décembre 2026 dans Chrome sur Mac, avec un processeur ralenti six fois : 100 % d’images à temps sur les deux essais, plus long blocage de 22 ms. **Cela ne prédit pas le résultat sur Android.**
 
@@ -94,7 +95,7 @@ La reconnaissance vocale s’essaiera au moment de la développer : 20 démarrag
 
 ## La voix
 
-D35, P40 et P43. `ui` ne connaît que `SpeechContext` (`packages/ui/src/Speech.tsx`). `Doing` le fournit : l’évaluation, la présentation et les problèmes n’ont donc pas de bouton.
+D35, P40 et P43. `ui` ne connaît que `SpeechContext` (`packages/ui/src/Speech.tsx`). `Doing` le fournit : l’évaluation et la présentation n’ont donc pas de bouton.
 
 | Fichier | Rôle |
 |---|---|
@@ -224,8 +225,7 @@ Testé dans Chrome avec un faux micro et de fausses réponses : fin normale, sil
 - **Apple 4.2 :** une application doit apporter plus qu’un site emballé. Le contenu inclus et le fonctionnement hors ligne aident, sans garantie.
 - **Apple 2.5.2 :** pas de téléchargement de code qui change les fonctions. Un cours est une **donnée**. Un nouveau type d’exercice passe par une mise à jour de l’application.
 - **AGPL et App Store :** compatibilité discutée. Une autorisation supplémentaire pour les boutiques se décide avant d’accepter des contributions extérieures (O9).
-- **Chessground est en GPL-3.0 :** on ne pourrait pas ajouter cette autorisation pour son code. Écrire notre propre échiquier.
 
 ## Non vérifié
 
-L’application d’essai s’ouvre depuis le 26 décembre 2026 sur le Galaxy S23 Ultra du mainteneur (Android 17, écran 120 Hz, WebView 159). Voir les résultats ci-dessus. **C’est un téléphone haut de gamme :** une réussite ne garantit rien sur un modèle modeste. Les blogs de Lichess ont refusé l’accès, et l’état actuel du problème d’accessibilité dans Chromium n’est pas connu.
+L’application d’essai s’est ouverte le 26 décembre 2026 sur le Galaxy S23 Ultra du mainteneur (Android 17, écran 120 Hz, WebView 159). Voir les résultats ci-dessus. **C’est un téléphone haut de gamme :** une réussite ne garantit rien sur un modèle modeste. Les blogs de Lichess ont refusé l’accès, et l’état actuel du problème d’accessibilité dans Chromium n’est pas connu.

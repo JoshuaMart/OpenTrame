@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">OpenTrame essai</string>
-    <string name="title_activity_main">OpenTrame essai</string>
-    <string name="package_name">dev.opentrame.trial</string>
-    <string name="custom_url_scheme">dev.opentrame.trial</string>
-</resources>

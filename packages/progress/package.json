@@ -1,12 +1,12 @@
 {
-  "name": "@opentrame/progress",
+  "name": "@libreanglais/progress",
   "private": true,
   "license": "AGPL-3.0-only",
   "version": "0.0.1",
   "type": "module",
   "exports": "./src/index.ts",
   "dependencies": {
-    "@opentrame/schema": "workspace:*",
+    "@libreanglais/schema": "workspace:*",
     "ts-fsrs": "^6.0.1",
     "zod": "^4.6.7"
   }

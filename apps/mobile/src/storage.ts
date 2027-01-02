@@ -1,9 +1,9 @@
 import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite'
 import { Capacitor } from '@capacitor/core'
-import type { Attempt, Profile } from '@opentrame/progress'
+import type { Attempt, Profile } from '@libreanglais/progress'
 import { RESET, scriptsFrom } from './migrations.ts'
 
-export const NEW_PROFILE: Profile = { followed: [], active: null, starts: {}, ratings: [], focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false }
+export const NEW_PROFILE: Profile = { followed: [], active: null, starts: {}, focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false }
 
 export interface Storage {
   load: () => Promise<{ attempts: Attempt[]; profile: Profile }>

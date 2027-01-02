@@ -1,5 +1,5 @@
-import { chapterOf, chaptersOf, lessonActivity, type Chapter, type CourseContent } from '@opentrame/progress'
-import { CoachContext, Icon, Listen, MicContext, Replay, SpeechContext, Stage, Under, useTalk, type Take } from '@opentrame/ui'
+import { chapterOf, chaptersOf, lessonActivity, type Chapter, type CourseContent } from '@libreanglais/progress'
+import { CoachContext, Icon, Listen, MicContext, Replay, SpeechContext, Stage, Under, useTalk, type Take } from '@libreanglais/ui'
 import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
 import { CoachProblem } from './coach.ts'

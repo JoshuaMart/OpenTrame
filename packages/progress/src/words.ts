@@ -1,4 +1,4 @@
-import type { StepOf } from '@opentrame/schema'
+import type { StepOf } from '@libreanglais/schema'
 import type { Attempt } from './attempt.ts'
 import { byDate, skillProgress, type SkillProgress } from './state.ts'
 

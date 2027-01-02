@@ -1,16 +1,15 @@
 import {
-  addRating, dayOf, localIso, mergeBackup, moveCourses, movedCourses, nextSession, readBackup, writeBackup,
-  type Activity, type Attempt, type Choices, type CourseContent, type Profile, type Rating,
-} from '@opentrame/progress'
+  dayOf, isTest, localIso, mergeBackup, nextSession, readBackup, writeBackup,
+  type Activity, type Attempt, type Choices, type CourseContent, type Profile,
+} from '@libreanglais/progress'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import courses from 'virtual:courses'
 import { secret } from './secret.ts'
 import { NEW_PROFILE, openStorage, type Storage } from './storage.ts'
 import { useUpdate, type Update } from './update.ts'
 
-export { courses }
-/** Applied each time something is read: the saved answers keep the course they were given in. */
-const moved = movedCourses(courses.map((c) => c.course))
+/** The only course. What is saved still names its course: answers to one that was removed stay apart. */
+export const COURSE = courses[0]!
 export const contentOf = (id: string) => courses.find((c) => c.course.id === id)
 
 /* The address keeps the screen, so the back button of Android works. */
@@ -47,7 +46,7 @@ export interface AppState {
   day: string
   attempts: Attempt[]
   profile: Profile
-  followed: CourseContent[]
+  /** Null until the learner has started. */
   active: CourseContent | null
   /** What is being done now. */
   session: Session | null
@@ -58,10 +57,8 @@ export interface AppState {
   /** Not now: it is not offered again in a lesson. */
   declineCoach: () => void
   record: (a: Omit<Attempt, 'id' | 'at'>) => void
-  show: (courseId: string) => void
   /** `chapter` is a skill of the chapter to do now. */
   follow: (courseId: string, choices?: Pick<Choices, 'start' | 'chapter'>) => void
-  stop: (courseId: string) => void
   begin: (content: CourseContent, parts: Activity[]) => void
   /** The next session. `choices` replace the saved ones, for a choice that was just made. */
   next: (content: CourseContent, choices?: Choices) => Activity[]
@@ -71,8 +68,6 @@ export interface AppState {
   /** A new version of the app. Null where a store takes care of it. */
   update: Update | null
   setUpdates: (on: boolean) => void
-  rate: (rating: Omit<Rating, 'id' | 'at'>) => void
-  unrate: (id: string) => void
   backup: () => string
   /** Number of answers added, or null if the file cannot be used. */
   restore: (text: string) => Promise<number | null>
@@ -101,7 +96,7 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
     void (async () => {
       try {
         const opened = await openStorage()
-        const saved = moveCourses(await opened.load(), moved)
+        const saved = await opened.load()
         setAttempts(saved.attempts)
         setProfile(saved.profile)
         setStorage(opened)
@@ -141,19 +136,18 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
     setProfile(next)
     save(storage.saveProfile(next))
   }
-  /* A course removed from the app stays in the profile, but is not shown. */
-  const followed = profile.followed.flatMap((id) => contentOf(id) ?? [])
-  const active = followed.find((c) => c.course.id === profile.active) ?? followed[0] ?? null
+  /* Until the 0.3.0, a course could be paused: its answers are enough to go on. A test alone is not, the start is still to be chosen. */
+  const { id } = COURSE.course
+  const active = profile.followed.includes(id) || attempts.some((a) => a.courseId === id && !isTest(a)) ? COURSE : null
 
   return {
-    day, attempts, profile, followed, active, session, problem, record, voiceKey, update,
+    day, attempts, profile, active, session, problem, record, voiceKey, update,
     setVoiceKey: async (value) => {
       await (value ? secret.set({ value }) : secret.clear())
       setKey(value)
       change({ ...profile, coachOffered: true })
     },
     declineCoach: () => change({ ...profile, coachOffered: true }),
-    show: (id) => change({ ...profile, active: id }),
     follow: (id, { start, chapter } = {}) =>
       change({
         ...profile,
@@ -162,10 +156,6 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
         starts: start ? { ...profile.starts, [id]: start } : profile.starts,
         chapter: chapter ? { ...profile.chapter, [id]: chapter } : profile.chapter,
       }),
-    stop: (id) => {
-      const rest = profile.followed.filter((f) => f !== id)
-      change({ ...profile, followed: rest, active: profile.active === id ? (rest[0] ?? null) : profile.active })
-    },
     begin: (content, parts) => {
       const route = location.hash.slice(1)
       setSession((s) => ({ id: (s?.id ?? 0) + 1, content, parts, from: route === 'do' ? (s?.from ?? '') : /^(chapter|theme)\/|^(practice|progress)$/.test(route) ? route : route.startsWith('talk/') ? route.replace('talk', 'chapter') : '' }))
@@ -186,13 +176,11 @@ export function useApp(): AppState | { loading: true; problem: string | null } {
       }),
     setSounds: (sounds) => change({ ...profile, sounds }),
     setUpdates: (updates) => change({ ...profile, updates }),
-    rate: (r) => change({ ...profile, ratings: addRating(profile.ratings, { ...r, id: crypto.randomUUID(), at: localIso(new Date()) }) }),
-    unrate: (id) => change({ ...profile, ratings: profile.ratings.filter((r) => r.id !== id) }),
     backup: () => writeBackup(attempts, profile),
     restore: async (text) => {
       const file = readBackup(text)
       if (!file) return null
-      const merged = mergeBackup({ attempts, profile }, moveCourses(file, moved))
+      const merged = mergeBackup({ attempts, profile }, file)
       await storage.addAttempts(merged.added)
       await storage.saveProfile(merged.profile)
       setAttempts([...attempts, ...merged.added])

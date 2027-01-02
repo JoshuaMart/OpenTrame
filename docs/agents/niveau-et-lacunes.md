@@ -1,6 +1,6 @@
 # Niveau et lacunes (anglais)
 
-**Les deux tests et les erreurs répétées sont proposés, pas codés** (P21, P22). La liste des notions et le choix des priorités sont faits (D22, D23). Le test actuel (`placement.ts`) cherche un point de départ dans un cours, voir [Progression](./progression#evaluation-de-depart). Il affiche aussi un [niveau estimé](./progression#niveau-estime) (D26, P32).
+**Les deux tests et les erreurs répétées sont proposés, pas codés** (P21, P22). La liste des notions et le choix des priorités sont faits (D22, D23). Le test actuel (`level.ts`) cherche un point de départ dans un cours, voir [Progression](./progression#evaluation-de-depart). Il affiche aussi un [niveau estimé](./progression#niveau-estime) (D26, P32).
 
 ## Trois tests, trois questions
 
@@ -26,7 +26,7 @@ Simulation du 26 décembre 2026 : test adaptatif, 3 réponses au choix, cinq niv
 | 40 | 79 à 85 % | 100 % |
 | 60 | 82 à 87 % | 100 % |
 
-La fourchette va de questions moyennes à bonnes. **C’est un cas favorable :** la difficulté de chaque question y est connue. La nôtre sera d’abord estimée par l’auteur. Ne pas citer ces chiffres comme la précision d’OpenTrame.
+La fourchette va de questions moyennes à bonnes. **C’est un cas favorable :** la difficulté de chaque question y est connue. La nôtre sera d’abord estimée par l’auteur. Ne pas citer ces chiffres comme la précision de LibreAnglais.
 
 Repère : EF SET présente son [test de 20 questions](https://www.efset.org/quick-check/) comme une estimation approximative, et propose un [test de 50 minutes](https://www.efset.org/ef-set-50/) pour un résultat plus fin.
 

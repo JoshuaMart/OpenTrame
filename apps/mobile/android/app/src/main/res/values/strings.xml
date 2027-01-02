@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">OpenTrame</string>
-    <string name="title_activity_main">OpenTrame</string>
+    <string name="app_name">LibreAnglais</string>
+    <string name="title_activity_main">LibreAnglais</string>
     <string name="package_name">dev.opentrame.app</string>
     <string name="custom_url_scheme">dev.opentrame.app</string>
 </resources>

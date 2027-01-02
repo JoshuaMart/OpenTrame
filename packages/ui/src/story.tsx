@@ -5,7 +5,7 @@ export { PLACES, tintOf, type Place } from './places.tsx'
 import { Person, type Look, type Mood } from './people.tsx'
 export type { Look, Mood } from './people.tsx'
 
-/* Places, drawn for OpenTrame from simple shapes. No image file: they work offline and follow the screen. */
+/* Places, drawn for LibreAnglais from simple shapes. No image file: they work offline and follow the screen. */
 
 export const Portrait = ({ look, mood = 'smile' }: { look: Look; mood?: Mood }) => (
   <svg className="portrait" viewBox="-60 -72 120 120" aria-hidden="true">
@@ -88,4 +88,4 @@ export interface Staging {
   /** What the other person answers to a wrong reply. */
   react: (reply: string) => string
 }
-export const PLAIN: Staging = { place: 'street', lead: lookOf('OpenTrame'), lookOf, react: () => '…' }
+export const PLAIN: Staging = { place: 'street', lead: lookOf('LibreAnglais'), lookOf, react: () => '…' }

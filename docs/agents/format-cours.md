@@ -8,21 +8,17 @@
 |---|---|
 | Cours | `content/courses/<course-id>/course.yaml`, `lessons/<lesson-id>.yaml` et `questions/<niveau>.yaml` |
 | Forme des fichiers, lecture du YAML | `packages/schema` |
-| Contrôles d’échecs | `packages/chess` |
-| Moteur et commande | `tools/check-courses` |
+| Commande de contrôle | `tools/check-courses` |
 
-Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons/back-rank.yaml`.
+Exemple à copier : `english-fr/lessons/since-or-for.yaml`.
 
 ## Commandes
 
 | Commande | Rôle |
 |---|---|
 | `pnpm run courses:check` | Contrôle tous les cours, avec le fichier et la ligne de chaque erreur |
-| `pnpm run courses:facts back-rank` | Liste la meilleure réponse à chaque mauvais coup d’une leçon d’échecs |
-| `pnpm run courses:puzzles fork 12 900 14` | Propose des positions de Lichess, voir [Échecs](./echecs#puzzles-lichess) |
-| `pnpm run courses:problems` | Refait la banque de problèmes, voir [Échecs](./echecs#banque-de-problemes). `--check` la contrôle |
 | `pnpm run courses:simulate` | Simule un élève pendant six mois : retard des révisions, longueur des séances, temps de calcul. Trois tirages, quelques secondes. Options en tête du fichier. Ses taux de réussite sont supposés : il compare deux règles, il ne mesure pas des élèves |
-| `pnpm run check` | Types, tests, cours et problèmes. **À lancer avant tout commit** |
+| `pnpm run check` | Types, tests et cours. **À lancer avant tout commit** |
 
 ## Types d’étapes
 
@@ -36,9 +32,6 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 | `speaking` | Phrase à répéter, ou à dire de mémoire | Oui, jamais noté |
 | `sounds` | Son à reconnaître à l’oreille | Oui |
 | `reading` | Message, courriel ou affiche, puis des questions sur ce qu’on a compris | Oui |
-| `chess-explanation` | Une idée et une position, voir [Échecs](./echecs#explications) | Non |
-| `chess-line` | Suite de coups à trouver, voir [Échecs](./echecs#etape-d-echecs) | Oui |
-| `chess-squares` | Cases à toucher sur l’échiquier, voir [Échecs](./echecs#cases-a-toucher) | Oui |
 
 `timeline` et `tense` sont facultatifs et vont ensemble. Ils dessinent la frise. Elle ne convient qu’à une **période** : ne pas l’utiliser pour un moment ponctuel comme *yesterday*.
 
@@ -47,7 +40,7 @@ Exemples à copier : `english-fr/lessons/since-or-for.yaml` et `chess-fr/lessons
 Exemple à copier : `english-fr/lessons/at-the-cafe.yaml`. Chaque ligne est soit une réplique entendue (`speaker`, `text`, `translation`), soit une réponse à choisir (`prompt`, `options`).
 
 - `prompt` dit **ce que l’élève veut exprimer**, en français, sans traduire la réponse mot à mot.
-- **Un dialogue est un seul exercice**, comme une suite de coups aux échecs : une erreur dans une réplique compte pour tout le dialogue.
+- **Un dialogue est un seul exercice** : une erreur dans une réplique compte pour tout le dialogue.
 - La réplique suivante doit rester logique après la bonne réponse seulement : une mauvaise réponse est reprise, le dialogue ne bifurque pas.
 - Relire la scène comme une pièce de théâtre : dans un premier essai, le client trouvait son plat délicieux avant de l’avoir goûté. Faire deux dialogues si du temps passe. Dans un autre, un voisin inconnu demandait « vous vivez seul ? » dans l’escalier. Se demander si la question serait posée dans la vraie vie.
 - Une notion de situation a besoin de deux exercices pour être évaluée : deux dialogues, ou un dialogue et une phrase à compléter.
@@ -185,9 +178,6 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 - `level` est une estimation de l’auteur. L’application l’affiche et s’en sert pour ordonner le parcours (D31) : elle dit que c’est une estimation, et qu’aucun professeur ne l’a vérifiée. Un niveau trop bas place la leçon trop tôt.
 - `cefrj` cite des formes proches du CEFR-J Grammar Profile. Ses niveaux disent où une forme **apparaît**, pas quand elle est maîtrisée. Garder la citation en tête de liste : c’est la condition d’utilisation.
 - Les chapitres de l’application viennent de `requires` et des leçons avec un `dialogue`, voir [Chapitres](./progression#chapitres). Un `requires` oublié envoie la règle dans un épisode à part, à la fin de son niveau.
-- **`stages`** remplace `level` pour un cours sans niveaux du CECR, comme les échecs : une liste d’étapes (`id`, `title`, `text`), puis `stage` sur **chaque** notion. Les notions suivent l’ordre des étapes. `level` et `stages` ne vont pas ensemble. `text` dit ce que l’on sait faire, jamais un Elo. Un `title` de 18 caractères au plus tient sur une ligne en haut de l’accueil.
-- **`beyond: true`** (P90), sur une étape, la place après l’objectif du cours. Le test rapide ne pose aucune question sur elle, et « Que veut dire cet objectif ? » le dit. Ces étapes sont les dernières.
-- **`formerly`** (P90) donne les cours publiés qui sont maintenant dans celui-ci. L’application y range leurs réponses à chaque lecture (`moveCourses`), y compris depuis une ancienne sauvegarde. Les notions et les leçons gardent leur identifiant.
 - **`practice`** est une liste de leçons faites d’exercices notés seulement, pour les [révisions](./progression#revisions). Le contrôle refuse une explication ou une phrase à voix haute. Chaque phrase se comprend seule, sans la leçon, et n’y figure pas déjà. Le titre est celui de la notion : il s’affiche au-dessus de l’exercice. Exemple : `english-fr/lessons/more-there-is.yaml`.
 - **`groups`** (facultatif, P74) réunit des thèmes sous un titre : `id` et `title`, puis `group` sur chaque thème concerné. L’application les range ensemble dans « S’entraîner » et propose de les travailler d’un coup. Un groupe sans thème est une erreur.
 - L’identifiant d’un thème ne change jamais non plus : les priorités y sont attachées.
@@ -196,7 +186,7 @@ Dans `course.yaml`, `themes` puis `skills`. Pour une notion : `theme`, `lessons`
 
 **Proposé** (P96). Code : `packages/schema/src/assessment.ts`. Exemple : `english-fr/questions/a1.yaml`. Calcul : [Évaluation de niveau](./progression#evaluation-de-niveau).
 
-Un fichier par niveau (ou par étape, avec `stages`) : `level`, `pass` et `close` (bonnes réponses pour réussir, puis pour « Presque »), `parts` (`ask`, questions par essai, et `min`), puis `questions`. Chaque question a sa partie, sa notion, la leçon où mène une erreur, et une étape `gap-choice`, `listening` ou `reading` ordinaire.
+Un fichier par niveau : `level`, `pass` et `close` (bonnes réponses pour réussir, puis pour « Presque »), `parts` (`ask`, questions par essai, et `min`), puis `questions`. Chaque question a sa partie, sa notion, la leçon où mène une erreur, et une étape `gap-choice`, `listening` ou `reading` ordinaire.
 
 - **Jamais une phrase d’une leçon**, entraînement compris : le contrôle la refuse à partir de quatre mots. Il ne voit pas une phrase presque pareille.
 - **Au moins deux essais sans question commune :** le double de `ask` dans chaque partie.
@@ -259,4 +249,3 @@ Utile avant une relecture humaine, pas à sa place. Donner à un agent les fichi
 - Conversation libre à l’oral, voir [Audit des cours](./audit-cours#l-exercice-de-parole), et réponse écrite libre (O6).
 - Écoute à deux voix, ou plus lente : l’extension de la voix n’a ni l’un ni l’autre.
 - Profils des auteurs et des relecteurs : `authors` et `reviewers` contiennent des identifiants qui ne pointent encore vers rien.
-- Mats en plus de deux coups.

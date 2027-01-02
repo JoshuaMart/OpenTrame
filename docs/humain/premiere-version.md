@@ -4,9 +4,9 @@
 
 ## Ce qu’elle contient
 
-- Le parcours par chapitres, la progression et la liste des cours, dans le style de la maquette D.
+- Le parcours par chapitres et la progression, dans le style de la maquette D.
 - Le [premier lancement](./premier-lancement), avec le choix du point de départ.
-- Un parcours court en anglais et un autre aux échecs.
+- Un parcours d’anglais.
 - Les explications après chaque erreur.
 - Les révisions au bon moment.
 - La progression enregistrée sur le téléphone, sans compte à créer.
@@ -16,7 +16,6 @@
 
 | Élément | Pourquoi attendre |
 |---|---|
-| Éditeur web | Le format des cours doit d’abord être éprouvé avec de vraies leçons |
 | Profils et professeurs | Ils n’ont de sens qu’avec des contributeurs |
 | IA, sauf la [correction de la prononciation](./anglais#se-faire-corriger) et la [conversation](./ia#la-conversation), en option | Le parcours doit déjà être bon sans elle |
 | Comptes et synchronisation | Inutiles pour un seul téléphone |
@@ -27,4 +26,3 @@
 - On peut l’utiliser deux semaines sans être bloqué.
 - On sait dire ce que l’on maîtrise mieux qu’au début.
 - Ajouter une leçon ne demande aucun changement dans l’application.
-- Un cours ajouté pour une troisième matière s’affiche correctement.

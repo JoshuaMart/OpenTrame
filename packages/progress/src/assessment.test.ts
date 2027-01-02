@@ -1,4 +1,4 @@
-import type { Assessment, Course, Lesson } from '@opentrame/schema'
+import type { Assessment, Course, Lesson } from '@libreanglais/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
@@ -140,7 +140,7 @@ test('the chapters with the most mistakes come first', () => {
   assert.deepEqual(weakChapters(content, only).map((c) => c.chapter.id), ['b'])
 })
 test('a backup keeps the tries', () => {
-  const profile: Profile = { followed: [], active: null, starts: {}, ratings: [], focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false }
+  const profile: Profile = { followed: [], active: null, starts: {}, focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false }
   const all = attempt(D5, [14, 14, 12])
   assert.deepEqual(readBackup(writeBackup(all, profile))!.attempts, all)
 })

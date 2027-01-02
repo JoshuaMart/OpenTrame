@@ -1,4 +1,4 @@
-import { Icon, type IconName } from '@opentrame/ui'
+import { Icon, type IconName } from '@libreanglais/ui'
 import { useRef, useState, type ReactNode } from 'react'
 import { go, type AppState } from './app.ts'
 import { Title } from './screens.tsx'
@@ -6,15 +6,8 @@ import { playResult } from './sound.ts'
 import { REPOSITORY, VERSION, type Update } from './update.ts'
 import { plural } from './words.ts'
 
-/** Everything the learner is about to lose, counted. */
-function contents({ attempts, profile }: AppState): string {
-  const parts = [
-    plural(attempts.length, 'réponse'),
-    ...(profile.followed.length ? [plural(profile.followed.length, 'cours suivi', 'cours suivis')] : []),
-    ...(profile.ratings.length ? [plural(profile.ratings.length, 'Elo saisi', 'Elo saisis')] : []),
-  ]
-  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} et ${parts.at(-1)}` : parts[0]!
-}
+/** Everything the learner is about to lose. */
+const contents = ({ attempts }: AppState) => (attempts.length ? plural(attempts.length, 'réponse') : 'Vos réglages')
 
 const Row = ({ icon, title, about, to, out = false }: { icon: IconName; title: string; about?: ReactNode; to: string; out?: boolean }) => (
   <li>
@@ -56,7 +49,7 @@ export function Settings({ app }: { app: AppState }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
-  const empty = !app.voiceKey && !app.attempts.length && !app.profile.followed.length && !app.profile.ratings.length
+  const empty = !app.voiceKey && !app.attempts.length && !app.profile.followed.length
   const { active, update } = app
   const themes = active?.course.themes ?? []
   const focus = themes.filter((t) => app.profile.focus[active!.course.id]?.includes(t.id))
@@ -77,7 +70,7 @@ export function Settings({ app }: { app: AppState }) {
       <h2>Apprentissage</h2>
       <ul className="group">
         {themes.length > 1 && (
-          <Row icon="focus" title="Thèmes prioritaires" about={focus.length ? focus.map((t) => t.title).join(', ') : `Aucun pour l’instant, en ${active!.course.title.toLowerCase()}`} to={`#focus/${active!.course.id}/settings`} />
+          <Row icon="focus" title="Thèmes prioritaires" about={focus.length ? focus.map((t) => t.title).join(', ') : 'Aucun pour l’instant'} to={`#focus/${active!.course.id}/settings`} />
         )}
         <Row icon="mic" title="Correction de la prononciation" about={app.voiceKey ? 'Activée, avec votre clé OpenAI' : 'Désactivée. Une IA écoute vos phrases à voix haute'} to="#pronunciation" />
         <Switch

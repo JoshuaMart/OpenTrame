@@ -1,4 +1,4 @@
-import type { StepOf } from '@opentrame/schema'
+import type { StepOf } from '@libreanglais/schema'
 import { useEffect, useRef, useState } from 'react'
 import { Next, Verdict, type StepProps } from './steps.tsx'
 import { PLAIN, Portrait } from './story.tsx'

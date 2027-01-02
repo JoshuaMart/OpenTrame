@@ -1,7 +1,5 @@
-import { judge, position, reachOf, squaresOf, toBoardMove, type BoardMove, type Outcome } from '@opentrame/chess'
-import type { Step, StepOf } from '@opentrame/schema'
-import { useContext, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
-import { Board, MoveMark, type BoardTrace } from './Board.tsx'
+import type { Step, StepOf } from '@libreanglais/schema'
+import { useContext, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { Icon } from './Icon.tsx'
 import { fullSentence, GapSentence } from './Lines.tsx'
 import { Listen, SpeechContext, usePlay } from './Speech.tsx'
@@ -159,7 +157,7 @@ function Dialogue({ step, lang, nextLabel, exam, staging = PLAIN, onAnswer, onNe
   const [at, setAt] = useState(() => nextReply(0))
   const [chosen, setChosen] = useState<string | null>(null)
   const [tried, setTried] = useState<string[]>([])
-  /** One mistake anywhere is the answer that counts, as in a line of moves. */
+  /** One mistake anywhere is the answer that counts. */
   const failed = useRef(false)
   const [replay, setReplay] = useState(false)
   const prompt = useRef<HTMLParagraphElement>(null)
@@ -604,240 +602,6 @@ function Words({ step, lang, nextLabel, exam, known, words: only, staging, onAns
   )
 }
 
-type Squares = ReturnType<typeof squaresOf>
-
-/** A position to look at. Nothing can be played. */
-export function ChessPosition({ fen, arrows, moves, look, side = 'w' }: { fen: string; arrows: readonly string[]; /** A piece: its squares get a dot. */ moves?: string | undefined; look?: readonly string[] | undefined; side?: 'w' | 'b' | undefined }) {
-  const shown = useMemo(() => (moves ? reachOf(fen, moves) : []), [fen, moves])
-  const { cells, checked } = useMemo(() => position(fen), [fen])
-  return (
-    <Board
-      cells={cells}
-      side={side}
-      turn={null}
-      targetsFrom={() => []}
-      onMove={() => {}}
-      checked={checked}
-      held={(moves as Squares[number] | undefined) ?? null}
-      shown={shown}
-      look={(look as Squares | undefined) ?? []}
-      traces={arrows.map((a) => ({ ...toBoardMove(a), animated: true }))}
-    />
-  )
-}
-
-/* The text comes first: under the board, it would be hidden by the button. */
-const ChessExplanation = ({ step, nextLabel, onNext }: StepProps<StepOf<'chess-explanation'>>) => (
-  <>
-    <p className="brief">{step.text}</p>
-    <ChessPosition fen={step.fen} arrows={step.arrows ?? []} moves={step.moves} look={step.look} side={step.view} />
-    <Next label={nextLabel} onNext={onNext} />
-  </>
-)
-
-const EMPTY: ReadonlySet<string> = new Set()
-
-/** Squares to touch, then one check: the rules give the answer. */
-function ChessSquares({ step, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf<'chess-squares'>>) {
-  const right = useMemo(() => squaresOf(step), [step])
-  const { cells, checked } = useMemo(() => position(step.fen), [step.fen])
-  const [marks, setMarks] = useState<ReadonlySet<string>>(EMPTY)
-  const [verdict, setVerdict] = useState<'right' | 'wrong' | null>(null)
-  const [tries, setTries] = useState(0)
-  const missed = right.filter((s) => !marks.has(s))
-  const extra = [...marks].filter((s) => !(right as string[]).includes(s)).toSorted()
-  const answer = () => {
-    const correct = !missed.length && !extra.length
-    onAnswer({ answer: [...right.filter((s) => marks.has(s)), ...extra].join(' '), correct, assisted: false, retry: tries > 0 })
-    if (exam) return onNext()
-    setTries(tries + 1)
-    setVerdict(correct ? 'right' : 'wrong')
-  }
-  const wrong = verdict === 'wrong'
-  return (
-    <>
-      <p className="brief task">{step.prompt}</p>
-      <Board
-        cells={cells}
-        side={step.view ?? 'w'}
-        turn={null}
-        held={(step.square as Squares[number] | undefined) ?? null}
-        targetsFrom={() => []}
-        onMove={() => {}}
-        checked={checked}
-        marks={marks as ReadonlySet<never>}
-        missed={wrong ? missed : []}
-        extra={wrong ? (extra as never[]) : []}
-        onMark={verdict ? undefined : (s) => setMarks((all) => new Set(all.has(s) ? [...all].filter((o) => o !== s) : [...all, s]))}
-      />
-      {verdict ? (
-        <Verdict
-          key={tries}
-          mark={wrong ? '✕' : '✓'}
-          title={wrong ? 'Pas tout à fait' : 'C’est ça'}
-          action={wrong ? <Next label="Réessayer" onNext={() => { setMarks(EMPTY); setVerdict(null) }} /> : <Next label={nextLabel} onNext={onNext} />}
-        >
-          {wrong ? (
-            <>
-              {/* The board shows which ones. */}
-              <b>{[missed.length && `Il manque ${missed.length > 1 ? `${missed.length} cases` : 'une case'}, en pointillés.`, extra.length && (extra.length > 1 ? `${extra.length} cases sont en trop, barrées.` : 'Une case est en trop, barrée.')].filter(Boolean).join(' ')}</b> {step.hint}
-            </>
-          ) : step.success}
-        </Verdict>
-      ) : (
-        <>
-          <p className="hidden" role="status">{marks.size > 0 && `${marks.size} ${marks.size > 1 ? 'cases touchées' : 'case touchée'}`}</p>
-          {/* Until then, the button says what to do on the board. */}
-          <button type="button" className="primary" disabled={!marks.size} onClick={answer}>{marks.size ? 'Vérifier' : step.ask === 'reach' ? 'Touchez les cases du plateau' : 'Touchez les pièces du plateau'}</button>
-        </>
-      )}
-    </>
-  )
-}
-
-const REPLY_MS = 1100
-
-function ChessLine({ step, nextLabel, exam, onAnswer, onNext }: StepProps<StepOf<'chess-line'>>) {
-  const [played, setPlayed] = useState<string[]>([])
-  const [outcome, setOutcome] = useState<Outcome | null>(null)
-  const [hints, setHints] = useState(0)
-  const [solved, setSolved] = useState(false)
-  /** The first wrong move is the answer that counts. What follows is a new try. */
-  const failed = useRef(false)
-
-  const side = useMemo(() => position(step.fen).turn, [step.fen])
-  const { cells, turn, checked, targetsFrom } = useMemo(() => position(step.fen, played), [step.fen, played])
-  const wrong = outcome?.kind === 'wrong' ? outcome : null
-  const waiting = outcome?.kind === 'right' && outcome.reply !== null && turn !== side
-  const names = side === 'w' ? { player: 'vous', other: 'les Noirs' } : { player: 'vous', other: 'les Blancs' }
-
-  useEffect(() => {
-    if (!waiting || outcome?.kind !== 'right') return
-    const timer = setTimeout(() => setPlayed((p) => [...p, outcome.reply!]), REPLY_MS)
-    return () => clearTimeout(timer)
-  }, [waiting, outcome])
-
-  const onMove = (move: BoardMove) => {
-    const result = judge(step, played.length / 2, played, move)
-    if (exam && (result.kind === 'wrong' || result.finished)) {
-      onAnswer({ answer: [...played, result.move].join(' '), correct: result.kind === 'right', assisted: false, retry: false })
-      return onNext()
-    }
-    setOutcome(result)
-    setPlayed([...played, result.move])
-    if (result.kind === 'wrong') {
-      onAnswer({ answer: result.move, correct: false, assisted: hints > 0, retry: failed.current })
-      failed.current = true
-    } else if (result.finished) {
-      setSolved(true)
-      onAnswer({ answer: [...played, result.move].join(' '), correct: true, assisted: hints > 0, retry: failed.current })
-    }
-  }
-
-  const showSolution = () => {
-    const line = step.moves.flatMap((m) => [m.play, ...(m.reply ? [m.reply] : [])])
-    onAnswer({ answer: 'solution', correct: false, assisted: true, retry: failed.current })
-    failed.current = true
-    setPlayed(line)
-    setOutcome(null)
-    setSolved(true)
-  }
-
-  const back = () => {
-    const before = played.slice(0, -1)
-    setPlayed(before)
-    /* Back to the explanation of the previous reply, if there was one. */
-    const previous = step.moves[before.length / 2 - 1]
-    setOutcome(previous ? { kind: 'right', move: previous.play, reply: previous.reply ?? null, after: previous.after ?? null, finished: false } : null)
-  }
-
-  const story = !exam && !waiting && !solved && outcome?.kind === 'right' ? outcome.after : null
-  const last = played.at(-1)
-  const traces: BoardTrace[] = wrong
-    ? [{ ...toBoardMove(wrong.move), animated: true }, ...(wrong.punishment ? [{ ...wrong.punishment, hollow: true }] : [])]
-    : played.slice(-2).map((uci, i, shown) => ({
-        ...toBoardMove(uci),
-        hollow: (played.length - shown.length + i) % 2 === 1,
-        animated: i === shown.length - 1,
-      }))
-
-  const legend = traces.some((t) => t.hollow) && (
-    <span className="moves" aria-hidden="true">
-      <span><MoveMark />{names.player}</span>
-      <span><MoveMark hollow />{names.other}{wrong ? ', s’ils répondent' : ''}</span>
-    </span>
-  )
-
-  return (
-    <>
-      {/* One place says what to do now: the goal, then what the reply changed. */}
-      <div role="status">
-        {story ? (
-          <p className="brief">{story}</p>
-        ) : (
-          <p className="brief task">
-            {/* The correction needs the room under the board: what the arrows mean goes above it. */}
-            <small>{((wrong || solved) && legend) || <><i className={`disc ${side}`} />Vous avez les {side === 'w' ? 'Blancs' : 'Noirs'}</>}</small>
-            {step.prompt}
-          </p>
-        )}
-      </div>
-      <Board
-        cells={cells}
-        side={side}
-        turn={wrong || solved || waiting ? null : side}
-        targetsFrom={targetsFrom}
-        onMove={onMove}
-        lastMove={last ? toBoardMove(last) : null}
-        checked={checked}
-        traces={traces}
-      />
-      {!wrong && !solved && legend}
-      {wrong ? (
-        <Verdict key={`${played.length}${wrong.move}`} mark="✕" title={step.goal === 'plan' ? 'Pas ce coup-là' : 'Il y a mieux'} action={<Next label="Reprendre le coup" onNext={back} />}>
-          {wrong.feedback}
-        </Verdict>
-      ) : solved ? (
-        <Verdict mark="✓" quiet={!outcome} title={failed.current && !outcome ? 'La solution' : 'Bien vu'} action={<Next label={nextLabel} onNext={onNext} />}>
-          {step.success}
-        </Verdict>
-      ) : !story && (
-        <div role="status" className="hints">
-          {waiting ? (
-            <p>{exam ? 'L’adversaire répond.' : 'Bon coup. L’adversaire répond.'}</p>
-          ) : outcome?.kind === 'right' ? (
-            <p>À vous de jouer.</p>
-          ) : hints === 0 ? (
-            <p className="muted">Touchez une pièce, puis sa case d’arrivée.</p>
-          ) : (
-            step.hints.slice(0, hints).map((h, i) => (
-              <p key={h}>
-                <b>Indice {i + 1}.</b> {h}
-              </p>
-            ))
-          )}
-        </div>
-      )}
-      {!wrong && !solved && !exam && (
-        <div className="row">
-          {played.length === 0 && hints < step.hints.length && (
-            <button type="button" className="secondary" onClick={() => setHints(hints + 1)}>
-              <Icon name="hint" />
-              {hints ? 'Autre indice' : 'Indice'}
-            </button>
-          )}
-          {!waiting && (
-            <button type="button" className="secondary" onClick={showSolution}>
-              <Icon name="show" />
-              Solution
-            </button>
-          )}
-        </div>
-      )}
-    </>
-  )
-}
-
 /** A new type of exercise is added here, in the schema, and nowhere else. */
 const VIEWS: { [T in Step['type']]: ComponentType<StepProps<StepOf<T>>> } = {
   explanation: Explanation,
@@ -848,9 +612,6 @@ const VIEWS: { [T in Step['type']]: ComponentType<StepProps<StepOf<T>>> } = {
   speaking: Speaking,
   sounds: Sounds,
   reading: Reading,
-  'chess-explanation': ChessExplanation,
-  'chess-squares': ChessSquares,
-  'chess-line': ChessLine,
 }
 
 export function StepView(props: StepProps) {

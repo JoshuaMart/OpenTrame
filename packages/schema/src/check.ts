@@ -48,7 +48,7 @@ export function planned(course: Course): Partial<Record<Level, number>> {
 
 const QUESTIONS = /^questions\/[^/]+\.yaml$/
 
-/** Checks everything that does not depend on a subject. */
+/** Everything that can be checked without a person. */
 export function checkCourse(folder: string, files: readonly SourceFile[]): CheckedCourse {
   const issues: Issue[] = []
   const at = (path: string) => `${folder}/${path}`
@@ -60,7 +60,6 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
   const course = parsed.data
   if (course) {
     if (course.id !== folder.split('/').at(-1)) issues.push(parsed.issue(['id'], 'l’identifiant doit être le nom du dossier'))
-    if (course.formerly.includes(course.id)) issues.push(parsed.issue(['formerly'], 'un cours ne peut pas se remplacer lui-même'))
     course.themes.forEach((t, i) => {
       if (course.themes.findIndex((other) => other.id === t.id) !== i) issues.push(parsed.issue(['themes', i, 'id'], 'cet identifiant existe déjà'))
       if (!course.skills.some((s) => s.theme === t.id)) issues.push(parsed.issue(['themes', i], 'aucune notion dans ce thème', 'warning'))
@@ -70,23 +69,11 @@ export function checkCourse(folder: string, files: readonly SourceFile[]): Check
       if (all.findIndex((other) => other.id === g.id) !== i) issues.push(parsed.issue(['groups', i, 'id'], 'cet identifiant existe déjà'))
       if (!course.themes.some((t) => t.group === g.id)) issues.push(parsed.issue(['groups', i], 'aucun thème dans ce groupe'))
     })
-    const stages = course.stages?.map((s) => s.id)
-    stages?.forEach((id, i) => {
-      if (stages.indexOf(id) !== i) issues.push(parsed.issue(['stages', i, 'id'], 'cet identifiant existe déjà'))
-      if (!course.skills.some((s) => s.stage === id)) issues.push(parsed.issue(['stages', i], 'aucune notion dans cette étape'))
-      if (i > 0 && course.stages![i - 1]!.beyond && !course.stages![i]!.beyond) issues.push(parsed.issue(['stages', i], 'une étape avec beyond vient après toutes les autres'))
-    })
     const all = course.skills.flatMap((s) => [...s.lessons, ...s.practice])
     let before = 0
     course.skills.forEach((s, i) => {
       if (course.skills.findIndex((other) => other.id === s.id) !== i) issues.push(parsed.issue(['skills', i, 'id'], 'cet identifiant existe déjà'))
       if (!course.themes.some((t) => t.id === s.theme)) issues.push(parsed.issue(['skills', i, 'theme'], `le thème ${s.theme} n’existe pas`))
-      if (stages) {
-        if (s.level) issues.push(parsed.issue(['skills', i, 'level'], 'un cours avec stages n’a pas de level'))
-        if (!s.stage) issues.push(parsed.issue(['skills', i], 'il manque stage, l’étape de cette notion'))
-        else if (!stages.includes(s.stage)) issues.push(parsed.issue(['skills', i, 'stage'], `l’étape ${s.stage} n’existe pas`))
-        else if (stages.indexOf(s.stage) < stages.indexOf(course.skills[i - 1]?.stage ?? '')) issues.push(parsed.issue(['skills', i, 'stage'], 'une étape précédente revient : ranger les notions par étape'))
-      } else if (s.stage) issues.push(parsed.issue(['skills', i, 'stage'], 'le cours n’a pas de stages'))
       /* An earlier skill only: so there is no loop, and the course can be followed in order. */
       s.requires.forEach((r, j) => {
         const other = course.skills.findIndex((o) => o.id === r)

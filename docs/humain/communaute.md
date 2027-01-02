@@ -1,6 +1,6 @@
 # Communauté et professeurs
 
-**Décidé :** les contributeurs sont mis en avant, en particulier les professeurs qui donnent des cours particuliers. Cette brique vient après l’éditeur.
+**Décidé :** les contributeurs sont mis en avant, en particulier les professeurs qui donnent des cours particuliers. Cette brique viendra plus tard, quand il y aura des contributeurs.
 
 ## Où les contributeurs apparaissent
 
@@ -14,7 +14,7 @@ Un professeur peut indiquer ses cours particuliers, ses tarifs et un lien vers s
 
 **Proposé :**
 
-- La réservation et le paiement se font en dehors d’OpenTrame.
+- La réservation et le paiement se font en dehors de LibreAnglais.
 - Le statut de professeur est vérifié séparément des contributions.
 - Une leçon ne contient pas de publicité.
 
@@ -31,4 +31,4 @@ Un professeur peut indiquer ses cours particuliers, ses tarifs et un lien vers s
 
 ## Devenir relecteur reconnu
 
-**À choisir :** les critères précis. Piste : plusieurs relectures jugées utiles, ou une compétence vérifiée dans la matière.
+**À choisir :** les critères précis. Piste : plusieurs relectures jugées utiles, ou une compétence vérifiée en anglais.

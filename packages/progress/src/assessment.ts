@@ -1,4 +1,4 @@
-import type { Assessment, AssessmentQuestion } from '@opentrame/schema'
+import type { Assessment, AssessmentQuestion } from '@libreanglais/schema'
 import { dayNumber, dayOf, type Attempt } from './attempt.ts'
 import { chaptersOf, chapterSteps } from './chapters.ts'
 import type { CourseContent } from './course.ts'

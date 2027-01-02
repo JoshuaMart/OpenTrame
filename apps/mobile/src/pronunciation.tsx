@@ -1,4 +1,4 @@
-import { Icon, Stage, type Staging } from '@opentrame/ui'
+import { Icon, Stage, type Staging } from '@libreanglais/ui'
 import { useState } from 'react'
 import type { AppState } from './app.ts'
 import { checkKey, CoachProblem } from './coach.ts'

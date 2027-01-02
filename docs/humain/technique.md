@@ -18,12 +18,12 @@ Tout est écrit en TypeScript et rangé dans un seul dépôt.
 
 Capacitor transforme une application web en application iPhone et Android.
 
-- **Un seul code** pour l’application et l’aperçu de l’éditeur : l’auteur voit exactement ce que verra l’apprenant.
+- **Un seul code** pour le téléphone et le navigateur : on essaie chaque écran sur l’ordinateur.
 - **La maquette D est déjà en technologies web.** On en reprend l’aspect sans tout redessiner.
 - **Une version web** devient possible sans repartir de zéro.
 - **Plus de contributeurs possibles**, car ces outils sont très répandus.
 
-Le point faible : l’affichage passe par un navigateur intégré, donc un peu moins fluide qu’une application native. Un [essai](#faire-l-essai) sur un Galaxy S23 Ultra a été concluant. Il faudra le refaire sur un téléphone plus modeste avant de publier.
+Le point faible : l’affichage passe par un navigateur intégré, donc un peu moins fluide qu’une application native. Un [essai](/agents/choix-mobile#resultats-sur-telephone) sur un Galaxy S23 Ultra a été concluant. Il reste à regarder l’application sur un téléphone plus modeste.
 
 ### Les autres pistes
 
@@ -31,7 +31,7 @@ Le point faible : l’affichage passe par un navigateur intégré, donc un peu m
 |---|---|
 | **Wails** | Très bon pour un logiciel de bureau en Go. Le mobile vient de sortir de l’expérimental, le 23 décembre 2026, avec encore des bugs sur Android |
 | **Flutter** | Le plus sûr pour la fluidité, et choisi par Lichess. Mais il faudrait réécrire la maquette et une partie de la logique. C’était la solution de repli |
-| **Expo** | Solide et plus fluide, mais l’aperçu de l’éditeur serait une traduction de l’application, avec des écarts à vérifier |
+| **Expo** | Solide et plus fluide, mais la version dans un navigateur serait une traduction de l’application, avec des écarts à vérifier |
 
 La comparaison complète est dans [Choix mobile](/agents/choix-mobile).
 
@@ -41,15 +41,9 @@ La comparaison complète est dans [Choix mobile](/agents/choix-mobile).
 
 Les [outils Android en ligne de commande](#installer-les-outils-android) suffisent pour un vrai téléphone. Android Studio facilite les simulateurs Android, et Xcode est nécessaire pour l’iPhone. Un simulateur ne remplace pas un vrai téléphone pour juger la fluidité, le toucher et le micro.
 
-## Faire l’essai
+## Installer depuis le code
 
-Une petite application mesure la fluidité de la ligne animée et de l’échiquier. Elle a servi à choisir la technique.
-
-Pour la voir dans un navigateur :
-
-```bash
-pnpm run trial:dev
-```
+Pour essayer l’application sur un téléphone avant qu’une version soit publiée.
 
 ### Installer les outils Android
 
@@ -70,17 +64,8 @@ sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;37.0.0"
 3. Brancher le téléphone, accepter la connexion, puis lancer :
 
 ```bash
-export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools && export PATH="$ANDROID_HOME/platform-tools:$PATH" && pnpm run trial:apk && pnpm run trial:install
+export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools && export PATH="$ANDROID_HOME/platform-tools:$PATH" && pnpm run app:apk && pnpm run app:install
 ```
-
-### Que faire sur le téléphone
-
-1. Désactiver l’économie d’énergie, puis lancer « Ligne animée » et « Échiquier ».
-2. Regarder si la pièce suit bien le doigt. L’impression compte autant que le chiffre.
-3. Activer TalkBack, choisir « TalkBack » dans l’application et recommencer. Terminer aussi un exercice.
-4. Désactiver TalkBack. Avec un gestionnaire de mots de passe actif, choisir cette situation et recommencer.
-5. Ouvrir les deux exercices avec le texte du téléphone au plus grand.
-6. Toucher « Copier les résultats ».
 
 ## Pourquoi sans serveur au début
 

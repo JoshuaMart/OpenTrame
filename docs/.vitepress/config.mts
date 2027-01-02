@@ -18,7 +18,6 @@ const humain = [
       { text: 'Cours', link: '/humain/cours' },
       { text: 'Anglais', link: '/humain/anglais' },
       { text: 'Notions d’anglais', link: '/humain/notions-anglais' },
-      { text: 'Échecs', link: '/humain/echecs' },
       { text: 'Progression et révisions', link: '/humain/progression' },
       { text: 'IA', link: '/humain/ia' },
     ],
@@ -26,7 +25,7 @@ const humain = [
   {
     text: 'Contribuer',
     items: [
-      { text: 'Éditeur et relecture', link: '/humain/editeur' },
+      { text: 'Relecture', link: '/humain/relecture' },
       { text: 'Communauté et professeurs', link: '/humain/communaute' },
     ],
   },
@@ -58,25 +57,22 @@ const agents = [
       { text: 'Conversation', link: '/agents/conversation' },
       { text: 'Modèle de progression', link: '/agents/progression' },
       { text: 'Niveau et lacunes', link: '/agents/niveau-et-lacunes' },
-      { text: 'Échecs', link: '/agents/echecs' },
       { text: 'Design et tracé', link: '/agents/design-trace' },
       { text: 'Recherche UI/UX', link: '/agents/recherche-ui-ux' },
       { text: 'Recherche anglais', link: '/agents/recherche-anglais' },
-      { text: 'Recherche échecs', link: '/agents/recherche-echecs' },
     ],
   },
 ]
 
 export default defineConfig({
   lang: 'fr-FR',
-  title: 'OpenTrame',
-  description: 'Documentation du projet OpenTrame',
+  title: 'LibreAnglais',
+  description: 'Documentation du projet LibreAnglais',
   cleanUrls: true,
   themeConfig: {
     nav: [
       { text: 'Humaine', link: '/humain/', activeMatch: '^/humain/' },
       { text: 'Agents', link: '/agents/', activeMatch: '^/agents/' },
-      { text: 'Maquette', link: '/maquette/d-trace.html', target: '_blank' },
     ],
     sidebar: { '/humain/': humain, '/agents/': agents },
     socialLinks: [{ icon: 'github', link: 'https://github.com/JoshuaMart/OpenTrame' }],

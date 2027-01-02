@@ -2,21 +2,11 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "trial",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "--filter",
-        "@opentrame/trial",
-        "dev"
-      ],
-      "port": 5180
-    },
-    {
       "name": "mobile",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [
         "--filter",
-        "@opentrame/mobile",
+        "@libreanglais/mobile",
         "dev"
       ],
       "port": 5190

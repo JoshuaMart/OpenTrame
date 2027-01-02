@@ -1,6 +1,6 @@
 # Vision
 
-OpenTrame est une application libre et gratuite pour apprendre avec des cours écrits par la communauté. Elle commence par l’anglais et les échecs, et pourra accueillir d’autres matières.
+LibreAnglais est une application libre et gratuite pour apprendre l’anglais, avec des leçons que chacun peut lire et corriger.
 
 ## Le problème
 
@@ -10,7 +10,7 @@ Les applications comme Duolingo font revenir chaque jour, mais on peut y passer 
 
 1. **Progresser d’abord.** L’application montre ce qui est acquis, ce qui est à confirmer et ce qui reste à voir.
 2. **Expliquer les erreurs.** Une mauvaise réponse est suivie d’une explication, pas seulement d’un « faux ».
-3. **Des cours ouverts.** Chacun peut proposer ou corriger un cours, dans le code ou dans un éditeur web.
+3. **Des leçons ouvertes.** Chacun peut les lire, et proposer une correction sur GitHub.
 4. **Gratuit.** Seule l’IA peut coûter quelque chose, et on peut utiliser sa propre clé.
 5. **Utile sans IA.** Les cours, exercices et révisions fonctionnent sans elle.
 6. **Un jeu facultatif.** Ni coffres, ni gemmes, ni série quotidienne à tenir.
@@ -22,11 +22,11 @@ Les applications comme Duolingo font revenir chaque jour, mais on peut y passer 
 | [Application mobile](./application) | Apprendre et suivre sa progression |
 | [Premier lancement](./premier-lancement) | Trouver son point de départ |
 | [Cours](./cours) | Ce que l’on apprend, dans quel ordre |
-| [Anglais](./anglais) et [Échecs](./echecs) | Les deux premières matières |
+| [Anglais](./anglais) | Le contenu du cours, et ce qui lui manque |
 | [Progression et révisions](./progression) | Savoir ce qui est acquis et quand le revoir |
 | [Niveau et lacunes](./niveau) | Connaître son niveau et savoir quoi travailler |
 | [IA](./ia) | Dialogues, explications et adaptation plus fine |
-| [Éditeur et relecture](./editeur) | Écrire un cours et le faire valider |
+| [Relecture](./relecture) | Signaler une erreur, corriger et valider une leçon |
 | [Communauté et professeurs](./communaute) | Mettre en avant ceux qui contribuent |
 | [Design](./design) | L’aspect et les règles d’interface |
 | [Technique](./technique) | Comment tout cela est construit |

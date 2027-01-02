@@ -1,6 +1,6 @@
-# OpenTrame
+# LibreAnglais
 
-Application libre pour apprendre (anglais et échecs d'abord), avec des cours écrits par la communauté.
+Application libre pour apprendre l'anglais, avec des leçons que chacun peut lire et corriger. L'anglais est le seul cours (D56).
 
 Avant toute modification, lire `docs/agents/index.md` (règles, statuts, carte des pages) puis `docs/agents/decisions.md`. Ne pas traiter un choix marqué « Proposé » ou « Ouvert » comme acquis.
 

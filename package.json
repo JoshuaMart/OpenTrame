@@ -1,5 +1,5 @@
 {
-  "name": "opentrame",
+  "name": "libreanglais",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
@@ -7,18 +7,12 @@
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "trial:dev": "pnpm --filter @opentrame/trial dev",
-    "trial:apk": "pnpm --filter @opentrame/trial android:apk",
-    "trial:install": "pnpm --filter @opentrame/trial android:install",
     "courses:check": "node tools/check-courses/src/main.ts",
-    "courses:facts": "node tools/check-courses/src/main.ts --facts",
-    "courses:puzzles": "node tools/check-courses/src/puzzles.ts",
-    "courses:problems": "node tools/check-courses/src/problems.ts",
     "courses:simulate": "node tools/check-courses/src/simulate.ts",
-    "check": "tsc && tsc -p packages/ui && tsc -p apps/mobile && node --test \"packages/**/*.test.ts\" \"tools/**/*.test.ts\" \"apps/*/src/**/*.test.ts\" && pnpm run courses:check && node tools/check-courses/src/problems.ts --check",
-    "app:dev": "pnpm --filter @opentrame/mobile dev",
-    "app:apk": "pnpm --filter @opentrame/mobile android:apk",
-    "app:install": "pnpm --filter @opentrame/mobile android:install"
+    "check": "tsc && tsc -p packages/ui && tsc -p apps/mobile && node --test \"packages/**/*.test.ts\" \"tools/**/*.test.ts\" \"apps/*/src/**/*.test.ts\" && pnpm run courses:check",
+    "app:dev": "pnpm --filter @libreanglais/mobile dev",
+    "app:apk": "pnpm --filter @libreanglais/mobile android:apk",
+    "app:install": "pnpm --filter @libreanglais/mobile android:install"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

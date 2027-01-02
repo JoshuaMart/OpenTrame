@@ -1,6 +1,6 @@
-import { chapterOf, chaptersOf, type Chapter, type CourseContent } from '@opentrame/progress'
-import type { Step, StepOf } from '@opentrame/schema'
-import { lookOf, type Bubble, type Look, type Place, type Staging } from '@opentrame/ui'
+import { chapterOf, chaptersOf, type Chapter, type CourseContent } from '@libreanglais/progress'
+import type { Step, StepOf } from '@libreanglais/schema'
+import { lookOf, type Bubble, type Look, type Place, type Staging } from '@libreanglais/ui'
 import { STORIES } from './stories.ts'
 
 export interface Scene {
@@ -25,15 +25,12 @@ const castOf = (content: CourseContent, name: string, scene = '') => {
 /** A key such as « lesson/step » is a face without a name. */
 const named = (who: string) => (who.includes('/') ? undefined : who)
 
-/** Courses with a story first, in the order of the stories. */
-export const byStory = (a: CourseContent, b: CourseContent) => {
-  const at = ({ course }: CourseContent) => (Object.keys(STORIES).indexOf(course.id) + 1 || Infinity)
-  return at(a) === at(b) ? 0 : at(a) - at(b)
-}
-
 /** What the course is for, in a few words. */
-export const pitchOf = (content: CourseContent): { subject: string; gain: string | null; level: string | null } =>
-  storyOf(content)?.pitch ?? { subject: content.course.title, gain: null, level: null }
+export const pitchOf = (content: CourseContent): { subject: string; gain: string | null } =>
+  storyOf(content)?.pitch ?? { subject: content.course.title, gain: null }
+
+/** What someone who starts at this level can already do, in their own words. */
+export const heldOf = (content: CourseContent, level: string) => storyOf(content)?.levels[level]
 
 const find = (content: CourseContent, lessonId: string, stepId: string) => {
   const step = content.lessons.find((l) => l.id === lessonId)?.steps.find((s) => s.id === stepId)

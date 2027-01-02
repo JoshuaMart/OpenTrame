@@ -1,6 +1,6 @@
-import { canAssess, chapterOf, chaptersOf, checkpointOf, checkpointSession, courseProgress, lessonActivity, type CourseContent } from '@opentrame/progress'
-import { isScored, type Step } from '@opentrame/schema'
-import { Stage } from '@opentrame/ui'
+import { canAssess, chapterOf, chaptersOf, checkpointOf, checkpointSession, courseProgress, lessonActivity, type CourseContent } from '@libreanglais/progress'
+import { isScored, type Step } from '@libreanglais/schema'
+import { Stage } from '@libreanglais/ui'
 import { useState } from 'react'
 import { contentOf, type AppState } from './app.ts'
 import { conversationOf } from './conversation.tsx'
@@ -49,7 +49,7 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
       <Stage small place={episode.place} look={episode.look} bubble={episode.bubble} />
       <div className="page">
       <Back to="">Tout le parcours</Back>
-      <p className="ep">{stageName(content, chapter.level) ?? course.title} · Épisode {episode.number} sur {chaptersOf(content).length}</p>
+      <p className="ep">{stageName(chapter.level) ?? course.title} · Épisode {episode.number} sur {chaptersOf(content).length}</p>
       <Title>{episode.title}</Title>
       {episode.title !== chapter.title && <p className="lead">{chapter.title}</p>}
       <p className="place"><Steps steps={steps} now={next} />{done === steps.length ? 'Toutes les leçons sont faites' : `${plural(done, 'leçon faite', 'leçons faites')} sur ${steps.length}`}</p>
@@ -90,8 +90,8 @@ export function ChapterPage({ route, app }: { route: string; app: AppState }) {
         {review && (
           <li className={`review ${review.state}`}>
             <div className="step">
-              <b>{review.stage ? stageReview(content, chapter.level) : 'Révision de l’épisode'}</b>
-              <small>{review.state === 'done' ? 'Faite' : review.state === 'ready' ? 'À faire' : review.stage ? `Après les leçons ${course.stages ? 'de l’étape' : chapter.level ? 'du niveau' : 'du cours'}` : 'Après les leçons de l’épisode'}</small>
+              <b>{review.stage ? stageReview(chapter.level) : 'Révision de l’épisode'}</b>
+              <small>{review.state === 'done' ? 'Faite' : review.state === 'ready' ? 'À faire' : review.stage ? `Après les leçons ${chapter.level ? 'du niveau' : 'du cours'}` : 'Après les leçons de l’épisode'}</small>
             </div>
             {review.state === 'ready' && (
               <div className="detail"><button type="button" className="primary" onClick={() => app.begin(content, checkpointSession(content, app.attempts, chapter.id))}>Réviser</button></div>

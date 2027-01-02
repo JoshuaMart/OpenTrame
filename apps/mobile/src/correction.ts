@@ -1,5 +1,4 @@
-import { frenchLine, judge, squaresOf, toBoardMove } from '@opentrame/chess'
-import type { Step } from '@opentrame/schema'
+import type { Step } from '@libreanglais/schema'
 
 export interface Correction {
   question: string
@@ -59,21 +58,6 @@ export function correctionOf(step: Step, answer: string): Correction | null {
     const right = asked.options.find((o) => o.correct)!
     const line = step.lines[asked.line - 1]!
     return { question: `${step.context} ${asked.question}`, given, expected: right.text, why: `« ${line.text} » : ${line.translation} ${(asked.options.find((o) => o.text === given) ?? right).feedback}`, foreign: false }
-  }
-  if (step.type === 'chess-squares') {
-    const expected = squaresOf(step).join(' ')
-    return { question: step.prompt, given, expected, why: given === expected ? step.success : step.hint, foreign: false }
-  }
-  if (step.type === 'chess-line') {
-    const played = given?.split(' ') ?? []
-    const last = played.at(-1)
-    const line = step.moves.flatMap((m) => [m.play, ...(m.reply ? [m.reply] : [])])
-    try {
-      const outcome = last ? judge(step, (played.length - 1) / 2, played.slice(0, -1), toBoardMove(last)) : null
-      return { question: step.prompt, given: given && frenchLine(step.fen, played), expected: frenchLine(step.fen, line), why: outcome?.kind === 'wrong' ? outcome.feedback : step.success, foreign: false }
-    } catch {
-      return null
-    }
   }
   return null
 }

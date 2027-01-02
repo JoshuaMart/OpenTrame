@@ -1,12 +1,11 @@
-import { chaptersOf, courseProgress, dueReviews, lessonsOf, activityFor, finishedDialogues, trainable, trainingByType, trainingSession, type Activity, type CourseContent } from '@opentrame/progress'
-import type { Step } from '@opentrame/schema'
-import { Icon, type IconName } from '@opentrame/ui'
+import { chaptersOf, courseProgress, dueReviews, lessonsOf, activityFor, finishedDialogues, trainable, trainingByType, trainingSession, type Activity, type CourseContent } from '@libreanglais/progress'
+import type { Step } from '@libreanglais/schema'
+import { Icon, type IconName } from '@libreanglais/ui'
 import { Fragment } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
 import { CONVERSATIONS } from './conversations.ts'
-import { Welcome } from './onboarding.tsx'
-import { problemsOpen, ProblemsRow } from './problems.tsx'
-import { Back, CourseHeader, exercisesIn, Home, LevelMark, Title } from './screens.tsx'
+import { StartPoint } from './onboarding.tsx'
+import { Back, exercisesIn, Home, LevelMark, Title } from './screens.tsx'
 import { HELD, heldOf, plural } from './words.ts'
 
 /** Types worth training alone. The rest comes back mixed, by subject. */
@@ -32,7 +31,7 @@ const Choice = ({ icon, title, about, onClick }: { icon: IconName; title: string
 /** What the learner wants to work on, apart from the path: what comes back today, a type of exercise, or a subject. */
 export function Training({ app }: { app: AppState }) {
   const content = app.active
-  if (!content) return <Welcome app={app} />
+  if (!content) return <StartPoint app={app} />
   const { course, lessons } = content
   const met = new Set(trainable(content, app.attempts))
   const progress = courseProgress(content, app.attempts)
@@ -45,12 +44,10 @@ export function Training({ app }: { app: AppState }) {
   })
   const scenes = finishedDialogues(content, app.attempts).length
   const closed = [...groups.filter((g) => !g.parts.length).map((g) => g.title), ...(!scenes && lessons.some((l) => l.steps.some((s) => s.type === 'dialogue')) ? ['Conversation'] : []), ...kinds.filter((k) => k.exists && !k.parts.length).map((k) => k.name)]
-  const problems = problemsOpen(content, app)
   const start = (parts: Activity[]) => app.begin(content, parts)
   const main = due.length ? due : mix
   return (
     <main className="page">
-      <CourseHeader content={content} />
       <Title>S’entraîner</Title>
       {main.length > 0 ? (
         <section className="standing">
@@ -69,11 +66,10 @@ export function Training({ app }: { app: AppState }) {
         </>
       )}
 
-      {(problems || scenes > 0 || groups.some((g) => g.parts.length) || kinds.some((k) => k.parts.length) || (due.length > 0 && mix.length > 0)) && (
+      {(scenes > 0 || groups.some((g) => g.parts.length) || kinds.some((k) => k.parts.length) || (due.length > 0 && mix.length > 0)) && (
         <>
           <h2>Par exercice</h2>
           <ul className="rows">
-            {problems && <ProblemsRow content={content} app={app} />}
             {groups.map((g) => g.parts.length > 0 && <Choice key={g.id} icon="edit" title={g.title} about={`${plural(exercisesIn(content, g.parts), 'exercice')} sur ce que vous avez déjà vu`} onClick={() => start(g.parts)} />)}
             {scenes > 0 && <Choice icon="talk" title="Conversation" about={`${plural(scenes, 'scène')} à rejouer${CONVERSATIONS[course.id] ? ', ou une conversation libre' : ' à voix haute'}`} onClick={() => go(`scenes/${course.id}`)} />}
             {kinds.map((k) => k.parts.length > 0 && <Choice key={k.type} icon={k.icon} title={k.name} about={capital(k.count(k.parts.length))} onClick={() => start(k.parts)} />)}

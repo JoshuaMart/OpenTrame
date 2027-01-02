@@ -1,4 +1,4 @@
-import type { Place } from '@opentrame/ui'
+import type { Place } from '@libreanglais/ui'
 
 /**
  * What an AI plays with the learner at the end of an episode, one for each. Written with AI.

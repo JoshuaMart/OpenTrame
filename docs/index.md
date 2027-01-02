@@ -1,9 +1,9 @@
 ---
 layout: home
 hero:
-  name: OpenTrame
-  text: Apprendre pour progresser
-  tagline: Des cours libres, écrits par la communauté et adaptés à chacun.
+  name: LibreAnglais
+  text: Apprendre l’anglais pour progresser
+  tagline: Un cours libre, que chacun peut lire et corriger.
   actions:
     - theme: brand
       text: Documentation humaine
@@ -18,8 +18,4 @@ features:
   - title: Agents
     details: Les règles, formats et pièges à connaître avant d’écrire du code.
     link: /agents/
-  - title: Maquette
-    details: L’aspect visé pour l’application, avec la direction « L’histoire ».
-    link: /maquette/histoire.html
-    target: _blank
 ---

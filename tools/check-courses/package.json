@@ -1,16 +1,11 @@
 {
-  "name": "@opentrame/check-courses",
+  "name": "@libreanglais/check-courses",
   "private": true,
   "license": "AGPL-3.0-only",
   "version": "0.0.1",
   "type": "module",
   "dependencies": {
-    "@opentrame/chess": "workspace:*",
-    "@opentrame/progress": "workspace:*",
-    "@opentrame/schema": "workspace:*",
-    "chess.js": "^1.4.0"
-  },
-  "devDependencies": {
-    "stockfish": "^19.0.2"
+    "@libreanglais/progress": "workspace:*",
+    "@libreanglais/schema": "workspace:*"
   }
 }

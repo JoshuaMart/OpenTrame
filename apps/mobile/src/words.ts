@@ -1,15 +1,11 @@
-import type { SkillState } from '@opentrame/progress'
-import { dayNumber, type Rating, type Reason } from '@opentrame/progress'
-import type { Level } from '@opentrame/schema'
+import type { SkillState } from '@libreanglais/progress'
+import { dayNumber, type Reason } from '@libreanglais/progress'
+import type { Level } from '@libreanglais/schema'
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`
 
 /** Everyday words next to the letters, for those who never met them. */
 export const LEVEL_NAMES: Record<Level, string> = { A1: 'Débutant', A2: 'Élémentaire', B1: 'Intermédiaire', B2: 'Intermédiaire avancé' }
-
-export const SITES: Record<Rating['site'], string> = { 'chess.com': 'Chess.com', lichess: 'Lichess', federation: 'FFE ou FIDE', other: 'Autre site' }
-export const SPEEDS: Record<Rating['speed'], string> = { rapid: 'Rapide', blitz: 'Blitz', bullet: 'Bullet', classical: 'Lente' }
-export const sourceOf = (r: Rating) => `${SITES[r.site]}, ${SPEEDS[r.speed].toLowerCase()}`
 
 const dateOf = (day: string) => new Date(`${day}T12:00:00`)
 export const shortDate = (day: string) => dateOf(day).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })

@@ -1,11 +1,11 @@
-import { assessmentResult, assessmentRuns, finishedRun, isTest, canAssess, courseProgress, dayOf, dueReviews, estimateLevel, hasWords, lastTest, missedWords, stagesOf, type CourseContent } from '@opentrame/progress'
-import type { Step } from '@opentrame/schema'
-import { Icon } from '@opentrame/ui'
+import { assessmentResult, assessmentRuns, finishedRun, isTest, courseProgress, dayOf, dueReviews, estimateLevel, hasWords, lastTest, missedWords, mostQuestions, stagesOf, type CourseContent } from '@libreanglais/progress'
+import type { Step } from '@libreanglais/schema'
+import { Icon } from '@libreanglais/ui'
 import type { AppState } from './app.ts'
 import { Missed } from './doing.tsx'
-import { Welcome } from './onboarding.tsx'
-import { assessmentAim, assessmentName, CourseHeader, CourseLine, stageName, summary, Title } from './screens.tsx'
-import { HELD, heldOf, plural, shortDate, sourceOf, whenIs, type Held } from './words.ts'
+import { StartPoint } from './onboarding.tsx'
+import { assessmentAim, assessmentName, stageName, Title } from './screens.tsx'
+import { HELD, heldOf, plural, shortDate, whenIs, type Held } from './words.ts'
 
 /** What an exercise trains, in the words of a learner. A new type of step needs a line here to be counted. */
 const KINDS: readonly { name: string; types: readonly Step['type'][] }[] = [
@@ -16,8 +16,6 @@ const KINDS: readonly { name: string; types: readonly Step['type'][] }[] = [
   { name: 'À voix haute', types: ['speaking'] },
   { name: 'Conversations', types: ['dialogue'] },
   { name: 'Phrases', types: ['gap-choice'] },
-  { name: 'Règles du jeu', types: ['chess-squares'] },
-  { name: 'Positions', types: ['chess-line'] },
 ]
 /** A word is one thing to know, a dialogue too. */
 const sizeOf = (step: Step) => (step.type === 'words' ? step.words.length : 1)
@@ -35,12 +33,11 @@ function sentence(all: readonly Held[]): string {
 /** What is known, what comes back and when. What to do next, and what was never seen, are on the other screen. */
 export function Progress({ app }: { app: AppState }) {
   const content = app.active
-  if (!content) return <Welcome app={app} />
+  if (!content) return <StartPoint app={app} />
   const { course, lessons } = content
   const progress = courseProgress(content, app.attempts)
-  const s = summary(content, app)
   const reviews = dueReviews(content, app.attempts, app.day)
-  const own = app.attempts.filter((a) => a.courseId === course.id && a.source !== 'problem')
+  const own = app.attempts.filter((a) => a.courseId === course.id)
 
   /* A skill failed at the quick test and never taught gets a lesson, not a review. */
   const met = new Set(own.filter((a) => !isTest(a) || a.correct).map((a) => a.skillId))
@@ -82,7 +79,6 @@ export function Progress({ app }: { app: AppState }) {
 
   return (
     <main className="page">
-      <CourseHeader content={content} />
       <Title>Ce que vous savez</Title>
 
       {met.size === 0 ? (
@@ -92,7 +88,7 @@ export function Progress({ app }: { app: AppState }) {
         </>
       ) : (
         <section className="standing">
-          <h2>{stageName(content, stage.level) ?? course.title}</h2>
+          <h2>{stageName(stage.level) ?? course.title}</h2>
           <div className="held-bar" aria-hidden="true">
             {([[['mastered'], ''], [['confirm', 'again'], 'part'], [['unseen'], 'rest']] as [Held[], string][]).map(([h, name]) => share(h) > 0 && <i key={name} className={name} style={{ flexGrow: share(h) }} />)}
           </div>
@@ -138,23 +134,10 @@ export function Progress({ app }: { app: AppState }) {
         </>
       )}
 
-      <h2>{course.metric === 'rating' ? 'Votre Elo' : 'Votre niveau'}</h2>
+      <h2>Votre niveau</h2>
       <ul className="rows">
         <LevelRow content={content} app={app} />
-        {course.metric === 'rating' && (
-          <li>
-            <a href={`#rating/${course.id}`}>
-              <span>
-                <b>{s.rating ? s.title : 'Mon Elo'}</b>
-                <small>{s.rating ? `${s.reached ? 'Objectif atteint' : `Objectif : ${course.goal}`}. ${sourceOf(s.rating)}, ${shortDate(dayOf(s.rating.at))}` : `Objectif du cours : ${course.goal}`}</small>
-              </span>
-              <Icon name={s.rating ? 'next' : 'edit'} />
-            </a>
-          </li>
-        )}
       </ul>
-      {/* The line has a real measure only with an Elo. */}
-      {s.rating && <CourseLine content={content} app={app} />}
     </main>
   )
 }
@@ -164,9 +147,8 @@ const VERDICTS = { ready: 'Réussie', close: 'Presque', later: 'Pas encore' }
 /** The level found by the last quick test, with a way back to its answers. */
 function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
   const { course } = content
-  const test = lastTest(app.attempts, course.id)
+  const test = lastTest(content, app.attempts)
   const { estimate } = estimateLevel(content, test)
-  const possible = course.skills.some((k) => canAssess(content, k.id))
   return (
     <>
       {content.assessments?.map((bank) => {
@@ -176,7 +158,7 @@ function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
           <li key={bank.level}>
             <a href={`#level/${course.id}/${bank.level}`}>
               <span>
-                <b>{assessmentName(content, bank.level)}</b>
+                <b>{assessmentName(bank.level)}</b>
                 <small>{result ? `${VERDICTS[result.verdict]}, ${result.right} sur ${result.asked}, ${shortDate(dayOf(run.answers.at(-1)!.at))}` : `${bank.parts.reduce((n, p) => n + p.ask, 0)} questions, pour savoir ${assessmentAim(content, bank.level)}`}</small>
               </span>
               <Icon name="next" />
@@ -195,10 +177,10 @@ function LevelRow({ content, app }: { content: CourseContent; app: AppState }) {
           </a>
         </li>
       )}
-      {possible && (
+      {mostQuestions(content) > 0 && (
         <li>
           <a href={`#test/${course.id}`}>
-            <span><b>{test.length ? 'Refaire le test rapide' : 'Test rapide'}</b><small>Dix questions au plus pour vous situer</small></span>
+            <span><b>{test.length ? 'Refaire le test rapide' : 'Test rapide'}</b><small>{mostQuestions(content)} questions au plus pour vous situer</small></span>
             <Icon name="next" />
           </a>
         </li>

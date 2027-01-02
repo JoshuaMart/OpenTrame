@@ -1,9 +1,9 @@
 import {
   assessmentResult, assessmentRuns, canRetry, chapterOf, chapterSteps, drawAssessment, finishedRun, openRun, questionsLeft, stageAfter, weakChapters,
   type AssessmentRun, type CourseContent,
-} from '@opentrame/progress'
-import type { Assessment as Bank } from '@opentrame/schema'
-import { Icon, SKIPPED, SpeechContext, Stage, StepView, type Answer } from '@opentrame/ui'
+} from '@libreanglais/progress'
+import type { Assessment as Bank } from '@libreanglais/schema'
+import { Icon, SKIPPED, SpeechContext, Stage, StepView, type Answer } from '@libreanglais/ui'
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
 import { UNKNOWN } from './correction.ts'
@@ -26,12 +26,14 @@ export function Assessment({ route, app }: { route: string; app: AppState }) {
   usePlace(content ? introOf(content).place : null)
   if (!content || !bank) return <Home app={app} />
   const { course } = content
+  /* Someone who has not started yet came from the choice of a level. */
+  const back = app.active ? '' : 'where'
 
   const runs = assessmentRuns(app.attempts, courseId, bank.level)
   const open = openRun(bank, runs, app.day)
   const finished = finishedRun(bank, runs)
   const total = bank.parts.reduce((n, p) => n + p.ask, 0)
-  const name = assessmentName(content, bank.level)
+  const name = assessmentName(bank.level)
 
   const left = drawn ? questionsLeft(bank, { level: bank.level, questions: drawn, answers: [] }) : open ? questionsLeft(bank, open) : []
   const question = doing ? left[0] : undefined
@@ -55,7 +57,7 @@ export function Assessment({ route, app }: { route: string; app: AppState }) {
     return (
       <main className="page doing">
         <div className="bar">
-          <button type="button" className="back" onClick={() => { setDoing(false); setDrawn(null); go('') }}><Icon name="close" />Arrêter</button>
+          <button type="button" className="back" onClick={() => { setDoing(false); setDrawn(null); go(back) }}><Icon name="close" />Arrêter</button>
           <span>Question {at + 1} sur {size}</span>
         </div>
         <progress className="session" max={size} value={at} aria-hidden="true" />
@@ -90,7 +92,7 @@ export function Assessment({ route, app }: { route: string; app: AppState }) {
     <main>
       <Stage small place={intro.place} look={intro.look} bubble={null} />
       <div className="page">
-        <Back to="" />
+        <Back to={back} />
         <Title>{name}</Title>
         <p>{total} questions nouvelles, environ vingt minutes. À la fin, vous saurez {assessmentAim(content, bank.level)}.</p>
         <p>Il faut {bank.pass} bonnes réponses, avec au moins{'\u00a0'}:</p>
@@ -124,18 +126,20 @@ function Report({ content, app, bank, run, onRetry }: { content: CourseContent; 
   const short = parts.filter((p) => p.asked > 0 && !p.held)
   const goOn = () => {
     if (!ahead) return go('')
-    const choices = { start: app.profile.starts[course.id], focus: app.profile.focus[course.id], chapter: ahead.id }
-    app.follow(course.id, { chapter: ahead.id })
+    /* The path goes on from there. Without a start, it would come back to the first episode after this one. */
+    const start = ahead.skills[0]!
+    const choices = { start, focus: app.profile.focus[course.id], chapter: ahead.id }
+    app.follow(course.id, { start, chapter: ahead.id })
     app.begin(content, app.next(content, choices))
   }
-  const next = ahead && `${begun ? 'Continuer' : 'Commencer'} ${stageIn(content, after!.level!)}`
+  const next = ahead && `${begun ? 'Continuer' : 'Commencer'} ${stageIn(after!.level!)}`
   const ready = verdict === 'ready'
   return (
     <main>
       <Stage place={intro.place} look={intro.look} mood={verdict === 'later' ? 'smile' : 'grin'} bubble={cheerOf(content, 'cheers', ready ? 1 : Math.min(right / Math.max(asked, 1), 0.6))} />
       <div className="page">
-        <p className="ep">{assessmentName(content, bank.level)}</p>
-        <Title>{ready ? (after ? `Vous pouvez commencer ${stageIn(content, after.level!)}` : 'C’est réussi') : TITLES[verdict]}</Title>
+        <p className="ep">{assessmentName(bank.level)}</p>
+        <Title>{ready ? (after ? `Vous pouvez commencer ${stageIn(after.level!)}` : 'C’est réussi') : TITLES[verdict]}</Title>
         <p className="lead">{plural(right, 'bonne réponse', 'bonnes réponses')} sur {asked}. Il en fallait {pass}.</p>
         <ol className="levels">
           {parts.filter((p) => p.asked > 0).map((p) => (
@@ -172,7 +176,7 @@ function Report({ content, app, bank, run, onRetry }: { content: CourseContent; 
           </>
         )}
         {canRetry(run, app.day) ? <button type="button" className="secondary" onClick={onRetry}>Faire un nouvel essai</button> : <p className="muted">Nouvel essai possible dès demain, avec d’autres questions.</p>}
-        <a className="link" href="#">Revenir au parcours</a>
+        <a className="link" href={app.active ? '#' : '#where'}>{app.active ? 'Revenir au parcours' : 'Choisir un niveau'}</a>
         <p className="muted">C’est un repère, pas un diplôme.{course.targetLanguage && ' Parler n’est pas évalué.'}{!bank.reviewers.length && ' Aucun professeur n’a encore relu ces questions.'}</p>
         <h2>Vos réponses</h2>
         <p className="muted">Les erreurs d’abord. Ce que vous avez manqué reviendra en révision.</p>
