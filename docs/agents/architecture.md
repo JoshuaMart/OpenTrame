@@ -68,9 +68,9 @@ L’application n’appelle que deux services : OpenAI, avec la clé de l’util
 
 Deux fonctions : [la correction de la prononciation](./choix-mobile#la-correction-de-la-prononciation) et [la conversation](./choix-mobile#la-conversation), à l’essai.
 
-- Avec la clé de l’utilisateur, l’appel part de l’appareil vers le fournisseur. La clé ne passe pas par un serveur OpenTrame.
+- Avec la clé de l’utilisateur, l’appel part de l’appareil vers le fournisseur. La clé ne passe pas par un serveur de LibreAnglais.
 - **La clé ne va ni dans la base, ni dans la sauvegarde, ni dans les journaux.** `secret.ts` la confie à `SecretPlugin.java`, qui la chiffre avec Android Keystore. La remise à zéro l’efface aussi.
-- L’abonnement demande un serveur qui garde la clé d’OpenTrame et limite l’usage.
+- L’abonnement demande un serveur qui garde la clé de LibreAnglais et limite l’usage.
 - Une sortie d’IA est validée par le même schéma que les cours avant affichage.
 
 ## Pourquoi pas Wails

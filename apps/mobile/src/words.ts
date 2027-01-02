@@ -1,6 +1,6 @@
-import type { SkillState } from '@opentrame/progress'
-import { dayNumber, type Reason } from '@opentrame/progress'
-import type { Level } from '@opentrame/schema'
+import type { SkillState } from '@libreanglais/progress'
+import { dayNumber, type Reason } from '@libreanglais/progress'
+import type { Level } from '@libreanglais/schema'
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`
 

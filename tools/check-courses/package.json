@@ -1,11 +1,11 @@
 {
-  "name": "@opentrame/check-courses",
+  "name": "@libreanglais/check-courses",
   "private": true,
   "license": "AGPL-3.0-only",
   "version": "0.0.1",
   "type": "module",
   "dependencies": {
-    "@opentrame/progress": "workspace:*",
-    "@opentrame/schema": "workspace:*"
+    "@libreanglais/progress": "workspace:*",
+    "@libreanglais/schema": "workspace:*"
   }
 }

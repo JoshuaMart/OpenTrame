@@ -1,4 +1,4 @@
-import type { Look, Place } from '@opentrame/ui'
+import type { Look, Place } from '@libreanglais/ui'
 
 /**
  * The story told around a course. It only adds to the lessons: places, faces, and what people answer to a mistake.

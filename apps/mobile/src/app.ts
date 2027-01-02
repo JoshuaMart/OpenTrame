@@ -1,7 +1,7 @@
 import {
   dayOf, isTest, localIso, mergeBackup, nextSession, readBackup, writeBackup,
   type Activity, type Attempt, type Choices, type CourseContent, type Profile,
-} from '@opentrame/progress'
+} from '@libreanglais/progress'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import courses from 'virtual:courses'
 import { secret } from './secret.ts'

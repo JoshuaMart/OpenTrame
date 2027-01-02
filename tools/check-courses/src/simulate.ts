@@ -1,5 +1,5 @@
-import { courseProgress, dayFromNumber, dayNumber, isRepeated, nextSession, type Attempt, type CourseContent } from '@opentrame/progress'
-import { checkCourse, isExercise, published, type Step } from '@opentrame/schema'
+import { courseProgress, dayFromNumber, dayNumber, isRepeated, nextSession, type Attempt, type CourseContent } from '@libreanglais/progress'
+import { checkCourse, isExercise, published, type Step } from '@libreanglais/schema'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { readCourse } from './read.ts'

@@ -1,5 +1,5 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
-import type { Speech } from '@opentrame/ui'
+import type { Speech } from '@libreanglais/ui'
 import { useEffect, useMemo, useState } from 'react'
 import { usable, voiceFor, type Voice } from './voices.ts'
 

@@ -1,4 +1,4 @@
-import type { Mic, Take } from '@opentrame/ui'
+import type { Mic, Take } from '@libreanglais/ui'
 import { barsOf, isOver, levelsOf, LONGEST_MS, sentenceIn, wavOf, withoutRumble } from './takes.ts'
 
 const RATE = 48_000

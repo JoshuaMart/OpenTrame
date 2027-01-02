@@ -1,6 +1,6 @@
 {
   "appId": "dev.opentrame.trial",
-  "appName": "OpenTrame essai",
+  "appName": "LibreAnglais essai",
   "webDir": "dist",
   "plugins": {
     "SystemBars": {

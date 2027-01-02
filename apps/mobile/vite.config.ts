@@ -1,4 +1,4 @@
-import { checkCourse, planned, published } from '@opentrame/schema'
+import { checkCourse, planned, published } from '@libreanglais/schema'
 import react from '@vitejs/plugin-react'
 import { appendFileSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'

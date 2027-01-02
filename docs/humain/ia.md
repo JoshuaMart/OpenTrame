@@ -59,6 +59,6 @@ Une partie de cette mémoire vient simplement des réponses données. Elle fonct
 | Façon | Coût | Quand |
 |---|---|---|
 | **Sa propre clé** | Payé directement au fournisseur d’IA | En premier |
-| **Abonnement** | Payé à OpenTrame | Quand l’application aura des utilisateurs |
+| **Abonnement** | Payé à LibreAnglais | Quand l’application aura des utilisateurs |
 
 La clé reste sur le téléphone, chiffrée, et n’entre pas dans les sauvegardes. Avant d’activer l’IA, l’application dit quelles données seront envoyées au fournisseur.

@@ -1,4 +1,4 @@
-import type { Course, Lesson } from '@opentrame/schema'
+import type { Course, Lesson } from '@libreanglais/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {

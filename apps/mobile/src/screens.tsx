@@ -1,9 +1,9 @@
 import {
   assessmentDue, assessmentRuns, chapterOf, chaptersOf, chapterSteps, checkpointOf, checkpointSession, finishedRun, openRun, stageAfter, stagesOf,
   type Activity, type Chapter, type ChapterStep, type CourseContent,
-} from '@opentrame/progress'
-import { isExercise } from '@opentrame/schema'
-import { Icon, Portrait, Stage, tintOf, type IconName, type Place } from '@opentrame/ui'
+} from '@libreanglais/progress'
+import { isExercise } from '@libreanglais/schema'
+import { Icon, Portrait, Stage, tintOf, type IconName, type Place } from '@libreanglais/ui'
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { type AppState } from './app.ts'
 import { StartPoint } from './onboarding.tsx'

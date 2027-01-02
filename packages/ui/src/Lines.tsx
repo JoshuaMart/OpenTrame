@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { tenseTrace, type Tense } from '@opentrame/trace'
+import { tenseTrace, type Tense } from '@libreanglais/trace'
 
 /** One line for a course: the lengths follow the number of skills. */
 export function MiniLine({ mastered, fragile, total }: { mastered: number; fragile: number; total: number }) {

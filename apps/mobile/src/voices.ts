@@ -1,4 +1,4 @@
-import type { Timbre } from '@opentrame/ui'
+import type { Timbre } from '@libreanglais/ui'
 
 export interface Voice {
   name: string

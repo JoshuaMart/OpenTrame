@@ -1,4 +1,4 @@
-import { isAssessable } from '@opentrame/schema'
+import { isAssessable } from '@libreanglais/schema'
 import type { CourseContent } from './course.ts'
 
 /** Two right answers to two different exercises: the skill is passed. One mistake: it is not. */

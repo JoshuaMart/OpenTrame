@@ -14,7 +14,7 @@ Un professeur peut indiquer ses cours particuliers, ses tarifs et un lien vers s
 
 **Proposé :**
 
-- La réservation et le paiement se font en dehors d’OpenTrame.
+- La réservation et le paiement se font en dehors de LibreAnglais.
 - Le statut de professeur est vérifié séparément des contributions.
 - Une leçon ne contient pas de publicité.
 

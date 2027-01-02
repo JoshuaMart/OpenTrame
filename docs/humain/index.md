@@ -1,6 +1,6 @@
 # Vision
 
-OpenTrame est une application libre et gratuite pour apprendre l’anglais, avec des leçons que chacun peut lire et corriger.
+LibreAnglais est une application libre et gratuite pour apprendre l’anglais, avec des leçons que chacun peut lire et corriger.
 
 ## Le problème
 

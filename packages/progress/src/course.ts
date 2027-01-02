@@ -1,4 +1,4 @@
-import { isExercise, isScored, neededSteps, type Assessment, type Course, type Lesson, type Level, type StepOf } from '@opentrame/schema'
+import { isExercise, isScored, neededSteps, type Assessment, type Course, type Lesson, type Level, type StepOf } from '@libreanglais/schema'
 import { dayNumber, groupBy, isTest, type Attempt } from './attempt.ts'
 import { chapterOf, chaptersOf, type Chapter } from './chapters.ts'
 import { perAnswers, perContent } from './memo.ts'

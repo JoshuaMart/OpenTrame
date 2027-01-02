@@ -6,7 +6,7 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [
         "--filter",
-        "@opentrame/trial",
+        "@libreanglais/trial",
         "dev"
       ],
       "port": 5180
@@ -16,7 +16,7 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [
         "--filter",
-        "@opentrame/mobile",
+        "@libreanglais/mobile",
         "dev"
       ],
       "port": 5190

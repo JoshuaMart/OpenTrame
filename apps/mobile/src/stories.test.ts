@@ -1,5 +1,5 @@
-import { chaptersOf, nextQuestion, type PlacementAnswer } from '@opentrame/progress'
-import { checkCourse, isAssessable, isScored, published } from '@opentrame/schema'
+import { chaptersOf, nextQuestion, type PlacementAnswer } from '@libreanglais/progress'
+import { checkCourse, isAssessable, isScored, published } from '@libreanglais/schema'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'

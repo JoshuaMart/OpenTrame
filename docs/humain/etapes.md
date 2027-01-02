@@ -25,5 +25,5 @@
 **Déjà choisi :** AGPL-3.0 pour le code (une version modifiée proposée en ligne reste libre), CC BY-SA 4.0 pour les cours (réutilisables si l’auteur est cité et le partage conservé).
 
 ::: warning Avant de réserver un nom de domaine
-Vérifier qu’« OpenTrame » n’est pas une marque déposée, sur le site de l’INPI. Cette recherche n’a pas encore été faite.
+Vérifier que « LibreAnglais » n’est pas une marque déposée, sur le site de l’INPI. Cette recherche n’a pas encore été faite.
 :::

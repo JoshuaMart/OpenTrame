@@ -1,4 +1,4 @@
-import { checkCourse, type SourceFile } from '@opentrame/schema'
+import { checkCourse, type SourceFile } from '@libreanglais/schema'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { test } from 'node:test'

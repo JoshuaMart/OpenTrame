@@ -1,7 +1,7 @@
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem'
 import { Capacitor } from '@capacitor/core'
 import { Share } from '@capacitor/share'
-import { Icon } from '@opentrame/ui'
+import { Icon } from '@libreanglais/ui'
 import { useState } from 'react'
 import { type AppState } from './app.ts'
 import { Back, Title } from './screens.tsx'
@@ -38,7 +38,7 @@ export function Backup({ app }: { app: AppState }) {
         disabled={!count}
         onClick={async () => {
           try {
-            await send(`opentrame-${app.day}.json`, app.backup())
+            await send(`libreanglais-${app.day}.json`, app.backup())
           } catch (e) {
             /* Closing the share sheet also ends here: it is not a failure. */
             if (!/cancel/i.test(String(e))) setMessage('La copie n’a pas pu être créée.')
@@ -62,7 +62,7 @@ export function Backup({ app }: { app: AppState }) {
               const added = await app.restore(await file.text())
               setMessage(
                 added === null
-                  ? 'Ce fichier n’est pas une sauvegarde d’OpenTrame. Rien n’a changé.'
+                  ? 'Ce fichier n’est pas une sauvegarde de LibreAnglais. Rien n’a changé.'
                   : added
                     ? `${plural(added, 'réponse ajoutée', 'réponses ajoutées')}.`
                     : 'Toutes les réponses de ce fichier étaient déjà là.',

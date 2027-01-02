@@ -16,7 +16,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D8 | 2026-12-25 | Gamification facultative | Le but est de progresser |
 | D9 | 2026-12-25 | **Remplacé par D56.** Accueil valable pour un ou plusieurs cours | Tout le monde ne suit pas les deux matières |
 | D10 | 2026-12-25 | Design : maquette D, « Tracé ». **Ambiance remplacée par D26** | Préférée à A, B et C |
-| D11 | 2026-12-25 | Nom : OpenTrame | Évoque la trame d’un cours |
+| D11 | 2026-12-25 | **Remplacé par D57.** Nom : OpenTrame | Évoque la trame d’un cours |
 | D12 | 2026-12-25 | Documentation VitePress dans `docs/`, sections humaine et agents | Éviter les écarts entre sessions |
 | D13 | 2026-12-25 | Nouveau projet plutôt que contribution à Adaptive Learner ou LibreLingo | Interfaces jugées rédhibitoires |
 | D14 | 2026-12-25 | Essais sur un Android réel, simulateurs pour Android et iPhone | Matériel du mainteneur. Répond à O3 |
@@ -62,6 +62,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D54 | 2027-01-01 | Anglais, niveau B1 : neuf épisodes (20 à 28), dans l’ordre du cours. La première série de mots avant la deuxième. Ajouter la règle *both, either, neither*. Commencer par les épisodes 20 à 22 | « Tout valider, écris les épisodes 20 à 22 », sur la proposition P100 |
 | D55 | 2027-01-01 | Anglais : environ 400 mots B1 de plus, pour couvrir 70 % de la liste B1 Preliminary, et une évaluation du niveau B1 même si B2 n’a aucune leçon | « Il faudrait faire ça », puis « Et ça aussi, même si pour l’instant on a rien pour B2 encore ». Remplace le dernier point de P100. Détail en P105 et P106 |
 | D56 | 2027-01-02 | L’anglais est le seul cours. Les cours d’échecs et tout ce qui leur est associé sont retirés : leçons, problèmes, échiquier, Elo, moteur, choix du cours au premier lancement | Demande du mainteneur : « se concentrer uniquement sur les cours d’anglais ». Remplace D3, D9, D21, D33 et D34. Le code, les leçons et les pages retirés sont dans le commit `5c15b25`. Détail en P107 et P108 |
+| D57 | 2027-01-02 | Changer le nom du projet pour un seul mot, plus clair, qui convienne aussi au dépôt | Demande du mainteneur. Remplace D11. Le mot est proposé en P109 |
 
 ## Proposé
 
@@ -175,6 +176,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P106 | **Détail de D55.** L’évaluation B1 est écrite : 111 questions dans `questions/b1.yaml`, avec les seuils, le calcul et l’écran de P96. Une question par leçon de règle (46), 41 sur des mots, 12 à écouter et 12 à lire. `assessmentDue` la propose aussi quand aucun niveau ne suit, et les textes changent : « si vous avez retenu l’essentiel de ce niveau », puis « La suite du cours n’est pas encore écrite ». Relues par une IA, environ 30 remarques suivies, surtout des questions qui donnaient la réponse d’une autre ; par aucune personne | Annoncer « prêt pour B2 » : rien ne permet de le dire, et aucune leçon ne suit |
 | P107 | **Détail de D56.** Plus d’écran pour choisir un cours : la présentation passe de cinq à quatre écrans et mène à « Par où commencer ? », où l’on peut aussi reprendre une sauvegarde. « Changer » et le nom du cours quittent l’accueil. Le format perd `metric`, `stages`, `beyond`, `formerly` et les étapes d’échecs, mais garde un dossier par cours. | Garder un choix avec une seule bannière : une question sans réponse possible. Garder le code des étapes et de l’Elo « au cas où » : il est dans l’historique |
 | P108 | **Détail de D56.** Les réponses aux échecs déjà données restent sur le téléphone et dans les sauvegardes, sans être affichées ni comptées. Une ancienne sauvegarde se lit toujours. Les Elo saisis ne sont plus repris d’un fichier. Celui qui ne faisait que des échecs arrive sur « Par où commencer ? ». Voir [sauvegarde](./progression#sauvegarde) | Les effacer à la mise à jour : impossible à annuler, pour quelques kilo-octets |
+| P109 | **Détail de D57.** Nom : LibreAnglais (`libreanglais` dans le code). Il dit ce que l’on apprend et que c’est libre, et se lit en français. Une recherche sur le web n’a trouvé aucune application de ce nom ; l’INPI reste à vérifier (O7). L’identifiant Android, la base, le format des sauvegardes, la clé de signature et l’adresse du dépôt gardent `opentrame`, voir [publier](./publier#ce-qui-garde-l-ancien-nom) | OpenAnglais : trop proche d’« Open English », une marque connue. Tout renommer : l’application installée ne se mettrait plus à jour, et sa progression resterait dans l’ancienne |
 
 P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du mainteneur (« Prends les décisions ») ou pour réaliser D26, D31 à D34. P36 répondait à sa demande de mieux intégrer les cours d’échecs au thème, retirés depuis (D56). Ils restent « Proposé » jusqu’à son essai sur téléphone.
 
@@ -188,7 +190,7 @@ P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du
 | O4 | Source de l’Elo affiché. **Répondu par D21** | | |
 | O5 | Critères du relecteur reconnu | Aucune | Éditeur |
 | O6 | Aide visuelle pour la prononciation et les situations | Aucune | Leçons concernées |
-| O7 | Marque « OpenTrame » à l’INPI | À vérifier par le mainteneur | Nom de domaine, publication |
+| O7 | Marque « LibreAnglais » à l’INPI | À vérifier par le mainteneur | Nom de domaine, publication |
 | O8 | Identifiant de l’application (`dev.opentrame.app` pour l’instant) | Nom de domaine du projet, inversé. **Impossible à changer après publication** | Publication sur les boutiques |
 | O9 | Autorisation ajoutée à l’AGPL pour les boutiques d’applications | À étudier | **Première contribution extérieure :** il faudrait ensuite l’accord de chaque auteur |
 

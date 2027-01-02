@@ -1,4 +1,4 @@
-import type { SourceFile } from '@opentrame/schema'
+import type { SourceFile } from '@libreanglais/schema'
 import { readdir, readFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 

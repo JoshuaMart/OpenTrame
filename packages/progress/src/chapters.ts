@@ -1,4 +1,4 @@
-import { LEVELS, neededSteps, type Level } from '@opentrame/schema'
+import { LEVELS, neededSteps, type Level } from '@libreanglais/schema'
 import type { Attempt } from './attempt.ts'
 import { courseProgress, isPassed, key, lessonsOf, taught, type CourseContent } from './course.ts'
 import { perContent } from './memo.ts'

@@ -1,4 +1,4 @@
-import { neededSteps, type Step } from '@opentrame/schema'
+import { neededSteps, type Step } from '@libreanglais/schema'
 import { chaptersOf, type Chapter } from './chapters.ts'
 import { attemptsOf, courseProgress, isPassed, key, lessonsOf, review, taught, teaching, type Activity, type CourseContent } from './course.ts'
 import { isTest, type Attempt } from './attempt.ts'

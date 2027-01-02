@@ -1,4 +1,4 @@
-import { checkCourse, isExercise } from '@opentrame/schema'
+import { checkCourse, isExercise } from '@libreanglais/schema'
 import { readdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { readCourse } from './read.ts'

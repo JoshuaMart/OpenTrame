@@ -66,8 +66,8 @@ const agents = [
 
 export default defineConfig({
   lang: 'fr-FR',
-  title: 'OpenTrame',
-  description: 'Documentation du projet OpenTrame',
+  title: 'LibreAnglais',
+  description: 'Documentation du projet LibreAnglais',
   cleanUrls: true,
   themeConfig: {
     nav: [

@@ -41,13 +41,13 @@ importers:
       '@fontsource-variable/newsreader':
         specifier: 5.3.1
         version: 5.3.1
-      '@opentrame/progress':
+      '@libreanglais/progress':
         specifier: workspace:*
         version: link:../../packages/progress
-      '@opentrame/schema':
+      '@libreanglais/schema':
         specifier: workspace:*
         version: link:../../packages/schema
-      '@opentrame/ui':
+      '@libreanglais/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -124,7 +124,7 @@ importers:
 
   packages/progress:
     dependencies:
-      '@opentrame/schema':
+      '@libreanglais/schema':
         specifier: workspace:*
         version: link:../schema
       ts-fsrs:
@@ -147,10 +147,10 @@ importers:
 
   packages/ui:
     dependencies:
-      '@opentrame/schema':
+      '@libreanglais/schema':
         specifier: workspace:*
         version: link:../schema
-      '@opentrame/trace':
+      '@libreanglais/trace':
         specifier: workspace:*
         version: link:../trace
       react:
@@ -163,10 +163,10 @@ importers:
 
   tools/check-courses:
     dependencies:
-      '@opentrame/progress':
+      '@libreanglais/progress':
         specifier: workspace:*
         version: link:../../packages/progress
-      '@opentrame/schema':
+      '@libreanglais/schema':
         specifier: workspace:*
         version: link:../../packages/schema
 

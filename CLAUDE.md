@@ -1,4 +1,4 @@
-# OpenTrame
+# LibreAnglais
 
 Application libre pour apprendre l'anglais, avec des leçons que chacun peut lire et corriger. L'anglais est le seul cours (D56).
 

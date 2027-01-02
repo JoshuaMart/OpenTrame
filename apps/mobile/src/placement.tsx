@@ -1,5 +1,5 @@
-import { chapterOf, hasWords, MAX_QUESTIONS, nextQuestion, PASS, placementResult, type PlacementAnswer } from '@opentrame/progress'
-import { Icon, Stage, StepView } from '@opentrame/ui'
+import { chapterOf, hasWords, MAX_QUESTIONS, nextQuestion, PASS, placementResult, type PlacementAnswer } from '@libreanglais/progress'
+import { Icon, Stage, StepView } from '@libreanglais/ui'
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
 import { Result } from './result.tsx'

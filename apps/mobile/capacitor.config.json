@@ -1,6 +1,6 @@
 {
   "appId": "dev.opentrame.app",
-  "appName": "OpenTrame",
+  "appName": "LibreAnglais",
   "webDir": "dist",
   "backgroundColor": "#212545",
   "plugins": {

@@ -1,5 +1,5 @@
 declare module 'virtual:courses' {
-  import type { CourseContent } from '@opentrame/progress'
+  import type { CourseContent } from '@libreanglais/progress'
   const courses: CourseContent[]
   export default courses
 }

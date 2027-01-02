@@ -1,4 +1,4 @@
-import { Icon, type IconName } from '@opentrame/ui'
+import { Icon, type IconName } from '@libreanglais/ui'
 import { useRef, useState, type ReactNode } from 'react'
 import { go, type AppState } from './app.ts'
 import { Title } from './screens.tsx'

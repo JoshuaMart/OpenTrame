@@ -1,5 +1,5 @@
-import { canAssess, chaptersOf, chapterSteps, type Chapter } from '@opentrame/progress'
-import { Icon, Portrait, Stage, STATE_NAMES, StateMark, type Place } from '@opentrame/ui'
+import { canAssess, chaptersOf, chapterSteps, type Chapter } from '@libreanglais/progress'
+import { Icon, Portrait, Stage, STATE_NAMES, StateMark, type Place } from '@libreanglais/ui'
 import { useRef, type ReactNode } from 'react'
 import { COURSE, go, type AppState } from './app.ts'
 import { stageName, Title, usePlace } from './screens.tsx'
@@ -86,7 +86,7 @@ function known(): Slide {
 const SLIDES: Slide[] = [
   {
     title: `Apprenez ${pitchOf(COURSE).subject}`,
-    text: 'OpenTrame est une application gratuite, avec des leçons courtes à faire quand vous voulez. Il n’y a ni compte à créer, ni publicité.',
+    text: 'LibreAnglais est une application gratuite, avec des leçons courtes à faire quand vous voulez. Il n’y a ni compte à créer, ni publicité.',
     place: intro.place,
     picture: <Stage place={intro.place} look={intro.look} mood="grin" bubble={intro.bubble} />,
   },

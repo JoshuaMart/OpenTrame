@@ -1,4 +1,4 @@
-import type { Coach, Heard } from '@opentrame/ui'
+import type { Coach, Heard } from '@libreanglais/ui'
 
 /** Pronunciation, listened to by OpenAI with the learner's own key. How it was measured: docs/agents/audit-cours.md. */
 const ENDPOINT = 'https://api.openai.com/v1/responses'

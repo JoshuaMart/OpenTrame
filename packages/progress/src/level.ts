@@ -1,4 +1,4 @@
-import type { Level } from '@opentrame/schema'
+import type { Level } from '@libreanglais/schema'
 import { dayOf, type Attempt } from './attempt.ts'
 import type { CourseContent } from './course.ts'
 import { MAX_QUESTIONS } from './placement.ts'

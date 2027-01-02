@@ -1,4 +1,4 @@
-import type { Course, Lesson, Level } from '@opentrame/schema'
+import type { Course, Lesson, Level } from '@libreanglais/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { chaptersOf, checkpointOf, checkpointSession, dueReviews, lessonActivity, nextSession, stagesOf, type Attempt, type CourseContent } from './index.ts'

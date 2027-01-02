@@ -1,4 +1,4 @@
-import type { Step, StepOf } from '@opentrame/schema'
+import type { Step, StepOf } from '@libreanglais/schema'
 import { useContext, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { Icon } from './Icon.tsx'
 import { fullSentence, GapSentence } from './Lines.tsx'

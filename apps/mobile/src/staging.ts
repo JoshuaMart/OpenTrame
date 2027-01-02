@@ -1,6 +1,6 @@
-import { chapterOf, chaptersOf, type Chapter, type CourseContent } from '@opentrame/progress'
-import type { Step, StepOf } from '@opentrame/schema'
-import { lookOf, type Bubble, type Look, type Place, type Staging } from '@opentrame/ui'
+import { chapterOf, chaptersOf, type Chapter, type CourseContent } from '@libreanglais/progress'
+import type { Step, StepOf } from '@libreanglais/schema'
+import { lookOf, type Bubble, type Look, type Place, type Staging } from '@libreanglais/ui'
 import { STORIES } from './stories.ts'
 
 export interface Scene {

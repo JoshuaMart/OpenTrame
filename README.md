@@ -2,7 +2,7 @@
   <img src="docs/assets/logo.svg" width="96" alt="">
 </p>
 
-<h1 align="center">OpenTrame</h1>
+<h1 align="center">LibreAnglais</h1>
 
 <p align="center">
   <strong>Apprendre l’anglais en vivant une histoire.</strong><br>
@@ -21,7 +21,7 @@
   <img src="docs/assets/ecrans.webp" width="900" alt="Trois écrans. À gauche, Nora vous demande votre nom dans un aéroport. Au centre, Tom s’étonne après « I’m a dog », et l’application explique l’erreur. À droite, les horaires d’une pharmacie, avec une question sur ce qu’ils disent.">
 </p>
 
-Dans OpenTrame, des personnages vous parlent, et ils réagissent à ce que vous répondez.
+Dans LibreAnglais, des personnages vous parlent, et ils réagissent à ce que vous répondez.
 
 Par exemple, Tom, votre nouveau voisin, demande si vous avez un animal. Vous répondez *I’m a dog* au lieu de *I have a dog* :
 
@@ -31,7 +31,7 @@ Par exemple, Tom, votre nouveau voisin, demande si vous avez un animal. Vous ré
 
 Une erreur a une conséquence dans l’histoire, puis une explication qui parle de cette erreur-là.
 
-## Pourquoi OpenTrame
+## Pourquoi LibreAnglais
 
 - **Progresser d’abord.** L’application montre ce qui est acquis, ce qui est fragile et ce qui reste à voir. Les révisions reviennent au bon moment.
 - **Rien pour vous retenir.** Ni pièces, ni classement, ni série quotidienne à tenir.

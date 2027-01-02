@@ -1,4 +1,4 @@
-import type { Step } from '@opentrame/schema'
+import type { Step } from '@libreanglais/schema'
 
 export interface Correction {
   question: string

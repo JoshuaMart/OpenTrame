@@ -1,4 +1,4 @@
-import type { Result } from '@opentrame/ui'
+import type { Result } from '@libreanglais/ui'
 
 /** Pitch in Hz, start in seconds. Going up: right. Going down, softer: wrong, never a buzzer. Under 300 Hz, a phone is almost silent. */
 const NOTES: Record<Result, { notes: readonly (readonly [number, number])[]; volume: number }> = {

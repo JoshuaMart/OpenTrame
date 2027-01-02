@@ -54,7 +54,7 @@ export const describe = (s: Summary) =>
 
 export const asText = (results: Result[]) =>
   [
-    'OpenTrame, essai de fluidité',
+    'LibreAnglais, essai de fluidité',
     navigator.userAgent,
     `Écran : ${innerWidth} × ${innerHeight}, densité ${number(devicePixelRatio, 2)}`,
     ...results.map((r) =>

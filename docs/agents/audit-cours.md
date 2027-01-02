@@ -75,7 +75,7 @@ Pour la deuxième, à vérifier sur un téléphone avant de s’engager :
 
 **Décidé** (D47). Recherche du 26 décembre 2026. Une autre famille d’outils connaît la phrase attendue, aligne l’enregistrement dessus et note **chaque son**.
 
-| Outil | Ce qu’il fait | Pour OpenTrame |
+| Outil | Ce qu’il fait | Pour LibreAnglais |
 |---|---|---|
 | Duolingo | Selon un de ses articles, vu seulement en extrait et aujourd’hui retiré : la reconnaissance du téléphone, puis une comparaison de texte. Aucune note par son trouvée dans une source officielle | Même limite que notre essai |
 | ELSA | Note par son, modèle privé entraîné sur des accents non natifs | Fermé |

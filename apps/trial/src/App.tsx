@@ -53,7 +53,7 @@ export function App() {
 
   return (
     <Screen title="Essai de fluidité" home>
-      <p>Cette application sert à choisir la technique d’OpenTrame. Elle ne contient pas de cours.</p>
+      <p>Cette application sert à choisir la technique de LibreAnglais. Elle ne contient pas de cours.</p>
 
       <fieldset>
         <legend>Dans quelle situation êtes-vous ?</legend>

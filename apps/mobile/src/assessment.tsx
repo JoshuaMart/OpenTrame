@@ -1,9 +1,9 @@
 import {
   assessmentResult, assessmentRuns, canRetry, chapterOf, chapterSteps, drawAssessment, finishedRun, openRun, questionsLeft, stageAfter, weakChapters,
   type AssessmentRun, type CourseContent,
-} from '@opentrame/progress'
-import type { Assessment as Bank } from '@opentrame/schema'
-import { Icon, SKIPPED, SpeechContext, Stage, StepView, type Answer } from '@opentrame/ui'
+} from '@libreanglais/progress'
+import type { Assessment as Bank } from '@libreanglais/schema'
+import { Icon, SKIPPED, SpeechContext, Stage, StepView, type Answer } from '@libreanglais/ui'
 import { useState } from 'react'
 import { contentOf, go, type AppState } from './app.ts'
 import { UNKNOWN } from './correction.ts'
