@@ -22,19 +22,12 @@
 
 ## Installer et mettre à jour
 
-Il faut un téléphone Android 8 ou plus récent. L’iPhone est prévu, mais pas encore construit.
-
 1. Sur le téléphone, télécharger le fichier `.apk` de la [dernière version](https://github.com/JoshuaMart/LibreAnglais/releases/latest).
 2. L’ouvrir, puis autoriser l’installation depuis cette source quand Android le demande.
 
 **Pour mettre à jour,** ouvrir « Réglages » dans l’application et toucher « Télécharger ». Un point apparaît sur « Réglages » quand une nouvelle version existe. Elle s’installe par-dessus l’ancienne, et la progression est gardée.
 
-> [!NOTE]
-> Jusqu’à la version 0.3.0, l’application ne voit plus les mises à jour. Il faut refaire une fois les deux étapes ci-dessus, sans désinstaller l’ancienne version.
-
 ## Corriger ou ajouter une leçon
-
-Les leçons sont écrites avec l’IA, et **aucune personne ne les a encore relues**. Une relecture par un professeur d’anglais est l’aide la plus utile aujourd’hui.
 
 | Pour | Comment faire |
 | --- | --- |
