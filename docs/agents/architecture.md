@@ -90,5 +90,5 @@ Relevés le 25 décembre 2026.
 - **Stockage.** Si la lecture échoue, l’application affiche un message et ne démarre pas vide : une progression absente ressemblerait à une progression perdue.
 - **Styles.** Les classes de `packages/ui` et de `apps/mobile` sont globales. Un nom repris a déjà déformé un dessin sans qu’aucun test ne le voie. Préfixer les classes d’un composant par son conteneur, et regarder les écrans après un changement de style.
 - **pnpm.** Les scripts d’installation sont bloqués par défaut. Autoriser au cas par cas avec `pnpm approve-builds <paquet>`, qui écrit dans `pnpm-workspace.yaml`. Seul `esbuild` est autorisé.
-- **VitePress.** Version 1.6.4 fixée. La 2.0 est encore en alpha.
+- **VitePress.** Version 1.6.4 fixée. La 2.0 est encore en alpha. La 1.6.4 demande Vite 5, qui a des failles connues sans correctif : `pnpm-workspace.yaml` lui impose Vite 6.4.6 ou plus (`overrides`). À retirer quand VitePress demandera une version corrigée.
 - **Maquette.** `docs/public/maquette/d-trace.html` est un fichier autonome généré. Ne pas le modifier ni en copier le code tel quel. Y accéder avec une balise `<a target="_blank">` : un lien Markdown vers ce fichier est vu comme un lien mort.

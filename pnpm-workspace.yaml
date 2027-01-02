@@ -4,3 +4,7 @@ packages:
   - tools/*
 allowBuilds:
   esbuild: true
+# VitePress 1.6.4 demande Vite 5, qui n’a pas de correctif pour GHSA-p4f5-76q4-ffq7.
+# À retirer quand VitePress demandera une version corrigée.
+overrides:
+  vitepress>vite: ^6.4.6
