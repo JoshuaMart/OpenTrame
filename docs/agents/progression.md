@@ -70,16 +70,12 @@ Code : `packages/progress/src/placement.ts`. Sert au premier lancement d’un co
 - Les réponses, avec `source: 'placement'`, comptent comme les autres. La même règle donne `fragile`, puis `mastered` après une réussite un autre jour. **Aucun cas particulier dans le calcul de l’état.**
 - **Une question d’évaluation n’enseigne rien.** Elle ne marque pas l’exercice comme fait : une notion ratée commence par sa leçon et son explication.
 - « Je ne sais pas » est une réponse fausse, enregistrée avec `answer: 'unknown'`. Une notion jamais posée reste `unseen`.
-- Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Les étapes avec `beyond` ne sont jamais testées, sauf avec « Je connais déjà ». Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester. **Le cours d’anglais en a 302 avec des leçons (1er janvier 2027), dont 71 de niveau A1 :** la plupart restent « Pas évaluée ». À revoir avec le test court (P21).
+- Point de départ conseillé : la première notion ratée, sinon la première qui n’a pas été testée. Avec plus de cinq notions, 10 questions ne suffisent pas à toutes les tester. **Le cours d’anglais en a 302 avec des leçons (1er janvier 2027), dont 71 de niveau A1 :** la plupart restent « Pas évaluée ». À revoir avec le test court (P21).
 - Arrêter en cours de route garde les réponses déjà données. Une seule bonne réponse ne permet pas de conclure.
 
 Choisir un chapitre soi-même ne crée aucune réponse. On enregistre seulement le choix, et les chapitres sautés restent `unseen`. La séance part de ce point, puis revient aux chapitres sautés à la fin.
 
 **Anglais :** les notions ne sont pas strictement ordonnées. Ne pas déduire qu’une notion est connue parce qu’une notion plus loin est réussie.
-
-**Échecs :** l’Elo saisi ne marque aucune notion comme réussie. Il donne seulement un point de départ aux [problèmes](#problemes).
-
-**Étapes :** dans un cours avec `stages`, le point de départ conseillé n’est jamais avant l’étape de la dernière notion réussie. Sans cela, celui qui sait jouer repartirait des règles.
 
 ## Révisions
 
@@ -108,8 +104,7 @@ L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leç
 
 - Le niveau d’un chapitre est le **plus haut** `level` de ses notions. Un chapitre A2 peut donc contenir des leçons A1.
 - Les chapitres sont triés par niveau. À niveau égal, l’ordre du cours reste, les buts avant les autres.
-- Un cours avec `stages`, comme les échecs, suit ses propres étapes : `Chapter.level` contient alors l’identifiant de l’étape.
-- Un cours sans `level` ni `stages` a une seule étape. Si sa mesure est `rating`, elle porte ses deux Elo, d’après `start` et `target`.
+- Un cours sans `level` a une seule étape.
 - `planned` (`packages/schema`) compte les notions sans leçon, par niveau. Sous un quart de notions prêtes, l’étape est dite « En construction ».
 - Un test vérifie que, dans les cours présents, aucune notion ne passe avant une notion dont elle a besoin. Un `level` trop bas le fait échouer.
 
@@ -121,7 +116,7 @@ L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leç
 
 - Un chapitre se termine par une révision mélangée. Le **dernier chapitre d’une étape** se termine par celle de toute l’étape, dix notions au plus, les moins sûres d’abord.
 - Une question par notion, deux si trois notions ou moins. Les notions alternent.
-- Un chapitre de moins de trois notions est complété avec celles des chapitres d’avant. S’il n’y a rien à mélanger, il n’y a pas de révision : c’est le cas du premier épisode d’échecs.
+- Un chapitre de moins de trois notions est complété avec celles des chapitres d’avant. S’il n’y a rien à mélanger, il n’y a pas de révision.
 - **Rien n’est enregistré.** Une notion compte comme révisée si elle l’a été, où que ce soit, après la dernière leçon du chapitre ou de l’étape. Des révisions dues peuvent donc terminer une révision du parcours.
 - Une erreur ne la fait pas recommencer : la notion devient `fragile` et revient le lendemain.
 - Elle ne bloque rien. « Plus tard » choisit le chapitre suivant (`chapter`), et la révision reste dans le parcours. Elle est reproposée quand ce chapitre est fini.
@@ -145,7 +140,6 @@ L’avancement d’un chapitre compte les **leçons** (`chapterSteps`). Une leç
 2. **une** leçon : la première qui a encore des exercices à faire, dans cet ordre : chapitre choisi (`chapter`), thèmes prioritaires (`focus`), puis les chapitres à partir de celui du point de départ (`start`). Quand les leçons d’un chapitre sont finies, sa [révision](#revisions-du-parcours) passe avant la leçon suivante, seule dans la séance ;
 3. sans leçon ni révision, un entraînement facultatif.
 
-- Sans point de départ choisi, un cours avec `stages` part de l’étape de la première leçon faite. Des leçons ajoutées avant ne renvoient donc personne au début : elles viennent à la fin.
 - Une notion ratée à l’évaluation passe par sa leçon, jamais par une révision.
 - Une erreur n’est pas reposée dans la foulée : la notion est `fragile` et revient le lendemain.
 - Dans un chapitre, l’ordre ne change pas, même si l’évaluation conseille une notion du milieu : un dialogue a besoin de ses règles.
@@ -182,7 +176,6 @@ Une seule suite de tirages au hasard par cas : ne pas lire les petits écarts. U
 | Une séance sur deux en révision seule, après 7 jours d’attente (6 notions, 20 questions) | 9 jours | 57 | 17,2 | 173 | 129 |
 
 - Avec une séance par jour, le retard le plus long passe de 43 à 17 jours, pour 4 questions de plus par séance. Avec 60 % puis 85 % de réussite, de 49 à 20 jours.
-- Aux échecs, rien ne change : aucune révision n’attend plus de trois jours.
 - **Limite :** une séance sur dix dépasse 28 questions, contre 24 avant. La plus longue ne change presque pas, environ 40 : une leçon avec une liste de mots et une lecture, plus deux listes à revoir.
 - **Sur un an, les mots de P105 allongent l’attente** (un tirage, mêmes taux) : 27 jours au plus avec deux séances par jour, contre 19 avant ; 15 avec trois séances, contre 10. Sur 180 jours, rien ne change : 14 jours au plus.
 - Ces taux sont supposés, et aucun élève n’a été mesuré. Une notion « en attente » n’est pas oubliée : sa date est seulement passée.
@@ -200,36 +193,9 @@ Une seule suite de tirages au hasard par cas : ne pas lire les petits écarts. U
 - **Exception : `isRepeated`.** Une phrase `speaking` redite hors de sa leçon est ignorée par `courseProgress` et `checkpointOf`. Sinon, parler un jour où une notion est due repousserait sa révision au lendemain.
 - Une leçon choisie dans un sujet n’enregistre rien dans `chapter` : le parcours ne bouge pas.
 
-## Problèmes
-
-**Décidé** (D34), règles proposées (P38). Code : `packages/progress/src/problems.ts`. Raisons : [recherche](./recherche-echecs#les-problemes).
-
-- Une réponse a `source: 'problem'` et la `difficulty` du problème. **Elle ne change jamais l’état d’une notion**, ni les révisions, ni l’avancement.
-- `problemLevel` estime la difficulté réussie une fois sur deux, depuis toutes les réponses. Rien n’est enregistré. **Ne jamais l’afficher :** ce n’est pas un Elo.
-- Départ à 350, ou l’Elo saisi moins 300 (300 au moins). Un problème réussi avec un indice compte pour moitié.
-- `nextProblem` choisit un problème à la fois : l’écart prévu, puis la notion vue il y a le plus longtemps dans la série. Après deux erreurs de suite, il descend de 400 points.
-- **L’étiquette dit ce qu’est le problème, pas ce que l’on voulait.** « Défi » : au-dessus de l’estimation. « Facile » : 250 points dessous. S’il n’y a pas de vrai défi disponible, aucun n’est annoncé.
-- Un problème facile déjà vu passe avant un nouveau trop dur.
-- Un problème raté, ou réussi avec un indice, revient le lendemain, puis quatre jours après. Deux par série au plus, jamais en premier ni en dernier.
-- « Plus facile » et « Plus difficile » changent le problème et décalent la série de 150 points. Ce n’est pas une réponse.
-- Trois erreurs dans les cinq derniers essais d’une notion : la fin de série propose sa leçon.
-
 ## Mesure affichée
 
-| `metric` | Valeur du tracé |
-|---|---|
-| `skills` | notions acquises / total |
-| `rating` | `(valeur - start) / (target - start)` |
-
-**Elo** (D21) : `packages/progress/src/rating.ts`. Saisi à la main, avec son site et sa cadence.
-
-- La ligne ne relie que les Elo du **même site et de la même cadence** que le dernier saisi. Mélanger deux échelles dessinerait un progrès qui n’existe pas. Aucune conversion.
-- Une deuxième saisie le même jour, pour la même origine, est une correction.
-- La hauteur est bornée entre `start` et `target`. Le nombre affiché ne l’est jamais.
-- Sans Elo saisi, le cours compte ses notions.
-- L’Elo ne change ni les notions ni le prochain exercice.
-
-Cette mesure sert au tracé de « Progression » pour un cours suivi avec un Elo. Sans Elo, l’écran n’a plus de tracé : la ligne montait vers un but que rien ne mesurait. Dans le code, l’état reste `fragile`. À l’écran, il devient « à retravailler » si la dernière réponse comptée est fausse (`missed`), sinon « à confirmer », voir `heldOf` dans `apps/mobile/src/words.ts`. « Apprendre » compte des leçons (P33). La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
+« Progression » compte les notions acquises, sans tracé : une ligne montait vers un but que rien ne mesurait. Dans le code, l’état reste `fragile`. À l’écran, il devient « à retravailler » si la dernière réponse comptée est fausse (`missed`), sinon « à confirmer », voir `heldOf` dans `apps/mobile/src/words.ts`. « Apprendre » compte des leçons (P33). La maquette D se trompe sur ce point : sa petite ligne compte toujours les notions.
 
 ## Évaluation de niveau
 
@@ -258,12 +224,14 @@ Cette mesure sert au tracé de « Progression » pour un cours suivi avec un Elo
 
 ## Sauvegarde
 
-Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis, les priorités, le chapitre choisi, les Elo saisis et le réglage des sons.
+Code : `packages/progress/src/backup.ts`. Un fichier JSON avec les réponses, les cours suivis, les priorités, le chapitre choisi et le réglage des sons.
 
 - L’import **ajoute** les réponses absentes, reconnues par leur `id`. Il n’efface rien, et peut être refait sans effet.
 - Un fichier non reconnu ne change rien.
 - Le réglage des sons et le choix de la correction restent ceux du téléphone. Absents d’un ancien fichier, les sons sont actifs.
-- Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne. La version 2 ajoute les réponses aux problèmes. La version 3 ajoute les réponses aux évaluations de niveau. Les versions 1 et 2 se lisent toujours. Un champ facultatif qu’une ancienne application peut ignorer, comme `words`, ne demande pas de nouvelle version.
+- Changer la forme du fichier demande une nouvelle `version`, et de savoir encore lire l’ancienne. La version 2 a ajouté les réponses aux problèmes d’échecs. La version 3 a ajouté les réponses aux évaluations de niveau. Les versions 1 et 2 se lisent toujours. Un champ facultatif qu’une ancienne application peut ignorer, comme `words`, ne demande pas de nouvelle version.
+
+**Réponses d’un cours retiré** (P108). Celles des échecs, `source: 'problem'` comprise, restent sur le téléphone et dans les sauvegardes, mais rien ne les montre ni ne les compte : les calculs ne lisent que les notions du cours présent. Ne pas retirer `'problem'` de la lecture, un ancien fichier serait refusé en entier. Les Elo saisis (`ratings`) et la `difficulty` d’un problème ne sont plus lus dans un fichier.
 
 ## Mémoire
 

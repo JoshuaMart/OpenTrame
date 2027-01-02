@@ -43,7 +43,7 @@ Les [outils Android en ligne de commande](#installer-les-outils-android) suffise
 
 ## Faire l’essai
 
-Une petite application mesure la fluidité de la ligne animée et de l’échiquier. Elle a servi à choisir la technique.
+Une petite application mesure la fluidité d’une ligne animée. Elle a servi à choisir la technique. Elle mesurait aussi un échiquier, retiré avec le cours d’échecs.
 
 Pour la voir dans un navigateur :
 
@@ -75,11 +75,11 @@ export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools && export PATH=
 
 ### Que faire sur le téléphone
 
-1. Désactiver l’économie d’énergie, puis lancer « Ligne animée » et « Échiquier ».
-2. Regarder si la pièce suit bien le doigt. L’impression compte autant que le chiffre.
+1. Désactiver l’économie d’énergie, puis lancer « Ligne animée ».
+2. Regarder si la ligne avance sans saccade. L’impression compte autant que le chiffre.
 3. Activer TalkBack, choisir « TalkBack » dans l’application et recommencer. Terminer aussi un exercice.
 4. Désactiver TalkBack. Avec un gestionnaire de mots de passe actif, choisir cette situation et recommencer.
-5. Ouvrir les deux exercices avec le texte du téléphone au plus grand.
+5. Ouvrir l’exercice avec le texte du téléphone au plus grand.
 6. Toucher « Copier les résultats ».
 
 ## Pourquoi sans serveur au début

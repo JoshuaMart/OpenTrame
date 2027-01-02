@@ -132,17 +132,17 @@ test('a sentence read instead of heard finishes the lesson, and is neither a suc
   assert.equal(nextActivity(heard, first, '2026-12-01')!.skillId, 'b')
 })
 
-const profile = { followed: ['c'], active: 'c', starts: { c: 'a' }, ratings: [], focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false }
+const profile = { followed: ['c'], active: 'c', starts: { c: 'a' }, focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false }
 test('a backup can be read again, and imported twice without effect', () => {
   const attempts = toAttempts(run(small, ['a']).answers)
   const file = readBackup(writeBackup(attempts, profile))!
   assert.deepEqual(file.attempts.map((a) => a.id), attempts.map((a) => a.id))
-  assert.equal(mergeBackup({ attempts: [], profile: { followed: [], active: null, starts: {}, ratings: [], focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false } }, file).added.length, attempts.length)
+  assert.equal(mergeBackup({ attempts: [], profile: { followed: [], active: null, starts: {}, focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false } }, file).added.length, attempts.length)
   assert.equal(mergeBackup({ attempts, profile }, file).added.length, 0)
 })
 test('importing keeps what is on the device', () => {
-  const merged = mergeBackup({ attempts: [], profile: { followed: ['d'], active: 'd', starts: { c: 'b' }, ratings: [], focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false } }, { attempts: [], profile })
-  assert.deepEqual(merged.profile, { followed: ['d', 'c'], active: 'd', starts: { c: 'b' }, ratings: [], focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false })
+  const merged = mergeBackup({ attempts: [], profile: { followed: ['d'], active: 'd', starts: { c: 'b' }, focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false } }, { attempts: [], profile })
+  assert.deepEqual(merged.profile, { followed: ['d', 'c'], active: 'd', starts: { c: 'b' }, focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false })
 })
 test('any other file is refused', () => {
   for (const text of ['', 'bonjour', '{}', '[]', '{"format":"opentrame-progress","version":4,"attempts":[],"profile":{"followed":[],"active":null,"starts":{}}}', writeBackup([{ at: 'hier' } as Attempt], profile)])
@@ -169,4 +169,19 @@ test('a backup made before the sounds and the updates is read, and never turns t
 test('the key is not in a backup: a new phone offers the correction again', () => {
   const file = readBackup(writeBackup([], { ...profile, coachOffered: true }))!
   assert.equal(mergeBackup({ attempts: [], profile }, file).profile.coachOffered, false)
+})
+test('a backup from the time of the chess course is still read, and its answers are kept', () => {
+  const old = {
+    format: 'opentrame-progress',
+    version: 3,
+    attempts: [
+      { ...toAttempts([{ skillId: 'a', lessonId: 'l-a', stepId: 'x0', correct: true }])[0]!, id: 'english' },
+      { id: 'chess', courseId: 'chess-fr', skillId: 'forks', lessonId: 'problem', stepId: '00sHx', answer: 'e3e8', correct: true, assisted: false, retry: false, source: 'problem', difficulty: 412, at: '2026-12-30T10:00:00.000+01:00' },
+    ],
+    profile: { ...profile, followed: ['chess-fr', 'c'], active: 'chess-fr', ratings: [{ id: 'r', courseId: 'chess-fr', value: 842, site: 'lichess', speed: 'rapid', at: '2026-12-30T10:00:00.000+01:00' }] },
+  }
+  const file = readBackup(JSON.stringify(old))!
+  assert.deepEqual(file.attempts.map((a) => a.id), ['english', 'chess'])
+  assert.deepEqual(file.profile.followed, ['chess-fr', 'c'])
+  assert.equal(readBackup(writeBackup(file.attempts, file.profile))!.attempts.length, 2)
 })

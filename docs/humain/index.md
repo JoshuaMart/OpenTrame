@@ -1,6 +1,6 @@
 # Vision
 
-OpenTrame est une application libre et gratuite pour apprendre avec des cours écrits par la communauté. Elle commence par l’anglais et les échecs, et pourra accueillir d’autres matières.
+OpenTrame est une application libre et gratuite pour apprendre l’anglais, avec des leçons que chacun peut lire et corriger.
 
 ## Le problème
 
@@ -22,7 +22,7 @@ Les applications comme Duolingo font revenir chaque jour, mais on peut y passer 
 | [Application mobile](./application) | Apprendre et suivre sa progression |
 | [Premier lancement](./premier-lancement) | Trouver son point de départ |
 | [Cours](./cours) | Ce que l’on apprend, dans quel ordre |
-| [Anglais](./anglais) et [Échecs](./echecs) | Les deux premières matières |
+| [Anglais](./anglais) | Le contenu du cours, et ce qui lui manque |
 | [Progression et révisions](./progression) | Savoir ce qui est acquis et quand le revoir |
 | [Niveau et lacunes](./niveau) | Connaître son niveau et savoir quoi travailler |
 | [IA](./ia) | Dialogues, explications et adaptation plus fine |

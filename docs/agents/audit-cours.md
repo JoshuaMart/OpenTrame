@@ -1,8 +1,8 @@
 # Audit des cours
 
-Fait le 26 décembre 2026 par un agent, à la demande du mainteneur : « identifier les creux et ajouter ce qu’il manque. Notamment les exercices d’écoute ». Les 108 leçons présentes ont été lues (76 d’anglais, 32 d’échecs) : textes, exemples, dialogues, questions et réponses proposées. **Les explications de chaque mauvaise réponse et les indices n’ont pas été relus.** Aucun professeur ni aucun joueur n’a participé.
+Fait le 26 décembre 2026 par un agent, à la demande du mainteneur : « identifier les creux et ajouter ce qu’il manque. Notamment les exercices d’écoute ». Les 108 leçons présentes ont été lues (76 d’anglais, 32 d’échecs) : textes, exemples, dialogues, questions et réponses proposées. **Les explications de chaque mauvaise réponse et les indices n’ont pas été relus.** Aucun professeur n’a participé.
 
-Lecteur visé : un adulte francophone qui débute ou reprend l’anglais, et un joueur de 0 à 800.
+Lecteur visé : un adulte francophone qui débute ou reprend l’anglais. La partie sur les échecs a été retirée avec ce cours (D56).
 
 ## Creux, par utilité
 
@@ -34,20 +34,6 @@ Le niveau des notions n’a pas été revu : il demande un professeur.
 - L’épisode 1 demande d’épeler son nom sans avoir appris les lettres. `waiting-room` en explique cinq. **Corrigé** (D48) : l’alphabet vient dans le premier épisode, `spell-it`.
 - *What do you do?* et *Do you have any pets?* viennent avant les leçons sur *do* et *any*. L’élève n’a qu’à les reconnaître, et une explication précède la première. Rien changé.
 - La gare de King’s Cross vendait un billet pour Cambridge, puis le train partait pour York. La suite racontée relie maintenant les deux voyages.
-
-## Échecs
-
-Le parcours est cohérent jusqu’à 800, et chaque règle précède son usage. Creux trouvés :
-
-| N° | Creux | Appui | Réponse |
-|---|---|---|---|
-| 1 | **Enfilade et attaque à la découverte absentes**, alors que clouage et fourchette y sont | Constaté. Leur utilité avant 800 est supposée | **Fait :** `skewer-and-discovery`, 3 exercices |
-| 2 | **Mater avec dame et roi depuis le milieu du plateau.** `lone-king` ne montre que la fin, à un ou deux coups | Constaté | À écrire. Presque tous les coups gagnent : ni `mate` ni `safe` ne convient, il faut un nouvel objectif |
-| 3 | **Autres parties nulles** : répétition, cinquante coups, matériel insuffisant | Constaté | À écrire. Se dit en une explication, mais aucun exercice actuel ne le vérifie |
-| 4 | **Peu d’exercices pour « Supprimer un défenseur »** (4) et « Roi et pion » (4) | Constaté | Les problèmes compensent en partie |
-| 5 | **Pas de partie à jouer, ni à analyser** | Constaté | Hors du cours, voir [Recherche échecs](./recherche-echecs#ordre-suivi) |
-
-La notion « Enfilades et attaques à la découverte » n’a pas de [problèmes](./echecs#banque-de-problemes) dans la banque : il faudrait la refaire avec le réseau.
 
 ## L’exercice de parole
 

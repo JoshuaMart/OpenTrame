@@ -1,7 +1,7 @@
 import type { Course, Lesson } from '@opentrame/schema'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { dayNumber, localIso, masteredHistory, nextSession, skillProgress, type Attempt, type CourseContent } from './index.ts'
+import { courseProgress, dayNumber, localIso, nextSession, skillProgress, type Attempt, type CourseContent } from './index.ts'
 
 let n = 0
 const answer = (day: string, correct = true, more: Partial<Attempt> = {}): Attempt => ({
@@ -94,7 +94,9 @@ test('lessons follow the order of the course, not the one of the files', () => {
   const two = { course: { id: 'c', skills: [{ id: 'a', lessons: ['z', 'la'] }] } as Course, lessons: [content.lessons[0]!, lesson('z', [exercise('first')])] }
   assert.equal(nextActivity(two, [], D1)!.steps[0]!.stepId, 'first')
 })
-test('the history can go down, and other courses do not count', () => {
-  const attempts = [...all(D1), answer(D2), answer(D3, false), answer(D3, true, { courseId: 'other' })]
-  assert.deepEqual(masteredHistory(content, attempts), [{ day: D1, mastered: 0 }, { day: D2, mastered: 1 }, { day: D3, mastered: 0 }])
+test('answers to another course do not count, even one that was removed', () => {
+  const own = [...all(D1), answer(D2)]
+  const others = [answer(D3, false, { courseId: 'other' }), answer(D3, false, { courseId: 'other', source: 'problem' })]
+  assert.deepEqual([...courseProgress(content, [...own, ...others])], [...courseProgress(content, own)])
+  assert.deepEqual(next([...own, ...others], D3), next(own, D3))
 })

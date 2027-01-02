@@ -1,10 +1,12 @@
-import { ChessPosition, Icon, Stage, STATE_NAMES, StateMark, type Place } from '@opentrame/ui'
+import { canAssess, chaptersOf, chapterSteps, type Chapter } from '@opentrame/progress'
+import { Icon, Portrait, Stage, STATE_NAMES, StateMark, type Place } from '@opentrame/ui'
 import { useRef, type ReactNode } from 'react'
-import { courses, go, type AppState } from './app.ts'
-import { CourseCards, Title, usePlace } from './screens.tsx'
-import { byStory, introOf, mistakeOf, pitchOf, tourOf } from './staging.ts'
+import { COURSE, go, type AppState } from './app.ts'
+import { stageName, Title, usePlace } from './screens.tsx'
+import { episodeOf, introOf, mistakeOf, pitchOf, tourOf } from './staging.ts'
+import { plural } from './words.ts'
 
-const list = courses.toSorted(byStory)
+const intro = introOf(COURSE)
 
 interface Slide {
   title: string
@@ -14,16 +16,15 @@ interface Slide {
   picture: ReactNode
 }
 
-/** What a course looks like: one real exchange, or one real move. */
-function example(content: (typeof list)[number]): Slide[] {
-  const tour = tourOf(content)
+/** What the course looks like: one real exchange. */
+function example(): Slide[] {
+  const tour = tourOf(COURSE)
   if (!tour) return []
   const { title, text, step, staging } = tour
-  if (step.type === 'chess-line') return [{ title, text, place: staging.place, picture: <div className="on-table" inert><ChessPosition fen={step.fen} arrows={[step.moves[0]!.play]} /></div> }]
   if (step.type !== 'dialogue') return []
   const [said, reply] = step.lines
   if (said?.kind !== 'said' || reply?.kind !== 'reply') return []
-  const lang = content.course.targetLanguage
+  const lang = COURSE.course.targetLanguage
   return [{
     title,
     text,
@@ -37,7 +38,7 @@ function example(content: (typeof list)[number]): Slide[] {
   }]
 }
 
-const found = list.flatMap((c) => mistakeOf(c) ?? [])[0]
+const found = mistakeOf(COURSE)
 
 /** A mistake taken from a lesson, with the answer it gets. */
 function mistake(): Slide[] {
@@ -62,7 +63,6 @@ const STATES = ['mastered', 'fragile', 'unseen'] as const
 
 /** The person of the mistake, after the right answer this time, and what is now known. Without a mistake, the one who welcomes. */
 function known(): Slide {
-  const intro = introOf(list[0]!)
   const { place, look, bubble } = found
     ? { place: found.staging.place, look: found.staging.lookOf(found.speaker), bubble: found.then ? { name: found.speaker, text: found.then, lang: found.lang } : null }
     : intro
@@ -75,7 +75,7 @@ function known(): Slide {
         <Stage place={place} look={look} mood="grin" bubble={bubble} />
         <ul className="known">
           {STATES.map((state, i) => (
-            <li key={state}><StateMark state={state} /><b>{list[0]!.course.skills[i]!.title}</b><small>{STATE_NAMES[state]}{state === 'fragile' && ' demain'}</small></li>
+            <li key={state}><StateMark state={state} /><b>{COURSE.course.skills[i]!.title}</b><small>{STATE_NAMES[state]}{state === 'fragile' && ' demain'}</small></li>
           ))}
         </ul>
       </>
@@ -85,19 +85,12 @@ function known(): Slide {
 
 const SLIDES: Slide[] = [
   {
-    title: `Apprenez ${new Intl.ListFormat('fr').format(list.map((c) => pitchOf(c).subject))}`,
+    title: `Apprenez ${pitchOf(COURSE).subject}`,
     text: 'OpenTrame est une application gratuite, avec des leçons courtes à faire quand vous voulez. Il n’y a ni compte à créer, ni publicité.',
-    place: null,
-    picture: (
-      <div className="duo">
-        {list.slice(0, 2).map((c) => {
-          const { place, look } = introOf(c)
-          return <div key={c.course.id}><Stage place={place} look={look} mood="grin" /><b>{c.course.title}</b></div>
-        })}
-      </div>
-    ),
+    place: intro.place,
+    picture: <Stage place={intro.place} look={intro.look} mood="grin" bubble={intro.bubble} />,
   },
-  ...list.flatMap(example),
+  ...example(),
   ...mistake(),
   known(),
 ]
@@ -108,7 +101,7 @@ export function Tour({ at, app }: { at: number; app: AppState }) {
   usePlace(slide.place)
   const now = SLIDES.indexOf(slide) + 1
   const last = now === SLIDES.length
-  const end = app.followed.length ? 'settings' : 'welcome'
+  const end = app.active ? 'settings' : 'welcome'
   const from = useRef<{ x: number; y: number } | null>(null)
   const next = () => go(last ? end : `intro/${now + 1}`)
   return (
@@ -132,21 +125,61 @@ export function Tour({ at, app }: { at: number; app: AppState }) {
       </div>
       <div className="onward">
         {!last && <a className="link" href={`#${end}`}>Passer</a>}
-        <button type="button" className="primary" onClick={next}>{!last ? 'Suivant' : app.followed.length ? 'Terminer' : 'Choisir un cours'}</button>
+        <button type="button" className="primary" onClick={next}>{!last ? 'Suivant' : app.active ? 'Terminer' : 'Commencer'}</button>
       </div>
     </main>
   )
 }
 
-/** The only choice the app needs. */
-export function Welcome({ app }: { app: AppState }) {
-  usePlace(null)
+/** One touch starts the story. Other choices stay below, for those who have a need or some knowledge. */
+export function StartPoint({ app }: { app: AppState }) {
+  usePlace(intro.place)
+  const { course } = COURSE
+  const [first, ...others] = chaptersOf(COURSE)
+  const { text, ...scene } = intro
+  const { gain } = pitchOf(COURSE)
+  const start = (chapter?: Chapter) => {
+    const choices = chapter ? { start: chapter.skills[0]!, chapter: chapter.id } : { start: first!.skills[0]! }
+    app.follow(course.id, choices)
+    app.begin(COURSE, app.next(COURSE, choices))
+  }
   return (
-    <main className="page">
-      <Title>Par quoi commencer{'\u00a0'}?</Title>
-      {app.attempts.length > 0 && <p>Votre progression est toujours là. Reprenez un cours quand vous voulez.</p>}
-      <CourseCards list={list} />
-      <a className="secondary quiet" href="#backup"><Icon name="restore" />Reprendre une sauvegarde</a>
+    <main>
+      <Stage {...scene} />
+      <div className="page">
+        <Title>Par où commencer{'\u00a0'}?</Title>
+        {gain && <p>Vous allez apprendre à {gain}.</p>}
+        <p>{text}</p>
+        <p className="muted">
+          {plural(others.length + 1, 'épisode')} et {plural(course.skills.flatMap((s) => s.lessons).length, 'leçon')}. Ce que vous avez appris revient les jours suivants, jusqu’à ce que ce soit acquis.
+        </p>
+        <div className="stack">
+          <button type="button" className="primary" onClick={() => start()}>
+            <span>Commencer au début</span>
+            <small>Épisode 1</small>
+          </button>
+          {course.skills.some((s) => canAssess(COURSE, s.id)) && (
+            <a className="secondary" href={`#test/${course.id}`}>
+              <span>J’ai déjà des bases</span>
+              <small>Test rapide</small>
+            </a>
+          )}
+          <a className="secondary quiet" href="#backup"><Icon name="restore" />Reprendre une sauvegarde</a>
+        </div>
+        <h2>Ou choisissez un épisode</h2>
+        <ul className="rows">
+          {others.map((c) => (
+            <li key={c.id}>
+              <button type="button" onClick={() => start(c)}>
+                <Portrait look={episodeOf(COURSE, c).look} />
+                <span><b>{c.title}</b><small>{c.level && `${stageName(c.level)}, `}{plural(chapterSteps(COURSE, [], c).length, 'leçon')}</small></span>
+                <Icon name="next" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="muted">Vous pourrez changer d’épisode quand vous voulez.</p>
+      </div>
     </main>
   )
 }

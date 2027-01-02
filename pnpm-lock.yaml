@@ -41,9 +41,6 @@ importers:
       '@fontsource-variable/newsreader':
         specifier: 5.3.1
         version: 5.3.1
-      '@opentrame/chess':
-        specifier: workspace:*
-        version: link:../../packages/chess
       '@opentrame/progress':
         specifier: workspace:*
         version: link:../../packages/progress
@@ -96,9 +93,6 @@ importers:
       '@fontsource-variable/wix-madefor-text':
         specifier: ^5.3.1
         version: 5.3.1
-      chess.js:
-        specifier: ^1.4.0
-        version: 1.4.0
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -128,15 +122,6 @@ importers:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@26.6.12)(yaml@2.9.1)
 
-  packages/chess:
-    dependencies:
-      '@opentrame/schema':
-        specifier: workspace:*
-        version: link:../schema
-      chess.js:
-        specifier: ^1.4.0
-        version: 1.4.0
-
   packages/progress:
     dependencies:
       '@opentrame/schema':
@@ -162,18 +147,12 @@ importers:
 
   packages/ui:
     dependencies:
-      '@opentrame/chess':
-        specifier: workspace:*
-        version: link:../chess
       '@opentrame/schema':
         specifier: workspace:*
         version: link:../schema
       '@opentrame/trace':
         specifier: workspace:*
         version: link:../trace
-      chess.js:
-        specifier: ^1.4.0
-        version: 1.4.0
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -184,22 +163,12 @@ importers:
 
   tools/check-courses:
     dependencies:
-      '@opentrame/chess':
-        specifier: workspace:*
-        version: link:../../packages/chess
       '@opentrame/progress':
         specifier: workspace:*
         version: link:../../packages/progress
       '@opentrame/schema':
         specifier: workspace:*
         version: link:../../packages/schema
-      chess.js:
-        specifier: ^1.4.0
-        version: 1.4.0
-    devDependencies:
-      stockfish:
-        specifier: ^19.0.2
-        version: 19.0.2
 
 packages:
 
@@ -1224,9 +1193,6 @@ packages:
   character-entities-legacy@3.0.0:
     resolution: {integrity: sha512-RpPp0asT/6ufRm//AJVwpViZbGM/MkjQFxJccQRHmISF/22NBtsHqAWmL+/pmkPWoIUJdWyeVleTl1wydHATVQ==}
 
-  chess.js@1.4.0:
-    resolution: {integrity: sha512-BBJgrrtKQOzFLonR0l+k64A98NLemPwNsCskwb+29bRwobUa4iTm51E1kwGPbWXAcfdDa18nad6vpPPKPWarqw==}
-
   color-convert@2.0.1:
     resolution: {integrity: sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==}
     engines: {node: '>=7.0.0'}
@@ -1705,10 +1671,6 @@ packages:
 
   sql.js@1.17.0:
     resolution: {integrity: sha512-HNdo5+2eSTEm7iLcfXUd2mjZX3Oe+5mJ0uDgIpirS7gSLHhZIw9kWDWxNcDVeFGEIBxJlkgo525g0CZJoH8GgA==}
-
-  stockfish@19.0.2:
-    resolution: {integrity: sha512-07S8KS41u7LbhlI3cgdl//zeJtBk9/ul3Q2FId9gWXNRXCoNn3D+iURp8DxYDEZtXhrx8lk6MeZR/jg46/eKIA==}
-    hasBin: true
 
   stream-buffers@2.2.0:
     resolution: {integrity: sha512-uyQK/mx5QjHun80FLJTfaWE7JtwfRMKBLkMne6udYOmvH0CawotVa7TfgYHzAnpphn4+TweIx1QKMnRIbipmUg==}
@@ -2788,8 +2750,6 @@ snapshots:
 
   character-entities-legacy@3.0.0: {}
 
-  chess.js@1.4.0: {}
-
   color-convert@2.0.1:
     dependencies:
       color-name: 1.1.4
@@ -3297,8 +3257,6 @@ snapshots:
   split2@4.2.0: {}
 
   sql.js@1.17.0: {}
-
-  stockfish@19.0.2: {}
 
   stream-buffers@2.2.0: {}
 

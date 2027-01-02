@@ -12,8 +12,6 @@
 /* Rows */
 .rows, .group, .answers { display: grid; background: var(--surface); border-radius: var(--r-l); overflow: hidden; }
 .rows:empty { display: none; }
-.tune { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-6); }
-.recall .board-frame { margin: var(--s-2) 0; border-inline: 8px solid var(--wood); border-radius: var(--r-s); }
 :is(.rows, .group, .answers) > li + li { border-top: 1px solid var(--hair); }
 .rows > li:not(:has(> button:first-child, > a:first-child)), :is(.rows, .group) > li > :is(button, a):first-child { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); width: 100%; min-height: 68px; padding: var(--s-3) var(--s-4); text-align: start; color: inherit; text-decoration: none; }
 :is(.rows, .group) > li > :is(button, a):first-child { flex-wrap: nowrap; }
@@ -46,9 +44,6 @@
 
 /* Home */
 .top { display: grid; gap: var(--s-1); }
-.course { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-3); }
-.course .portrait { width: 40px; height: 40px; }
-.course b { flex: 1 0 auto; font: 500 var(--t-lg)/1.2 var(--title); letter-spacing: -0.02em; }
 progress { appearance: none; display: block; width: 100%; height: 8px; border: 0; border-radius: 4px; overflow: hidden; background: var(--empty); }
 progress::-webkit-progress-bar { background: var(--empty); }
 progress::-webkit-progress-value { background: var(--accent); border-radius: 4px; }
@@ -65,7 +60,7 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 4px
 .top { position: absolute; z-index: 2; inset: 0 0 auto; padding: calc(var(--s-3) + var(--safe-t)) var(--s-5) var(--s-5); background: linear-gradient(color-mix(in srgb, var(--ground) 92%, transparent), color-mix(in srgb, var(--ground) 80%, transparent) 66%, transparent); --muted: var(--ink); }
 /* The button is always whole, just above the tabs (69 px): the drawing takes what the texts leave. */
 .now { --w: min(100vw, 560px); display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - 69px - var(--safe-b)); }
-.now > .stage { margin: 0 calc(-1 * var(--s-5)); padding-top: calc(7.25rem + var(--safe-t)); padding-bottom: 0; display: grid; grid-template-rows: auto minmax(calc(0.235 * var(--w)), 1fr); }
+.now > .stage { margin: 0 calc(-1 * var(--s-5)); padding-top: calc(4.75rem + var(--safe-t)); padding-bottom: 0; display: grid; grid-template-rows: auto minmax(calc(0.235 * var(--w)), 1fr); }
 /* The head stays right under the words. With more room, the drawing stands on the bottom edge. */
 .now > .stage .art { grid-area: 2 / 1; left: calc(-1 * var(--s-5)); width: calc(100% + 2 * var(--s-5)); bottom: auto; top: max(-0.27 * var(--w), 100% - 0.859 * var(--w)); transform: none; }
 .now > .stage::after { content: ''; position: absolute; grid-area: 2 / 1; inset: 0 calc(-1 * var(--s-5)); background: linear-gradient(transparent 25%, var(--ground) 88%); }
@@ -122,19 +117,6 @@ summary > .icon:last-child { width: 1.15em; height: 1.15em; }
 [open] > summary > .icon:last-child { transform: rotate(180deg); }
 .pause[open] { display: grid; gap: var(--s-2); }
 .pause ul { list-style: disc; padding-left: 1.2em; }
-.pause button { width: 100%; }
-
-
-/* Courses */
-.cards { display: grid; gap: var(--s-4); }
-.card { display: flex; flex-wrap: wrap; border-radius: var(--r-l); overflow: hidden; background: var(--surface); color: inherit; text-decoration: none; }
-.card .stage { flex: 1 1 8rem; min-height: 180px; padding: 0; }
-.card .about { flex: 2 1 11rem; display: grid; align-content: center; justify-items: start; gap: var(--s-1); padding: var(--s-4); line-height: 1.4; font-size: var(--t-sm); }
-.card b { font: 500 var(--t-2xl)/1.1 var(--title); letter-spacing: -0.02em; }
-.card small { color: var(--muted); }
-.card .go { min-height: 44px; margin-top: var(--s-2); padding: 0 var(--s-4); display: flex; align-items: center; gap: var(--s-2); border-radius: var(--r-full); background: var(--accent); color: var(--on-accent); font-weight: 600; }
-.card .go .icon { width: 1.1em; height: 1.1em; }
-:is(.card, .duo) .art { height: 100%; aspect-ratio: auto; }
 
 
 /* Presentation */
@@ -143,13 +125,6 @@ summary > .icon:last-child { width: 1.15em; height: 1.15em; }
 .shot > .stage { flex: 1; }
 .shot:has(.reply) > .stage { padding-bottom: max(62%, 14rem); }
 @media (max-height: 700px) { .shot:has(.note) > .stage { padding-bottom: 48%; } .shot:has(.known) > .stage { padding-bottom: 52%; } .tour .known { gap: var(--s-1); padding-block: var(--s-3); } .tour .page { gap: var(--s-3); padding-block: var(--s-4) var(--s-2); } }
-.duo { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-.duo > div { position: relative; display: grid; }
-.duo .stage { padding: 0; }
-.duo b { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); padding: var(--s-2) var(--s-4); border-radius: var(--r-full); background: var(--ground); font-size: min(var(--t-md), 5vw); }
-.on-table { flex: 1; display: grid; place-items: center; padding: calc(var(--s-4) + var(--safe-t)) var(--s-5) var(--s-4); background: var(--surface); }
-/* A whole board on a table, so the wooden edge goes all round. */
-.on-table > .board-frame { width: min(100%, 46svh); margin: 0; border-inline: 8px solid var(--wood); border-top-width: 8px; border-radius: var(--r-s); }
 .reply { position: absolute; right: 16px; bottom: 16px; max-width: 80%; padding: var(--s-3) var(--s-4) var(--s-3); border-radius: var(--r-l) var(--r-l) 6px var(--r-l); background: var(--say); color: var(--on-say); font-weight: 600; line-height: 1.35; }
 .reply small { display: block; font-size: var(--t-xs); font-weight: 500; }
 .note { padding: var(--s-4) var(--s-5); background: var(--bad-ground); font-size: var(--t-sm); display: grid; gap: var(--s-1); }
@@ -212,7 +187,6 @@ summary > .icon:last-child { width: 1.15em; height: 1.15em; }
 .levels .work { border: 1.5px solid var(--bad); }
 .answers summary { display: flex; align-items: center; gap: var(--s-3); min-height: 60px; padding: var(--s-2) var(--s-4); font-weight: 500; line-height: 1.35; cursor: pointer; list-style: none; }
 .answers summary > span { flex: 1; }
-.recall small { display: block; color: var(--muted); font-size: var(--t-xs); font-weight: 400; }
 .answers summary i { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--good); color: var(--on-good); }
 .answers summary i .icon { width: 16px; height: 16px; }
 .answers summary .wrong { background: var(--bad); color: var(--on-bad); }

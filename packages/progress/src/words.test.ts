@@ -104,7 +104,7 @@ test('a training asks the least sure words of a list, and a lesson done again as
   assert.equal(lessonActivity(content, [...all, one('a', '1', D1), one('a', '2', D1)], 'l-a')!.steps[0]!.words, undefined)
 })
 test('a backup keeps the words that were asked', () => {
-  const profile: Profile = { followed: [], active: null, starts: {}, ratings: [], focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false }
+  const profile: Profile = { followed: [], active: null, starts: {}, focus: {}, chapter: {}, sounds: true, updates: true, coachOffered: false }
   const all = run('a', D1, [], ['cat'])
   assert.deepEqual(readBackup(writeBackup(all, profile))!.attempts, all)
 })

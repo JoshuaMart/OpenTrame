@@ -1,26 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { moveTrace, progressTrace, tenseTrace } from './trace.ts'
-
-const square = (name: string) => 'abcdefgh'.indexOf(name.charAt(0)) + (8 - Number(name.charAt(1))) * 8
-
-test('a straight move stops before the target', () => {
-  const t = moveTrace(square('e3'), square('e8'), () => false)
-  assert.equal(t.line, 'M4.5 5.5L4.5 0.94')
-})
-
-test('a move that is only possible does not cover its piece', () => {
-  const t = moveTrace(square('d8'), square('g8'), (s) => s === square('d8'))
-  assert.equal(t.line, 'M3.9 0.5L6.06 0.5')
-})
-
-test('a knight goes round the side with fewer pieces', () => {
-  const [from, to] = [square('g1'), square('f3')]
-  const free = moveTrace(from, to, () => false)
-  const blocked = moveTrace(from, to, (s) => s === square('f1') || s === square('f2'))
-  assert.match(free.line, /Q5\.5 7\.5/)
-  assert.match(blocked.line, /Q6\.5 5\.5/)
-})
+import { progressTrace, tenseTrace } from './trace.ts'
 
 test('the progress line has one dash per fragile skill and one ring per unseen skill', () => {
   const t = progressTrace([1, 2, 3], 3, ['fragile', 'fragile', 'unseen'], 390, 200)

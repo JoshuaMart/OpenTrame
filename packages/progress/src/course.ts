@@ -1,5 +1,5 @@
-import { isExercise, isScored, neededSteps, type Assessment, type Course, type Lesson, type Level, type Problem, type StepOf } from '@opentrame/schema'
-import { dayNumber, dayOf, groupBy, isTest, type Attempt } from './attempt.ts'
+import { isExercise, isScored, neededSteps, type Assessment, type Course, type Lesson, type Level, type StepOf } from '@opentrame/schema'
+import { dayNumber, groupBy, isTest, type Attempt } from './attempt.ts'
 import { chapterOf, chaptersOf, type Chapter } from './chapters.ts'
 import { perAnswers, perContent } from './memo.ts'
 import { checkpointSession } from './path.ts'
@@ -12,8 +12,6 @@ export interface CourseContent {
   lessons: Lesson[]
   /** Skills that have no lesson yet, by level. They are not in `course`. */
   planned?: Partial<Record<Level, number>>
-  /** Positions to solve alone, next to the lessons. */
-  problems?: readonly Problem[]
   /** Questions that are in no lesson, to check a whole level. */
   assessments?: readonly Assessment[]
 }
@@ -54,8 +52,8 @@ export interface Activity {
   reason: Reason
 }
 
-/** Answers that count for the skills. Problems have their own calculation: they never make a skill mastered, nor fragile. */
-export const attemptsOf = (attempts: readonly Attempt[], courseId: string) => attempts.filter((a) => a.courseId === courseId && a.source !== 'problem')
+/** Answers to a course of today. The ones of a course that was removed stay saved, and count for nothing. */
+export const attemptsOf = (attempts: readonly Attempt[], courseId: string) => attempts.filter((a) => a.courseId === courseId)
 
 /** The same answers, by skill. */
 const bySkill = perAnswers((content: CourseContent, attempts) => groupBy(attemptsOf(attempts, content.course.id), (a) => a.skillId))
@@ -297,10 +295,7 @@ export function nextSession(content: CourseContent, attempts: readonly Attempt[]
   })
   /* The rest follows the chapters, from the one of the start. Inside it, the order stays: a dialogue needs its rules. */
   const chapters = chaptersOf(content)
-  /* No start chosen: from the stage of the first lesson done. Lessons added before it later must not send the learner back to the rules. */
-  const first = start === undefined && course.stages ? attemptsOf(attempts, course.id).toSorted((a, b) => Date.parse(a.at) - Date.parse(b.at))[0] : undefined
-  const begun = first && chapterOf(content, first.skillId)?.level
-  const from = Math.max(0, chapters.findIndex((c) => (begun ? c.level === begun : start !== undefined && c.skills.includes(start))))
+  const from = Math.max(0, chapters.findIndex((c) => start !== undefined && c.skills.includes(start)))
   const now = chapter === undefined ? undefined : chapterOf(content, chapter)
   const current = now?.skills ?? []
   /** The lessons of a chapter, then its review. */
@@ -337,14 +332,4 @@ export function nextSession(content: CourseContent, attempts: readonly Attempt[]
     ? activityFor(content, attempts, weak.id, { kind: 'fragile' })
     : soonest && activityFor(content, attempts, soonest.id, { kind: 'practice', due: soonest.due! })
   return last ? [last] : []
-}
-
-/** Mastered skills at the end of each day with answers. It can go down. */
-export function masteredHistory(content: CourseContent, attempts: readonly Attempt[]): { day: string; mastered: number }[] {
-  const own = attemptsOf(attempts, content.course.id)
-  const days = [...new Set(own.map((a) => dayOf(a.at)))].sort()
-  return days.map((day) => ({
-    day,
-    mastered: [...courseProgress(content, own.filter((a) => dayOf(a.at) <= day)).values()].filter((s) => s.state === 'mastered').length,
-  }))
 }

@@ -1,5 +1,4 @@
-import { checkChess, type Analyse } from '@opentrame/chess'
-import { checkCourse, type CheckedCourse, type SourceFile } from '@opentrame/schema'
+import type { SourceFile } from '@opentrame/schema'
 import { readdir, readFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 
@@ -14,11 +13,4 @@ export async function readCourse(folder: string): Promise<SourceFile[]> {
       }),
   )
   return files.sort((a, b) => a.path.localeCompare(b.path))
-}
-
-/** Shared checks, then the checks of each subject. */
-export async function checkAll(name: string, files: SourceFile[], analyse: Analyse): Promise<CheckedCourse> {
-  const checked = checkCourse(name, files)
-  for (const { lesson, issue } of checked.lessons) checked.issues.push(...(await checkChess(lesson, issue, analyse)))
-  return checked
 }

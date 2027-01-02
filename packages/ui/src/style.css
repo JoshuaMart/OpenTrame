@@ -90,11 +90,7 @@ main { max-width: 560px; margin: 0 auto; }
 .small { min-height: 48px; padding: 0 var(--s-4); font-size: var(--t-sm); flex: none; }
 .link { align-self: center; min-height: 48px; display: inline-flex; align-items: center; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 5px; }
 .back { align-self: flex-start; min-height: 48px; margin: -8px 0 -8px -4px; padding-right: var(--s-2); display: inline-flex; align-items: center; gap: var(--s-2); color: var(--ink); font-weight: 500; font-size: var(--t-sm); text-decoration: none; }
-.chip { min-height: 48px; margin-right: -4px; padding: 0 var(--s-1); display: inline-flex; align-items: center; gap: var(--s-1); color: var(--muted); font-size: var(--t-sm); font-weight: 500; text-decoration: none; }
-.chip .icon { width: 1.15em; height: 1.15em; }
 .stack { display: grid; gap: var(--s-3); }
-.row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-.row > * { flex: 1 1 auto; }
 
 
 /* Lesson */
@@ -108,7 +104,7 @@ main { max-width: 560px; margin: 0 auto; }
 .badge span { padding: 2px var(--s-2); border-radius: var(--r-full); box-shadow: inset 0 0 0 1px var(--edge); font: 500 var(--t-xs)/1.4 var(--text); }
 .doing h1 { font-size: var(--t-xl); }
 .doing .ep { margin-top: var(--s-2); margin-bottom: -6px; }
-.doing > :is(.primary, .choices, .row), .turn .choices { margin-top: auto; }
+.doing > :is(.primary, .choices), .turn .choices { margin-top: auto; }
 .doing > .primary { position: sticky; bottom: calc(var(--s-4) + var(--safe-b)); z-index: 1; box-shadow: 0 0 0 16px var(--ground); }
 /* What is offered before an exercise: a face, a few words, and the choice at the bottom. */
 .offer > .stack:last-child { margin-top: auto; }
@@ -155,9 +151,6 @@ main { max-width: 560px; margin: 0 auto; }
 :is(.wrong, .note) .sign-mark { background: var(--bad); color: var(--on-bad); }
 .sign-mark .icon { width: 16px; height: 16px; }
 .verdict-box .primary { margin-top: var(--s-2); }
-.moves { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); margin-top: var(--s-1); font-size: var(--t-sm); color: var(--muted); }
-.moves span { display: inline-flex; align-items: center; gap: var(--s-2); }
-.moves svg { width: 32px; height: 13px; overflow: visible; }
 .transcript ol { display: grid; gap: var(--s-3); }
 .transcript .mine { text-align: end; }
 .transcript li > div > :is(small, span) { color: var(--muted); }
@@ -229,19 +222,15 @@ main > .fit-stage:has(+ .transcript)::after { height: max(30%, 88px); }
 .trace .thin { stroke-width: 2.5; }
 .trace .base { stroke-width: 4; }
 .trace .late { stroke-width: 7; }
-.trace .dash { stroke-dasharray: 0.28 2; stroke-dashoffset: -0.42; }
 .trace circle { fill: var(--behind, var(--ground)); stroke: currentColor; }
-.trace .dot { stroke: none; }
 .trace .ring { stroke-width: 2; }
 .trace.mark path, .trace.mini path { stroke-width: 7; }
 .trace.mark .thin, .trace.mini .thin { stroke-width: 2.5; }
 .trace.mini .dots { stroke-width: 5; stroke-dasharray: 0.1 7.5; }
 .trace.mark, .trace.mini { flex: none; }
 .trace .node { stroke-width: 5; }
-.trace .goal { fill: currentColor; stroke: none; }
 .trace text { font: 500 min(var(--t-sm), 4.6vw) var(--text); fill: var(--ink); }
 .trace .strong { font-weight: 600; font-size: var(--t-md); }
-.goal-name { text-align: end; font-size: var(--t-sm); font-weight: 600; }
 .over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -250,86 +239,6 @@ main > .fit-stage:has(+ .transcript)::after { height: max(30%, 88px); }
   @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes appear { from { opacity: 0; } }
 }
-
-/* Chessboard: the wooden one of the club. It keeps its colours in every place. */
-.board-frame {
-  --light: #f3e4cb; --dark: #bd8a63; --wood: #6d4433; --deep: #4b2c22; --line-ink: #2b1a14;
-  position: relative; margin: 0 calc(-1 * var(--s-5)); border-block: solid var(--wood); border-width: 6px 0 1.125rem; box-shadow: 0 4px var(--deep);
-}
-.board { display: grid; grid-template-columns: repeat(8, 1fr); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
-.square { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: var(--light); }
-.square.dark { background: var(--dark); }
-.square.movable { touch-action: none; }
-.square:focus-visible { outline: 3px solid #3a2bd0; outline-offset: -3px; z-index: 3; }
-/* A tint says where, a ring says which one is held: never the tint alone. */
-.square.last { background: #f5cf73; }
-.square.dark.last { background: #dba23f; }
-.square.selected { background: var(--accent); box-shadow: inset 0 0 0 3px var(--line-ink); }
-.square.target::after { content: ''; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: var(--line-ink); opacity: 0.62; }
-.square.capture::after { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 4px solid var(--line-ink); opacity: 0.75; }
-/* The piece the text is about looks like a piece in hand, with the same dots. */
-.square.held { background: var(--accent); box-shadow: inset 0 0 0 3px var(--line-ink); }
-.square.look { background: #f5cf73; box-shadow: inset 0 0 0 2px var(--line-ink); }
-.square.dark.look { background: #dba23f; }
-.square.checked { background: radial-gradient(circle, #ff8a75 35%, #d9553f 100%); }
-.square.checked::before { content: ''; position: absolute; inset: 5%; border-radius: 50%; border: 4px double #6b1420; }
-/* Touched squares: a dot in a ring. After the answer, a cross for a wrong one, a dashed ring for a forgotten one. */
-.square:is(.marked, .missed, .extra)::after { content: ''; position: absolute; inset: 9%; border-radius: 50%; border: 4px solid var(--line-ink); background: rgb(255 206 90 / 0.5); }
-.square.marked { background: var(--accent); }
-.square.missed::after { border-style: dashed; }
-.square.extra::after { border-color: #6b1420; background: linear-gradient(45deg, transparent 45%, #6b1420 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, #6b1420 45% 55%, transparent 55%); }
-.square:is(.marked, .missed, .extra) .piece { z-index: 1; }
-.square:has(.dragged) { z-index: 5; }
-.board .rank, .board .file { position: absolute; font: 600 min(0.6875rem, 3.4vw)/1 var(--text); color: #6a3f2a; pointer-events: none; }
-.board .dark .rank { color: #3b1f13; }
-.board .rank { top: 3px; left: 3px; }
-/* On the wooden edge: a king on the first row would hide it. */
-.board .file { top: 100%; inset-inline: 0; line-height: 1.125rem; text-align: center; color: var(--light); }
-.piece { position: relative; width: 97%; height: 97%; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 1.5px 0 rgb(43 26 20 / 0.28)); }
-.piece :is(.edge, .lines) { fill: none; stroke: var(--piece-line); stroke-width: 1.5; }
-.piece .body { fill: var(--piece); }
-.piece .shade { fill: var(--piece-shade); }
-.piece .lines { stroke: var(--piece-detail); }
-.piece .eye { fill: var(--piece-detail); }
-.piece.white { --piece: #fffaf0; --piece-shade: #e3d0b3; --piece-line: #3b2318; --piece-detail: #3b2318; }
-.piece.black { --piece: #4a3b52; --piece-shade: #2f2338; --piece-line: #1b1222; --piece-detail: #cbb9d4; }
-.piece.dragged { will-change: transform; pointer-events: none; }
-/* Your move is a full yellow line. The reply is hollow. Both have a dark rim, readable on every square. */
-.board-frame > .board-traces { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.board-traces { --line-ink: #2b1a14; }
-.board-traces path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.board-traces .rim { stroke: var(--line-ink); stroke-width: 0.25; }
-.board-traces .ink { stroke: var(--accent); stroke-width: 0.15; }
-.board-traces .hollow .ink { stroke: var(--say); }
-.board-traces .core { stroke: var(--line-ink); stroke-width: 0.06; }
-.board-traces .head { fill: var(--accent); stroke: var(--line-ink); stroke-width: 0.05; }
-.board-traces .hollow .head { fill: var(--line-ink); stroke: var(--say); stroke-width: 0.07; }
-
-/* A lesson with a board fits in one screen. The board does not move from one screen to the next. */
-.on-board { gap: var(--s-2); padding-top: calc(var(--s-1) + var(--safe-t)); padding-bottom: calc(var(--s-4) + var(--safe-b)); }
-/* Its links are 48 px high: that is space enough around them. */
-.on-board > .bar { margin-bottom: calc(-1 * var(--s-2)); }
-.on-board h1 { font: 500 var(--t-sm)/1.4 var(--text); color: var(--hint); letter-spacing: 0; }
-.brief { min-height: 3lh; line-height: 1.45; }
-.brief.task { font-weight: 600; font-size: 1.1875rem; line-height: 1.3; text-wrap: balance; min-height: calc(3 * 1.45 * var(--t-md)); }
-.brief small { display: flex; align-items: center; gap: var(--s-2); margin-bottom: 2px; color: var(--muted); font-weight: 500; }
-/* A problem has a line above, and its instruction fits in one: the board stays as high as in a lesson. */
-.on-board:has(> progress) > h1 { margin-bottom: -6px; }
-.on-board:has(> progress) .brief.task { min-height: 0; }
-.disc { width: 0.85em; height: 0.85em; border-radius: 50%; border: 1.5px solid var(--ink); flex: none; }
-.disc.w { background: #fffaf0; }
-.disc.b { background: #1b1222; }
-/* On a short screen, the board shrinks before the button leaves. 338 px: all the rest, with a correction of four lines. */
-.on-board .board-frame { align-self: center; margin: 0; width: clamp(260px, 100svh - var(--safe-t) - var(--safe-b) - 338px, 100% + 2 * var(--s-5)); }
-.on-board > .hints { font-size: var(--t-sm); line-height: 1.35; }
-.on-board > .row button { min-height: 48px; }
-.on-board > .moves { margin-top: 0; }
-/* The correction fits under the board, so the page does not scroll and the board stays still: the button is beside the title, and no face. */
-.on-board .verdict-box { margin-bottom: calc(-1 * (var(--s-4) + var(--safe-b))); padding-block: var(--s-3) calc(var(--s-3) + var(--safe-b)); grid-template-columns: 1fr auto; gap: var(--s-1) var(--s-3); align-items: center; }
-.on-board .verdict-box > p { grid-area: 2 / 1 / auto / -1; font-size: var(--t-sm); line-height: 1.35; }
-.on-board .verdict h2 { font-size: var(--t-lg); gap: var(--s-2); }
-.on-board .verdict-box .primary { margin-top: 0; min-height: 48px; }
-.brief .moves { margin-top: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .bubble { animation: say 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 55% 100%; }

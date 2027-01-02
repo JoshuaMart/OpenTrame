@@ -1,9 +1,9 @@
 import { useCallback, useState, useSyncExternalStore } from 'react'
-import { ChessExercise, EnglishExercise } from './exercises.tsx'
+import { EnglishExercise } from './exercises.tsx'
 import type { Summary } from './measure.ts'
 import { asText, CONDITIONS, describe, loadResults, saveResults, TESTS, verdictOf, type Condition, type Result, type TestId } from './results.ts'
 import { Screen } from './Screen.tsx'
-import { BoardTest, LineTest } from './tests.tsx'
+import { LineTest } from './tests.tsx'
 
 /* The address keeps the current screen, so the Android back button works. */
 const useRoute = () =>
@@ -38,12 +38,9 @@ export function App() {
     [condition],
   )
   const finishLine = useCallback((s: Summary) => finish('line', s), [finish])
-  const finishBoard = useCallback((s: Summary) => finish('board', s), [finish])
 
   if (route === 'line') return <LineTest onDone={finishLine} />
-  if (route === 'board') return <BoardTest onDone={finishBoard} countTaps={condition === 'talkback'} />
   if (route === 'english') return <EnglishExercise />
-  if (route === 'chess') return <ChessExercise />
 
   const copy = async () => {
     try {
@@ -71,13 +68,11 @@ export function App() {
       <h2>Mesurer</h2>
       <nav className="menu" aria-label="Mesures">
         <a className="primary" href="#line">{TESTS.line}<small>13 s</small></a>
-        <a className="primary" href="#board">{TESTS.board}<small>30 s</small></a>
       </nav>
 
       <h2>Essayer un exercice</h2>
       <nav className="menu" aria-label="Exercices">
         <a className="secondary" href="#english">Anglais, present perfect</a>
-        <a className="secondary" href="#chess">Échecs, mat du couloir</a>
       </nav>
 
       <h2>Résultats</h2>

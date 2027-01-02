@@ -10,13 +10,12 @@ apps/
   mobile/      React, Vite et Capacitor, application de l’apprenant
   editor/      React et Vite, après la première version
 packages/
-  ui/          composants React partagés : étapes d’exercice, échiquier, tracés
+  ui/          composants React partagés : étapes d’exercice, scènes, tracés
   schema/      types et validation des fichiers de cours
   progress/    calcul des états et des révisions
   trace/       géométrie des traits, sans affichage
-  chess/       règles et exercices d’échecs
 tools/
-  check-courses/  contrôle des cours, seul endroit où tourne Stockfish
+  check-courses/  contrôle des cours, et simulation d’un élève
 content/
   courses/     les cours, en YAML
 docs/          ce site
@@ -25,11 +24,11 @@ docs/          ce site
 ## Sens des dépendances
 
 ```text
-apps  →  ui  →  progress, trace, chess  →  schema  ←  content (validé par)
+apps  →  ui  →  progress, trace  →  schema  ←  content (validé par)
 ```
 
 - Un paquet n’importe jamais une application.
-- `schema`, `progress`, `trace` et `chess` n’importent ni React, ni API du navigateur, ni Capacitor. Ils se testent seuls.
+- `schema`, `progress` et `trace` n’importent ni React, ni API du navigateur, ni Capacitor. Ils se testent seuls.
 - `trace` renvoie des données (chemins SVG, points, libellés). `ui` les dessine.
 - `ui` n’appelle jamais Capacitor. L’aperçu de l’éditeur affiche les mêmes composants dans un navigateur ordinaire.
 - Dans `apps/mobile`, les accès à l’appareil passent par des interfaces (`storage`, `secrets`, `speech`). Une version navigateur de chacune permet de développer sans simulateur, et de remplacer une extension défaillante.
@@ -39,13 +38,13 @@ apps  →  ui  →  progress, trace, chess  →  schema  ←  content (validé p
 Un type d’exercice comprend quatre éléments :
 
 1. un schéma dans `packages/schema` ;
-2. si la correction n’est pas évidente, une fonction pure dans le paquet de la matière, comme `judge` dans `packages/chess` ;
+2. si la correction n’est pas évidente, une fonction pure et testée, hors du composant ;
 3. un composant dans `packages/ui/src/steps.tsx`, ajouté au registre `VIEWS` ;
 4. un formulaire dans l’éditeur, quand il existera.
 
 Un nouveau type demande une mise à jour de l’application : il ne se télécharge pas avec un cours (règle Apple 2.5.2).
 
-Les types sont inscrits dans un registre. Le code partagé ne contient pas de `if (course === 'chess')`.
+Les types sont inscrits dans un registre. Le code partagé ne teste jamais l’identifiant d’un cours : le seul cours est donné par `COURSE`, dans `apps/mobile/src/app.ts`.
 
 ## Données
 
@@ -92,7 +91,7 @@ Relevés le 25 décembre 2026.
 - **Capacitor 9.** Demande Node 24, Xcode 27 et Android Studio 2026.1.4 au minimum. Garder la même version majeure pour `@capacitor/*` et les extensions.
 - **Poste du mainteneur.** Au 26 décembre 2026 : outils Android en ligne de commande dans `/opt/homebrew/share/android-commandlinetools` (plateforme 37.0, build-tools 37.0.0) et Java 21. Ni Android Studio, ni émulateur, ni Xcode. `ANDROID_HOME` n’est pas défini par défaut.
 - **Stockage.** Si la lecture échoue, l’application affiche un message et ne démarre pas vide : une progression absente ressemblerait à une progression perdue.
-- **Styles.** Les classes de `packages/ui` et de `apps/mobile` sont globales. Un nom repris (`.file`) a déformé l’échiquier sans qu’aucun test ne le voie. Préfixer les classes d’un composant par son conteneur (`.board .file`), et regarder les écrans après un changement de style.
+- **Styles.** Les classes de `packages/ui` et de `apps/mobile` sont globales. Un nom repris a déjà déformé un dessin sans qu’aucun test ne le voie. Préfixer les classes d’un composant par son conteneur, et regarder les écrans après un changement de style.
 - **pnpm.** Les scripts d’installation sont bloqués par défaut. Autoriser au cas par cas avec `pnpm approve-builds <paquet>`, qui écrit dans `pnpm-workspace.yaml`. Seul `esbuild` est autorisé.
 - **VitePress.** Version 1.6.4 fixée. La 2.0 est encore en alpha.
 - **Maquette.** `docs/public/maquette/d-trace.html` est un fichier autonome généré. Ne pas le modifier ni en copier le code tel quel. Y accéder avec une balise `<a target="_blank">` : un lien Markdown vers ce fichier est vu comme un lien mort.

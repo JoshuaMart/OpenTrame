@@ -10,7 +10,7 @@ import { plural } from './words.ts'
 /** What the test says about the level, and what it does not say. */
 function Level({ content, test }: { content: CourseContent; test: Attempt[] }) {
   const { levels, estimate } = estimateLevel(content, test)
-  if (!levels.length) return <p>Ce test sert à savoir par où commencer. Il ne donne pas {content.course.metric === 'rating' ? 'd’Elo' : 'de niveau'}.</p>
+  if (!levels.length) return <p>Ce test sert à savoir par où commencer. Il ne donne pas de niveau.</p>
   const at = levels.findIndex((l) => l.level === estimate)
   const above = levels[at + 1]
   return (
@@ -104,7 +104,7 @@ export function Result({ content, app, test }: { content: CourseContent; app: Ap
         <h2>Vos réponses</h2>
         <p className="muted">Touchez une réponse pour comprendre.</p>
         <Answers content={content} app={app} test={test} />
-        <a className="link" href={app.followed.includes(content) ? '#progress' : `#start/${course.id}`}>Choisir plus tard</a>
+        <a className="link" href={app.active ? '#progress' : '#welcome'}>Choisir plus tard</a>
       </div>
     </main>
   )

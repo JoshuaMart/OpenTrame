@@ -77,12 +77,6 @@ Elles sont dans le dossier `content/courses`. L’IA les a écrites. D’autres 
 | **Anglais**, plus de vocabulaire | 499 mots de plus, répartis dans 17 épisodes, avec une ou deux lectures par épisode | 63 | 223 |
 | **Anglais**, la prononciation | Le *h*, le *th*, *ship* ou *sheep*, le *-s* final, les lettres muettes, les petits mots avalés, la syllabe forte, le *-ed* | 8 | 53 |
 | **Anglais**, les deux présents | *I work* ou *I’m working* | 1 | 4 |
-| **Échecs**, première partie | Déplacements, échec, mat et pat, roque, promotion, prise en passant | 8 | 18 |
-| **Échecs**, ne plus rien donner | Valeur des pièces, pièces en prise, protéger, mats simples, parer un mat | 10 | 25 |
-| **Échecs**, gagner du matériel | Fourchettes, clouages, enfilades, supprimer un défenseur | 7 | 19 |
-| **Échecs**, finir la partie | Mat du couloir, mat en deux coups, roi et pion, débuter une partie | 8 | 17 |
-| **Échecs**, ouverture avec les Blancs | Système de Londres : mise en place, fou f4 et cavalier e5, attaque du roi, réponses des Noirs, pièges | 12 | 33 |
-| **Échecs**, ouverture avec les Noirs | Pirc et est-indienne : même mise en place, attaquer le centre, plans, attaques des Blancs, pièges | 14 | 33 |
 
 Ces nombres ne comptent pas les deux phrases à dire qui terminent chaque leçon d’anglais sur une règle ou des mots : 594 en tout.
 
@@ -94,14 +88,7 @@ Ces nombres ne comptent pas les deux phrases à dire qui terminent chaque leçon
 pnpm run courses:check
 ```
 
-La commande indique le fichier et la ligne de chaque problème : explication oubliée, deux bonnes réponses, coup d’échecs impossible, autre coup aussi bon que la solution. **Elle ne sait pas si une explication est vraie :** c’est le rôle de la relecture.
-
-## Ajouter une matière
-
-**Décidé :** le projet doit être modulaire.
-
-- Si elle utilise des exercices déjà connus, il suffit d’écrire le cours.
-- Si elle demande un nouveau type d’exercice, comme l’échiquier, il faut aussi du code.
+La commande indique le fichier et la ligne de chaque problème : explication oubliée, deux bonnes réponses, leçon oubliée dans le cours. **Elle ne sait pas si une explication est vraie :** c’est le rôle de la relecture.
 
 ## Proposer un cours
 

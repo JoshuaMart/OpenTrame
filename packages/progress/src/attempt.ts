@@ -10,10 +10,11 @@ export interface Attempt {
   assisted: boolean
   /** New try after the explanation. */
   retry: boolean
-  /** `assessment`: a question of its own, saved under the lesson that it checks. */
+  /**
+   * `assessment`: a question of its own, saved under the lesson that it checks.
+   * `problem`: only in answers to the chess course, removed after the 0.3.0. They are kept, never shown.
+   */
   source: 'lesson' | 'review' | 'placement' | 'problem' | 'assessment'
-  /** Of the problem, when it was answered: the bank can change later. */
-  difficulty?: number | undefined
   /** In a list of words, the ones that were asked. Absent from old answers: see `wordProgress`. */
   words?: string[] | undefined
   /** In the first answer of an assessment, everything that was drawn: the rest of the try can be done later. */

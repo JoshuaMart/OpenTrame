@@ -6,7 +6,7 @@ import type { Look, Place } from '@opentrame/ui'
  */
 export interface Story {
   /** For someone who does not know the app yet. `gain` follows « apprendre à ». */
-  pitch: { subject: string; gain: string; level: string }
+  pitch: { subject: string; gain: string }
   /** The course in one screen, before any choice. Its picture is a real exercise. */
   tour: { title: string; text: string; lesson: string; step: string }
   /** A wrong reply worth showing, with its explanation. */
@@ -39,7 +39,7 @@ const VIOLET = '#b9a2ff'
 const WHITE = '#f4f1fb'
 
 const english: Story = {
-  pitch: { subject: 'l’anglais', gain: 'vous débrouiller en voyage, au restaurant et dans les magasins', level: 'Pour débuter ou reprendre' },
+  pitch: { subject: 'l’anglais', gain: 'vous débrouiller en voyage, au restaurant et dans les magasins' },
   tour: {
     title: 'En anglais, vous tenez la conversation',
     text: 'Au café, à l’hôtel ou dans l’escalier, quelqu’un vous parle et vous choisissez quoi répondre. Les règles utiles viennent juste avant.',
@@ -903,57 +903,4 @@ const english: Story = {
   puzzled: ['Sorry, what was that?', 'Hm? Could you say that again?', 'Sorry, I didn’t catch that.'],
 }
 
-const chess: Story = {
-  pitch: { subject: 'les échecs', gain: 'jouer une partie, gagner des pièces et mater', level: 'Pour débuter ou reprendre' },
-  tour: {
-    title: 'Aux échecs, vous trouvez le bon coup',
-    text: 'On vous montre une position, et c’est à vous de jouer. Vous partez des règles, puis vous apprenez à gagner des pièces et à mater.',
-    lesson: 'lone-king',
-    step: 'king-and-rook',
-  },
-  intro: { place: 'club', who: 'Marcel', line: 'La place est libre. Vous jouez ?', text: 'Vous poussez la porte du club d’échecs. Nino joue trop vite, Rosa n’abandonne jamais, et Marcel vous attend devant l’échiquier.' },
-  cheers: ['Bienvenue ! On va commencer tranquillement.', 'Vous avez déjà joué, ça se voit.', 'Je vais devoir me méfier de vous.'],
-  ends: ['Elle était dure, celle-là. On la reprendra.', 'Pas mal du tout. On en refait une ?', 'Bien joué !'],
-  cast: {
-    Marcel: { skin: 1, hair: 'bald', colour: 'grey', shirt: VIOLET },
-    Nino: { skin: 2, hair: 'curly', colour: 'black', shirt: CORAL },
-    Rosa: { skin: 0, hair: 'bun', colour: 'grey', shirt: GREEN, glasses: true },
-    Idris: { skin: 4, hair: 'short', colour: 'black', shirt: YELLOW, beard: true },
-    Hana: { skin: 1, hair: 'bob', colour: 'black', shirt: BLUE },
-  },
-  episodes: {
-    'piece-moves': { title: 'Le vieux plateau', place: 'club', who: 'Marcel', line: 'Asseyez-vous. On commence par la tour.', text: 'Marcel sort un vieux plateau du placard. Chaque pièce a sa façon d’avancer, et il a tout son temps.' },
-    'check-and-mate': { title: 'Le premier « échec »', place: 'club', who: 'Rosa', line: 'Échec ! Alors, vous faites quoi ?', text: 'Rosa vous annonce « échec », et vous ne savez pas quoi répondre. Elle va vous l’apprendre.' },
-    'special-moves': { title: 'Les coups que l’on oublie', place: 'club', who: 'Hana', line: 'Mais si, j’ai le droit. C’est le roque.', text: 'Hana vient de déplacer deux pièces d’un coup, et elle jure que c’est permis. Elle a raison.' },
-    'piece-values': { title: 'La caisse de Rosa', place: 'club', who: 'Rosa', line: 'Votre tour contre mon cavalier ? Marché conclu.', text: 'Rosa a tenu un magasin pendant trente ans. Aux échecs aussi, elle compte tout. Apprenez à compter avec elle.' },
-    defending: { title: 'Nino revient à la charge', place: 'club', who: 'Nino', line: 'Ah, vous aviez vu ?', text: 'Nino attaque tout ce qui dépasse. Avant de jouer, regardez ce qu’il vise.' },
-    'stopping-mate': { title: 'Le coup du berger', place: 'club', who: 'Nino', line: 'Quatre coups, et c’est fini !', text: 'Nino mate tous les nouveaux en quatre coups. Pas vous, pas cette fois.' },
-    'line-attacks': { title: 'Derrière le roi', place: 'club', who: 'Hana', line: 'Je ne vise pas votre roi. Regardez derrière.', text: 'Hana attaque une pièce, et c’est celle de derrière qu’elle veut. Parfois, elle cache même son attaque derrière l’une des siennes.' },
-    'remove-defender': { title: 'Le garde du corps', place: 'club', who: 'Idris', line: 'Elle est bien gardée. Enfin, elle l’était.', text: 'La pièce que vous voulez est protégée. Idris, lui, commence toujours par s’occuper du gardien.' },
-    'mate-in-two': { title: 'Un coup d’avance', place: 'club', who: 'Hana', line: 'Je sais déjà ce que vous allez jouer.', text: 'Hana prévoit votre réponse, parce qu’elle ne vous en laisse qu’une. À vous d’essayer.' },
-    'king-and-pawn': { title: 'Le petit pion de Marcel', place: 'club', who: 'Marcel', line: 'Il me reste un pion. C’est bien assez.', text: 'Il n’y a presque plus rien sur le plateau, et Marcel sourit. Son dernier pion va peut-être tout changer.' },
-    'opening-basics': { title: 'Les premiers coups', place: 'club', who: 'Idris', line: 'Avant d’attaquer, sortez vos pièces.', text: 'Votre première vraie partie contre Idris approche. Il vous montre comment bien la commencer.' },
-    'hanging-pieces': { title: 'Nino joue trop vite', place: 'club', who: 'Nino', line: 'Moi, je joue vite. Réfléchir, ça m’ennuie.', text: 'Nino joue si vite qu’il oublie de protéger ses pièces. À vous de les repérer, sans oublier les vôtres.' },
-    'basic-mates': { title: 'Rosa attend le mat', place: 'club', who: 'Rosa', line: 'Une dame de plus ? Je n’abandonne pas pour si peu.', text: 'Rosa n’abandonne jamais, même quand il ne lui reste que son roi. Il va falloir aller jusqu’au mat.' },
-    forks: { title: 'Le cavalier d’Idris', place: 'club', who: 'Idris', line: 'Regardez bien mon cavalier.', text: 'Le cavalier d’Idris attaque toujours deux pièces à la fois, et vous ne pouvez en sauver qu’une. Apprenez à lui rendre la pareille.' },
-    'back-rank-mate': { title: 'Le roi bien au chaud', place: 'club', who: 'Hana', line: 'Mon roi est bien, là, derrière ses pions.', text: 'Hana a bien rangé son roi derrière ses pions. Elle n’a pas vu qu’il ne pouvait plus en sortir.' },
-    pins: { title: 'L’arme de Marcel', place: 'club', who: 'Marcel', line: 'Votre cavalier ? Il ne bougera plus.', text: 'Contre Marcel, vos pièces restent bloquées sur place, et ce n’est pas un hasard. Il va vous montrer comment il fait.' },
-    'london-setup': { title: 'Toujours le même début', place: 'club', who: 'Idris', line: 'Le fou d’abord. Le pion ensuite.', text: 'Le tournoi du club approche. Idris commence toujours de la même façon : il vous montre où va chaque pièce, et dans quel ordre.' },
-    'london-pieces': { title: 'Le fou d’Idris', place: 'club', who: 'Idris', line: 'Ce fou-là, j’y tiens.', text: 'Deux pièces font presque tout le travail : un fou que l’on garde, et un cavalier que l’on installe au centre.' },
-    'london-attack': { title: 'Nino se croit à l’abri', place: 'club', who: 'Nino', line: 'Mon roi ? Il est très bien là.', text: 'Le roi de Nino a roqué, et tout a l’air calme. Vos pièces regardent déjà toutes du même côté.' },
-    'london-replies': { title: 'Hana a une réponse', place: 'club', who: 'Hana', line: 'Encore Londres ? Je m’y attendais.', text: 'Hana connaît votre début par cœur. Elle a trois façons de vous gêner : à vous de trouver la réponse.' },
-    'london-traps': { title: 'Les pièges de Rosa', place: 'club', who: 'Rosa', line: 'Servez-vous, il est gratuit, ce pion.', text: 'Rosa ne donne jamais rien pour rien. Apprenez à tendre un piège, et surtout à ne pas tomber dedans.' },
-    'dark-setup': { title: 'De l’autre côté', place: 'club', who: 'Marcel', line: 'Cette fois, vous avez les Noirs.', text: 'Marcel tourne l’échiquier. Avec les Noirs aussi, cinq coups suffisent pour bien commencer.' },
-    'pawn-breaks': { title: 'Le pion qui dérange', place: 'club', who: 'Marcel', line: 'Laissez-lui le centre. Puis attaquez-le.', text: 'Les Blancs ont pris le centre, et Marcel sourit. Un seul pion bien poussé va tout changer.' },
-    'pirc-plans': { title: 'Rosa joue e4', place: 'club', who: 'Rosa', line: 'Le centre est à moi, non ?', text: 'Rosa avance ses deux pions du centre. Vos pièces sont prêtes à les attaquer, d’un côté ou de l’autre.' },
-    'kings-indian-plans': { title: 'Hana joue d4', place: 'club', who: 'Hana', line: 'Je joue loin de votre roi. Et vous ?', text: 'Hana attaque d’un côté, et vous de l’autre. Il faut savoir où aller, et ne pas perdre de temps.' },
-    'white-attacks': { title: 'Nino fonce', place: 'club', who: 'Nino', line: 'J’attaque ! On réfléchira après.', text: 'Nino avance tous ses pions vers votre roi. Restez calme : il laisse beaucoup de trous derrière lui.' },
-    'black-traps': { title: 'La veille du tournoi', place: 'club', who: 'Idris', line: 'Encore un piège, et on y va.', text: 'Demain, c’est le tournoi. Ce soir, Idris vous montre les pièges à tendre avec les Noirs, et ceux à éviter.' },
-  },
-  scenes: {},
-  next: {},
-  reactions: {},
-  puzzled: ['Hm…'],
-}
-
-export const STORIES: Record<string, Story> = { 'english-fr': english, 'chess-fr': chess }
+export const STORIES: Record<string, Story> = { 'english-fr': english }

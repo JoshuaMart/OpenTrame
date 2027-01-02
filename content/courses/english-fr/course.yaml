@@ -5,7 +5,6 @@ locale: fr
 targetLanguage: en
 description: Se présenter, raconter sa journée, voyager, commander au restaurant, faire des achats, raconter son week-end et utiliser les adverbes
 goal: Se débrouiller au quotidien
-metric: skills
 colors:
   background: "#5c1a49"
   line: "#ffb0cf"

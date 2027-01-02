@@ -83,7 +83,7 @@ const Sign = ({ children }: { children: string }) => (
     <text x="192" y="30" textAnchor="middle" className="sign">{children}</text>
   </g>
 )
-export const PLACES = ['party', 'stairs', 'classroom', 'street', 'bus', 'station', 'train', 'hotel', 'airport', 'cafe', 'restaurant', 'shop', 'market', 'office', 'phone', 'club'] as const
+export const PLACES = ['party', 'stairs', 'classroom', 'street', 'bus', 'station', 'train', 'hotel', 'airport', 'cafe', 'restaurant', 'shop', 'market', 'office', 'phone'] as const
 export type Place = (typeof PLACES)[number]
 
 /** Screens take a deep colour from the place. A light or orange wall needs another one: text has to stay readable on it. */
@@ -181,25 +181,5 @@ export const SETS: Record<Place, { wall: string; back: ReactNode; front: ReactNo
     wall: '#39406f',
     back: <><rect x="66" y="-46" width="252" height="430" rx="36" fill="#14132a" /><rect x="76" y="-34" width="232" height="420" rx="26" fill="#86b3c9" /><path d="M76 120q60-30 120 0t112-10v276H76z" fill="#6f9db5" /></>,
     front: <><circle cx="192" cy="300" r="24" fill="#cf4a42" /><path d="M178 303q14-10 28 0" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" /></>,
-  },
-  club: {
-    wall: '#23626a',
-    back: (
-      <>
-        <Shelf y={106} board="#154850" items={[['books', 10, '#d9775c'], ['books', 52, '#e8b85c'], ['plant', 98], ['books', 290, '#d9775c'], ['books', 336, '#8fc3c0']]} />
-        <g transform="translate(262 106)"><path d="M-9-38h18v10q0 12-9 12t-9-12zM-9-34h-7q0 12 8 13M9-34h7q0 12-8 13M0-16v8M-9-1h18v-7H-9z" fill="#e8b85c" stroke="#e8b85c" strokeWidth="2.4" fillRule="evenodd" /></g>
-        <g transform="translate(20 134)"><rect width="66" height="66" rx="3" fill="#e9c9a4" /><g transform="translate(7 7)">{Array.from({ length: 16 }, (_, i) => <rect key={i} x={(i % 4) * 13} y={Math.floor(i / 4) * 13} width="13" height="13" fill={(i + Math.floor(i / 4)) % 2 ? '#8a5a40' : '#f2e6d5'} />)}</g></g>
-        <Lamp x={212} y={-6} cord="#154850" />
-      </>
-    ),
-    front: (
-      <>
-        <Table />
-        <g transform="translate(104 262)"><path d="M14 0H202L216 18H0z" fill="#f2e6d5" />{Array.from({ length: 8 }, (_, i) => <path key={i} d={i % 2 ? `M${14 + i * 23.5} 0h23.5L${(i + 1) * 27 - (i > 3 ? 0 : 0)} 9.5h-25z` : `M${7 + i * 25.2} 9h25.2l${i > 3 ? 2 : -1} 9h-27z`} fill="#6d4433" />)}<path d="M0 18H216v7H0z" fill="#8a5a40" /></g>
-        <path transform="translate(52 204) scale(1.6)" d="M12.5 38c-.2-8 7.5-9.5 8.7-15.8-2.3 1.7-4.7 2-6.2 3.9-1.3 1.7-3.5 2.1-5 .6-1.6-1.6-1.5-3.5-.3-5.3l5-8.2c.3-2.6 1-4.7 2.2-6.7l3.7 3.3C30 10.5 35.5 18.5 34.5 38z" fill="#fbf4e6" />
-        <path transform="translate(52 204) scale(1.6)" d="M22 11C30 11 35.5 18.5 34.5 38H25C28 28 27 18 22 11z" fill="#d9c7ab" />
-        <circle cx="75" cy="231" r="2.4" fill={INK} />
-      </>
-    ),
   },
 }

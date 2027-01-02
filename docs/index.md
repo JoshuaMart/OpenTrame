@@ -2,8 +2,8 @@
 layout: home
 hero:
   name: OpenTrame
-  text: Apprendre pour progresser
-  tagline: Des cours libres, écrits par la communauté et adaptés à chacun.
+  text: Apprendre l’anglais pour progresser
+  tagline: Un cours libre, que chacun peut lire et corriger.
   actions:
     - theme: brand
       text: Documentation humaine

@@ -31,7 +31,7 @@ export function Assessment({ route, app }: { route: string; app: AppState }) {
   const open = openRun(bank, runs, app.day)
   const finished = finishedRun(bank, runs)
   const total = bank.parts.reduce((n, p) => n + p.ask, 0)
-  const name = assessmentName(content, bank.level)
+  const name = assessmentName(bank.level)
 
   const left = drawn ? questionsLeft(bank, { level: bank.level, questions: drawn, answers: [] }) : open ? questionsLeft(bank, open) : []
   const question = doing ? left[0] : undefined
@@ -128,14 +128,14 @@ function Report({ content, app, bank, run, onRetry }: { content: CourseContent; 
     app.follow(course.id, { chapter: ahead.id })
     app.begin(content, app.next(content, choices))
   }
-  const next = ahead && `${begun ? 'Continuer' : 'Commencer'} ${stageIn(content, after!.level!)}`
+  const next = ahead && `${begun ? 'Continuer' : 'Commencer'} ${stageIn(after!.level!)}`
   const ready = verdict === 'ready'
   return (
     <main>
       <Stage place={intro.place} look={intro.look} mood={verdict === 'later' ? 'smile' : 'grin'} bubble={cheerOf(content, 'cheers', ready ? 1 : Math.min(right / Math.max(asked, 1), 0.6))} />
       <div className="page">
-        <p className="ep">{assessmentName(content, bank.level)}</p>
-        <Title>{ready ? (after ? `Vous pouvez commencer ${stageIn(content, after.level!)}` : 'C’est réussi') : TITLES[verdict]}</Title>
+        <p className="ep">{assessmentName(bank.level)}</p>
+        <Title>{ready ? (after ? `Vous pouvez commencer ${stageIn(after.level!)}` : 'C’est réussi') : TITLES[verdict]}</Title>
         <p className="lead">{plural(right, 'bonne réponse', 'bonnes réponses')} sur {asked}. Il en fallait {pass}.</p>
         <ol className="levels">
           {parts.filter((p) => p.asked > 0).map((p) => (

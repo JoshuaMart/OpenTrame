@@ -5,8 +5,8 @@
 <h1 align="center">OpenTrame</h1>
 
 <p align="center">
-  <strong>Apprendre l’anglais et les échecs en vivant une histoire.</strong><br>
-  Une application libre, avec des cours que chacun peut lire et corriger.
+  <strong>Apprendre l’anglais en vivant une histoire.</strong><br>
+  Une application libre, avec des leçons que chacun peut lire et corriger.
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/ecrans.webp" width="900" alt="Trois écrans. À gauche, Nora vous demande votre nom dans un aéroport. Au centre, Tom s’étonne après « I’m a dog », et l’application explique l’erreur. À droite, un cavalier attaque un roi et une tour sur un échiquier.">
+  <img src="docs/assets/ecrans.webp" width="900" alt="Trois écrans. À gauche, Nora vous demande votre nom dans un aéroport. Au centre, Tom s’étonne après « I’m a dog », et l’application explique l’erreur. À droite, les horaires d’une pharmacie, avec une question sur ce qu’ils disent.">
 </p>
 
 Dans OpenTrame, des personnages vous parlent, et ils réagissent à ce que vous répondez.
@@ -37,7 +37,7 @@ Une erreur a une conséquence dans l’histoire, puis une explication qui parle 
 - **Rien pour vous retenir.** Ni pièces, ni classement, ni série quotidienne à tenir.
 - **Tout reste sur le téléphone.** Aucun compte, et les leçons fonctionnent sans réseau. Une fois par jour, l’application demande seulement à GitHub s’il y a une nouvelle version, et on peut le couper.
 - **L’IA est facultative.** Si vous le demandez, avec votre propre clé OpenAI, elle corrige la prononciation et joue une conversation, à l’essai sur un épisode. Votre voix est alors envoyée à OpenAI.
-- **Les cours sont des fichiers texte.** On les corrige sans toucher à l’application.
+- **Les leçons sont des fichiers texte.** On les corrige sans toucher à l’application.
 
 ## Installer l’application
 
@@ -83,10 +83,8 @@ L’iPhone est prévu, mais pas encore construit.
 
 | Pour | Il y a |
 | --- | --- |
-| Apprendre l’anglais, surtout de A1 à A2 | 443 leçons en 28 épisodes : règles, vocabulaire, dialogues, écoute, lecture |
+| Apprendre l’anglais, de A1 à B1 | 443 leçons en 28 épisodes : règles, vocabulaire, dialogues, écoute, lecture |
 | Parler à voix haute | Écouter une phrase, la répéter et comparer, avec une correction en option |
-| Apprendre les échecs à partir des règles | 59 leçons en 27 épisodes : des premiers déplacements aux mats en deux coups, puis une ouverture par couleur (le système de Londres, la Pirc et l’est-indienne) |
-| S’entraîner aux échecs | 792 problèmes, choisis selon votre niveau |
 | Commencer au bon endroit | Un test rapide, ou « Je connais déjà » |
 | Travailler un point précis | Un entraînement par exercice ou par sujet |
 | Changer de téléphone | Une copie de la progression, dans un fichier |
@@ -97,7 +95,7 @@ L’iPhone est prévu, mais pas encore construit.
 - **Les niveaux affichés sont des estimations.** Aucun professeur ne les a vérifiés.
 - **C’est une première version.** Elle n’est pas sur les boutiques, et n’a été essayée que sur un seul téléphone Android.
 
-## Corriger un cours
+## Corriger une leçon
 
 Un exercice ressemble à ceci. Chaque mauvaise réponse a sa propre explication :
 
@@ -123,7 +121,7 @@ Les leçons sont dans [`content/courses`](content/courses). Cette commande les c
 pnpm run courses:check
 ```
 
-Le plus utile aujourd’hui est une relecture par un professeur d’anglais ou un joueur d’échecs. Une erreur se signale dans les [issues](https://github.com/JoshuaMart/OpenTrame/issues).
+Le plus utile aujourd’hui est une relecture par un professeur d’anglais. Une erreur se signale dans les [issues](https://github.com/JoshuaMart/OpenTrame/issues).
 
 ## En savoir plus
 
@@ -143,6 +141,5 @@ Le code est sous [AGPL-3.0](LICENSE) et les cours sous [CC BY-SA 4.0](content/LI
 
 | Élément repris | Licence |
 | --- | --- |
-| Problèmes d’échecs, dans `content/problems/` : positions de [Lichess](https://database.lichess.org/#puzzles) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Icônes [Phosphor](https://phosphoricons.com), dans `packages/ui/src/icons.ts` | [MIT](packages/ui/src/icons.LICENSE) |
 | Polices [Newsreader](https://github.com/productiontype/Newsreader) et [Figtree](https://github.com/erikdkennedy/figtree), ajoutées à la compilation | SIL Open Font 1.1 |

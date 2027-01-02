@@ -2,8 +2,6 @@ import { z } from 'zod'
 import { flag, id, integer, text, version } from './fields.ts'
 
 const colour = z.string().regex(/^#[0-9a-f]{6}$/i, 'écrire une couleur comme "#5c1a49", entre guillemets')
-const square = z.string().regex(/^[a-h][1-8]$/, 'écrire une case, comme e4')
-const uci = z.string().regex(/^[a-h][1-8][a-h][1-8][qrbn]?$/, 'écrire un coup avec ses deux cases, comme e3e8')
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const
 
@@ -14,8 +12,6 @@ const skill = z.strictObject({
   title: text,
   theme: id,
   level: z.enum(LEVELS, 'écrire A1, A2, B1 ou B2').optional(),
-  /** In a course with `stages`, the one this skill belongs to. */
-  stage: id.optional(),
   /** Skills to know before this one. */
   requires: z.array(id).default([]),
   /** Close items of the CEFR-J Grammar Profile. A reference for the level, not a proof. */
@@ -26,14 +22,12 @@ const skill = z.strictObject({
   practice: z.array(id).default([]),
 })
 
-const courseBase = {
+export const courseSchema = z.strictObject({
   schema: version,
   id,
   title: text,
   /** Language of the interface and explanations. */
   locale: z.string().regex(/^[a-z]{2}$/, 'écrire un code de langue, comme fr'),
-  /** Published courses that are now a part of this one. Their answers count here. */
-  formerly: z.array(id).default([]),
   /** Language being learnt, for pronunciation and screen readers. */
   targetLanguage: z.string().regex(/^[a-z]{2}$/, 'écrire un code de langue, comme en').optional(),
   description: text,
@@ -42,25 +36,9 @@ const courseBase = {
   themes: z.array(z.strictObject({ id, title: text, /** One of `groups`. */ group: id.optional() })).min(1),
   /** Themes that go together, such as grammar: shown under one title, and trained all at once. */
   groups: z.array(z.strictObject({ id, title: text })).min(1).optional(),
-  /**
-   * For a subject without a scale such as A1 to B2. In order. `text` says what one can do at the end.
-   * `beyond`: after the goal of the course. The quick test leaves it out.
-   */
-  stages: z.array(z.strictObject({ id, title: text, text, beyond: flag.default(false) })).min(2).optional(),
   /** The order is the order of the course. */
   skills: z.array(skill).min(1),
-}
-
-export const courseSchema = z.discriminatedUnion('metric', [
-  z.strictObject({ ...courseBase, metric: z.literal('skills') }),
-  z.strictObject({
-    ...courseBase,
-    metric: z.literal('rating'),
-    rating: z
-      .strictObject({ start: integer, target: integer })
-      .refine((r) => r.start < r.target, 'target doit être plus grand que start'),
-  }),
-])
+})
 
 const explanation = z.strictObject({
   id,
@@ -260,96 +238,7 @@ const sounds = z
     })
   })
 
-/** Three lines above the board. More would push the board, or its button, off the screen. */
-export const MAX_BOARD_TEXT = 130
-
-/** The side at the bottom of the board. White, unless the lesson is played with Black. An exercise with moves turns the board by itself. */
-const view = z.enum(['w', 'b'], 'écrire w ou b').optional()
-
-/** One idea, and the board shows it. */
-const chessExplanation = z.strictObject({
-  id,
-  type: z.literal('chess-explanation'),
-  text: text.max(MAX_BOARD_TEXT, `${MAX_BOARD_TEXT} caractères au plus : au-delà, faire une deuxième explication`),
-  fen: text,
-  /** Moves drawn on the board. */
-  arrows: z.array(uci).optional(),
-  /** A piece of the side to move: every square it can go to gets a dot. */
-  moves: square.optional(),
-  /** Squares the text speaks about. */
-  look: z.array(square).optional(),
-  view,
-})
-
-/** What a single move has to do, when a rule is learnt. Several moves can be right: the check compares them with the rules. */
-export const RULES = ['capture', 'check', 'castle', 'promote', 'en-passant', 'safe'] as const
-
-/** Squares to touch. The answer is computed from the position, never written. */
-const chessSquares = z
-  .strictObject({
-    id,
-    type: z.literal('chess-squares'),
-    prompt: text.max(MAX_BOARD_TEXT, `${MAX_BOARD_TEXT} caractères au plus`),
-    fen: text,
-    /** `reach`: where the piece on `square` can go. `defenders`: the pieces that protect it. `hanging`: attacked pieces of `side` that nothing protects. */
-    ask: z.enum(['reach', 'defenders', 'hanging']),
-    square: square.optional(),
-    side: z.enum(['w', 'b']).optional(),
-    view,
-    hint: text,
-    success: text,
-  })
-  .superRefine((step, ctx) => {
-    if (step.ask === 'hanging' ? !step.side || step.square : !step.square || step.side)
-      ctx.addIssue({ code: 'custom', path: ['ask'], message: step.ask === 'hanging' ? 'hanging demande side, et pas square' : `${step.ask} demande square, et pas side` })
-  })
-
-const chessLine = z
-  .strictObject({
-    id,
-    type: z.literal('chess-line'),
-    /** What to do. The app already says which side the learner plays. */
-    prompt: text.max(MAX_BOARD_TEXT, `${MAX_BOARD_TEXT} caractères au plus`),
-    fen: text,
-    /** `plan`: the prompt, then each `after`, asks for one idea. The move is sound, and others can be as good: they do not do what is asked. */
-    goal: z.enum(['mate', 'material', 'plan', ...RULES]),
-    hints: z.array(text).max(2),
-    moves: z
-      .array(
-        z.strictObject({
-          play: uci,
-          /** Other right moves, for a rule, or at the end of a plan. */
-          also: z.array(uci).default([]),
-          mistakes: z.array(z.strictObject({ moves: z.array(uci).min(1), feedback: text })).default([]),
-          /** Shown after any other wrong move, so it must be true for all of them. */
-          fallback: text,
-          reply: uci.optional(),
-          /** Shown after the reply. */
-          after: text.optional(),
-        }),
-      )
-      .min(1),
-    success: text,
-  })
-  .superRefine((step, ctx) => {
-    const plan = step.goal === 'plan'
-    const rule = !plan && step.goal !== 'mate' && step.goal !== 'material'
-    if (rule && step.moves.length > 1) ctx.addIssue({ code: 'custom', path: ['moves'], message: `${step.goal} se joue en un seul coup` })
-    step.moves.forEach((move, i) => {
-      const last = i === step.moves.length - 1
-      if (!rule && !plan && move.also.length) ctx.addIssue({ code: 'custom', path: ['moves', i, 'also'], message: `also ne sert pas avec ${step.goal}` })
-      /* The reply and the next move are written for one position only. */
-      if (plan && !last && move.also.length) ctx.addIssue({ code: 'custom', path: ['moves', i, 'also'], message: 'avec plan, also ne sert qu’au dernier coup' })
-      if (!last && !move.reply)
-        ctx.addIssue({ code: 'custom', path: ['moves', i], message: 'il manque reply, la réponse de l’adversaire' })
-      if (last && move.reply)
-        ctx.addIssue({ code: 'custom', path: ['moves', i, 'reply'], message: 'le dernier coup est celui de l’élève : pas de reply' })
-      if (move.after && !move.reply)
-        ctx.addIssue({ code: 'custom', path: ['moves', i, 'after'], message: 'after se place après une réponse de l’adversaire' })
-    })
-  })
-
-export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, listening, speaking, sounds, reading, chessExplanation, chessSquares, chessLine])
+export const stepSchema = z.discriminatedUnion('type', [explanation, gapChoice, dialogue, words, listening, speaking, sounds, reading])
 
 export const lessonSchema = z
   .strictObject({
@@ -375,7 +264,7 @@ export type Lesson = z.output<typeof lessonSchema>
 export type Step = z.output<typeof stepSchema>
 export type StepOf<T extends Step['type']> = Extract<Step, { type: T }>
 
-const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'listening', 'speaking', 'sounds', 'reading', 'chess-squares', 'chess-line']
+const EXERCISES: readonly Step['type'][] = ['gap-choice', 'dialogue', 'words', 'listening', 'speaking', 'sounds', 'reading']
 export const isExercise = (step: Step) => EXERCISES.includes(step.type)
 /** Has a right answer. A review made of sentences to repeat would never end: nothing in it counts. */
 export const isScored = (step: Step) => isExercise(step) && step.type !== 'speaking'

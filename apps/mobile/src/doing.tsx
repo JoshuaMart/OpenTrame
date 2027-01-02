@@ -7,7 +7,7 @@ import { coachWith } from './coach.ts'
 import { conversationOf } from './conversation.tsx'
 import { mic } from './mic.ts'
 import { CoachOffer } from './pronunciation.tsx'
-import { assessmentName, chapterFor, chapterSummary, nameOf, stageName, Steps, Title, Track, usePlace } from './screens.tsx'
+import { assessmentName, chapterFor, chapterSummary, nameOf, Steps, Title, Track, usePlace } from './screens.tsx'
 import { useSpeech } from './speech.ts'
 import { cheerOf, episodeOf, nextOf, stagingOf } from './staging.ts'
 import { REPOSITORY } from './update.ts'
@@ -65,10 +65,8 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
   const quit = <a className="back" href={`#${session.from}`}><Icon name="close" />Quitter</a>
   if (step.type === 'speaking' && course.targetLanguage === 'en' && mic && !app.voiceKey && !app.profile.coachOffered)
     return <main className="page doing offer"><div className="bar">{quit}</div><CoachOffer app={app} staging={stagingOf(content, chapter, lesson.id, step.id)} /></main>
-  /* The board and its correction need the room: the title of the lesson is only read aloud. */
-  const onBoard = step.type.startsWith('chess-')
   return (
-    <main className={`page doing${onBoard ? ' on-board' : ''}`}>
+    <main className="page doing">
       <div className="bar">
         {quit}
         <span className="where">
@@ -78,8 +76,8 @@ export function Doing({ session, app }: { session: Session; app: AppState }) {
       </div>
       <Track at={here} total={total} />
       {/* A lesson was chosen a moment ago: its episode and its number take room, and help nobody answer. A review says why it asks. */}
-      {!onBoard && isReview && step.type !== 'dialogue' && <p className="ep">{place.part.reason.kind === 'checkpoint' || place.part.reason.kind === 'training' ? nameOf(content, place.part) : 'Révision'}</p>}
-      <div className={step.type === 'dialogue' || step.type === 'listening' || onBoard ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
+      {isReview && step.type !== 'dialogue' && <p className="ep">{place.part.reason.kind === 'checkpoint' || place.part.reason.kind === 'training' ? nameOf(content, place.part) : 'Révision'}</p>}
+      <div className={step.type === 'dialogue' || step.type === 'listening' ? 'hidden' : undefined}><Title key={at}>{lesson.title}</Title></div>
       <MicContext value={mic}>
       <CoachContext value={coach}>
       <SpeechContext value={speech}>
@@ -154,7 +152,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
         {main.type === 'lesson' && <p className="place"><Steps steps={steps} />{plural(done, 'leçon faite', 'leçons faites')} sur {line.total} dans cet épisode</p>}
         {main.type === 'lesson' && <p className="lead">{lessons.find((l) => l.id === last)!.title}</p>}
         {results.length > 0 && <p>{plural(right, 'bonne réponse', 'bonnes réponses')} sur {results.length} du premier coup{parts.length > 1 && main.type === 'lesson' && ', révisions comprises'}.</p>}
-        {review?.stage && review.state === 'done' && <p className="lead">Vous avez fait toutes les leçons {course.stages ? `de l’étape « ${stageName(content, chapter.level)} »` : chapter.level ? `de niveau ${chapter.level}` : 'du cours'}.</p>}
+        {review?.stage && review.state === 'done' && <p className="lead">Vous avez fait toutes les leçons {chapter.level ? `de niveau ${chapter.level}` : 'du cours'}.</p>}
         {suite && <p className="lead"><b>À suivre…</b> {suite}</p>}
         <div className="stack">
           {training ? (
@@ -164,7 +162,7 @@ function Finished({ session, app, results }: { session: Session; app: AppState; 
             </>
           ) : check ? (
             <>
-              <a className="primary" href={`#level/${course.id}/${check.level}`}><span>{assessmentName(content, check.level)}</span><Icon name="go" /></a>
+              <a className="primary" href={`#level/${course.id}/${check.level}`}><span>{assessmentName(check.level)}</span><Icon name="go" /></a>
               <a className="secondary" href="#">C’est tout pour aujourd’hui</a>
             </>
           ) : goesOn ? (

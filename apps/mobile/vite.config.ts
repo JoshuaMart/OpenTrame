@@ -1,6 +1,6 @@
-import { checkCourse, planned, problemsSchema, published } from '@opentrame/schema'
+import { checkCourse, planned, published } from '@opentrame/schema'
 import react from '@vitejs/plugin-react'
-import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs'
+import { appendFileSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 
@@ -29,10 +29,7 @@ function courses(): Plugin {
           const { course, lessons, assessments, issues } = checkCourse(name, files)
           const errors = issues.filter((i) => i.level === 'error')
           if (errors.length || !course) this.error(errors.map((e) => `${e.file}:${e.line ?? 1} ${e.place ?? ''} ${e.message}`).join('\n'))
-          const bank = join(root, '../problems', `${name}.json`)
-          if (existsSync(bank)) this.addWatchFile(bank)
-          const problems = existsSync(bank) ? problemsSchema.parse(JSON.parse(readFileSync(bank, 'utf8'))) : []
-          return { course: published(course), lessons: lessons.map((l) => l.lesson), assessments, planned: planned(course), problems }
+          return { course: published(course), lessons: lessons.map((l) => l.lesson), assessments, planned: planned(course) }
         })
       return `export default ${JSON.stringify(all, (_, v: unknown) => (typeof v === 'string' ? glue(v) : v))}`
     },

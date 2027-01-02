@@ -20,7 +20,7 @@ const question = z.strictObject({
 export const assessmentSchema = z
   .strictObject({
     schema: version,
-    /** The level, or the stage of the course, that is checked. */
+    /** The level that is checked. */
     level: text,
     ai: flag.default(false),
     reviewers: z.array(id),
@@ -71,7 +71,7 @@ function sentencesOf(step: Step): string[] {
 export function checkAssessment(file: string, source: string, course: Course, lessons: readonly Lesson[]): { data: Assessment | null; issues: Issue[] } {
   const { data, issues, issue } = parseFile(file, source, assessmentSchema)
   if (!data) return { data, issues }
-  const levels = course.stages?.map((s) => s.id) ?? [...new Set(course.skills.flatMap((s) => s.level ?? []))]
+  const levels = [...new Set(course.skills.flatMap((s) => s.level ?? []))]
   if (!levels.some((l) => l === data.level)) issues.push(issue(['level'], `le cours n’a pas de niveau ${data.level}`))
   const taught = new Map(lessons.flatMap((l) => l.steps.flatMap((s) => sentencesOf(s).map((t) => [t, l.id] as const))))
   const asked = new Map<string, string>()

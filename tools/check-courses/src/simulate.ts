@@ -2,7 +2,7 @@ import { courseProgress, dayFromNumber, dayNumber, isRepeated, nextSession, type
 import { checkCourse, isExercise, published, type Step } from '@opentrame/schema'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { readCourse } from './check.ts'
+import { readCourse } from './read.ts'
 
 /*
  * A learner who does not exist, to see what the choice of the sessions gives over months: how late the reviews are, how long the sessions are.

@@ -1,10 +1,11 @@
+import type { Level } from '@opentrame/schema'
 import { attemptsOf, courseProgress, isPassed, isRepeated, key, lessonsOf, review, type Activity, type CourseContent } from './course.ts'
 import { chaptersOf, chapterSteps, type Chapter } from './chapters.ts'
 import { isTest, type Attempt } from './attempt.ts'
 
-/** Chapters of one level, or of one stage of the course, in order. A course without either has one. */
+/** Chapters of one level, in order. A course without levels has one stage. */
 export interface Stage {
-  level: string | null
+  level: Level | null
   chapters: Chapter[]
 }
 

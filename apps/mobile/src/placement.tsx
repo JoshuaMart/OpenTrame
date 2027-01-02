@@ -17,8 +17,8 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
   if (!content) return <Home app={app} />
   const { course, lessons } = content
   const skill = course.skills.find((s) => s.id === only)
-  /* The course is followed at the end only: leaving the test must not skip the choice of a start. */
-  const back = only ? `chapter/${courseId}/${only}` : app.followed.includes(content) ? 'progress' : `start/${courseId}`
+  /* The course starts at the end only: leaving the test must not skip the choice of a start. */
+  const back = only ? `chapter/${courseId}/${only}` : app.active ? 'progress' : 'welcome'
 
   const intro = introOf(content)
 
@@ -45,7 +45,7 @@ export function Placement({ route, app }: { route: string; app: AppState }) {
       setAnswers([...answers, { ...question, correct }])
     }
     return (
-      <main className={`page doing${step.type.startsWith('chess-') ? ' on-board' : ''}`}>
+      <main className="page doing">
         <div className="bar">
           <button type="button" className="back" onClick={() => (answers.length ? setStopped(true) : go(back))}><Icon name="close" />Arrêter</button>
           <span>{only ? `Question ${answers.length + 1} sur ${PASS}` : `Question ${answers.length + 1}`}</span>

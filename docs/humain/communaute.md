@@ -31,4 +31,4 @@ Un professeur peut indiquer ses cours particuliers, ses tarifs et un lien vers s
 
 ## Devenir relecteur reconnu
 
-**À choisir :** les critères précis. Piste : plusieurs relectures jugées utiles, ou une compétence vérifiée dans la matière.
+**À choisir :** les critères précis. Piste : plusieurs relectures jugées utiles, ou une compétence vérifiée en anglais.
