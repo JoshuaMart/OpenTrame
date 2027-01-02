@@ -60,7 +60,14 @@ Code : `apps/mobile/src/update.ts`, depuis la 0.1.1. L’application lit la dern
 
 **Le dépôt ne doit pas changer d’adresse sans une version qui connaît la nouvelle.** Seul un fichier de ce dépôt est proposé. Android vérifie ensuite la signature.
 
-Pour renommer le dépôt : publier d’abord, à l’ancienne adresse, une version qui accepte les deux, puis le renommer sur GitHub. Les versions jusqu’à la 0.3.0 ne proposeront plus de mise à jour après le changement : il faudra installer la suivante à la main. Changer alors `update.ts`, `README.md`, `docs/.vitepress/config.mts` et cette page. Ne jamais recréer un dépôt à l’ancienne adresse : GitHub cesserait de rediriger.
+**Renommer le dépôt en `LibreAnglais`** (P110), dans cet ordre :
+
+1. Publier à l’ancienne adresse une version plus récente que la 0.3.0. Le code accepte déjà les fichiers des deux adresses (`ADDRESSES`).
+2. Laisser le temps aux téléphones de l’installer. Une version jusqu’à la 0.3.0 ne proposera plus rien après le changement : il faudra installer la suivante à la main.
+3. Renommer le dépôt sur GitHub, exactement `LibreAnglais`. La demande continue de partir vers l’ancienne adresse, et GitHub la redirige.
+4. Changer `REPOSITORY` et `LATEST` dans `update.ts`, `README.md`, `docs/.vitepress/config.mts`, cette page et l’adresse de `git remote`. Garder l’ancienne adresse dans `ADDRESSES` ne sert alors plus.
+
+**Ne jamais recréer un dépôt à l’ancienne adresse :** GitHub cesserait de rediriger.
 
 ## Les licences
 
