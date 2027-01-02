@@ -52,6 +52,7 @@ Quand du code existe pour un format ou un calcul, **le code devient la référen
 ## Règles du produit à ne pas casser
 
 - Toute fonction d’apprentissage marche sans IA et sans réseau.
+- Les leçons se corrigent et se relisent sur GitHub : pas d’éditeur web (D60).
 - Un seul cours, l’anglais (D56) : pas d’écran pour choisir un cours.
 - Retirer un cours ou une leçon ne supprime aucune réponse. Seule la remise à zéro efface, après confirmation.
 - Une réponse fausse affiche une explication, jamais seulement « faux ».

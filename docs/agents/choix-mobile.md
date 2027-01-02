@@ -8,6 +8,8 @@ Capacitor, car l’aperçu de l’éditeur et l’application affichent les mêm
 
 Changer d’avis si l’essai échoue, ou si l’aperçu fidèle n’est plus une exigence.
 
+**Depuis le 2 janvier 2027, l’éditeur n’est plus prévu (D60).** Le choix ne change pas : l’application existe, l’essai a réussi, et les mêmes composants servent à développer dans un navigateur.
+
 ## Comparaison
 
 | | Capacitor 9 | Expo | Flutter |

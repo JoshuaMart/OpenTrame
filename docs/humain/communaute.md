@@ -1,6 +1,6 @@
 # Communauté et professeurs
 
-**Décidé :** les contributeurs sont mis en avant, en particulier les professeurs qui donnent des cours particuliers. Cette brique vient après l’éditeur.
+**Décidé :** les contributeurs sont mis en avant, en particulier les professeurs qui donnent des cours particuliers. Cette brique viendra plus tard, quand il y aura des contributeurs.
 
 ## Où les contributeurs apparaissent
 

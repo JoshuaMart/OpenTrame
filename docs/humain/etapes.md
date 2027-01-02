@@ -9,8 +9,8 @@
 3. **Format des cours.** Quelques leçons, avec une vérification automatique. Terminé : le format est validé, avec [huit leçons](./cours#les-premieres-lecons).
 4. **Application mobile.** La [première version](./premiere-version), installée sur un téléphone. **C’est l’étape en cours**, voir [Application](./application#ou-en-est-elle).
 5. **Essai réel.** Deux semaines d’utilisation, puis corrections.
-6. **Éditeur et relecture.** Ouvrir l’écriture des cours aux autres.
-7. **Profils et professeurs.**
+6. **Relecture.** Trouver au moins un professeur et faire [relire les leçons](./relecture) sur GitHub.
+7. **Profils et professeurs**, quand il y aura des contributeurs.
 8. **IA**, d’abord avec sa propre clé.
 9. **Abonnement**, si l’application est utilisée.
 

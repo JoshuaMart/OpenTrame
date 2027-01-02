@@ -9,8 +9,8 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D1 | 2026-12-25 | Projet libre, gratuit et communautaire | Demande de départ |
 | D2 | 2026-12-25 | L’IA passe par la clé de l’utilisateur ou un abonnement | Seule partie qui coûte à l’usage |
 | D3 | 2026-12-25 | **Remplacé par D56.** Anglais et échecs, à égalité | Les deux besoins du mainteneur |
-| D4 | 2026-12-25 | Apprenant sur mobile, éditeur sur le web | Choix du mainteneur |
-| D5 | 2026-12-25 | Contribution par le code ou par une interface | Ouvrir aux non-développeurs |
+| D4 | 2026-12-25 | **Éditeur retiré par D60.** Apprenant sur mobile, éditeur sur le web | Choix du mainteneur |
+| D5 | 2026-12-25 | **Remplacé par D60.** Contribution par le code ou par une interface | Ouvrir aux non-développeurs |
 | D6 | 2026-12-25 | Relecture des cours par des pairs | Éviter les erreurs reprochées à Duolingo |
 | D7 | 2026-12-25 | Contributeurs et professeurs mis en avant selon leurs contributions | Donner envie de contribuer |
 | D8 | 2026-12-25 | Gamification facultative | Le but est de progresser |
@@ -65,6 +65,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | D57 | 2027-01-02 | Changer le nom du projet pour un seul mot, plus clair, qui convienne aussi au dépôt | Demande du mainteneur. Remplace D11. Le mot est choisi en D58 |
 | D58 | 2027-01-02 | Nom : LibreAnglais. Ce qui garde l’ancien nom est en P109 | « Ok pour LibreAnglais » |
 | D59 | 2027-01-02 | `apps/trial`, l’application d’essai de D15, est supprimée | Demande du mainteneur. Elle a servi à choisir la technique (D16) et n’a plus d’usage. Son code est dans le commit `af5302f`, ses résultats dans [Choix mobile](./choix-mobile#resultats-sur-telephone) |
+| D60 | 2027-01-02 | Pas d’éditeur web. Les leçons se signalent, se corrigent et se relisent [sur GitHub](/humain/relecture) | Demande du mainteneur, sur la recommandation d’un agent : rien n’était construit, et il manque des relecteurs, pas un outil d’écriture. Remplace D5 et la deuxième partie de D4 ; la relecture par des pairs (D6) reste. À revoir si des professeurs qui n’utilisent pas GitHub veulent contribuer |
 
 ## Proposé
 
@@ -73,7 +74,7 @@ Journal des choix. Ajouter une ligne, ne pas réécrire l’histoire : un choix 
 | P1 | [Première version](/humain/premiere-version) sans serveur, compte, éditeur ni IA, sauf la correction de la prononciation (D47) et une conversation à l’essai (P75) | Tout construire d’un coup |
 | P2 | Un seul dépôt TypeScript, espaces de travail pnpm | Un dépôt par application |
 | P3 | Mobile avec Expo. **Remplacé par P12** | Application web installable. Écartée après D4 |
-| P4 | Éditeur avec React et Vite | Autre cadre que l’application : pas de composants partagés |
+| P4 | **Retiré par D60.** Éditeur avec React et Vite | Autre cadre que l’application : pas de composants partagés |
 | P5 | Cours en YAML dans le dépôt. **Décidé, voir D17** | Base de données : pas de relecture par pull request |
 | P6 | Deux accords, dont un d’un relecteur reconnu | Un seul accord |
 | P7 | Pas de classement au nombre de contributions | Classement : favorise la quantité |
@@ -191,7 +192,7 @@ P26 à P36 ont été choisis le 26 décembre 2026 par un agent, à la demande du
 | O2 | Licence des cours. **Répondu par D20** | | |
 | O3 | Plateforme de test. **Répondu par D14** | | |
 | O4 | Source de l’Elo affiché. **Répondu par D21** | | |
-| O5 | Critères du relecteur reconnu | Aucune | Éditeur |
+| O5 | Critères du relecteur reconnu | Aucune | Premières relectures |
 | O6 | Aide visuelle pour la prononciation et les situations | Aucune | Leçons concernées |
 | O7 | Marque « LibreAnglais » à l’INPI | À vérifier par le mainteneur | Nom de domaine, publication |
 | O8 | Identifiant de l’application (`dev.opentrame.app` pour l’instant) | Nom de domaine du projet, inversé. **Impossible à changer après publication** | Publication sur les boutiques |

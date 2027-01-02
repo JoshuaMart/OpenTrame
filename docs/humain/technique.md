@@ -18,7 +18,7 @@ Tout est écrit en TypeScript et rangé dans un seul dépôt.
 
 Capacitor transforme une application web en application iPhone et Android.
 
-- **Un seul code** pour l’application et l’aperçu de l’éditeur : l’auteur voit exactement ce que verra l’apprenant.
+- **Un seul code** pour le téléphone et le navigateur : on essaie chaque écran sur l’ordinateur.
 - **La maquette D est déjà en technologies web.** On en reprend l’aspect sans tout redessiner.
 - **Une version web** devient possible sans repartir de zéro.
 - **Plus de contributeurs possibles**, car ces outils sont très répandus.
@@ -31,7 +31,7 @@ Le point faible : l’affichage passe par un navigateur intégré, donc un peu m
 |---|---|
 | **Wails** | Très bon pour un logiciel de bureau en Go. Le mobile vient de sortir de l’expérimental, le 23 décembre 2026, avec encore des bugs sur Android |
 | **Flutter** | Le plus sûr pour la fluidité, et choisi par Lichess. Mais il faudrait réécrire la maquette et une partie de la logique. C’était la solution de repli |
-| **Expo** | Solide et plus fluide, mais l’aperçu de l’éditeur serait une traduction de l’application, avec des écarts à vérifier |
+| **Expo** | Solide et plus fluide, mais la version dans un navigateur serait une traduction de l’application, avec des écarts à vérifier |
 
 La comparaison complète est dans [Choix mobile](/agents/choix-mobile).
 

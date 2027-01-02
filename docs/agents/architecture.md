@@ -1,13 +1,12 @@
 # Architecture
 
-**Proposé** (P1, P2, P4 et P5), sauf l’application mobile, **décidée** (D16). Tout existe, sauf `apps/editor`.
+**Proposé** (P1 et P2), sauf l’application mobile (D16) et le format des cours (D17), **décidés**. Tout existe.
 
-## Arborescence visée
+## Arborescence
 
 ```text
 apps/
   mobile/      React, Vite et Capacitor, application de l’apprenant
-  editor/      React et Vite, après la première version
 packages/
   ui/          composants React partagés : étapes d’exercice, scènes, tracés
   schema/      types et validation des fichiers de cours
@@ -29,17 +28,16 @@ apps  →  ui  →  progress, trace  →  schema  ←  content (validé par)
 - Un paquet n’importe jamais une application.
 - `schema`, `progress` et `trace` n’importent ni React, ni API du navigateur, ni Capacitor. Ils se testent seuls.
 - `trace` renvoie des données (chemins SVG, points, libellés). `ui` les dessine.
-- `ui` n’appelle jamais Capacitor. L’aperçu de l’éditeur affiche les mêmes composants dans un navigateur ordinaire.
+- `ui` n’appelle jamais Capacitor. Les composants s’affichent donc aussi dans un navigateur ordinaire, pour développer.
 - Dans `apps/mobile`, les accès à l’appareil passent par des interfaces (`storage`, `secrets`, `speech`). Une version navigateur de chacune permet de développer sans simulateur, et de remplacer une extension défaillante.
 
 ## Ajouter un type d’exercice
 
-Un type d’exercice comprend quatre éléments :
+Un type d’exercice comprend trois éléments :
 
 1. un schéma dans `packages/schema` ;
 2. si la correction n’est pas évidente, une fonction pure et testée, hors du composant ;
-3. un composant dans `packages/ui/src/steps.tsx`, ajouté au registre `VIEWS` ;
-4. un formulaire dans l’éditeur, quand il existera.
+3. un composant dans `packages/ui/src/steps.tsx`, ajouté au registre `VIEWS`.
 
 Un nouveau type demande une mise à jour de l’application : il ne se télécharge pas avec un cours (règle Apple 2.5.2).
 
@@ -78,7 +76,7 @@ Examiné le 25 décembre 2026, à la demande du mainteneur. Version 3.2.0.
 
 - iOS et Android ne sont plus « expérimentaux » depuis la [version 3.2.0](https://github.com/wailsapp/wails/releases/tag/v3.2.0), parue le 23 décembre 2026. Le README disait encore le contraire ([ticket 6781](https://github.com/wailsapp/wails/issues/6781)).
 - Sur Android, l’heure locale peut être celle d’UTC ([ticket 6189](https://github.com/wailsapp/wails/issues/6189), ouvert). Notre calcul dépend du jour local.
-- La logique en Go devrait être réécrite en TypeScript pour l’éditeur web, ou compilée en WebAssembly.
+- La logique en Go devrait être réécrite en TypeScript pour la version dans un navigateur, ou compilée en WebAssembly.
 - L’affichage passe aussi par une WebView : Wails n’apporte pas de rendu natif en échange.
 
 À réexaminer si le projet veut une application de bureau.

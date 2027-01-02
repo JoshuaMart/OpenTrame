@@ -1,6 +1,6 @@
 # Application mobile
 
-C’est là que l’on apprend. **Décidé :** l’application est mobile, l’éditeur de cours est sur le web.
+C’est là que l’on apprend. **Décidé :** l’application est mobile.
 
 ## Où en est-elle ?
 

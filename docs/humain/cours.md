@@ -90,6 +90,6 @@ pnpm run courses:check
 
 La commande indique le fichier et la ligne de chaque problème : explication oubliée, deux bonnes réponses, leçon oubliée dans le cours. **Elle ne sait pas si une explication est vraie :** c’est le rôle de la relecture.
 
-## Proposer un cours
+## Proposer une leçon
 
-**Décidé :** on peut passer par le code ou par une [interface web](./editeur). Les deux donnent le même fichier et suivent la même relecture.
+**Décidé :** les leçons se proposent et se corrigent sur GitHub, puis suivent la même [relecture](./relecture).

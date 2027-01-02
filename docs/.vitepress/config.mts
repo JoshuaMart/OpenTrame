@@ -25,7 +25,7 @@ const humain = [
   {
     text: 'Contribuer',
     items: [
-      { text: 'Éditeur et relecture', link: '/humain/editeur' },
+      { text: 'Relecture', link: '/humain/relecture' },
       { text: 'Communauté et professeurs', link: '/humain/communaute' },
     ],
   },
